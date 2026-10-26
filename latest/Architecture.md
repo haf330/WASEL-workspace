@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 0 completion checkpoint 2 — 2026-10-26
+
+SQLite persistence now implements the existing complete-case contract with scoped latest reads, atomic revision replacement, safe failures, corruption checks and no hidden write retries. Related case/journal/attempt and metadata-audit writes commit together. Operation memory persists exact synthetic messages/reply/file references, one active actor/channel operation, separate merchant contexts, duplicate-ID tombstones, closure and scoped message deletion. Original request/translated-parameter journals are immutable; attempt events remain separate. These records do not prove dispatch or implement recovery.
+
+Explicit module commands now exist: `python -m wasel_runtime --settings examples/simulator.toml config-check`, `db-init`, `db-upgrade`, `history-delete` and `journal-inspect` (see application README for arguments). Missing/outdated databases fail normal opening; initialization cannot overwrite an existing file. Schema v1-to-v2 upgrade preserves cases. Runtime storage accepts synthetic mode only; this label is a caller obligation, not an automatic detector of real data. T001 and real retention periods remain open, and no real-data expiry policy is invented.
+
+Verification: 682 tests, Ruff lint/formatting and eleven README examples pass. New checks use actual SQLite files for restart, scope, two concurrent writers, corruption, audit rollback, locks, lost commit acknowledgment, journal binding, deduplication and explicit setup/upgrade. Simulator/HTTP and CI remain next. Dashboard: 22 of 55; synthetic memory/audit/journal execution is separate from unimplemented conversations, field-change history and recovery workflows. No visual browser QA or live company/LLM verification is claimed.
+
+
 ## Stage 0 completion checkpoint 1 — 2026-10-26
 
 Accepted scope is recorded in `stage_0_completion_discussion.md` (all 100 answers). Implemented new complete single/batch inputs, delivery-problem snapshots, status/custody, plain-text messaging/delivery, policy and operation-memory contracts, and strict TOML startup settings with separate synthetic resources. A recording messaging adapter accepts synthetic messages without contacting people. Existing order/geography/case/account/creation/lookup/storage schemas remain unchanged.

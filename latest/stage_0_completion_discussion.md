@@ -199,3 +199,7 @@ All 100 questions are answered. The provisional label on 21–30 is historical a
 ## Implemented checkpoint 1 — 2026-10-26
 
 Missing domain/port contracts and strict TOML startup settings implemented; synthetic resources supplied. 670 tests, Ruff lint/formatting pass. Dashboard 18/52. No durable memory or simulator executes yet; no real integrations or Stage 1–4 workflows are claimed. Reservation published as workspace `627beb7`.
+
+## Implemented checkpoint 2 — 2026-10-26
+
+Synthetic durable SQLite case/operation/audit/journal persistence, migrations and admin commands implemented. 682 tests and Ruff checks pass; dashboard 22/55. No actual dispatch/recovery, company simulation or live integration executes yet.
