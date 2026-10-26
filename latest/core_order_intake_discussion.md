@@ -232,6 +232,8 @@ Implemented the settled Stage 0 records/interface in `domain/geographic_evidence
 
 Source: the owner replied "ok" to the three numbered scope questions in the next-Stage-0 discussion. The proposal explicitly separated design acceptance from implementation authorization. No product implementation is authorized or reserved yet.
 
+Subsequent authorization — 2026-10-26: the owner explicitly said "implement" after the scope was recorded. This authorizes the contract/test increment above, not a durable adapter, history or recovery execution. The task reservation records the base commits before product edits.
+
 | Choice | Accepted decision |
 | --- | --- |
 | 1 | Define the complete-case storage contract and focused tests first; implement a durable adapter separately. |
