@@ -13,6 +13,8 @@
 
 ## Active product increments
 
+Map readability revision — 2026-10-26: replaced the learning map's initial layout with **Order & case**, **Company boundary**, and **Every definition**. Default views are readable diagrams; exact fields/functions/source expand on selection. Full inventory and application checkpoint `51a9afb` are unchanged. Verified desktop/narrow layouts, node navigation, every definition and browser error logs. No product behavior, decisions or dashboard scope changed.
+
 Documentation-only learning map — 2026-10-26: `latest/system-map/wasel-system-map.html` and rendered `preview.html` explain the existing application checkpoint; `reference.md` holds full diagrams/text, and `generate.py` rebuilds the source inventory. Coverage: 15 Python files, 38 classes (18 records, four ports, 12 enums, four private bases), 111 fields, 46 enum members, 58 functions/methods/factories, 17 module values. Static extraction and runtime-schema comparisons pass; 465 existing tests pass; browser interaction and responsive checks pass. Source and future behavior are separated. This documentation task reserves no product increment, needs no application commit, and marks no product feature complete. Existing external gaps and the 8/44 dashboard remain unchanged. Reviewed all three living documents and the product README. Workspace publishing uses the commit containing this handoff; read its actual SHA from Git.
 
 No application increment is currently reserved or authorized by this workspace-setup task. The geographic-resolution operation is a proposed next discussion, not an approved implementation.
