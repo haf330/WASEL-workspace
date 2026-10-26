@@ -1,0 +1,276 @@
+<style>
+#wasel-map { color: var(--foreground); overflow-wrap: anywhere; }
+#wasel-map .map-head { padding-right: 92px; }
+#wasel-map .map-section { margin-block: 18px; }
+#wasel-map .map-flow { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+#wasel-map .map-step { padding-block: 10px; border-bottom: 1px solid var(--border); }
+#wasel-map .map-arrow { text-align: center; color: var(--muted-foreground); padding-block: 3px; }
+#wasel-map pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-block: 8px; }
+#wasel-map summary { padding-block: 8px; }
+#wasel-map .map-neighbors { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+#wasel-map .map-graph { width: 100%; display: block; }
+#wasel-map .map-graph text { fill: var(--foreground); font-size: 12px; }
+#wasel-map .map-graph .node { fill: var(--background); stroke: var(--border); }
+#wasel-map .map-graph .selected { fill: color-mix(in srgb,var(--viz-series-1) 12%,var(--background)); }
+#wasel-map .map-graph path { stroke: var(--border); stroke-width: 1.2; fill: none; }
+#wasel-map .map-graph a:hover rect { stroke: var(--ring); }
+#wasel-map .map-graph .caption { fill: var(--muted-foreground); }
+#wasel-map td, #wasel-map th { vertical-align: top; }
+#wasel-map .map-meta { margin-block: 8px; }
+#wasel-map .map-source { color: var(--muted-foreground); }
+@media(max-width:580px) { #wasel-map .map-flow { grid-template-columns: minmax(0,1fr); } }
+</style>
+<div id="wasel-map">
+  <div class="map-head"><h2>WASEL · system connections</h2><div id="wm-counts" class="text-small"></div></div>
+  <div class="map-meta text-small">Source snapshot · 26 October 2026 · application <code>51a9afb</code> · contracts implemented; runtime integrations planned</div>
+  <div class="nav nav-pills viz-row" role="tablist" aria-label="System map views">
+    <button class="nav-link active" id="wm-overview-tab" role="tab" type="button" aria-controls="wm-overview" aria-selected="true">Overview</button>
+    <button class="nav-link" id="wm-objects-tab" role="tab" type="button" aria-controls="wm-objects" aria-selected="false">Objects</button>
+    <button class="nav-link" id="wm-functions-tab" role="tab" type="button" aria-controls="wm-functions" aria-selected="false">Functions</button>
+    <button class="nav-link" id="wm-values-tab" role="tab" type="button" aria-controls="wm-values" aria-selected="false">Values</button>
+    <button class="nav-link" id="wm-fingerprints-tab" role="tab" type="button" aria-controls="wm-fingerprints" aria-selected="false">Fingerprints</button>
+    <button class="nav-link" id="wm-future-tab" role="tab" type="button" aria-controls="wm-future" aria-selected="false">Future</button>
+  </div>
+  <section id="wm-overview" role="tabpanel" aria-labelledby="wm-overview-tab">
+    <div class="map-meta">Solid object links = implemented type relationships. Workflow arrows below = accepted future flow. Port buttons open exact input/output contracts.</div>
+    <div class="map-flow">
+      <div><h3>WhatsApp · future execution</h3>
+        <div class="map-step">Trusted channel actor reference<br><button class="btn" type="button" data-object="AccountContextPort">resolve_account_context(request)</button><br>Ready context / merchant choices / distinct failure</div>
+        <div class="map-arrow">↓ collect details until explicit completion</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CanonicalOrderDraft">CanonicalOrderDraft</button><br>Complete, locally validated snapshot</div>
+        <div class="map-arrow">↓ shared checks + geographic reasoning · future</div>
+        <div class="map-step"><button class="btn" type="button" data-object="GeoResolution">GeoResolution</button><br>Optional; uncertainty needs operations review</div>
+        <div class="map-arrow">↓ company checks for WhatsApp</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CompanyOrderValidationPort">validate_order(request)</button><br>Match report; inspect blocking errors / unavailable checks</div>
+        <div class="map-arrow">↓ full summary → authorized confirmation</div>
+        <div class="map-step"><button class="btn" type="button" data-object="OrderConfirmation">OrderConfirmation</button><br>Actor + time + evidence + approved-content fingerprint</div>
+        <div class="map-arrow">↓ automatic submission · future</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CompanyOrderCreationPort">create_order(request)</button><br>Exact confirmed request + submission UUID</div>
+        <div class="map-arrow">↓ accepted / rejected / failed / unknown</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CompanyOrderCreationResult">CompanyOrderCreationResult</button><br>Match exact inputs before future case replacement</div>
+      </div>
+      <div><h3>Website · future execution</h3>
+        <div class="map-step">Company-authenticated actor + selected merchant<br><button class="btn" type="button" data-object="AccountContextRequest">AccountContextRequest</button></div>
+        <div class="map-arrow">↓ company checks stay company-owned</div>
+        <div class="map-step">Shared WASEL checks + geographic reasoning<br><button class="btn" type="button" data-object="GeoResolution">GeoResolution</button></div>
+        <div class="map-arrow">↓ company-owned confirmation and creation</div>
+        <div class="map-step">Official company number<br>Outcome handoff/linkage still unverified</div>
+        <div class="map-arrow">↓ future supported linkage</div>
+        <div class="map-step"><button class="btn" type="button" data-object="OrderCaseFile">OrderCaseFile</button><br>No invented WASEL submission history</div>
+        <h3>Uncertain WASEL creation · future recovery</h3>
+        <div class="map-step">Unknown outcome / interrupted unfinished attempt that may have reached company</div>
+        <div class="map-arrow">↓ original exact request + lookup context</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CompanyOrderLookupPort">lookup_order(request)</button></div>
+        <div class="map-arrow">↓ separate evidence report</div>
+        <div class="map-step"><button class="btn" type="button" data-object="CompanyOrderLookupResult">CompanyOrderLookupResult</button><br>Found / definitive noncreation / inconclusive / denied / unavailable / invalid</div>
+        <div class="map-meta text-small">No lookup outcome automatically authorizes another create. Website orders without WASEL submission history are outside this lookup contract.</div>
+      </div>
+    </div>
+    <h3>Identity and ownership</h3>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Reference</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td><code>draft_id</code></td><td>Logical WASEL order; case derives it from the nested order</td></tr>
+      <tr><td><code>submission_reference</code></td><td>One exact confirmed creation request; future safe retries reuse it</td></tr>
+      <tr><td><code>company_order_number</code></td><td>Official company reference after creation</td></tr>
+      <tr><td>Actor / merchant</td><td>Acting account / owning business; different identities</td></tr>
+      <tr><td>Company / adapter / workflow</td><td>Current permissions and merchant rules / translation and evidence mapping / checks, confirmation and recovery orchestration</td></tr>
+    </tbody></table></div>
+  </section>
+  <section id="wm-objects" role="tabpanel" aria-labelledby="wm-objects-tab" hidden>
+    <div class="viz-controls map-section"><label class="form-label">Object or port<select id="wm-object-select" class="form-select"></select></label></div>
+    <div id="wm-object-detail" aria-live="polite"></div>
+  </section>
+  <section id="wm-functions" role="tabpanel" aria-labelledby="wm-functions-tab" hidden>
+    <div class="viz-controls map-section"><label class="form-label">Function, validator, property or factory<select id="wm-function-select" class="form-select"></select></label></div>
+    <div id="wm-function-detail" aria-live="polite"></div>
+  </section>
+  <section id="wm-values" role="tabpanel" aria-labelledby="wm-values-tab" hidden>
+    <div class="viz-controls map-section"><label class="form-label">Module alias, constant or exports<select id="wm-value-select" class="form-select"></select></label></div>
+    <div id="wm-value-detail" aria-live="polite"></div>
+  </section>
+  <section id="wm-fingerprints" role="tabpanel" aria-labelledby="wm-fingerprints-tab" hidden>
+    <h3>What each fingerprint binds</h3>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Helper</th><th>Included</th><th>Separate checks / limit</th></tr></thead><tbody>
+      <tr><td><button class="btn" type="button" data-function="GeoResolution.fingerprint_for">Geography</button></td><td>Exact original/clarified address, stored map URL, explicit country context</td><td>Draft identity checked separately. Mapping freshness and truth are not checked.</td></tr>
+      <tr><td><button class="btn" type="button" data-function="OrderConfirmation.fingerprint_for">Confirmation</button></td><td>Draft + merchant + customer/phone/address/price/parcel/preferences</td><td>Metadata and geography excluded. No authentication.</td></tr>
+      <tr><td><button class="btn" type="button" data-function="CompanyOrderValidationRequest.fingerprint">Validation</button></td><td>Entire exact validation request, including account/geo snapshots and timestamps</td><td>Even metadata changes invalidate matching. No proof of rule freshness.</td></tr>
+      <tr><td><button class="btn" type="button" data-function="CompanyOrderCreationRequest.fingerprint">Creation</button></td><td>Entire exact creation request, including confirmation, account, request UUID and geography</td><td>Result matching also compares reference, submitted JSON, country and time.</td></tr>
+      <tr><td><button class="btn" type="button" data-function="CompanyOrderLookupRequest.fingerprint">Lookup</button></td><td>Original creation request + lookup-operation context</td><td>Result matching also checks reference and chronology. No proof of company correlation.</td></tr>
+    </tbody></table></div>
+    <div class="map-meta">Versioned SHA-256 encodings · exact decimal strings preserved · content matching ≠ external truth, authority or duplicate prevention</div>
+    <h3>Change propagation</h3>
+    <div class="map-step">Business detail edit → confirmation no longer matches → future checks, full summary and confirmation again</div>
+    <div class="map-arrow">Address / country-context edit</div>
+    <div class="map-step">Geographic input match becomes stale → future reevaluation</div>
+    <div class="map-arrow">Metadata / account / geographic snapshot edit</div>
+    <div class="map-step">Full-request validation/creation/lookup fingerprint changes; confirmation may still match</div>
+    <div class="map-arrow">Current routing conclusion changes</div>
+    <div class="map-step">Saved submitted inputs remain separate and unchanged</div>
+  </section>
+  <section id="wm-future" role="tabpanel" aria-labelledby="wm-future-tab" hidden>
+    <h3>Planned connections · no execution implemented</h3>
+    <div class="map-step">WhatsApp / portal / webhooks → API/channel adapters → supervisor → intake, pickup or exception workflow</div>
+    <div class="map-arrow">↓ future workflow dependencies</div>
+    <div class="map-step">Tools → implemented company-port declarations + proposed messaging/geo/policy/logistics ports → adapters → one company's external systems</div>
+    <div class="map-arrow">↔ future shared state</div>
+    <div class="map-step">OrderCaseFile data → repository / conversation history / audit log / workflow checkpointer → separate deployment storage</div>
+    <div class="map-arrow">↓ future pickup path</div>
+    <div class="map-step">Merchant pickup request → query ready orders → group collection → notify branch / customer service</div>
+    <div class="map-arrow">↓ future exception path</div>
+    <div class="map-step">Rejected cancellation / delay event → case + current physical holder → merchant/holder statements → branch decision report → human decision</div>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Open contract</th><th>Missing evidence / decision</th></tr></thead><tbody>
+      <tr><td>T001</td><td>Incomplete-input lifecycle and retention</td></tr>
+      <tr><td>T002 / T005</td><td>Company fields/checks, website handoff, identity and current authority</td></tr>
+      <tr><td>T003 / T004</td><td>Existing-order amendments; delivery-fee and receipt integration</td></tr>
+      <tr><td>T006</td><td>Authoritative geographic mappings, applicability/freshness, operations review integration</td></tr>
+      <tr><td>T007</td><td>Specific-request correlation, definitive noncreation, visibility/finality, idempotency and safe retries</td></tr>
+    </tbody></table></div>
+    <div class="map-meta">One company per deployment. Pydantic + phonenumbers are installed production dependencies. LLM, provider, framework and hosting choices remain open. The 72-hour exception rule is unverified. Product progress remains 8/44.</div>
+  </section>
+</div>
+<script>
+(() => {
+  const data = __SYSTEM_MAP_DATA__;
+  const root = document.getElementById('wasel-map');
+  const el = id => root.querySelector('#' + id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const classes = new Map(data.classes.map(c => [c.id,c]));
+  const functions = new Map(data.functions.map(f => [f.id,f]));
+  const values = new Map(data.values.map(v => [v.id,v]));
+  const short = id => id.replace('wasel_core.', '');
+  const source = item => '<div class="map-source text-small">WASEL/' + esc(item.file) + ':' + item.line + ' · ' + data.commit.slice(0,7) + '</div>';
+  const sourceCode = item => '<details><summary class="cursor-interaction">Exact source</summary><pre><code>' + esc(item.source) + '</code></pre></details>';
+  const table = (headers,rows) => '<div class="table-responsive"><table class="table table-sm"><thead><tr>' + headers.map(h=>'<th>'+esc(h)+'</th>').join('') + '</tr></thead><tbody>' + rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>';
+  const objectButton = (id,label) => '<button type="button" class="btn" data-object="'+esc(id)+'">'+esc(label || classes.get(id)?.name || values.get(id)?.name || id)+'</button>';
+  const functionButton = (id,label) => '<button type="button" class="btn" data-function="'+esc(id)+'">'+esc(label || short(id))+'</button>';
+  const valueButton = id => '<button type="button" class="btn" data-value="'+esc(id)+'">'+esc(values.get(id)?.name || id)+'</button>';
+  function openTab(name) {
+    activeView=name;
+    for (const button of root.querySelectorAll('[role="tab"]')) {
+      const selected = button.id === 'wm-'+name+'-tab';
+      button.setAttribute('aria-selected',String(selected)); button.classList.toggle('active',selected);
+      el(button.getAttribute('aria-controls')).hidden = !selected;
+    }
+    if(name==='objects') requestAnimationFrame(drawGraph);
+    if(name==='functions') requestAnimationFrame(drawFunctionGraph);
+  }
+  function options(select,items,label) {
+    const groups = new Map();
+    for(const item of items) { const key=short(item.module); if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(item); }
+    select.innerHTML=Array.from(groups,([key,list])=>'<optgroup label="'+esc(key)+'">'+list.map(item=>'<option value="'+esc(item.id)+'">'+esc(label(item))+'</option>').join('')+'</optgroup>').join('');
+  }
+  options(el('wm-object-select'),data.classes,c=>c.name+' · '+c.kind);
+  options(el('wm-function-select'),data.functions,f=>short(f.id)+' · '+f.kind);
+  options(el('wm-value-select'),data.values,v=>v.name);
+  el('wm-counts').textContent=data.files.length+' source files · '+data.classes.filter(c=>c.kind==='record').length+' records · '+data.classes.filter(c=>c.kind==='port').length+' ports · '+data.classes.filter(c=>c.kind==='enum').length+' enums · '+data.functions.length+' functions / methods / factories';
+  let selectedObject='wasel_core.domain.cases.OrderCaseFile';
+  let selectedFunction='wasel_core.domain.cases.OrderCaseFile.check_case';
+  let activeView='overview';
+  function saveState() {
+    if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{systemMapObject:selectedObject,systemMapFunction:selectedFunction},privateContent:{view:activeView,value:el('wm-value-select').value}}).catch(()=>{});
+  }
+  function restoreState(state) {
+    const model=state?.modelContent||{},ui=state?.privateContent||{};
+    if(classes.has(model.systemMapObject))showObject(model.systemMapObject);
+    if(functions.has(model.systemMapFunction))showFunction(model.systemMapFunction);
+    if(values.has(ui.value))showValue(ui.value);
+    if(['overview','objects','functions','values','fingerprints','future'].includes(ui.view))openTab(ui.view);
+  }
+  function showObject(id) {
+    const item=classes.get(id) || data.classes.find(c=>c.name===id); if(!item)return;
+    selectedObject=item.id; el('wm-object-select').value=item.id;
+    const outgoing=data.edges.filter(e=>e.from===item.id && e.kind!=='direct call');
+    const incoming=data.edges.filter(e=>e.to===item.id && e.kind!=='direct call');
+    const methods=data.functions.filter(f=>f.owner===item.id);
+    const tests=data.tests.filter(t=>t.references.includes(item.id));
+    let html='<h3>'+esc(item.name)+' · '+esc(item.kind)+'</h3>'+source(item)+'<div class="map-meta">'+esc(item.summary)+'</div><div id="wm-neighborhood"></div>';
+    if(outgoing.length || incoming.length) html+=table(['Connection','From → to','Exact role'],[...incoming,...outgoing].map(e=>[esc(e.kind), objectButton(e.from)+' → '+(classes.has(e.to)?objectButton(e.to):valueButton(e.to)), '<code>'+esc(e.label)+'</code>']));
+    if(item.fields.length) html+='<h3>Every stored field</h3>'+table(['Field','Type','Presence / default'],item.fields.map(f=>['<code>'+esc(f.name)+'</code>','<code>'+esc(f.type)+'</code>',f.required?'Required'+(f.type.includes('None')?' · nullable':''):'<code>'+esc(f.default)+'</code>']));
+    if(item.members.length)html+='<h3>Every enum value</h3>'+table(['Member','Value'],item.members.map(m=>['<code>'+esc(m.name)+'</code>','<code>'+esc(m.value)+'</code>']));
+    if(item.bases.length)html+='<div class="map-meta">Base: <code>'+esc(item.bases.join(', '))+'</code></div>';
+    if(item.config.length)html+='<div class="map-meta">'+item.config.map(v=>'<code>'+esc(v.name+' = '+v.value)+'</code>').join('<br>')+'</div>';
+    if(methods.length)html+='<h3>Every local method / factory</h3>'+table(['Method','Role'],methods.map(f=>[functionButton(f.id,f.name),esc(f.kind)+'<br>'+esc(f.summary)]));
+    html+='<details><summary class="cursor-interaction">Contract notes and limits</summary><pre>'+esc(item.doc || item.summary)+'</pre></details>';
+    if(tests.length)html+='<div class="map-meta text-small">Contract test references: '+tests.map(t=>'<code>'+esc(t.file)+'</code>').join(', ')+' · synthetic facts; no live integration evidence</div>';
+    html+=sourceCode(item); el('wm-object-detail').innerHTML=html; requestAnimationFrame(drawGraph);
+  }
+  function showFunction(id) {
+    const f=functions.get(id)||data.functions.find(f=>f.id.endsWith('.'+id)); if(!f)return;
+    selectedFunction=f.id;
+    el('wm-function-select').value=f.id;
+    const internal=data.edges.filter(e=>e.from===f.id && e.kind==='direct call');
+    const callers=data.edges.filter(e=>e.to===f.id && e.kind==='direct call');
+    const siblings=f.owner?data.functions.filter(n=>n.owner===f.owner && n.id!==f.id):[];
+    let html='<h3>'+esc(short(f.id))+'</h3>'+source(f)+'<pre><code>'+esc(f.decorators.map(d=>'@'+d).join('\n')+(f.decorators.length?'\n':'')+f.signature)+'</code></pre><div class="map-meta">'+esc(f.summary)+'</div>';
+    if(f.owner)html+='<div class="map-neighbors">Owner → '+objectButton(f.owner)+'</div>';
+    if(Object.keys(f.typed_inputs).length)html+=table(['Typed argument / local alias','Object'],Object.entries(f.typed_inputs).map(([key,value])=>['<code>'+esc(key)+'</code>',objectButton(value)]));
+    html+='<div id="wm-call-graph"></div>';
+    if(internal.length||callers.length)html+='<h3>Resolved direct calls</h3>'+table(['Caller → callee','Expression'],[...callers,...internal].map(e=>[functionButton(e.from)+' → '+functionButton(e.to),'<code>'+esc(e.label)+'</code>']));
+    if(f.kind==='validator')html+='<div class="map-meta">Pydantic invokes this callback during validated construction. Decorators above identify the target fields or whole-model phase.</div>';
+    if(f.kind==='port declaration')html+='<div class="map-meta">Async Protocol declaration only. Its body is an ellipsis; no external operation executes.</div>';
+    if(f.kind==='factory')html+='<div class="map-meta">Inline field default factory. Runs when that timestamp field is omitted.</div>';
+    if(f.name==='_not_blank'||f.name==='_utc')html+='<div class="map-meta">Annotation callback used through AfterValidator; these references are not direct function-call edges.</div>';
+    if(f.value_references.length)html+='<div class="map-neighbors">Local aliases / constants → '+f.value_references.map(valueButton).join('')+'</div>';
+    if(f.calls.length)html+='<details><summary class="cursor-interaction">All static call expressions</summary><pre>'+esc(f.calls.join('\n'))+'</pre></details>';
+    if(f.errors.length)html+='<h3>Explicit raised messages</h3><ul>'+f.errors.map(e=>'<li><code>'+esc(e)+'</code></li>').join('')+'</ul>';
+    if(f.doc)html+='<details><summary class="cursor-interaction">Exact function notes</summary><pre>'+esc(f.doc)+'</pre></details>';
+    html+=sourceCode(f);
+    if(siblings.length)html+='<details><summary class="cursor-interaction">Other functions on this object</summary><div class="map-neighbors">'+siblings.map(n=>functionButton(n.id,n.name)).join('')+'</div></details>';
+    el('wm-function-detail').innerHTML=html;requestAnimationFrame(drawFunctionGraph);
+  }
+  function showValue(id) {
+    const v=values.get(id);if(!v)return;el('wm-value-select').value=id;
+    const users=data.edges.filter(e=>e.to===id);
+    el('wm-value-detail').innerHTML='<h3>'+esc(short(v.id))+'</h3>'+source(v)+'<pre><code>'+esc(v.name+' = '+v.value)+'</code></pre>'+(users.length?'<h3>Typed fields using this alias</h3>'+table(['Object','Field'],users.map(e=>[objectButton(e.from),'<code>'+esc(e.label)+'</code>'])):'')+'<div class="map-meta text-small">Annotated types carry local field constraints and callbacks. __all__ lists package exports; it does not execute a workflow.</div>';
+  }
+  function wrap(text,max) {
+    const parts=text.replace(/([a-z])([A-Z])/g,'$1 $2').split(/\s+/);const lines=[];let line='';
+    for(const p of parts){if((line+' '+p).trim().length>max && line){lines.push(line);line=p;}else line=(line+' '+p).trim();}if(line)lines.push(line);return lines;
+  }
+  function drawGraph() {
+    if(el('wm-objects').hidden)return;
+    const id=selectedObject;
+    const left=[...new Set(data.edges.filter(e=>e.to===id&&classes.has(e.from)&&e.kind!=='direct call').map(e=>e.from))];
+    const right=[...new Set(data.edges.filter(e=>e.from===id&&classes.has(e.to)&&e.kind!=='direct call').map(e=>e.to))];
+    drawFocusGraph(el('wm-neighborhood'),id,classes,left,right,'Used by','Uses / contains','object');
+  }
+  function drawFunctionGraph() {
+    if(el('wm-functions').hidden)return;
+    const id=selectedFunction;
+    const left=[...new Set(data.edges.filter(e=>e.to===id&&e.kind==='direct call').map(e=>e.from))];
+    const right=[...new Set(data.edges.filter(e=>e.from===id&&e.kind==='direct call').map(e=>e.to))];
+    drawFocusGraph(el('wm-call-graph'),id,functions,left,right,'Called by','Calls','function');
+  }
+  function drawFocusGraph(host,id,lookup,left,right,leftCaption,rightCaption,linkType) {
+    if(!host)return;const c=lookup.get(id);
+    if(!left.length&&!right.length){host.innerHTML='';return;}
+    const w=Math.floor(host.getBoundingClientRect().width);if(w<1)return;
+    const narrow=w<620, box=narrow?Math.min(w-24,330):Math.floor((w-64)/3), maxChars=Math.max(14,Math.floor((box-20)/7));
+    const nodeName=id=>lookup.get(id).owner?lookup.get(id).owner.split('.').pop()+'.'+lookup.get(id).name:lookup.get(id).name;
+    const dimensions=id=>Math.max(64,wrap(nodeName(id),maxChars).length*17+30);
+    const ns=[], paths=[];let height;
+    if(narrow){let y=30; for(const id of left){const h=dimensions(id);ns.push({id,x:(w-box)/2,y,h});y+=h+25;} const h=dimensions(c.id); const center={id:c.id,x:(w-box)/2,y:y+15,h};ns.push(center);y+=h+55;for(const id of right){const h=dimensions(id);ns.push({id,x:(w-box)/2,y,h});y+=h+25;}height=y+10; for(const n of ns){if(n.id===c.id)continue; if(left.includes(n.id)) paths.push(`M${w/2},${n.y+n.h} L${w/2},${center.y}`);else paths.push(`M${w/2},${center.y+center.h} L${w/2},${n.y}`);}}
+    else {const leftH=left.reduce((s,id)=>s+dimensions(id)+20,0),rightH=right.reduce((s,id)=>s+dimensions(id)+20,0);height=Math.max(leftH,rightH,dimensions(c.id))+65;const center={id:c.id,x:(w-box)/2,y:(height-dimensions(c.id))/2,h:dimensions(c.id)};ns.push(center);for(const [ids,x] of [[left,0],[right,w-box]]){let y=40;for(const id of ids){const h=dimensions(id);const n={id,x,y,h};ns.push(n);if(x===0)paths.push(`M${box},${y+h/2} C${box+22},${y+h/2} ${center.x-22},${center.y+center.h/2} ${center.x},${center.y+center.h/2}`);else paths.push(`M${center.x+box},${center.y+center.h/2} C${center.x+box+22},${center.y+center.h/2} ${x-22},${y+h/2} ${x},${y+h/2}`);y+=h+20;}}}
+    let svg='<svg class="map-graph" role="img" aria-label="'+esc(c.name)+' '+(linkType==='object'?'type relationships':'direct calls')+'; exact roles in the table below" viewBox="0 0 '+w+' '+height+'"><title>'+esc(c.name)+' · incoming and outgoing dependencies</title><defs><marker id="wm-arrow-'+linkType+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7" style="fill:var(--muted-foreground);stroke:none"/></marker></defs>';
+    if(!narrow)svg+='<text class="caption" x="0" y="18">'+leftCaption+'</text><text class="caption" x="'+((w-box)/2)+'" y="18">Selected '+linkType+'</text><text class="caption" x="'+(w-box)+'" y="18">'+rightCaption+'</text>';
+    svg+=paths.map(p=>'<path d="'+p+'" marker-end="url(#wm-arrow-'+linkType+')"/>').join('');
+    for(const n of ns){const lines=wrap(nodeName(n.id),maxChars);svg+='<a href="#wm-'+(linkType==='object'?'objects':'functions')+'" class="cursor-interaction" data-'+linkType+'="'+esc(n.id)+'" aria-label="Open '+esc(nodeName(n.id))+'"><rect class="node '+(n.id===c.id?'selected':'')+'" x="'+n.x+'" y="'+n.y+'" width="'+box+'" height="'+n.h+'" rx="3"/><text text-anchor="middle" x="'+(n.x+box/2)+'" y="'+(n.y+(n.h-lines.length*17)/2+13)+'">'+lines.map((line,i)=>'<tspan x="'+(n.x+box/2)+'" dy="'+(i?17:0)+'">'+esc(line)+'</tspan>').join('')+'</text></a>';}
+    host.innerHTML=svg+'</svg>';
+  }
+  root.addEventListener('click',event=>{
+    const target=event.target.closest('[data-object],[data-function],[data-value],[role="tab"]');if(!target)return;
+    if(target.dataset.object){event.preventDefault();showObject(target.dataset.object);openTab('objects');}
+    else if(target.dataset.function){event.preventDefault();showFunction(target.dataset.function);openTab('functions');requestAnimationFrame(drawFunctionGraph);}
+    else if(target.dataset.value){showValue(target.dataset.value);openTab('values');}
+    else if(target.getAttribute('role')==='tab')openTab(target.id.replace('wm-','').replace('-tab',''));
+    saveState();
+  });
+  el('wm-object-select').addEventListener('change',e=>{showObject(e.target.value);saveState();});
+  el('wm-function-select').addEventListener('change',e=>{showFunction(e.target.value);saveState();});
+  el('wm-value-select').addEventListener('change',e=>{showValue(e.target.value);saveState();});
+  new ResizeObserver(()=>requestAnimationFrame(drawGraph)).observe(el('wm-objects'));
+  new ResizeObserver(()=>requestAnimationFrame(drawFunctionGraph)).observe(el('wm-functions'));
+  showObject(selectedObject);showFunction('wasel_core.domain.cases.OrderCaseFile.check_case');showValue(data.values[0].id);
+  restoreState(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restoreState(e.detail.globals.widgetState);});
+})();
+</script>

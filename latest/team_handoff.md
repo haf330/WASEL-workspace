@@ -13,6 +13,8 @@
 
 ## Active product increments
 
+Documentation-only learning map — 2026-10-26: `latest/system-map/wasel-system-map.html` and rendered `preview.html` explain the existing application checkpoint; `reference.md` holds full diagrams/text, and `generate.py` rebuilds the source inventory. Coverage: 15 Python files, 38 classes (18 records, four ports, 12 enums, four private bases), 111 fields, 46 enum members, 58 functions/methods/factories, 17 module values. Static extraction and runtime-schema comparisons pass; 465 existing tests pass; browser interaction and responsive checks pass. Source and future behavior are separated. This documentation task reserves no product increment, needs no application commit, and marks no product feature complete. Existing external gaps and the 8/44 dashboard remain unchanged. Reviewed all three living documents and the product README. Workspace publishing uses the commit containing this handoff; read its actual SHA from Git.
+
 No application increment is currently reserved or authorized by this workspace-setup task. The geographic-resolution operation is a proposed next discussion, not an approved implementation.
 
 Discussion update — 2026-10-26: the workspace owner accepted returning only the existing `GeoResolution`, supplying applicable company definitions/assignments as a snapshot, and allowing evidence gathering through a replaceable dependency. See `core_order_intake_discussion.md`, "Geographic-resolution operation discussion". Remaining assumptions are being discussed; snapshot/provider contracts and product implementation are not authorized or complete. Application checkpoint and dashboard count are unchanged.
