@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 0 completion checkpoint 1 — 2026-10-26
+
+Accepted scope is recorded in `stage_0_completion_discussion.md` (all 100 answers). Implemented new complete single/batch inputs, delivery-problem snapshots, status/custody, plain-text messaging/delivery, policy and operation-memory contracts, and strict TOML startup settings with separate synthetic resources. A recording messaging adapter accepts synthetic messages without contacting people. Existing order/geography/case/account/creation/lookup/storage schemas remain unchanged.
+
+Verification: 670 tests pass, plus Ruff lint/formatting. The 17 new cases cover batch bounds/scope/identity/order, custody unknown/denied shape, closure, message matching, configuration guards and memory-record validation. No live company/WhatsApp/LLM calls execute. SQLite persistence, migrations/admin commands, simulator/HTTP and CI are the next increments. No Stage 1–4 workflow is implemented. Real-data saving is rejected; retention durations and T001 remain open. SQLite/TOML/standard-library HTTP replace the proposed SQLAlchemy/YAML/FastAPI stack for this initial local foundation; that is an implementation choice, not a company contract.
+
+Dashboard: 18 of 52 whole-project items are complete, splitting five new contracts from their unimplemented workflows and marking supplied-settings/interface scope complete. Verified contracts are not integration evidence. The historical learning map stays pinned to application `51a9afb`.
+
+
 ## Current workspace state — 2026-10-26
 
 `WASEL/` is an independent local Git repository. Implemented files now include `pyproject.toml`, `uv.lock`, `README.md`, `.gitignore`, `src/wasel_core/__init__.py`, `src/wasel_core/domain/{__init__,enums,models,geo,geographic_resolution,geographic_evidence,case_storage,cases,accounts,validation,creation,lookup}.py`, `src/wasel_core/ports/{__init__,accounts,validation,creation,lookup,geographic_resolution,geographic_evidence,case_storage}.py`, and `tests/unit/{test_order_draft,test_geo_resolution,test_order_case_file,test_account_context,test_company_validation,test_company_creation,test_company_lookup,test_geographic_resolution,test_geographic_evidence,test_case_storage}.py`. `CanonicalOrderDraft`, the separate `GeoResolution` result contract, `OrderCaseFile`, its confirmation/submission records, the account-context, company-validation, company-creation, company-lookup and complete-case storage records/ports, and their supporting enums are implemented. The local `.venv/` and generated caches are ignored. The target tree below still includes future components; it is not the current file inventory.

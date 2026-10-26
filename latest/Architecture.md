@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 0 completion checkpoint 1 — 2026-10-26
+
+Accepted scope is recorded in `stage_0_completion_discussion.md` (all 100 answers). Implemented new complete single/batch inputs, delivery-problem snapshots, status/custody, plain-text messaging/delivery, policy and operation-memory contracts, and strict TOML startup settings with separate synthetic resources. A recording messaging adapter accepts synthetic messages without contacting people. Existing order/geography/case/account/creation/lookup/storage schemas remain unchanged.
+
+Verification: 670 tests pass, plus Ruff lint/formatting. The 17 new cases cover batch bounds/scope/identity/order, custody unknown/denied shape, closure, message matching, configuration guards and memory-record validation. No live company/WhatsApp/LLM calls execute. SQLite persistence, migrations/admin commands, simulator/HTTP and CI are the next increments. No Stage 1–4 workflow is implemented. Real-data saving is rejected; retention durations and T001 remain open. SQLite/TOML/standard-library HTTP replace the proposed SQLAlchemy/YAML/FastAPI stack for this initial local foundation; that is an implementation choice, not a company contract.
+
+Dashboard: 18 of 52 whole-project items are complete, splitting five new contracts from their unimplemented workflows and marking supplied-settings/interface scope complete. Verified contracts are not integration evidence. The historical learning map stays pinned to application `51a9afb`.
+
+
 ## Status — 2026-10-26
 
 This document describes a proposed architecture. Stage 0 implements `CanonicalOrderDraft`, `GeoResolution`, `OrderCaseFile`, their supporting records/enums, the account-context records plus `AccountContextPort`, company-validation records plus `CompanyOrderValidationPort`, company-creation records plus `CompanyOrderCreationPort`, company-lookup records plus `CompanyOrderLookupPort`, and geographic operation inputs/checks plus `GeographicResolutionPort`, geographic evidence records plus `GeographicEvidenceProviderPort`, complete-case storage records/results plus `OrderCaseStoragePort`, package configuration, and focused tests in `WASEL/`. Other components below remain proposals. The stack, component boundaries, agent count, and integrations remain open to revision as we implement small increments together.

@@ -195,3 +195,7 @@ Completion requires passing existing tests plus meaningful contract, real SQLite
 ## Remaining gaps
 
 All 100 questions are answered. The provisional label on 21–30 is historical and superseded by answer 100. Retention durations, T001 and real external contracts remain unresolved; Stage 0 runnable commands use synthetic data only. Product code is unchanged by this discussion. The three living documents, product README and dashboard must be reconciled with the settled scope before the implementation increment is closed. No new progress item is complete. Stages 1–4 workflows, real company/API/WhatsApp integrations and live LLM reasoning are not implemented or verified by a simulator. T001 and external company questions remain open.
+
+## Implemented checkpoint 1 — 2026-10-26
+
+Missing domain/port contracts and strict TOML startup settings implemented; synthetic resources supplied. 670 tests, Ruff lint/formatting pass. Dashboard 18/52. No durable memory or simulator executes yet; no real integrations or Stage 1–4 workflows are claimed. Reservation published as workspace `627beb7`.
