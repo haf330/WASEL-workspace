@@ -16,6 +16,10 @@ The application serves one company per separately hosted deployment. Company ada
 
 Implemented model responsibilities include order price excluding delivery charge, parcel count, merchant-versus-staff entry provenance, geographic result validation, address-input fingerprints, case/confirmation/submission validation, business-content fingerprints, and frozen submitted core inputs. The geographic result uses one status covering locality plus branch/route assignment. Address reasoning, company mapping lookup/validation, receipt-time fee calculation, and company-specific phone formatting remain future work behind reusable workflow and deployment policy/integration boundaries; exact external contracts remain to verify.
 
+## Accepted next boundary — not implemented, 2026-10-26
+
+Complete-case storage is the next Stage 0 contract/test scope; implementation authorization is pending. Reuse `OrderCaseFile` and separate storage revisions; require an expected revision on replacement and expose only the latest snapshot. Exact files and database/ORM choices remain undecided. No `memory/` implementation or durable adapter exists. History, retention/deletion, conversations, audit and request journaling remain outside this increment. See the accepted choices and proposed operations in `core_order_intake_discussion.md`. Product README reviewed and unchanged: current behavior/setup is unchanged. Dashboard now tracks 10 of 47 items, separating the planned contract from unimplemented durable persistence.
+
 ## Geographic evidence files — implemented 2026-10-26
 
 `domain/geographic_evidence.py` adds frozen `GeoEvidenceRequest`, `GeoEvidenceFinding` and `GeoEvidenceResult`; `enums.py` adds `GeoEvidenceStatus`. `ports/geographic_evidence.py` defines async `GeographicEvidenceProviderPort.lookup_evidence`. Domain/port exports and `test_geographic_evidence.py` cover them. Verification: 585 tests (61 new), ten README examples and Ruff lint/formatting pass. Existing order/case/geographic schemas and dependencies are unchanged; dashboard 10 of 46.

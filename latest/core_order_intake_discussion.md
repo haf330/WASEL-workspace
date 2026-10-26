@@ -228,6 +228,22 @@ Contract scope: immutable minimal text-or-link request with explicit nullable co
 
 Implemented the settled Stage 0 records/interface in `domain/geographic_evidence.py` and `ports/geographic_evidence.py`, exported with `GeoEvidenceStatus`. Exactly-one text/link input, explicit country restriction and positive limit, immutable referenced findings, UTC reports, outcome/partial-failure consistency and full request/country/count matching are covered by 61 new synthetic cases. All 585 tests, ten README examples and Ruff checks pass. Dashboard source/export track 10 of 46, keeping real retrieval and reasoning incomplete. No old order/case/GeoResolution schema or dependency changes; no network, retries or LLM executes. Numeric budgets/propagation, source choice/capabilities and live evaluation remain open; T001 and external company questions are unchanged. Living documents and product README record the boundary; source/time/fingerprint validation is not proof of geographic truth or freshness.
 
+## Complete-case storage discussion — accepted scope, 2026-10-26
+
+Source: the owner replied "ok" to the three numbered scope questions in the next-Stage-0 discussion. The proposal explicitly separated design acceptance from implementation authorization. No product implementation is authorized or reserved yet.
+
+| Choice | Accepted decision |
+| --- | --- |
+| 1 | Define the complete-case storage contract and focused tests first; implement a durable adapter separately. |
+| 2 | Replacement requires the previously read storage revision; reject stale writes. Storage revision is separate from order identity, confirmation fingerprints and submission references. |
+| 3 | Expose the latest case snapshot only. Prior-version history has a separate future contract. This does not decide physical deletion, retention duration or audit policy. |
+
+Proposed operations: create a validated existing `OrderCaseFile` only if its draft UUID is absent; load by UUID within trusted merchant scope; replace a validated case with the expected storage revision. Reuse nested records and keep storage metadata in a small wrapper. Distinguish success, scoped not-found, duplicate creation, revision conflict, unavailable storage, invalid stored data and uncertain write acknowledgment. Uncertain acknowledgment is not proof of failure or permission for a blind repeat. Malformed caller input fails validation; cancellation and programming errors remain visible. Exact type/method names remain implementation details, not company capabilities.
+
+Storage preserves snapshots and checks supplied identity, merchant scope and revisions. Trusted workflows establish authorization, business transitions and save timing. The company remains authoritative for official creation. Completion criteria: explicit interface/results; labelled test-double checks for duplicates, merchant isolation and revision conflicts; exact serialization of prices/times/fingerprints/submitted inputs; website cases without invented WASEL history; nonblocking absent/uncertain geography. Contract tests prove no real database atomicity or durability. Review/update the living documents, README and dashboard when implementation is authorized.
+
+Excluded: incomplete intake (T001), conversations, audit/history storage, retention/deletion, database/ORM selection, company calls, retries and recovery execution. A latest case does not preserve the full original `CompanyOrderCreationRequest`, exact translated parameters or dispatch evidence. Later request journaling is needed before claiming safe restart recovery. Durable storage and retention remain future design work. No LLM behavior is proposed here; later reasoning still needs real LLM tests. All geographic decisions and open numeric budgets/propagation remain unchanged.
+
 ## Remaining open decisions
 
 Suggested fallback only: if submission and company lookup both remain unavailable after limited attempts, notify the merchant of the issue and send it to operations for follow-up. The user asked to retain this as a suggestion, not a finalized workflow requirement. Retry limits, follow-up ownership, and resumption behavior remain undecided.
