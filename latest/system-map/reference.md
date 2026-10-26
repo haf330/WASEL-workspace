@@ -1,6 +1,6 @@
 # WASEL system connection map
 
-Verified source baseline: application `51a9afb9ed18c7e7c10e5cf6173972de1f86f6e7`, workspace `b980d80cede876ed924f79c2a922daa5fde5ccb2`, 2026-10-26.
+Verified application baseline: `51a9afb9ed18c7e7c10e5cf6173972de1f86f6e7`, 2026-10-26. The session started from workspace `b980d80`; the geographic discussion update in `0a5ca8c` was also reviewed and is reflected in the future-components section. Neither workspace update implements product behavior.
 
 The application currently implements data contracts and four asynchronous port declarations. It does not yet execute intake, geographic reasoning, authentication, company API calls, persistence, retries, or recovery. A **contract** defines accepted inputs, outputs and consistency rules. A **port** defines an operation a future adapter must provide. An **adapter** connects that operation to an external system. There is no production adapter in this checkout.
 
