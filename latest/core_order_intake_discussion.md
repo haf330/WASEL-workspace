@@ -170,7 +170,32 @@ Source: the workspace owner answered yes to all three interface questions in the
 
 These choices refine the existing accepted joint reasoning direction. They do not supersede nonblocking geographic uncertainty/failure, preserved original/clarified address text and supplied map links, company authority over mappings, or the existing result/fingerprint semantics. No geographic operation, company snapshot record, provider interface, or reasoning execution has been implemented. Real LLM calls remain required when reasoning behavior is implemented/tested.
 
-The remaining discussion must settle material input, authority, uncertainty/failure, execution-limit, and verification choices before the contract is ready for implementation. Company evidence gaps remain under T002/T006; accepting an interface cannot answer them. No implementation scope beyond the three choices above has been accepted. The user has not authorized product implementation.
+The remaining discussion must settle material input, authority, uncertainty/failure, execution-limit, and verification choices before the contract is ready for implementation. Company evidence gaps remain under T002/T006; accepting an interface cannot answer them. The questionnaire answers below refine intended behavior but do not authorize product implementation. The contract is not yet ready to implement.
+
+### Geographic essentials questionnaire — partial answers, 2026-10-26
+
+Source: the workspace owner's numbered answers in this discussion. "OK" accepts the stated recommendation; requests for explanation remain open. The earlier proposed question about a records-only implementation milestone was withdrawn by the assistant, and the user subsequently directed continuing the existing staged plan. Neither exchange authorizes implementation or settles a new execution scope.
+
+| Question | Answer / intended behavior |
+| --- | --- |
+| 1 | Yes: a caller-established clarified address is the current wording; preserve original address as historical context and still consider relevant map evidence. The resolver does not establish approval for its own rewrite. |
+| 2 | Yes: country may be derived from sufficient evidence when context is unknown. The user emphasized that country is usually omitted and should have a default. Existing accepted account/deployment defaults already supply merchant settings then configured company fallback, initially delivery country `LB`; no hardcoded reusable-core default is inferred. Missing user input is distinct from unknown context after defaults. |
+| 3 | Accepted: conflict between supplied country context and address/map evidence remains unresolved, with context correction caller-owned. |
+| 4 | Accepted minimum company snapshot direction: source references, optional mapping version, area names/descriptions, available aliases and permitted branch/route/zone assignments; do not invent missing identifiers or require polygons. Exact schema remains to define. |
+| 5 | Accepted: integration establishes which company definitions/rules apply to the order, including any supported merchant/origin/service/date dependencies. Missing required applicability context leaves assignment unresolved. These dependencies are not asserted company facts. |
+| 6 | Open: the user requested explanation of complete coverage versus a partial selection of areas. |
+| 7 | Open: the user asked how branches can be identified without mappings and what geographic processing then contributes. No authority to infer a branch or route is supplied by this question. |
+| 8 | Open: the user requested explanation of rejecting structurally invalid snapshots. |
+| 9 | Yes: external lookup is not mandatory when supplied address/company information sufficiently supports the conclusion. |
+| 10 | The user rejected making an unreadable supplied map link automatically force a nonresolved result, directing use of available information to obtain something plausible. This rejects a proposed restriction, not a previously accepted rule. Continue with available evidence; clarify what support is required to classify a plausible conclusion as resolved versus an unresolved partial result. Do not infer permission to invent mappings, silently replace a destination, or ignore an established conflict. |
+| 11 | Open: the user requested explanation of corroborating a model-proposed landmark location. |
+| 12 | Accepted: optional lookup failure can still permit resolution if remaining evidence independently supports the result and no relevant unresolved conflict remains. The unreadable-link condition is subject to the user's answer to question 10 rather than the assistant's rejected question-10 proposal. |
+| 13 | Yes: resolved operation results reference company definitions and external evidence actually used. No invented references or raw-response fields are added to `GeoResolution`. |
+| 14 | Yes: model/providers receive only information needed for geographic processing; unrelated customer/financial data and credentials stay out unless a concrete requirement establishes need. |
+| 15 | Yes: configured time/call limits per evaluation; caller controls repeat evaluations. No indefinite polling or background work after return. Exact limits and dependency retry behavior remain open. |
+| 16 | Yes: unusable model output after bounded handling uses `failed / lookup_error`, preserving supported partial information. Programming errors and cancellation must not all be disguised as expected geographic failures. |
+
+Open follow-up: explain 6, 7, 8 and 11 in concrete terms and settle the support required for `resolved` under 10. Model/provider selection, credentials, numeric limits, empirical test cases and external company evidence remain undecided/unverified. Existing nonblocking geography, result fields/fingerprints, preserved address/link inputs, company authority and real LLM testing requirements are unchanged.
 
 ## Remaining open decisions
 

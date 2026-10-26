@@ -19,6 +19,8 @@ No application increment is currently reserved or authorized by this workspace-s
 
 Discussion update — 2026-10-26: the workspace owner accepted returning only the existing `GeoResolution`, supplying applicable company definitions/assignments as a snapshot, and allowing evidence gathering through a replaceable dependency. See `core_order_intake_discussion.md`, "Geographic-resolution operation discussion". Remaining assumptions are being discussed; snapshot/provider contracts and product implementation are not authorized or complete. Application checkpoint and dashboard count are unchanged.
 
+Geographic essentials follow-up — 2026-10-26: the same ledger now records partial answers to the 16-question questionnaire. Questions 6, 7, 8 and 11 await explanation; question 10 rejects automatically withholding resolution solely because a supplied map link is unreadable, while the required support for a resolved conclusion still needs clarification. Country omission should use the already accepted merchant/company deployment defaults (initially delivery country `LB`), without a hardcoded core fallback. No product implementation is authorized, reserved or marked complete.
+
 | Owner | Scope | Application branch/base SHA | Workspace branch/base SHA | State / next action |
 | --- | --- | --- | --- | --- |
 | — | — | — | — | No active product increment. Publish a reservation before implementation; see team_workflow.md. |
