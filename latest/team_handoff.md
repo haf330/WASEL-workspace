@@ -15,6 +15,8 @@
 
 No application increment is currently reserved or authorized by this workspace-setup task. The geographic-resolution operation is a proposed next discussion, not an approved implementation.
 
+Discussion update — 2026-10-26: the workspace owner accepted returning only the existing `GeoResolution`, supplying applicable company definitions/assignments as a snapshot, and allowing evidence gathering through a replaceable dependency. See `core_order_intake_discussion.md`, "Geographic-resolution operation discussion". Remaining assumptions are being discussed; snapshot/provider contracts and product implementation are not authorized or complete. Application checkpoint and dashboard count are unchanged.
+
 | Owner | Scope | Application branch/base SHA | Workspace branch/base SHA | State / next action |
 | --- | --- | --- | --- | --- |
 | — | — | — | — | No active product increment. Publish a reservation before implementation; see team_workflow.md. |

@@ -160,6 +160,18 @@ The workspace owner requested equivalent assumption-checking and small-increment
 
 `team_workflow.md` and `team_handoff.md` define the shared synchronization, published task ownership and exact application checkpoints. Both repositories stay independent, with root planning authoritative. This setup authorizes no new product behavior, company capability or proposed geographic operation. Process instructions are not technical enforcement or proof of peer agreement. The existing accepted contracts and remaining external questions are unchanged.
 
+## Geographic-resolution operation discussion — 2026-10-26
+
+Source: the workspace owner answered yes to all three interface questions in the geographic-resolution discussion on 2026-10-26, then requested all remaining assumptions. These are accepted future design choices, not implementation authorization or verified company capabilities.
+
+1. The shared operation returns only the existing `GeoResolution`. Address edits and clarification remain with intake; this operation does not change the order snapshot.
+2. Applicable company area definitions and permitted assignments arrive as a supplied snapshot for this increment. This does not add a company-data lookup operation or establish the snapshot schema, authority, completeness, applicability, or freshness.
+3. The resolver may request additional geographic evidence through a replaceable dependency. The external evidence-provider interface remains a separate, narrow design; no provider, port name, model, framework, or agent count is selected.
+
+These choices refine the existing accepted joint reasoning direction. They do not supersede nonblocking geographic uncertainty/failure, preserved original/clarified address text and supplied map links, company authority over mappings, or the existing result/fingerprint semantics. No geographic operation, company snapshot record, provider interface, or reasoning execution has been implemented. Real LLM calls remain required when reasoning behavior is implemented/tested.
+
+The remaining discussion must settle material input, authority, uncertainty/failure, execution-limit, and verification choices before the contract is ready for implementation. Company evidence gaps remain under T002/T006; accepting an interface cannot answer them. No implementation scope beyond the three choices above has been accepted. The user has not authorized product implementation.
+
 ## Remaining open decisions
 
 Suggested fallback only: if submission and company lookup both remain unavailable after limited attempts, notify the merchant of the issue and send it to operations for follow-up. The user asked to retain this as a suggestion, not a finalized workflow requirement. Retry limits, follow-up ownership, and resumption behavior remain undecided.
