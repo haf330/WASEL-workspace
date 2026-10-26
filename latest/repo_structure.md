@@ -2,7 +2,7 @@
 
 ## Current workspace state — 2026-10-26
 
-`WASEL/` is an independent local Git repository. Implemented files now include `pyproject.toml`, `uv.lock`, `README.md`, `.gitignore`, `src/wasel_core/__init__.py`, `src/wasel_core/domain/{__init__,enums,models,geo,geographic_resolution,geographic_evidence,cases,accounts,validation,creation,lookup}.py`, `src/wasel_core/ports/{__init__,accounts,validation,creation,lookup,geographic_resolution,geographic_evidence}.py`, and `tests/unit/{test_order_draft,test_geo_resolution,test_order_case_file,test_account_context,test_company_validation,test_company_creation,test_company_lookup,test_geographic_resolution,test_geographic_evidence}.py`. `CanonicalOrderDraft`, the separate `GeoResolution` result contract, `OrderCaseFile`, its confirmation/submission records, the account-context, company-validation, company-creation and company-lookup records/ports, and their supporting enums are implemented. The local `.venv/` and generated caches are ignored. The target tree below still includes future components; it is not the current file inventory.
+`WASEL/` is an independent local Git repository. Implemented files now include `pyproject.toml`, `uv.lock`, `README.md`, `.gitignore`, `src/wasel_core/__init__.py`, `src/wasel_core/domain/{__init__,enums,models,geo,geographic_resolution,geographic_evidence,case_storage,cases,accounts,validation,creation,lookup}.py`, `src/wasel_core/ports/{__init__,accounts,validation,creation,lookup,geographic_resolution,geographic_evidence,case_storage}.py`, and `tests/unit/{test_order_draft,test_geo_resolution,test_order_case_file,test_account_context,test_company_validation,test_company_creation,test_company_lookup,test_geographic_resolution,test_geographic_evidence,test_case_storage}.py`. `CanonicalOrderDraft`, the separate `GeoResolution` result contract, `OrderCaseFile`, its confirmation/submission records, the account-context, company-validation, company-creation, company-lookup and complete-case storage records/ports, and their supporting enums are implemented. The local `.venv/` and generated caches are ignored. The target tree below still includes future components; it is not the current file inventory.
 
 The parent workspace is now the fresh private `haf330/WASEL-workspace` repository. It holds authoritative `AGENTS.md`, the three living design documents, company questions, decision/discussion notes and the new `team_workflow.md`/`team_handoff.md` in `latest/`, plus historical reference material in `archive/`. Planning documents and coding-agent instructions stay outside `WASEL/`; production code, tests, runtime configuration and product documentation belong inside that independent application checkout. The workspace ignores `WASEL/` and has no submodule/subtree or application history. The legacy parent's full Git metadata, local patches/refs and original hashes are preserved in ignored `archive/local-only/2026-10-26-workspace-setup/`, not published to the new remote.
 
@@ -16,9 +16,11 @@ The application serves one company per separately hosted deployment. Company ada
 
 Implemented model responsibilities include order price excluding delivery charge, parcel count, merchant-versus-staff entry provenance, geographic result validation, address-input fingerprints, case/confirmation/submission validation, business-content fingerprints, and frozen submitted core inputs. The geographic result uses one status covering locality plus branch/route assignment. Address reasoning, company mapping lookup/validation, receipt-time fee calculation, and company-specific phone formatting remain future work behind reusable workflow and deployment policy/integration boundaries; exact external contracts remain to verify.
 
-## Accepted next boundary — not implemented, 2026-10-26
+## Complete-case storage files — implemented 2026-10-26
 
-Complete-case storage is the next Stage 0 contract/test scope; implementation authorization is pending. Reuse `OrderCaseFile` and separate storage revisions; require an expected revision on replacement and expose only the latest snapshot. Exact files and database/ORM choices remain undecided. No `memory/` implementation or durable adapter exists. History, retention/deletion, conversations, audit and request journaling remain outside this increment. See the accepted choices and proposed operations in `core_order_intake_discussion.md`. Product README reviewed and unchanged: current behavior/setup is unchanged. Dashboard now tracks 10 of 47 items, separating the planned contract from unimplemented durable persistence.
+`domain/case_storage.py` adds `OrderCaseKey`, `StoredOrderCase`, `OrderCaseReplacement`, `OrderCaseLoadResult` and `OrderCaseWriteResult`. `enums.py` adds `OrderCaseLoadStatus`/`OrderCaseWriteStatus`; domain exports include them. `ports/case_storage.py` defines `OrderCaseStoragePort` with async create/load/replace and is exported by the ports package. `test_case_storage.py` adds 68 contract cases and an explicitly synthetic, non-durable double. Verification: 653 tests, Ruff checks and eleven README examples pass; dashboard 11 of 47.
+
+The complete case is reused without schema changes; revisions and exact-input write matching remain storage metadata. Merchant/draft scoping, latest-only access, explicit failures and uncertain acknowledgments are defined. Future adapters must enforce atomic revision comparison; tests establish no real database durability. No `memory/` implementation, database/ORM dependency, history, retention/deletion, conversation/audit store, request journal or recovery workflow is added. Product README documents the implemented boundary and synthetic example. T001, all geographic contracts and external company gaps remain unchanged.
 
 ## Geographic evidence files — implemented 2026-10-26
 
@@ -67,6 +69,7 @@ WASEL/
 │   │   │   ├── models.py          # Implemented complete order draft; no batch entity
 │   │   │   ├── geo.py             # Implemented GeoResolution contract and input fingerprint
 │   │   │   ├── geographic_resolution.py # Implemented request/company snapshot and result checks
+│   │   │   ├── case_storage.py    # Implemented latest-case/revision/result contracts only
 │   │   │   ├── cases.py           # Implemented case, confirmation, submission contracts
 │   │   │   ├── accounts.py        # Implemented account request/context/default/choice/result records
 │   │   │   ├── creation.py       # Implemented company-creation request/result and exact matching
@@ -82,6 +85,7 @@ WASEL/
 │   │   │   ├── creation.py        # Implemented single async company create_order operation
 │   │   │   ├── lookup.py          # Implemented single async lookup_order for one creation request
 │   │   │   ├── geographic_resolution.py # Implemented shared resolve_geography interface only
+│   │   │   ├── case_storage.py    # Implemented async create/load/replace interface only
 │   │   │   ├── logistics_port.py  # Proposed remaining operations: general search, custody, etc.
 │   │   │   ├── policy_port.py     # Abstract methods: validate_fields, get_sla_rules, get_zone_map
 │   │   │   ├── messaging_port.py  # Abstract methods: send_text, send_confirmation_card, ask_question

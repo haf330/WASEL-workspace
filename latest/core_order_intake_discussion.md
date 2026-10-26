@@ -1,6 +1,6 @@
 # Core order intake discussion — 2026-10-23
 
-This records agreed intended behavior and the resulting Stage 0 contracts. CanonicalOrderDraft, GeoResolution, and OrderCaseFile (with OrderConfirmation, OrderSubmission, and SubmissionStatus) are implemented. The user explicitly authorized the revised case contract after this review. Account-context, company-validation, company-creation, company-lookup and geographic-operation input/interface contracts are also implemented. Workflows and integrations remain unimplemented; company capabilities remain unverified under questions_for_talabetak.md.
+This records agreed intended behavior and the resulting Stage 0 contracts. CanonicalOrderDraft, GeoResolution, and OrderCaseFile (with OrderConfirmation, OrderSubmission, and SubmissionStatus) are implemented. The user explicitly authorized the revised case contract after this review. Account-context, company-validation, company-creation, company-lookup and geographic-operation input/interface and complete-case storage contracts are also implemented. Workflows and integrations remain unimplemented; company capabilities remain unverified under questions_for_talabetak.md.
 
 ## Design direction
 
@@ -230,7 +230,7 @@ Implemented the settled Stage 0 records/interface in `domain/geographic_evidence
 
 ## Complete-case storage discussion — accepted scope, 2026-10-26
 
-Source: the owner replied "ok" to the three numbered scope questions in the next-Stage-0 discussion. The proposal explicitly separated design acceptance from implementation authorization. No product implementation is authorized or reserved yet.
+Source: the owner replied "ok" to the three numbered scope questions in the next-Stage-0 discussion. The proposal explicitly separated design acceptance from implementation authorization. At that point no product implementation was authorized or reserved.
 
 Subsequent authorization — 2026-10-26: the owner explicitly said "implement" after the scope was recorded. This authorizes the contract/test increment above, not a durable adapter, history or recovery execution. The task reservation records the base commits before product edits.
 
@@ -245,6 +245,14 @@ Proposed operations: create a validated existing `OrderCaseFile` only if its dra
 Storage preserves snapshots and checks supplied identity, merchant scope and revisions. Trusted workflows establish authorization, business transitions and save timing. The company remains authoritative for official creation. Completion criteria: explicit interface/results; labelled test-double checks for duplicates, merchant isolation and revision conflicts; exact serialization of prices/times/fingerprints/submitted inputs; website cases without invented WASEL history; nonblocking absent/uncertain geography. Contract tests prove no real database atomicity or durability. Review/update the living documents, README and dashboard when implementation is authorized.
 
 Excluded: incomplete intake (T001), conversations, audit/history storage, retention/deletion, database/ORM selection, company calls, retries and recovery execution. A latest case does not preserve the full original `CompanyOrderCreationRequest`, exact translated parameters or dispatch evidence. Later request journaling is needed before claiming safe restart recovery. Durable storage and retention remain future design work. No LLM behavior is proposed here; later reasoning still needs real LLM tests. All geographic decisions and open numeric budgets/propagation remain unchanged.
+
+## Implemented increment — complete-case storage contract, 2026-10-26
+
+Explicit authorization: "implement", after all three scope choices were accepted. Published ownership reservation `ac5800a` before product edits, using application `8c639f4` and workspace `8711fb8` as bases. Added five frozen records and two enums, exports, and `OrderCaseStoragePort` with async create/load/replace. Reused existing `OrderCaseFile` and dependencies unchanged. Exact-input write fingerprints include operation, case and expected revision; matching verifies allowed outcomes and successful saved content/revision. Read results match supplied merchant/draft scope. Revision integers begin at one and advance by one on replacement; a future adapter must make comparison/replacement atomic.
+
+Results distinguish found/saved from scoped absence, duplicate create, revision conflict, temporary unavailability, invalid stored data and unknown write commitment. Only success exposes a stored case/revision. Safe reason fields cannot prove text safety; unknown commitment authorizes no blind retry. Interface obligations preserve merchant isolation, latest-only access, validated exact records and nonblocking geography; workflow authorization/transitions and durable execution remain excluded. The numeric revision and result/type names are routine representations of the accepted contract, not company rules.
+
+Verification: 653 tests (68 new), Ruff lint/formatting and eleven README examples pass. Synthetic test double demonstrates duplicate/stale-write rejection, scoped reads/replacements, unchanged foreign records, invalid stored data and lost acknowledgments without claiming durability or recovery. Serialization preserves exact prices, confirmation/submission records and timestamps; website cases need no fabricated WASEL history. No LLM-powered behavior executes, so no LLM call is required. Updated all living documents, README and dashboard source/export; 11 of 47 items complete, keeping durable persistence white. T001, retention/deletion, history, exact request/dispatch journaling, real company evidence, geographic reasoning/providers/retries and numeric geographic budgets remain open. Historical system map remains pinned to `51a9afb`.
 
 ## Remaining open decisions
 
