@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 0 completion checkpoint 3 — 2026-10-26
+
+The modular synthetic company now executes account lookup, validation, creation and original-submission lookup through existing ports, both directly and over loopback HTTP. Its separate SQLite file persists fake orders/permission overrides/forward-clock offset across restart. Startup fixture snapshots are strict; scenario data selects normal/partial/error/unavailable/refused/lost-reply/delayed/unprotected outcomes. Creation rechecks current synthetic access. Protected repeated requests preserve a number; changed inputs under one reference are refused. Multiple/hidden/empty matches remain inconclusive. Recorded final fake noncreation is explicitly synthetic evidence. Reset changes the order-number namespace and cannot reset the WASEL application file.
+
+`sim-init`, `sim-scenarios`, `sim-serve`, `sim-advance`, `sim-permissions` and `sim-reset` module commands now exist. Transport contains no company rules. The HTTP client validates results against requests, disallows redirects/proxies/non-loopback origins, bounds account/validation retries and never hides creation or lookup retries. No real connector, menu, intake, pickup, exception handling, LLM reasoning or recovery executor is added. Retention/T001 remain open; real-data saving stays disabled.
+
+Verification: 708 tests and Ruff checks pass, including actual loopback HTTP calls, a connection dropped after creation commit, current-permission changes, concurrent protected creation, persistence/reset, malformed result matching, bounded reads, no hidden write/lookup retries and SQLite/journal/case composition. Local HTTP tests required sandbox escalation and passed with loopback socket access. CI and final package/documentation checks remain next. Dashboard 23 of 55; source/export and JavaScript are checked structurally without visual browser QA.
+
+
 ## Stage 0 completion checkpoint 2 — 2026-10-26
 
 SQLite persistence now implements the existing complete-case contract with scoped latest reads, atomic revision replacement, safe failures, corruption checks and no hidden write retries. Related case/journal/attempt and metadata-audit writes commit together. Operation memory persists exact synthetic messages/reply/file references, one active actor/channel operation, separate merchant contexts, duplicate-ID tombstones, closure and scoped message deletion. Original request/translated-parameter journals are immutable; attempt events remain separate. These records do not prove dispatch or implement recovery.

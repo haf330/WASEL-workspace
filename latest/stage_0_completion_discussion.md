@@ -203,3 +203,7 @@ Missing domain/port contracts and strict TOML startup settings implemented; synt
 ## Implemented checkpoint 2 — 2026-10-26
 
 Synthetic durable SQLite case/operation/audit/journal persistence, migrations and admin commands implemented. 682 tests and Ruff checks pass; dashboard 22/55. No actual dispatch/recovery, company simulation or live integration executes yet.
+
+## Implemented checkpoint 3 — 2026-10-26
+
+Modular synthetic company, local HTTP/client, chosen failures, permissions/clock controls and isolated reset implemented. 708 tests and Ruff checks pass; dashboard 23/55. No real integration or Stage 1–4 executor; CI/final package verification next.

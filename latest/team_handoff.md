@@ -3,17 +3,19 @@
 ## Current shared application checkpoint — 2026-10-26
 
 - Application repository: `haf330/WASEL`, shared branch `main`.
-- Reviewed application commit: `12c637833205f46b08b31a3154861a4f671d07a7` — add durable synthetic SQLite memory and journals.
+- Reviewed application commit: `fddda60492aa263a651b36f39b5e82aff1a45e8d` — add synthetic company simulator and loopback HTTP/client.
 - Workspace repository: `haf330/WASEL-workspace`, shared branch `main`. Read its actual checkout SHA with `git rev-parse HEAD`; this file does not contain its own commit's future SHA.
 - Implemented: complete order, geographic result, case/confirmation/submission, account-context, company-validation, creation, specific-creation lookup and geographic resolution request/company-snapshot records/interfaces and geographic evidence request/findings/results/provider interface and complete-case storage records/results/interface plus deterministic checks. See the three living documents and code for exact scope.
-- Latest application verification: 682 tests, Ruff lint/formatting and eleven README Python examples pass. Actual SQLite tests cover persistence, concurrency, migrations and failure outcomes. Synthetic data only; no real company/LLM behavior.
-- Dashboard: 22 of 55 whole-project items complete. Source/export, JavaScript syntax, inventory and graph references checked structurally; no new visual browser QA claimed. Real workflows/integrations stay incomplete.
+- Latest application verification: 708 tests and Ruff checks pass, including actual loopback HTTP, SQLite restart/concurrency/failure tests and existing contracts. Synthetic data only; no real company/LLM behavior.
+- Dashboard: 23 of 55 whole-project items complete. Source/export and JavaScript checked structurally; no visual browser QA claimed. Real workflows/integrations stay incomplete.
 - No live company adapter, authentication enforcement, intake, geographic reasoning, actual company lookup, retries, agent tools or recovery workflow exists. Synthetic SQLite memory now executes.
 - T001 and external company questions remain open. Geographic compatibility, current company authorization, correlation, definitive noncreation evidence, idempotency and safe retries are not established by records or tests.
 
 Stage 0 completion checkpoint 1 — 2026-10-26: application `40cb311` adds complete transient batch/single inputs, delivery-problem snapshots, status/custody and messaging/delivery contracts, operation-memory/journal records and strict TOML settings. 670 tests and Ruff pass. No durable SQLite or simulator execution yet. The completion reservation remains active for those increments and CI. All 100 answers are in `stage_0_completion_discussion.md`; 21–30 were confirmed by answer 100. Dashboard source/export checked structurally at 18/52; no new browser QA is claimed.
 
 Stage 0 completion checkpoint 2 — 2026-10-26: application `12c637833205f46b08b31a3154861a4f671d07a7` implements synthetic SQLite case/operation/audit/journal memory and explicit configuration/setup/upgrade/delete/inspect commands. 682 tests pass. Simulator/HTTP and CI remain in progress under the published completion reservation. T001 and real retention periods remain open.
+
+Stage 0 completion checkpoint 3 — 2026-10-26: application `fddda60492aa263a651b36f39b5e82aff1a45e8d` implements modular persistent fake company operations, loopback HTTP/client, chosen faults, current synthetic permissions, forward clock and isolated reset with a fresh namespace. 708 tests pass, including actual connection loss after commit. CI/package/final documentation checks remain in progress under the completion reservation.
 
 ## Active product increments
 
