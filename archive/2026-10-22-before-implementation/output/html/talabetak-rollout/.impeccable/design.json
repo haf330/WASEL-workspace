@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T06:18:33.728046+00:00",
+  "title": "Design System: Talabetak \u00d7 WASEL phased rollout",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Talabetak Red",
+        "tonalRamp": [
+          "oklch(15% 0.2379 29.91)",
+          "oklch(26% 0.2379 29.91)",
+          "oklch(38% 0.2379 29.91)",
+          "oklch(49% 0.2379 29.91)",
+          "oklch(61% 0.2379 29.91)",
+          "oklch(72% 0.2379 29.91)",
+          "oklch(84% 0.2379 29.91)",
+          "oklch(95% 0.2379 29.91)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "WASEL Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0831 183.56)",
+          "oklch(26% 0.0831 183.56)",
+          "oklch(38% 0.0831 183.56)",
+          "oklch(49% 0.0831 183.56)",
+          "oklch(61% 0.0831 183.56)",
+          "oklch(72% 0.0831 183.56)",
+          "oklch(84% 0.0831 183.56)",
+          "oklch(95% 0.0831 183.56)"
+        ]
+      },
+      "deep": {
+        "role": "secondary",
+        "displayName": "Deep WASEL Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0652 185.70)",
+          "oklch(26% 0.0652 185.70)",
+          "oklch(38% 0.0652 185.70)",
+          "oklch(49% 0.0652 185.70)",
+          "oklch(61% 0.0652 185.70)",
+          "oklch(72% 0.0652 185.70)",
+          "oklch(84% 0.0652 185.70)",
+          "oklch(95% 0.0652 185.70)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint Field",
+        "tonalRamp": [
+          "oklch(15% 0.0133 179.47)",
+          "oklch(26% 0.0133 179.47)",
+          "oklch(38% 0.0133 179.47)",
+          "oklch(49% 0.0133 179.47)",
+          "oklch(61% 0.0133 179.47)",
+          "oklch(72% 0.0133 179.47)",
+          "oklch(84% 0.0133 179.47)",
+          "oklch(95% 0.0133 179.47)"
+        ]
+      },
+      "teal-line": {
+        "role": "secondary",
+        "displayName": "Connection Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0630 184.90)",
+          "oklch(26% 0.0630 184.90)",
+          "oklch(38% 0.0630 184.90)",
+          "oklch(49% 0.0630 184.90)",
+          "oklch(61% 0.0630 184.90)",
+          "oklch(72% 0.0630 184.90)",
+          "oklch(84% 0.0630 184.90)",
+          "oklch(95% 0.0630 184.90)"
+        ]
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "phase-flow",
+        "value": "phase-flow 2s linear infinite",
+        "purpose": "Dashed Phase 1 connectors; disabled in All Workflow Steps, reduced motion and print."
+      },
+      {
+        "name": "phase-emphasis",
+        "value": ".35s ease-out",
+        "purpose": "Opacity and surface changes for phase previews."
+      },
+      {
+        "name": "target-hover",
+        "value": ".2s ease-out",
+        "purpose": "Operation hover background."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1450px"
+      },
+      {
+        "name": "compact",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "850px"
+      },
+      {
+        "name": "phone",
+        "value": "580px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary editor action",
+      "kind": "button",
+      "refersTo": "editor-primary",
+      "description": "Primary save action in the inherited editor.",
+      "html": "<button class=\"ds-primary\">Save changes</button>",
+      "css": ".ds-primary{font-family:Arial,Helvetica,sans-serif;background:var(--teal,#00695f);color:white;border:1px solid var(--teal,#00695f);border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer}.ds-primary:hover{border-color:var(--teal,#00695f)}.ds-primary:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:5px}.ds-primary:disabled{opacity:.4;cursor:default}"
+    },
+    {
+      "name": "Secondary editor action",
+      "kind": "button",
+      "description": "Compact outlined editor action.",
+      "html": "<button class=\"ds-secondary\">Edit</button>",
+      "css": ".ds-secondary{font-family:Arial,Helvetica,sans-serif;background:white;color:var(--ink,#1f1f1f);border:1px solid var(--line,#d7d7d7);border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer}.ds-secondary:hover{color:var(--teal,#00695f);border-color:var(--teal,#00695f)}.ds-secondary:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:5px}"
+    },
+    {
+      "name": "Editor field",
+      "kind": "input",
+      "description": "Labeled content field in the inherited modal.",
+      "html": "<label class=\"ds-field\"><span>Title</span><input value=\"Order intake\"></label>",
+      "css": ".ds-field{font-family:Arial,Helvetica,sans-serif;display:block;color:var(--ink,#1f1f1f)}.ds-field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.ds-field input{font:inherit;font-size:15px;line-height:1.5;border:1px solid #bdbdbd;border-radius:6px;background:white;color:var(--ink,#1f1f1f);padding:9px 10px;max-width:100%}.ds-field input:focus{outline:2px solid var(--teal,#00695f);outline-offset:2px}@media(max-width:580px){.ds-field input{font-size:16px}}"
+    },
+    {
+      "name": "Rollout phase tabs",
+      "kind": "nav",
+      "refersTo": "phase-tab-selected",
+      "description": "Cumulative rollout mode navigation.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Rollout phase\"><button role=\"tab\" aria-selected=\"true\">Phase 1 \u00b7 Core Agentic Brain (MVP)</button><button role=\"tab\" aria-selected=\"false\">Phase 2 \u00b7 Full Operational Extension</button><button role=\"tab\" aria-selected=\"false\">All Workflow Steps</button></div>",
+      "css": ".ds-tabs{font-family:Arial,Helvetica,sans-serif;display:flex;border:1px solid var(--line,#d7d7d7);background:var(--wash,#f5f5f5)}.ds-tabs button{flex:1;padding:14px 18px;min-height:62px;border:0;border-right:1px solid var(--line,#d7d7d7);font:inherit;font-size:13px;font-weight:700;color:var(--muted,#575757);background:transparent;cursor:pointer;position:relative}.ds-tabs button[aria-selected=true]{background:var(--mint,#e8f4f1);color:var(--deep,#004b45)}.ds-tabs button:hover{background:var(--mint,#e8f4f1);color:var(--deep,#004b45)}.ds-tabs button:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:-4px}.ds-tabs button[aria-selected=true]::after{content:\"\";position:absolute;left:18px;right:18px;bottom:-1px;height:3px;background:var(--teal,#00695f)}"
+    },
+    {
+      "name": "Phase badge",
+      "kind": "chip",
+      "refersTo": "phase-badge",
+      "description": "Text reinforces rollout phase.",
+      "html": "<span class=\"ds-badge\">Phase 1 \u00b7 Core Agentic</span>",
+      "css": ".ds-badge{font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:4px 7px;border:1px solid var(--teal-line,#609b93);border-radius:5px;background:var(--mint,#e8f4f1);color:var(--deep,#004b45);font-size:10px;font-weight:700;line-height:1.4}"
+    },
+    {
+      "name": "Architecture channel",
+      "kind": "card",
+      "description": "Input channel connected to the one core.",
+      "html": "<div class=\"ds-channel\"><strong>Official CS WhatsApp</strong><p>Text, Lebanese voice notes &amp; waybill photos</p></div>",
+      "css": ".ds-channel{font-family:Arial,Helvetica,sans-serif;padding:15px;border:1px solid var(--teal-line,#609b93);border-radius:8px;background:white}.ds-channel strong{font-size:14px;line-height:1.4;color:var(--ink,#1f1f1f)}.ds-channel p{font-size:12px;line-height:1.5;color:var(--muted,#575757);margin:7px 0 0}"
+    },
+    {
+      "name": "Operation target",
+      "kind": "button",
+      "refersTo": "operation-target",
+      "description": "Opens an existing scope or workflow step.",
+      "html": "<button class=\"ds-target\"><span>01</span>WhatsApp Order Intake<i aria-hidden=\"true\"></i></button>",
+      "css": ".ds-target{font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;gap:9px;width:100%;min-height:45px;padding:11px 13px;border:0;border-bottom:1px solid var(--line,#d7d7d7);background:white;color:var(--deep,#004b45);font-size:12px;font-weight:700;line-height:1.4;text-align:left;cursor:pointer;transition:background .2s ease-out}.ds-target span{color:var(--red,#f62817);font-size:11px}.ds-target i{margin-left:auto;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}.ds-target:hover{background:var(--mint,#e8f4f1)}.ds-target:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:-4px}@media(prefers-reduced-motion:reduce){.ds-target{transition:none}}"
+    },
+    {
+      "name": "Animation playback control",
+      "kind": "button",
+      "description": "Teal autoplay control with visible keyboard focus and a paused waiting state represented by its label.",
+      "html": "<button class=\"ds-animation-play\" type=\"button\">Auto-Play</button>",
+      "css": ".ds-animation-play{font:13px Arial,Helvetica,sans-serif;min-width:118px;min-height:38px;padding:8px 12px;background:var(--teal,#00695f);color:var(--white,#fff);border:1px solid var(--teal,#00695f);border-radius:6px;cursor:pointer}.ds-animation-play:hover{border-color:var(--teal,#00695f)}.ds-animation-play:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:3px}.ds-animation-play:disabled{opacity:.4;cursor:default}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One core, widening operational reach",
+    "overview": "This exported-file proposal extends the original Talabetak identity with a WASEL coordination layer. Talabetak red and neutral workflow surfaces retain the company sequence. Teal and mint identify the one continuing WASEL core, its scopes and its connections. Arial stays the shared type family.\n\nThe dashboard adds a cumulative rollout lens to the editable vertical workflow. Phase 1 establishes digital coordination; Phase 2 extends the same core into operational handoffs. Its user-supplied topology describes a proposed architecture. Phase labels do not imply production integration or company approval.",
+    "keyCharacteristics": [
+      "Original Talabetak logo, red/gray identity and Arial.",
+      "One mint WASEL core linked to input channels and operational targets.",
+      "Cumulative phase selection with visible text and solid/dashed distinctions.",
+      "Flat, thin-bordered surfaces and compact rounded corners.",
+      "Inspectable scopes, complete workflow visibility and offline editing/export."
+    ],
+    "rules": [
+      {
+        "name": "The Identity Separation Rule",
+        "body": "Red identifies the company sequence. Teal and mint identify WASEL activity, connections and selected controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Template Type Rule",
+        "body": "Preserve Arial and its weight hierarchy across the inherited workflow and rollout extension.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cumulative Phase Rule",
+        "body": "Phase 2 retains Phase 1 as its foundation. Phase selection changes emphasis; all company workflow steps remain visible.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do preserve the original logo, palette variables and Arial family.",
+      "Do repeat phase and discussion status in visible text beside visual treatments.",
+      "Do keep operation targets usable with keyboard focus and retain scope return behavior.",
+      "Do recompute connector geometry after resize, content changes and printing.",
+      "Do retain editor rerender and offline export behavior when extending this artifact."
+    ],
+    "donts": [
+      "Don't imply that the proposed architecture is a live production integration.",
+      "Don't hide company workflow steps to explain a rollout phase.",
+      "Don't invent missing optional scopes or replace the authoritative model.",
+      "Don't turn this user-supplied dashboard topology into a global rule for unrelated pages."
+    ]
+  }
+}

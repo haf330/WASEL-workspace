@@ -1,0 +1,93 @@
+# Questions for Talabetak
+
+Record answers with their source and date. Open questions are not confirmed company requirements.
+
+## T001 — Incomplete order information
+
+Status: Open. Raised during order-model discussion on 2026-10-22 (question 7).
+
+May WASEL retain incomplete order information while it asks the merchant or staff for missing details? If so, should it remain only in WASEL until complete, or does Talabetak support an incomplete order record through its API? Which fields are required at each point, and when does Talabetak consider the order officially created?
+
+Decision pending: Whether incomplete orders may exist as drafts, where they are stored, and when they can be submitted. No answer has been assumed.
+
+## T002 — Exact order contract and input rules
+
+Status: Open. Customer and phone decisions are tentative pending this answer.
+
+The user reports that Talabetak enforces order-entry checks through its website. WASEL must apply the applicable rules to WhatsApp intake too. Please provide the complete current create/update validation rules, including conditional requirements, limits, allowed values, and representative failing examples. Which checks run only in the website, and which are enforced by the backend/API? Is there a validation-only endpoint that checks an order without creating it? How are rule changes communicated? Include checks dependent on account permissions, merchant settings, or current company data. This requirement is agreed; the exact rules and mechanisms remain unverified.
+
+Validation-contract investigation — 2026-10-23 (external capability open; WASEL records/interface implemented with synthetic tests only): If a validation-only operation exists, confirm that it does not create or reserve an order. Does it report all detected problems, distinguish blocking errors from warnings, identify affected fields, and identify checks that could not run? Provide stable problem/check identifiers, safe explanations, and examples of partial results. How does a response establish which applicable checks completed? Distinguish invalid order details from denied current authorization, temporary unavailability, and malformed/incomplete company data. No response format or capability is assumed.
+
+Entry-path clarification — 2026-10-23: the user states that company website entry already covers company checks; WASEL should add its own checks/geographic reasoning without repeating company validation on that path. Confirm where those checks run in the website/backend and how the trusted backend hands the checked order to WASEL. If WASEL processing changes a company-checked value, how does the company enforce applicable rules on the updated value before creation? WhatsApp still needs company checks through the integration. This is agreed WASEL behavior, not verified validation parity or an implemented website connection.
+
+Can company validation run before geographic processing, or with an absent, unresolved, or failed geographic result? Which checks depend on derived routing, and can the remaining checks still run? If no validation-only operation exists, which authoritative shared rules may be applied locally, and how can company-owned merchant-specific checks be performed before creation? Provide validation request limits, timeout/retry guidance, and any validity period or rule version returned with results. Account-lookup retry decisions do not establish validation retry behavior. WASEL now implements the agreed records/interface: required unavailable company checks block the future WhatsApp flow; reliable partial findings remain available. Website entry keeps company checks company-owned and adds WASEL checks. No live capability, rule parity, retry limits, or timing is verified by that implementation.
+
+Please provide the order-create API schema, representative request/response examples, validation errors, and required versus optional fields. Specify merchant and staff authentication, how staff associate an order with a merchant, identifier types, and the official order-number field and whether business names exist. WASEL will use the company order number as its operational reference after creation.
+
+For customer data, confirm name constraints, primary and alternative phone support, accepted Lebanese/international formats, country-code conventions, and whether addresses are a free-text field. Confirm whether derived locality, zone, branch, or route is required by the API at creation. WASEL's intended behavior is to accept unresolved geography and flag it for operations during route splitting; identify any API constraint that prevents this.
+
+WASEL will support one order containing multiple physical parcels (for example, parcel_count=2). Confirm how your API represents this, and its support for weight, fragile handling, delivery preferences, and parcel descriptions.
+
+Website intake must receive WASEL geographic reasoning too. Can the website's backend call WASEL before creating the order and then save the returned routing/review information through the existing create operation? Who owns final creation, and what trusted merchant/staff identity and confirmation evidence can that connection supply? If only after-creation events are supported, identify the event and supported geographic update mechanism (also T003/T006). Explain how company order references and WASEL evaluation references can be linked without duplicate creation. No pre-create hook, event, or update capability is assumed.
+
+## T003 — Changes after an order is created
+
+Status: Open. Raised from question 80.
+
+After Talabetak returns an official order ID, can WASEL update that existing order through an API? Provide editable fields and allowed lifecycle statuses, especially customer phone, address, collection amount/currency, and parcel details. Who can authorize changes: merchant, data-entry staff, or another role?
+
+When does an edit require approval or a cancellation and replacement order? Does the order retain its ID? How should WASEL detect concurrent changes, report rejected updates, and notify operations if routing or printed information has already changed? Provide supported endpoints and example responses.
+
+Purpose: distinguish correction of information before submission from amendment of an existing operational order, without accidentally creating duplicates or silently changing information already used for delivery.
+
+## T004 — Order price and receipt delivery charge
+
+Status: Product behavior clarified by the user; integration details open.
+
+The merchant enters the order price excluding delivery charge. Delivery charge is added automatically when printing the receipt. Provide the API fields representing order price, delivery charge, and final receipt collection total. Confirm which system calculates the charge and prints the receipt, how the rate is supplied, and whether it varies by route, merchant, or other policy. Define currencies, conversion if needed, rounding, zero-price behavior, maximum amounts, and supported precision. Explain how reprinting avoids adding the charge a second time. WASEL must preserve the entered price separately and must not add the fee twice.
+
+## T005 — Entry-based confirmation permissions
+
+Status: Product authority clarified by the user; external permission contract open.
+
+Data-entry staff confirm staff-entered orders under their own credentials. Only the owning merchant confirms merchant-entered orders. Provide the account roles, API permissions, merchant association, and audit fields needed to enforce and record these rules. This does not require staff to use merchant credentials. Post-submission editing authority is a separate question under T003.
+
+How can the integration retrieve the current merchant profile, account status, permitted merchant associations, and merchant-specific order defaults? Can a recognized WhatsApp number be associated with multiple merchants? WASEL's accepted design supports selecting among authorized merchants where applicable and uses the selected merchant's defaults for staff entry. What mechanisms communicate profile/access changes, and which account/access checks are enforced when creating an order? No local profile-cache policy is assumed.
+
+Account-context contract investigation — 2026-10-23 (open): What trusted WhatsApp sender or authenticated portal/staff reference can identify the acting account without exposing credentials to WASEL domain records or model context? Provide example lookup responses for an unrecognized sender, a recognized account with no permitted merchant, denied or disabled access, expired authentication, temporary service failure, and an invalid/incomplete response. WASEL must distinguish an unrecognized sender from an inability to check identity; no agent response is sent to an unrecognized WhatsApp number.
+
+Can the integration obtain authorized merchant identifiers and display labels before fetching the selected merchant's context? Which selected-merchant defaults are available for currency, national-phone interpretation, and delivery country? Distinguish a setting that is absent from one that could not be retrieved or is invalid. The WASEL account-context records and result distinctions are implemented as a reusable contract; their availability in Talabetak is not established. Confirm how current authorization is enforced at the company action after context has been reused during entry.
+
+Website/WhatsApp clarification — 2026-10-23: the intended website integration supplies actor identity and selected merchant already verified by the company backend, without a second WASEL login or merchant-selection step. What authenticated backend handoff supplies these facts and distinguishes merchant entry from staff entry? How does company-owned login/session renewal affect calls to WASEL? For WhatsApp staff entry, can the integration list authorized merchants and check a merchant identifier supplied by staff? Show the current website selection flow, labels, identifier format, and handling of identical merchant names so the WhatsApp choice can be designed from actual examples. Do not assume these mechanisms exist.
+
+The user approved initial WASEL deployment fallbacks of USD, Lebanese national-phone region (`LB`), and Lebanon delivery country (`LB`) when merchant settings are absent. These are deployment choices, not verified Talabetak profile defaults. Confirm whether merchant settings can override each value and how absent, invalid, and unavailable settings are represented.
+
+Account-context contract status: implemented records and a single async integration interface, tested with synthetic accounts only. Final accepted behavior includes automatic selection of exactly one authorized WhatsApp merchant, explicit identifier checks, and the four distinct failure results described above. The adapter will own brief, bounded retries of temporary account-lookup failures. Provide request limits, timeout guidance, retryable errors, and any required wait information so attempt limits/timing can be chosen from company constraints. No live lookup or retry execution is implemented.
+
+## T006 — Geographic mappings and operations review
+
+Status: Open. Raised during GeoResolution discussion on 2026-10-22. No mapping rules or API capabilities are assumed.
+
+Please provide the authoritative locality, zone, branch, and route data, including stable identifiers, aliases, coverage boundaries, overlapping mappings, and how updates are distributed. Which assignments depend on destination alone, and which also depend on merchant, origin branch, service, or dispatch date? Are routes fixed classifications or assignments made during route splitting?
+
+How should unresolved routing reach operations during route splitting? Provide supported API fields or workflow mechanisms for review reasons, partial assignments, and later corrections. Distinguish an unknown destination from a known destination outside coverage and a temporary lookup failure. T002 separately asks whether orders can be created without resolved geography; T003 covers later amendments.
+
+Does the API preserve original and clarified address text and supplied map links separately? If it accepts only one address field, which representation should WASEL send, and what related information can remain in WASEL? These are integration questions, not permission to discard the original input.
+
+## T007 — Submission outcomes and safe retries
+
+Status: Open. Raised during OrderCaseFile contract discussion on 2026-10-23.
+
+Does order creation support a stable client reference or idempotency key (a key that prevents repeat requests from creating duplicate orders)? What are its scope, lifetime, and rules when the request content changes? Can WASEL look up the result by that reference after a timeout? Which responses prove rejection without creation, which confirm creation, and which require reconciliation? Provide examples and identify the official order-number field, including whether a separate API record ID is required. No duplicate-prevention or lookup capability is assumed.
+
+Accepted WASEL requirement: query company records after an uncertain creation outcome to establish whether that specific order was created, then report the result. What supported lookup identifies the order when WASEL never received its official number? Is a negative lookup definitive, or can a newly created order appear later? Explain how repeated legitimate orders with identical customer/details are distinguished. This requirement does not assume direct database access; provide the supported integration mechanism. WASEL will retry unchanged approved orders automatically only through a verified safe mechanism and will return explicit input rejections to the correction/confirmation flow.
+
+Creation-contract investigation — 2026-10-24 (WASEL records/interface implemented; external capabilities open): Provide authoritative create responses for acceptance with official order number, definitive input rejection with stable codes/messages/affected fields, denied current authorization, definite technical failure without creation, and uncertain creation outcome. Which responses prove no order was created? Can input rejection and denied access be distinguished reliably? Explain how unusable or incomplete success responses are reconciled without creating again. The implemented contract preserves an unclassified definitive refusal rather than inventing input errors or denied access; no such company response format is assumed.
+
+WASEL's later workflow will control creation retries and call a separate lookup operation/tool. The creation adapter will not hide repeat create calls or reconciliation. Confirm how exact translated parameters and the submission reference can be preserved across attempts while authentication remains company-owned. Provide retry constraints and identify any transport/client defaults that repeat writes. Clarify whether a safe retry is possible after a definitive technical noncreation result, and after conclusive reconciliation. No timing, attempt limit, lookup completeness, or idempotency guarantee is established by WASEL's contract tests.
+
+Lookup-contract investigation — 2026-10-24 (WASEL records/interface implemented; external capabilities still open): What authoritative evidence links the returned official company number to one specific WASEL submission request, including when the create call returned no result? Similar customer/address/price details alone cannot distinguish repeated legitimate orders. Provide supported request/response examples, lookup authorization requirements, and official-number mapping. No lookup, correlation or permission mechanism is assumed.
+
+What company evidence definitively establishes noncreation? An empty search alone is insufficient: explain completeness, visibility delays and whether the original dispatched request can still complete later. Identify finality guarantees and which response establishes them. WASEL's not_created result requires a safe explanation of that evidence; otherwise the result stays inconclusive. The contract does not itself verify these guarantees or authorize retry.
+
+Provide examples distinguishing inconclusive evidence from denied lookup access, temporary lookup unavailability and malformed/incomplete company data. WASEL's later workflow owns repeated lookup attempts and waits; adapters may perform calls needed for one lookup without hiding repeated-lookup retry/polling or any create call. Supply lookup request limits, timeout/wait guidance and client retry defaults. Actual request retention, interrupted-submission recovery, attempt limits, timing and fallback remain unimplemented/open. These WASEL choices do not establish Talabetak capability.

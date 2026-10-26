@@ -1,0 +1,15 @@
+{
+  "sourceSHA256": "ca3eb84c15327b6f51704a2a1c91b75de6003d096ee860f16c2869ece4e0971b",
+  "unchanged": [
+    "model",
+    "data",
+    "editor",
+    "editorStyle",
+    "base64 logo"
+  ],
+  "additive": [
+    "app",
+    "style"
+  ],
+  "notesPreserved": 13
+}

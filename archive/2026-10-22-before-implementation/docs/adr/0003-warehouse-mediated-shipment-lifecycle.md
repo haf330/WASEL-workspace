@@ -1,0 +1,3 @@
+# Follow both transport legs through the company warehouse
+
+The project owner confirmed a courier-style operation where drivers collect orders from senders into the company's warehouse and delivery drivers take several orders to recipients. We will retain one shipment identity across collection, warehouse receipt/preparation/release and final delivery, with route-wide coordination and basic physical accountability as core scope. A direct sender-to-recipient model or an outbound-only desk would omit required operational work; individual-parcel scanning and advanced warehouse optimization remain optional.

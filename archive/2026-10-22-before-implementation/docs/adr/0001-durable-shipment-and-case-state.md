@@ -1,0 +1,3 @@
+# Keep shipment and case authority outside model conversations
+
+Shipment work pauses for replies, deadlines and escalated human decisions, and can span multiple model invocations. The controller and validated commands maintain durable shipment state, operations cases and event history; model memory assists reasoning while assignment changes and verified milestones require their policy and evidence checks. This carries forward the durable-state boundary while separating a shipment's continuing lifecycle from its individual exceptions. Updated 2 October 2026 for [the autonomous one-agent design](0005-one-operations-agent-memory-and-autonomous-actions.md).

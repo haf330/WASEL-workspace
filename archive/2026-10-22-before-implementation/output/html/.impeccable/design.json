@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-12T08:21:35.484469+00:00",
+  "title": "Design System: Talabetak \u00d7 Wasel explainer",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "displayName": "Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.00984 87.47)",
+          "oklch(26.43% 0.00984 87.47)",
+          "oklch(37.86% 0.00984 87.47)",
+          "oklch(49.29% 0.00984 87.47)",
+          "oklch(60.71% 0.00984 87.47)",
+          "oklch(72.14% 0.00984 87.47)",
+          "oklch(83.57% 0.00984 87.47)",
+          "oklch(95.00% 0.00984 87.47)"
+        ]
+      },
+      "surface": {
+        "displayName": "Surface",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.00571 84.57)",
+          "oklch(26.43% 0.00571 84.57)",
+          "oklch(37.86% 0.00571 84.57)",
+          "oklch(49.29% 0.00571 84.57)",
+          "oklch(60.71% 0.00571 84.57)",
+          "oklch(72.14% 0.00571 84.57)",
+          "oklch(83.57% 0.00571 84.57)",
+          "oklch(95.00% 0.00571 84.57)"
+        ]
+      },
+      "ink": {
+        "displayName": "Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.01710 244.85)",
+          "oklch(26.43% 0.01710 244.85)",
+          "oklch(37.86% 0.01710 244.85)",
+          "oklch(49.29% 0.01710 244.85)",
+          "oklch(60.71% 0.01710 244.85)",
+          "oklch(72.14% 0.01710 244.85)",
+          "oklch(83.57% 0.01710 244.85)",
+          "oklch(95.00% 0.01710 244.85)"
+        ]
+      },
+      "muted": {
+        "displayName": "Muted",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.01118 140.50)",
+          "oklch(26.43% 0.01118 140.50)",
+          "oklch(37.86% 0.01118 140.50)",
+          "oklch(49.29% 0.01118 140.50)",
+          "oklch(60.71% 0.01118 140.50)",
+          "oklch(72.14% 0.01118 140.50)",
+          "oklch(83.57% 0.01118 140.50)",
+          "oklch(95.00% 0.01118 140.50)"
+        ]
+      },
+      "line": {
+        "displayName": "Line",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.01303 86.84)",
+          "oklch(26.43% 0.01303 86.84)",
+          "oklch(37.86% 0.01303 86.84)",
+          "oklch(49.29% 0.01303 86.84)",
+          "oklch(60.71% 0.01303 86.84)",
+          "oklch(72.14% 0.01303 86.84)",
+          "oklch(83.57% 0.01303 86.84)",
+          "oklch(95.00% 0.01303 86.84)"
+        ]
+      },
+      "orange": {
+        "displayName": "Orange",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.14964 39.53)",
+          "oklch(26.43% 0.14964 39.53)",
+          "oklch(37.86% 0.14964 39.53)",
+          "oklch(49.29% 0.14964 39.53)",
+          "oklch(60.71% 0.14964 39.53)",
+          "oklch(72.14% 0.14964 39.53)",
+          "oklch(83.57% 0.14964 39.53)",
+          "oklch(95.00% 0.14964 39.53)"
+        ]
+      },
+      "orange-soft": {
+        "displayName": "Orange Soft",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.02386 51.16)",
+          "oklch(26.43% 0.02386 51.16)",
+          "oklch(37.86% 0.02386 51.16)",
+          "oklch(49.29% 0.02386 51.16)",
+          "oklch(60.71% 0.02386 51.16)",
+          "oklch(72.14% 0.02386 51.16)",
+          "oklch(83.57% 0.02386 51.16)",
+          "oklch(95.00% 0.02386 51.16)"
+        ]
+      },
+      "green": {
+        "displayName": "Green",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.08164 179.07)",
+          "oklch(26.43% 0.08164 179.07)",
+          "oklch(37.86% 0.08164 179.07)",
+          "oklch(49.29% 0.08164 179.07)",
+          "oklch(60.71% 0.08164 179.07)",
+          "oklch(72.14% 0.08164 179.07)",
+          "oklch(83.57% 0.08164 179.07)",
+          "oklch(95.00% 0.08164 179.07)"
+        ]
+      },
+      "green-soft": {
+        "displayName": "Green Soft",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.01827 161.10)",
+          "oklch(26.43% 0.01827 161.10)",
+          "oklch(37.86% 0.01827 161.10)",
+          "oklch(49.29% 0.01827 161.10)",
+          "oklch(60.71% 0.01827 161.10)",
+          "oklch(72.14% 0.01827 161.10)",
+          "oklch(83.57% 0.01827 161.10)",
+          "oklch(95.00% 0.01827 161.10)"
+        ]
+      },
+      "blue": {
+        "displayName": "Blue",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.08890 256.07)",
+          "oklch(26.43% 0.08890 256.07)",
+          "oklch(37.86% 0.08890 256.07)",
+          "oklch(49.29% 0.08890 256.07)",
+          "oklch(60.71% 0.08890 256.07)",
+          "oklch(72.14% 0.08890 256.07)",
+          "oklch(83.57% 0.08890 256.07)",
+          "oklch(95.00% 0.08890 256.07)"
+        ]
+      },
+      "red": {
+        "displayName": "Red",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.15209 18.73)",
+          "oklch(26.43% 0.15209 18.73)",
+          "oklch(37.86% 0.15209 18.73)",
+          "oklch(49.29% 0.15209 18.73)",
+          "oklch(60.71% 0.15209 18.73)",
+          "oklch(72.14% 0.15209 18.73)",
+          "oklch(83.57% 0.15209 18.73)",
+          "oklch(95.00% 0.15209 18.73)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "exchange-packet",
+        "value": "0 3px 8px #232b321c",
+        "purpose": "Lift moving packets above wires; not a card elevation scale."
+      }
+    ],
+    "motion": [
+      {
+        "name": "node-state",
+        "value": "background .25s, border-color .25s",
+        "purpose": "Highlight active endpoints; disabled for reduced motion."
+      },
+      {
+        "name": "exchange-leg",
+        "value": "1450ms",
+        "purpose": "One packet leg, including a 1150ms traversal; scaled by playback speed."
+      },
+      {
+        "name": "exchange-reading-hold",
+        "value": "2300ms",
+        "purpose": "Pause after all legs before the next exchange; scaled by playback speed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-max",
+        "value": "570px"
+      },
+      {
+        "name": "stacked-max",
+        "value": "850px"
+      },
+      {
+        "name": "compact-max",
+        "value": "1100px"
+      },
+      {
+        "name": "wide-min",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary playback",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Playback control; its behavior is supplied by the explainer.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Pause</button>",
+      "css": ".ds-primary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;border:1px solid var(--line,#d5d1c8);border-radius:7px;padding:9px 12px;font-size:12px;min-height:39px;cursor:pointer;min-width:88px;border-color:var(--ink,#232b32);background:var(--ink,#232b32);color:var(--surface,#fcfaf6);}.ds-primary:hover:not(:disabled){filter:brightness(.96)}.ds-primary:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:4px}.ds-primary:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Secondary playback",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Playback control; its behavior is supplied by the explainer.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">Next exchange</button>",
+      "css": ".ds-secondary{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;border:1px solid var(--line,#d5d1c8);border-radius:7px;padding:9px 12px;font-size:12px;min-height:39px;cursor:pointer;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);}.ds-secondary:hover:not(:disabled){filter:brightness(.96)}.ds-secondary:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:4px}.ds-secondary:disabled{opacity:.45;cursor:default}"
+    },
+    {
+      "name": "Mode selector",
+      "kind": "custom",
+      "description": "Pressed mode indicates the selected operation view.",
+      "html": "<div class=\"ds-modes\"><button type=\"button\" aria-pressed=\"false\">Before Wasel</button><button type=\"button\" aria-pressed=\"true\">With Wasel</button></div>",
+      "css": ".ds-modes{display:flex;gap:4px;background:#e6e2d9;padding:4px;border-radius:10px}.ds-modes button{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;border:0;background:transparent;padding:10px 17px;border-radius:7px;font-weight:600;cursor:pointer}.ds-modes button[aria-pressed=\"true\"]{background:var(--green,#176e60);color:var(--surface,#fcfaf6)}.ds-modes button:hover{filter:brightness(.96)}.ds-modes button:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:4px}"
+    },
+    {
+      "name": "Scenario selector",
+      "kind": "input",
+      "description": "Native scenario selection.",
+      "html": "<label class=\"ds-scenario\">Explore a case <select><option>A failed delivery</option><option>An order is not ready</option></select></label>",
+      "css": ".ds-scenario{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink,#232b32)}.ds-scenario select{font:inherit;max-width:100%;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);border:1px solid var(--line,#d5d1c8);border-radius:8px;padding:10px 32px 10px 12px;cursor:pointer}.ds-scenario select:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:4px}"
+    },
+    {
+      "name": "Operation node",
+      "kind": "custom",
+      "refersTo": "operation-node",
+      "description": "Selectable participant; selection reveals responsibility in the explainer.",
+      "html": "<button type=\"button\" class=\"ds-node\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 9 9-6 9 6v12H3V9Zm4 12V11h10v10M7 15h10M7 18h10\"/></svg><strong>Warehouse</strong></button>",
+      "css": ".ds-node{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;text-align:left;padding:12px 14px;border:1px solid var(--line,#d5d1c8);border-radius:12px;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);width:136px;min-height:90px;cursor:pointer;transition:background .25s,border-color .25s}.ds-node svg{display:block;width:20px;height:20px;margin-bottom:5px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ds-node strong{display:block;font-size:13px;font-weight:650;line-height:1.3}.ds-node[data-active=\"true\"]{background:var(--orange-soft,#fae8de);border-color:var(--orange,#b94d25)}.ds-node[data-selected=\"true\"]{outline:2px solid var(--blue,#375b8b);outline-offset:3px}.ds-node:hover:not(:disabled){filter:brightness(.96)}.ds-node:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:4px}.ds-node:disabled{opacity:.45;cursor:default}@media(prefers-reduced-motion:reduce){.ds-node{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An operation in motion",
+    "overview": "This document applies only to `talabetak-wasel.html` in this directory. It records the built explainer, not a design system for the Wasel product. The paper, charcoal and burnt orange extend the existing project poster; green distinguishes the proposed integration. Product boundaries follow `../../README.md`.\n\nThe standalone HTML uses inline CSS, JavaScript and SVG with local font fallbacks. Playback works offline. External reference links require a connection. The diagram presents synthetic exchanges and makes official records, proposed actions and physical confirmations distinguishable.",
+    "keyCharacteristics": [
+      "Warm paper with restrained semantic accents.",
+      "Flat operational diagram with inspectable participants.",
+      "User-controlled motion and an explicit static stepping path."
+    ],
+    "rules": [
+      {
+        "name": "The Exchange Meaning Rule",
+        "body": "Pair packet colors with their text labels and legend; preserve the distinction between physical goods, participant exchanges, system actions and rejected changes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reflowed Diagram Rule",
+        "body": "Recalculate SVG paths from rendered node bounds after resizing. On small screens, recompose the diagram vertically rather than shrink the whole desktop canvas.",
+        "section": "layout"
+      },
+      {
+        "name": "The Readable Motion Rule",
+        "body": "Keep pause and static stepping available, retain the current exchange text, and update official records only when the illustrative exchange finishes.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep this system scoped to the standalone explainer.",
+      "Do keep controls and state descriptions available when motion is paused.",
+      "Do distinguish confirmed records, proposed actions and physical evidence in labels."
+    ],
+    "donts": [
+      "Don't present animation timing as measured operational performance.",
+      "Don't rely on packet color alone to explain an exchange.",
+      "Don't promote the smallest diagram labels into a general typography scale."
+    ]
+  }
+}

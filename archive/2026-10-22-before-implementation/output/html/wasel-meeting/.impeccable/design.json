@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-12T11:31:25.791064+00:00",
+  "title": "Design System: WASEL meeting presentation",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "oklch(15% 0.0098 87.47)",
+          "oklch(27% 0.0098 87.47)",
+          "oklch(39% 0.0098 87.47)",
+          "oklch(51% 0.0098 87.47)",
+          "oklch(63% 0.0098 87.47)",
+          "oklch(75% 0.0098 87.47)",
+          "oklch(87% 0.0098 87.47)",
+          "oklch(95% 0.0098 87.47)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#fcfaf6",
+        "tonalRamp": [
+          "oklch(15% 0.0057 84.57)",
+          "oklch(27% 0.0057 84.57)",
+          "oklch(39% 0.0057 84.57)",
+          "oklch(51% 0.0057 84.57)",
+          "oklch(63% 0.0057 84.57)",
+          "oklch(75% 0.0057 84.57)",
+          "oklch(87% 0.0057 84.57)",
+          "oklch(95% 0.0057 84.57)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#232b32",
+        "tonalRamp": [
+          "oklch(15% 0.0171 244.85)",
+          "oklch(27% 0.0171 244.85)",
+          "oklch(39% 0.0171 244.85)",
+          "oklch(51% 0.0171 244.85)",
+          "oklch(63% 0.0171 244.85)",
+          "oklch(75% 0.0171 244.85)",
+          "oklch(87% 0.0171 244.85)",
+          "oklch(95% 0.0171 244.85)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#626761",
+        "tonalRamp": [
+          "oklch(15% 0.0112 140.50)",
+          "oklch(27% 0.0112 140.50)",
+          "oklch(39% 0.0112 140.50)",
+          "oklch(51% 0.0112 140.50)",
+          "oklch(63% 0.0112 140.50)",
+          "oklch(75% 0.0112 140.50)",
+          "oklch(87% 0.0112 140.50)",
+          "oklch(95% 0.0112 140.50)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#d5d1c8",
+        "tonalRamp": [
+          "oklch(15% 0.0130 86.84)",
+          "oklch(27% 0.0130 86.84)",
+          "oklch(39% 0.0130 86.84)",
+          "oklch(51% 0.0130 86.84)",
+          "oklch(63% 0.0130 86.84)",
+          "oklch(75% 0.0130 86.84)",
+          "oklch(87% 0.0130 86.84)",
+          "oklch(95% 0.0130 86.84)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Burnt orange",
+        "canonical": "#b94d25",
+        "tonalRamp": [
+          "oklch(15% 0.1496 39.53)",
+          "oklch(27% 0.1496 39.53)",
+          "oklch(39% 0.1496 39.53)",
+          "oklch(51% 0.1496 39.53)",
+          "oklch(63% 0.1496 39.53)",
+          "oklch(75% 0.1496 39.53)",
+          "oklch(87% 0.1496 39.53)",
+          "oklch(95% 0.1496 39.53)"
+        ]
+      },
+      "orange-soft": {
+        "role": "primary",
+        "displayName": "Burnt orange soft",
+        "canonical": "#fae8de",
+        "tonalRamp": [
+          "oklch(15% 0.0239 51.16)",
+          "oklch(27% 0.0239 51.16)",
+          "oklch(39% 0.0239 51.16)",
+          "oklch(51% 0.0239 51.16)",
+          "oklch(63% 0.0239 51.16)",
+          "oklch(75% 0.0239 51.16)",
+          "oklch(87% 0.0239 51.16)",
+          "oklch(95% 0.0239 51.16)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Operational green",
+        "canonical": "#176e60",
+        "tonalRamp": [
+          "oklch(15% 0.0816 179.07)",
+          "oklch(27% 0.0816 179.07)",
+          "oklch(39% 0.0816 179.07)",
+          "oklch(51% 0.0816 179.07)",
+          "oklch(63% 0.0816 179.07)",
+          "oklch(75% 0.0816 179.07)",
+          "oklch(87% 0.0816 179.07)",
+          "oklch(95% 0.0816 179.07)"
+        ]
+      },
+      "green-soft": {
+        "role": "secondary",
+        "displayName": "Operational green soft",
+        "canonical": "#e0eee6",
+        "tonalRamp": [
+          "oklch(15% 0.0183 161.10)",
+          "oklch(27% 0.0183 161.10)",
+          "oklch(39% 0.0183 161.10)",
+          "oklch(51% 0.0183 161.10)",
+          "oklch(63% 0.0183 161.10)",
+          "oklch(75% 0.0183 161.10)",
+          "oklch(87% 0.0183 161.10)",
+          "oklch(95% 0.0183 161.10)"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Freight blue",
+        "canonical": "#375b8b",
+        "tonalRamp": [
+          "oklch(15% 0.0889 256.07)",
+          "oklch(27% 0.0889 256.07)",
+          "oklch(39% 0.0889 256.07)",
+          "oklch(51% 0.0889 256.07)",
+          "oklch(63% 0.0889 256.07)",
+          "oklch(75% 0.0889 256.07)",
+          "oklch(87% 0.0889 256.07)",
+          "oklch(95% 0.0889 256.07)"
+        ]
+      },
+      "blue-soft": {
+        "role": "tertiary",
+        "displayName": "Freight blue soft",
+        "canonical": "#e7edf6",
+        "tonalRamp": [
+          "oklch(15% 0.0137 258.35)",
+          "oklch(27% 0.0137 258.35)",
+          "oklch(39% 0.0137 258.35)",
+          "oklch(51% 0.0137 258.35)",
+          "oklch(63% 0.0137 258.35)",
+          "oklch(75% 0.0137 258.35)",
+          "oklch(87% 0.0137 258.35)",
+          "oklch(95% 0.0137 258.35)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Blocked red",
+        "canonical": "#aa3541",
+        "tonalRamp": [
+          "oklch(15% 0.1521 18.73)",
+          "oklch(27% 0.1521 18.73)",
+          "oklch(39% 0.1521 18.73)",
+          "oklch(51% 0.1521 18.73)",
+          "oklch(63% 0.1521 18.73)",
+          "oklch(75% 0.1521 18.73)",
+          "oklch(87% 0.1521 18.73)",
+          "oklch(95% 0.1521 18.73)"
+        ]
+      },
+      "red-soft": {
+        "role": "tertiary",
+        "displayName": "Blocked red soft",
+        "canonical": "#f7e6e8",
+        "tonalRamp": [
+          "oklch(15% 0.0187 9.31)",
+          "oklch(27% 0.0187 9.31)",
+          "oklch(39% 0.0187 9.31)",
+          "oklch(51% 0.0187 9.31)",
+          "oklch(63% 0.0187 9.31)",
+          "oklch(75% 0.0187 9.31)",
+          "oklch(87% 0.0187 9.31)",
+          "oklch(95% 0.0187 9.31)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page headline",
+        "purpose": "Meeting page orientation."
+      },
+      "title": {
+        "displayName": "Discussion title",
+        "purpose": "Discussion features and meeting note headings."
+      },
+      "body": {
+        "displayName": "Body baseline",
+        "purpose": "Supporting text; avoid paragraph slides."
+      },
+      "participant": {
+        "displayName": "Participant name",
+        "purpose": "Stable anchors in the operational diagram."
+      },
+      "evidence": {
+        "displayName": "Meeting evidence",
+        "purpose": "Desktop record, status, packet and caption text above 850px; node descriptions and memory use 11px at 851\u20131150px."
+      },
+      "observation": {
+        "displayName": "Audience fact",
+        "purpose": "13px facts and unknowns above 850px."
+      },
+      "branch-action": {
+        "displayName": "Audience branch action",
+        "purpose": "15px decision title with 12px supporting conditions above 850px."
+      },
+      "note-body": {
+        "displayName": "Note text",
+        "purpose": "13px editable meeting notes with 1.5 line-height."
+      }
+    },
+    "shadows": [
+      {
+        "name": "moving-packet",
+        "value": "0 3px 9px #232b321c",
+        "purpose": "Separate an exchange packet from its wire."
+      }
+    ],
+    "motion": [
+      {
+        "name": "node-state",
+        "value": "background .22s, border-color .22s",
+        "purpose": "Active endpoint emphasis; removed under reduced motion."
+      },
+      {
+        "name": "suggestion-exchange",
+        "value": "2.8s ease-in-out infinite",
+        "purpose": "Suggestion dots; disabled under reduced motion."
+      },
+      {
+        "name": "walkthrough-segment",
+        "value": "1250ms segment, 1000ms travel, 1800ms scene pause at 1\u00d7",
+        "purpose": "Illustrative pacing only; pause at choices and allow static stepping."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1500px"
+      },
+      {
+        "name": "compact",
+        "value": "1150px"
+      },
+      {
+        "name": "tablet",
+        "value": "850px"
+      },
+      {
+        "name": "phone",
+        "value": "570px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Play or export with the strongest control emphasis.",
+      "html": "<button class=\"ds-button ds-primary\">Play</button>",
+      "css": ".ds-button{font:550 12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;padding:9px 13px;min-height:37px;border:1px solid var(--line,#d5d1c8);border-radius:7px;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);cursor:pointer}.ds-button:hover:not(:disabled){filter:brightness(.96)}.ds-button:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}.ds-button:disabled{opacity:.4;cursor:default}.ds-primary{background:var(--ink,#232b32);color:var(--surface,#fcfaf6);border-color:var(--ink,#232b32)}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Static next/back and supporting meeting actions.",
+      "html": "<button class=\"ds-button\">Next</button>",
+      "css": ".ds-button{font:550 12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;padding:9px 13px;min-height:37px;border:1px solid var(--line,#d5d1c8);border-radius:7px;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);cursor:pointer}.ds-button:hover:not(:disabled){filter:brightness(.96)}.ds-button:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}.ds-button:disabled{opacity:.4;cursor:default}"
+    },
+    {
+      "name": "Page navigation",
+      "kind": "nav",
+      "description": "Four presentation pages with a visible current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Presentation pages\"><a href=\"#operation\">Your operation</a><a href=\"#alongside\" aria-current=\"page\" class=\"ds-alongside\">With WASEL</a><a href=\"#platform\">Full platform</a><a href=\"#discussion\">Your ideas</a></nav>",
+      "css": ".ds-nav{display:flex;gap:6px;flex-wrap:wrap;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif}.ds-nav a{font-size:13px;font-weight:600;padding:10px 13px;color:var(--muted,#626761);border-radius:6px;text-decoration:none}.ds-nav a[aria-current]{background:var(--ink,#232b32);color:var(--surface,#fcfaf6)}.ds-nav .ds-alongside[aria-current]{background:var(--green,#176e60)}.ds-nav a:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}"
+    },
+    {
+      "name": "Operational participant",
+      "kind": "custom",
+      "refersTo": "operation-node",
+      "description": "A selectable participant with a role and physical order markers; preview uses desktop evidence text.",
+      "html": "<button class=\"ds-node\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 9 9-6 9 6v12H3V9Zm4 12V11h10v10M7 15h10M7 18h10\"/></svg><strong>Your warehouse</strong><small>Receive \u00b7 prepare \u00b7 release</small><span class=\"ds-dock\"><span>A</span><span>B</span><span>C</span></span></button>",
+      "css": ".ds-node{width:186px;text-align:left;font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);border:1px solid var(--line,#d5d1c8);border-radius:12px;padding:12px 14px;cursor:pointer;transition:background .22s,border-color .22s}.ds-node svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;display:block;margin-bottom:6px}.ds-node strong{display:block;font-size:14px;line-height:1.25;font-weight:650}.ds-node small{display:block;font-size:12px;line-height:1.25;margin-top:5px;color:var(--muted,#626761)}.ds-dock{display:flex;gap:5px;margin-top:8px}.ds-dock span{width:23px;height:23px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:650;background:var(--green-soft,#e0eee6);color:var(--green,#176e60)}.ds-node:hover{filter:brightness(.96)}.ds-node:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-node{transition:none}}"
+    },
+    {
+      "name": "Audience branch",
+      "kind": "card",
+      "refersTo": "branch-choice",
+      "description": "A supported branch presented at a paused decision.",
+      "html": "<button class=\"ds-choice\"><strong>Depart with the three ready</strong><small>A\u2013C at 09:00. D/E on the confirmed 10:00 run.</small></button>",
+      "css": ".ds-choice{font-family:\"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;text-align:left;min-height:95px;padding:13px 14px;border:1px solid #7da78f;border-radius:9px;background:var(--green-soft,#e0eee6);color:var(--green,#176e60);cursor:pointer}.ds-choice strong{display:block;font-size:15px}.ds-choice small{display:block;font-size:12px;color:var(--muted,#626761);margin-top:6px}.ds-choice:hover{filter:brightness(.96)}.ds-choice:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}"
+    },
+    {
+      "name": "Meeting notes field",
+      "kind": "input",
+      "refersTo": "meeting-field",
+      "description": "Editable local discussion notes, with export available.",
+      "html": "<label class=\"ds-field\">What causes the most follow-up?<textarea rows=\"3\" placeholder=\"A recent example\u2026\"></textarea></label>",
+      "css": ".ds-field{font:600 12px \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;color:var(--ink,#232b32)}.ds-field textarea{display:block;resize:vertical;width:100%;min-height:112px;font:400 13px/1.5 \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;background:var(--surface,#fcfaf6);color:var(--ink,#232b32);border:1px solid var(--line,#d5d1c8);border-radius:8px;padding:12px;margin-top:8px}.ds-field textarea::placeholder{color:var(--muted,#626761)}.ds-field textarea:focus-visible{outline:3px solid var(--blue,#375b8b);outline-offset:3px}"
+    },
+    {
+      "name": "Audience fact",
+      "kind": "chip",
+      "description": "Known facts remain visible while playback is paused; preview uses desktop type.",
+      "html": "<span class=\"ds-observation\">A B C ready</span>",
+      "css": ".ds-observation{font:400 13px/1.35 \"Avenir Next\",Avenir,\"Segoe UI\",sans-serif;display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:4px;background:var(--green-soft,#e0eee6);color:var(--green,#176e60)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "An operation in motion",
+    "overview": "This system applies only to the four-page meeting presentation in this directory. It inherits the poster and explainer palette from `../DESIGN.md`. Warm paper, visible roles and short exchanges make the same operation easy to discuss before and alongside WASEL. The full-platform page is an optional extension of that discussion.\n\nThe built surface uses local font fallbacks, inline SVG and deterministic animation. It works offline. Motion illustrates proposed behavior; fictional times and exchanges do not establish a working AI integration or a measured improvement.",
+    "keyCharacteristics": [
+      "Warm paper with restrained semantic accents.",
+      "Visible goods, records, questions and retained obligations.",
+      "Audience-controlled branches and local meeting notes."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep these rules scoped to the meeting presentation.",
+      "Do preserve pause, static stepping, visible facts and branch choices.",
+      "Do pair state color with names, evidence and open-work status.",
+      "Do keep notes local and provide a usable export path."
+    ],
+    "donts": [
+      "Don't present synthetic animation timing as measured operational performance.",
+      "Don't treat a planned action or readiness estimate as physical completion.",
+      "Don't inherit the smallest utility labels as a future product type scale."
+    ]
+  }
+}

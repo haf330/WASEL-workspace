@@ -1,0 +1,30 @@
+# Team handoff
+
+## Current shared application checkpoint — 2026-10-26
+
+- Application repository: `haf330/WASEL`, shared branch `main`.
+- Reviewed application commit: `51a9afb9ed18c7e7c10e5cf6173972de1f86f6e7` — initial verified core contracts and tests.
+- Workspace repository: `haf330/WASEL-workspace`, shared branch `main`. Read its actual checkout SHA with `git rev-parse HEAD`; this file does not contain its own commit's future SHA.
+- Implemented: complete order, geographic result, case/confirmation/submission, account-context, company-validation, creation and specific-creation lookup records/interfaces. See the three living documents and code for exact scope.
+- Latest application verification: 465 tests, Ruff lint/formatting and all eight README Python examples pass. The setup task reran these checks on 2026-10-26. These are contract tests with synthetic facts; no real company/LLM behavior is exercised.
+- Dashboard: 8 of 44 whole-project items complete. Contracts are separate from unimplemented execution.
+- No company adapter, authentication enforcement, persistence, intake, geographic reasoning, actual lookup, retries, agent tools or recovery workflow exists.
+- T001 and external company questions remain open. Geographic compatibility, current company authorization, correlation, definitive noncreation evidence, idempotency and safe retries are not established by records or tests.
+
+## Active product increments
+
+No application increment is currently reserved or authorized by this workspace-setup task. The geographic-resolution operation is a proposed next discussion, not an approved implementation.
+
+| Owner | Scope | Application branch/base SHA | Workspace branch/base SHA | State / next action |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | No active product increment. Publish a reservation before implementation; see team_workflow.md. |
+
+Replace the empty row when reserving work. Keep unrelated active rows intact. Accepted answers belong in the relevant decision ledger; link them here rather than duplicating the full decisions.
+
+## Workspace setup and cleanup
+
+The workspace owner approved the separate private workspace repository, consistent assumption-checking process, teammate sharing and reversible cleanup on 2026-10-26. Root `AGENTS.md` and `latest/` are authoritative. The old `transfer/` contents were compared against the originals: all nine latest files and all 281 archive files matched (ignoring OS metadata). Duplicate transfer material and the ZIP are preserved in excluded local backup `archive/local-only/2026-10-26-workspace-setup/`.
+
+The legacy parent repository's metadata, refs and local diffs are preserved there separately; it had five commits on its historical default branch. The new workspace repository starts with fresh history. The application repository, tracked files and commit were preserved. One historical course PDF was renamed to a portable filename without changing bytes; the backup move manifest records its old path. Local backups, credentials, machine/session files, caches and archived temporary previews are excluded from the shared repository.
+
+Sharing checkpoint — 2026-10-26: GitHub confirms the workspace repository is private. A write-access invitation was issued to `MoustafaJarjour`, whose account was matched to the supplied email and the existing WASEL collaborator list. The invitation is pending acceptance at the latest check. Application access is unchanged. This is not confirmation that the teammate has accepted, cloned or synchronized anything; check GitHub and both checkout refs when taking over. No application permission or branch policy is changed by workspace setup.

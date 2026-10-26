@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "jobs": 12,
+  "distinctTopologies": 11,
+  "minimalText": true,
+  "nodeClicks": true,
+  "branchChoices": true,
+  "keyboard": true,
+  "autoplay2200ms": true,
+  "travelingPackets": true,
+  "waitingPauses": true,
+  "scopeAndMapEntrypoints": true,
+  "customFallback": true,
+  "deeplinks": true,
+  "offlineExport": true,
+  "exportFromDeeplink": true,
+  "responsive": [
+    1440,
+    850,
+    390
+  ],
+  "notesPreserved": 13,
+  "errors": []
+}

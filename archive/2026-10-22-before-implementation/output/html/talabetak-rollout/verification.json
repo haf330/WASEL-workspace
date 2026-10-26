@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "steps": 21,
+  "phaseSwitching": true,
+  "cumulativePhase2": true,
+  "allStepsVisible": true,
+  "scopeNavigation": true,
+  "recipientFallback": true,
+  "keyboard": true,
+  "editingPreserved": true,
+  "offlineExport": true,
+  "reexport": true,
+  "responsive": [
+    1440,
+    850,
+    390
+  ],
+  "print": true,
+  "errors": []
+}

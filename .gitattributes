@@ -1,0 +1,16 @@
+# Keep active shared text consistent across operating systems.
+*.md text eol=lf
+*.html text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+
+# Documents and images are binary, even if their bytes happen to look like text.
+*.pdf binary
+*.png binary
+*.pptx binary
+*.docx binary
+
+# Preserve historical reference bytes and existing whitespace; do not reformat archives.
+archive/** -text -whitespace

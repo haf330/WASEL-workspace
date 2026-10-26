@@ -1,0 +1,16 @@
+{
+  "source": "/Users/hassanfawaz/Downloads/talabetak-wasel-workflow (2).html",
+  "sourceSHA256": "647b0cec15c5f6c85c4ef5170d0a521b7dd3244d7f8e13114ae6b8a053029b95",
+  "unchanged": [
+    "model",
+    "data",
+    "editor",
+    "editorStyle",
+    "base64 logo"
+  ],
+  "additive": [
+    "style",
+    "app"
+  ],
+  "schemaVersion": 1
+}

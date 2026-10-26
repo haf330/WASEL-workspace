@@ -1,0 +1,421 @@
+{
+  "errors": [],
+  "outcomes": [
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "operation",
+      "variant": "early",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "operation",
+      "variant": "early",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "operation",
+      "variant": "early",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "operation",
+      "variant": "early",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "wait",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "alternate",
+      "delivered": 0,
+      "time": "08:40"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "alongside",
+      "variant": "early",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "alongside",
+      "variant": "early",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "alongside",
+      "variant": "early",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "alongside",
+      "variant": "early",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "wait",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "alternate",
+      "delivered": 0,
+      "time": "08:40"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "platform",
+      "variant": "early",
+      "branch": "wait",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "platform",
+      "variant": "early",
+      "branch": "split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "platform",
+      "variant": "early",
+      "branch": "alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "platform",
+      "variant": "early",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "wait",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "alternate",
+      "delivered": 0,
+      "time": "08:40"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "escalate",
+      "delivered": 0,
+      "time": "08:38"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "wait then split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "wait then alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "operation",
+      "variant": "delayed",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "wait then split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "wait then alternate",
+      "delivered": 0,
+      "time": "08:44"
+    },
+    {
+      "mode": "operation",
+      "variant": "silent",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "wait then split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "wait then alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "alongside",
+      "variant": "delayed",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "wait then split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "wait then alternate",
+      "delivered": 0,
+      "time": "08:44"
+    },
+    {
+      "mode": "alongside",
+      "variant": "silent",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "wait then split",
+      "delivered": 5,
+      "time": "10:30"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "wait then alternate",
+      "delivered": 5,
+      "time": "10:00"
+    },
+    {
+      "mode": "platform",
+      "variant": "delayed",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "wait then split",
+      "delivered": 3,
+      "time": "09:50"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "wait then alternate",
+      "delivered": 0,
+      "time": "08:44"
+    },
+    {
+      "mode": "platform",
+      "variant": "silent",
+      "branch": "wait then escalate",
+      "delivered": 0,
+      "time": "08:43"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "clipped": [],
+      "overlap": []
+    }
+  ]
+}

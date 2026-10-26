@@ -1,0 +1,71 @@
+{
+  "snapshot_date": "2026-10-01",
+  "description": "Working-tree delivery recovery design before Shipment Operations Desk replacement",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4935,
+      "sha256": "5df3245c56c795a340a66df61936f3223b326d06d8f9e1791e8576bc6b1c1217"
+    },
+    {
+      "path": "CONTEXT.md",
+      "bytes": 1462,
+      "sha256": "b45a648aa42e5f7c8198dac7a46a7408848c8b885ef893c5c0fabed6ef9909df"
+    },
+    {
+      "path": "docs/agent_design.md",
+      "bytes": 6997,
+      "sha256": "a605d7e84f8c72e5fd6fa13b53e2a1723c1b4a8b05891a1ead0be5448b7aced6"
+    },
+    {
+      "path": "docs/design_brief.md",
+      "bytes": 5805,
+      "sha256": "56a61ae8f75f1b72868a340c3d43badc4b08244d0e9e89ffa0daf8b0a17a9ff6"
+    },
+    {
+      "path": "docs/evaluation_plan.md",
+      "bytes": 1968,
+      "sha256": "1221eada040293739f527c53a76ec8a749421d4456f4297d633770a9eb0d83ba"
+    },
+    {
+      "path": "docs/functional_model.md",
+      "bytes": 11094,
+      "sha256": "1e3a09bc4e1cbc2195bbed9239c89e80eb0c06174e35003638503eead21c77ee"
+    },
+    {
+      "path": "docs/system_diagram_discussion.md",
+      "bytes": 12154,
+      "sha256": "a73d06aac93086cd42964bb3ea24de14858765f4b03df67c2452e89662dea5cd"
+    },
+    {
+      "path": "docs/tech_stack_proposal.md",
+      "bytes": 12634,
+      "sha256": "d1f6ea70effeedf849c08877faefdc8cd5f6cb8e15102d16c81c3efa97fe50b1"
+    },
+    {
+      "path": "docs/workflow_maps.md",
+      "bytes": 6486,
+      "sha256": "5b79421f115d2eb39b3a07230110979135aef55e6110d82df1f2baaeb329452a"
+    },
+    {
+      "path": "docs/adr/0001-durable-incident-state.md",
+      "bytes": 463,
+      "sha256": "8f0122d745144448fcb36e218260b3053e63f9424ebe45bc431150cb03f0ceb5"
+    },
+    {
+      "path": "docs/adr/0002-agent-builds-validated-recovery-plans.md",
+      "bytes": 523,
+      "sha256": "9078308b3aafc967a4c23d1233cebb41f2598b04e933173852fced70d35149ad"
+    },
+    {
+      "path": "scripts/build_delivery_recovery_poster.py",
+      "bytes": 13756,
+      "sha256": "f67181fd3c1d27df336dd96c79918cacbd462a2f3d3af85a0c6e6f2911f44a97"
+    },
+    {
+      "path": "output/pdf/agentic_delivery_recovery_a0_draft.pdf",
+      "bytes": 72497,
+      "sha256": "bfbf46ee1f6f6cbb8b8c9f6011329f7b22b4f23bbb839b335b2484ab427b4006"
+    }
+  ]
+}

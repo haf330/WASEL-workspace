@@ -1,0 +1,233 @@
+[
+  {
+    "antipattern": "design-system-radius",
+    "name": "Radius outside DESIGN.md",
+    "description": "A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "border-radius: 8px is outside the DESIGN.md rounded scale",
+    "ignoreValue": "8px"
+  },
+  {
+    "antipattern": "design-system-radius",
+    "name": "Radius outside DESIGN.md",
+    "description": "A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "border-radius: 5px is outside the DESIGN.md rounded scale",
+    "ignoreValue": "5px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 24px is off the DESIGN.md type ramp",
+    "ignoreValue": "24px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 13px is off the DESIGN.md type ramp",
+    "ignoreValue": "13px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 14px is off the DESIGN.md type ramp",
+    "ignoreValue": "14px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 12px is off the DESIGN.md type ramp",
+    "ignoreValue": "12px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 10px is off the DESIGN.md type ramp",
+    "ignoreValue": "10px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 29px is off the DESIGN.md type ramp",
+    "ignoreValue": "29px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 3,
+    "snippet": "font-size: 11px is off the DESIGN.md type ramp",
+    "ignoreValue": "11px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 4,
+    "snippet": "font-size: 26px is off the DESIGN.md type ramp",
+    "ignoreValue": "26px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 5,
+    "snippet": "font-size: 28px is off the DESIGN.md type ramp",
+    "ignoreValue": "28px"
+  },
+  {
+    "antipattern": "design-system-radius",
+    "name": "Radius outside DESIGN.md",
+    "description": "A border-radius value is outside the DESIGN.md rounded scale. Use a documented radius token or update the design system if the new shape is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "border-radius: 9px is outside the DESIGN.md rounded scale",
+    "ignoreValue": "9px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 21px is off the DESIGN.md type ramp",
+    "ignoreValue": "21px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 12px is off the DESIGN.md type ramp",
+    "ignoreValue": "12px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 13px is off the DESIGN.md type ramp",
+    "ignoreValue": "13px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 11px is off the DESIGN.md type ramp",
+    "ignoreValue": "11px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 10px is off the DESIGN.md type ramp",
+    "ignoreValue": "10px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 6,
+    "snippet": "font-size: 27px is off the DESIGN.md type ramp",
+    "ignoreValue": "27px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 8,
+    "snippet": "font-size: 20px is off the DESIGN.md type ramp",
+    "ignoreValue": "20px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 8,
+    "snippet": "font-size: 9px is off the DESIGN.md type ramp",
+    "ignoreValue": "9px"
+  },
+  {
+    "antipattern": "design-system-font-size",
+    "name": "Font size outside DESIGN.md",
+    "description": "A literal font-size is off the type ramp documented in DESIGN.md typography. Use a documented size step or update the design system if the new step is intentional.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "/Users/hassanfawaz/Library/Mobile Documents/com~apple~CloudDocs/AUB/Material/Fall2026/Agentic Systems/Project/output/html/talabetak-rollout/phase-dashboard.css",
+    "line": 8,
+    "snippet": "font-size: 22px is off the DESIGN.md type ramp",
+    "ignoreValue": "22px"
+  }
+]

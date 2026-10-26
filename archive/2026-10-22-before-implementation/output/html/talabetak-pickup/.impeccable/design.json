@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-18T08:57:31.823476+00:00",
+  "title": "Design System: Talabetak pickup discussion slide",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Talabetak Red",
+        "tonalRamp": [
+          "oklch(15% 0.23791 29.91)",
+          "oklch(26.4% 0.23791 29.91)",
+          "oklch(37.9% 0.23791 29.91)",
+          "oklch(49.3% 0.23791 29.91)",
+          "oklch(60.7% 0.23791 29.91)",
+          "oklch(72.1% 0.23791 29.91)",
+          "oklch(83.6% 0.23791 29.91)",
+          "oklch(95% 0.23791 29.91)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "gray": {
+        "role": "neutral",
+        "displayName": "Reading Gray",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "lane": {
+        "role": "neutral",
+        "displayName": "Lane Gray",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider Gray",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White Paper",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "WASEL Teal",
+        "tonalRamp": [
+          "oklch(15% 0.08306 183.56)",
+          "oklch(26.4% 0.08306 183.56)",
+          "oklch(37.9% 0.08306 183.56)",
+          "oklch(49.3% 0.08306 183.56)",
+          "oklch(60.7% 0.08306 183.56)",
+          "oklch(72.1% 0.08306 183.56)",
+          "oklch(83.6% 0.08306 183.56)",
+          "oklch(95% 0.08306 183.56)"
+        ]
+      },
+      "deep-teal": {
+        "role": "secondary",
+        "displayName": "Deep WASEL Teal",
+        "tonalRamp": [
+          "oklch(15% 0.06522 185.70)",
+          "oklch(26.4% 0.06522 185.70)",
+          "oklch(37.9% 0.06522 185.70)",
+          "oklch(49.3% 0.06522 185.70)",
+          "oklch(60.7% 0.06522 185.70)",
+          "oklch(72.1% 0.06522 185.70)",
+          "oklch(83.6% 0.06522 185.70)",
+          "oklch(95% 0.06522 185.70)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint Field",
+        "tonalRamp": [
+          "oklch(15% 0.01329 179.47)",
+          "oklch(26.4% 0.01329 179.47)",
+          "oklch(37.9% 0.01329 179.47)",
+          "oklch(49.3% 0.01329 179.47)",
+          "oklch(60.7% 0.01329 179.47)",
+          "oklch(72.1% 0.01329 179.47)",
+          "oklch(83.6% 0.01329 179.47)",
+          "oklch(95% 0.01329 179.47)"
+        ]
+      },
+      "teal-line": {
+        "role": "secondary",
+        "displayName": "Connection Teal",
+        "tonalRamp": [
+          "oklch(15% 0.07297 184.50)",
+          "oklch(26.4% 0.07297 184.50)",
+          "oklch(37.9% 0.07297 184.50)",
+          "oklch(49.3% 0.07297 184.50)",
+          "oklch(60.7% 0.07297 184.50)",
+          "oklch(72.1% 0.07297 184.50)",
+          "oklch(83.6% 0.07297 184.50)",
+          "oklch(95% 0.07297 184.50)"
+        ]
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "mobile-reflow",
+        "value": "800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Workflow step",
+      "kind": "card",
+      "refersTo": "workflow-step",
+      "description": "Static numbered step in the existing Talabetak flow.",
+      "html": "<div class=\"ds-step\"><div class=\"ds-title\"><span class=\"ds-number\">1</span><h2>Enter order</h2></div><p>Enter each customer\u2019s order in the app.</p></div>",
+      "css": ".ds-step{font-family:Arial,Helvetica,sans-serif;background:var(--paper,#fff);border:1.5px solid var(--line,#d4d4d4);border-radius:12px;padding:16px 15px;width:280px;min-height:140px}.ds-title{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}.ds-number{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red,#f62817);color:var(--paper,#fff);font-size:19px;font-weight:700;display:grid;place-items:center}.ds-title h2{font-size:23px;line-height:1.16;margin:1px 0 0;color:var(--ink,#1f1f1f)}.ds-step p{font-size:20px;line-height:1.3;color:var(--gray,#4a4a4a);margin:0}"
+    },
+    {
+      "name": "WASEL assistance field",
+      "kind": "custom",
+      "refersTo": "agent-lane",
+      "description": "One mint field with teal assistance headings.",
+      "html": "<div class=\"ds-agent\"><h3>Capture order details</h3><p>Turn WhatsApp details into order fields. Ask for missing data and submit under agreed rules.</p></div>",
+      "css": ".ds-agent{font-family:Arial,Helvetica,sans-serif;background:var(--mint,#e8f4f1);padding:25px 25px 20px;border-radius:10px;max-width:350px}.ds-agent h3{font-size:26px;line-height:1.13;color:var(--teal,#00695f);margin:0 0 13px}.ds-agent p{font-size:21px;line-height:1.34;margin:0;color:var(--deep-teal,#004b45)}"
+    },
+    {
+      "name": "Lane label",
+      "kind": "custom",
+      "description": "Static ownership label; WASEL uses the deep teal variant.",
+      "html": "<div class=\"ds-lane\"><strong>WASEL</strong><span>One operations<br>agent</span></div>",
+      "css": ".ds-lane{font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;justify-content:center;border-radius:10px;background:var(--deep-teal,#004b45);color:var(--paper,#fff);padding:24px 16px;width:126px;min-height:156px}.ds-lane strong{font-size:27px;line-height:1.3;letter-spacing:.025em}.ds-lane span{font-size:17px;line-height:1.35;color:#d2ede7;margin-top:10px}"
+    },
+    {
+      "name": "Presentation button",
+      "kind": "button",
+      "description": "Toolbar fullscreen control outside the slide; preview shows its visual states.",
+      "html": "<button class=\"ds-present\" type=\"button\">Present fullscreen</button>",
+      "css": ".ds-present{font:13px Arial,Helvetica,sans-serif;background:var(--paper,#fff);color:var(--ink,#1f1f1f);border:1px solid var(--line,#d4d4d4);border-radius:6px;padding:9px 14px;min-height:36px;cursor:pointer}.ds-present:hover{border-color:var(--teal,#00695f);color:var(--teal,#00695f)}.ds-present:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:3px}@media(max-width:800px){.ds-present{min-height:44px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Talabetak workflow, WASEL assistance",
+    "overview": "This document records only the built single slide in `index.html`. It is a precise extension of the supplied Talabetak slide template, not a new identity for either company. The user-supplied screenshot governs the visual world: Arial, the original embedded Talabetak logo, red, charcoal labels, white and gray lanes. The teal and mint family distinguishes WASEL within that world.\n\nThe slide has a clear reading order: existing company workflow above, the same operations agent's assistance below. It uses flat surfaces, readable presentation type and sparse connectors. The desktop composition is a complete 16:9 slide; small screens receive a readable vertical layout.",
+    "keyCharacteristics": [
+      "Original Talabetak branding and Arial typography.",
+      "Neutral workflow lane with red numbered steps.",
+      "Teal and mint reserved for WASEL and its connections.",
+      "Flat, softly rounded containers with no shadows.",
+      "One offline HTML file with desktop presentation and mobile reflow."
+    ],
+    "rules": [
+      {
+        "name": "The Identity Separation Rule",
+        "body": "Red marks Talabetak workflow steps. Teal and mint identify WASEL assistance and the connections to it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Template Type Rule",
+        "body": "Keep Arial and the established hierarchy when editing this slide. Do not substitute an unrelated display face.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the supplied template's original logo, Arial type, red steps and neutral workflow structure.",
+      "**Do** use the teal and mint family consistently for WASEL assistance.",
+      "**Do** preserve the four-step workflow and three-part assistance reading order when editing this slide.",
+      "**Do** retain readable mobile reflow, visible keyboard focus and offline operation."
+    ],
+    "donts": [
+      "**Don't** redraw the supplied logo or replace the template's typography with a new identity.",
+      "**Don't** imply that static assistance connectors represent live system status.",
+      "**Don't** treat this single slide's composition as a design system for unrelated product screens."
+    ]
+  }
+}

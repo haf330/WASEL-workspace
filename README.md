@@ -1,0 +1,40 @@
+# WASEL shared workspace
+
+This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) repository is the shared source of truth for planning, accepted decisions and coding-agent instructions. The application has its own private [WASEL](https://github.com/haf330/WASEL) repository and history.
+
+- `AGENTS.md` — shared instructions for design discussion, assumptions, implementation, verification and Git work.
+- `latest/Architecture.md`, `latest/implementation_plan.md`, `latest/repo_structure.md` — living documents that distinguish current behavior from proposals.
+- `latest/team_workflow.md` — session start, task ownership and two-repository publishing protocol.
+- `latest/team_handoff.md` — current application checkpoint, active work, verification and remaining gaps.
+- `latest/core_order_intake_discussion.md` — accepted core-flow and contract decisions; `latest/questions_for_talabetak.md` keeps unverified company questions open.
+- `latest/implementation-progress-source.html` and `latest/implementation_progress.html` — editable progress source and rendered standalone view. The map covers the whole project; contracts and execution are separate items.
+- `archive/` — historical reference material. It is not the current specification. Machine-local migration backups and archived temporary previews are excluded from Git.
+- `WASEL/` — local application checkout, ignored by this workspace repository. Application code, tests, runtime prompts/configuration and product documentation belong there. It is not a submodule or subtree.
+
+## Teammate setup
+
+Accept GitHub access to both private repositories, then clone them as follows. Choose your own local parent directory; no developer-specific absolute path is required.
+
+```sh
+git clone https://github.com/haf330/WASEL-workspace.git WASEL-workspace
+git clone https://github.com/haf330/WASEL.git WASEL-workspace/WASEL
+cd WASEL-workspace
+```
+
+Open this workspace root in your coding tool. Start the agent with:
+
+```text
+Read AGENTS.md, latest/team_workflow.md and latest/team_handoff.md first.
+Synchronize both repositories safely and state the commit IDs being used.
+Inspect the living documents and relevant code/tests. For unsettled behavior,
+explain the contract and resolve meaningful assumptions before implementation.
+Preserve accepted decisions and existing work; implement only the agreed increment.
+```
+
+Follow `latest/team_workflow.md` for subsequent updates. GitHub sharing is not automatic live synchronization: both agents must fetch/pull at safe boundaries and reread changed decisions. Agent instructions do not technically prevent someone from bypassing the process. No CI, protected branch or required peer review is configured by this setup.
+
+## Local cleanup and history
+
+The existing checkout was made authoritative on 2026-10-26. Identical `transfer/` copies and `transfer.zip`, local agent/cache artifacts, and legacy parent Git metadata were moved reversibly into `archive/local-only/2026-10-26-workspace-setup/`. That local-only directory is ignored and is not uploaded. It includes original hashes, the legacy staged/unstaged diffs, refs and the move manifest. No legacy history was published into this new repository.
+
+The application repository was not moved or changed by workspace setup. Its initial verified commit remains `51a9afb`; current application status and future handoffs belong in `latest/team_handoff.md`. Do not resume editing exported transfer copies or share either repository's `.git` directory through folder synchronization.

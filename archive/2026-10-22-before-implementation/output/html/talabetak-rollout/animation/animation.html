@@ -1,0 +1,10 @@
+<section id="animation-view" role="tabpanel" aria-labelledby="anim-tab" hidden>
+  <header class="anim-view-header"><div><button type="button" class="back-button" data-anim-control="back">Back to workflow</button><h1 id="animation-heading" tabindex="-1">WASEL job animation</h1></div><button type="button" class="anim-scope-button" data-anim-control="scope">Open scope details</button></header>
+  <nav class="anim-selector" aria-label="WASEL animation jobs"></nav>
+  <div class="anim-stage"><div class="anim-stage-head"><span class="anim-topology"></span><span class="anim-stage-status">Ready to play</span></div><div class="anim-pan"><svg class="anim-graph" viewBox="0 0 1000 460" role="group" aria-label="Interactive job graph"></svg></div><div class="anim-pan-hint">Illustrative data · scroll sideways on small screens</div></div>
+  <div class="anim-legend" aria-label="Graph states"><span><i></i>Idle</span><span><i class="legend-active"></i>Active</span><span><i class="legend-wait"></i>Waiting for reply</span><span><i class="legend-done"></i>Done</span></div>
+  <p class="anim-caption" role="status" aria-live="polite"></p>
+  <div class="anim-scenario" hidden></div>
+  <div class="anim-controls"><div class="anim-transport"><button type="button" class="anim-control" data-anim-control="restart">Restart</button><button type="button" class="anim-control" data-anim-control="prev">Prev Step</button><button type="button" class="anim-control" data-anim-control="play">Auto-Play</button><button type="button" class="anim-control" data-anim-control="next">Next Step</button></div><div class="anim-progress"><span class="anim-step-label"></span><div class="anim-step-dots" aria-label="Animation steps"></div></div></div>
+  <p class="anim-view-footer">Demo only. API paths, counts, timings and customer replies are illustrative. No messages are sent and no Talabetak records are changed.</p>
+</section>

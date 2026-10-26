@@ -1,0 +1,112 @@
+# WASEL — Scalable Repository Structure
+
+## Current workspace state — 2026-10-26
+
+`WASEL/` is an independent local Git repository. Implemented files now include `pyproject.toml`, `uv.lock`, `README.md`, `.gitignore`, `src/wasel_core/__init__.py`, `src/wasel_core/domain/{__init__,enums,models,geo,cases,accounts,validation,creation,lookup}.py`, `src/wasel_core/ports/{__init__,accounts,validation,creation,lookup}.py`, and `tests/unit/{test_order_draft,test_geo_resolution,test_order_case_file,test_account_context,test_company_validation,test_company_creation,test_company_lookup}.py`. `CanonicalOrderDraft`, the separate `GeoResolution` result contract, `OrderCaseFile`, its confirmation/submission records, the account-context, company-validation, company-creation and company-lookup records/ports, and their supporting enums are implemented. The local `.venv/` and generated caches are ignored. The target tree below still includes future components; it is not the current file inventory.
+
+The parent workspace is now the fresh private `haf330/WASEL-workspace` repository. It holds authoritative `AGENTS.md`, the three living design documents, company questions, decision/discussion notes and the new `team_workflow.md`/`team_handoff.md` in `latest/`, plus historical reference material in `archive/`. Planning documents and coding-agent instructions stay outside `WASEL/`; production code, tests, runtime configuration and product documentation belong inside that independent application checkout. The workspace ignores `WASEL/` and has no submodule/subtree or application history. The legacy parent's full Git metadata, local patches/refs and original hashes are preserved in ignored `archive/local-only/2026-10-26-workspace-setup/`, not published to the new remote.
+
+Application version control is active: baseline commit `51a9afb` is pushed to private [haf330/WASEL](https://github.com/haf330/WASEL); `origin` uses `https://github.com/haf330/WASEL.git`, and `main` tracks `origin/main`. The 26 application files listed above are tracked; local environments, caches, secrets, runtime databases/logs and preview/session artifacts remain excluded. Workspace setup leaves the application working tree and history unchanged. `AGENTS.md` is shared through the workspace repository, not the application repository. It requires explicit assumption checking for unsettled behavior, narrow implementation scope, focused commits, staged-content review and the two-repository collaboration protocol. Each agent records and publishes task ownership and a reviewed application checkpoint; file sync alone cannot synchronize an agent's understanding.
+
+Cleanup is reversible: identical `transfer/` and `transfer.zip` exports and local agent/cache artifacts were moved into the ignored recovery archive. Root files remain authoritative; no duplicate transfer editing is required. The historical course PDF with a colon-containing name was renamed `archive/2026-10-22-before-implementation/course-project-brief.pdf` without changing content, with the old path/hash retained locally. Reviewed historical references remain shared; OS metadata, caches and archived temporary previews are excluded. The workspace README documents fresh-clone setup without developer-specific paths.
+
+`latest/implementation_progress.html` is the browser-ready planning visualization outside the application repository. `latest/implementation-progress-source.html` holds its editable inline source; regenerate the browser page after source edits. The standalone wrapper supplies the theme and utilities needed when opening the map directly in a browser. It maps the proposed order flow, shared support work, pickups and exceptions. Green status is based on verified implementation; white denotes future work. The source item data drives the diagram and item-count progress bar. Update the snapshot alongside completed increments; it does not inspect the repository automatically or form part of the product runtime.
+
+The application serves one company per separately hosted deployment. Company adapter modules support portability across deployments, not request-time company selection. See `Architecture.md` for the confirmed deployment boundary. Single-order and batch-order intake are required; batch intake is a workflow over at most 10 individual orders, without a persisted batch model or ID.
+
+Implemented model responsibilities include order price excluding delivery charge, parcel count, merchant-versus-staff entry provenance, geographic result validation, address-input fingerprints, case/confirmation/submission validation, business-content fingerprints, and frozen submitted core inputs. The geographic result uses one status covering locality plus branch/route assignment. Address reasoning, company mapping lookup/validation, receipt-time fee calculation, and company-specific phone formatting remain future work behind reusable workflow and deployment policy/integration boundaries; exact external contracts remain to verify.
+
+## Proposed application layout
+
+`latest/core_order_intake_discussion.md` records accepted future core flows and the completed case-model discussion. `domain/cases.py` implements only data contracts: a case reuses its nested draft UUID, holds optional matching geography and confirmation/submission records, and links an official company number. The current/submitted snapshots are separate. Confirmation evidence and business-content matching, submission outcomes/reasons, UTC event ordering, immutable nested records, and derived operations review are tested in `test_order_case_file.py`. No extra case identity, batch entity, conversation/audit storage, or persistence has been added.
+
+Both WASEL-submitted and website/company-created cases are supported as data. Website cases do not need invented WASEL confirmation/submission history. Intended future website integration calls shared checks/geographic reasoning before company-owned creation and then links the creation result to the WASEL case. Actual hooks, company lookup, and persistence remain unimplemented/unverified. Shared checks and reasoning coordinate company-provided policy/adapters; merchant-specific restrictions remain company-owned. T002/T005/T006/T007 track external contracts.
+
+`domain/validation.py` implements company-validation request, issue, unavailable-check, and result records; `ports/validation.py` implements the single async Protocol interface `CompanyOrderValidationPort.validate_order`. Requests check order/account identity consistency and optional geographic matching. Reports distinguish execution/failure status, errors/warnings, required versus optional unavailable checks, and derived submission blocking. Full-request fingerprints detect changed inputs, including metadata/account/geographic snapshots. Results are separate from the case. `test_company_validation.py` adds 63 synthetic contract cases; at that increment 316 total tests and six README examples passed, plus Ruff lint/formatting. The map had 6 of 42 items complete at that increment. Website entry keeps company checks company-owned and requests WASEL checks/geography; WhatsApp additionally needs company validation. Real check execution, adapter retries, authentication, workflows, and integrations remain unimplemented.
+
+`domain/creation.py` implements immutable confirmed creation request/result records. `ports/creation.py` defines only async `CompanyOrderCreationPort.create_order(request)`; `CompanyOrderRejectionKind` distinguishes input rejection and denied authorization. The result reuses existing OrderSubmission and CompanyValidationIssue records and links the company number on acceptance. Full-request fingerprints and exact submitted-input/time matching check content consistency, not company correlation, idempotency or external truth. Workflow-owned check gating does not pass the earlier validation report. Creation retries/reconciliation are workflow-owned; lookup has the separate contract below and may later become an agent tool. Company website creation remains company-owned. `test_company_creation.py` added 66 synthetic contract cases: at that increment 382 total tests and seven README examples passed, plus Ruff lint/formatting, and 7 of 43 dashboard items were complete. No real adapter, company call, lookup, retry, workflow or persistence was added.
+
+`domain/lookup.py` implements immutable `CompanyOrderLookupRequest`/`CompanyOrderLookupResult`; `ports/lookup.py` defines only async `CompanyOrderLookupPort.lookup_order(request)` and `enums.py` adds `CompanyOrderLookupStatus`. Requests reuse the exact original creation request and lookup-operation account context, with matching merchant and no required creation result. Original and later account snapshots remain separate; company authorization stays authoritative. Results distinguish found with official number, definitive noncreation with an evidence explanation, inconclusive evidence, denied access, temporary unavailability and invalid company data. Negative search alone proves nothing about creation. All non-found outcomes require a safe reason and forbid an order number. Full-input fingerprints/reference/time matching check supplied consistency, not company facts or retry safety. Reports remain outside the case/submission schemas. The later workflow triggers lookup after unknown creation or when resuming an interrupted unfinished submission, and owns repeated attempts/waits. No trigger, lookup, persistence, tool or recovery execution is implemented. `test_company_lookup.py` adds 83 synthetic cases: 465 total tests and eight README examples pass, plus Ruff lint/formatting. The dashboard now has 8 of 44 whole-project items complete, tracking lookup contracts separately from recovery. Real company guarantees remain unverified under T007.
+
+Submission UUIDs identify requests separately from logical order UUIDs. Stored submission snapshots preserve core order/geography/context, not raw company payloads or credentials. Future adapters must preserve translated parameters for safe retries. The models check supplied current records, not transition history or authorization. Account-context, company-validation, company-creation and company-lookup records/ports are implemented; actual company checking, account/order lookup, conversation execution, check-result orchestration, retry/reconciliation workflows, and operations notifications remain future work.
+
+This is a proposed target layout, to be revised as implementation proceeds. The proposed dependency boundary keeps `wasel_core` independent of `adapters`.
+
+`domain/accounts.py` implements `AccountContextRequest`, `AccountOrderDefaults`, `MerchantChoice`, `AccountContext`, and `AccountContextResult`; `enums.py` adds `DefaultSource` and `AccountContextStatus`. `ports/accounts.py` defines the single async `AccountContextPort` Protocol method, exported by `ports/__init__.py`. `test_account_context.py` supplies 64 focused cases and small synthetic adapters; they are not production integrations or a simulator. Final context fields, automatic single-merchant selection, and failure categories were accepted after the questionnaire. The contract records trusted website context or WhatsApp account/merchant choices; it does not authenticate them. Deployment fallback defaults belong in future company configuration, not core model defaults. Future company adapters own bounded temporary account-lookup retries; limits/timing remain open. No account database, menu renderer, retry implementation, or full company interface is added.
+
+```text
+WASEL/
+├── pyproject.toml                 # Dependencies: fastapi, langgraph, pydantic, sqlalchemy, httpx, pytest
+├── .env.example                   # API keys (LLM, Maps, WhatsApp, Database URL)
+├── docker-compose.yml             # PostgreSQL + Redis (optional) + WASEL API server
+├── README.md                      # Current product behavior, setup, and verification
+├── .gitignore
+│
+├── src/
+│   ├── wasel_core/                # 🔒 100% COMPANY-AGNOSTIC ENGINE (Zero Talabetak imports!)
+│   │   ├── __init__.py
+│   │   ├── domain/                # Pure Pydantic models & enums
+│   │   │   ├── models.py          # Implemented complete order draft; no batch entity
+│   │   │   ├── geo.py             # Implemented GeoResolution contract and input fingerprint
+│   │   │   ├── cases.py           # Implemented case, confirmation, submission contracts
+│   │   │   ├── accounts.py        # Implemented account request/context/default/choice/result records
+│   │   │   ├── creation.py       # Implemented company-creation request/result and exact matching
+│   │   │   ├── lookup.py          # Implemented specific-creation lookup request/result and matching
+│   │   │   ├── validation.py     # Implemented company-validation request/issues/unavailable/result
+│   │   │   ├── enums.py           # Implemented order/geo/submission/account/validation/rejection/lookup enums
+│   │   │   └── events.py          # InboundEvent, OrderSubmitted, CancelRejectedEvent, SLABreachEvent
+│   │   │
+│   │   ├── ports/                 # Account-context, company-validation, creation and lookup Protocols implemented
+│   │   │   ├── __init__.py        # Exports account-context, validation, creation and lookup ports
+│   │   │   ├── accounts.py        # Implemented single async account-context operation
+│   │   │   ├── validation.py      # Implemented single async company validate_order operation
+│   │   │   ├── creation.py        # Implemented single async company create_order operation
+│   │   │   ├── lookup.py          # Implemented single async lookup_order for one creation request
+│   │   │   ├── logistics_port.py  # Proposed remaining operations: general search, custody, etc.
+│   │   │   ├── policy_port.py     # Abstract methods: validate_fields, get_sla_rules, get_zone_map
+│   │   │   ├── messaging_port.py  # Abstract methods: send_text, send_confirmation_card, ask_question
+│   │   │   └── geo_port.py        # Abstract methods: search_landmark, resolve_locality_to_zone
+│   │   │
+│   │   ├── memory/                # Shared Order Case File persistence
+│   │   │   ├── repository.py      # CRUD for OrderCaseFile, ConversationThread, AuditLog
+│   │   │   └── checkpointer.py    # LangGraph state checkpointer for Human-in-the-Loop pauses
+│   │   │
+│   │   ├── tools/                 # Agent-callable tools (bound to Abstract Ports)
+│   │   │   ├── geo_tools.py       # search_lebanese_landmark, check_zone_coverage, detect_ambiguity
+│   │   │   ├── order_tools.py     # validate_order_draft, commit_confirmed_order
+│   │   │   ├── pickup_tools.py    # get_merchant_confirmed_orders_today, notify_pickup_coordinator
+│   │   │   └── exception_tools.py # query_last_holder, record_party_statement, send_branch_report
+│   │   │
+│   │   └── agents/                # Stateful LangGraph Workflows
+│   │       ├── supervisor.py      # Top-level router (routes WhatsApp/Webhook events to the right graph)
+│   │       ├── intake_geo_graph.py       # Stage 1 & 2: Order parsing, Geo disambiguation, Confirmation
+│   │       ├── pickup_graph.py           # Stage 3: Merchant pickup intake & Branch/CS notification
+│   │       └── exception_mediator_graph.py # Stage 4: Rejected-Cancel & Delay detective + Report builder
+│   │
+│   ├── adapters/                  # 🔌 PLUGINS & EXTERNAL INTEGRATIONS
+│   │   ├── companies/
+│   │   │   ├── company_config.py  # Load this deployment's single company configuration
+│   │   │   └── talabetak/         # Talabetak-Specific Plugin
+│   │   │       ├── config.yaml    # 72h SLA rules, required fields, status mappings, pilot branch zones
+│   │   │       ├── api_client.py  # Implements LogisticsSystemPort against Talabetak's REST APIs
+│   │   │       ├── mapper.py      # Translates Talabetak JSON <-> WASEL Canonical Models
+│   │   │       └── webhooks.py    # FastAPI routes receiving Talabetak webhooks (Cancel Rejected, Delay)
+│   │   │
+│   │   ├── channels/
+│   │   │   ├── whatsapp_cloud.py  # Implements MessagingPort for WhatsApp Business API
+│   │   │   └── portal_chat.py     # Implements MessagingPort for Warehouse Data Entry / Web Portal
+│   │   │
+│   │   └── geo/
+│   │       ├── google_places.py   # Implements GeoProviderPort using Google Maps Places/Geocoding API
+│   │       └── lebanon_gazetteer.json # Local cache of Lebanese towns, duplicate names & common aliases
+│   │
+│   └── api/                       # 🚀 FASTAPI ENTRYPOINT
+│       ├── main.py                # Bind one company adapter at startup (Talabetak first)
+│       ├── routes_validation.py   # Synchronous/Async endpoint for Portal & Data Entry validation
+│       └── routes_simulator.py    # Local Mock Server simulating Talabetak APIs & WhatsApp for testing
+│
+└── tests/
+    ├── unit/                      # Tests `wasel_core` using Fake/In-Memory Ports
+    ├── geo_cases/                 # Test suite of tricky Lebanese addresses ("Beirut, Saidaliyyat Safa")
+    └── integration/               # End-to-end tests of Intake -> Pickup -> Rejected Cancel
+```

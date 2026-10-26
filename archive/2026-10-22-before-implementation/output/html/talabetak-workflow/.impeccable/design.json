@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-18T17:08:49.332933+00:00",
+  "title": "Design System: Talabetak × WASEL workflow explorer",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "displayName": "Talabetak Red",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.23791 29.91)",
+          "oklch(26.4% 0.23791 29.91)",
+          "oklch(37.9% 0.23791 29.91)",
+          "oklch(49.3% 0.23791 29.91)",
+          "oklch(60.7% 0.23791 29.91)",
+          "oklch(72.1% 0.23791 29.91)",
+          "oklch(83.6% 0.23791 29.91)",
+          "oklch(95% 0.23791 29.91)"
+        ]
+      },
+      "ink": {
+        "displayName": "Charcoal Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "muted": {
+        "displayName": "Reading Gray",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "line": {
+        "displayName": "Divider Gray",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "wash": {
+        "displayName": "Workflow Wash",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "white": {
+        "displayName": "White Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.00000 89.88)",
+          "oklch(26.4% 0.00000 89.88)",
+          "oklch(37.9% 0.00000 89.88)",
+          "oklch(49.3% 0.00000 89.88)",
+          "oklch(60.7% 0.00000 89.88)",
+          "oklch(72.1% 0.00000 89.88)",
+          "oklch(83.6% 0.00000 89.88)",
+          "oklch(95% 0.00000 89.88)"
+        ]
+      },
+      "teal": {
+        "displayName": "WASEL Teal",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.08306 183.56)",
+          "oklch(26.4% 0.08306 183.56)",
+          "oklch(37.9% 0.08306 183.56)",
+          "oklch(49.3% 0.08306 183.56)",
+          "oklch(60.7% 0.08306 183.56)",
+          "oklch(72.1% 0.08306 183.56)",
+          "oklch(83.6% 0.08306 183.56)",
+          "oklch(95% 0.08306 183.56)"
+        ]
+      },
+      "deep": {
+        "displayName": "Deep WASEL Teal",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.06522 185.70)",
+          "oklch(26.4% 0.06522 185.70)",
+          "oklch(37.9% 0.06522 185.70)",
+          "oklch(49.3% 0.06522 185.70)",
+          "oklch(60.7% 0.06522 185.70)",
+          "oklch(72.1% 0.06522 185.70)",
+          "oklch(83.6% 0.06522 185.70)",
+          "oklch(95% 0.06522 185.70)"
+        ]
+      },
+      "mint": {
+        "displayName": "Mint Field",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.01329 179.47)",
+          "oklch(26.4% 0.01329 179.47)",
+          "oklch(37.9% 0.01329 179.47)",
+          "oklch(49.3% 0.01329 179.47)",
+          "oklch(60.7% 0.01329 179.47)",
+          "oklch(72.1% 0.01329 179.47)",
+          "oklch(83.6% 0.01329 179.47)",
+          "oklch(95% 0.01329 179.47)"
+        ]
+      },
+      "teal-line": {
+        "displayName": "Connection Teal",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.06301 184.90)",
+          "oklch(26.4% 0.06301 184.90)",
+          "oklch(37.9% 0.06301 184.90)",
+          "oklch(49.3% 0.06301 184.90)",
+          "oklch(60.7% 0.06301 184.90)",
+          "oklch(72.1% 0.06301 184.90)",
+          "oklch(83.6% 0.06301 184.90)",
+          "oklch(95% 0.06301 184.90)"
+        ]
+      }
+    },
+    "motion": [
+      {
+        "name": "scope-state",
+        "value": "background .15s, border-color .15s",
+        "purpose": "Scope button hover and retained selection."
+      },
+      {
+        "name": "target-flash",
+        "value": "1.2s ease-out",
+        "purpose": "Brief mint highlight after a continuation link; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1450px"
+      },
+      {
+        "name": "compact",
+        "value": "1100px"
+      },
+      {
+        "name": "rail",
+        "value": "850px"
+      },
+      {
+        "name": "stacked",
+        "value": "580px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Focused scope button",
+      "kind": "button",
+      "refersTo": "scope-node",
+      "description": "A discussed capability; add ds-pending for a candidate scope.",
+      "html": "<button class=\"ds-scope\" type=\"button\"><strong>Capture order details</strong><small>Discussed · open scope</small></button>",
+      "css": ".ds-scope{font-family:Arial,Helvetica,sans-serif;position:relative;display:block;text-align:left;padding:15px 17px;background:var(--white,#fff);border:1px solid var(--teal-line,#609b93);border-radius:9px;color:var(--deep,#004b45);width:254px;cursor:pointer;transition:background .15s,border-color .15s}.ds-scope strong{font-size:16px;line-height:1.3;display:block;padding-right:17px}.ds-scope small{display:block;font-size:12px;margin-top:6px;color:var(--teal,#00695f)}.ds-scope:hover,.ds-scope[aria-current=true]{background:var(--mint,#e8f4f1);border-color:var(--teal,#00695f)}.ds-scope:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:5px}.ds-scope.ds-pending{border-style:dashed}.ds-pending small{color:var(--muted,#575757)}"
+    },
+    {
+      "name": "Workflow node",
+      "kind": "card",
+      "refersTo": "workflow-node",
+      "description": "Static company operation with actor and process description.",
+      "html": "<div class=\"ds-flow\"><span class=\"ds-role\">MERCHANT</span><h3>Enter a customer order</h3><p>Supply the details for each customer-specific delivery job.</p></div>",
+      "css": ".ds-flow{font-family:Arial,Helvetica,sans-serif;background:var(--wash,#f5f5f5);border:1px solid transparent;border-radius:8px;padding:17px 19px;max-width:440px;color:var(--ink,#1f1f1f)}.ds-role{font-size:11px;letter-spacing:.055em;font-weight:700;color:var(--muted,#575757)}.ds-flow h3{font-size:18px;line-height:1.3;margin:4px 0 5px;letter-spacing:-.01em}.ds-flow p{font-size:14px;line-height:1.5;margin:0;color:var(--muted,#575757)}"
+    },
+    {
+      "name": "Operating diagram node",
+      "kind": "card",
+      "refersTo": "detail-node",
+      "description": "Mint variant identifies WASEL investigation and permitted action.",
+      "html": "<div class=\"ds-detail\"><h3>WASEL investigates</h3><p>Use current records and pending work.</p></div>",
+      "css": ".ds-detail{font-family:Arial,Helvetica,sans-serif;background:var(--mint,#e8f4f1);border:1px solid #b9d7cf;border-radius:8px;padding:17px 19px;max-width:540px;color:var(--deep,#004b45)}.ds-detail h3{font-size:17px;margin:0 0 5px;line-height:1.35}.ds-detail p{font-size:14px;margin:0;line-height:1.5}"
+    },
+    {
+      "name": "View tabs",
+      "kind": "nav",
+      "description": "Selected in-page view uses a teal underline.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Workflow</button><button class=\"ds-tab\" aria-selected=\"false\">Scope details</button></nav>",
+      "css": ".ds-tabs{display:flex;gap:26px;min-height:46px}.ds-tab{font:14px Arial,Helvetica,sans-serif;padding:9px 0 12px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted,#575757);text-align:left;cursor:pointer}.ds-tab[aria-selected=true]{color:var(--teal,#00695f);border-bottom-color:var(--teal,#00695f);font-weight:700}.ds-tab:hover{color:var(--teal,#00695f)}.ds-tab:focus-visible{outline:3px solid var(--teal,#00695f);outline-offset:5px}"
+    },
+    {
+      "name": "Continuing agent marker",
+      "kind": "custom",
+      "refersTo": "agent-marker",
+      "description": "One agent alongside the desktop workflow.",
+      "html": "<div class=\"ds-agent\"><span class=\"ds-dot\"></span><h2>WASEL</h2><p>One continuing<br>operations agent</p><span class=\"ds-caption\">Each connection has its own scope.</span></div>",
+      "css": ".ds-agent{font-family:Arial,Helvetica,sans-serif;background:var(--mint,#e8f4f1);border:1px solid #c6ded8;border-radius:12px;padding:26px 15px;text-align:center;width:138px}.ds-dot{display:block;width:12px;height:12px;background:var(--teal,#00695f);border-radius:50%;margin:0 auto 14px}.ds-agent h2{font-size:25px;letter-spacing:.055em;line-height:1.1;margin:0;color:var(--teal,#00695f)}.ds-agent p{margin:12px 0;color:var(--deep,#004b45);font-size:14px;line-height:1.5}.ds-caption{display:block;border-top:1px solid #c6ded8;padding-top:13px;color:var(--deep,#004b45);font-size:12px;line-height:1.5}"
+    },
+    {
+      "name": "Meeting notes button",
+      "kind": "button",
+      "description": "Per-step annotation control, also available outside edit mode. The second button shows saved content; the text itself appears only in the native modal.",
+      "html": "<div class=\"ds-notes-examples\"><button type=\"button\" class=\"ds-notes\">Notes</button><button type=\"button\" class=\"ds-notes ds-has-notes\" aria-label=\"Meeting notes for this step (has notes)\">Notes<span class=\"ds-notes-dot\" aria-hidden=\"true\"></span></button></div>",
+      "css": ".ds-notes-examples{display:flex;gap:12px}.ds-notes{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:5px 8px;border:1px solid var(--line,#d7d7d7);border-radius:6px;background:var(--white,#fff);color:var(--muted,#575757);font:11px/1.2 Arial,Helvetica,sans-serif;cursor:pointer}.ds-notes:hover,.ds-notes.ds-has-notes{color:var(--deep,#004b45);border-color:var(--teal-line,#609b93);background:var(--mint,#e8f4f1)}.ds-notes:focus-visible{outline:2px solid var(--teal,#00695f);outline-offset:3px}.ds-notes-dot{width:5px;height:5px;border-radius:50%;background:currentColor}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One workflow, focused points of action",
+    "overview": "This record applies only to this folder's built workflow explorer. The approved composition extends the original Talabetak visual world: the original logo, Arial, red, charcoal, white and light gray. Teal and mint distinguish one WASEL operations agent. It does not replace either brand's identity.\n\nThe overview is a vertical operation with intermediate clickable scope nodes and one agent alongside. Scope details occupy an in-page tab. Each detail view explains possible investigation, action, waiting, reassessment and handover, alongside access and limits. This is a static working proposal; the visual states describe discussion status and selected content.",
+    "keyCharacteristics": [
+      "Original Talabetak logo and Arial hierarchy.",
+      "Gray company workflow with red sequence markers.",
+      "Teal connections through focused scope buttons to one WASEL rail.",
+      "Flat surfaces, thin rules and restrained rounded corners.",
+      "In-page details with return position and focus preserved."
+    ],
+    "rules": [
+      {
+        "name": "The Identity Separation Rule",
+        "body": "Red belongs to the company sequence. Teal and mint identify WASEL scopes, connections and supported activity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Template Type Rule",
+        "body": "Preserve Arial and clear weight hierarchy. The original template is the authority for this interface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Status Redundancy Rule",
+        "body": "Solid scope outlines mean discussed; dashed outlines mean candidate scopes to review. Visible text repeats each status. Neither treatment means Talabetak approval.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the original Talabetak logo, Arial and red/neutral identity.",
+      "**Do** connect each WASEL scope to its specific workflow point and the single continuing agent.",
+      "**Do** repeat solid/dashed discussion status in visible text.",
+      "**Do** retain keyboard access, mobile reflow, local resources and return scroll/focus.",
+      "**Do** keep authority limits and unresolved evidence visible in each detail scope."
+    ],
+    "donts": [
+      "**Don't** imply that discussed scopes are company-approved or connected to live systems.",
+      "**Don't** turn distinct delivery outcomes into a single sequential path.",
+      "**Don't** add repeated category eyebrows above already clear detail headings.",
+      "**Don't** infer a requirement to contact people or apply an action in every case.",
+      "**Don't** generalize this explorer's topology into a layout rule for unrelated screens."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+<section class="phase-dashboard" aria-label="WASEL phased rollout architecture" data-phase-mode="1">
+  <header class="phase-dashboard-header"><h2>WASEL rollout architecture</h2><p>One core. Two stages of operational reach.</p></header>
+  <div class="phase-switcher" role="tablist" aria-label="Rollout phase">
+    <button type="button" class="phase-mode" role="tab" id="phase-mode-1" data-phase-mode-button="1" aria-selected="true" aria-controls="phase-architecture-panel">Phase 1 · Core Agentic Brain (MVP)</button>
+    <button type="button" class="phase-mode" role="tab" id="phase-mode-2" data-phase-mode-button="2" aria-selected="false" aria-controls="phase-architecture-panel" tabindex="-1">Phase 2 · Full Operational Extension</button>
+    <button type="button" class="phase-mode" role="tab" id="phase-mode-all" data-phase-mode-button="all" aria-selected="false" aria-controls="phase-architecture-panel" tabindex="-1">All Workflow Steps</button>
+  </div>
+  <div id="phase-architecture-panel" role="tabpanel" aria-labelledby="phase-mode-1">
+    <p class="phase-banner" id="phase-executive-banner"></p>
+    <div class="phase-architecture">
+      <svg class="architecture-wires" aria-hidden="true" focusable="false"></svg>
+      <section class="architecture-column architecture-inputs" aria-label="Input and trigger channels"><h3>Input &amp; trigger channels</h3>
+        <div class="architecture-channels">
+          <div class="architecture-channel" data-channel="whatsapp" data-node-phase="1"><strong>Official CS WhatsApp</strong><p>Text, Lebanese voice notes &amp; waybill photos</p></div>
+          <div class="architecture-channel" data-channel="webhooks" data-node-phase="1"><strong>Talabetak Status Webhooks</strong><p>Delay + reason · Cancel Request · 72h SLA timer</p></div>
+          <div class="architecture-channel" data-channel="scans" data-node-phase="2"><strong>Warehouse &amp; Branch Barcode Scans</strong><p>Pickup handoff, transfer manifests &amp; dispatch cutoffs</p><small>Phase 2 Extension</small></div>
+          <div class="architecture-channel" data-channel="recipient" data-node-phase="2"><strong>End-Recipient WhatsApp</strong><p>Proactive GPS location pins &amp; COD readiness</p><small>Phase 2 Extension</small></div>
+        </div>
+      </section>
+      <section class="architecture-core" aria-label="WASEL agentic brain"><h3>WASEL CORE</h3><p>Read the situation. Reason, ask and act. Keep the context until the issue is resolved.</p>
+        <div class="core-modules">
+          <section class="core-module"><h4>Multimodal Perception</h4><p>OCR for paper bills; Arabic, French &amp; English voice and text parsing.</p></section>
+          <section class="core-module"><h4>Geographic &amp; Rule Reasoning</h4><p>Lebanese zones, branch coverage &amp; the 72-hour SLA watchdog.</p></section>
+          <section class="core-module"><h4>Stateful HITL Memory</h4><p>Human-in-the-loop context. Pause for merchant YES/NO approvals and replies.</p></section>
+          <section class="core-module"><h4>Safe API Execution</h4><p>Guardrailed reads and writes, with escalation to human CS staff.</p></section>
+        </div><p class="core-continuity">Phase 2 extends this same brain.</p>
+      </section>
+      <section class="architecture-column architecture-targets" aria-label="Targeted Talabetak operations"><h3>Targeted Talabetak operations</h3><div class="architecture-target-groups"></div></section>
+    </div>
+    <p class="architecture-footer">Select an operation to open its scope or workflow step. Phase labels describe the proposed rollout; all Talabetak workflow steps remain visible below.</p>
+  </div>
+</section>

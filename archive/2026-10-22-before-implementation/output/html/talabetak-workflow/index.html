@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Talabetak × WASEL — Workflow and scopes</title>
+  <link rel="stylesheet" href="workflow.css">
+  <script src="workflow-model.js" defer></script>
+  <script src="workflow-data.js" defer></script>
+  <script src="workflow.js" defer></script>
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <!-- THESIS: Each WASEL connection has a named scope, with its own inspectable operating diagram.
+       OWN-WORLD: Preserve Talabetak red, charcoal, white, Arial and gray workflow geometry; reserve teal/mint for WASEL.
+       STORY: Follow the real operation vertically, select a scope, inspect access and action limits, then return to the same place.
+       FIRST VIEWPORT: Original logo and two in-page tabs; vertical workflow left, scope nodes between it and one sticky WASEL agent.
+       FORM: User-selected vertical workflow with intermediate scope nodes and detail tabs. Exact composition is already authorized.
+       FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+  <a class="skip-link" href="#main-content">Skip to workflow</a>
+  <header class="site-header">
+    <div class="header-inner"><a class="home" href="#workflow" aria-label="Talabetak workflow"><img src="talabetak-logo.png" width="158" height="42" alt="Talabetak — moving you forward"></a><p class="header-purpose">Second meeting <span> / </span> Working proposal</p><div class="header-wasel">WASEL</div></div>
+    <nav class="view-tabs" role="tablist" aria-label="Workflow views">
+      <button class="view-tab" id="overview-tab" type="button" role="tab" aria-selected="true" aria-controls="overview">Workflow</button>
+      <button class="view-tab" id="scope-tab" type="button" role="tab" aria-selected="false" aria-controls="scope-view" hidden>Scope details</button>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section id="overview" role="tabpanel" aria-labelledby="overview-tab">
+      <div class="intro"><h1>Talabetak’s workflow.<br><span>WASEL’s points of action.</span></h1><div class="intro-copy"><p>Follow the operation. Open a scope node to inspect what WASEL can access, ask and do at that point.</p><p class="proposal-note">Proposed capabilities. API access and action permissions remain to be confirmed.</p></div></div>
+      <nav class="chapter-nav" aria-label="Workflow stages"><a href="#pickup">Pickup</a><a href="#warehouse">Warehouse</a><a href="#dispatch">Dispatch</a><a href="#delivered">Delivered</a><a href="#delays">Delays</a><a href="#returns">Cancellation &amp; returns</a></nav>
+      <div class="map-head" aria-hidden="true"><span>Talabetak’s operation</span><span>Focused scope · select to open</span><span>One agent</span></div>
+      <div class="map-layout">
+        <div id="flow-map" class="flow-map"></div>
+        <aside class="agent-column" aria-label="WASEL operations agent"><div class="agent-spine" aria-hidden="true"></div><div class="agent-marker"><span class="agent-dot" aria-hidden="true"></span><h2>WASEL</h2><p>One continuing<br>operations agent</p><span class="agent-caption">Each connection has its own scope.</span></div></aside>
+      </div>
+      <footer class="overview-footer"><p>Workflow: company-supplied process map, adapted with your app-intake and Baalbek routing clarification.</p><p>“Discussed” means explored together here. It does not mean approved by Talabetak.</p></footer>
+    </section>
+    <section id="scope-view" role="tabpanel" aria-labelledby="scope-tab" hidden></section>
+  </main>
+  <div class="sr-only" id="view-announcement" aria-live="polite"></div>
+</body>
+</html>
