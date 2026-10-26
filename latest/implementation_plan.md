@@ -1,8 +1,8 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## Current Stage 0 status — 2026-10-26
+## Current Stage 0 status — 2026-10-27
 
-The accepted Stage 0 code is implemented and locally verified. Final sharing is **incomplete**: application `fddda60492aa263a651b36f39b5e82aff1a45e8d` is published; local `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f` adds CI, package checks and correct storage-writer audit attribution but its push was rejected because the current GitHub OAuth credential lacks `workflow` scope. The connected GitHub tool also cannot access this private repository (404). No remote CI run exists yet. Do not mark the shared Stage 0 increment complete until that commit is published and its actual checks are verified.
+The accepted Stage 0 foundation is implemented, verified and published at application `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f`. [GitHub checks](https://github.com/haf330/WASEL/actions/runs/40409657037) passed on Python 3.12 and 3.13: each job passed 710 tests, lint/formatting, eleven README examples and the sdist/wheel build. The earlier GitHub workflow-permission blocker was resolved after the owner refreshed access. This completes the accepted synthetic foundation; it does not establish live-company or LLM behavior.
 
 All 100 answers are in `stage_0_completion_discussion.md`; question 100 confirms answers 21–30. Implemented scope: existing order/geography/case/account/validation/creation/lookup/storage contracts plus complete transient batch/single inputs, delivery-problem records, status/custody reads, plain-text messaging/delivery records and policy/memory interfaces; strict immutable TOML settings; synthetic SQLite cases, conversations/messages, receipt deduplication, audit and request/attempt journals; explicit lifecycle/admin commands; modular synthetic company with persistent state and loopback HTTP/client; local integration/package checks. Existing order/case/company contract schemas remain intact.
 
@@ -12,7 +12,7 @@ Runnable Stage 0 uses invented data only. `real_data_enabled=true` is rejected a
 
 The implementation replaces the proposed SQLAlchemy/YAML/FastAPI stack with standard-library SQLite/TOML/loopback HTTP for this local foundation. A company-specific Talabetak connector and unconfirmed 72-hour rules are not Stage 0 implementations. Scenario data is replaceable; capabilities remain separate modules behind existing interfaces. Production traffic scale/PostgreSQL/hosting are unverified.
 
-Dashboard: **23 of 56 whole-project items** complete. CI publication/execution is a separate white item. Contract completion, local simulation and unimplemented live workflows are separate. Dashboard source/export, JavaScript syntax, graph inventory and references are checked structurally; no visual browser QA is claimed. The separate historical learning map stays pinned to `51a9afb`.
+Dashboard: **24 of 56 whole-project items** complete. CI publication/execution is verified and green. Contract completion, local simulation and unimplemented live workflows are separate. Dashboard source/export, JavaScript syntax, graph inventory and references are checked structurally; no visual browser QA is claimed. The separate historical learning map stays pinned to `51a9afb`.
 
 
 ## Historical Stage 0 completion checkpoint 3 — 2026-10-26
@@ -44,12 +44,12 @@ Dashboard: 18 of 52 whole-project items are complete, splitting five new contrac
 
 Implement small increments together. The stages below are proposals; revise their scope and order when evidence supports a better approach. Define acceptance criteria for each selected increment before implementing it.
 
-The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 23 of 56 mapped WASEL work items; two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
+The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 24 of 56 mapped WASEL work items; two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
 
-## Current progress — 2026-10-26
+## Current progress — 2026-10-27
 
-- Stage 0 implementation and local checks are ready; final CI publication and remote verification are blocked by GitHub OAuth workflow permission. Keep the shared increment open.
-- Published checkpoints: contracts/settings `40cb311`; SQLite memory `12c6378`; synthetic simulator/HTTP `fddda60`. Local final CI/audit/package commit: `f800d39`, not yet pushed.
+- Accepted Stage 0 scope is complete. Application code is published and both remote CI jobs pass; this workspace checkpoint records the paired handoff and dashboard.
+- Published checkpoints: contracts/settings `40cb311`; SQLite memory `12c6378`; synthetic simulator/HTTP `fddda60`. Final CI/audit/package commit `f800d39` is published and verified by the linked GitHub run.
 - Stages 1–4 execution have not started. Real company capabilities and incomplete-input retention remain unverified/open.
 - The dated completed-increment sections below retain historical scopes and test counts; the current status above supersedes their execution omissions.
 
@@ -188,9 +188,9 @@ Accepted revised scope: all 100 answers in `stage_0_completion_discussion.md`. T
 | Synthetic company | Separate persistent account/validation/creation/lookup modules, current fake permissions, protected/unprotected duplicate profiles, selected failures, delayed lookup, forward clock and isolated reset/new number namespace. |
 | Local HTTP/client | Loopback-only, explicit simulation envelope, typed matching results, safe error codes, no hidden creation/lookup retry; recording messaging adapter sends nothing externally. |
 | Verification/package | 710 tests, eleven README examples, lint/format, clean locked install, sdist/wheel build and installed-wheel checks pass locally. |
-| GitHub checks | Workflow prepared locally for Python 3.12/3.13 pushes/PRs. Publishing blocked by missing OAuth `workflow` scope; no remote run yet. |
+| GitHub checks | Published workflow for Python 3.12/3.13 pushes/PRs; both jobs passed all checks in [run 40409657037](https://github.com/haf330/WASEL/actions/runs/40409657037) at `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f`. |
 
-Stage 0 completion gate: publish the pending final application commit, verify its actual GitHub checks, publish matching workspace handoff/dashboard and confirm both remotes/statuses. Leave this gate open until then. Scope excludes real adapters/authentication, LLM reasoning, intake/menus/confirmation execution, uploaded contents/spreadsheet parsing, dispatch/retry/recovery orchestration, pickup, exception persistence/handling and production hosting. T001 and all real-data retention durations remain open; simulator data establishes no company fact.
+Stage 0 completion evidence: published application `f800d39`, successful remote checks, and this paired workspace handoff/dashboard. Verify both remote refs and clean statuses at publication; read the actual workspace SHA from Git. Scope excludes real adapters/authentication, LLM reasoning, intake/menus/confirmation execution, uploaded contents/spreadsheet parsing, dispatch/retry/recovery orchestration, pickup, exception persistence/handling and production hosting. T001 and all real-data retention durations remain open; simulator data establishes no company fact.
 
 ## STAGE 1: The Geo-Disambiguation & Address Reasoning Engine
 **Goal:** Interpret address text internally, derive locality and routing information where possible, and flag unresolved geography for operations during route splitting.
