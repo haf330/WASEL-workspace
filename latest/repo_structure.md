@@ -1,6 +1,79 @@
 # WASEL — Scalable Repository Structure
 
-## Stage 0 completion checkpoint 3 — 2026-10-26
+## Current Stage 0 status — 2026-10-26
+
+The accepted Stage 0 code is implemented and locally verified. Final sharing is **incomplete**: application `fddda60492aa263a651b36f39b5e82aff1a45e8d` is published; local `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f` adds CI, package checks and correct storage-writer audit attribution but its push was rejected because the current GitHub OAuth credential lacks `workflow` scope. The connected GitHub tool also cannot access this private repository (404). No remote CI run exists yet. Do not mark the shared Stage 0 increment complete until that commit is published and its actual checks are verified.
+
+All 100 answers are in `stage_0_completion_discussion.md`; question 100 confirms answers 21–30. Implemented scope: existing order/geography/case/account/validation/creation/lookup/storage contracts plus complete transient batch/single inputs, delivery-problem records, status/custody reads, plain-text messaging/delivery records and policy/memory interfaces; strict immutable TOML settings; synthetic SQLite cases, conversations/messages, receipt deduplication, audit and request/attempt journals; explicit lifecycle/admin commands; modular synthetic company with persistent state and loopback HTTP/client; local integration/package checks. Existing order/case/company contract schemas remain intact.
+
+Verification: **710 tests**, eleven README Python examples, Ruff lint/format checks, an offline locked clean install, sdist/wheel build and installed-wheel imports/tests pass. Tests exercise actual SQLite restart/concurrent writers/migrations/corruption/lock/unknown commitment/rollback, and actual loopback HTTP loss after creation, delayed visibility, current fake permissions, protected/unprotected duplicates and result binding. Local HTTP checks needed socket permission. No real company, WhatsApp or LLM call ran. No LLM-powered behavior was implemented; real LLM evaluation remains required for Stage 1/2 reasoning.
+
+Runnable Stage 0 uses invented data only. `real_data_enabled=true` is rejected and real connection mode cannot silently fall back to simulation. A caller's synthetic-data label cannot prove that arbitrary text contains no real data. T001, real retention periods and company contracts remain open. No automatic retention scheduler or live-data policy is invented. Stages 1–4 execution, real authentication, website/WhatsApp integration, geographic reasoning, recovery, pickup/exception handling, general order search and amendments remain future work. Delivery-problem persistence is Stage 4; batch spreadsheet parsing/uploads are Stage 2.
+
+The implementation replaces the proposed SQLAlchemy/YAML/FastAPI stack with standard-library SQLite/TOML/loopback HTTP for this local foundation. A company-specific Talabetak connector and unconfirmed 72-hour rules are not Stage 0 implementations. Scenario data is replaceable; capabilities remain separate modules behind existing interfaces. Production traffic scale/PostgreSQL/hosting are unverified.
+
+Dashboard: **23 of 56 whole-project items** complete. CI publication/execution is a separate white item. Contract completion, local simulation and unimplemented live workflows are separate. Dashboard source/export, JavaScript syntax, graph inventory and references are checked structurally; no visual browser QA is claimed. The separate historical learning map stays pinned to `51a9afb`.
+
+
+## Actual application files — 2026-10-26
+
+The runtime includes both `wasel_core` and `wasel_runtime` in the built wheel. Product examples are under `WASEL/examples/`; CI is `.github/workflows/checks.yml`; README verification is `scripts/check_readme_examples.py`. Runtime databases/build outputs remain ignored. Current source inventory:
+
+```text
+src/wasel_core/__init__.py
+src/wasel_core/adapters/__init__.py
+src/wasel_core/adapters/recording_messaging.py
+src/wasel_core/domain/__init__.py
+src/wasel_core/domain/accounts.py
+src/wasel_core/domain/case_storage.py
+src/wasel_core/domain/cases.py
+src/wasel_core/domain/creation.py
+src/wasel_core/domain/enums.py
+src/wasel_core/domain/exceptions.py
+src/wasel_core/domain/geo.py
+src/wasel_core/domain/geographic_evidence.py
+src/wasel_core/domain/geographic_resolution.py
+src/wasel_core/domain/intake.py
+src/wasel_core/domain/logistics.py
+src/wasel_core/domain/lookup.py
+src/wasel_core/domain/memory.py
+src/wasel_core/domain/messaging.py
+src/wasel_core/domain/models.py
+src/wasel_core/domain/policy.py
+src/wasel_core/domain/records.py
+src/wasel_core/domain/validation.py
+src/wasel_core/memory/__init__.py
+src/wasel_core/memory/cases.py
+src/wasel_core/memory/database.py
+src/wasel_core/memory/operations.py
+src/wasel_core/ports/__init__.py
+src/wasel_core/ports/accounts.py
+src/wasel_core/ports/case_storage.py
+src/wasel_core/ports/creation.py
+src/wasel_core/ports/geographic_evidence.py
+src/wasel_core/ports/geographic_resolution.py
+src/wasel_core/ports/logistics.py
+src/wasel_core/ports/lookup.py
+src/wasel_core/ports/memory.py
+src/wasel_core/ports/messaging.py
+src/wasel_core/ports/policy.py
+src/wasel_core/ports/validation.py
+src/wasel_runtime/__init__.py
+src/wasel_runtime/__main__.py
+src/wasel_runtime/settings.py
+src/wasel_runtime/simulator/__init__.py
+src/wasel_runtime/simulator/accounts.py
+src/wasel_runtime/simulator/client.py
+src/wasel_runtime/simulator/company.py
+src/wasel_runtime/simulator/creation.py
+src/wasel_runtime/simulator/fixtures.py
+src/wasel_runtime/simulator/http.py
+src/wasel_runtime/simulator/lookup.py
+src/wasel_runtime/simulator/state.py
+src/wasel_runtime/simulator/validation.py
+```
+
+## Historical Stage 0 completion checkpoint 3 — 2026-10-26
 
 The modular synthetic company now executes account lookup, validation, creation and original-submission lookup through existing ports, both directly and over loopback HTTP. Its separate SQLite file persists fake orders/permission overrides/forward-clock offset across restart. Startup fixture snapshots are strict; scenario data selects normal/partial/error/unavailable/refused/lost-reply/delayed/unprotected outcomes. Creation rechecks current synthetic access. Protected repeated requests preserve a number; changed inputs under one reference are refused. Multiple/hidden/empty matches remain inconclusive. Recorded final fake noncreation is explicitly synthetic evidence. Reset changes the order-number namespace and cannot reset the WASEL application file.
 
@@ -9,7 +82,7 @@ The modular synthetic company now executes account lookup, validation, creation 
 Verification: 708 tests and Ruff checks pass, including actual loopback HTTP calls, a connection dropped after creation commit, current-permission changes, concurrent protected creation, persistence/reset, malformed result matching, bounded reads, no hidden write/lookup retries and SQLite/journal/case composition. Local HTTP tests required sandbox escalation and passed with loopback socket access. CI and final package/documentation checks remain next. Dashboard 23 of 55; source/export and JavaScript are checked structurally without visual browser QA.
 
 
-## Stage 0 completion checkpoint 2 — 2026-10-26
+## Historical Stage 0 completion checkpoint 2 — 2026-10-26
 
 SQLite persistence now implements the existing complete-case contract with scoped latest reads, atomic revision replacement, safe failures, corruption checks and no hidden write retries. Related case/journal/attempt and metadata-audit writes commit together. Operation memory persists exact synthetic messages/reply/file references, one active actor/channel operation, separate merchant contexts, duplicate-ID tombstones, closure and scoped message deletion. Original request/translated-parameter journals are immutable; attempt events remain separate. These records do not prove dispatch or implement recovery.
 
@@ -18,7 +91,7 @@ Explicit module commands now exist: `python -m wasel_runtime --settings examples
 Verification: 682 tests, Ruff lint/formatting and eleven README examples pass. New checks use actual SQLite files for restart, scope, two concurrent writers, corruption, audit rollback, locks, lost commit acknowledgment, journal binding, deduplication and explicit setup/upgrade. Simulator/HTTP and CI remain next. Dashboard: 22 of 55; synthetic memory/audit/journal execution is separate from unimplemented conversations, field-change history and recovery workflows. No visual browser QA or live company/LLM verification is claimed.
 
 
-## Stage 0 completion checkpoint 1 — 2026-10-26
+## Historical Stage 0 completion checkpoint 1 — 2026-10-26
 
 Accepted scope is recorded in `stage_0_completion_discussion.md` (all 100 answers). Implemented new complete single/batch inputs, delivery-problem snapshots, status/custody, plain-text messaging/delivery, policy and operation-memory contracts, and strict TOML startup settings with separate synthetic resources. A recording messaging adapter accepts synthetic messages without contacting people. Existing order/geography/case/account/creation/lookup/storage schemas remain unchanged.
 
@@ -27,7 +100,7 @@ Verification: 670 tests pass, plus Ruff lint/formatting. The 17 new cases cover 
 Dashboard: 18 of 52 whole-project items are complete, splitting five new contracts from their unimplemented workflows and marking supplied-settings/interface scope complete. Verified contracts are not integration evidence. The historical learning map stays pinned to application `51a9afb`.
 
 
-## Current workspace state — 2026-10-26
+## Historical workspace baseline — before Stage 0 completion
 
 `WASEL/` is an independent local Git repository. Implemented files now include `pyproject.toml`, `uv.lock`, `README.md`, `.gitignore`, `src/wasel_core/__init__.py`, `src/wasel_core/domain/{__init__,enums,models,geo,geographic_resolution,geographic_evidence,case_storage,cases,accounts,validation,creation,lookup}.py`, `src/wasel_core/ports/{__init__,accounts,validation,creation,lookup,geographic_resolution,geographic_evidence,case_storage}.py`, and `tests/unit/{test_order_draft,test_geo_resolution,test_order_case_file,test_account_context,test_company_validation,test_company_creation,test_company_lookup,test_geographic_resolution,test_geographic_evidence,test_case_storage}.py`. `CanonicalOrderDraft`, the separate `GeoResolution` result contract, `OrderCaseFile`, its confirmation/submission records, the account-context, company-validation, company-creation, company-lookup and complete-case storage records/ports, and their supporting enums are implemented. The local `.venv/` and generated caches are ignored. The target tree below still includes future components; it is not the current file inventory.
 
@@ -59,15 +132,15 @@ Requests carry minimal text OR one map link, explicit nullable country restricti
 
 `domain/geographic_resolution.py` implements four immutable records: `CompanyGeoAssignment`, `CompanyGeoArea`, `CompanyGeoSnapshot` and `GeoResolutionRequest`. `ports/geographic_resolution.py` defines only async `GeographicResolutionPort.resolve_geography(request) -> GeoResolution`. Domain/port package exports include them. `test_geographic_resolution.py` adds 59 synthetic cases, including compatibility with existing case/validation/creation/lookup records across entry channels. At that increment, verification totaled 524 tests and nine README Python examples, plus Ruff lint/formatting; dashboard 9 of 45. Current evidence-contract totals are above.
 
-The snapshot supplies explicit source/scope/coverage completeness, optional mapping version, area definitions and permitted assignment combinations. Request result checks enforce address/context matching, supplied version and referenced assignment combinations; they cannot verify geographic truth, authority, applicability, exclusion or freshness. Company data loaders and applicability selection remain future integrations. That operation increment added no provider interface; the subsequent evidence interface is implemented above. A full policy/configuration system, provider adapter, LLM engine, workflow, timeout/retry executor, persistence, source-history store and operations delivery remain proposals below. The separate `system-map/` learning artifacts stay pinned to application baseline `51a9afb`, so their inventory is historical rather than the current geographic-operation inventory.
+The snapshot supplies explicit source/scope/coverage completeness, optional mapping version, area definitions and permitted assignment combinations. Request result checks enforce address/context matching, supplied version and referenced assignment combinations; they cannot verify geographic truth, authority, applicability, exclusion or freshness. Company data loaders and applicability selection remain future integrations. That operation increment added no provider interface; the subsequent evidence interface is implemented above. Strict supplied policy/settings, synthetic persistence and local transport now exist above. Live providers, LLM/workflow execution, real integration retries and operations delivery remain future work. The separate `system-map/` learning artifacts stay pinned to application baseline `51a9afb`, so their inventory is historical rather than the current geographic-operation inventory.
 
-## Proposed application layout
+## Older proposed future application layout — actual implementation is listed above
 
 Workspace learning artifacts — 2026-10-26: `latest/system-map/` contains the interactive `wasel-system-map.html` fragment, rendered `preview.html`, complete `reference.md`, machine-readable `inventory.json`, and their maintainable sources `generate.py`, `template.html`, and `guide.md`. These files belong to this workspace, not `WASEL/`. The generator reads all production Python declarations and a separate test evidence index without changing application source. The map is pinned to application `51a9afb` and labels proposed layouts/workflows separately from implemented contracts. Source hashes and line references support checking the snapshot; it does not inspect a running deployment.
 
 `latest/core_order_intake_discussion.md` records accepted future core flows and the completed case-model discussion. `domain/cases.py` implements only data contracts: a case reuses its nested draft UUID, holds optional matching geography and confirmation/submission records, and links an official company number. The current/submitted snapshots are separate. Confirmation evidence and business-content matching, submission outcomes/reasons, UTC event ordering, immutable nested records, and derived operations review are tested in `test_order_case_file.py`. No extra case identity, batch entity, conversation/audit storage, or persistence has been added.
 
-Both WASEL-submitted and website/company-created cases are supported as data. Website cases do not need invented WASEL confirmation/submission history. Intended future website integration calls shared checks/geographic reasoning before company-owned creation and then links the creation result to the WASEL case. Actual hooks, company lookup, and persistence remain unimplemented/unverified. Shared checks and reasoning coordinate company-provided policy/adapters; merchant-specific restrictions remain company-owned. T002/T005/T006/T007 track external contracts.
+Both WASEL-submitted and website/company-created cases are supported as data. Website cases do not need invented WASEL confirmation/submission history. Intended future website integration calls shared checks/geographic reasoning before company-owned creation and then links the creation result to the WASEL case. Actual company hooks/lookup remain unverified; synthetic case/operation persistence is implemented above. Shared checks and reasoning coordinate company-provided policy/adapters; merchant-specific restrictions remain company-owned. T002/T005/T006/T007 track external contracts.
 
 `domain/validation.py` implements company-validation request, issue, unavailable-check, and result records; `ports/validation.py` implements the single async Protocol interface `CompanyOrderValidationPort.validate_order`. Requests check order/account identity consistency and optional geographic matching. Reports distinguish execution/failure status, errors/warnings, required versus optional unavailable checks, and derived submission blocking. Full-request fingerprints detect changed inputs, including metadata/account/geographic snapshots. Results are separate from the case. `test_company_validation.py` adds 63 synthetic contract cases; at that increment 316 total tests and six README examples passed, plus Ruff lint/formatting. The map had 6 of 42 items complete at that increment. Website entry keeps company checks company-owned and requests WASEL checks/geography; WhatsApp additionally needs company validation. Real check execution, adapter retries, authentication, workflows, and integrations remain unimplemented.
 

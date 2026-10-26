@@ -10,6 +10,8 @@ May WASEL retain incomplete order information while it asks the merchant or staf
 
 Decision pending: Whether incomplete orders may exist as drafts, where they are stored, and when they can be submitted. No answer has been assumed.
 
+Stage 0 foundation update — 2026-10-26: synthetic case/conversation/audit/request journals and a fake company now exist. The owner's 100-question design acceptance does not answer T001 or grant real-data retention permission. Runnable Stage 0 rejects real-data saving. No real retention periods are selected; simulated accounts/orders are not company evidence.
+
 ## T002 — Exact order contract and input rules
 
 Status: Open. Customer and phone decisions are tentative pending this answer.

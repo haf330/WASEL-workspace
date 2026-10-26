@@ -3,11 +3,11 @@
 ## Current shared application checkpoint — 2026-10-26
 
 - Application repository: `haf330/WASEL`, shared branch `main`.
-- Reviewed application commit: `fddda60492aa263a651b36f39b5e82aff1a45e8d` — add synthetic company simulator and loopback HTTP/client.
+- Reviewed shared application commit: `fddda60492aa263a651b36f39b5e82aff1a45e8d` — simulator/HTTP checkpoint. Local final `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f` is verified but **not pushed** (workflow permission).
 - Workspace repository: `haf330/WASEL-workspace`, shared branch `main`. Read its actual checkout SHA with `git rev-parse HEAD`; this file does not contain its own commit's future SHA.
 - Implemented: complete order, geographic result, case/confirmation/submission, account-context, company-validation, creation, specific-creation lookup and geographic resolution request/company-snapshot records/interfaces and geographic evidence request/findings/results/provider interface and complete-case storage records/results/interface plus deterministic checks. See the three living documents and code for exact scope.
-- Latest application verification: 708 tests and Ruff checks pass, including actual loopback HTTP, SQLite restart/concurrency/failure tests and existing contracts. Synthetic data only; no real company/LLM behavior.
-- Dashboard: 23 of 55 whole-project items complete. Source/export and JavaScript checked structurally; no visual browser QA claimed. Real workflows/integrations stay incomplete.
+- Latest local verification: 710 tests, Ruff lint/formatting, eleven README examples, clean locked install, sdist/wheel build and installed-wheel tests pass. Shared simulator checkpoint had 708 tests. No remote CI run or live company/LLM behavior is claimed.
+- Dashboard: 23 of 56 whole-project items complete; CI publication/execution is white. Source/export, syntax, inventory and graph references checked structurally; no visual browser QA claimed.
 - No live company adapter, authentication enforcement, intake, geographic reasoning, actual company lookup, retries, agent tools or recovery workflow exists. Synthetic SQLite memory now executes.
 - T001 and external company questions remain open. Geographic compatibility, current company authorization, correlation, definitive noncreation evidence, idempotency and safe retries are not established by records or tests.
 
@@ -16,6 +16,12 @@ Stage 0 completion checkpoint 1 — 2026-10-26: application `40cb311` adds compl
 Stage 0 completion checkpoint 2 — 2026-10-26: application `12c637833205f46b08b31a3154861a4f671d07a7` implements synthetic SQLite case/operation/audit/journal memory and explicit configuration/setup/upgrade/delete/inspect commands. 682 tests pass. Simulator/HTTP and CI remain in progress under the published completion reservation. T001 and real retention periods remain open.
 
 Stage 0 completion checkpoint 3 — 2026-10-26: application `fddda60492aa263a651b36f39b5e82aff1a45e8d` implements modular persistent fake company operations, loopback HTTP/client, chosen faults, current synthetic permissions, forward clock and isolated reset with a fresh namespace. 708 tests pass, including actual connection loss after commit. CI/package/final documentation checks remain in progress under the completion reservation.
+
+## Pending final publication — action required
+
+All 100 decisions are accepted and local Stage 0 code is implemented. Application `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f` is one local commit ahead of published `fddda60492aa263a651b36f39b5e82aff1a45e8d`. GitHub's push rejection specifically requires OAuth `workflow` scope. No force push/history rewrite is needed. The GitHub connector returned 404 for this private repository, so it is not an available authorized publishing channel.
+
+The human can refresh the GitHub CLI credential with `gh auth refresh -h github.com -s workflow`, completing GitHub's own browser consent. Never paste credentials into chat or files. Then fetch both repositories, verify upstream is still the reviewed baseline, push the pending application commit normally, inspect its actual checks and finish the paired workspace handoff/dashboard. Local tests are not remote CI evidence. Do not treat this partial two-repository checkpoint as completed shared Stage 0.
 
 ## Active product increments
 
@@ -35,7 +41,7 @@ Geographic essentials follow-up — 2026-10-26: the same ledger records accepted
 
 | Owner | Scope | Application branch/base SHA | Workspace branch/base SHA | State / next action |
 | --- | --- | --- | --- | --- |
-| Codex (Stage 0 completion chat) | Remaining Stage 0 contracts/settings; SQLite memory/journaling/commands; modular synthetic simulator + local HTTP/client; integration tests/CI/docs/dashboard. No real adapters, incomplete-order storage, or Stages 1–4 execution. Decisions: `stage_0_completion_discussion.md`, all 100 answered. | `main` / `20f7245543705cb45b26c2eda8cce911158a0e70` | `main` / `12ac37d4395c063d7e91036e8b6fac3e0d93381b` | Reserved: original request authorizes implementation; final recommendations accepted 2026-10-26. Publish reservation before product edits; complete in verified paired checkpoints. |
+| Codex (Stage 0 completion chat) | Remaining Stage 0 contracts/settings; SQLite memory/journaling/commands; modular synthetic simulator + local HTTP/client; integration tests/CI/docs/dashboard. No real adapters, incomplete-order storage, or Stages 1–4 execution. Decisions: `stage_0_completion_discussion.md`, all 100 answered. | `main` / `20f7245543705cb45b26c2eda8cce911158a0e70` | `main` / `12ac37d4395c063d7e91036e8b6fac3e0d93381b` | Implementation locally verified; contracts/SQLite/simulator checkpoints published. Final f800d39 push rejected: GitHub OAuth lacks workflow scope. Connected tool cannot access private repo (404). Keep reservation open; no remote CI run. Human credential consent needed before final paired publication. |
 | Codex (complete-case storage chat) | Stage 0 complete-case storage records/results, revision consistency, async create/load/replace contract, focused tests/docs/dashboard; no durable adapter/history/recovery | `main` / `8c639f4fcb6e4c3d3df96f0ba7e10c491ca1375c` | `main` / `8711fb8a80c165e8f40be52b8f026d26a470aaf2` | Closed: verified at application `20f7245`; reservation published as workspace `ac5800a`. Contract/tests only; durable adapter, history and recovery remain incomplete. |
 | Codex (geographic discussion chat) | Stage 0 evidence request/findings/results, provider interface, deterministic checks, tests/docs/dashboard; no live integration | `main` / `bbbc20ac051dcc9cf19e04ed48b3e6fb49d83d67` | `main` / `f29b0061c312319b88dbda7c0c81328c4b7d15fb` | Closed: verified at application `8c639f4`; reservation published as workspace `7289509`. No live provider/LLM/retry execution. |
 | Codex (geographic discussion chat) | Stage 0 geographic operation contract: supplied company-area snapshot, request, result consistency/assignment checks, async interface, tests/docs/dashboard | `main` / `51a9afb9ed18c7e7c10e5cf6173972de1f86f6e7` | `main` / `2d4494551aeac17c64765f03884e5907a50be767` | Closed: Stage 0 scope verified at application `bbbc20a`; reservation was published as workspace `e109047`. No active geographic implementation remains. Stage 1 reasoning/provider execution is incomplete. |

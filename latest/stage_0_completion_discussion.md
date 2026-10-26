@@ -194,7 +194,7 @@ Completion requires passing existing tests plus meaningful contract, real SQLite
 
 ## Remaining gaps
 
-All 100 questions are answered. The provisional label on 21–30 is historical and superseded by answer 100. Retention durations, T001 and real external contracts remain unresolved; Stage 0 runnable commands use synthetic data only. Product code is unchanged by this discussion. The three living documents, product README and dashboard must be reconciled with the settled scope before the implementation increment is closed. No new progress item is complete. Stages 1–4 workflows, real company/API/WhatsApp integrations and live LLM reasoning are not implemented or verified by a simulator. T001 and external company questions remain open.
+All 100 questions are answered. The provisional label on 21–30 is historical and superseded by answer 100. Retention durations, T001 and real external contracts remain unresolved; Stage 0 runnable commands use synthetic data only. Implementation checkpoints below supersede the discussion-only baseline. The code is locally verified; final shared completion remains open because CI publishing requires GitHub workflow permission. Stages 1–4 workflows, real company/API/WhatsApp integrations and live LLM reasoning are not implemented or verified by a simulator. T001 and external company questions remain open.
 
 ## Implemented checkpoint 1 — 2026-10-26
 
@@ -207,3 +207,9 @@ Synthetic durable SQLite case/operation/audit/journal persistence, migrations an
 ## Implemented checkpoint 3 — 2026-10-26
 
 Modular synthetic company, local HTTP/client, chosen failures, permissions/clock controls and isolated reset implemented. 708 tests and Ruff checks pass; dashboard 23/55. No real integration or Stage 1–4 executor; CI/final package verification next.
+
+## Local final checkpoint — 2026-10-26; sharing incomplete
+
+Application `f800d39` adds automatic CI configuration, package seam/README checks and explicit storage-writer audit attribution (`storage:unattributed` if no caller identity is supplied). All 710 tests and eleven README examples pass; lint/format, offline locked clean install, sdist/wheel build and tests against the installed wheel pass. No dependency or lock change was needed.
+
+GitHub rejected its push: the current OAuth credential lacks `workflow` scope for `.github/workflows/checks.yml`. The private repository remains at `fddda60`; the connected GitHub tool cannot access it (404). No remote CI run is claimed. All other Stage 0 implementation is locally checked; retain the active reservation until this publication/run gate is resolved. Current dashboard is 23/56 with CI white. Root documentation updates describe both checkpoints explicitly. T001, real retention and company/LLM evidence gaps remain unchanged.
