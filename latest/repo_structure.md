@@ -2,6 +2,8 @@
 
 ## Stage 1 code checkpoint — 2026-10-27
 
+UTF-8 correction — 2026-10-27, application `fff658228075a19a6a8eed8f260cf6f6c3f21e1f` on `codex/fix-geography-utf8`: `src/wasel_runtime/geography/{cli,settings}.py` explicitly reads UTF-8 text and writes UTF-8 reports; console JSON preserves values through ASCII escapes. `tests/unit/test_geographic_cli_encoding.py` adds five offline regressions for legacy file/console encodings, and the existing reference-suite test reads its UTF-8 fixtures explicitly. Verification: 835 tests, eleven README examples and Ruff checks pass. Product `docs/geography.md` and README describe these boundaries. No package/dependency/layout or domain contract changed. Reservation `47e2737` preceded implementation; this task branch awaits integration into shared `main`. The separate live-verification reservation reports credentials supplied; Stage 1 live acceptance remains incomplete.
+
 The owner explicitly said “implement” after settling the Stage 1 discussion. Reservation `1a6c3bd` was published before product edits, from application `f800d39` and workspace `c9a90b7`. The resolver, OpenRouter/Google connectors, configurable execution limits, durable shared US$10 usage reservations, safe diagnostics and local resolve/screen/evaluate tools now exist. Existing geographic request/result/port contracts remain unchanged. `httpx` is the only added runtime dependency.
 
 Local verification: **830 tests**, Ruff lint/formatting, eleven README Python examples and offline sdist/wheel build pass. New checks cover the real execution code with controlled HTTP responses, SQLite concurrency, cancellation, output correction, retry/deadline/call ceilings, input preservation and incomplete-report rejection. They do **not** establish live LLM reasoning or Google behavior. The owner confirmed that API keys are not yet available and requested exact setup requirements; see `WASEL/docs/geography.md`.
@@ -31,7 +33,7 @@ Dashboard: **24 of 56 whole-project items** complete. CI publication/execution i
 - `src/wasel_runtime/geography/`: `settings.py`, `http.py`, `openrouter.py`, `google.py`, `usage.py`, `evaluation.py`, `cli.py`, package/module entry points.
 - `.env.example`, `examples/geography.toml`, `examples/geography/{request,screening,final}.json` and fixture README. No credentials or real company assignments are included.
 - `docs/geography.md` documents setup, behavior, limits, commands and acceptance gaps; main product README links it.
-- Four new unit-test modules cover resolver execution, Google, OpenRouter and evaluation/setup; `tests/integration/test_geographic_execution.py` composes production connectors over controlled HTTP. These are not live provider tests.
+- Unit-test modules cover resolver execution, Google, OpenRouter and evaluation/setup; `test_geographic_cli_encoding.py` adds portable text-I/O regressions. `tests/integration/test_geographic_execution.py` composes production connectors over controlled HTTP. These are not live provider tests.
 
 Planning/research/dashboard remain in this workspace. Runtime prompts, settings, tests and sanitized examples belong to the application. Credentials, diagnostic logs, SQLite budget ledger and run reports stay ignored. Historical inventory below describes the Stage 0 baseline; these new modules are additional current files. No Stage 1 acceptance is claimed.
 

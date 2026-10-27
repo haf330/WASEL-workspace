@@ -10,6 +10,7 @@ This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) reposi
 - `latest/implementation-progress-source.html` and `latest/implementation_progress.html` — editable progress source and rendered standalone view. The map covers the whole project; contracts and execution are separate items.
 - `latest/system-map/wasel-system-map.html` — interactive source-backed connection map. `reference.md` provides the complete text inventory and Mermaid diagrams; `guide.md`, `template.html`, and `generate.py` maintain the map. `preview.html` is the rendered standalone view.
 - `archive/` — historical reference material. It is not the current specification. Machine-local migration backups and archived temporary previews are excluded from Git.
+- [Archived architecture insights](archive/future-considerations/2026-10-27-architecture-insights.md) — selected ideas for optional future consideration; no change to the current plan, accepted decisions or task workflow.
 - `WASEL/` — local application checkout, ignored by this workspace repository. Application code, tests, runtime prompts/configuration and product documentation belong there. It is not a submodule or subtree.
 
 ## Teammate setup

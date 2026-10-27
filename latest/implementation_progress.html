@@ -1786,40 +1786,64 @@ html&gt;body{padding:0}&lt;/style&gt;
   syncTheme();
 })();
 &lt;/script&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;div id=&quot;wasel-progress-map&quot;&gt;
   &lt;style&gt;
-    #wasel-progress-map { color: var(--foreground); }
-    #wasel-progress-map .map-header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; padding-right: 90px; }
+    #wasel-progress-map {
+      --map-foreground: var(--foreground, CanvasText);
+      --map-background: var(--background, Canvas);
+      --map-muted: var(--muted-foreground, GrayText);
+      --map-border: var(--border, GrayText);
+      --map-green: var(--green, green);
+      --map-ring: var(--ring, Highlight);
+      color-scheme: light dark;
+      box-sizing: border-box;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 32px);
+      color: var(--map-foreground);
+      background: var(--map-background);
+      font: 400 16px/1.55 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    #wasel-progress-map .text-small { font-size: 14px; }
+    #wasel-progress-map .text-muted { color: var(--map-muted); }
+    #wasel-progress-map a { color: var(--map-foreground); }
+    #wasel-progress-map .map-header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
     #wasel-progress-map .map-header h2 { margin: 0; }
     #wasel-progress-map .map-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0; }
     #wasel-progress-map .map-key { display: inline-flex; gap: 7px; align-items: center; }
-    #wasel-progress-map .map-swatch { width: 14px; height: 14px; background: var(--background); border: 1px solid var(--border); }
-    #wasel-progress-map .map-swatch.done { background: color-mix(in srgb, var(--green) 28%, var(--background)); }
+    #wasel-progress-map .map-swatch { width: 14px; height: 14px; background: var(--map-background); border: 1px solid var(--map-border); }
+    #wasel-progress-map .map-swatch.done { background: color-mix(in srgb, var(--map-green) 28%, var(--map-background)); }
     #wasel-progress-map .map-metric { margin: 8px 0; }
-    #wasel-progress-map .map-detail { margin: 14px 0; min-height: 70px; }
+    #wasel-progress-map .progress { height: 12px; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--map-foreground) 12%, var(--map-background)); }
+    #wasel-progress-map .progress-bar { height: 100%; background: var(--map-green); }
+    #wasel-progress-map .map-detail { margin: 18px 0; min-height: 70px; padding: 14px 0; }
     #wasel-progress-map .map-detail p { margin: 4px 0; }
     #wasel-progress-map details { margin-top: 18px; }
     #wasel-progress-map summary { padding: 10px 0; }
     #wasel-progress-map .map-canvas { width: 100%; }
     #wasel-progress-map .map-canvas svg { display: block; width: 100%; overflow: visible; }
-    #wasel-progress-map .map-canvas text { font-family: inherit; fill: var(--foreground); font-size: 12px; font-weight: 400; }
-    #wasel-progress-map .map-node rect { fill: var(--background); stroke: var(--border); stroke-width: 1; }
-    #wasel-progress-map .map-node.done rect { fill: color-mix(in srgb, var(--green) 28%, var(--background)); }
-    #wasel-progress-map .map-node.selected rect { stroke: var(--foreground); stroke-width: 2; }
+    #wasel-progress-map .map-canvas text { font-family: inherit; fill: var(--map-foreground); font-size: 15px; font-weight: 400; }
+    #wasel-progress-map .map-node rect { fill: var(--map-background); stroke: var(--map-border); stroke-width: 1; }
+    #wasel-progress-map .map-node.done rect { fill: color-mix(in srgb, var(--map-green) 28%, var(--map-background)); }
+    #wasel-progress-map .map-node.selected rect { stroke: var(--map-foreground); stroke-width: 2; }
     #wasel-progress-map .map-node .node-label { font-weight: 500; }
-    #wasel-progress-map .map-node .node-status { fill: var(--muted-foreground); }
-    #wasel-progress-map .map-edge { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    #wasel-progress-map .map-node .node-status { fill: var(--map-muted); font-size: 13px; }
+    #wasel-progress-map .map-edge { fill: none; stroke: var(--map-border); stroke-width: 1.5; }
     #wasel-progress-map .map-edge.loop { stroke-dasharray: 4 4; }
-    #wasel-progress-map .map-arrow { fill: var(--muted-foreground); }
-    #wasel-progress-map a:focus-visible rect { stroke: var(--ring); stroke-width: 3; }
+    #wasel-progress-map .map-arrow { fill: var(--map-muted); }
+    #wasel-progress-map a:focus-visible rect { stroke: var(--map-ring); stroke-width: 3; }
     @media (prefers-reduced-motion: no-preference) {
       #wasel-progress-map .map-node rect { transition: fill 200ms ease; }
     }
   &lt;/style&gt;
   &lt;div class=&quot;map-header&quot;&gt;
     &lt;h2&gt;WASEL implementation map&lt;/h2&gt;
-    &lt;span class=&quot;text-small text-muted&quot;&gt;26 Oct 2026 · proposed flow&lt;/span&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;27 Oct 2026 · maintained progress snapshot&lt;/span&gt;
   &lt;/div&gt;
+  &lt;p class=&quot;map-browser-link text-small&quot;&gt;For the full browser view, &lt;a href=&quot;./implementation_progress.html&quot;&gt;open the progress overview&lt;/a&gt;.&lt;/p&gt;
   &lt;div class=&quot;map-legend text-small&quot;&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch done&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Implemented&lt;/span&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Planned&lt;/span&gt;
@@ -1828,7 +1852,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/div&gt;
   &lt;div id=&quot;wasel-progress-count&quot; class=&quot;map-metric tabular-nums&quot;&gt;&lt;/div&gt;
   &lt;div id=&quot;wasel-progress-bar&quot; class=&quot;progress&quot; role=&quot;progressbar&quot; aria-label=&quot;Implemented work items&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;0&quot;&gt;
-    &lt;div id=&quot;wasel-progress-fill&quot; class=&quot;progress-bar&quot; style=&quot;width: 0%; background-color: var(--green)&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;wasel-progress-fill&quot; class=&quot;progress-bar&quot; style=&quot;width: 0%&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;map-detail&quot; aria-live=&quot;polite&quot;&gt;
     &lt;strong id=&quot;wasel-selected-title&quot;&gt;&lt;/strong&gt;
@@ -1852,6 +1876,8 @@ html&gt;body{padding:0}&lt;/style&gt;
   (() =&gt; {
     const root = document.getElementById(&#x27;wasel-progress-map&#x27;);
     if (!root) return;
+    // The source can open directly; the exported page already supplies its wrapper.
+    if (window.self !== window.top) root.querySelector(&#x27;.map-browser-link&#x27;).hidden = true;
     // Canonical status snapshot. Change done only after implementation and verification.
     // This is a planning map, not a live filesystem watcher or an effort estimate.
     const items = [
@@ -1867,7 +1893,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;checks&#x27;, label:&#x27;Run shared checks / request corrections&#x27;, kind:&#x27;Workflow&#x27;, done:false, detail:&#x27;Coordinate local and company checks, collect current problems, ask for missing or invalid details, and continue checking answers without another completion signal. Recheck affected and dependent details after edits.&#x27;, evidence:&#x27;Checking workflow and check-result orchestration unimplemented.&#x27;},
       {id:&#x27;company-checks&#x27;, label:&#x27;Apply verified company entry rules&#x27;, kind:&#x27;Integration&#x27;, done:false, detail:&#x27;For WhatsApp, use company validation operations where supported, or verified shared rules in the adapter/configuration. Website entry already has company checks. The company owns merchant-specific restrictions. Passing checks does not guarantee creation.&#x27;, evidence:&#x27;Exact rules and validation-only capability unverified · T002 / T004.&#x27;},
       {id:&#x27;geo-operation-contract&#x27;, label:&#x27;Geographic operation + company snapshot contract&#x27;, kind:&#x27;Data + interface&#x27;, done:true, detail:&#x27;Complete-order request, explicit country context, supplied company area/scope/coverage/assignment records, deterministic result consistency checks and one async interface returning the existing GeoResolution. No reasoning or provider executes.&#x27;, evidence:&#x27;domain/geographic_resolution.py + ports/geographic_resolution.py · 59 new synthetic contract cases; 524 total tests and nine README examples. Authority, applicability and freshness are not proven · T002 / T006.&#x27;},
-      {id:&#x27;geo-engine&#x27;, label:&#x27;Reason about address + company areas&#x27;, kind:&#x27;LLM workflow&#x27;, done:false, detail:&#x27;Agreed Stage 1 scope: joint address/evidence/company reasoning behind the existing port, bounded configurable calls/retries, safe diagnostics and local resolve/evaluate commands. Preserve inputs, supported partial information and nonblocking uncertainty.&#x27;, evidence:&#x27;Code present 2026-10-27: bounded resolver/OpenRouter, local commands, safe diagnostics and atomic usage ledger. 830 offline tests pass. Keys unavailable; model screening and independently reviewed held-out live evaluation remain incomplete. Initial US$10 total allowance · T006.&#x27;},
+      {id:&#x27;geo-engine&#x27;, label:&#x27;Reason about address + company areas&#x27;, kind:&#x27;LLM workflow&#x27;, done:false, detail:&#x27;Agreed Stage 1 scope: joint address/evidence/company reasoning behind the existing port, bounded configurable calls/retries, safe diagnostics and local resolve/evaluate commands. Preserve inputs, supported partial information and nonblocking uncertainty.&#x27;, evidence:&#x27;Code present 2026-10-27: bounded resolver/OpenRouter, local commands, safe diagnostics and atomic usage ledger. UTF-8 CLI correction fff6582 on codex/fix-geography-utf8: 835 offline tests, eleven README examples and Ruff checks pass; Arabic survives legacy Windows file/console encodings. Separate live-verification reservation reports credentials supplied; model screening and independently reviewed held-out live evaluation remain incomplete. Initial US$10 total allowance · T006.&#x27;},
       {id:&#x27;geo-result&#x27;, label:&#x27;Geographic result · nonblocking&#x27;, kind:&#x27;Data contract&#x27;, done:true, detail:&#x27;GeoResolution records resolved, unresolved or technically failed evaluations; preserves partial information and detects changed address inputs. Missing or uncertain geography remains nonblocking.&#x27;, evidence:&#x27;domain/geo.py · 60 geographic-contract tests. No geographic reasoning runs yet.&#x27;},
       {id:&#x27;wa-summary&#x27;, label:&#x27;Full summary → authorized confirmation&#x27;, kind:&#x27;Workflow&#x27;, done:false, detail:&#x27;Show the full checked order and resolved currency. Accept confirmation from the authorized merchant or staff actor. Corrections trigger affected checks, a full updated summary and confirmation again.&#x27;, evidence:&#x27;Confirmation records exist; obtaining and verifying confirmation does not.&#x27;},
       {id:&#x27;web-confirm&#x27;, label:&#x27;Company website confirmation&#x27;, kind:&#x27;Company-owned&#x27;, tracked:false, done:false, detail:&#x27;The company handles confirmation within its own website. WASEL must not invent a WhatsApp confirmation or a WASEL submission event.&#x27;, evidence:&#x27;External company step; excluded from WASEL progress count.&#x27;},
@@ -1954,7 +1980,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     }
     const measure = document.createElement(&#x27;canvas&#x27;).getContext(&#x27;2d&#x27;);
     function wrap(label, width) {
-      if (measure) measure.font = &#x27;500 12px &#x27; + getComputedStyle(root).fontFamily;
+      if (measure) measure.font = &#x27;500 15px &#x27; + getComputedStyle(root).fontFamily;
       const lines = [];
       let line = &#x27;&#x27;;
       for (const word of label.split(&#x27; &#x27;)) {
@@ -1976,7 +2002,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       const positions = new Map();
       let y = 10;
       for (const row of section.rows) {
-        const heights = row.map(id =&gt; Math.max(78, 42 + 17 * wrap(byId.get(id).label, nodeWidth - 28).length));
+        const heights = row.map(id =&gt; Math.max(94, 52 + 20 * wrap(byId.get(id).label, nodeWidth - 28).length));
         const rowHeight = Math.max(...heights);
         row.forEach((id, column) =&gt; {
           const x = compact || row.length === 1 ? (width - nodeWidth) / 2 : margin + column * (nodeWidth + gap);
@@ -2021,9 +2047,9 @@ html&gt;body{padding:0}&lt;/style&gt;
         const status = item.tracked === false ? &#x27;Company-owned&#x27; : item.done ? &#x27;Implemented&#x27; : &#x27;Planned&#x27;;
         const node = svgElement(&#x27;a&#x27;, {href:&#x27;#&#x27;, class:&#x27;map-node cursor-interaction&#x27; + (item.done ? &#x27; done&#x27; : &#x27;&#x27;) + (selected === id ? &#x27; selected&#x27; : &#x27;&#x27;), &#x27;data-id&#x27;:id, &#x27;aria-label&#x27;:item.label + &#x27;. &#x27; + status + &#x27;. &#x27; + item.kind});
         node.appendChild(svgElement(&#x27;rect&#x27;, {x:p.x, y:p.y, width:p.w, height:p.h, rx:&#x27;4&#x27;}));
-        const label = svgElement(&#x27;text&#x27;, {x:p.x + 14, y:p.y + 22, class:&#x27;node-label&#x27;});
+        const label = svgElement(&#x27;text&#x27;, {x:p.x + 14, y:p.y + 26, class:&#x27;node-label&#x27;});
         const lines = wrap(item.label, p.w - 28);
-        lines.forEach((line, index) =&gt; label.appendChild(svgElement(&#x27;tspan&#x27;, {x:p.x + 14, dy:index ? &#x27;17&#x27; : &#x27;0&#x27;}, line)));
+        lines.forEach((line, index) =&gt; label.appendChild(svgElement(&#x27;tspan&#x27;, {x:p.x + 14, dy:index ? &#x27;20&#x27; : &#x27;0&#x27;}, line)));
         node.appendChild(label);
         node.appendChild(svgElement(&#x27;text&#x27;, {x:p.x + 14, y:p.y + p.h - 13, class:&#x27;node-status&#x27;}, (item.done ? &#x27;✓ &#x27; : &#x27;&#x27;) + status + (status === item.kind ? &#x27;&#x27; : &#x27; · &#x27; + item.kind)));
         node.addEventListener(&#x27;click&#x27;, event =&gt; { event.preventDefault(); showDetail(id, true); });
