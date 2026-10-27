@@ -368,6 +368,10 @@ Source: the owner answered “26) yes”, “27)yes” and “28)yes”.
 27. Initial configurable maximum: four outbound HTTP request starts per evidence-lookup attempt, including redirects and follow-up calls. All subrequests share that attempt's ten-second timeout and the remaining overall deadline. Retrying a lookup consumes its accepted retry allowance; it cannot reset the overall deadline or create unbounded subrequests. Keep completed useful evidence within the evaluation rather than repeating successful work unnecessarily.
 28. Expand answer 24's coordinate-only initial scope to include Google's officially supported unique-place Maps URLs even when the URL has no coordinates. Use supported official resolution and follow-up evidence, not invented URL interpretations. Unsupported or ambiguous links remain explicit limitations; no promise covers every Google Maps URL. Country restriction and all lookup/subrequest/time limits still apply. This is the explicit revision to answer 24.
 
+### Stage 1 implementation authorization — 2026-10-27
+
+After the final agreed scope was published as workspace `c9a90b7`, the owner explicitly said “implement”. This authorizes the consolidated Stage 1 increment and its live verification within the accepted US$10 usage budget; do not repeat accepted scope questions. Base application: `f800d39`; base workspace: `c9a90b7`. Product work begins after the ownership reservation is published. Initial environment check found no OpenRouter/Google API keys; work can proceed on code and deterministic verification, but missing live evidence must remain incomplete.
+
 ### Consolidated agreed Stage 1 scope — 2026-10-27
 
 **Status:** behavior/scope discussion settled by the answers above and the explicit Google selection. Product implementation and paid calls still require the owner's later instruction. No Stage 1 execution is implemented or verified at application `f800d39`.
