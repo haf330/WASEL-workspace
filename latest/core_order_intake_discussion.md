@@ -289,7 +289,15 @@ Source: the owner answered “6)yes”, “7)yes and keep it configurable” and
 7. Initial configurable model-output correction limit: one attempt per evaluation. Supply validation errors after an unusable response or invalid identifiers, with the available inputs/evidence; no invented support is permitted. This consumes the overall time and model-call budgets. A structurally valid ambiguous/unresolved conclusion does not trigger output correction. Exhausted unusable output retains the accepted `failed / lookup_error` handling and supported partial information.
 8. Initial configurable temporary LLM transport/service retry limit: one retry across the whole evaluation, owned by the LLM connector, using the same selected model/provider and remaining budget. Do not retry invalid credentials, unsupported requests or model refusals as temporary transport failures. This allowance is separate from output correction and evidence-connector retries; attempts still consume the overall model-call budget. Exact retryable responses/waits must follow the selected API contract when implemented.
 
-These defaults may be tuned from real evaluation evidence. Model-call and evidence-call caps, evidence transport retry count, finding limits and detailed remaining failure behavior are still open. No implementation is authorized.
+### Call and finding limits — accepted 2026-10-27
+
+Source: the owner answered “9)yes”, “10)yes” and “11)yes”. All limits below are configurable initial defaults, not measured optimal values or targets to exhaust.
+
+9. At most six model-call attempts per evaluation, including transport/service retries and output-correction attempts. The overall 60-second deadline also applies.
+10. At most four logical evidence lookups per evaluation, each returning at most five findings. A logical lookup is one text search or one supplied-map-link inspection; transport retries do not create another logical lookup. Findings remain intermediate evidence. Provider-specific multi-request link inspection, redirects and any additional network subrequest caps still need bounded implementation settings; this logical limit is not proof of an eight-HTTP-request ceiling for every future provider.
+11. At most one temporary transport/service retry per evidence lookup, owned by the evidence connector and within the overall deadline. Four logical lookups therefore permit at most eight lookup attempts. Do not transport-retry completed empty results or unsupported inputs. Exact retryable responses and waits must follow the chosen provider's supported contract.
+
+These defaults may be tuned from real evaluation evidence. Remaining decisions include mixed uncertainty/failure classification, preservation of shared partial assignments across ambiguous destinations, provider/model selection, per-dependency timeouts/subrequest limits and measurable live evaluation criteria. No implementation is authorized.
 
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
