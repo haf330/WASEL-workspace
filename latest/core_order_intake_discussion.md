@@ -360,6 +360,58 @@ The owner described intended noncommercial use, no model training, and evidence 
 
 Country restriction remains a required contract constraint to implement with suitable Google endpoints; no weakening to a mere geographic bias is accepted. Google selection does not automatically expand the accepted map-link scope from answer 24. Bounded connector subrequests and local execution/evaluation entry points remain open. Product code and paid calls remain on hold until the owner's later instruction.
 
+### Final scope answers — accepted 2026-10-27
+
+Source: the owner answered “26) yes”, “27)yes” and “28)yes”.
+
+26. Include local commands for resolving one supplied complete request and running the evaluation suite. Command names and file layout are implementation details; no commands exist yet. This does not add a website/WhatsApp endpoint or intake workflow.
+27. Initial configurable maximum: four outbound HTTP request starts per evidence-lookup attempt, including redirects and follow-up calls. All subrequests share that attempt's ten-second timeout and the remaining overall deadline. Retrying a lookup consumes its accepted retry allowance; it cannot reset the overall deadline or create unbounded subrequests. Keep completed useful evidence within the evaluation rather than repeating successful work unnecessarily.
+28. Expand answer 24's coordinate-only initial scope to include Google's officially supported unique-place Maps URLs even when the URL has no coordinates. Use supported official resolution and follow-up evidence, not invented URL interpretations. Unsupported or ambiguous links remain explicit limitations; no promise covers every Google Maps URL. Country restriction and all lookup/subrequest/time limits still apply. This is the explicit revision to answer 24.
+
+### Consolidated agreed Stage 1 scope — 2026-10-27
+
+**Status:** behavior/scope discussion settled by the answers above and the explicit Google selection. Product implementation and paid calls still require the owner's later instruction. No Stage 1 execution is implemented or verified at application `f800d39`.
+
+**Operation and ownership.** Implement one shared resolver through the existing `GeographicResolutionPort`, accepting the existing `GeoResolutionRequest` and returning only the existing `GeoResolution`. Use original/current caller-established clarified address, supplied map link, explicit country context and applicable supplied company snapshot together. Keep model access and evidence acquisition replaceable. Intake owns questions, edits, confirmation and submission; the integration owns company-data authority/applicability/defaults. The caller owns full reevaluation. Evidence connectors own their bounded temporary transport retries; the LLM connector owns its one shared evaluation retry. The resolver owns evidence-search strategy and bounded output correction.
+
+**Evidence and outcomes.** Use OpenRouter with an explicit evaluated model/provider, ZDR eligibility and automatic fallback disabled, plus one Google geographic evidence connector. Consider address wording, actual evidence and company area definitions jointly. External lookup is optional when supplied information suffices. Preserve the entire order and intended destination; do not invent references, country support, company identifiers, nearest-branch rules or mappings. Landmark claims that decide among destinations need support beyond model memory. Known country restricts lookup; unknown context can permit supported inference. Retain original links, distinguish unread/unsupported links from checked evidence and use only verified destination pins/officially supported unique-place links. A partial search cannot prove outside coverage. Final assignments must pass code checks and be supported together by applicable company data; passing checks alone proves no geographic truth.
+
+Resolved requires supported locality, branch and route with no outstanding uncertainty; zone/country remain optional under the existing contract. Otherwise keep supported partial data and review reasons. Ambiguous choices retain only independently supported shared assignments. Completed uncertain assessment stays unresolved despite optional lookup failure; failure of a necessary step before a usable assessment uses failed. Optional failure alone does not defeat independently sufficient resolution. Unusable model output after bounded correction uses failed/lookup_error. Caller/input validation errors, programming errors and cancellation are not all geographic failures. Unclear/failed geography remains nonblocking; delivering its review flag and submitting an order are separate future workflows.
+
+**Configurable initial limits.** All numeric execution limits are ceilings, not targets or measured performance claims:
+
+| Limit | Accepted initial value |
+| --- | --- |
+| Total evaluation deadline, including waits/retries | 60 seconds |
+| Timeout per LLM attempt | 30 seconds, capped by remaining deadline |
+| Timeout per evidence attempt, including subrequests | 10 seconds, capped by remaining deadline |
+| Total model attempts, including retries/corrections | 6 |
+| Model-output correction attempts per evaluation | 1 |
+| Temporary LLM transport/service retries across evaluation | 1 |
+| Logical evidence lookups per evaluation | 4 |
+| Findings returned per evidence lookup | 5 |
+| Temporary retries per evidence lookup | 1 |
+| Outbound HTTP request starts per evidence attempt | 4, including redirects/follow-ups |
+
+Limits propagate through dependency calls without resetting the overall budget. Cancel/close local outstanding work and ignore late results; external computation may not be cancellable. No intentional background work continues after return.
+
+**Reuse and diagnostics.** No reuse of prior evaluations' conclusions or retrieved evidence, and no upstream full-response caching. Preserve useful evidence within an evaluation. Keep the boundaries ready for later caching without implementing a dormant cache; future reuse needs full input/company/evidence identity, freshness, invalidation and retention decisions. Provider prompt caching is allowed only when compatible with the selected source/endpoint requirements. Keep per-evaluation diagnostics and aggregate reports separate from GeoResolution. Measure quality, repeat consistency, timing, failures/retries/corrections, evidence use, tokens/cache usage and cost; record model/provider and prompt/config/case-set identity where available. Unknown metrics stay unknown. Routine diagnostics exclude raw addresses/prompts/responses/credentials. Expected diagnostic-write failure does not alter a valid result; losing required evaluation evidence prevents counting a run.
+
+**Execution and evaluation.** Include the resolver, OpenRouter/Google connectors, configuration/budget propagation, local one-request/evaluation commands, appropriate deterministic tests and real LLM/Google evaluation. Screen up to three explicit model/provider combinations on a separate common screening set. Choose one for the final held-out minimum 30 reference cases, with independently justified expected outcomes, three fresh runs per reasoning case and exact reported denominators. Initial combined live usage budget: US$10 for screening, development checks and final evaluation. Check prices/quotas and reserve bounded projected spend before calls; exhausted/unknown budget leaves evaluation incomplete rather than silently shrinking the sample. No subscription/setup purchase is authorized. Label synthetic company mappings and distinguish them from sourced real geographic evidence. This can verify the engine against supplied fixtures without claiming Talabetak mapping or production readiness.
+
+**Checkable completion criteria.** Every criterion below must have actual evidence before the corresponding Stage 1 scope is marked complete:
+
+1. The resolver returns the existing result, preserves all order inputs, passes result/request consistency checks, and assigns only supported company combinations with real references to evidence actually used.
+2. Deterministic checks cover supported/unsupported links, hard/unknown country, conflicting evidence, ambiguity/shared partial assignments, absent versus invalid company data, partial versus complete coverage, optional/necessary dependency failures, refusals, invalid output/correction, all configured limits, retries, cancellation and late-result handling. Failure injection does not substitute for live reasoning evidence.
+3. Real calls exercise the selected OpenRouter endpoint and Google connector. Verify endpoint/parameter support, country enforcement, source references/attribution, permitted data handling and every claimed URL family; unsupported capabilities stay explicit and incomplete rather than being simulated as real.
+4. The selected model/provider meets zero observed critical errors and at least 90% correct resolutions on resolvable-case runs. Ambiguous/failure cases meet expected statuses and partial-field requirements. Report every failure and repeat inconsistency. Passing demonstrates only this development checkpoint, not a universal accuracy guarantee.
+5. Local one-request/evaluation commands execute with documented settings; budget/usage diagnostics and aggregate reports contain required evidence without routine raw customer content. Existing affected package checks pass. No fake fallback is presented as a live integration.
+6. Review/update all living documents, product README, dashboard and handoff against actual code/results; keep deployment/company unknowns separate. Commit/push the reviewed application/workspace pairing under the shared workflow only after the future implementation is authorized and verified.
+
+**Exclusions.** No intake conversation, merchant clarification execution, address rewriting, website/WhatsApp integration, confirmation/company submission, operations notification, production rollout, company mapping-rule invention, live company-data loader, cross-evaluation cache or raw evidence-content archive is added by this increment. Existing complete request and result contracts are retained; new internal connector/settings/diagnostic representations remain implementation details.
+
+**Remaining external evidence/setup gaps.** Obtain credentials and eligible endpoint/settings; verify exact Google endpoint country/URL/content-handling/attribution compatibility and billing limits; select the LLM endpoint through the agreed screening; source independent geographic expectations. T002/T006 retain company mappings/applicability, fixed versus dispatch-time routes, unresolved-geography API compatibility, external data processing permission and operations review delivery. T001/real retention remain unresolved. These are not unanswered policy votes, implementation permission or grounds to reopen the selected Google preference. If a required capability cannot be verified, report that exact gap and leave its scope incomplete.
+
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
 ## Remaining open decisions

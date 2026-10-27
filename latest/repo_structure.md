@@ -15,6 +15,12 @@ The implementation replaces the proposed SQLAlchemy/YAML/FastAPI stack with stan
 Dashboard: **24 of 56 whole-project items** complete. CI publication/execution is verified and green. Contract completion, local simulation and unimplemented live workflows are separate. Dashboard source/export, JavaScript syntax, graph inventory and references are checked structurally; no visual browser QA is claimed. The separate historical learning map stays pinned to `51a9afb`.
 
 
+## Agreed Stage 1 additions — not implemented, 2026-10-27
+
+The discussion scope is settled in `core_order_intake_discussion.md`, “Consolidated agreed Stage 1 scope”. Product code and paid calls remain on hold. Future application source will include the shared resolver, a replaceable OpenRouter connector, one Google geographic evidence connector, bounded execution settings, separate safe diagnostics, local one-request/evaluation commands and deterministic/live evaluation support. Preserve current geographic request/result/port contracts; exact internal filenames are implementation choices, not an implemented inventory. No website/WhatsApp/intake/submission/operations execution, company-data loader, cross-evaluation cache or raw evidence-content archive belongs to this increment.
+
+Discussion/research and generated progress source/export stay in the workspace; product runtime prompts/configuration, tests, sanitized reference fixtures and runnable commands belong in WASEL when implementation is authorized. Credentials, generated run reports and private data remain untracked. External source/company gaps and real-data retention remain explicit. No Stage 1 completion is claimed.
+
 ## Actual application files — 2026-10-26
 
 The runtime includes both `wasel_core` and `wasel_runtime` in the built wheel. Product examples are under `WASEL/examples/`; CI is `.github/workflows/checks.yml`; README verification is `scripts/check_readme_examples.py`. Runtime databases/build outputs remain ignored. Current source inventory:
