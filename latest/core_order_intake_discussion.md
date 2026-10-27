@@ -299,6 +299,15 @@ Source: the owner answered “9)yes”, “10)yes” and “11)yes”. All limit
 
 These defaults may be tuned from real evaluation evidence. Remaining decisions include mixed uncertainty/failure classification, preservation of shared partial assignments across ambiguous destinations, provider/model selection, per-dependency timeouts/subrequest limits and measurable live evaluation criteria. No implementation is authorized.
 
+### Partial assignments and mixed failures — accepted 2026-10-27
+
+Source: the owner answered “12) yes” and “13)yes”.
+
+12. With an ambiguous destination, retain branch/route/zone information only when supported independently of the unresolved choice by applicable company data. Shared supported information may remain while uncertain fields stay absent; the result remains unresolved. Do not take assignments from the first candidate. A limited result list does not establish exhaustive alternatives, and matching identifiers alone do not establish a shared assignment for every plausible destination. Retained combinations must still satisfy existing company-assignment checks.
+13. Classify mixed uncertainty/technical failure by whether a usable geographic assessment completed. A completed assessment establishing ambiguity or missing mappings stays unresolved when an optional additional lookup fails; retain applicable existing reasons. Failure of a necessary model/evidence step before a usable assessment completes uses failed with an existing technical reason and supported partial data. Independently sufficient remaining evidence can still support resolved despite optional lookup failure, as previously accepted. Failed does not imply that reliable partial information must be discarded; resolved must not contain failure reasons or outstanding uncertainty. Programming errors/cancellation remain distinct as already accepted.
+
+Remaining decisions include representative evaluation cases/repeats/pass criteria, model/provider and geographic source selection, dependency-specific timeouts/subrequest limits and remaining operational details. Discussion remains open; product implementation is not authorized.
+
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
 ## Remaining open decisions
