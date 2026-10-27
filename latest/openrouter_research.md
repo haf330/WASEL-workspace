@@ -2,6 +2,8 @@
 
 Research date: 2026-10-27. Official documentation review only. No live API calls, model evaluation, account-setting inspection, or product implementation occurred. This note is research, not an accepted provider or data-handling decision.
 
+Subsequent decision: the owner accepted OpenRouter as the initial replaceable gateway, explicit model/provider selection with automatic fallback disabled, and provider prompt caching subject to its data policy while disabling full-response caching. See the accepted answers 3–5 in `core_order_intake_discussion.md`. Recommendations below describe the research at the time; the ledger controls decision status. Exact endpoint, budgets and account/privacy verification remain open.
+
 ## Assessment
 
 OpenRouter is a reasonable candidate for Stage 1: **8/10 as a provisional engineering judgment**. Its common API can make comparing models easier. It adds a gateway dependency and routing choices that must be explicit for repeatable evaluation. This score does not establish geographic accuracy, acceptable latency, cost, or permission to send customer information. Those require real evaluation and company answers.
