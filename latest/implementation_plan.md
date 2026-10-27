@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 2 shared complete-order checking — 2026-10-27
+
+Published application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on `codex/shared-order-checking`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds. Paired task-branch integration into main remains pending.
+
+Completed executable slice: one complete structured order plus established account/country/applicable company geography, existing geographic port, WhatsApp company-validation port and explicit company-owned portal/warehouse checks. Exact full-request binding includes company definitions, account snapshot, metadata and decimal representation. Partial findings survive reported failures; company blocking stays distinct from nonblocking geographic review. Invalid returned reports become safe bound failures; cancellation/programming errors propagate. No new retry policy, framework or resolver/provider edits.
+
+Verification: **890 tests** including 50 new synthetic integration cases, eleven README examples, Ruff lint/formatting and runnable loopback demo pass locally. Existing geographic execution composes with scripted responses in a test; demonstration geography is replayed. No live reasoning/company parity is established. The demo uses isolated temporary synthetic state. Complete collection, correction conversations, confirmation, creation, search, incomplete retention and other Stage 2 work remain incomplete. T001/company questions and separately owned Stage 1 live verification remain open.
+
+Completed UTF-8 branches were integrated by fast-forward into both main branches (`7e3f0ca` application / `9f3b1ef` workspace). Published reservation `8c1ba99` preceded product edits; paired implementation branches are `codex/shared-order-checking`. Dashboard **25/57** adds a separate completed shared-checking item and leaves correction conversations white. Source/export are regenerated and checked structurally; no new visual browser QA is claimed. Older dated counts/statuses below are historical checkpoints.
+
 ## Simulator text portability correction — 2026-10-27
 
 Application `7e3f0ca73adcbe3ec94da9516aa6b2392c1e841b` on `codex/fix-simulator-utf8` preserves Arabic in simulator TOML settings, geography/account/scenario JSON fixtures and administration output on legacy Windows encodings. Five regressions fail before the fix and pass afterward; all 840 tests, eleven README examples and Ruff checks pass. Reservation `0a5dfef` preceded edits. This extends existing Stage 0 functionality without adding scope, changing accepted decisions or advancing the 24/56 dashboard. No live/provider calls or paid evaluation ran for this task. Publish the paired task branches; main integration and the separately owned Stage 1 live acceptance remain pending.
@@ -60,13 +70,13 @@ Dashboard: 18 of 52 whole-project items are complete, splitting five new contrac
 
 Implement small increments together. The stages below are proposals; revise their scope and order when evidence supports a better approach. Define acceptance criteria for each selected increment before implementing it.
 
-The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 24 of 56 mapped WASEL work items; two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
+The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 25 of 57 mapped WASEL work items; two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
 
 ## Current progress — 2026-10-27
 
 - Accepted Stage 0 scope is complete. Application code is published and both remote CI jobs pass; this workspace checkpoint records the paired handoff and dashboard.
 - Published checkpoints: contracts/settings `40cb311`; SQLite memory `12c6378`; synthetic simulator/HTTP `fddda60`. Final CI/audit/package commit `f800d39` is published and verified by the linked GitHub run.
-- Stages 1–4 execution have not started. Real company capabilities and incomplete-input retention remain unverified/open.
+- Stage 1 execution code exists but live acceptance remains separately incomplete. Stage 2 has the bounded complete-order checking slice above; later intake/confirmation/creation and Stages 3–4 execution remain incomplete. Real company capabilities and incomplete-input retention remain unverified/open.
 - The dated completed-increment sections below retain historical scopes and test counts; the current status above supersedes their execution omissions.
 
 ## Repository setup and commit policy — 2026-10-26
@@ -231,6 +241,8 @@ The existing Stage 0 contracts are complete; the deliverables below are future e
 
 ## STAGE 2: Unified Order Intake & Validation Agent (WhatsApp + Portal/Data Entry)
 **Goal:** Enable merchants on WhatsApp (and Data Entry staff on the portal/internal chat for "No" workflow parcels) to enter orders, resolve validation/geo issues on the spot, confirm the final summary, and submit orders with available routing context and any unresolved-routing flags.
+
+Implemented subset: `wasel_core.checking.OrderChecker.check_order` executes the complete-order shared checking operation described above. `wasel_runtime.order_checking` supplies a labelled synthetic demonstration through existing ports/HTTP. This does not implement the proposed graph, channel endpoint, collection/correction, summary, confirmation or submission below. Stage 1 resolver/provider work remains owned by its separate reservation.
 
 ### Deliverables:
 1. **Intake & Validation Graph (`src/wasel_core/agents/intake_geo_graph.py`):**

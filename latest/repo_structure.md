@@ -1,5 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 2 shared complete-order checking — 2026-10-27
+
+Published application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on `codex/shared-order-checking`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds. The paired task increment is not integrated into main.
+
+New application files: `src/wasel_core/domain/order_checking.py` (immutable complete request/result, exact-input matching and derived gates), `src/wasel_core/checking/{__init__,orders}.py` (existing-port coordinator), `src/wasel_runtime/order_checking.py` (explicit synthetic loopback demonstration), `examples/order-checking/{request,resolved,unresolved,failed}.json` plus fixture README, `docs/order-checking.md`, and `tests/integration/test_order_checking.py`. Domain exports and product README are updated. No dependency, existing schema, resolver/provider or simulator-module change is made.
+
+The coordinator accepts established context, invokes geography then WhatsApp company validation, and preserves the company-owned portal/warehouse path. Full-request binding includes supplied company definitions; matching findings and nonblocking geographic partial results survive company failures. Invalid returned reports become safe bound failures; cancellation/programming exceptions propagate. The demo creates/discards temporary isolated synthetic state and uses the existing HTTP client/server. Scripted/replayed geography is not live reasoning evidence.
+
+Verification: 890 tests (50 new), eleven README Python examples and Ruff lint/formatting pass locally. Stage 2 collection/confirmation/creation and live integration remain unimplemented; Stage 1 live acceptance stays reserved elsewhere. Published reservation `8c1ba99` precedes product edits on paired `codex/shared-order-checking` branches, based on integrated application `7e3f0ca` / workspace `9f3b1ef`. Dashboard source/export now separate the completed checking increment from correction conversations: **25/57**, structurally verified without new visual browser QA. The older inventory below remains historical; these files are additional current application files.
+
 ## Simulator text portability correction — 2026-10-27
 
 Application `7e3f0ca73adcbe3ec94da9516aa6b2392c1e841b` on `codex/fix-simulator-utf8` changes existing `src/wasel_runtime/settings.py`, `simulator/fixtures.py` and `__main__.py` to use explicit UTF-8 file reads and ASCII-safe console JSON. New `tests/unit/test_runtime_encoding.py` covers four Arabic input boundaries and an actual `sim-scenarios` command on legacy stdout. All five regressions fail before the correction and pass afterward; the full suite passes 840 tests, eleven README examples and Ruff checks. README documents the file/output format. No package, dependency, layout, domain or permission contract changes. Reservation `0a5dfef` preceded implementation; this task branch includes the earlier geography fix and awaits main integration.
