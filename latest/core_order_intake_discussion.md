@@ -374,7 +374,7 @@ After the final agreed scope was published as workspace `c9a90b7`, the owner exp
 
 ### Consolidated agreed Stage 1 scope — 2026-10-27
 
-**Status:** behavior/scope discussion settled by the answers above and the explicit Google selection. Product implementation and paid calls still require the owner's later instruction. No Stage 1 execution is implemented or verified at application `f800d39`.
+**Status:** behavior/scope settled; the owner subsequently said “implement”. Product execution code is now present and checked offline. Live LLM/Google verification and Stage 1 acceptance remain incomplete; see the implementation checkpoint below. The earlier `f800d39` checkpoint had no Stage 1 execution.
 
 **Operation and ownership.** Implement one shared resolver through the existing `GeographicResolutionPort`, accepting the existing `GeoResolutionRequest` and returning only the existing `GeoResolution`. Use original/current caller-established clarified address, supplied map link, explicit country context and applicable supplied company snapshot together. Keep model access and evidence acquisition replaceable. Intake owns questions, edits, confirmation and submission; the integration owns company-data authority/applicability/defaults. The caller owns full reevaluation. Evidence connectors own their bounded temporary transport retries; the LLM connector owns its one shared evaluation retry. The resolver owns evidence-search strategy and bounded output correction.
 
@@ -417,6 +417,16 @@ Limits propagate through dependency calls without resetting the overall budget. 
 **Remaining external evidence/setup gaps.** Obtain credentials and eligible endpoint/settings; verify exact Google endpoint country/URL/content-handling/attribution compatibility and billing limits; select the LLM endpoint through the agreed screening; source independent geographic expectations. T002/T006 retain company mappings/applicability, fixed versus dispatch-time routes, unresolved-geography API compatibility, external data processing permission and operations review delivery. T001/real retention remain unresolved. These are not unanswered policy votes, implementation permission or grounds to reopen the selected Google preference. If a required capability cannot be verified, report that exact gap and leave its scope incomplete.
 
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
+
+### Stage 1 implementation checkpoint — 2026-10-27
+
+Authorization source: the owner said “implement”. Reservation `1a6c3bd` preceded product edits. The owner later confirmed no API keys are available and asked for exact requirements after implementation. This revises the earlier implementation hold, not the accepted behavior or provider preference.
+
+Implemented code: bounded resolver returning existing GeoResolution, minimized geographic model input, supplied-assignment/reference validation, partial checkpoints and expected failure classification; explicit OpenRouter ZDR/schema endpoint with no fallback; Google country-scoped autocomplete/details, coordinate reverse lookup and official unique-place URL resolution; configurable time/call/retry limits; no cross-evaluation cache; safe diagnostics and aggregate evaluation metrics; durable atomic shared campaign ledger and local commands. Four HTTP starts can truncate candidate details, which is reported as incomplete. Google URL input is submitted to a fixed official endpoint, never fetched directly or scraped. Provider routing slug and a separately configured verified response display label can differ without permitting fallback.
+
+Verification: 830 tests and Ruff lint/formatting, eleven README examples and offline package build pass. All new provider responses are controlled test data. No live call or model selection occurred. Final acceptance is explicitly **not** claimed. Three screening and 32 held-out starter cases are versioned, with independent review flags false. Expected facts and synthetic company rules need independent review/expanded edge-case coverage before live acceptance; no tested-model output defines ground truth.
+
+Remaining gaps: two keys; eligible endpoint screening; actual Google/LLM parameter, country, link, privacy/content-handling and attribution checks; verified prices/quotas; independently reviewed final references; real evaluation meeting the existing thresholds within the shared US$10 allowance. Exact setup is in `WASEL/docs/geography.md`. No new unresolved product-policy votes were introduced. External company questions remain in `questions_for_talabetak.md`; T001 and verified mappings/routes/API/review delivery remain unresolved. Dashboard stays 24/56 with engine/providers white. Future caching remains an option through the replaceable dependencies; no dormant cache was implemented.
 
 ## Remaining open decisions
 

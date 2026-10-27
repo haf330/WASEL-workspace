@@ -1,6 +1,16 @@
 # WASEL — Scalable Repository Structure
 
-## Current Stage 0 status — 2026-10-27
+## Stage 1 code checkpoint — 2026-10-27
+
+The owner explicitly said “implement” after settling the Stage 1 discussion. Reservation `1a6c3bd` was published before product edits, from application `f800d39` and workspace `c9a90b7`. The resolver, OpenRouter/Google connectors, configurable execution limits, durable shared US$10 usage reservations, safe diagnostics and local resolve/screen/evaluate tools now exist. Existing geographic request/result/port contracts remain unchanged. `httpx` is the only added runtime dependency.
+
+Local verification: **830 tests**, Ruff lint/formatting, eleven README Python examples and offline sdist/wheel build pass. New checks cover the real execution code with controlled HTTP responses, SQLite concurrency, cancellation, output correction, retry/deadline/call ceilings, input preservation and incomplete-report rejection. They do **not** establish live LLM reasoning or Google behavior. The owner confirmed that API keys are not yet available and requested exact setup requirements; see `WASEL/docs/geography.md`.
+
+Stage 1 remains **incomplete**. Both keys, actual model/provider screening, live country/link/endpoint/privacy/attribution checks and independent review/expansion of held-out reference cases are pending. Shipped fixtures contain three screening and 32 final starter cases with synthetic company mappings; review flags remain false. No paid calls ran. Company data authority/applicability, T001/real retention and T002/T006 remain open. No intake/submission/channel workflow, company-data loader, production rollout or cross-evaluation cache was added. Future caching remains recorded behind replaceable dependencies, without a dormant implementation.
+
+Dashboard remains **24/56**: geographic reasoning and provider items stay white because required live verification is absent. Source/export are regenerated and checked structurally; no visual browser QA is claimed. The older Stage 0 checkpoint below is historical evidence, not the current Stage 1 implementation inventory.
+
+## Verified Stage 0 baseline — 2026-10-27
 
 The accepted Stage 0 foundation is implemented, verified and published at application `f800d39c1c08e8b0c4b74821f4efb3c5e35eb74f`. [GitHub checks](https://github.com/haf330/WASEL/actions/runs/40409657037) passed on Python 3.12 and 3.13: each job passed 710 tests, lint/formatting, eleven README examples and the sdist/wheel build. The earlier GitHub workflow-permission blocker was resolved after the owner refreshed access. This completes the accepted synthetic foundation; it does not establish live-company or LLM behavior.
 
@@ -15,11 +25,15 @@ The implementation replaces the proposed SQLAlchemy/YAML/FastAPI stack with stan
 Dashboard: **24 of 56 whole-project items** complete. CI publication/execution is verified and green. Contract completion, local simulation and unimplemented live workflows are separate. Dashboard source/export, JavaScript syntax, graph inventory and references are checked structurally; no visual browser QA is claimed. The separate historical learning map stays pinned to `51a9afb`.
 
 
-## Agreed Stage 1 additions — not implemented, 2026-10-27
+## Stage 1 application additions — code present, live verification pending
 
-The discussion scope is settled in `core_order_intake_discussion.md`, “Consolidated agreed Stage 1 scope”. Product code and paid calls remain on hold. Future application source will include the shared resolver, a replaceable OpenRouter connector, one Google geographic evidence connector, bounded execution settings, separate safe diagnostics, local one-request/evaluation commands and deterministic/live evaluation support. Preserve current geographic request/result/port contracts; exact internal filenames are implementation choices, not an implemented inventory. No website/WhatsApp/intake/submission/operations execution, company-data loader, cross-evaluation cache or raw evidence-content archive belongs to this increment.
+- `src/wasel_core/geography/`: `execution.py` (limits/context/budget seam), `reasoning.py` (runtime prompt/internal action schema), `resolver.py` (bounded execution returning existing GeoResolution), package exports.
+- `src/wasel_runtime/geography/`: `settings.py`, `http.py`, `openrouter.py`, `google.py`, `usage.py`, `evaluation.py`, `cli.py`, package/module entry points.
+- `.env.example`, `examples/geography.toml`, `examples/geography/{request,screening,final}.json` and fixture README. No credentials or real company assignments are included.
+- `docs/geography.md` documents setup, behavior, limits, commands and acceptance gaps; main product README links it.
+- Four new unit-test modules cover resolver execution, Google, OpenRouter and evaluation/setup; `tests/integration/test_geographic_execution.py` composes production connectors over controlled HTTP. These are not live provider tests.
 
-Discussion/research and generated progress source/export stay in the workspace; product runtime prompts/configuration, tests, sanitized reference fixtures and runnable commands belong in WASEL when implementation is authorized. Credentials, generated run reports and private data remain untracked. External source/company gaps and real-data retention remain explicit. No Stage 1 completion is claimed.
+Planning/research/dashboard remain in this workspace. Runtime prompts, settings, tests and sanitized examples belong to the application. Credentials, diagnostic logs, SQLite budget ledger and run reports stay ignored. Historical inventory below describes the Stage 0 baseline; these new modules are additional current files. No Stage 1 acceptance is claimed.
 
 ## Actual application files — 2026-10-26
 
