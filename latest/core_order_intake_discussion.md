@@ -308,6 +308,16 @@ Source: the owner answered “12) yes” and “13)yes”.
 
 Remaining decisions include representative evaluation cases/repeats/pass criteria, model/provider and geographic source selection, dependency-specific timeouts/subrequest limits and remaining operational details. Discussion remains open; product implementation is not authorized.
 
+### Evaluation criteria — accepted 2026-10-27
+
+Source: the owner answered “14) why not”, “15)ok” and “16)yes”. “Why not” is recorded as conversational acceptance of the proposed minimum, not a request for a different evaluation size.
+
+14. At least 30 reference cases, with expected outcomes defined before the final run. Cover clear addresses, Arabic/English/Arabizi variants, duplicate names, conflicting map links, missing mappings, partial company coverage and dependency failures. Source geographic facts; label invented company mappings as synthetic. Reference expectations must be independently justified, not copied from the model being evaluated. Controlled failure tests complement live retrieval; do not rely on a real service happening to fail to test failure handling.
+15. Run every reasoning case three times using the selected model/provider, as fresh evaluations under the accepted limits. Report actual case/run counts; deterministic checks and deliberately injected failure tests are distinct from live reasoning evaluations.
+16. Initial acceptance requires zero observed critical errors across evaluation runs: unsupported resolved results, invented company assignments, silently changed destinations or fabricated evidence references. Correct resolved results must reach at least 90% of runs for reference cases explicitly designated resolvable. Ambiguous and failure cases must meet their expected statuses and supported-partial-information requirements; exclude them from the resolvable denominator rather than using them to inflate its score. Report exact numerators/denominators and every failure. If the sample is below a threshold, do not claim completion. Passing the fixed sample is a development checkpoint, not proof of production accuracy or verified company capability.
+
+Final model/geographic-source selection, individual dependency timeouts, evaluation spending limits and any remaining provider-specific bounds remain open. These decisions authorize no implementation or paid test execution now.
+
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
 ## Remaining open decisions
