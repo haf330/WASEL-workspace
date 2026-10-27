@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Simulator text portability correction — 2026-10-27
+
+Application `7e3f0ca73adcbe3ec94da9516aa6b2392c1e841b` on `codex/fix-simulator-utf8` preserves Arabic in simulator TOML settings, geography/account/scenario JSON fixtures and administration output on legacy Windows encodings. Five regressions fail before the fix and pass afterward; all 840 tests, eleven README examples and Ruff checks pass. Reservation `0a5dfef` preceded edits. This extends existing Stage 0 functionality without adding scope, changing accepted decisions or advancing the 24/56 dashboard. No live/provider calls or paid evaluation ran for this task. Publish the paired task branches; main integration and the separately owned Stage 1 live acceptance remain pending.
+
 ## Stage 1 code checkpoint — 2026-10-27
 
 UTF-8 correction — 2026-10-27, application `fff658228075a19a6a8eed8f260cf6f6c3f21e1f` on `codex/fix-geography-utf8`: geographic CLI/settings files use explicit UTF-8, report files preserve Arabic and console JSON is safe on legacy encodings. Five new offline regressions fail before the correction and pass afterward. All 835 tests, eleven README examples and Ruff checks pass locally; this task made no paid or live calls. Reservation `47e2737` preceded implementation; the user subsequently authorized committing the work. This task branch awaits integration into shared `main`. Stage scope and the 24/56 inventory are unchanged. Credentials are reported supplied in the separate live-verification reservation; required Stage 1 live verification remains incomplete.

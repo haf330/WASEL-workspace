@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Simulator text portability correction — 2026-10-27
+
+Application `7e3f0ca73adcbe3ec94da9516aa6b2392c1e841b` on `codex/fix-simulator-utf8` changes existing `src/wasel_runtime/settings.py`, `simulator/fixtures.py` and `__main__.py` to use explicit UTF-8 file reads and ASCII-safe console JSON. New `tests/unit/test_runtime_encoding.py` covers four Arabic input boundaries and an actual `sim-scenarios` command on legacy stdout. All five regressions fail before the correction and pass afterward; the full suite passes 840 tests, eleven README examples and Ruff checks. README documents the file/output format. No package, dependency, layout, domain or permission contract changes. Reservation `0a5dfef` preceded implementation; this task branch includes the earlier geography fix and awaits main integration.
+
 ## Stage 1 code checkpoint — 2026-10-27
 
 UTF-8 correction — 2026-10-27, application `fff658228075a19a6a8eed8f260cf6f6c3f21e1f` on `codex/fix-geography-utf8`: `src/wasel_runtime/geography/{cli,settings}.py` explicitly reads UTF-8 text and writes UTF-8 reports; console JSON preserves values through ASCII escapes. `tests/unit/test_geographic_cli_encoding.py` adds five offline regressions for legacy file/console encodings, and the existing reference-suite test reads its UTF-8 fixtures explicitly. Verification: 835 tests, eleven README examples and Ruff checks pass. Product `docs/geography.md` and README describe these boundaries. No package/dependency/layout or domain contract changed. Reservation `47e2737` preceded implementation; this task branch awaits integration into shared `main`. The separate live-verification reservation reports credentials supplied; Stage 1 live acceptance remains incomplete.

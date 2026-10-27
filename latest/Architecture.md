@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Simulator text portability correction — 2026-10-27
+
+Application `7e3f0ca73adcbe3ec94da9516aa6b2392c1e841b` on `codex/fix-simulator-utf8` extends the previous geography UTF-8 fix to existing simulator/settings boundaries. TOML settings and geography/account/scenario JSON fixtures use explicit UTF-8; administration console JSON uses ASCII escapes while retaining decoded values. Five offline regressions failed before the correction and pass afterward; all 840 tests, eleven README examples and Ruff checks pass on Windows Python 3.12.10. Reservation `0a5dfef` was published before product edits. No architecture, schema, simulator permissions, real-data rules or stage scope changed. This task branch includes the earlier geography correction and awaits shared main integration; Stage 1 live acceptance remains separately owned and incomplete.
+
 ## Stage 1 code checkpoint — 2026-10-27
 
 Portability correction — 2026-10-27, application `fff658228075a19a6a8eed8f260cf6f6c3f21e1f` on `codex/fix-geography-utf8`: geographic command JSON/TOML/credential reads and saved reports explicitly use UTF-8. ASCII-safe console JSON preserves decoded Arabic values on legacy Windows encodings. Five offline regressions failed before the fix and pass afterward; all 835 tests, eleven README examples and Ruff checks pass locally. No domain, provider, authority or live-evaluation behavior changed. Reservation `47e2737` preceded implementation; the user subsequently authorized committing the work. This task branch is separate from shared `main`; the previous code checkpoint and its historical verification are below. The separately reserved live-verification continuation reports credentials supplied; Stage 1 live acceptance remains incomplete.
