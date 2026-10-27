@@ -330,6 +330,18 @@ Remaining choices: metric report storage/content, held-out final cases, inferenc
 
 Geographic-provider research (not a selection) is in `geographic_provider_research.md`. It identifies documented Google Grounding Lite/Maps-link capabilities and unresolved country-scoping and content-handling fit, including interaction with LLM prompt caching. Public Nominatim's service constraints do not fit the proposed customer-address use. These findings do not authorize calls, settle provider permission or change the accepted evidence contract. Resolve actual source compatibility before recommending a concrete connector; do not ask the owner to waive provider requirements.
 
+### Final-case separation, diagnostics and inference retention — accepted 2026-10-27
+
+Source: the owner answered “20)yes”, “21)yes” and “22)yes”.
+
+20. Keep the final minimum 30-case evaluation separate from screening/prompt-tuning cases. Define independently supported expected outcomes, but do not use final-case results to tune before the final evaluation. Report later changes/reruns honestly; once exposed through tuning, a case set cannot still be claimed as untouched hold-out evidence. This requirement is additional to three fresh reasoning runs and the accepted accuracy/critical-error criteria.
+21. Produce lightweight per-evaluation diagnostics and aggregate evaluation reports, separate from `GeoResolution`. Include requested/actual model/provider where exposed, configuration/prompt version, timings, attempts/retries/corrections, usage/cache usage, known/estimated costs, outcome and safe failure codes. Keep raw addresses, prompts, responses and credentials out of routine diagnostic records. Missing measurements remain unknown. This does not establish permission/retention for real customer data; T001 and real retention remain unresolved. Diagnostic-write failure handling remains to settle.
+22. Require OpenRouter endpoints marked zero data retention for the initial implementation. Verify endpoint eligibility and actual request/account settings rather than assuming a model name proves retention behavior. This does not cover WASEL logs, separate geographic tools or every transient provider cache; allowed prompt caching still must satisfy the chosen geographic source's content-handling requirements. Do not silently relax retention or fallback rules when no eligible endpoint is available.
+
+Remaining scope choices include geographic source and supported map-link families, bounded connector subrequests, diagnostic failure handling and local execution/evaluation entry points. Model/provider selection remains the accepted later screening task. Product implementation and paid calls remain on hold.
+
+Provider research follow-up (proposal only): `geographic_provider_research.md` now identifies Geoapify as a stronger initial sanitized-evaluation candidate, with documented forward-country filtering, finding limits, result storage/attribution and AI evidence use. Its geographic-service retention is distinct from the accepted inference-endpoint ZDR requirement. Reverse-lookup scoping and Google share-link support must not be assumed from forward-geocoding documentation. Candidate selection and exact supported link formats remain unanswered.
+
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
 ## Remaining open decisions
