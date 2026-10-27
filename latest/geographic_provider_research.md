@@ -2,6 +2,10 @@
 
 Research date: 2026-10-27. Official sources only. No API calls, account changes, paid usage, credentials inspection, or product implementation. Provider choice remains a proposal.
 
+## Clarification after source-choice discussion
+
+The owner has not selected Geoapify or rejected Google. The comparative recommendation below is provisional and establishes no geographic quality difference. Rechecked Google documentation confirms that Google explicitly offers LLM grounding and supported Maps-link resolution. The unresolved issue is compatibility of the chosen Google service with WASEL's exact LLM data handling, structured persisted conclusions, evaluation and attribution, not an established blanket prohibition. Grounding Lite search's documented bias is not a hard country filter; separate Geocoding v3 supports country filtering. These are endpoint-specific differences, not proof that Google cannot satisfy country scope. See [Grounding Lite requirements](https://developers.google.com/maps/ai/grounding-lite), [service-specific terms §10](https://cloud.google.com/maps-platform/terms/maps-service-terms), [search schema](https://developers.google.com/maps/ai/grounding-lite/reference/mcp/search_places), and [Geocoding v3 requests](https://developers.google.com/maps/documentation/geocoding/guides-v3/requests-geocoding). No paid tests or legal determination occurred.
+
 ## Recommendation
 
 Investigate **Google Maps Grounding Lite first**, rather than assume ordinary Places Text Search plus ad hoc Maps-page parsing is sufficient. Provisional fit: **7/10**. It has explicit LLM grounding support and an official short-link resolver. Important gaps remain: country verification, bounded result handling, evidence retention, LLM data handling, and Lebanon performance. The score is an engineering judgment, not measured quality.
