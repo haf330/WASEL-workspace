@@ -2,7 +2,7 @@
 
 ## Stage 2 shared complete-order checking — 2026-10-27
 
-Published application checkpoint: `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on `codex/shared-order-checking`. [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds. Paired task-branch integration into main remains pending.
+Integrated application checkpoint: `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on shared `main`. The paired `codex/shared-order-checking` branches were integrated by fast-forward on 2026-10-27, preserving published commits and Stage 1 ownership. [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds for this exact application SHA. Workspace integration closure is recorded in `team_handoff.md`; read its final main SHA from Git.
 
 The executable `OrderChecker.check_order` now accepts one complete immutable order with established account context, explicit nullable country and supplied applicable company geography. It invokes the unchanged geographic-resolution port, then the existing company-validation port for WhatsApp, passing available matching geography. Portal/warehouse company checking remains company-owned and explicitly has no WASEL company report. This is a small part of Stage 2, independent of the reserved Stage 1 live-verification work; no resolver/provider files or contracts changed.
 

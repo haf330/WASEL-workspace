@@ -2,7 +2,7 @@
 
 ## Stage 2 shared complete-order checking — 2026-10-27
 
-Published application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on `codex/shared-order-checking`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds. Paired task-branch integration into main remains pending.
+Integrated application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on shared `main`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds for this exact SHA. The paired completed task branches were integrated by fast-forward on 2026-10-27. Workspace integration closure is in `team_handoff.md`; scope and dashboard remain 25/57.
 
 Completed executable slice: one complete structured order plus established account/country/applicable company geography, existing geographic port, WhatsApp company-validation port and explicit company-owned portal/warehouse checks. Exact full-request binding includes company definitions, account snapshot, metadata and decimal representation. Partial findings survive reported failures; company blocking stays distinct from nonblocking geographic review. Invalid returned reports become safe bound failures; cancellation/programming errors propagate. No new retry policy, framework or resolver/provider edits.
 

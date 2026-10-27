@@ -2,7 +2,7 @@
 
 ## Stage 2 shared complete-order checking — 2026-10-27
 
-Published application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on `codex/shared-order-checking`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds. The paired task increment is not integrated into main.
+Integrated application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on shared `main`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds for this exact SHA. Both completed task branches were integrated by fast-forward on 2026-10-27; workspace integration closure is in `team_handoff.md`. No source/layout changes accompanied integration.
 
 New application files: `src/wasel_core/domain/order_checking.py` (immutable complete request/result, exact-input matching and derived gates), `src/wasel_core/checking/{__init__,orders}.py` (existing-port coordinator), `src/wasel_runtime/order_checking.py` (explicit synthetic loopback demonstration), `examples/order-checking/{request,resolved,unresolved,failed}.json` plus fixture README, `docs/order-checking.md`, and `tests/integration/test_order_checking.py`. Domain exports and product README are updated. No dependency, existing schema, resolver/provider or simulator-module change is made.
 
