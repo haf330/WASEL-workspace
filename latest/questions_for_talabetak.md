@@ -78,6 +78,8 @@ How should unresolved routing reach operations during route splitting? Provide s
 
 Does the API preserve original and clarified address text and supplied map links separately? If it accepts only one address field, which representation should WASEL send, and what related information can remain in WASEL? These are integration questions, not permission to discard the original input.
 
+Stage 1 investigation — 2026-10-27: WASEL plans real LLM reasoning through OpenRouter and one live geographic evidence connector, initially evaluated with invented/nonprivate inputs. Which address components and company area definitions may be sent to external LLM/geographic services, and under what company-approved processing, logging and retention conditions? Are there approved or prohibited providers or data-location requirements? Provide the responsible company contact and dated requirements; owner acceptance of WASEL's design does not establish company permission. This does not answer incomplete-input retention under T001.
+
 ## T007 — Submission outcomes and safe retries
 
 Status: Open. Raised during OrderCaseFile contract discussion on 2026-10-23.
