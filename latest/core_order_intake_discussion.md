@@ -352,6 +352,14 @@ Source: the owner requested an explanation of Google's fit for question 23, then
 
 Remaining material choices are source selection, bounded connector subrequests and local execution/evaluation entry points. Accepted map scope and diagnostic-failure behavior above supersede their earlier open status. No product implementation or paid testing is authorized.
 
+### Google selected — accepted 2026-10-27
+
+Source: the owner explicitly said “we will be using google, it is the optimal choice for us”. This settles provider choice in favor of Google and supersedes question 23's earlier open status and the unaccepted Geoapify recommendation. Exact Google services/endpoints remain an implementation-design task; selection is not proof of measured optimality or verified provider permissions. Do not revisit the provider preference as a new approval question.
+
+The owner described intended noncommercial use, no model training, and evidence retention for transparency. Preserve these intentions without recording their sufficiency under external terms as verified. WASEL's application cache differs from an upstream LLM prompt cache; the chosen endpoint's Google-content handling still needs verification. Saving provider content as evidence is still storage, distinct from saving permitted source IDs/links. Google-specific permissions, attribution, permitted saved fields/durations and compatibility with the evaluation workflow must be established from the applicable service documentation/settings, not inferred from noncommercial use or transparency purpose. The accepted existing GeoResolution stores evidence references, not raw provider responses; no evidence-content archive or result-schema extension is accepted here. Allowed prompt caching remains subject to source requirements, as already agreed.
+
+Country restriction remains a required contract constraint to implement with suitable Google endpoints; no weakening to a mere geographic bias is accepted. Google selection does not automatically expand the accepted map-link scope from answer 24. Bounded connector subrequests and local execution/evaluation entry points remain open. Product code and paid calls remain on hold until the owner's later instruction.
+
 External gaps remain in `questions_for_talabetak.md`, especially T002/T006: authoritative applicable mappings/coverage, fixed versus dispatch-time routes, unresolved-geography API compatibility and operations review delivery. T001/real retention remain unresolved. User design acceptance cannot establish these company capabilities.
 
 ## Remaining open decisions

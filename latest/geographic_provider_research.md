@@ -1,6 +1,6 @@
 # Stage 1 geographic evidence provider research
 
-Research date: 2026-10-27. Official sources only. No API calls, account changes, paid usage, credentials inspection, or product implementation. Provider choice remains a proposal.
+Research date: 2026-10-27. Official sources only. No API calls, account changes, paid usage, credentials inspection, or product implementation. Subsequent owner decision: Google is selected for Stage 1. Exact endpoints and permitted-use/settings compatibility remain to verify. Earlier comparative recommendations below are historical research, not current provider selection.
 
 ## Clarification after source-choice discussion
 
