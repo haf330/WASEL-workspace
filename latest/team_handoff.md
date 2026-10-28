@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Invalid-correction boundary settled: owner requires the agent to resolve an invalid explicit replacement with the merchant. Keep the old valid value only for reference; block readiness and never silently fall back to it. Preserve independent valid details; do not demand another completion signal for the clarification answer. Ledger records the source. Next: consolidated instruction/tool review. Documentation only; no product edits, tests or paid calls.
+
 Partial-update follow-up: owner accepted saving independent valid details while asking about an invalid detail from the same message; dependent changes stay pending. The complete draft agent instructions remain under review. Next unresolved case: an invalid explicit correction must not silently authorize use of the prior value; proposed readiness handling still needs agreement. Ledger updated. Documentation only; no product edits, tests or paid calls.
 
 Latest revision: owner explicitly chose "no separate tool" for intent. This supersedes conditional acceptance of record_intake_intent. Model interpretation of intent accompanies proposed order changes; code controls state. Exact combined contract/instructions remain unsettled; do not add a dedicated intent tool/classifier call. Existing evidence, correction and readiness decisions remain. Ledger records source and remaining gaps. Documentation only; no product edits, tests or paid calls.
