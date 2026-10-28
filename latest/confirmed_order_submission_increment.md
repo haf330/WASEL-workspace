@@ -1,0 +1,100 @@
+# Confirmed-order submission — independent implementation reservation
+
+Owner direction, 28 October 2026: this chat is done reviewing and wants a separate
+increment it can reserve and build. Intake reservation `891d4e5` explicitly excludes
+creation/recovery. Keep that owner; reserve confirmed-order submission separately.
+This changes this chat's role prospectively, not the findings from its completed
+review. No intake fix, takeover or further review pack is included.
+
+## Concrete product increment
+
+Build an application-owned submission coordinator for one complete checked,
+confirmed WhatsApp order, using existing `CompanyOrderCreationRequest/Result`,
+`CompanyOrderCreationPort`, journal/attempt records and the synthetic company.
+It should progress the existing automatic-confirmation flow without adding a
+merchant submission command or confirmation step. Start with supplied structured
+inputs and the existing completed reviewer; it does not depend on free-text intake
+being corrected or merged.
+
+Intended deliverable: runnable synthetic submission plus durable attempt/outcome
+tracking and meaningful integration tests. Demonstrate accepted official number,
+explicit rejection, technical failure and uncertain/interrupted outcomes honestly.
+Do not infer creation from a confirmation or an unmatched company report.
+
+Recommendation: **8/10** as the next independent slice. It builds a missing product
+workflow using existing seams, without duplicating intake or needing live language
+evaluation. The main design risk is safe dispatch/restart behavior: the existing
+journal stores records but does not itself provide exclusive execution or recovery.
+
+## Ownership, bases and proposed files
+
+- Application base: completed reviewer `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`;
+  application main remains `03fb2e61510b744e8efb06b73d97ce790b79d8c0`.
+- Workspace scoping base: `137c812c25a39fd5dc9431ab635214351cd1d50a`; fetched shared
+  main `c3ab2a4be9e55b04cf4bc0b6d926ceead7543724`; pre-work intention `d088191`.
+- Planned task branch in each repository: `codex/confirmed-order-submission`.
+  Reservation does not mean those branches exist or application work has begun.
+- Proposed scope: new submission coordinator/execution records and durable adapter,
+  focused tests, synthetic runtime demo and product documentation. Reserve
+  `src/wasel_core/submission/`, narrowly necessary new domain/port/memory files,
+  `src/wasel_runtime/order_submission.py` and matching tests/docs. Any shared memory
+  contract/schema changes must be scoped explicitly before implementation.
+- Intake `intake/{state,review,instructions}`, transient intake store, extraction
+  prompts/host and reserved tests stay with their existing owner. Existing checker,
+  reviewer and creation/journal seams are dependencies, not permission to redesign
+  them. Geography/provider/evaluation work remains paused.
+
+## Existing decisions to preserve
+
+Trusted code must obtain usable current checking/confirmation evidence for the
+exact order. Source quote validation and an earlier passing check are not company
+creation authority. Company-owned website creation remains separate.
+
+Preserve exact immutable request, submission reference and translated parameters
+without credentials before dispatch. Changed details cannot alter an in-flight
+request. Existing accepted decisions require reconciliation before any retry after
+an uncertain outcome; no new reference makes a duplicate create safe. Creation
+adapters must not hide retries or lookup. Complete-record storage does not settle
+T001 incomplete-input retention or authorize real data.
+
+## Assumptions and decisions before product edits
+
+The reservation covers design and the subsequent agreed implementation. It is not
+an approval of new failure policy. Establish the smallest coherent execution
+contract before changing product code:
+
+1. Define durable preparation/dispatch ownership so repeated or concurrent callers
+   and restart cannot blindly dispatch twice. Decide how unconfirmed journal/claim
+   commits prevent external dispatch. Existing append-only attempt records alone
+   are not an atomic execution claim.
+2. Settle the first slice's unknown/interruption handling and lookup boundary.
+   Recommended narrow slice: one initial creation attempt; preserve uncertain
+   outcome as requiring lookup, with no automatic resend. This is a proposal for
+   incremental scope, not a replacement for the accepted eventual reconciliation
+   requirement. Clarify whether one bounded lookup belongs in this slice; repeated
+   lookup/polling and safe creation retries remain undecided.
+3. Define how accepted/rejected/failed results and storage failures are recorded
+   and returned, including an accepted company creation whose local write fails.
+   Never report local storage failure as proof of company noncreation.
+4. Keep instructions received during submission from changing the frozen request.
+   The accepted later follow-up/update workflow remains separate; do not invent
+   its persistent queue or implement amendments in this slice.
+
+Use the existing accepted records and failure categories where possible. Ask only
+material uncovered choices, with concrete recommendations; routine module naming
+or delegated tool mechanics do not require another approval. T007/company samples
+must supply actual idempotency/correlation/finality capabilities. User approval
+cannot establish those external facts.
+
+## Completion and exclusions
+
+After the execution contract is settled: publish the reservation before product
+edits, implement the agreed slice, exercise actual synthetic services and durable
+storage, test refusal/uncertain-commit/concurrent/restart boundaries, update affected
+README/living documents/dashboard and commit/publish paired task SHAs. Do not mark
+submission/recovery broadly complete from a narrow first-attempt implementation.
+
+No live company/WhatsApp integration, model/Google calls, paid evaluation, new
+merchant conversations, batch/spreadsheet intake, amendment, automatic retry,
+company-rule invention, retention/T001 decision, branch merge/deletion or PR.
+No application implementation or tests have run under this reservation yet.
