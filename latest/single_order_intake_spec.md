@@ -1,10 +1,10 @@
 # Single-order intake working specification — 2026-10-28
 
-Status: agreed behavioral boundaries with delegated tool implementation details. The consolidated instruction wording below is a review draft. Product implementation has not started. The dated decisions and revisions in core_order_intake_discussion.md remain authoritative.
+Status: agreed behavioral boundaries with delegated tool implementation details. The consolidated instruction wording below is a review draft. Production implementation has not started. A workspace-only executable conversation harness now exists in experiments/intake-playground; see its README for verification and limits. The dated decisions and revisions in core_order_intake_discussion.md remain authoritative.
 
 ## Scope and evidence
 
-Prepare one order from text across messages, using supplied trusted account context. Invented data only, incomplete state in memory only. The owner supplies synthetic message texts; do not generate replacement conversations. T001 and real processing/retention permission remain unanswered. Initial intake live-LLM testing ceiling is US$2, independent of the paused geography campaign; verify prices, bounded costs and separate accounting before paid calls. Model/provider/settings, execution limits and real-LLM evaluation criteria remain unsettled.
+Prepare one order from text across messages, using supplied trusted account context. Invented data only, incomplete state in memory only. The owner supplies synthetic message texts; do not generate replacement conversations. T001 and real processing/retention permission remain unanswered. Initial intake live-LLM testing ceiling is US$2, independent of the paused geography campaign; verify prices, bounded costs and separate accounting before paid calls. The experimental endpoint and bounded execution defaults are recorded in experiments/intake-playground/README.md. Production selection/settings and broad real-LLM acceptance criteria remain unsettled.
 
 No live WhatsApp, company creation/recovery, confirmation interpretation, durable incomplete intake, batch/spreadsheet intake or geographic code/prompt/provider/evaluation work. Demonstrate the existing checker through labelled supplied geographic results and simulated company validation. Separate structured-review application and workspace experiment ownership are unchanged; no integration is implied.
 
@@ -51,3 +51,7 @@ Owner accepted the fallback on 2026-10-28: after the agent asks for useful desti
 ## Address-detail guidance — accepted 2026-10-28
 
 Accepted intake guidance, 2026-10-28: expect an identifiable city/town/area plus useful detail locating the intended destination within it. A specific landmark, building or useful directions may substitute for a named street. A named street is not mandatory, and component presence alone does not prove adequacy. Do not require separately entered address fields or an exact building in every context. Question broad/ambiguous addresses; ordinary adequacy means enough detail to attempt geographic checking, not verified existence or deliverability. The explicit-no-more-detail fallback remains separate. Assess this contextual judgment using owner-supplied conversations and real LLM tests, not invented company requirements.
+
+## Interactive authoring checkpoint — 2026-10-28
+
+Owner authorized the local conversation interface and existing selected OpenRouter endpoint under the separate US$2 intake ceiling. The owner can type invented merchant messages, inspect actual proposals/state/replies, reset and explicitly export cases with review notes. experiments/intake-playground/agent_instructions.md is the runnable experimental prompt. Exports are owner observations, not automatically verified references. The endpoint and execution limits are settled for this experiment in its README; broader accuracy criteria, reference review, real-data permission and production integration remain incomplete. Two live proposal/reply pairs on the same owner-supplied Beirut text verify wiring only. No geographic calls, separate-work merging or application edits occurred.

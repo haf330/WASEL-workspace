@@ -1,5 +1,15 @@
 # WASEL shared workspace
 
+## Local intake conversation playground
+
+Use [the local playground](experiments/intake-playground/README.md) to type invented merchant messages through the actual model/tool intake loop, inspect order state/issues and export conversations for review. Run from this workspace with the application's existing development environment:
+
+```sh
+uv run --project WASEL python experiments/intake-playground/server.py --live
+```
+
+Open http://127.0.0.1:8766. Real model usage is limited by a separate US$2 ledger; geography/company results are supplied simulations. This workspace experiment does not complete production intake or answer T001. No conversation content is saved unless the owner explicitly exports it.
+
 This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) repository is the shared source of truth for planning, accepted decisions and coding-agent instructions. The application has its own private [WASEL](https://github.com/haf330/WASEL) repository and history.
 
 - `AGENTS.md` — shared instructions for design discussion, assumptions, implementation, verification and Git work.

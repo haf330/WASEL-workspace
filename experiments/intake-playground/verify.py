@@ -1,0 +1,168 @@
+"""Offline harness checks using existing app fixtures, not authored merchant conversations.
+
+No network calls, no extractor accuracy claims, no new conversational dataset.
+"""
+
+import json
+import tempfile
+from pathlib import Path
+
+from core import FIELDS, ROOT, TOOL, Intake, Proposal
+from server import App, Budget, Endpoint
+
+checks = 0
+
+
+def check(condition):
+    global checks
+    assert condition
+    checks += 1
+
+
+fixture = json.loads((ROOT / "WASEL/examples/order-checking/request.json").read_text())
+source = json.dumps(fixture["order"], ensure_ascii=False)
+
+
+def session():
+    current = Intake()
+    current.transcript.append({"id": "fixture-record", "role": "merchant", "text": source})
+    return current
+
+
+def proposal(**overrides):
+    evidence = [{"message_id": "fixture-record", "excerpt": source}]
+    body = {
+        "changes": [],
+        "issues": [],
+        "unresolved_fields": [],
+        "resolutions": [],
+        "intent": "finished",
+        "intent_evidence": evidence,
+        "address_quality": "adequate",
+        "address_evidence": evidence,
+    }
+    return Proposal.model_validate(body | overrides)
+
+
+def change(field, value, kind="addition"):
+    return {
+        "field": field,
+        "value": value,
+        "kind": kind,
+        "evidence": [{"message_id": "fixture-record", "excerpt": source}],
+    }
+
+
+s = session()
+check(s.snapshot()["status"] == "collecting")
+changes = [change(k, v) for k, v in fixture["order"].items() if k in FIELDS and v is not None]
+s.apply(proposal(changes=changes))
+check(s.snapshot()["status"] == "ready_for_checking")
+check(s.check_request is not None)
+check(s.snapshot()["canonical_order"]["merchant_id"] == "playground-merchant")
+check(s.snapshot()["canonical_order"]["currency"] == "USD")
+check(s.check_request.account_context.defaults.phone_region == "LB")
+first_fingerprint = s.check_request.fingerprint()
+s.snapshot()
+check(s.check_request.fingerprint() == first_fingerprint)
+s.interpretation_pending = True
+check(s.snapshot()["status"] == "needs_details")
+s.apply(proposal(intent="no_change"))
+check(s.snapshot()["status"] == "ready_for_checking")
+check("$defs" not in json.dumps(TOOL) and "$ref" not in json.dumps(TOOL))
+s.apply(proposal(intent="unclear"))
+check(s.snapshot()["status"] == "needs_details")
+s.apply(proposal(intent="no_change"))
+check(s.snapshot()["status"] == "needs_details")
+s.apply(proposal(intent="finished"))
+check(s.snapshot()["status"] == "ready_for_checking")
+old_phone = s.details["customer_phone"]
+s.apply(proposal(changes=[change("customer_phone", "123", "correction")], intent="no_change"))
+check(s.details["customer_phone"] == old_phone)
+check(s.snapshot()["status"] == "needs_details")
+check("customer_phone" in s.snapshot()["issues"])
+s.apply(proposal(changes=[change("customer_phone", old_phone, "correction")], intent="no_change"))
+check(s.snapshot()["status"] == "ready_for_checking")
+s.apply(
+    proposal(
+        changes=[
+            change("order_price", "-1", "correction"),
+            change("parcel_count", 3, "correction"),
+        ],
+        intent="no_change",
+    )
+)
+check(s.details["parcel_count"] == 3)
+check("order_price" in s.invalid)
+s.apply(proposal(changes=[change("order_price", "0", "correction")], intent="no_change"))
+check(s.snapshot()["status"] == "ready_for_checking")
+s.apply(proposal(changes=[change("order_price", "1.234500", "correction")], intent="no_change"))
+check(s.snapshot()["canonical_order"]["order_price"] == "1.234500")
+revision = s.revision
+try:
+    bad = change("customer_name", "ignored")
+    bad["evidence"][0]["message_id"] = "foreign"
+    s.apply(proposal(changes=[bad]))
+except ValueError:
+    pass
+else:
+    raise AssertionError("Foreign evidence was accepted")
+check(s.revision == revision)
+s.apply(proposal(changes=[change("merchant_id", "foreign", "correction")], intent="no_change"))
+check("merchant_id" not in s.details)
+check(bool(s.trace[-1]["result"]["rejected"]))
+s.apply(proposal(intent="continue"))
+check(not s.complete and s.snapshot()["status"] == "collecting")
+s.apply(proposal(intent="finished"))
+check(s.snapshot()["status"] == "ready_for_checking")
+s.apply(proposal(address_quality="needs_detail", intent="no_change"))
+check(s.snapshot()["status"] == "needs_details")
+s.apply(proposal(address_quality="no_more_detail", intent="no_change"))
+check(s.address_quality == "needs_detail")
+s.address_challenged = True
+s.apply(proposal(address_quality="no_more_detail", intent="no_change"))
+check(s.snapshot()["status"] == "ready_for_checking")
+check(s.snapshot()["address_review"])
+with tempfile.TemporaryDirectory() as tmp:
+    budget = Budget(Path(tmp) / "usage.sqlite3")
+    app = App(Endpoint("", budget, False))
+    normal = app.simulate_check(s, "normal")
+    check(normal["matches_request"] and not normal["blocks_submission"])
+    blocked = app.simulate_check(s, "blocking")
+    check(blocked["blocks_submission"])
+    check(normal["needs_operations_review"])
+    settlement = Budget(Path(tmp) / "settlement.sqlite3")
+    attempt = settlement.reserve()
+    settlement.finish(attempt, {"usage": {"cost": "0.001"}})
+    check(settlement.view()["reserved_usd"] == "0.001")
+    check(Budget(Path(tmp) / "settlement.sqlite3").view()["reserved_usd"] == "0.001")
+    try:
+        settlement.finish(attempt, {"usage": {"cost": "0.001"}})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate settlement changed budget")
+    check(settlement.view()["reported_usd"] == "0.001")
+    for _ in range(33):
+        budget.reserve()
+    try:
+        budget.reserve()
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Budget limit exceeded")
+    check(budget.view()["calls"] == 33)
+    check(Budget(Path(tmp) / "usage.sqlite3").view()["reserved_usd"] == "1.98")
+    check("transcript" not in Path(tmp, "usage.sqlite3").read_bytes().decode(errors="ignore"))
+s.apply(proposal(intent="cancel"))
+check(s.snapshot()["status"] == "cancelled")
+try:
+    s.apply(proposal())
+except ValueError:
+    pass
+else:
+    raise AssertionError("Cancelled entry changed")
+check(s.export()["acceptance_claim"] is False)
+print(
+    f"{checks} offline checks passed; existing structured fixture replay only; no network/model calls."
+)

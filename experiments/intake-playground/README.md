@@ -1,0 +1,50 @@
+# WASEL intake conversation playground
+
+A local workspace experiment for typing invented merchant messages and inspecting the real-model intake loop. This is not the production intake implementation or a live WhatsApp integration. The application repository is unchanged.
+
+## Run
+
+From the workspace root, use the application's existing Python 3.12+ development environment (Pydantic, phonenumbers and httpx from its lockfile):
+
+```bash
+uv run --project WASEL python experiments/intake-playground/server.py --live
+```
+
+Open **http://127.0.0.1:8766**. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
+
+No new installation or frontend build is needed. Do not change the paused geography setup to run this experiment. Stop the terminal process with Ctrl+C when finished; all transcript state is then lost.
+
+## Try combinations
+
+1. Acknowledge invented data only. Type as the merchant in Arabic, English or Arabizi. No sample conversation is generated or prefilled.
+2. Enter sends; Shift+Enter inserts a newline. The model proposes changes through the one tool, code validates them, and a second model call writes a natural reply from the result.
+3. Inspect accepted details, missing/invalid/conflicting fields, evidence references, completion, actual proposals/results and the complete draft/check request when ready.
+4. Once ready, optionally run **supplied checks**: actual existing `OrderChecker` with explicitly invented local geography and company results. Choose no company errors or a blocking error. Geography stays unresolved for review. No geographic/company network call, actual order, confirmation or operations delivery occurs.
+5. Add review notes and **Export conversation** to download a case. Notes are not sent to the model. Export origin is `owner_interactive_session`; this is an observation, not an independently verified expected answer or acceptance result.
+6. **New conversation** clears the current in-memory session and its UI notes. It does not reset spend. Refresh starts a fresh session; prior server sessions remain only in memory until the process stops. Keep a case only by explicit export.
+
+The code can check source membership, field types and transition gates. It cannot prove that the model understood a correction, noticed every conflict, asked the right question or judged address detail correctly. Contextual address adequacy and explicit-no-more-detail interpretation remain model judgments. The `address_challenged` flag records a returned reply opportunity while detail was needed, not proof that its wording was a good question. Inspect the actual reply before treating a case as a reference.
+
+## Data and spending limits
+
+Invented data only. T001 and permission to process or retain real customer details remain unresolved. Messages, state, replies and traces are in process memory, with no browser localStorage or server transcript files. Explicit exports contain all of these and the instruction version. Budget metadata alone persists in ignored `scratch/intake-playground/usage.sqlite3`; it contains model/provider, attempt state, token counts where available and costs, not conversation content. Do not commit this file or exports.
+
+The separate intake allowance is **US$2**. The geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection, exact provider and no fallback. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
+
+At most two model requests per merchant turn, 35 seconds per request, 2,400 output tokens and 48,000 serialized request bytes. A merchant message is at most 6,000 UTF-8 bytes; the conversation is capped at 80 visible entries. Context is rejected rather than silently truncated. The function schema is inlined into a portable subset for the selected endpoint. No automatic retry, output-correction loop or alternative model.
+
+Before each request, reserve US$0.06. Require room for both requests before starting a turn. Known provider-reported costs replace their reservation; unknown/failed requests keep the full reservation. Restart reconciles only recorded known costs; it does not reset the campaign. Local ceilings/reservations are conservative accounting, not a guarantee about the external invoice. If a request fails after the tool applied changes, those changes remain visible; a failed interpretation prevents an older ready state from being used. Do not assume a failed turn had no effects. HTTP requests are loopback-bound and same-origin/token checked; the harness is not an authentication or hosting solution.
+
+## Verification and limits
+
+```bash
+uv run --project WASEL python experiments/intake-playground/verify.py
+uv run --project WASEL ruff check --config experiments/intake-playground/pyproject.toml experiments/intake-playground
+uv run --project WASEL ruff format --check --config experiments/intake-playground/pyproject.toml experiments/intake-playground
+```
+
+41 offline assertions pass using existing structured application fixtures. They cover partial updates, invalid-correction holds, evidence scope, protected metadata, exact decimals, defaults, completion/cancellation, stale-message gating, stable request snapshots, supplied-check composition and budget exhaustion/restart/settlement. These are contract checks, not newly generated merchant conversations or NLP accuracy evidence. Seven local HTTP/UI-contract checks also passed for page/config loading, token/origin protection, empty export and the readiness gate, without model calls.
+
+Live wiring smoke check on 2026-10-28 used only the owner's already supplied city-only text `Beirut`. Two initial requests returned HTTP 400; simplifying the exported function schema and omitting the optional reasoning setting allowed the next proposal/reply pair to complete. A final browser probe after state/cost guard refinements also passed. Both preserved `Beirut`, reported `needs_detail` and asked for a more specific address. Six requests total: two failed requests with unknown cost and four returned requests reporting US$0.00629325. Cost after known-cost reconciliation: US$0.12629325 committed/reserved, US$1.87370675 remaining. These numbers are a checkpoint; the running UI is authoritative for later owner testing. These are two wiring probes on the same input, not held-out extraction accuracy, multiturn consistency or general acceptance. The final no-change/unclear-intent hold refinement has offline regression coverage after these probes; no broader live rerun is claimed.
+
+Visual verification is limited to the narrow Codex browser viewport. The responsive desktop layout is present but desktop visual QA is not claimed. No production registration, deployment, application commit, company fact or geographic acceptance is established.
