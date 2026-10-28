@@ -1,5 +1,15 @@
 # Team handoff
 
+## Workspace intention policy and Stage 2 experiment preservation — 2026-10-28
+
+Owner instruction: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Policy and the actual preservation intention were committed first as workspace `61eb158bd451dcd0dc7cdeba8891b69f91ee2307`. `AGENTS.md`, `team_workflow.md` and `workspace_intentions.md` now require a committed intention checkpoint for substantive tasks, including scratch experiments and planning-only work. The earlier scratch-only development was already complete and is not presented as having had a retrospective reservation.
+
+The seven reusable source/test/guide files are preserved under `experiments/stage2-span-grounding/`, now the shared experiment source. Entry points discover the existing sibling `WASEL/src`; generated reports, exports and pytest temporary files remain ignored under `scratch/stage2-span-grounding/`. Original local scratch copies and environments are excluded from commits. See the experiment README for portable commands and exact limits.
+
+Verified the relocated copy on Python 3.12.10 / Pydantic 2.14.1 / pytest 9.1.1: **366 tests**, Ruff lint/format checks, **159/159 reference snapshots** (42 full conversations plus 117 proper prefixes), and **12/12 detected deliberate wrong-output controls**. This is offline contract/evaluator evidence. No extraction model ran; NLP accuracy, independent held-out reference review and Makeen methodology fidelity remain unverified. No external LLM, Google, company or messaging calls were made.
+
+Application remains `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`, with no application file or commit changes. Both branches remain `codex/order-review-confirmation`. Workspace publication belongs to the current task branch; read the enclosing commit SHA from Git and verify the remote ref. No main integration is claimed. Both origins were fetched; separately owned work was not merged, and the fetched workspace-main geographic-development pause at `820d552` is preserved. The three living documents and workspace README identify the experiment; the product README needs no change, and dashboard completion remains unchanged because no product workflow was implemented.
+
 ## Checked WhatsApp order review/confirmation — verified task branch, 2026-10-27
 
 Application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf` is published on `codex/order-review-confirmation`, based on integrated main `03fb2e6`. Workspace branch has the same name, based on `d66dea0` plus reservations `70f3b7f` / `6014b2e` published on workspace main before product edits. This workspace commit pairs the exact application SHA; read its own final SHA from Git. Publish it normally, then verify both refs/statuses. These are task branches, not integrated shared main. Stage 1 live-verification/resolver/provider ownership remains unchanged; its separately published branch was fetched but not merged.

@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Workspace-only span-grounding preparation — 2026-10-28
+
+The reusable offline [Stage 2 experiment](../experiments/stage2-span-grounding/README.md) is preserved in the workspace repository under `experiments/stage2-span-grounding/`. It checks a flat grounded intermediate record and candidate outputs against the existing application contracts. It is not imported by the application and changes no product model, runtime path or integration. Its 42 synthetic conversations and 117 proper prefixes exercise completion, corrections, reply links, uncertainty and canonical handoff; reference replay and deliberately wrong-output controls establish harness behavior only. Natural-language extraction accuracy, independently reviewed held-out evaluation and fidelity to Makeen's complete published methodology remain unverified. Product completion and dashboard counts remain unchanged. The committed intention and limits are in `workspace_intentions.md`.
+
 ## Stage 2 checked WhatsApp order review/confirmation — 2026-10-27
 
 Application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf` is published on paired `codex/order-review-confirmation` task branches, based on application `03fb2e6` / workspace `d66dea0`. Reservation `70f3b7f` and clarified scope `6014b2e` were published on workspace main before product edits. Shared main integration is not claimed. Stage 1 live verification and resolver/provider work remain separately owned; neither was changed.

@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Reusable workspace experiment — 2026-10-28
+
+`experiments/stage2-span-grounding/` contains the offline prototype, the original 30 synthetic Lebanese intake cases, 12 additional conversations and 117 proper prefixes, a candidate evaluator, two pytest modules/runner and a portable README. It imports the unchanged application source from `WASEL/src`. Generated reports, input/schema exports and test temporary files go to ignored `scratch/stage2-span-grounding/`; environments and original scratch copies remain local. This directory is experimental workspace material, not application source or an alternative product checkout. `latest/workspace_intentions.md` records the standing intention-commit rule and this preservation task. No application layout or whole-project completion count changed.
+
 ## Stage 2 checked WhatsApp order review/confirmation — 2026-10-27
 
 Application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf` is published on paired `codex/order-review-confirmation` task branches, based on application `03fb2e6` / workspace `d66dea0`. Reservation `70f3b7f` and clarified scope `6014b2e` were published on workspace main before product edits. Shared main integration is not claimed. Stage 1 live verification and resolver/provider work remain separately owned; neither was changed.
