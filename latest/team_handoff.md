@@ -1,5 +1,9 @@
 # Team handoff
 
+## Intake address-detail guidance settled — 2026-10-28
+
+Owner accepted a specific landmark/building/useful directions as alternatives to a named street. Guidance is identifiable city/town/area plus useful destination detail, judged contextually; no rigid street/component checklist or universal exact-building requirement. Ordinary adequacy allows attempted geographic checking and proves neither existence nor deliverability. Keep address challenge and accepted explicit-no-more-detail fallback. Ledger/spec/living documents updated. Owner conversations and remaining prompt/model/evaluation decisions still pending. No product edits, tests, generated conversations or paid calls; dashboard completion unchanged.
+
 ## Address fallback accepted; minimum guidance open — 2026-10-28
 
 Owner accepted proceeding with unresolved address/review when the merchant explicitly cannot supply more useful detail after questioning, while telling them the address remains insufficient. This settles the prior fallback question for that case; no company-acceptance claim or extra submission step. The subsequent city/town-plus-street proposal needs agreement on useful landmark/building/direction alternatives before a rigid rule is coded. Ledger/spec/living documents updated. No product/geographic edits, tests, generated conversations or paid calls; dashboard completion unchanged.
