@@ -1,5 +1,11 @@
 # Team handoff
 
+## Single-order intake discussion — 2026-10-28
+
+Owner accepted the bounded invented-data-only, memory-only intake scope and separate initial US$2 LLM-testing ceiling. The owner supplies synthetic messages and requires direct discussion of the agent loop before implementation/calls. See the final section of core_order_intake_discussion.md for accepted scope and remaining choices. T001 remains open; no real-data permission is inferred. No product reservation, product edits, tests or paid calls occurred. Geography stays paused and its budget untouched.
+
+Workspace discussion branch codex/single-order-intake-discussion starts from fetched main 820d552; application remains unchanged on codex/stage1-live-verification at 6f2d275. Separate review application ecb8765 and workspace experiment/integration remain separately owned. Both origins fetched; review workspace handoff 9767a78 records PR #1 integration work, whose actual main merge must be verified before dependent work. This decision/intention record does not integrate product work or update dashboard completion. Read its actual workspace SHA from Git.
+
 ## Shared complete-order checking — integrated, 2026-10-27
 
 Application shared `main` is `03fb2e61510b744e8efb06b73d97ce790b79d8c0`. On 2026-10-27 the owner explicitly asked to finish this increment. Both published `codex/shared-order-checking` branches were integrated by fast-forward: application `03fb2e6` and workspace `a271c295070301fe79bf15ce740462d690294817`. This documentation closure is a subsequent workspace main commit; read its final SHA from Git. Reservation `8c1ba99f239eb4455595f87b454b15a92f5195a6` preceded product edits. No application code changed during integration, no published history was rewritten and no unfinished teammate work was merged. Task branches are retained.
