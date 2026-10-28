@@ -2,6 +2,8 @@
 
 ## Offline Stage 2 preparation artifact — 2026-10-28
 
+Workspace [PR #1](https://github.com/haf330/WASEL-workspace/pull/1) consolidates the published records and experiment while preserving main's owner-directed geographic pause. This workspace integration does not merge the separately published application task `ecb8765` into application main `03fb2e6`; existing product implementation/CI evidence remains tied to its stated task checkpoint.
+
 The [span-grounding experiment](../experiments/stage2-span-grounding/README.md) is now preserved as reusable workspace material, with a flat intermediate record, exact source-span checks, conservative completion/correction/summary gates and a separate candidate evaluator. It includes 42 synthetic full conversations, 117 proper prefixes and 12 deliberate wrong-output controls. This is preparation for a later extraction experiment; it does not complete `wa-intake`, `wa-summary`, live NLP reasoning, company integration or any existing dashboard item. Independent reference review, held-out candidate predictions and Makeen methodology verification remain pending. No external LLM or Google API calls were made, and the application checkpoint is unchanged. Future substantive work must at least commit its intention under `workspace_intentions.md`, as requested by the owner.
 
 ## Stage 2 checked WhatsApp order review/confirmation — 2026-10-27

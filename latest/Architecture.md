@@ -2,6 +2,8 @@
 
 ## Workspace-only span-grounding preparation — 2026-10-28
 
+Workspace consolidation is tracked in [PR #1](https://github.com/haf330/WASEL-workspace/pull/1). It preserves main's geographic-development pause and the published review/experiment evidence. It merges workspace records only; application main remains `03fb2e6`, and application task `ecb8765` remains separately published. The PR state and current handoff supersede older workspace-publication notes below.
+
 The reusable offline [Stage 2 experiment](../experiments/stage2-span-grounding/README.md) is preserved in the workspace repository under `experiments/stage2-span-grounding/`. It checks a flat grounded intermediate record and candidate outputs against the existing application contracts. It is not imported by the application and changes no product model, runtime path or integration. Its 42 synthetic conversations and 117 proper prefixes exercise completion, corrections, reply links, uncertainty and canonical handoff; reference replay and deliberately wrong-output controls establish harness behavior only. Natural-language extraction accuracy, independently reviewed held-out evaluation and fidelity to Makeen's complete published methodology remain unverified. Product completion and dashboard counts remain unchanged. The committed intention and limits are in `workspace_intentions.md`.
 
 ## Stage 2 checked WhatsApp order review/confirmation — 2026-10-27

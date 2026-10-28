@@ -1,5 +1,15 @@
 # Team handoff
 
+## Workspace PR integration record — 2026-10-28
+
+The owner authorized comparing the workspace task branch, resolving overlap and merging by pull request. [Workspace PR #1](https://github.com/haf330/WASEL-workspace/pull/1) carries the reviewed result into workspace `main`; its GitHub merged state and merge SHA are the publication authority. Earlier entries below describe their historical pre-integration checkpoints. The committed intention is `209dd35`; reconciliation commit `b5f2029` brings workspace main `820d552` into `codex/order-review-confirmation` without switching branches or rewriting history.
+
+The comparison found overlap only in `latest/team_handoff.md` and `latest/core_order_intake_discussion.md` between main's geographic pause and the completed task records. A clean merge-tree simulation preceded the actual clean merge. Every addition in the owner's pause commit is preserved verbatim; separately owned Stage 1 task code was not merged, resumed, tested or called. The PR includes the completed structured-review documentation, dashboard distinction, intention policy and offline span-grounding experiment, not application source.
+
+Combined-tree verification: **366 experiment tests**, Ruff lint/format, no conflict markers, and exact dashboard source/export, inventory, graph and selection checks at 360/736/1024 widths, with the existing **26/58** count. Dashboard checks are structural; no new browser visual QA is claimed. Existing product CI evidence belongs to the already-published application task SHA; no workspace CI result is invented.
+
+Application comparison remains explicit: application task `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf` is one completed commit ahead of application main `03fb2e61510b744e8efb06b73d97ce790b79d8c0`. Its checkout and branches remain unchanged, and application main integration remains separate. Only the workspace PR is authorized by this continuation of the workspace-commit request. No external LLM or Google calls, force-push, branch deletion or deployment is included.
+
 ## Workspace intention policy and Stage 2 experiment preservation — 2026-10-28
 
 Owner instruction: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Policy and the actual preservation intention were committed first as workspace `61eb158bd451dcd0dc7cdeba8891b69f91ee2307`. `AGENTS.md`, `team_workflow.md` and `workspace_intentions.md` now require a committed intention checkpoint for substantive tasks, including scratch experiments and planning-only work. The earlier scratch-only development was already complete and is not presented as having had a retrospective reservation.

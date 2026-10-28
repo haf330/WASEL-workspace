@@ -2,6 +2,8 @@
 
 ## Reusable workspace experiment — 2026-10-28
 
+The workspace task comparison and main consolidation are recorded in [PR #1](https://github.com/haf330/WASEL-workspace/pull/1), preserving main's geographic pause. Only workspace files are included. The application task remains `ecb8765`, separately published from application main `03fb2e6`; no application file or branch changed during this integration.
+
 `experiments/stage2-span-grounding/` contains the offline prototype, the original 30 synthetic Lebanese intake cases, 12 additional conversations and 117 proper prefixes, a candidate evaluator, two pytest modules/runner and a portable README. It imports the unchanged application source from `WASEL/src`. Generated reports, input/schema exports and test temporary files go to ignored `scratch/stage2-span-grounding/`; environments and original scratch copies remain local. This directory is experimental workspace material, not application source or an alternative product checkout. `latest/workspace_intentions.md` records the standing intention-commit rule and this preservation task. No application layout or whole-project completion count changed.
 
 ## Stage 2 checked WhatsApp order review/confirmation — 2026-10-27
