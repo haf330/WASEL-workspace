@@ -19,6 +19,12 @@ Accepted by the workspace owner on 2026-10-26: share planning/instructions in a 
 
 Repository creation, this initial documentation baseline and ordinary read-only/design discussion do not require a product task reservation. Recording the starting SHAs before the reservation avoids trying to put a commit's own hash inside itself.
 
+## Minimum workspace intention checkpoint
+
+Owner instruction, 2026-10-28: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Every substantive task, including scratch experiments and planning-only work, must begin with a concise committed entry in `latest/workspace_intentions.md`. Record the request, boundaries, intended actions and both starting commits. Follow the existing published main reservation protocol when a product increment requires it; an intention entry does not replace that reservation or authorize a new product scope. Preserve an explicitly required current branch.
+
+At completion, commit verified reusable workspace artifacts and update the intention entry and handoff with the actual evidence and limits. Reusable offline experiments belong under `experiments/`; generated data, reports, caches, environments and temporary work stay ignored under `scratch/`. Do not retroactively describe completed scratch work as having had a pre-work reservation. A later explicit user restriction on workspace edits/commits takes precedence and must be reported as a record/commit gap.
+
 ## Discuss before implementing unsettled behavior
 
 Follow the gate in `AGENTS.md`. Before product changes, identify intended behavior and completion criteria, compare against current code and accepted decisions, challenge unsupported assumptions, and ask only the meaningful unresolved yes/no questions with a reasoned recommendation. Record the answers in the relevant decision ledger, with source/date and remaining gaps.

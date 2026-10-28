@@ -6,6 +6,8 @@ This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) reposi
 - `latest/Architecture.md`, `latest/implementation_plan.md`, `latest/repo_structure.md` — living documents that distinguish current behavior from proposals.
 - `latest/team_workflow.md` — session start, task ownership and two-repository publishing protocol.
 - `latest/team_handoff.md` — current application checkpoint, active work, verification and remaining gaps.
+- `latest/workspace_intentions.md` — committed task intentions and completion records, including scratch experiments and planning-only work. The owner requires at least this workspace record for substantive work.
+- [Stage 2 span-grounding experiment](experiments/stage2-span-grounding/README.md) — reusable offline prototype, synthetic reference cases, tests and candidate evaluator. Generated reports, exports, environments and temporary files remain ignored under `scratch/`; this experiment is not product runtime code or evidence of NLP accuracy.
 - `latest/core_order_intake_discussion.md` — accepted core-flow and contract decisions; `latest/questions_for_talabetak.md` keeps unverified company questions open.
 - `latest/implementation-progress-source.html` and `latest/implementation_progress.html` — editable progress source and rendered standalone view. The map covers the whole project; contracts and execution are separate items.
 - `latest/system-map/wasel-system-map.html` — interactive source-backed connection map. `reference.md` provides the complete text inventory and Mermaid diagrams; `guide.md`, `template.html`, and `generate.py` maintain the map. `preview.html` is the rendered standalone view.
