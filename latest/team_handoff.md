@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Latest accepted revision: remove check_order_readiness from model tools; retain automatic readiness in code and return current state/findings on each turn and after proposal processing. Intent-only changes also refresh readiness. This supersedes earlier explicit readiness-tool access, not the underlying checking behavior. No separate intent tool either. Proposal-operation contract and full instructions remain under discussion. Ledger updated; no product edits, tests or paid calls.
+
 Invalid-correction boundary settled: owner requires the agent to resolve an invalid explicit replacement with the merchant. Keep the old valid value only for reference; block readiness and never silently fall back to it. Preserve independent valid details; do not demand another completion signal for the clarification answer. Ledger records the source. Next: consolidated instruction/tool review. Documentation only; no product edits, tests or paid calls.
 
 Partial-update follow-up: owner accepted saving independent valid details while asking about an invalid detail from the same message; dependent changes stay pending. The complete draft agent instructions remain under review. Next unresolved case: an invalid explicit correction must not silently authorize use of the prior value; proposed readiness handling still needs agreement. Ledger updated. Documentation only; no product edits, tests or paid calls.
