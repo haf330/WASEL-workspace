@@ -113,3 +113,7 @@ Owner accepts one reviewer backup attempt and prefers showing the output for mer
 ### Outage continuation decision checkpoint
 
 Intention 9d98d28 preceded updates. Recorded explicit one-backup acceptance and technical-outage continuation, superseding required successful review while preserving semantic findings and code gates. Updated reviewer draft, ledger, all three living documents, spec/handoff and dashboard evidence. Reviewed product README: current application capability is unchanged, so no product documentation edit. Dashboard remains 27/59; renderer agreement and staged whitespace/diff are checked. No application edit, paid test, transcript persistence, geographic call or submission overlap. Detailed failure classification/freshness/endpoint/budget/evaluation remain open.
+
+## Record later-reply semantic review — intention, 2026-10-28
+
+Owner accepts reviewing every later merchant reply after a summary exists, including apparent approval/acknowledgement, while preserving no-op revisions/timestamps. Starting workspace 041bc9dab69f8b0e19b146d5d9c75ed1cd2ee6a6; application 446180dc81181e2f1e464d9a3319ceb3925b3561. Record accepted freshness requirement and reconcile draft/living/handoff records. Inspect current call accounting to propose a bounded review/repair/fallback turn without assuming a new budget or selected backup. No product changes, paid calls, invented message dataset, geographic work or submission overlap. Publish documentation-only checkpoint; remaining choices stay explicit.
