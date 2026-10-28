@@ -97,3 +97,7 @@ Owner answered “yes exactly the way i want it” to the proposed required read
 ### Reviewer design checkpoint
 
 Intention 540a7db preceded drafting. Recorded the accepted read-only boundary and a separate non-runtime instructions draft. Repair limits, failures, freshness, endpoint/call bounds and evaluation remain explicit questions. Reviewed the three living documents and product README; updated affected planning/handoff/dashboard statements, with no product behavior or README capability change. Dashboard stays 27/59. Documentation-only checks apply; no LLM/geographic call, transcript export, product edit or submission overlap.
+
+## Set reviewer repair limit and discuss fallback — intention, 2026-10-28
+
+Owner accepts one evidence-backed repair plus one re-review. Owner proposes a different-model fallback for reviewer availability rather than accepting the no-automatic-retry failure proposal. Starting workspace bd1fc4e04b138c664ca5a9a00264e886e1015244; application 446180dc81181e2f1e464d9a3319ceb3925b3561. Record accepted repair limit and distinguish fallback direction from unselected model, triggers, bounded attempts, routing/data policy and all-routes-failed behavior. Check official OpenRouter routing documentation without paid inference. Explain why successful intake does not guarantee a later reviewer call succeeds. No product edit, paid call, geography work, new synthetic conversation or submission overlap. Preserve existing no-fallback runtime until the replacement contract is settled. Publish focused workspace discussion records.
