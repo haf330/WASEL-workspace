@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import secrets
@@ -14,14 +15,24 @@ from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import httpx
 from core import ROOT, TOOL, Intake, Proposal
+
+# isort: split
+
+import httpx
 from pydantic import ValidationError
+from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
+
 from workflow import conversation
 
 HERE = Path(__file__).resolve().parent
 MODEL = "google/gemini-3.7-flash"
 PROVIDER = "google-vertex/global"
+BACKUP_MODEL = "openai/gpt-6-luna"
+BACKUP_PROVIDER = "azure"
+REVIEW_PROMPT = (ROOT / "WASEL/src/wasel_core/intake/semantic_instructions.md").read_text(
+    encoding="utf-8"
+)
 INPUT_PRICE = Decimal("0.75")
 OUTPUT_PRICE = Decimal("3.75")
 MAX_TOKENS = 2400
@@ -70,7 +81,7 @@ class Budget:
             "per_call_reservation_usd": str(CALL_RESERVATION),
         }
 
-    def reserve(self):
+    def reserve(self, model=MODEL, provider=PROVIDER):
         with sqlite3.connect(self.path) as db:
             db.execute("BEGIN IMMEDIATE")
             ceiling, reserved = map(
@@ -86,7 +97,7 @@ class Budget:
             )
             cursor = db.execute(
                 "INSERT INTO attempts(status,model,provider) VALUES('reserved',?,?)",
-                (MODEL, PROVIDER),
+                (model, provider),
             )
             return cursor.lastrowid
 
@@ -121,45 +132,97 @@ class Budget:
             )
 
 
+class TechnicalFailure(ValueError):
+    """Unusable remote review attempt; local guard failures are different."""
+
+
 class Endpoint:
-    def __init__(self, key, budget, enabled):
+    def __init__(
+        self,
+        key,
+        budget,
+        enabled,
+        *,
+        model=MODEL,
+        provider=PROVIDER,
+        backup_model=BACKUP_MODEL,
+        backup_provider=BACKUP_PROVIDER,
+    ):
         self.key = key
         self.budget = budget
         self.enabled = enabled
-        self.verified_at = None
+        self.model, self.provider = model, provider
+        self.backup_model, self.backup_provider = backup_model, backup_provider
+        self.verified_at = {}
+        self.route_names = {}
+        self.token_parameters = {}
+        self.reasoning_mandatory = {}
 
-    def verify(self):
+    def verify(self, model=None, provider=None, *, audit=False):
+        model, provider = model or self.model, provider or self.provider
         # Public metadata request only. No generation and no geographic API.
         with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
-            response = client.get(f"https://openrouter.ai/api/v1/models/{MODEL}/endpoints")
+            response = client.get(f"https://openrouter.ai/api/v1/models/{model}/endpoints")
             response.raise_for_status()
             endpoints = response.json()["data"]["endpoints"]
-        matches = [e for e in endpoints if e.get("tag") == PROVIDER and e.get("status") == 0]
+        matches = [e for e in endpoints if e.get("tag") == provider and e.get("status") == 0]
+        if not matches:
+            raise TechnicalFailure("Selected endpoint is unavailable.")
         if len(matches) != 1:
-            raise ValueError("Selected endpoint is unavailable or metadata is ambiguous.")
+            raise ValueError("Selected endpoint metadata is ambiguous.")
         endpoint = matches[0]
-        if not {"tools", "tool_choice", "max_tokens"} <= set(endpoint["supported_parameters"]):
+        required = {"response_format", "structured_outputs"} if audit else {"tools", "tool_choice"}
+        supported = set(endpoint["supported_parameters"])
+        token_parameter = next(
+            (name for name in ("max_tokens", "max_completion_tokens") if name in supported), None
+        )
+        if token_parameter is None:
+            raise ValueError("Selected route lacks a supported output-token bound.")
+        if not required <= supported:
             raise ValueError("Selected endpoint does not advertise required tools support.")
         if (
             Decimal(endpoint["pricing"]["prompt"]) * 1_000_000 > INPUT_PRICE
             or Decimal(endpoint["pricing"]["completion"]) * 1_000_000 > OUTPUT_PRICE
         ):
             raise ValueError("Endpoint price exceeds configured ceiling; no model calls allowed.")
-        self.verified_at = time.time()
+        with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
+            response = client.get("https://openrouter.ai/api/v1/endpoints/zdr")
+            response.raise_for_status()
+            eligible = response.json()["data"]
+        if not any(e.get("model_id") == model and e.get("tag") == provider for e in eligible):
+            raise ValueError(
+                "Selected route is not listed for zero-data-retention; no call allowed."
+            )
+        with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
+            response = client.get("https://openrouter.ai/api/v1/models")
+            response.raise_for_status()
+            metadata = next((m for m in response.json()["data"] if m["id"] == model), None)
+        if metadata is None:
+            raise ValueError("Selected model metadata missing; no inference allowed.")
+        self.reasoning_mandatory[model] = bool((metadata.get("reasoning") or {}).get("mandatory"))
+        self.route_names[(model, provider)] = endpoint["provider_name"]
+        self.token_parameters[(model, provider)] = token_parameter
+        self.verified_at[(model, provider, audit)] = time.time()
 
-    def generate(self, messages, *, proposal, timeout):
+    def generate(self, messages, *, proposal, timeout, audit=False, backup=False):
         if not self.enabled or not self.key:
             raise ValueError(
                 "Live model is disabled or credentials are missing. Restart with --live and an ignored credentials file."
             )
-        if self.verified_at is None or time.time() - self.verified_at > 3600:
-            self.verify()
+        model = self.backup_model if backup else self.model
+        provider = self.backup_provider if backup else self.provider
+        verified = self.verified_at.get((model, provider, audit), 0)
+        if time.time() - verified > 3600:
+            try:
+                self.verify(model, provider, audit=audit)
+            except httpx.HTTPError as error:
+                raise TechnicalFailure("Endpoint metadata service unavailable") from error
         # Repeating identical pricing metadata does not reset/reserve any usage.
         body = {
-            "model": MODEL,
+            "model": model,
             "messages": messages,
             "provider": {
-                "only": [PROVIDER],
+                "only": [provider],
                 "allow_fallbacks": False,
                 "require_parameters": True,
                 "data_collection": "deny",
@@ -171,11 +234,36 @@ class Endpoint:
             if proposal
             else "none",
         }
+        token_parameter = self.token_parameters.get((model, provider), "max_tokens")
+        if token_parameter != "max_tokens":
+            body[token_parameter] = body.pop("max_tokens")
+        if not proposal and not audit:
+            body.pop("tools")
+            body.pop("tool_choice")
+            body["messages"] = [dict(item) for item in messages]
+            body["messages"][0]["content"] += (
+                "\nThis is the FINAL REPLY phase. The proposal tool has finished. "
+                "Return one concise merchant-facing reply, with no tool call or JSON. "
+                "Read the actual final tool result. Do not mention internal semantic review."
+            )
+        if audit:
+            body.pop("tools")
+            body.pop("tool_choice")
+            if not self.reasoning_mandatory.get(model, True):
+                body["reasoning"] = {"enabled": False}
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "order_semantic_audit",
+                    "strict": True,
+                    "schema": audit_schema(strict_objects=model.startswith("openai/")),
+                },
+            }
         if len(json.dumps(body, ensure_ascii=False).encode()) > MAX_CONTEXT_BYTES:
             raise ValueError(
-                "Conversation context limit reached. Export this case and start a new conversation; no silent truncation."
+                "Conversation context limit reached; no silent truncation. Export and start a new conversation."
             )
-        attempt = self.budget.reserve()
+        attempt = self.budget.reserve(model, provider)
         try:
             with httpx.Client(
                 timeout=min(timeout, MAX_CALL_SECONDS), trust_env=False, follow_redirects=False
@@ -198,25 +286,41 @@ class Endpoint:
                         detail += " " + str((parsed.get("error") or {}).get("message", ""))[:500]
                 except (ValueError, AttributeError, TypeError):
                     detail = ""
-                raise ValueError(
+                failure = ValueError if response.status_code in (401, 403) else TechnicalFailure
+                raise failure(
                     f"Model request failed (HTTP {response.status_code}). {detail} No automatic retry or fallback. Reserved cost remains held."
                 )
             reply = response.json()
             self.budget.finish(attempt, reply)
         except (httpx.HTTPError, json.JSONDecodeError):
-            raise ValueError(
+            raise TechnicalFailure(
                 "Model connection failed or returned unusable data. No automatic retry. Reserved cost remains held; external usage may be unknown."
             ) from None
-        if reply.get("model") != MODEL or str(reply.get("provider", "")).casefold() != "google":
+        expected_provider = self.route_names.get((model, provider), "").casefold()
+        if (
+            reply.get("model") != model
+            or str(reply.get("provider", "")).casefold() != expected_provider
+        ):
             raise ValueError("Unexpected returned model/provider; result not applied.")
         choices = reply.get("choices", [])
         if len(choices) != 1 or choices[0].get("finish_reason") in ("length", "content_filter"):
-            raise ValueError("Model output was incomplete or refused; no automatic retry.")
+            raise TechnicalFailure(
+                f"Model output unusable ({choices[0].get('finish_reason') if choices else 'no choice'}); no automatic retry."
+            )
         message = choices[0]["message"]
         if message.get("refusal"):
-            raise ValueError("Model refused this request; no changes assumed.")
+            raise TechnicalFailure("Model refused this request; no changes assumed.")
         return message, {
+            "finish_reason": choices[0].get("finish_reason"),
+            "returned_tool_count": len(message.get("tool_calls") or []),
+            "content_type": type(message.get("content")).__name__,
             "attempt": attempt,
+            "route": provider,
+            "instruction_fingerprint": hashlib.sha256(
+                json.dumps(
+                    [m.get("content") for m in body["messages"] if m.get("role") == "system"]
+                ).encode()
+            ).hexdigest(),
             "model": reply["model"],
             "provider": reply["provider"],
             "reported_cost_usd": str((reply.get("usage") or {}).get("cost")),
@@ -235,25 +339,34 @@ class App:
     def view(self, session):
         return conversation(session).snapshot() | {
             "budget": self.endpoint.budget.view(),
-            "model": MODEL,
-            "provider": PROVIDER,
+            "model": self.endpoint.model,
+            "provider": self.endpoint.provider,
             "live": self.endpoint.enabled and bool(self.endpoint.key),
             "prompt": PROMPT,
-            "prompt_version": "single-order-intake-v1",
+            "prompt_version": "single-order-intake-v2-semantic",
             "limits": {
-                "model_calls_per_turn": 2,
+                "model_calls_per_turn": 6,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
                 "context_bytes": MAX_CONTEXT_BYTES,
             },
+            "semantic_models": {
+                "primary": self.endpoint.model,
+                "primary_route": self.endpoint.provider,
+                "backup": self.endpoint.backup_model,
+                "backup_route": self.endpoint.backup_provider,
+            },
+            "semantic_model_calls": getattr(session, "semantic_calls", []),
+            "review_prompt": REVIEW_PROMPT,
+            "review_prompt_version": "semantic-review-v1",
             "simulated_integrations": True,
         }
 
     def turn(self, session, text):
         if session.cancelled:
             raise ValueError("This conversation was cancelled. Start a new conversation.")
-        if Decimal(self.endpoint.budget.view()["remaining_reservation_usd"]) < 2 * CALL_RESERVATION:
+        if Decimal(self.endpoint.budget.view()["remaining_reservation_usd"]) < 6 * CALL_RESERVATION:
             raise ValueError(
-                "Not enough intake budget remains to reserve both calls for this turn. Export the conversation; no call was made."
+                "Not enough intake budget remains for the six-call turn ceiling (US$0.36 headroom). Export the conversation; no call was made."
             )
         if len(text.encode()) > 6000 or len(session.transcript) >= 80:
             raise ValueError(
@@ -264,6 +377,84 @@ class App:
             session.history = []
         message_id = "m" + str(1 + sum(m["role"] == "merchant" for m in session.transcript))
         flow = conversation(session)
+        calls_used = 0
+        backup_used = False
+        session.semantic_calls = getattr(session, "semantic_calls", [])
+
+        def generate(
+            messages, *, proposal=False, audit=False, backup=False, timeout=MAX_CALL_SECONDS
+        ):
+            nonlocal calls_used
+            if calls_used >= 6:
+                raise ValueError("Six-call turn limit reached; no extra call made.")
+            calls_used += 1
+            return self.endpoint.generate(
+                messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout
+            )
+
+        async def audit(request):
+            nonlocal backup_used
+            messages = [
+                {"role": "system", "content": REVIEW_PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        request | {"intake_instructions": PROMPT}, ensure_ascii=False
+                    ),
+                },
+            ]
+            for backup in (False, True):
+                if backup and backup_used:
+                    break
+                if backup:
+                    backup_used = True
+                try:
+                    message, usage = generate(messages, audit=True, backup=backup)
+                    session.semantic_calls.append(
+                        usage | {"input_fingerprint": request["input_fingerprint"]}
+                    )
+                    try:
+                        report = AuditReport.model_validate_json(message.get("content", ""))
+                        return report.check(request)
+                    except (ValidationError, ValueError, TypeError) as error:
+                        raise TechnicalFailure("Unusable structured semantic review") from error
+                except TechnicalFailure:
+                    session.semantic_calls.append(
+                        {
+                            "technical_failure": True,
+                            "backup": backup,
+                            "input_fingerprint": request["input_fingerprint"],
+                        }
+                    )
+            raise ReviewUnavailable()
+
+        async def repair(request, report):
+            messages = [
+                {"role": "system", "content": PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "semantic_request": request,
+                            "review_findings": report.model_dump(mode="json"),
+                            "instruction": "One repair attempt: verify findings against original sources. Correct clear errors using propose_order_changes; retain actual uncertainty for merchant clarification. Do not mention internal review.",
+                        },
+                        ensure_ascii=False,
+                    ),
+                },
+            ]
+            message, usage = generate(messages, proposal=True)
+            session.semantic_calls.append(usage | {"phase": "intake_repair"})
+            tool_calls = message.get("tool_calls") or []
+            if (
+                len(tool_calls) != 1
+                or tool_calls[0].get("function", {}).get("name") != "propose_order_changes"
+            ):
+                raise ValueError("Expected exactly one repair proposal")
+            return Proposal.model_validate_json(tool_calls[0]["function"]["arguments"])
+
+        flow.semantic_reviewer = audit
+        flow.repair = repair
         turn = flow.begin_turn(message_id, text)
         before = flow.snapshot()
         # Every invocation gets visible messages plus current state, never hidden future cases.
@@ -278,12 +469,9 @@ class App:
             {"role": "system", "content": PROMPT},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ]
-        start = time.monotonic()
         applied = False
         try:
-            message, usage = self.endpoint.generate(
-                messages, proposal=True, timeout=MAX_CALL_SECONDS
-            )
+            message, usage = generate(messages, proposal=True, timeout=MAX_CALL_SECONDS)
             calls = message.get("tool_calls") or []
             if (
                 len(calls) != 1
@@ -316,9 +504,8 @@ class App:
                     "content": json.dumps(result, ensure_ascii=False),
                 }
             )
-            message, reply_usage = self.endpoint.generate(
-                messages, proposal=False, timeout=max(1, 75 - (time.monotonic() - start))
-            )
+            message, reply_usage = generate(messages, proposal=False)
+            session.trace[-1]["reply_usage"] = reply_usage
             reply = message.get("content")
             if not isinstance(reply, str) or not reply.strip() or message.get("tool_calls"):
                 raise ValueError(
@@ -408,8 +595,8 @@ class Handler(BaseHTTPRequestHandler):
                 200,
                 {
                     "csrf": self.app.csrf,
-                    "model": MODEL,
-                    "provider": PROVIDER,
+                    "model": self.app.endpoint.model,
+                    "provider": self.app.endpoint.provider,
                     "live": self.app.endpoint.enabled and bool(self.app.endpoint.key),
                     "budget": self.app.endpoint.budget.view(),
                 },
@@ -459,9 +646,14 @@ class Handler(BaseHTTPRequestHandler):
                     "origin": "owner_interactive_session",
                 }
                 result["budget"] = self.app.endpoint.budget.view()
-                result["model"] = MODEL
-                result["provider"] = PROVIDER
+                result["model"] = self.app.endpoint.model
+                result["provider"] = self.app.endpoint.provider
+                result["semantic_models"] = self.app.view(session)["semantic_models"]
+                result["review_prompt"] = REVIEW_PROMPT
+                result["semantic_model_calls"] = getattr(session, "semantic_calls", [])
                 result["prompt"] = PROMPT
+                result["prompt_version"] = "single-order-intake-v2-semantic"
+                result["review_prompt_version"] = "semantic-review-v1"
                 return self.send(200, result)
             if self.path == "/api/check":
                 mode = body.get("mode", "normal")
@@ -493,6 +685,10 @@ def main():
     parser.add_argument(
         "--live", action="store_true", help="Allow paid model calls under separate intake budget."
     )
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--provider", default=PROVIDER)
+    parser.add_argument("--backup-model", default=BACKUP_MODEL)
+    parser.add_argument("--backup-provider", default=BACKUP_PROVIDER)
     parser.add_argument("--credentials-file", type=Path, default=ROOT / "WASEL" / ".env")
     args = parser.parse_args()
     # Parse only the one known key, without executing a shell or printing values.
@@ -503,7 +699,15 @@ def main():
             if sep and name.strip() == "OPENROUTER_API_KEY":
                 key = value.strip().strip("\"'")
     budget = Budget(ROOT / "scratch" / "intake-playground" / "usage.sqlite3")
-    endpoint = Endpoint(key, budget, args.live)
+    endpoint = Endpoint(
+        key,
+        budget,
+        args.live,
+        model=args.model,
+        provider=args.provider,
+        backup_model=args.backup_model,
+        backup_provider=args.backup_provider,
+    )
     if args.live:
         if not key:
             raise SystemExit("OpenRouter key missing. No key was printed or sent to the browser.")

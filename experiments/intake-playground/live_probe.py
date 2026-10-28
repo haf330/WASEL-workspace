@@ -10,7 +10,12 @@ import json
 import os
 
 from core import FIELDS, ROOT, Intake, Proposal
-from server import PROMPT, App, Budget, Endpoint
+
+# isort: split
+
+from wasel_core.intake.semantic import ReviewUnavailable
+
+from server import PROMPT, App, Budget, Endpoint, TechnicalFailure
 from workflow import conversation
 
 
@@ -18,12 +23,18 @@ def seed_review(session):
     flow = conversation(session)
     raw = json.loads((ROOT / "WASEL/examples/order-checking/request.json").read_text())["order"]
     source = json.dumps(raw)
-    turn = flow.begin_turn("fixture-record", source)
-    evidence = [{"message_id": "fixture-record", "excerpt": source}]
+    session.transcript.append({"id": "fixture-record", "role": "merchant", "text": source})
+    turn = flow.begin_turn("fixture-completion", "proceed")
+    evidence = [{"message_id": "fixture-completion", "excerpt": "proceed"}]
     proposal = Proposal.model_validate(
         {
             "changes": [
-                {"field": k, "value": v, "kind": "addition", "evidence": evidence}
+                {
+                    "field": k,
+                    "value": v,
+                    "kind": "addition",
+                    "evidence": [{"message_id": "fixture-record", "excerpt": json.dumps(v)}],
+                }
                 for k, v in raw.items()
                 if k in FIELDS and v is not None
             ],
@@ -33,10 +44,19 @@ def seed_review(session):
             "intent": "finished",
             "intent_evidence": evidence,
             "address_quality": "adequate",
-            "address_evidence": evidence,
+            "address_evidence": [
+                {"message_id": "fixture-record", "excerpt": json.dumps(raw["original_address"])}
+            ],
         }
     )
+
+    async def supplied_unavailable(request):
+        # Existing structured seed only; no claim of semantic review during fixture setup.
+        raise ReviewUnavailable()
+
+    flow.semantic_reviewer = supplied_unavailable
     asyncio.run(flow.apply(proposal, turn=turn))
+    flow.semantic_reviewer = None
     review = flow.review()
     session.transcript.append(
         {
@@ -51,6 +71,11 @@ def seed_review(session):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument(
+        "--backup-path",
+        action="store_true",
+        help="Script primary review outage; run one connected real backup approval probe",
+    )
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
@@ -64,14 +89,38 @@ def main():
                 key = value.strip().strip("\"'")
     budget = Budget(ROOT / "scratch/intake-playground/usage.sqlite3")
     print(json.dumps({"before": budget.view()}), flush=True)
-    endpoint = Endpoint(key, budget, True)
+
+    class ForcedPrimaryReviewFailure(Endpoint):
+        def generate(self, messages, **kwargs):
+            if kwargs.get("audit") and not kwargs.get("backup"):
+                raise TechnicalFailure("Scripted primary-review outage for wiring test")
+            return super().generate(messages, **kwargs)
+
+    endpoint = (ForcedPrimaryReviewFailure if args.backup_path else Endpoint)(key, budget, True)
     endpoint.verify()
     app = App(endpoint)
     complete = Intake()
     flow = seed_review(complete)
-    for label, text in [("approval", "proceed"), ("acknowledgement", "perfect")]:
+    probes = (
+        [("approval", "proceed")]
+        if args.backup_path
+        else [("approval", "proceed"), ("acknowledgement", "perfect")]
+    )
+    for label, text in probes:
         before = flow.snapshot()
         result = app.turn(complete, text)
+        if result["last_error"]:
+            print(
+                json.dumps(
+                    {
+                        "probe_error": result["last_error"],
+                        "review_status": result["review"]["status"],
+                        "semantic_status": result["semantic_review"]["status"],
+                        "reply_usage": complete.trace[-1].get("reply_usage"),
+                    }
+                ),
+                flush=True,
+            )
         assert not result["last_error"], result["last_error"]
         assert result["review"]["status"] == "confirmed", label
         assert result["revision"] == before["revision"], label
@@ -81,11 +130,16 @@ def main():
                 {
                     "probe": label,
                     "passed": True,
+                    "scripted_primary_review_failure": args.backup_path,
                     "decision": complete.trace[-1]["proposal"]["review_decision"],
                 }
             ),
             flush=True,
         )
+    if args.backup_path:
+        assert any(call.get("model") == endpoint.backup_model for call in complete.semantic_calls)
+        print(json.dumps({"after": budget.view(), "transcripts_saved": False}), flush=True)
+        return
     partial = Intake()
     result = app.turn(partial, "Beirut")
     assert not result["last_error"], result["last_error"]

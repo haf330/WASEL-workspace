@@ -22,17 +22,17 @@ A local workspace experiment for typing invented merchant messages and inspectin
 From the workspace root, use the application's existing Python 3.12+ development environment (Pydantic, phonenumbers and httpx from its lockfile):
 
 ```bash
-uv run --project WASEL python experiments/intake-playground/server.py --live --port 8768
+uv run --project WASEL python experiments/intake-playground/server.py --live --port 8769
 ```
 
-Open **http://127.0.0.1:8768**. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
+Open the port selected in your startup command. The updated semantic-review preview uses **http://127.0.0.1:8769**; older owner sessions are preserved at 8766/8767/8768. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
 
 No new installation or frontend build is needed. Do not change the paused geography setup to run this experiment. Stop the terminal process with Ctrl+C when finished; all transcript state is then lost.
 
 ## Try combinations
 
 1. Acknowledge invented data only. Type as the merchant in Arabic, English or Arabizi. No sample conversation is generated or prefilled.
-2. Enter sends; Shift+Enter inserts a newline. The model proposes changes through the one tool, code validates them, and a second model call writes a natural reply from the result.
+2. Enter sends; Shift+Enter inserts a newline. The model proposes changes through the one tool, code validates them, the applicable semantic review/repair path runs, and a final model call writes a natural reply from the result.
 3. Inspect accepted details, missing/invalid/conflicting fields, evidence references, completion, actual proposals/results and the complete draft/check request when ready.
 4. Once ready, application checking runs automatically using invented local geography/company results. Review the full summary and approve naturally or request corrections. Merchant approval stays local; no company order, geographic/company network call or operations delivery occurs. The optional **Recheck supplied scenario** control tests a changed supplied company result.
 5. Add review notes and **Export conversation** to download a case. Notes are not sent to the model. Export origin is `owner_interactive_session`; this is an observation, not an independently verified expected answer or acceptance result.
@@ -44,11 +44,11 @@ The code can check source membership, field types and transition gates. It canno
 
 Invented data only. T001 and permission to process or retain real customer details remain unresolved. Messages, state, replies and traces are in process memory, with no browser localStorage or server transcript files. Explicit exports contain all of these and the instruction version. Budget metadata alone persists in ignored `scratch/intake-playground/usage.sqlite3`; it contains model/provider, attempt state, token counts where available and costs, not conversation content. Do not commit this file or exports.
 
-The separate intake allowance is **US$2**. The geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection, exact provider and no fallback. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
+The separate intake allowance is **US$2**. The geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection and the exact configured provider; only the explicit semantic-review technical backup is allowed, with no automatic provider rerouting. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
 
-At most two model requests per merchant turn, 35 seconds per request, 2,400 output tokens and 48,000 serialized request bytes. A merchant message is at most 6,000 UTF-8 bytes; the conversation is capped at 80 visible entries. Context is rejected rather than silently truncated. The function schema is inlined into a portable subset for the selected endpoint. No automatic retry, output-correction loop or alternative model.
+At most six model requests per merchant turn (normally three when reviewing), a configured 35-second HTTP timeout, 2,400 output tokens and 48,000 serialized request bytes per call. A merchant message is at most 6,000 UTF-8 bytes; the conversation is capped at 80 visible entries. Context is rejected rather than silently truncated. One intake repair/re-review and one shared technical-failure reviewer backup are allowed. There is no automatic intake/reply retry. Portable versus strict output schemas and token/reasoning parameters follow verified endpoint capabilities.
 
-Before each request, reserve US$0.06. Require room for both requests before starting a turn. Known provider-reported costs replace their reservation; unknown/failed requests keep the full reservation. Restart reconciles only recorded known costs; it does not reset the campaign. Local ceilings/reservations are conservative accounting, not a guarantee about the external invoice. If a request fails after the tool applied changes, those changes remain visible; a failed interpretation prevents an older ready state from being used. Do not assume a failed turn had no effects. HTTP requests are loopback-bound and same-origin/token checked; the harness is not an authentication or hosting solution.
+Before each request, reserve US$0.06. Require US$0.36 headroom for the six-call ceiling before starting a turn. Known provider-reported costs replace their reservation; unknown/failed requests keep the full reservation. Restart reconciles only recorded known costs; it does not reset the campaign. Local ceilings/reservations are conservative accounting, not a guarantee about the external invoice. If a request fails after the tool applied changes, those changes remain visible; a failed interpretation prevents an older ready state from being used. Do not assume a failed turn had no effects. HTTP requests are loopback-bound and same-origin/token checked; the harness is not an authentication or hosting solution.
 
 ## Verification and limits
 
@@ -109,5 +109,51 @@ Known readiness findings: the independent review's existing negative controls
 were rerun against `446180d`. A price `999` citing `18.4500` and a clipped-negation
 `fragile=true` proposal both still reach ready (two unsafe controls, expected
 probe exit 1). This demonstrates missing validation, not observed LLM error rates.
-The next source-check policy is unapproved pending the owner's clarification.
+This raw-Intake checkpoint predates the configured semantic reviewer below; an expanding code-language rulebook was not accepted.
 Use this host only for invented-data exploration, not intake acceptance.
+
+## Semantic reviewer loop
+
+The host now injects the application-owned read-only semantic audit before summary
+or confirmation. It reviews completed intake and every later reply after a summary
+exists. Findings return to intake for one repair/re-review or merchant clarification.
+Technical failure permits one shared backup attempt; exhausted review failure may
+continue normally when no finding remains. Review mechanics stay internal to the
+merchant flow, with reports/model identities in the operator inspection/export.
+Local credential/budget/full-context guards stop processing. Supplied/simulated
+service labels remain visible. No live geography/company/channel or creation call.
+
+Current provisional routes: Gemini primary, `openai/gpt-6-luna` / `azure` backup.
+`--model`, `--provider`, `--backup-model`, `--backup-provider` configure replacements;
+route capability/ZDR/price checks still apply. Model choice is experimental.
+Requests use supported output-token parameters and model reasoning requirements.
+Six calls maximum, normally three when reviewing; output 2,400 tokens and configured
+HTTP timeout 35 seconds each. One backup is shared across review/re-review. Require
+US$0.36 reservation headroom in the existing US$2 ledger; no reset/additional funds.
+Earlier two-call/no-fallback descriptions above are historical and superseded for
+the semantic host; no automatic intake/reply retry is introduced.
+
+Offline checks:
+
+```bash
+python experiments/intake-playground/verify.py
+python -m pytest experiments/intake-playground/test_semantic_host.py -q
+```
+
+Explicit paid controls (existing authorization and remaining intake budget required):
+
+```bash
+python experiments/intake-playground/live_semantic_probe.py --live
+python experiments/intake-playground/live_semantic_probe.py --live --backup
+python experiments/intake-playground/live_probe.py --live
+python experiments/intake-playground/live_probe.py --live --backup-path
+```
+
+The last command scripts a primary-review outage but calls the actual selected
+backup and main agent. It is not evidence of a real provider outage. Other paid
+audit probes use preserved c06/r06 controls; they are not a generated conversation
+dataset or a broad model comparison. No transcript files are written by probes.
+Cohere failed three bounded audit attempts and was replaced by owner-selected
+GPT-6 Luna/Azure, which passed all three reviewer controls. Failed unknown-cost
+calls retain their full reservations. T001 and broader language acceptance remain
+open; do not use real merchant/customer data.

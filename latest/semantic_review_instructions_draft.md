@@ -1,6 +1,6 @@
 # Single-order semantic reviewer — instructions draft, 2026-10-28
 
-Status: accepted role and authority; proposed detailed instructions for discussion. Not a runtime prompt or implemented gate. Authoritative decisions are in core_order_intake_discussion.md.
+Status: owner accepted the consolidated instructions with “all agreed”. This is the design record; packaged runtime instructions now live at WASEL/src/wasel_core/intake/semantic_instructions.md and implementation at application 31ac53f. Later accepted revisions in core_order_intake_discussion.md remain authoritative.
 
 ## Role and inputs
 
@@ -42,18 +42,16 @@ After a summary exists, review every later merchant reply, including apparent ap
 
 ## Accepted execution ceiling
 
-At most six paid model calls per reviewed turn: intake, review, optional repair, optional re-review, one shared backup attempt, final reply. Normal reviewed turns use three. Require US$0.36 reservation headroom at the existing rate, under the unchanged total US$2 intake ceiling. No automatic intake/reply retry. Check current ledger before paid calls. This does not change context/latency limits or select an endpoint.
+At most six paid model calls per reviewed turn: intake, review, optional repair, optional re-review, one shared backup attempt, final reply. Normal reviewed turns use three. Require US$0.36 reservation headroom at the existing rate, under the unchanged total US$2 intake ceiling. No automatic intake/reply retry. Check current ledger before paid calls. The existing full-context guard and configured HTTP timeout remain; provisional test routes are recorded below.
 
 ## Provisional model configuration — accepted
 
-Current primary: google/gemini-3.7-flash / google-vertex/global. Reviewer backup selected for testing: cohere/command-a-plus / cohere. Keep model/provider configuration separate from the review instructions and workflow policy; model choices remain replaceable experiments. Record actual model/route/instruction version in internal evidence. A swap requires verified output compatibility, data restrictions, price eligibility and bounded spending; it does not change tools, failure rules or order policy. This is not implemented configuration or production model acceptance.
+Current primary: google/gemini-3.7-flash / google-vertex/global. Reviewer backup selected for testing: openai/gpt-6-luna / azure. Keep model/provider configuration separate from the review instructions and workflow policy; model choices remain replaceable experiments. Record actual model/route/instruction version in internal evidence. A swap requires verified output compatibility, data restrictions, price eligibility and bounded spending; it does not change tools, failure rules or order policy. Configuration is implemented and narrowly tested; it is not permanent production model acceptance. Cohere was superseded after three output-cap failures; the owner explicitly confirmed GPT-6 Luna/Azure, not an unlisted GPT-6.1 Luna.
 
-## Still to complete before implementation acceptance
+## Verification and remaining acceptance
 
-- Detailed reviewer output schema/instruction wording and owner-reviewed acceptance cases. Timeout, service failure and unusable review response are accepted technical-failure triggers; local guard failures are not.
-- Exact latency limits and endpoint verification remain pending; the six-call ceiling above is accepted.
-- Exact request/result binding and typed output schema. Full-conversation context must not be silently shortened.
-- Fresh primary/backup endpoint capability/data-routing/price verification and actual compatibility tests. The current host still implements two calls per turn; the accepted six-call ceiling is not implemented.
-- Owner-reviewed real-model evaluation of missed errors and false alarms, including existing price and negation negative controls. No accuracy or numerical acceptance threshold is assumed.
+Typed output/source/input binding, portable and strict schema modes, metadata/token/reasoning mapping, bounded route execution and internal summary linkage are implemented. 40 connected/333 affected application tests, 9 host tests and 51 assertions pass. Both current real reviewers pass three preserved controls, with connected primary and scripted-outage/real-backup wiring passing. HTTP timeout remains configured at 35 seconds; this is not an external service latency guarantee.
+
+Broader owner-authored multilingual evaluation and independent acceptance remain open. These few controls do not establish a general accuracy rate or remove false-pass/false-alarm risk.
 
 Real incomplete-input retention T001 remains unanswered. Use invented-data, in-memory testing only. This draft grants no live messaging, company submission, geographic development/evaluation or additional spending allowance.
