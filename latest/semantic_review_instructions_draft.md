@@ -26,9 +26,15 @@ Return findings to the intake agent. You cannot change the draft, resolve an iss
 
 The owner accepted one automatic evidence-backed repair by the intake agent and one re-review. If meaning remains unclear, ask the merchant instead of looping. The reviewer itself remains read-only.
 
+## Accepted technical-failure behavior
+
+Attempt the primary review, with one approved backup-model attempt on technical failure under the same instructions, data restrictions and budget limits. If both fail technically, the host may show the full summary with automatic review explicitly unavailable and allow merchant confirmation under existing code guards. Preserve the unreviewed status alongside summary/confirmation. This revises the earlier required-successful-review boundary; do not label this outcome as a passed review.
+
+A technical outage cannot erase an actual semantic finding or bypass a blocking intake/check issue. Findings still return to intake for correction or clarification; no backup merely because the reviewer disagrees. No company submission permission follows from an unreviewed merchant confirmation.
+
 ## Still to agree before implementation
 
-- Owner requests a different-model fallback for reviewer unavailability, revising the earlier no-fallback direction for this role. Proposed bounds await agreement: one approved backup attempt on technical failure, no switching to escape semantic findings, same data restrictions and budget; if both fail, leave pending and hold final summary/approval. Exact triggers and backup endpoint are unselected. The earlier no-automatic-retry proposal was not accepted. A working intake request does not guarantee the next reviewer request succeeds.
+- Exact technical-failure classes, including malformed/truncated output versus local context, budget and configuration gates. Do not use an intentional local guard as a review-bypass trigger. Backup endpoint remains unselected. A successful intake request does not guarantee reviewer availability.
 - Freshness for every later message, including approval: avoid hiding a missed correction behind the first model's no-change classification; preserve stable order revision/timestamps for harmless acknowledgements.
 - Full-context limits and failure handling; exact request/result binding and typed output schema.
 - Endpoint and total call/cost limits, within the existing separate intake budget. Current two-call-per-turn host ceiling must change explicitly before adding a reviewer.
