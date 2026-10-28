@@ -1,5 +1,9 @@
 # Team handoff
 
+## Intake address clarification — 2026-10-28
+
+Owner requires intake to question a broad/ambiguous destination (example: "Beirut" alone); nonblocking geography does not justify silent readiness. Intake owns merchant questions; resolver returns findings. Residual uncertainty remains nonblocking in principle after unsuccessful clarification, but its stopping/progression condition is unresolved. Do not invent a cap or waiver. Ledger, working spec and all living documents updated; no product/geographic code, tests, paid calls, README capability or dashboard-completion change. Next: settle the unsuccessful-clarification condition with the owner.
+
 ## Single-order intake discussion — 2026-10-28
 
 Tool details delegated: owner said "do what you see fit with this tool" after reviewing the single proposal operation. Resolve routine schema/processing details within accepted boundaries. single_order_intake_spec.md consolidates behavior, one proposed operation, code-owned readiness and full draft instructions. Instructions/model/execution/evaluation inputs still need review; owner supplies messages. No product code, tests or paid calls. This does not authorize implementation beyond the team reservation gate or expand tool permissions.

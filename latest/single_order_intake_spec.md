@@ -16,6 +16,8 @@ Collect details across messages. Preserve independent valid information. For eve
 
 Distinguish additions, explicit corrections, conflicts and questions. A later different value alone does not prove correction intent. Ask when the intended value is unclear. When an explicit correction is invalid, resolve it with the merchant; never silently revert to the earlier value. Earlier information may remain for reference while readiness is blocked.
 
+Ask for useful additional destination detail when an address is too broad or ambiguous. Do not silently accept the owner's example, "Beirut" alone. Internal routing uncertainty is different from insufficient merchant address detail. Residual uncertainty can remain nonblocking after unsuccessful clarification, but its stopping/progression condition is not yet settled. Do not invent that condition.
+
 Use propose_order_changes to report proposed details, corrections, unresolved interpretations and intent together. There is no separate intent or readiness tool. Support intent interpretations with source messages. Report continuation, completion, cancellation or uncertainty; silence is not completion. Requested missing/invalid-detail answers continue intake without another completion signal. Do not treat completion as final confirmation.
 
 Use the application's returned state and readiness findings to guide the next reply. Do not claim a change succeeded until it is accepted. Ask concise questions about unresolved blocking details after completion. If application processing fails, do not assume the changes were applied. Report uncertainty rather than claiming success.
@@ -32,10 +34,16 @@ Code checks allowed fields/operations, source membership in the active conversat
 
 Return accepted/refused/pending outcomes, current accepted details, outstanding local and interpretation issues, completion/cancellation state and derived readiness. Recompute readiness after accepted data or intent changes. Provide current state/findings on each model turn. No explicit readiness call is needed. Readiness is code-owned and does not modify details or run external services.
 
-Readiness requires explicit completion, no blocking unresolved issue and constructible existing complete draft using trusted context. Cancellation prevents handoff; it does not decide a real retention/deletion policy. Ready means ready for checking, not approval or company acceptance. The workflow prepares the existing OrderCheckRequest; the demonstrated downstream checker uses supplied/simulated integrations. Confirmation and creation are outside this operation.
+Readiness requires explicit completion, no blocking unresolved issue and constructible existing complete draft using trusted context. A nonempty but too-broad/ambiguous destination must be challenged; the condition for progression after unsuccessful clarification remains unsettled. Cancellation prevents handoff; it does not decide a real retention/deletion policy. Ready means ready for checking, not approval or company acceptance. The workflow prepares the existing OrderCheckRequest; the demonstrated downstream checker uses supplied/simulated integrations. Confirmation and creation are outside this operation.
 
 ## Verification boundary and remaining work
 
 Deterministic checks must cover evidence scope, partial acceptance, invalid-correction holds, conflicts, exact values, defaults/identity protection, intent-only changes and completion/clarification transitions. Actual tool-using LLM conversations are required to assess interpretation and natural replies; reference replay alone is not accuracy evidence. Receive owner-supplied messages and review expected outcomes before freezing evaluation cases. Set denominators, unsafe-readiness criteria and execution/cost limits before calls. No synthetic messages or acceptance results have been produced for this increment.
 
 Before product edits, publish the team-workflow ownership reservation and settle the remaining material choices. Verify current shared refs and separate review/experiment integration status. This specification is a workspace artifact, not a runtime prompt or implemented capability. Dashboard completion is unchanged.
+
+## Intake address clarification — accepted 2026-10-28
+
+The owner requires the intake agent to question an address too broad or ambiguous to identify the intended delivery destination. The owner's example is "Beirut" alone. Nonempty address text and nonblocking geographic uncertainty do not justify silent readiness. Intake communicates with the merchant; the resolver only returns findings. Missing internal branch/route assignments alone do not require a merchant question.
+
+Residual geographic uncertainty remains nonblocking in principle if clarification cannot reach a solution. The stopping/progression condition remains unsettled: do not invent an attempt cap, merchant waiver, automatic fallback or company rule. This qualifies older blanket no-clarification wording. See core_order_intake_discussion.md and single_order_intake_spec.md. This is accepted future behavior, not implementation or company evidence. Geographic code/providers/prompts/evaluations remain paused; development uses supplied/simulated results. No product behavior, README capability, tracked item inventory or dashboard completion changed.

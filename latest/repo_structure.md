@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Intake address clarification — accepted 2026-10-28
+
+The owner requires the intake agent to question an address too broad or ambiguous to identify the intended delivery destination. The owner's example is "Beirut" alone. Nonempty address text and nonblocking geographic uncertainty do not justify silent readiness. Intake communicates with the merchant; the resolver only returns findings. Missing internal branch/route assignments alone do not require a merchant question.
+
+Residual geographic uncertainty remains nonblocking in principle if clarification cannot reach a solution. The stopping/progression condition remains unsettled: do not invent an attempt cap, merchant waiver, automatic fallback or company rule. This qualifies older blanket no-clarification wording. See core_order_intake_discussion.md and single_order_intake_spec.md. This is accepted future behavior, not implementation or company evidence. Geographic code/providers/prompts/evaluations remain paused; development uses supplied/simulated results. No product behavior, README capability, tracked item inventory or dashboard completion changed.
+
 ## Stage 2 shared complete-order checking — 2026-10-27
 
 Integrated application `03fb2e61510b744e8efb06b73d97ce790b79d8c0` on shared `main`; [GitHub run 40556437561](https://github.com/haf330/WASEL/actions/runs/40556437561) passed Python 3.12/3.13 checks including package builds for this exact SHA. Both completed task branches were integrated by fast-forward on 2026-10-27; workspace integration closure is in `team_handoff.md`. No source/layout changes accompanied integration.
