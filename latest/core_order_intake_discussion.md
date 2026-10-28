@@ -1,5 +1,9 @@
 # Core order intake discussion — 2026-10-23
 
+## Confirmed-order submission execution decision — 2026-10-28
+
+Successor owner accepted the [first-attempt execution contract](confirmed_order_submission_increment.md#accepted-execution-slice--owner-answers-2026-10-28): one initial call after confirmed durable ownership and exact frozen inputs; no resend of unfinished claims; preserve unknown/interrupted outcomes; return observed acceptance/official number with an explicit nondurable-result/reconciliation warning if saving fails. Owner explicitly deferred lookup execution to the next increment. Eventual reconciliation remains required; no retry/polling policy, company guarantees or T001/T007 answers are inferred. Existing reviewer evidence remains gated on current noninvalidated checks with no invented expiry. Intake ownership and in-flight instruction/amendment separation remain unchanged. These are accepted execution decisions; implementation and verification are pending.
+
 This records agreed intended behavior and the resulting Stage 0 contracts. CanonicalOrderDraft, GeoResolution, and OrderCaseFile (with OrderConfirmation, OrderSubmission, and SubmissionStatus) are implemented. The user explicitly authorized the revised case contract after this review. Account-context, company-validation, company-creation, company-lookup and geographic-operation input/interface and complete-case storage contracts are also implemented. Small complete-order checking and structured single-order review/confirmation workflows are implemented below; other workflows and live integrations remain incomplete. Company capabilities remain unverified under questions_for_talabetak.md.
 
 ## Design direction
