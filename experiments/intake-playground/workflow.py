@@ -1,0 +1,66 @@
+"""Explicitly invented local services for the application conversation coordinator."""
+
+from uuid import UUID
+
+from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
+from wasel_core.checking import OrderChecker, OrderReviewer
+from wasel_core.domain.geo import GeoResolution
+from wasel_core.domain.messaging import MessageRecipient
+from wasel_core.domain.records import utc_now
+from wasel_core.domain.validation import CompanyOrderValidationResult
+from wasel_core.intake.review import SingleOrderConversation
+from wasel_core.memory.transient_reviews import TransientOrderReviews
+
+
+class SuppliedGeography:
+    def __init__(self, session):
+        self.session = session
+
+    async def resolve_geography(self, request):
+        return GeoResolution(
+            draft_id=request.order.draft_id,
+            input_fingerprint=GeoResolution.fingerprint_for(
+                request.order, country_code=request.country_context
+            ),
+            status="unresolved",
+            evaluated_at=utc_now(),
+            reasons=("insufficient_address",)
+            if self.session.address_quality == "no_more_detail"
+            else ("missing_mapping",),
+        )
+
+
+class SuppliedCompany:
+    def __init__(self):
+        self.mode = "normal"
+
+    async def validate_order(self, request):
+        return CompanyOrderValidationResult(
+            draft_id=request.order.draft_id,
+            input_fingerprint=request.fingerprint(),
+            evaluated_at=utc_now(),
+            status="completed",
+            issues=(
+                {
+                    "code": "simulated_block",
+                    "message": "Supplied simulated company error.",
+                    "severity": "error",
+                    "fields": ("order_price",),
+                },
+            )
+            if self.mode == "blocking"
+            else (),
+        )
+
+
+def conversation(session):
+    if not hasattr(session, "flow"):
+        session.company = SuppliedCompany()
+        session.flow = SingleOrderConversation(
+            session,
+            OrderChecker(SuppliedGeography(session), session.company),
+            OrderReviewer(TransientOrderReviews(), RecordingMessagingAdapter()),
+            MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
+            UUID(session.id),
+        )
+    return session.flow

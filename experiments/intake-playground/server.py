@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import os
 import secrets
@@ -16,6 +17,7 @@ from pathlib import Path
 import httpx
 from core import ROOT, TOOL, Intake, Proposal
 from pydantic import ValidationError
+from workflow import conversation
 
 HERE = Path(__file__).resolve().parent
 MODEL = "google/gemini-3.7-flash"
@@ -27,7 +29,7 @@ MAX_CONTEXT_BYTES = 48000
 MAX_CALL_SECONDS = 35
 CALL_RESERVATION = Decimal("0.06")
 LIMIT = Decimal("2")
-PROMPT = (HERE / "agent_instructions.md").read_text(encoding="utf-8")
+PROMPT = (ROOT / "WASEL/src/wasel_core/intake/instructions.md").read_text(encoding="utf-8")
 
 
 class Budget:
@@ -231,13 +233,13 @@ class App:
         self.csrf = secrets.token_urlsafe(24)
 
     def view(self, session):
-        return session.snapshot() | {
+        return conversation(session).snapshot() | {
             "budget": self.endpoint.budget.view(),
             "model": MODEL,
             "provider": PROVIDER,
             "live": self.endpoint.enabled and bool(self.endpoint.key),
             "prompt": PROMPT,
-            "prompt_version": "intake-playground-v1",
+            "prompt_version": "single-order-intake-v1",
             "limits": {
                 "model_calls_per_turn": 2,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
@@ -261,10 +263,9 @@ class App:
             # Rebuild the textual context from existing visible turns, avoiding half tool exchanges.
             session.history = []
         message_id = "m" + str(1 + sum(m["role"] == "merchant" for m in session.transcript))
-        session.transcript.append({"id": message_id, "role": "merchant", "text": text})
-        session.last_error = None
-        session.interpretation_pending = True
-        before = session.snapshot()
+        flow = conversation(session)
+        turn = flow.begin_turn(message_id, text)
+        before = flow.snapshot()
         # Every invocation gets visible messages plus current state, never hidden future cases.
         visible = [
             {"id": m["id"], "role": m["role"], "text": m["text"]} for m in session.transcript
@@ -278,6 +279,7 @@ class App:
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ]
         start = time.monotonic()
+        applied = False
         try:
             message, usage = self.endpoint.generate(
                 messages, proposal=True, timeout=MAX_CALL_SECONDS
@@ -290,7 +292,19 @@ class App:
                 raise ValueError("Expected one proposal tool call; no state changes assumed.")
             toolcall = calls[0]
             proposal = Proposal.model_validate_json(toolcall["function"]["arguments"])
-            result = session.apply(proposal)
+            result = asyncio.run(flow.apply(proposal, turn=turn))
+            applied = True
+            review = flow.review()
+            if review and review.summary:
+                summary_id = "summary-" + str(review.summary.message_reference)
+                if not any(item["id"] == summary_id for item in session.transcript):
+                    session.transcript.append(
+                        {
+                            "id": summary_id,
+                            "role": "agent",
+                            "text": "SIMULATED CHECKS · Review this order:\n" + review.summary.text,
+                        }
+                    )
             session.trace[-1]["proposal_usage"] = usage
             messages.append(
                 {"role": "assistant", "content": message.get("content"), "tool_calls": calls}
@@ -316,68 +330,35 @@ class App:
                 # This records a returned question opportunity, not proof of semantic quality.
                 session.address_challenged = True
         except (ValueError, ValidationError, KeyError, TypeError) as error:
+            if not applied:
+                flow.fail_turn()
             safe = str(error).split("\n")[0][:400]
             session.last_error = safe
             session.transcript.append({"id": "error-" + message_id, "role": "system", "text": safe})
         return self.view(session)
 
     def simulate_check(self, session, mode):
+        flow = conversation(session)
         state = session.snapshot()
         if state["status"] != "ready_for_checking" or not session.check_request:
-            raise ValueError(
-                "Resolve intake issues and finish entry before running supplied checks."
+            raise ValueError("Resolve intake issues and finish entry before supplied checking.")
+        session.company.mode = mode
+        if flow.key:
+            review = asyncio.run(
+                flow.reviewer.recheck(flow.key, flow.checker, request=session.check_request)
             )
-        import asyncio
-
-        from wasel_core.checking import OrderChecker
-        from wasel_core.domain.geo import GeoResolution
-        from wasel_core.domain.records import utc_now
-        from wasel_core.domain.validation import CompanyOrderValidationResult
-
-        request = session.check_request
-
-        class Supplied:
-            async def resolve_geography(self, geo_request):
-                return GeoResolution(
-                    draft_id=geo_request.order.draft_id,
-                    input_fingerprint=GeoResolution.fingerprint_for(
-                        geo_request.order, country_code=geo_request.country_context
-                    ),
-                    status="unresolved",
-                    reasons=("insufficient_address",)
-                    if state["address_review"]
-                    else ("missing_mapping",),
-                    evaluated_at=utc_now(),
-                )
-
-        class Company:
-            async def validate_order(self, company_request):
-                return CompanyOrderValidationResult(
-                    draft_id=company_request.order.draft_id,
-                    input_fingerprint=company_request.fingerprint(),
-                    evaluated_at=utc_now(),
-                    status="completed",
-                    issues=(
-                        {
-                            "code": "simulated_block",
-                            "message": "User-selected simulated company validation error.",
-                            "severity": "error",
-                            "fields": ("order_price",),
-                        },
-                    )
-                    if mode == "blocking"
-                    else (),
-                )
-
-        result = asyncio.run(OrderChecker(Supplied(), Company()).check_order(request))
+            result = review.checks
+        else:
+            result = asyncio.run(flow.checker.check_order(session.check_request))
         return {
             "simulated": True,
             "source": "locally supplied results; no geographic/company network call",
             "intake_revision": session.revision,
-            "matches_request": result.matches_request(request),
+            "matches_request": result.matches_request(session.check_request),
             "blocks_submission": result.blocks_submission,
             "needs_operations_review": result.needs_operations_review,
             "result": result.model_dump(mode="json"),
+            "state": self.view(session),
         }
 
 
@@ -471,7 +452,12 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 return self.send(200, self.app.turn(session, text.strip()))
             if self.path == "/api/export":
-                result = session.export()
+                result = session.export() | {
+                    "snapshot": conversation(session).snapshot(),
+                    "synthetic": True,
+                    "simulated_integrations": True,
+                    "origin": "owner_interactive_session",
+                }
                 result["budget"] = self.app.endpoint.budget.view()
                 result["model"] = MODEL
                 result["provider"] = PROVIDER

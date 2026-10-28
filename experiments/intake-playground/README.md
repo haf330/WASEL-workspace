@@ -1,4 +1,19 @@
-# WASEL intake conversation playground
+# Local single-order conversation host
+
+The application now owns the intake state/proposal/runtime instructions and
+`SingleOrderConversation` coordinator. This workspace host supplies the real
+OpenRouter tool loop, invented account defaults, supplied geography/company results,
+recording messaging and local chat UI. It does not create a company order.
+
+Checking runs automatically after readiness. The full summary appears in chat and
+in the review panel. Approve naturally or give corrections; no required keyword
+or button. Code correlates approval to the current pre-turn summary and checks.
+`Recheck supplied scenario` is an optional test control, not the normal progression.
+The host keeps all partial inputs/reviews/transcripts in memory; T001 remains open.
+
+Current integrated preview: port 8768. Old previews on 8766/8767 retain their old
+in-memory sessions and Python implementations. Do not reload them expecting the
+new workflow or assume sessions migrate between processes.
 
 A local workspace experiment for typing invented merchant messages and inspecting the real-model intake loop. This is not the production intake implementation or a live WhatsApp integration. The application repository is unchanged.
 
@@ -7,10 +22,10 @@ A local workspace experiment for typing invented merchant messages and inspectin
 From the workspace root, use the application's existing Python 3.12+ development environment (Pydantic, phonenumbers and httpx from its lockfile):
 
 ```bash
-uv run --project WASEL python experiments/intake-playground/server.py --live
+uv run --project WASEL python experiments/intake-playground/server.py --live --port 8768
 ```
 
-Open **http://127.0.0.1:8766**. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
+Open **http://127.0.0.1:8768**. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
 
 No new installation or frontend build is needed. Do not change the paused geography setup to run this experiment. Stop the terminal process with Ctrl+C when finished; all transcript state is then lost.
 
@@ -19,7 +34,7 @@ No new installation or frontend build is needed. Do not change the paused geogra
 1. Acknowledge invented data only. Type as the merchant in Arabic, English or Arabizi. No sample conversation is generated or prefilled.
 2. Enter sends; Shift+Enter inserts a newline. The model proposes changes through the one tool, code validates them, and a second model call writes a natural reply from the result.
 3. Inspect accepted details, missing/invalid/conflicting fields, evidence references, completion, actual proposals/results and the complete draft/check request when ready.
-4. Once ready, optionally run **supplied checks**: actual existing `OrderChecker` with explicitly invented local geography and company results. Choose no company errors or a blocking error. Geography stays unresolved for review. No geographic/company network call, actual order, confirmation or operations delivery occurs.
+4. Once ready, application checking runs automatically using invented local geography/company results. Review the full summary and approve naturally or request corrections. Merchant approval stays local; no company order, geographic/company network call or operations delivery occurs. The optional **Recheck supplied scenario** control tests a changed supplied company result.
 5. Add review notes and **Export conversation** to download a case. Notes are not sent to the model. Export origin is `owner_interactive_session`; this is an observation, not an independently verified expected answer or acceptance result.
 6. **New conversation** clears the current in-memory session and its UI notes. It does not reset spend. Refresh starts a fresh session; prior server sessions remain only in memory until the process stops. Keep a case only by explicit export.
 
@@ -47,6 +62,38 @@ uv run --project WASEL ruff format --check --config experiments/intake-playgroun
 
 Live wiring smoke check on 2026-10-28 used only the owner's already supplied city-only text `Beirut`. Two initial requests returned HTTP 400; simplifying the exported function schema and omitting the optional reasoning setting allowed the next proposal/reply pair to complete. A final browser probe after state/cost guard refinements also passed. Both preserved `Beirut`, reported `needs_detail` and asked for a more specific address. Six requests total: two failed requests with unknown cost and four returned requests reporting US$0.00629325. Cost after known-cost reconciliation: US$0.12629325 committed/reserved, US$1.87370675 remaining. These numbers are a checkpoint; the running UI is authoritative for later owner testing. These are two wiring probes on the same input, not held-out extraction accuracy, multiturn consistency or general acceptance. The final no-change/unclear-intent hold refinement has offline regression coverage after these probes; no broader live rerun is claimed.
 
-Visual verification is limited to the narrow Codex browser viewport. The responsive desktop layout is present but desktop visual QA is not claimed. No production registration, deployment, application commit, company fact or geographic acceptance is established.
+Visual verification is limited to the narrow Codex browser viewport. The responsive desktop layout is present but desktop visual QA is not claimed. No production registration, deployment, live company fact or geographic acceptance is established. Application source is now integrated on the paired intake task branch; shared-main status is in the workspace handoff.
 
 Acknowledgement regression: unchanged proposals preserve revision, draft timestamp, accepted field provenance and exact request fingerprint. Repeated values stay in the trace without replacing accepted sources. Mixed corrections and workflow changes still advance state. The fingerprint assertion failed before the fix and passes now. No new model calls were needed for this deterministic state correction. A running process must be restarted or a new port used to load changed Python source; the previous in-memory run is not migrated automatically.
+
+## Connected integration verification — 2026-10-28
+
+22 new application integration tests and 315 affected application tests pass (one
+geographic-executor composition test deliberately deselected); 51 existing host
+assertions, Ruff checks and browser-script syntax pass. No geographic evaluation
+was run. The merged offline span-grounding experiment separately passes 366 tests
+with its documented scratch basetemp; this does not establish model accuracy.
+
+Three real-model proposal/reply probes use only the owner's existing `proceed`,
+`perfect`, and `Beirut` wording. Approval and acknowledgement use an existing
+invented structured order seeded directly into review, not a model-extracted full
+conversation. All three pass, six successful calls, US$0.02953950 reported new cost.
+The acknowledgement was interpreted as repeated approval and preserved revision,
+request, summary and original confirmation evidence. No transcript was written.
+Budget after probes: US$0.17628900 committed/reserved of US$2; US$1.82371100 remains,
+22 total requests, two historical unknown-cost requests retain US$0.12. This is a
+checkpoint; the UI shows later spending. No geographic budget was read or used.
+
+Reproduce those **paid** wiring probes only with existing authorization/budget:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/live_probe.py --live
+```
+
+Broader Arabic/English/Arabizi accuracy, mixed-language corrections and real-channel
+approval provenance remain unverified. The portable selected-model tool schema
+uses text values; nullable optional-field deletion is not yet exposed through that
+schema even though direct typed state proposals support null. No company rules or
+permission guarantees are inferred from supplied results. The new UI's connected
+review panel and defaults were checked in the browser accessibility tree; no new
+visual-layout or screen-reader-quality claim is made.

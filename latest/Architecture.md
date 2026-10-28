@@ -1,5 +1,11 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Transient single-order intake connected to review — 2026-10-28
+
+Application `6c8c784` on `codex/single-order-intake` now owns partial intake, evidenced proposals and runtime instructions. `SingleOrderConversation` takes trusted account/recipient/conversation context and injected checker/reviewer dependencies. Readiness automatically runs checking and full review. Natural approval is interpreted through the same proposal operation, while code binds it to the current pre-turn summary, trusted actor and captured incoming-event time. Completion cannot approve its own new summary; corrections require new review. No-op acknowledgements retain exact request/summary/approval. Failed interpretation gates existing evidence; prepared unknown sends are retained without automatic resend.
+
+The local workspace host uses the application code with invented account defaults, supplied geography/company results and recording messaging. Incomplete input and reviews stay in process memory. No creation dependency, live channel/company adapter or geographic reasoning was added. T001/real-data retention, optional-field deletion through the portable model schema and broader multilingual accuracy remain incomplete. Submission/recovery is separately agreed future work. See the current handoff for verification/publication; earlier dated experiment-only statements are historical checkpoints.
+
 ## Acknowledgement correction — 2026-10-28
 
 The workspace intake experiment now compares settled order state before advancing its revision/timestamp. Successful acknowledgements and unchanged details retain accepted provenance and the exact checking request; every proposal still appears in the trace. Real corrections, completion changes and unresolved holds still update state. Temporary interpretation-pending gates remain separate: an unprocessed/failed turn blocks readiness, and successful processing recomputes it. 51 offline assertions and Ruff checks pass; the new fingerprint regression failed before the fix. No prompt change, paid call, geographic evaluation or application edit. Application remains 6f2d275; production intake remains incomplete. The old in-memory preview is preserved; corrected source needs a fresh server process.

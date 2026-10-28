@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Single-order application integration — 2026-10-28
+
+Application `6c8c784` adds `src/wasel_core/intake/{state.py,review.py,instructions.md,__init__.py}`, `memory/transient_reviews.py`, `tests/integration/test_single_order_intake.py` and `docs/single-order-intake.md`. The application owns allowed proposals, partial updates, supplied trusted defaults, readiness, check/review composition and exact-summary approval guards. Existing canonical/check/review contracts and SQLite review adapter remain unchanged.
+
+`experiments/intake-playground` is now the local model/UI host and labelled supplied-service wiring, with a thin simulated-account factory instead of a second intake implementation. It loads the application prompt directly. `workflow.py` supplies invented geography/company reports and recording messaging; `live_probe.py` runs explicitly enabled paid wiring probes using owner wording and an existing structured fixture. Generated files, transcripts and budget ledger remain excluded; user conversations/partial reviews stay in memory. No geographic/provider/prompt/evaluation file was changed. Product and experiment guides identify remaining language/retention/live-integration gaps.
+
 ## Acknowledgement correction — 2026-10-28
 
 The workspace intake experiment now compares settled order state before advancing its revision/timestamp. Successful acknowledgements and unchanged details retain accepted provenance and the exact checking request; every proposal still appears in the trace. Real corrections, completion changes and unresolved holds still update state. Temporary interpretation-pending gates remain separate: an unprocessed/failed turn blocks readiness, and successful processing recomputes it. 51 offline assertions and Ruff checks pass; the new fingerprint regression failed before the fix. No prompt change, paid call, geographic evaluation or application edit. Application remains 6f2d275; production intake remains incomplete. The old in-memory preview is preserved; corrected source needs a fresh server process.

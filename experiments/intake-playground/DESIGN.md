@@ -50,3 +50,7 @@ Arabic/RTL support uses automatic direction on input and message bubbles, with p
 - Keep simulated checks and operational status explicit in text.
 - Use existing system fonts, borders and restrained color roles.
 - Do not treat this experiment as a production identity or claim desktop/accessibility validation from the narrow screenshot.
+
+## Connected flow follow-up — 2026-10-28
+
+The existing visual layout is retained. The supplied-check section now explains automatic checking and reserves its control for scenario testing; an order-review section shows the exact summary and local approval state. Application code owns intake/check/review. Natural chat approval is permitted; no required button/keyword. The browser accessibility tree confirms the new controls and labels load. No additional visual-layout/assistive-technology quality review is claimed.
