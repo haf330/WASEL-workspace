@@ -28,9 +28,13 @@ The owner accepted one automatic evidence-backed repair by the intake agent and 
 
 ## Accepted technical-failure behavior
 
-Attempt the primary review, with one approved backup-model attempt on technical failure under the same instructions, data restrictions and budget limits. If both fail technically, the host may show the full summary with automatic review explicitly unavailable and allow merchant confirmation under existing code guards. Preserve the unreviewed status alongside summary/confirmation. This revises the earlier required-successful-review boundary; do not label this outcome as a passed review.
+Attempt the primary review, with one approved backup-model attempt on technical failure under the same instructions, data restrictions and budget limits. If both fail technically, the host may show the normal full summary and allow merchant confirmation under existing code guards. Keep review mechanics and the unavailable-review outcome internal; preserve that outcome alongside the exact summary/confirmation. The merchant-facing response must not claim a passed semantic review. Findings still reach the intake agent. This supersedes the earlier merchant-visible unavailable-review label. This revises the earlier required-successful-review boundary; do not label this outcome as a passed review.
 
 A technical outage cannot erase an actual semantic finding or bypass a blocking intake/check issue. Findings still return to intake for correction or clarification; no backup merely because the reviewer disagrees. No company submission permission follows from an unreviewed merchant confirmation.
+
+## Accepted local guard behavior
+
+Missing credentials, insufficient budget or a full conversation exceeding the context limit stop processing with a clear explanation. Do not treat these local guard failures as exhausted reviewer outages or silently truncate the conversation. Timeout, service failure or an unusable reviewer response permits the single shared backup attempt. The merchant need not see internal review mechanics; local test services still retain their supplied/simulated labels.
 
 ## Accepted later-reply timing
 
@@ -42,9 +46,9 @@ At most six paid model calls per reviewed turn: intake, review, optional repair,
 
 ## Still to agree before implementation
 
-- Exact technical-failure classes, including malformed/truncated output versus local context, budget and configuration gates. Do not use an intentional local guard as a review-bypass trigger. Backup endpoint remains unselected. A successful intake request does not guarantee reviewer availability.
+- Detailed reviewer output schema/instruction wording and owner-reviewed acceptance cases. Timeout, service failure and unusable review response are accepted technical-failure triggers; local guard failures are not.
 - Exact latency limits and endpoint verification remain pending; the six-call ceiling above is accepted.
-- Full-context limits and failure handling; exact request/result binding and typed output schema.
+- Exact request/result binding and typed output schema. Full-conversation context must not be silently shortened.
 - Primary/backup endpoint selection and price verification. The current host still implements two calls per turn; the accepted six-call ceiling is not implemented.
 - Owner-reviewed real-model evaluation of missed errors and false alarms, including existing price and negation negative controls. No accuracy or numerical acceptance threshold is assumed.
 
