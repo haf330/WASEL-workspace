@@ -36,12 +36,16 @@ A technical outage cannot erase an actual semantic finding or bypass a blocking 
 
 After a summary exists, review every later merchant reply, including apparent approval or acknowledgement, using the full conversation and current candidate. Do not rely on intake's no-change classification to skip review. Resolve the review attempt/outage outcome before finalizing new confirmation. A genuine no-op preserves order revision/timestamps and exact-order checks; review trace metadata may change.
 
+## Accepted execution ceiling
+
+At most six paid model calls per reviewed turn: intake, review, optional repair, optional re-review, one shared backup attempt, final reply. Normal reviewed turns use three. Require US$0.36 reservation headroom at the existing rate, under the unchanged total US$2 intake ceiling. No automatic intake/reply retry. Check current ledger before paid calls. This does not change context/latency limits or select an endpoint.
+
 ## Still to agree before implementation
 
 - Exact technical-failure classes, including malformed/truncated output versus local context, budget and configuration gates. Do not use an intentional local guard as a review-bypass trigger. Backup endpoint remains unselected. A successful intake request does not guarantee reviewer availability.
-- Proposed execution limit: six calls per reviewed turn (three normally), one backup attempt total across review/re-review, up to US$0.36 reservation headroom under the existing US$2 ceiling. Awaiting owner answer; exact latency and endpoint checks remain pending.
+- Exact latency limits and endpoint verification remain pending; the six-call ceiling above is accepted.
 - Full-context limits and failure handling; exact request/result binding and typed output schema.
-- Endpoint and total call/cost limits, within the existing separate intake budget. Current two-call-per-turn host ceiling must change explicitly before adding a reviewer.
+- Primary/backup endpoint selection and price verification. The current host still implements two calls per turn; the accepted six-call ceiling is not implemented.
 - Owner-reviewed real-model evaluation of missed errors and false alarms, including existing price and negation negative controls. No accuracy or numerical acceptance threshold is assumed.
 
 Real incomplete-input retention T001 remains unanswered. Use invented-data, in-memory testing only. This draft grants no live messaging, company submission, geographic development/evaluation or additional spending allowance.

@@ -121,3 +121,5 @@ Owner accepts reviewing every later merchant reply after a summary exists, inclu
 ### Later-reply decision checkpoint
 
 Recorded accepted every-later-reply timing in ledger/draft/living/spec/handoff. Read the actual two-call host, existing US$0.06 reservation and 35-second per-call setting; proposed six-call reviewed turns with one backup shared across review passes, three calls normally, without increasing the total US$2. Execution bound remains unanswered. Product README/dashboard reviewed: no current runtime capability, tracked item/status or total changed; no export regeneration needed. Application unchanged at 446180d. Documentation-only whitespace/staged review applies; no model/geographic calls or product edits.
+
+Owner answered the execution question during publication: six-call maximum, three normally, one shared backup and US$0.36 headroom are now accepted. Follow-up decision/draft/living/handoff updates record this without paid calls or new implementation. Earlier unanswered wording remains historical, superseded by the dated accepted entry.
