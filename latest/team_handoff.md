@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Readiness follow-up: owner accepted a read-only readiness tool and automatic readiness feedback after every accepted data change, with explicit requests still available. Ready means ready for checking; no external checks, state edits, confirmation or creation are performed by readiness. Ledger records scope and semantic limits. Next discussion: intent recording and handoff to checking. No product edits/tests/paid calls; application remains 6f2d275. These are accepted design boundaries, not a completed implementation contract.
+
 Follow-up accepted answers: every extracted value/correction needs a supporting message reference; a clear correction can replace the earlier value without another question, while ambiguous changes require clarification. Exact tool contracts and agent instructions remain under owner-led discussion; no product implementation or paid calls authorized by these answers. Next: readiness-tool boundaries. Updated intake ledger records the distinction. Freshly fetched workspace main b91d9d0 contains the separate workspace PR integration record; this branch has not merged it. Application remains unchanged.
 
 Owner accepted the bounded invented-data-only, memory-only intake scope and separate initial US$2 LLM-testing ceiling. The owner supplies synthetic messages and requires direct discussion of the agent loop before implementation/calls. See the final section of core_order_intake_discussion.md for accepted scope and remaining choices. T001 remains open; no real-data permission is inferred. No product reservation, product edits, tests or paid calls occurred. Geography stays paused and its budget untouched.
