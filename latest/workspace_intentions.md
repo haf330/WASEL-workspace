@@ -4,6 +4,14 @@
 
 The owner requested: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Record and commit intentions for substantive work, including scratch experiments and planning-only tasks. Preserve the difference between an intention, completed work, verified work and published work. `AGENTS.md` and `team_workflow.md` carry the standing rule.
 
+## Compare and integrate the workspace task branch — 2026-10-28
+
+**Request:** "compare and pull request merge resolve without creating conflicts" following the workspace commits. Scope is the current workspace branch `codex/order-review-confirmation` into workspace `main`; compare the paired application branch read-only and retain its existing checkout. Do not switch branches, discard work, force-push, resume paused Stage 1 work, or make external LLM/Google API calls.
+
+**Starting checkpoints:** workspace task `a5f906495b7077c6919c6de05802a5a08fa9becf`, fetched workspace main `820d55264d7f1f93b8179ed32fa8e1577c6703a4`; application task `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`, fetched application main `03fb2e61510b744e8efb06b73d97ce790b79d8c0`. Both checkouts are clean on `codex/order-review-confirmation`. Workspace main's geographic-development pause changes two files also touched by the task branch, so inspect both meanings before combining them.
+
+**Plan/status:** intention recorded before reconciliation. Compare complete changes and existing PRs; simulate the combined tree without changing the checkout; preserve the latest pause and completed review/experiment records. Commit any necessary reconciliation and handoff, verify the merged experiment and documentation, create or reuse the workspace PR, and merge it only with a reviewed head SHA and a conflict-free base. Verify the final remote main and PR state. Retain both task branches and avoid merging separately owned unfinished work. The connected GitHub plugin currently cannot access the private repository; use established local Git/GitHub credentials if needed.
+
 ## Preserve the Stage 2 span-grounding experiment — 2026-10-28
 
 **Status:** preservation completed and verified; this completion record accompanies the reusable bundle. The standing policy and real packaging intention were committed first as `61eb158bd451dcd0dc7cdeba8891b69f91ee2307`. Read this bundle's enclosing commit and publication ref from Git. The experiment itself was already developed and reviewed in ignored `scratch/` under the owner's earlier scratch-only/no-tracked-edits instruction. This entry is not a retrospective pre-work reservation for that development. The current explicit request authorizes a tracked workspace record and commits.
