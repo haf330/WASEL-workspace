@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Follow-up accepted answers: every extracted value/correction needs a supporting message reference; a clear correction can replace the earlier value without another question, while ambiguous changes require clarification. Exact tool contracts and agent instructions remain under owner-led discussion; no product implementation or paid calls authorized by these answers. Next: readiness-tool boundaries. Updated intake ledger records the distinction. Freshly fetched workspace main b91d9d0 contains the separate workspace PR integration record; this branch has not merged it. Application remains unchanged.
+
 Owner accepted the bounded invented-data-only, memory-only intake scope and separate initial US$2 LLM-testing ceiling. The owner supplies synthetic messages and requires direct discussion of the agent loop before implementation/calls. See the final section of core_order_intake_discussion.md for accepted scope and remaining choices. T001 remains open; no real-data permission is inferred. No product reservation, product edits, tests or paid calls occurred. Geography stays paused and its budget untouched.
 
 Workspace discussion branch codex/single-order-intake-discussion starts from fetched main 820d552; application remains unchanged on codex/stage1-live-verification at 6f2d275. Separate review application ecb8765 and workspace experiment/integration remain separately owned. Both origins fetched; review workspace handoff 9767a78 records PR #1 integration work, whose actual main merge must be verified before dependent work. This decision/intention record does not integrate product work or update dashboard completion. Read its actual workspace SHA from Git.
