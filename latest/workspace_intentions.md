@@ -117,3 +117,7 @@ Intention 9d98d28 preceded updates. Recorded explicit one-backup acceptance and 
 ## Record later-reply semantic review — intention, 2026-10-28
 
 Owner accepts reviewing every later merchant reply after a summary exists, including apparent approval/acknowledgement, while preserving no-op revisions/timestamps. Starting workspace 041bc9dab69f8b0e19b146d5d9c75ed1cd2ee6a6; application 446180dc81181e2f1e464d9a3319ceb3925b3561. Record accepted freshness requirement and reconcile draft/living/handoff records. Inspect current call accounting to propose a bounded review/repair/fallback turn without assuming a new budget or selected backup. No product changes, paid calls, invented message dataset, geographic work or submission overlap. Publish documentation-only checkpoint; remaining choices stay explicit.
+
+### Later-reply decision checkpoint
+
+Recorded accepted every-later-reply timing in ledger/draft/living/spec/handoff. Read the actual two-call host, existing US$0.06 reservation and 35-second per-call setting; proposed six-call reviewed turns with one backup shared across review passes, three calls normally, without increasing the total US$2. Execution bound remains unanswered. Product README/dashboard reviewed: no current runtime capability, tracked item/status or total changed; no export regeneration needed. Application unchanged at 446180d. Documentation-only whitespace/staged review applies; no model/geographic calls or product edits.
