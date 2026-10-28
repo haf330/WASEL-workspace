@@ -68,7 +68,7 @@ Acknowledgement regression: unchanged proposals preserve revision, draft timesta
 
 ## Connected integration verification — 2026-10-28
 
-22 new application integration tests and 315 affected application tests pass (one
+25 application integration tests and 318 affected application tests pass (one
 geographic-executor composition test deliberately deselected); 51 existing host
 assertions, Ruff checks and browser-script syntax pass. No geographic evaluation
 was run. The merged offline span-grounding experiment separately passes 366 tests
@@ -97,3 +97,17 @@ schema even though direct typed state proposals support null. No company rules o
 permission guarantees are inferred from supplied results. The new UI's connected
 review panel and defaults were checked in the browser accessibility tree; no new
 visual-layout or screen-reader-quality claim is made.
+
+Current application target `446180d` additionally rejects integral float-valued
+proposal arguments before coercion; three regressions failed before the fix and
+pass afterward. No new paid call or prompt change. The plan reconciliation in
+latest/single_order_intake_plan_reconciliation.md records broader source-value,
+correction/reference/negation and extraction-binding gaps. Independent review is
+pending; local wiring success is not general intake acceptance.
+
+Known readiness findings: the independent review's existing negative controls
+were rerun against `446180d`. A price `999` citing `18.4500` and a clipped-negation
+`fragile=true` proposal both still reach ready (two unsafe controls, expected
+probe exit 1). This demonstrates missing validation, not observed LLM error rates.
+The next source-check policy is unapproved pending the owner's clarification.
+Use this host only for invented-data exploration, not intake acceptance.
