@@ -22,10 +22,13 @@ Return structured findings only. For each field, report supported, contradicted 
 
 Return findings to the intake agent. You cannot change the draft, resolve an issue by authority, approve the order, send a merchant message, create an order or call geography/company services. The intake agent can propose an evidence-backed correction through existing code guards or ask a focused merchant question. A reviewer finding is not itself a state update or merchant approval.
 
+## Accepted repair limit
+
+The owner accepted one automatic evidence-backed repair by the intake agent and one re-review. If meaning remains unclear, ask the merchant instead of looping. The reviewer itself remains read-only.
+
 ## Still to agree before implementation
 
-- Repair count and handling of continued disagreement. Proposed: one repair from clear source evidence and one re-review; unresolved meaning returns to the merchant. No repeated question merely because the models disagree.
-- Failed, timed-out or malformed review. Proposed: leave pending, explain verification could not finish, no silent pass and no automatic retry.
+- Owner requests a different-model fallback for reviewer unavailability, revising the earlier no-fallback direction for this role. Proposed bounds await agreement: one approved backup attempt on technical failure, no switching to escape semantic findings, same data restrictions and budget; if both fail, leave pending and hold final summary/approval. Exact triggers and backup endpoint are unselected. The earlier no-automatic-retry proposal was not accepted. A working intake request does not guarantee the next reviewer request succeeds.
 - Freshness for every later message, including approval: avoid hiding a missed correction behind the first model's no-change classification; preserve stable order revision/timestamps for harmless acknowledgements.
 - Full-context limits and failure handling; exact request/result binding and typed output schema.
 - Endpoint and total call/cost limits, within the existing separate intake budget. Current two-call-per-turn host ceiling must change explicitly before adding a reviewer.
