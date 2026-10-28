@@ -1,5 +1,11 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Independent plan reconciliation — 2026-10-28
+
+New shared coordination `c3ab2a4` assigns the plan chat independent review and identifies plan `16d2613`, missing from our recorded pre-implementation reconciliation. Application target `6c8c784` and paired workspace checkpoint `88c6cfe` are now published. See [criterion comparison](single_order_intake_plan_reconciliation.md). This is the implementation owner's assessment; independent review remains pending. Shared-main coordination is preserved; the separate plan/experiment branch is not merged.
+
+The comparison identifies substantive open source-to-normalized-value/decimal-scale validation, old/new correction chains, same-message ordering evidence, reply/negation checks, omitted semantic conflicts, full extraction-input/proposal binding and optional model-field clearing. Current substring evidence proves traceability only; preserving the model's exact decimal text does not prove it preserved the merchant's representation. The local serialized turn/check/review guards and narrow wiring tests do not establish these broader guarantees. The newer owner-approved natural confirmation behavior supersedes the plan's older approval deferral. No new product code, paid calls, company rules or geographic work is included in this reconciliation. T001 and broad language acceptance remain incomplete; dashboard 27/59 continues to mark only the narrow composition complete.
+
 ## Transient single-order intake connected to review — 2026-10-28
 
 Application `6c8c784` on `codex/single-order-intake` now owns partial intake, evidenced proposals and runtime instructions. `SingleOrderConversation` takes trusted account/recipient/conversation context and injected checker/reviewer dependencies. Readiness automatically runs checking and full review. Natural approval is interpreted through the same proposal operation, while code binds it to the current pre-turn summary, trusted actor and captured incoming-event time. Completion cannot approve its own new summary; corrections require new review. No-op acknowledgements retain exact request/summary/approval. Failed interpretation gates existing evidence; prepared unknown sends are retained without automatic resend.

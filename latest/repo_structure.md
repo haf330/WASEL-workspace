@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Independent plan reconciliation — 2026-10-28
+
+New shared coordination `c3ab2a4` assigns the plan chat independent review and identifies plan `16d2613`, missing from our recorded pre-implementation reconciliation. Application target `6c8c784` and paired workspace checkpoint `88c6cfe` are now published. See [criterion comparison](single_order_intake_plan_reconciliation.md). This is the implementation owner's assessment; independent review remains pending. Shared-main coordination is preserved; the separate plan/experiment branch is not merged.
+
+The comparison identifies substantive open source-to-normalized-value/decimal-scale validation, old/new correction chains, same-message ordering evidence, reply/negation checks, omitted semantic conflicts, full extraction-input/proposal binding and optional model-field clearing. Current substring evidence proves traceability only; preserving the model's exact decimal text does not prove it preserved the merchant's representation. The local serialized turn/check/review guards and narrow wiring tests do not establish these broader guarantees. The newer owner-approved natural confirmation behavior supersedes the plan's older approval deferral. No new product code, paid calls, company rules or geographic work is included in this reconciliation. T001 and broad language acceptance remain incomplete; dashboard 27/59 continues to mark only the narrow composition complete.
+
 ## Single-order application integration — 2026-10-28
 
 Application `6c8c784` adds `src/wasel_core/intake/{state.py,review.py,instructions.md,__init__.py}`, `memory/transient_reviews.py`, `tests/integration/test_single_order_intake.py` and `docs/single-order-intake.md`. The application owns allowed proposals, partial updates, supplied trusted defaults, readiness, check/review composition and exact-summary approval guards. Existing canonical/check/review contracts and SQLite review adapter remain unchanged.
