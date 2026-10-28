@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Tool details delegated: owner said "do what you see fit with this tool" after reviewing the single proposal operation. Resolve routine schema/processing details within accepted boundaries. single_order_intake_spec.md consolidates behavior, one proposed operation, code-owned readiness and full draft instructions. Instructions/model/execution/evaluation inputs still need review; owner supplies messages. No product code, tests or paid calls. This does not authorize implementation beyond the team reservation gate or expand tool permissions.
+
 Latest accepted revision: remove check_order_readiness from model tools; retain automatic readiness in code and return current state/findings on each turn and after proposal processing. Intent-only changes also refresh readiness. This supersedes earlier explicit readiness-tool access, not the underlying checking behavior. No separate intent tool either. Proposal-operation contract and full instructions remain under discussion. Ledger updated; no product edits, tests or paid calls.
 
 Invalid-correction boundary settled: owner requires the agent to resolve an invalid explicit replacement with the merchant. Keep the old valid value only for reference; block readiness and never silently fall back to it. Preserve independent valid details; do not demand another completion signal for the clarification answer. Ledger records the source. Next: consolidated instruction/tool review. Documentation only; no product edits, tests or paid calls.
