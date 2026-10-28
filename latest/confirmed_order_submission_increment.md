@@ -1,5 +1,13 @@
 # Confirmed-order submission — independent implementation reservation
 
+Successor checkpoint, 28 October 2026: refreshed both origins and continued existing
+reservation `f3830a9`. Paired `codex/confirmed-order-submission` branches now exist in
+isolated sibling workspace/application worktrees, based on workspace `f3830a946a97502c8bd64124c5a3b4f94ae66862`
+and application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`. Original checkouts remain
+untouched. Successor intention `2fd2ecf` precedes substantive changes. The proposed
+first-attempt/no-lookup scope and explicit accepted-result-persistence warning
+contract were presented to the owner; both await answers. No product edits yet.
+
 Owner direction, 28 October 2026: this chat is done reviewing and wants a separate
 increment it can reserve and build. Intake reservation `891d4e5` explicitly excludes
 creation/recovery. Keep that owner; reserve confirmed-order submission separately.
