@@ -44,12 +44,16 @@ After a summary exists, review every later merchant reply, including apparent ap
 
 At most six paid model calls per reviewed turn: intake, review, optional repair, optional re-review, one shared backup attempt, final reply. Normal reviewed turns use three. Require US$0.36 reservation headroom at the existing rate, under the unchanged total US$2 intake ceiling. No automatic intake/reply retry. Check current ledger before paid calls. This does not change context/latency limits or select an endpoint.
 
-## Still to agree before implementation
+## Provisional model configuration — accepted
+
+Current primary: google/gemini-3.7-flash / google-vertex/global. Reviewer backup selected for testing: cohere/command-a-plus / cohere. Keep model/provider configuration separate from the review instructions and workflow policy; model choices remain replaceable experiments. Record actual model/route/instruction version in internal evidence. A swap requires verified output compatibility, data restrictions, price eligibility and bounded spending; it does not change tools, failure rules or order policy. This is not implemented configuration or production model acceptance.
+
+## Still to complete before implementation acceptance
 
 - Detailed reviewer output schema/instruction wording and owner-reviewed acceptance cases. Timeout, service failure and unusable review response are accepted technical-failure triggers; local guard failures are not.
 - Exact latency limits and endpoint verification remain pending; the six-call ceiling above is accepted.
 - Exact request/result binding and typed output schema. Full-conversation context must not be silently shortened.
-- Primary/backup endpoint selection and price verification. The current host still implements two calls per turn; the accepted six-call ceiling is not implemented.
+- Fresh primary/backup endpoint capability/data-routing/price verification and actual compatibility tests. The current host still implements two calls per turn; the accepted six-call ceiling is not implemented.
 - Owner-reviewed real-model evaluation of missed errors and false alarms, including existing price and negation negative controls. No accuracy or numerical acceptance threshold is assumed.
 
 Real incomplete-input retention T001 remains unanswered. Use invented-data, in-memory testing only. This draft grants no live messaging, company submission, geographic development/evaluation or additional spending allowance.

@@ -143,3 +143,7 @@ Intention 06bdcd4 preceded research. Checked public model inventory, primary/can
 ## Record provisional reviewer model selection — intention, 2026-10-28
 
 Owner accepts Cohere Command A+ / cohere for backup testing and stresses models remain experimental and replaceable throughout system development. Starting workspace 680a7b913439b4039f72332ede863e3b62dbca8f; application 446180dc81181e2f1e464d9a3319ceb3925b3561. Record selected test routes, separate model/provider configuration from intake/reviewer policy, keep capability/data/price/budget verification mandatory for replacements and do not equate selection with measured accuracy or production commitment. Reconcile current draft/living/spec/handoff, preserve comparison as historical proposal. Documentation only; no app change, paid call, new dataset, geographic work or submission overlap. Publish reviewed records and present the consolidated reviewer instruction summary for collaborative discussion.
+
+### Provisional model decision checkpoint
+
+Intention ca0a401 preceded edits. Recorded Cohere backup test selection and continued configurable model experimentation, without promoting metadata to measured quality or adding spending authority. Updated draft, ledger, handoff, spec and three living documents; reviewed product README/dashboard for unchanged current capability and count 27/59. No runtime or dashboard edit required. Staged whitespace and full diff reviewed. Application remains 446180d; no paid test/credential access, transcript, geographic call or submission overlap.
