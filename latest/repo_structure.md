@@ -1,5 +1,13 @@
 # WASEL — Scalable Repository Structure
 
+## Workspace integration plan and offline adapter — 2026-10-28
+
+`experiments/stage2-span-grounding/INTEGRATION_PLAN.md` now records the branch comparison, extraction/validation/clarification boundaries, canonical blocking conditions and exact proposed application paths. `stage2_integration_boundary.py` and `test_stage2_integration_boundary.py` add a full-snapshot offline adapter to existing main-compatible `wasel_core` contracts; the existing standalone test runner now includes all three test files. No application import of workspace code is proposed.
+
+Verified: 547 experiment tests and Ruff lint/format; the 181 new boundary tests also pass against source exported from application main `03fb2e6` into ignored `scratch/stage2-span-grounding/application-main/`. The export, test logs/reports and caches remain ignored; no application checkout files changed. Reference replay and unsafe-output controls establish contract/evaluator behavior only. The adapter is not the proposed delta reducer or an extractor.
+
+The intake discussion branch `f63fb2a` contains accepted boundaries, a working specification and a separate playground intention, not playground source; paused geography branch `6488c77` preserves separate pilot/reference evidence. Neither is merged here. Application checkout `ecb8765` remains separate from main `03fb2e6`; reviewer-dependent proposed wiring must wait for its explicit integration. Product README was reviewed and needs no edit because product behavior/setup is unchanged. Dashboard inventory/completion remains 26/58; only evidence for the two incomplete conversation items changes. Historical inventory below is unchanged.
+
 ## Reusable workspace experiment — 2026-10-28
 
 The workspace task comparison and main consolidation are recorded in [PR #1](https://github.com/haf330/WASEL-workspace/pull/1), preserving main's geographic pause. Only workspace files are included. The application task remains `ecb8765`, separately published from application main `03fb2e6`; no application file or branch changed during this integration.

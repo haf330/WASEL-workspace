@@ -7,6 +7,32 @@ synthetic. Initial development was restricted to ignored `scratch/`; on
 the workspace repository. This directory is now the shared source. Original
 scratch copies remain local historical working copies. Product code is unchanged.
 
+## Integration review and boundary harness — 2026-10-28
+
+[INTEGRATION_PLAN.md](INTEGRATION_PLAN.md) compares the two remaining unmerged
+workspace branches, preserves the newer intake decisions and geographic hold,
+and specifies the next application slice, extraction interface, clarification,
+blocking conditions, review dependency and acceptance criteria. Application
+`main` remains `03fb2e6`; review task `ecb8765` is still separate.
+
+`stage2_integration_boundary.py` adds an offline, full-snapshot candidate envelope
+and adapter to the existing `OrderCheckRequest`. It rejects stale input binding
+and context injection, holds incomplete/uncertain entries and sends approval
+annotations only to `review_required`. It implements no extractor, incremental
+partial-update reducer, invalid-replacement state or address-adequacy judgment.
+Those are explicit next-slice work, not capabilities implied by this adapter.
+
+The extended runner passes **547 tests** (366 preserved + 181 boundary tests),
+plus Ruff lint/format using the application's configuration. The 181 boundary
+tests also pass against a Git-exported application main `03fb2e6` source snapshot
+under ignored `scratch/`, without changing the application checkout. Actual
+`OrderChecker` execution uses supplied in-process ports; no event-loop/network
+I/O runs. Replay remains 159/159 and the separate evaluator catches all 12
+deliberately wrong-output controls. Two additional boundary tests preserve the
+known limit: an omitted conflict and stale grounded price still pass local gates
+while the reference evaluator detects unsafe drafts. No extraction accuracy,
+live model, channel authority or product completion is established.
+
 ## Verified preservation checkpoint — 2026-10-28
 
 The version in this tracked directory passes **366 tests**, Ruff lint/format
@@ -90,9 +116,16 @@ application source at `WASEL/src` relative to the standard workspace layout.
 python -B experiments/stage2-span-grounding/test_stage2_span_grounding.py
 ```
 
-This runs both test files. Bytecode and pytest caches are disabled. Pytest temporary
+This runs all three test files. Bytecode and pytest caches are disabled. Pytest temporary
 files stay in `scratch/stage2-span-grounding/.pytest-stage2-tmp/`. A shared imported test fixture prevents
-socket connections and DNS calls in both test modules. Nothing is installed.
+socket connections and DNS calls in all three test modules. Nothing is installed.
+
+Use the application lint configuration for reproducible checks from the workspace:
+
+```powershell
+ruff check --config WASEL/pyproject.toml --no-cache experiments/stage2-span-grounding
+ruff format --config WASEL/pyproject.toml --check --no-cache experiments/stage2-span-grounding
+```
 
 The evaluator's reference replay and deliberate wrong-output controls can be run
 separately:

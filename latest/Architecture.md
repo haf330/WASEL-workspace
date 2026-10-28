@@ -1,5 +1,13 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Proposed natural-language intake boundary — 2026-10-28
+
+The workspace-only [integration plan](../experiments/stage2-span-grounding/INTEGRATION_PLAN.md) reviews the preserved experiment and both remaining unmerged workspace branches: intake discussion `f63fb2a` and paused geography `6488c77`, against fetched workspace main `b91d9d0`. It preserves the intake branch's one proposal operation, automatic code readiness, partial acceptance, invalid-correction holds and contextual address clarification/fallback. Its separate playground intention remains owned there; this task does not integrate or duplicate its loop. Geography remains paused.
+
+Proposed next application slice: merchant-only, memory-only typed proposals and reducer, exact evidence/normalization, persistent-in-session pending corrections, completion/address gates, and existing canonical/check-request handoff. Summary corrections require the separately integrated reviewer dependency; approval annotations remain `review_required` until actual trusted summary/actor association and language verification exist. This is a proposal with explicit acceptance criteria, not product implementation authorization or completion.
+
+The new offline snapshot adapter prepares actual `OrderCheckRequest` records and tests actual `OrderChecker` using supplied in-process ports. It has no extractor, incremental reducer, address judgment or confirmation adapter. Evidence: 547 tests, including 181 new boundary tests; those 181 also pass against an isolated source export of application main `03fb2e6`. Two deliberately unsafe semantic omissions still pass the boundary while the evaluator detects them. Source grounding therefore does not establish extraction accuracy. Application checkout stays `ecb8765`, whose reviewer remains unmerged into application main; no application files changed and no external LLM/Google calls were made. Dashboard stays 26/58, with `wa-intake`/`wa-summary` incomplete. See the plan for exact proposed files, review dependency, release gates and unresolved T001/evaluation/ownership work.
+
 ## Workspace-only span-grounding preparation — 2026-10-28
 
 Workspace consolidation is tracked in [PR #1](https://github.com/haf330/WASEL-workspace/pull/1). It preserves main's geographic-development pause and the published review/experiment evidence. It merges workspace records only; application main remains `03fb2e6`, and application task `ecb8765` remains separately published. The PR state and current handoff supersede older workspace-publication notes below.

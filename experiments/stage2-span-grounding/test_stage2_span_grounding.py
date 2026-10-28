@@ -620,6 +620,7 @@ if __name__ == "__main__":
             [
                 str(Path(__file__).resolve()),
                 str(EXPERIMENT / "test_stage2_span_grounding_experiment.py"),
+                str(EXPERIMENT / "test_stage2_integration_boundary.py"),
                 "-q",
                 "-p",
                 "no:cacheprovider",

@@ -1,5 +1,13 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Next WhatsApp intake slice planned — 2026-10-28
+
+Completed workspace increment: [concrete integration plan](../experiments/stage2-span-grounding/INTEGRATION_PLAN.md), comparison of the two remaining unmerged workspace branches against fetched main `b91d9d0`, and an offline full-snapshot adapter to existing core checking contracts. Intention `c63470c` was committed before substantive work. No branch switch, merge/deletion, application edit, pull request or external LLM/Google call is included.
+
+Following application proposal: one merchant-entered order, memory-only evidence-bearing proposals, automatic code readiness, partial independent updates and blocking invalid corrections; address/reply/negation/completion clarification; existing `CanonicalOrderDraft` / `OrderCheckRequest` handoff. Preserve the intake discussion's single `propose_order_changes` operation and separate local playground ownership at `f63fb2a`. Reviewer correction wiring depends on separately integrating application `ecb8765` (application main remains `03fb2e6`); approval interpretation/trusted summary evidence remains a later `wa-summary` gate. Geography work at workspace `6488c77` stays paused. Exact proposed paths and acceptance criteria are in the plan; no product reservation or implementation permission is inferred.
+
+Evidence: 547 experiment tests (366 preserved + 181 boundary), Ruff lint/format, 159/159 reference replays and 12/12 wrong-output controls. The 181 boundary tests also pass against an isolated export of application main. Actual checker execution uses supplied in-process ports. Two semantic negative controls demonstrate that omitted conflicts/stale grounded prices can pass local validation while failing reference evaluation. No extractor ran, and independently reviewed owner-supplied language evaluation, pending-correction reducer, contextual address judgment, T001 and real channel/summary authority remain incomplete. Dashboard stays 26/58; `wa-intake` and `wa-summary` remain white. No application README capability changed.
+
 ## Offline Stage 2 preparation artifact — 2026-10-28
 
 Workspace [PR #1](https://github.com/haf330/WASEL-workspace/pull/1) consolidates the published records and experiment while preserving main's owner-directed geographic pause. This workspace integration does not merge the separately published application task `ecb8765` into application main `03fb2e6`; existing product implementation/CI evidence remains tied to its stated task checkpoint.
