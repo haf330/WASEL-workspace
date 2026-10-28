@@ -69,8 +69,35 @@ s.interpretation_pending = True
 check(s.snapshot()["status"] == "needs_details")
 s.apply(proposal(intent="no_change"))
 check(s.snapshot()["status"] == "ready_for_checking")
+# The server marks interpretation pending before every turn. That temporary gate
+# must not make an acknowledgement look like an order edit.
+check(s.check_request.fingerprint() == first_fingerprint)
+before = s.snapshot()
+trace_count = len(s.trace)
+s.interpretation_pending = True
+s.apply(proposal(intent="no_change", address_quality="unknown", address_evidence=[]))
+after = s.snapshot()
+check(after["revision"] == before["revision"])
+check(after["canonical_order"] == before["canonical_order"])
+check(after["check_request"] == before["check_request"])
+check(len(s.trace) == trace_count + 1)
+# Reasserting an unchanged value from a new source must not churn provenance.
+s.transcript.append({"id": "repeat-record", "role": "merchant", "text": source})
+repeat = change("customer_name", s.details["customer_name"])
+repeat["evidence"][0]["message_id"] = "repeat-record"
+s.apply(proposal(changes=[repeat], intent="no_change"))
+check(s.snapshot()["check_request"] == before["check_request"])
+s.transcript.pop()
+# A mixed acknowledgement/correction still changes the order and binding.
+s.apply(proposal(changes=[change("parcel_count", 7, "correction")], intent="no_change"))
+check(s.revision == before["revision"] + 1)
+check(s.check_request.fingerprint() != first_fingerprint)
+check(s.details["parcel_count"] == 7)
+# Workflow changes must also advance the revision, even without detail changes.
+revision_before_intent = s.revision
 check("$defs" not in json.dumps(TOOL) and "$ref" not in json.dumps(TOOL))
 s.apply(proposal(intent="unclear"))
+check(s.revision == revision_before_intent + 1)
 check(s.snapshot()["status"] == "needs_details")
 s.apply(proposal(intent="no_change"))
 check(s.snapshot()["status"] == "needs_details")

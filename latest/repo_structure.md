@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Acknowledgement correction — 2026-10-28
+
+The workspace intake experiment now compares settled order state before advancing its revision/timestamp. Successful acknowledgements and unchanged details retain accepted provenance and the exact checking request; every proposal still appears in the trace. Real corrections, completion changes and unresolved holds still update state. Temporary interpretation-pending gates remain separate: an unprocessed/failed turn blocks readiness, and successful processing recomputes it. 51 offline assertions and Ruff checks pass; the new fingerprint regression failed before the fix. No prompt change, paid call, geographic evaluation or application edit. Application remains 6f2d275; production intake remains incomplete. The old in-memory preview is preserved; corrected source needs a fresh server process.
+
+Owner accepted the next product scope: intake → automatic checks with labelled simulated services → existing full-order review/confirmation, without company submission. Submission/recovery is a separate increment requiring agreed failure behavior. Company access/capability requests will be derived from tested contracts; actual company support remains unverified. Confirmation interpretation/authority is being clarified before product edits. T001 and real incomplete-input retention remain pending. This acceptance does not declare integration implemented.
+
 ## Local intake conversation experiment — 2026-10-28
 
 The owner requested an interface to type invented merchant messages and try combinations instead of prewriting conversations, and approved the existing selected OpenRouter endpoint under the separate US$2 intake ceiling with ZDR/no fallback. experiments/intake-playground now provides a local loopback chat, actual one-tool proposal/reply model loop, code-owned partial updates/readiness, source references, invalid-correction holds, current-state/issues/tool inspection, reset and explicit browser export with owner notes. Incomplete conversation content stays in memory; persistent scratch budget metadata has no transcript. This is a workspace experiment, not application source or a completed production-intake increment. T001 remains unresolved.

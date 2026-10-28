@@ -290,6 +290,25 @@ class Intake:
         normalized = TypeAdapter(definition.rebuild_annotation()).validate_python(value)
         return dump(normalized)
 
+    def order_state(self):
+        """Settled order state, excluding conversation activity and processing gates."""
+        return dump(
+            {
+                name: getattr(self, name)
+                for name in (
+                    "details",
+                    "evidence",
+                    "invalid",
+                    "semantic",
+                    "complete",
+                    "cancelled",
+                    "intent_unclear",
+                    "address_quality",
+                    "address_evidence",
+                )
+            }
+        )
+
     def apply(self, proposal: Proposal):
         if self.cancelled:
             raise ValueError("This conversation is cancelled; start a new conversation.")
@@ -309,6 +328,7 @@ class Intake:
             raise ValueError("Unresolved fields must be supported business fields.")
         if any(i.field not in FIELDS for i in proposal.issues):
             raise ValueError("Issue must name a supported business field.")
+        before = self.order_state()
         accepted, rejected = [], []
         new_detail_issue = False
         if proposal.intent == "cancel":
@@ -344,7 +364,10 @@ class Intake:
                         self.details.pop(change.field, None)
                     else:
                         self.details[change.field] = normalized
-                    self.evidence[change.field] = [e.model_dump() for e in change.evidence]
+                    # Repeated values keep their accepted provenance; the proposal's
+                    # fresh evidence remains available in the conversation trace.
+                    if normalized != previous:
+                        self.evidence[change.field] = [e.model_dump() for e in change.evidence]
                     self.invalid.pop(change.field, None)
                     if change.field not in proposal.unresolved_fields:
                         self.semantic.pop(change.field, None)
@@ -384,11 +407,13 @@ class Intake:
                 self.address_quality = "needs_detail"
                 new_detail_issue = True
             elif proposal.address_quality != "unknown":
+                if self.address_quality != proposal.address_quality:
+                    self.address_evidence = [r.model_dump() for r in proposal.address_evidence]
                 self.address_quality = proposal.address_quality
-                self.address_evidence = [r.model_dump() for r in proposal.address_evidence]
         self.interpretation_pending = False
-        self.updated = datetime.now(UTC)
-        self.revision += 1
+        if self.order_state() != before:
+            self.updated = datetime.now(UTC)
+            self.revision += 1
         state = self.snapshot()
         outcome = {
             "accepted": accepted,
