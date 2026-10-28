@@ -4,6 +4,14 @@
 
 The owner requested: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Record and commit intentions for substantive work, including scratch experiments and planning-only tasks. Preserve the difference between an intention, completed work, verified work and published work. `AGENTS.md` and `team_workflow.md` carry the standing rule.
 
+## Plan natural-language WhatsApp integration — 2026-10-28
+
+**Intention, before substantive work:** review the preserved Stage 2 span-grounding experiment and define the smallest useful `wa-intake` / `wa-summary` integration slice. Compare the two remaining unmerged workspace branches (`codex/single-order-intake-discussion` and `codex/stage1-live-verification`) against workspace `origin/main`, including their relevant decisions and ownership. Inspect the actual application seams; do not assume order review has reached application main. If useful, add an offline integration harness against existing `wasel_core`, with reference replay explicitly separated from extraction accuracy.
+
+**Starting checkpoints:** workspace `9767a78d1c030a30fd2e05f1596e85b3c9344677`, workspace remote-tracking main `b91d9d0403585a8bed9f3cd13257f4a9001ad854`; application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`, application remote-tracking main `03fb2e61510b744e8efb06b73d97ce790b79d8c0`. Both checkouts are clean on `codex/order-review-confirmation`. Initial sandbox fetch failed; elevated fetch refreshed the intake discussion branch to `f63fb2a`, with the two-repository fetch still being checked. Record final synchronization evidence at completion.
+
+**Boundaries and deliverables:** changes only in ignored `scratch/`, `experiments/stage2-span-grounding/` and relevant workspace documentation. Preserve both current branches, all branch history, paused geography ownership and application files. No branch switches/deletions/merges, pull requests, application commits, external LLM or Google calls. Write a concrete plan covering extraction inputs/output, verbatim grounding versus normalization, correction/conflict/reference/negation/completion gates, clarification and canonical-draft blocking conditions, exact proposed application files and acceptance criteria. Verify any offline prototype, update this record/handoff and affected living documents without claiming product completion, review explicit staged paths, and commit the scoped result.
+
 ## Compare and integrate the workspace task branch — 2026-10-28
 
 **Request:** "compare and pull request merge resolve without creating conflicts" following the workspace commits. Scope is the current workspace branch `codex/order-review-confirmation` into workspace `main`; compare the paired application branch read-only and retain its existing checkout. Do not switch branches, discard work, force-push, resume paused Stage 1 work, or make external LLM/Google API calls.
