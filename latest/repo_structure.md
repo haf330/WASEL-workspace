@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Reserved new implementation scope — 2026-10-28
+
+`latest/confirmed_order_submission_increment.md` records shared-main reservation `f3830a9`: this chat owns separate confirmed-order submission coordinator/execution tracking/demo/tests, with proposed paired branch `codex/confirmed-order-submission`. New submission/domain/port/memory files are proposed; no application file or branch was created/changed by this reservation. Intake/geography ownership stays separate. Material execution/failure/lookup policy must be settled before product edits; current production layout and dashboard inventory are unchanged.
+
 ## Independent implementation alignment review — 2026-10-28
 
 `experiments/stage2-span-grounding/INTAKE_RECONCILIATION_REVIEW.md` adds the independent acceptance matrix for refreshed application `446180d` and owner reconciliation `dcfd205`. `review_intake_reconciliation.py` adds 21 reference-based assertions (18 supported contract observations, three explicit limitations); it requires an exported source path and blocks network/DNS. The unchanged `review_intake_alignment.py` again reproduces both original unsafe-ready mutations and intentionally exits 1. All 25 exported application intake tests pass, with an independent failing-before/passing-after check of the float fix. Generated exports/reports and test runners remain ignored in scratch; original references/prototype/evaluator are unchanged. Application checkout/main remain `ecb8765` / `03fb2e6`, and no reserved source is edited. Product README was reviewed; reservation, paused geography, T001 and this branch's 26/58 dashboard inventory remain unchanged.

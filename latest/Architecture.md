@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Next independent implementation: confirmed-order submission — 2026-10-28
+
+Shared-main reservation `f3830a9` assigns this chat a separate [confirmed-order submission increment](confirmed_order_submission_increment.md), ending its review-only direction while preserving the existing intake owner. Proposed coordinator/durable execution tracking/synthetic demo can build on the completed reviewer and creation/journal contracts without depending on free-text intake fixes. Execution/failure/lookup boundaries require agreement before product edits; no runtime change or submission/recovery completion is claimed. Geography, T001/T007 and dashboard completion remain unchanged.
+
 ## Published intake reviewed against grounding experiment — 2026-10-28
 
 Refreshed application task `446180dc81181e2f1e464d9a3319ceb3925b3561` contains transient intake/proposal/readiness and connected checking/review; application main remains `03fb2e6`. The owner has published criterion reconciliation at workspace `dcfd205`. The [independent acceptance matrix](../experiments/stage2-span-grounding/INTAKE_RECONCILIATION_REVIEW.md) verifies the strict-float decoder fix and narrower partial-update/completion/current-summary guards: 25 exported application tests and 21 independent assertions, including three explicit limitations. Both original manual unsafe-ready findings remain open (`999` citing `18.4500`, clipped fragility negation); actual reply metadata is absent, and source-derived decimal scale/intent semantics remain gaps. These are contract observations, not extraction accuracy or Makeen reproduction. The newer accepted natural-confirmation scope supersedes the older plan's approval deferral. Ownership stays with the reserved intake chat; no product edit, integration, geographic work or T001 decision is included.
