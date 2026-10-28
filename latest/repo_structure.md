@@ -1,5 +1,13 @@
 # WASEL — Scalable Repository Structure
 
+## Confirmed-order first creation attempt — 2026-10-28
+
+Actual application additions on isolated `codex/confirmed-order-submission`, based on completed reviewer `ecb8765`: `src/wasel_core/domain/submission.py` (frozen execution and observed/durable outcome), `ports/submission.py` (pure preparation/execution and atomic store seams), `submission/{__init__,coordinator}.py`, `memory/submissions.py`, schema v4 in `memory/database.py`, `src/wasel_runtime/simulator/submission.py` (exact synthetic preparation through the existing creation port), `src/wasel_runtime/order_submission.py`, `tests/integration/test_order_submission.py`, `docs/order-submission.md` and product README updates. No dependency change or reserved intake/reviewer/geography edit. The existing immutable journals/attempts/cases and metadata audit are reused; only one per-draft execution table is added by explicit migration.
+
+The coordinator loads exact saved review evidence, atomically claims before dispatch, freezes request/reference/actual parameters, runs one create and atomically saves matching outcome/case/number. Existing claims never dispatch again. Unknown commits and accepted-result persistence failure remain explicit; interruption/restart cannot blindly resend. 53 new integration tests and all 1,010 tests pass, with Ruff. Actual synthetic company and durable storage, hard process stops, concurrency, HTTP bytes/lost replies and write uncertainty are exercised. Exact SHAs and final package/documentation verification belong in `team_handoff.md`.
+
+Workspace base is published reservation `f3830a9`, avoiding unrelated unmerged review packs. The original workspace/application checkouts and separate intake/source-price worktree remain preserved. Runtime files live only in the independent application; planning/dashboard/intentions/handoff stay here. New generated verification/build artifacts remain ignored under the task workspace's `scratch/`. Dashboard 27/59 adds synthetic first-attempt execution only; lookup/reconciliation, live adapters, later instruction queue, amendments, T001/T007 and paused geography remain future/unresolved. These current additions supersede earlier creation-execution omissions, not their historical evidence.
+
 ## Reusable workspace experiment — 2026-10-28
 
 The workspace task comparison and main consolidation are recorded in [PR #1](https://github.com/haf330/WASEL-workspace/pull/1), preserving main's geographic pause. Only workspace files are included. The application task remains `ecb8765`, separately published from application main `03fb2e6`; no application file or branch changed during this integration.

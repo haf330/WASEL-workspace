@@ -1,5 +1,29 @@
 # Confirmed-order submission — independent implementation reservation
 
+## Implemented and verified first-attempt slice — 2026-10-28
+
+Application `2b5b182cc5e1a1a87e67841e33115112f022546c` is committed, pushed and
+remote-verified on `codex/confirmed-order-submission`. It implements the accepted
+slice below: current saved review gating, atomic durable dispatch ownership and
+frozen request/reference/actual synthetic parameters, one creation call, atomic
+case/outcome/attempt/audit persistence and explicit observation-versus-durability
+results. Interruption, unknown commitment and later callers never authorize resend.
+Matching acceptance returns the official number even when its local save fails,
+with an explicit persistence/reconciliation warning. It is implemented submission
+execution, not just reservation/contracts; actual lookup/recovery remains deferred.
+
+Verification: 53 new integration cases and 1,010 total application tests pass,
+plus Ruff, eleven README examples, offline sdist/wheel builds and accepted/unknown
+built-wheel loopback demonstrations. Actual synthetic services and SQLite cover
+concurrency without company duplicate protection, hard process stops before/after
+creation, restart, exact HTTP parameters, lost replies, uncertain commits with and
+without actual commitment, rollback, mismatched reports, permissions, review races,
+case conflicts and explicit migration. Dashboard source/export regenerated and
+structurally checked at 27/59; broad live/retry submission and reconciliation remain
+incomplete. Exact paired checkpoint and remaining gaps are in `team_handoff.md`.
+No new remote CI success or visual browser QA claim. Original reservation/start
+notes below are historical; they no longer describe the current implementation.
+
 ## Accepted execution slice — owner answers, 2026-10-28
 
 The successor owner explicitly answered **yes** to deferring lookup execution and
@@ -138,4 +162,4 @@ submission/recovery broadly complete from a narrow first-attempt implementation.
 No live company/WhatsApp integration, model/Google calls, paid evaluation, new
 merchant conversations, batch/spreadsheet intake, amendment, automatic retry,
 company-rule invention, retention/T001 decision, branch merge/deletion or PR.
-No application implementation or tests have run under this reservation yet.
+The original reservation preceded application edits/tests; current completion is recorded above.
