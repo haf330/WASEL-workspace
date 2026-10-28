@@ -1,5 +1,9 @@
 # Team handoff
 
+## Latest owner conversation inspection — 2026-10-28
+
+Owner defers model selection; future evaluation must include latency, cost, accuracy and other relevant metrics. Current routes unchanged. Read-only 8769 inspection found premature address adequacy for a generic unnamed landmark; both semantic audits passed it, without explicit inability-to-add-detail fallback evidence. Existing specificity policy calls for another clarification, not a mandatory street or resolver change. Sanitized evidence and proposed focused follow-up are in the intake discussion. Approval preserved revision/timestamp, checks were simulated and no company creation occurred. No raw transcript retained, new paid call, product fix or geographic work.
+
 ## Model comparison — 2026-10-28
 
 Read-only audit in `latest/model_comparison.md` distinguishes five actually called models from Haiku/DeepSeek proposals, verifies exact current route prices and compares role evidence with GPT-6 Luna. No WASEL evidence establishes Gemini superiority over Luna for intake; latest three reviewer controls passed on both, at reported totals US$0.031892250 versus US$0.002777275. Recommend a controlled Luna intake/reply/primary-review comparison, not an automatic swap. Geographic history was read from published paused branches without evaluations or modifications. No paid calls, new allowance, transcript export, product change or main integration. All current configurations and scope remain unchanged.
