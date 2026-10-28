@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Published intake reviewed against grounding experiment — 2026-10-28
+
+Application task `6c8c784` now contains transient intake/proposal/readiness and checking/review orchestration, based on the completed reviewer; application main remains `03fb2e6`. A [bounded workspace review](../experiments/stage2-span-grounding/INTAKE_ALIGNMENT_REVIEW.md) confirms associated product scope and preserved experiment history, with no reservation conflict or escalation under the owner's latest direction. It is an independent implementation, not an import or verified reproduction of the Makeen experiment. One unchanged reference control works, but two manual bad proposals still reach readiness (source/price mismatch and clipped fragility negation). Actual reply metadata is absent from its interface. These are ordinary review gaps, not measured extractor errors; full language accuracy/plan alignment remain incomplete. No application code is changed by this review, and implementation ownership stays with the reserved intake chat.
+
 ## Proposed natural-language intake boundary — 2026-10-28
 
 The workspace-only [integration plan](../experiments/stage2-span-grounding/INTEGRATION_PLAN.md) reviews the preserved experiment and both remaining unmerged workspace branches: intake discussion `f63fb2a` and paused geography `6488c77`, against fetched workspace main `b91d9d0`. It preserves the intake branch's one proposal operation, automatic code readiness, partial acceptance, invalid-correction holds and contextual address clarification/fallback. Its separate playground intention remains owned there; this task does not integrate or duplicate its loop. Geography remains paused.

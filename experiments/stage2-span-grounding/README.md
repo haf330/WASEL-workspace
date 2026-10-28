@@ -9,6 +9,13 @@ scratch copies remain local historical working copies. Product code is unchanged
 
 ## Integration review and boundary harness — 2026-10-28
 
+[Implementation alignment review](INTAKE_ALIGNMENT_REVIEW.md) checks the separately
+published application `6c8c784` against the experiment. Its offline probe uses
+existing messages and reproduces two unsafe-ready proposals (source/value mismatch
+and clipped fragility negation). These are normal review findings, not measured
+LLM failures or a reservation conflict. The owner directed no escalation where the
+reservation leaves our experiment/plan intact; no negotiation message was sent.
+
 [INTEGRATION_PLAN.md](INTEGRATION_PLAN.md) compares the two remaining unmerged
 workspace branches, preserves the newer intake decisions and geographic hold,
 and specifies the next application slice, extraction interface, clarification,

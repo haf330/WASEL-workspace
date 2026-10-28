@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Reserved intake alignment review — 2026-10-28
+
+Published application task `6c8c784` implements transient intake and connected review; it is not integrated into application main `03fb2e6`. The [independent alignment review](../experiments/stage2-span-grounding/INTAKE_ALIGNMENT_REVIEW.md) preserves two reproduced source/normalized-value and negation gaps as normal pre-integration findings, plus an explicit reply-metadata limitation. The one-control/two-mutation offline probe uses existing synthetic records without an extractor or external calls; these observations are not an accuracy estimate. The reservation is associated with the same workflow but does not harm or replace the preserved experiment/plan; per the owner's clarification, preserve implementation ownership with no escalation, takeover request, external comment/issue or PR. Actual fixes, adopted/deferred mapping and implementation-owner acknowledgment remain unverified. Conversation dashboard items remain incomplete; T001/geographic pause and application checkout are unchanged.
+
 ## Next WhatsApp intake slice planned — 2026-10-28
 
 Completed workspace increment: [concrete integration plan](../experiments/stage2-span-grounding/INTEGRATION_PLAN.md), comparison of the two remaining unmerged workspace branches against fetched main `b91d9d0`, and an offline full-snapshot adapter to existing core checking contracts. Intention `c63470c` was committed before substantive work. No branch switch, merge/deletion, application edit, pull request or external LLM/Google call is included.

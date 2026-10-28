@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Independent implementation alignment review — 2026-10-28
+
+`experiments/stage2-span-grounding/INTAKE_ALIGNMENT_REVIEW.md` and `review_intake_alignment.py` record a bounded read-only review of published application `6c8c784`, using an ignored source export and existing sanitized messages. The network-forbidden probe reports one working reference control and two unsafe-ready manual mutations; no extractor runs. It intentionally exits 1 while those gaps remain. The application now has its own `intake/{state,review,instructions}` and transient-review adapter on that task branch, but this checkout/main remain `ecb8765` / `03fb2e6`. Product README was reviewed through the published guide; no product edit is included. Reservation ownership and preserved experiment/history remain intact, so no escalation or external coordination message was sent.
+
 ## Workspace integration plan and offline adapter — 2026-10-28
 
 `experiments/stage2-span-grounding/INTEGRATION_PLAN.md` now records the branch comparison, extraction/validation/clarification boundaries, canonical blocking conditions and exact proposed application paths. `stage2_integration_boundary.py` and `test_stage2_integration_boundary.py` add a full-snapshot offline adapter to existing main-compatible `wasel_core` contracts; the existing standalone test runner now includes all three test files. No application import of workspace code is proposed.
