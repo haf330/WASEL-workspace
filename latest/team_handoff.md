@@ -1,5 +1,9 @@
 # Team handoff
 
+## Model comparison — 2026-10-28
+
+Read-only audit in `latest/model_comparison.md` distinguishes five actually called models from Haiku/DeepSeek proposals, verifies exact current route prices and compares role evidence with GPT-6 Luna. No WASEL evidence establishes Gemini superiority over Luna for intake; latest three reviewer controls passed on both, at reported totals US$0.031892250 versus US$0.002777275. Recommend a controlled Luna intake/reply/primary-review comparison, not an automatic swap. Geographic history was read from published paused branches without evaluations or modifications. No paid calls, new allowance, transcript export, product change or main integration. All current configurations and scope remain unchanged.
+
 ## Semantic reviewer local implementation — 2026-10-28
 
 Application `31ac53f5bf5d4b8834d0831021422acd1c654bea` on `codex/single-order-intake` implements the agreed read-only full-context audit before summary/new confirmation, every later reply, exact source/input binding, one intake repair/re-review and persistent semantic holds. Missing backend/local guards stop processing. The host permits one shared technical-failure backup, keeps outage status internal and allows normal merchant confirmation only without unresolved findings and under existing code/check/summary guards. Genuine no-op replies retain business revision/timestamps.
