@@ -9,9 +9,14 @@ scratch copies remain local historical working copies. Product code is unchanged
 
 ## Integration review and boundary harness — 2026-10-28
 
-[Implementation alignment review](INTAKE_ALIGNMENT_REVIEW.md) checks the separately
-published application `6c8c784` against the experiment. Its offline probe uses
-existing messages and reproduces two unsafe-ready proposals (source/value mismatch
+[Independent reconciliation matrix](INTAKE_RECONCILIATION_REVIEW.md) reviews owner
+workspace `dcfd205` and refreshed application `446180d`. Both original findings
+remain open; the separate strict-float decoder fix is verified. The companion
+`review_intake_reconciliation.py --application-src <exported-src>` checks 21
+contract observations, including three explicit limitations, using unchanged
+reference messages. Its exit 0 is not full intake acceptance. The original
+[implementation alignment review](INTAKE_ALIGNMENT_REVIEW.md) and probe use
+existing messages and reproduce two unsafe-ready proposals (source/value mismatch
 and clipped fragility negation). These are normal review findings, not measured
 LLM failures or a reservation conflict. The owner directed no escalation where the
 reservation leaves our experiment/plan intact; no negotiation message was sent.

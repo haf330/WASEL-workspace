@@ -1,8 +1,12 @@
 # Intake alignment review — 28 October 2026
 
-Reviewed application: `6c8c7846b06d0df1ea87246a90de02e2abeefd29`, published on
-`codex/single-order-intake`. Application main remains `03fb2e6`; this checkout
-remains unchanged at `ecb8765`. Workspace main is `c3ab2a4`.
+Current reviewed application: `446180dc81181e2f1e464d9a3319ceb3925b3561`, fetched
+from `codex/single-order-intake`. Both original findings first observed at
+`6c8c7846b06d0df1ea87246a90de02e2abeefd29` still reproduce. See the
+[independent reconciliation review and acceptance matrix](INTAKE_RECONCILIATION_REVIEW.md)
+for the current owner comparison, 25 application regressions, 21 independent
+assertions and explicit limitations. Application main remains `03fb2e6`; this
+checkout remains unchanged at `ecb8765`. Workspace main is `c3ab2a4`.
 
 ## Reservation relationship and owner's direction
 
@@ -30,9 +34,12 @@ During this review, the implementation owner published
 It explicitly acknowledges plan `16d2613`, says it was not reconciled in the
 pre-implementation record, and commits to a criterion-by-criterion comparison of
 code/tests, proposals and gaps. This is actual recorded acknowledgment, not proof
-that every recommendation is implemented. The comparison and responses to the
-specific probes below remain pending. This normal reconciliation removes any
-need to negotiate or escalate the reservation.
+that every recommendation is implemented. The criterion comparison is now
+published at workspace `dcfd205`, superseding its earlier pending status. It
+acknowledges the source-normalization/scale, negation and reply-metadata gap
+categories without disposing of these exact named probes. Neither original
+finding is fixed or waived at the refreshed application SHA. No negotiation or
+escalation is needed.
 
 ## Research boundary
 
@@ -58,7 +65,7 @@ accuracy. These are aligned directions; no need to duplicate their implementatio
 ## Two reproduced validation gaps for normal review
 
 Using only the preserved synthetic messages, a read-only export of application
-`6c8c784` and no extractor/network calls:
+`446180d` and no extractor/network calls (the same results as `6c8c784`):
 
 | Probe | Observed result | Follow-up before claiming source-grounded intake |
 | --- | --- | --- |
@@ -66,7 +73,7 @@ Using only the preserved synthetic messages, a read-only export of application
 | `c06`: proposal price changed to `999`, still citing the actual `18.4500` source | `ready_for_checking` with price `999` | Check supported normalized numeric values against their cited source; type/range validation alone cannot establish this correspondence. |
 | `r06`: fragility quote clipped from the negated phrase to `قابل للكسر`, proposed `true` | `ready_for_checking` with `fragile=true`, whereas reference is `false` | Preserve/check negation boundaries and treat unsupported/ambiguous interpretation as a hold. |
 
-Relevant code: [`Intake.check_evidence` and normalization](https://github.com/haf330/WASEL/blob/6c8c7846b06d0df1ea87246a90de02e2abeefd29/src/wasel_core/intake/state.py).
+Relevant code: [`Intake.check_evidence` and normalization](https://github.com/haf330/WASEL/blob/446180dc81181e2f1e464d9a3319ceb3925b3561/src/wasel_core/intake/state.py).
 The exact substring check and canonical type validation are separate checks;
 neither currently connects the normalized price/fragility to the full source
 meaning. These are deliberately supplied bad proposals, not observed LLM failures
@@ -76,8 +83,9 @@ not a reason to transfer ownership or discard the experiment.
 Reply metadata is also absent from the current message/proposal interface; the
 preserved experiment's actual `reply_to_message_id` checks therefore need explicit
 adoption or a documented limitation. No claim of that path working is made here.
-Other plan items, including same-message correction chains, remain to inspect
-against a later acknowledged implementation; this is a bounded review.
+The companion matrix now distinguishes verified correction/review transitions
+from unimplemented same-message chain/reply/negation mechanisms. This remains a
+bounded review; reference replay is not natural-language extraction evidence.
 
 ## Reproduce the review
 
@@ -85,9 +93,9 @@ From the workspace, export the reviewed source into ignored scratch without
 switching the application checkout:
 
 ```powershell
-git -C WASEL archive --format=zip --output=../scratch/stage2-span-grounding/intake-6c8c784.zip 6c8c784 src
-Expand-Archive -LiteralPath scratch/stage2-span-grounding/intake-6c8c784.zip -DestinationPath scratch/stage2-span-grounding/intake-6c8c784 -Force
-python -B experiments/stage2-span-grounding/review_intake_alignment.py --application-src scratch/stage2-span-grounding/intake-6c8c784/src
+git -C WASEL archive --format=zip --output=../scratch/stage2-span-grounding/intake-446180d-review.zip 446180dc81181e2f1e464d9a3319ceb3925b3561 src
+Expand-Archive -LiteralPath scratch/stage2-span-grounding/intake-446180d-review.zip -DestinationPath scratch/stage2-span-grounding/intake-446180d-review
+python -B experiments/stage2-span-grounding/review_intake_alignment.py --application-src scratch/stage2-span-grounding/intake-446180d-review/src
 ```
 
 Use the existing application development environment. The script rejects network
@@ -97,8 +105,10 @@ mutations, **exit code 1**. Exit 0 on later code means only that these probes fo
 no unsafe handoff, not general extraction accuracy. No new merchant conversations
 were generated and no application file changed.
 
-Preserve these findings as normal independent-review input. The owner has
-acknowledged the plan; a response to these particular findings, fixes,
-adopted/deferred item mapping or successful rerun on a newer SHA is still needed
-before calling the gaps resolved. The reservation itself is clear to continue;
-no escalation was initiated under the owner's latest direction.
+Preserve these findings as independent-review input. The owner's published
+comparison acknowledges the gap categories; adopted/deferred status is no longer
+wholly pending. The matrix records the narrower supported behavior, unresolved
+mechanisms and superseded approval deferral. Corresponding code and regression
+evidence are still required before either original finding closes. The separate
+strict-float decoder fix is independently verified; it fixes neither finding.
+The reservation is clear to continue, with no escalation or message to another chat.

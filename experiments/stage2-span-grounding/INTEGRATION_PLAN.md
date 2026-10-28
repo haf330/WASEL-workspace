@@ -4,6 +4,14 @@ Status: workspace review and offline integration evidence only. Application file
 are unchanged. `wa-intake` and `wa-summary` remain incomplete. This plan does not
 authorize calls, resolve T001, reserve product ownership, or integrate a branch.
 
+Current reconciliation: the implementation owner's criterion comparison is
+published at workspace `dcfd205`; the [independent acceptance matrix](INTAKE_RECONCILIATION_REVIEW.md)
+reviews application `446180d`. Both original grounding findings remain open.
+The newer owner-approved contextual natural confirmation scope supersedes this
+plan's older approval deferral; its other proposed mechanisms are not automatically
+accepted product requirements. Historical baselines and proposal wording below
+remain identifiable; the matrix records current code, evidence and gaps.
+
 ## Recommendation and checked baseline
 
 Use the experiment as a source-grounded proposal/validation design, not as a
