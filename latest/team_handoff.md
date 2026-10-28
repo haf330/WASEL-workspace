@@ -1,5 +1,9 @@
 # Team handoff
 
+## Address fallback accepted; minimum guidance open — 2026-10-28
+
+Owner accepted proceeding with unresolved address/review when the merchant explicitly cannot supply more useful detail after questioning, while telling them the address remains insufficient. This settles the prior fallback question for that case; no company-acceptance claim or extra submission step. The subsequent city/town-plus-street proposal needs agreement on useful landmark/building/direction alternatives before a rigid rule is coded. Ledger/spec/living documents updated. No product/geographic edits, tests, generated conversations or paid calls; dashboard completion unchanged.
+
 ## Intake address clarification — 2026-10-28
 
 Owner requires intake to question a broad/ambiguous destination (example: "Beirut" alone); nonblocking geography does not justify silent readiness. Intake owns merchant questions; resolver returns findings. Residual uncertainty remains nonblocking in principle after unsuccessful clarification, but its stopping/progression condition is unresolved. Do not invent a cap or waiver. Ledger, working spec and all living documents updated; no product/geographic code, tests, paid calls, README capability or dashboard-completion change. Next: settle the unsuccessful-clarification condition with the owner.
