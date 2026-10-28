@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Successor confirmed-order submission implementation — 2026-10-28
+
+Request: continue the existing published submission reservation `f3830a946a97502c8bd64124c5a3b4f94ae66862`, with scope/handoff checkpoint `8d59e0ebc07e4419fd210b5d0babd1d0a5249a29`. Both origins fetched successfully. Original clean checkouts remain on `codex/order-review-confirmation` at workspace `8d59e0e` / application `ecb8765`; preserve them and the separate source-price/intake worktree.
+
+Actual paired task branches: `codex/confirmed-order-submission`, in isolated sibling `WASEL-submission-workspace/` and its independent `WASEL/` worktree. Workspace base is refreshed shared main `f3830a946a97502c8bd64124c5a3b4f94ae66862`; application base is completed reviewer `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`. Fetched application main remains `03fb2e61510b744e8efb06b73d97ce790b79d8c0`; intake remains separate. Starting from shared workspace main avoids publishing unrelated unmerged review packs. This continues the reservation, not a competing one.
+
+Intended work: inspect existing reviewer/checker, creation, journal/attempt, SQLite and simulator contracts; settle the first-attempt/lookup and accepted-result-persistence policy before product edits; build the agreed smallest application-owned submission coordinator, durable exclusive dispatch ownership, frozen exact request/translated parameters, honest outcomes, synthetic demo and integration tests. Scope shared storage changes explicitly; update affected product README, living documents, dashboard and handoff. Verify, commit and publish scoped paired task branches without a merge or PR.
+
+Constraints: preserve intake ownership/modules, in-flight request immutability, geography pause, T001/T007 and eventual reconciliation requirement. No live company/channel/model/Google calls, evaluation spending, replacement merchant conversations, messaging another chat, amendments/persistent instruction queue, automatic creation retries, company guarantees, deployment or unrelated changes. Failure-contract and lookup questions are pending owner answers; no product edits or implementation verification yet.
+
 ## Standing instruction — 2026-10-28
 
 The owner requested: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Record and commit intentions for substantive work, including scratch experiments and planning-only tasks. Preserve the difference between an intention, completed work, verified work and published work. `AGENTS.md` and `team_workflow.md` carry the standing rule.
