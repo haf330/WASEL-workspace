@@ -1,8 +1,8 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
-## Semantic reflection proposal under discussion — 2026-10-28
+## Semantic reviewer boundary accepted; execution choices open — 2026-10-28
 
-The owner proposes a separate final model review of all fields against the full conversation, tools and evidence, after questioning rigid code-language checks. This is unaccepted design discussion; existing code guards remain, and no reflection call, source-check policy, prompt change or paid inference was added. Recommended role is read-only findings before the final summary, with authority/timing/disagreement/failure/repair/model/budget/evaluation choices still to settle. See the current proposal in core_order_intake_discussion.md. Known price/negation readiness findings, broader acceptance gaps, T001 and geographic pause remain open. Application stays `446180d`; dashboard scope/count is unchanged.
+The owner accepted a required read-only semantic review before the final summary, using the full conversation, candidate order, trusted context and tool evidence. The reviewer reports findings; the existing intake agent corrects from clear evidence or asks the merchant. Existing code guards remain. This supersedes the earlier unaccepted status of this boundary, not the remaining repair/failure/freshness/model/budget/evaluation choices. See core_order_intake_discussion.md and semantic_review_instructions_draft.md. No reflection call or runtime prompt change is implemented. Known price/negation findings, broader acceptance gaps, T001 and geographic pause remain open. Application stays `446180d`; dashboard remains 27/59.
 
 ## Bounded independent review: two open readiness findings — 2026-10-28
 
