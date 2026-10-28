@@ -9,6 +9,13 @@ scratch copies remain local historical working copies. Product code is unchanged
 
 ## Integration review and boundary harness — 2026-10-28
 
+[Focused source-price regression pack](SOURCE_PRICE_ACCEPTANCE.md) makes the next
+owner fix checkable using unchanged `c06`/`c07` texts and JSON proposal mutations.
+`review_source_price.py --application-src <exported-src>` reports 7/10 core cases
+passing at `446180d`, three variants of the existing price gap, and a separate
+proposed numeric-token boundary case. It intentionally exits 1 at that baseline;
+these counts are contract observations, not an extraction accuracy estimate.
+
 [Independent reconciliation matrix](INTAKE_RECONCILIATION_REVIEW.md) reviews owner
 workspace `dcfd205` and refreshed application `446180d`. Both original findings
 remain open; the separate strict-float decoder fix is verified. The companion

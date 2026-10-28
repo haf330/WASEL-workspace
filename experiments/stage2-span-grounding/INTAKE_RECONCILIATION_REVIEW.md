@@ -120,6 +120,11 @@ workspace review status needs updating. Dashboard inventory remains this branch'
 
 ## Smallest next implementation action
 
+The next independent increment supplies a [focused executable price pack](SOURCE_PRICE_ACCEPTANCE.md)
+for this action: two positive controls, three failing source/scale variants, five
+working evidence/parser guards and a separately proposed token-boundary hold.
+No newer application SHA or product fix is included in that review increment.
+
 Keep the existing owner. Add one bounded source-price normalization check for
 supported numeric tokens: derive/preserve `18.4500`, reject/hold `999` citing that
 token and hold unsupported forms. Add those regressions beside the strict-float

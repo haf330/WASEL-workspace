@@ -6,6 +6,8 @@
 
 ## Workspace integration plan and offline adapter — 2026-10-28
 
+New focused review artifacts: `experiments/stage2-span-grounding/review_source_price.py` and `SOURCE_PRICE_ACCEPTANCE.md`. They use unchanged existing reference messages and the explicitly exported application source, with network/DNS forbidden. Generated `source-price-446180d.json` and archive verification stay ignored under scratch. The production layout, application checkout, original experiment/reference code and dashboard inventory are unchanged.
+
 `experiments/stage2-span-grounding/INTEGRATION_PLAN.md` now records the branch comparison, extraction/validation/clarification boundaries, canonical blocking conditions and exact proposed application paths. `stage2_integration_boundary.py` and `test_stage2_integration_boundary.py` add a full-snapshot offline adapter to existing main-compatible `wasel_core` contracts; the existing standalone test runner now includes all three test files. No application import of workspace code is proposed.
 
 Verified: 547 experiment tests and Ruff lint/format; the 181 new boundary tests also pass against source exported from application main `03fb2e6` into ignored `scratch/stage2-span-grounding/application-main/`. The export, test logs/reports and caches remain ignored; no application checkout files changed. Reference replay and unsafe-output controls establish contract/evaluator behavior only. The adapter is not the proposed delta reducer or an extractor.
