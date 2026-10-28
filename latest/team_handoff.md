@@ -1,5 +1,12 @@
 # Team handoff
 
+## Semantic reviewer implementation reservation — 2026-10-28
+
+Owner “all agreed” accepts the recorded full-context read-only reviewer instructions and runtime boundaries. Extend the existing single-order intake reservation 891d4e5 to this increment, with the same intake chat as sole owner. Paired branches: application codex/single-order-intake at 446180dc81181e2f1e464d9a3319ceb3925b3561; workspace codex/single-order-intake-discussion at e424b68 (intention/acceptance). Shared workspace base f3830a9. Scope: intake semantic audit contracts/runtime prompt/coordinator, bounded configurable model host, tests/docs. One repair/re-review, one shared technical backup, internal outage continuation, every-later-reply audit, six calls/US$0.36 headroom within unchanged US$2. Preserve code guards, transient invented inputs and no-op revisions. Real model tests required; broader owner-authored language acceptance remains open.
+
+Separate confirmed-order submission reservation f3830a9 remains owned by the former plan/review chat. Do not edit creation/recovery, merge its branch or imply submission policy from merchant confirmation. Geographic development/evaluation remains paused, T001 unresolved. No live company/channel integration or incomplete-input persistence. This reservation is coordination, not implemented behavior or verified accuracy.
+
+
 ## Independent confirmed-order submission reserved — 2026-10-28
 
 Owner directed this chat to stop reviewing and identify work it can reserve/build. Reserve the separate [confirmed-order submission increment](confirmed_order_submission_increment.md) to the former plan/review chat. Intake reservation `891d4e5` explicitly excludes creation/recovery and remains unchanged. This is a new implementation ownership scope, not another intake review pack or a takeover. Previous review work is complete for its recorded checkpoints; unresolved findings stay with the intake owner.
