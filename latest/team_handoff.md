@@ -2,6 +2,8 @@
 
 ## Single-order intake discussion — 2026-10-28
 
+Latest revision: owner explicitly chose "no separate tool" for intent. This supersedes conditional acceptance of record_intake_intent. Model interpretation of intent accompanies proposed order changes; code controls state. Exact combined contract/instructions remain unsettled; do not add a dedicated intent tool/classifier call. Existing evidence, correction and readiness decisions remain. Ledger records source and remaining gaps. Documentation only; no product edits, tests or paid calls.
+
 Readiness follow-up: owner accepted a read-only readiness tool and automatic readiness feedback after every accepted data change, with explicit requests still available. Ready means ready for checking; no external checks, state edits, confirmation or creation are performed by readiness. Ledger records scope and semantic limits. Next discussion: intent recording and handoff to checking. No product edits/tests/paid calls; application remains 6f2d275. These are accepted design boundaries, not a completed implementation contract.
 
 Follow-up accepted answers: every extracted value/correction needs a supporting message reference; a clear correction can replace the earlier value without another question, while ambiguous changes require clarification. Exact tool contracts and agent instructions remain under owner-led discussion; no product implementation or paid calls authorized by these answers. Next: readiness-tool boundaries. Updated intake ledger records the distinction. Freshly fetched workspace main b91d9d0 contains the separate workspace PR integration record; this branch has not merged it. Application remains unchanged.
