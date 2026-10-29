@@ -1,5 +1,9 @@
 # Team handoff
 
+## Address conversation repair reserved — 2026-10-29
+
+Same intake owner reserves repair of saved merchant questions and repeated candidate confirmation, authorized by “let’s work on a fix”. Bases app 4ea5a8d / workspace 1e8b5e2; pre-work intention 527e096. Keep cumulative codex/single-order-intake and codex/single-order-intake-discussion branches. Separate source observations from address assertions; classify current place questions/inability using the existing evidenced proposal; present evidence-derived location information without accepting that place as the delivery destination; ask an alternative useful locating clue after inability. Preserve code-owned actual-change acknowledgements, completion/check/approval/routing policy, old sessions and original model/provider/usage/context/six-start/retry limits. Real bounded reasoning/evidence checks are required; no transcript/private data publication, new dataset/campaign/budget, company/channel/submission/retention/deployment or separate-owner takeover. Publish paired verified increments and close this narrow reservation. Separate reconciliation and paused full campaign remain unchanged.
+
 ## Address collection reservation closed — 2026-10-29
 
 Reservation 4d90a65 is closed after paired publication and remote-ref verification: application `4ea5a8d42665e7af46f9b7b487068dac61638fce` on codex/single-order-intake; workspace implementation `afc949b00d4a90643ef77d04d098a5eae499fe20` on codex/single-order-intake-discussion. Exact application CI run 40952215822 passed. This is coordination only; application/shared-main integration and deployment remain separate. Same intake owner; separate reconciliation and paused geographic campaign remain untouched.
