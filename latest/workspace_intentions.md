@@ -516,3 +516,18 @@ Owner asks whether concurrent workspace commits conflict and why application com
 ### Synchronization audit checkpoint
 
 Intention 9a18734 preceded substantive history comparison. Verified intended remotes/fetched heads, clean original checkouts and published application commits dated October 28. Read latest separate submission handoff. Recorded actual pending workspace/main/task integration and prospective document/README conflicts using merge-tree without modifying refs/working files. No source-code textual conflict in intake/submission is not combined test evidence. Reviewed existing plan/status distinction; dashboard totals/README/product behavior unchanged by audit, so no implementation/status claim or regeneration added. Publish focused workspace audit; application stays 31ac53f, no paid calls/evaluations/messages/merges.
+
+
+## Verified main integration publication — 2026-10-30
+
+Pre-work reservation/intention `94afefd` preceded the merges and code changes.
+Application main `01c419a7f42ed819b13d7b15438b2324ead2f63f` is published and exact-ref verified;
+workspace main preserves both completed tips and all shared reservations. The new
+optional handoff/formatter/report adds 117 production lines, removes 6 (111 net).
+All 1,364 offline tests (27 new), Ruff, eleven README examples and source/export
+browser verification pass. Sequential main development is recorded in AGENTS.md and
+team_workflow.md. Scope, original branch tips, merge decisions and limits are in
+intake_submission_integration.md. Publish this workspace checkpoint before retiring
+only the named integrated pointers; cleanup is pending exact published ancestry.
+No new branch/worktree, paid/service/model/channel calls, core refactor, schema/table,
+queue/router/amendment workflow, real-data enablement, PR or deployment.

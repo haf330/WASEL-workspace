@@ -1,5 +1,34 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Current integrated intake-to-outcome scope — 2026-10-30
+
+Owner authorized unifying completed intake and reconciliation on `main` in both
+repositories and replacing per-prompt branching with sequential main development.
+Application merge `9574f05` includes exact completed tips `bac8ab9` and `8291b2b`;
+workspace merges preserve `fb256f4` and `6dfdf08` plus shared reservation history.
+The dated branch-specific checkpoints below are historical evidence, not current
+instructions to keep these completed streams apart.
+
+The connection uses existing `SingleOrderConversation`, its complete readiness and
+confirmation gate, `OrderReviewer` on `SQLiteOrderReviews`, and `OrderSubmitter` on
+`SQLiteSubmissions` sharing one synthetic schema-v5 database. An optional submitter
+automatically advances confirmation; intake closes once submission begins. A pure
+English/Arabic `submission_reply` and existing-conversation `report` send actual
+submission or explicit reconciliation outcomes through `MessagingPort`. Official
+numbers, rejection reasons, unknown/failure, authoritative noncreation, unconfirmed
+saving and found-case conflicts remain distinct. No tables/schema, services/ports,
+background polling, menu/later-instruction/amendment workflows or core refactor.
+
+Offline integration verifies actual SQLite and simulated company execution with
+scripted interpretation; it does not establish new live LLM/company/WhatsApp evidence.
+T001/T007, real-data disablement, paused geography and existing budgets remain.
+The preview host remains review-only unless configured with a submitter. Report
+attempt deduplication is in-process only; durable channel receipts/restart handling
+remain the host responsibility. See `intake_submission_integration.md` for final
+verification and publication references. The dashboard preserves broad live/menu
+items as incomplete and tracks this synthetic connection separately.
+
+
 Verified application `bac8ab9caf97141914c14005454b9b73dfc91d74` on cumulative `codex/confirmed-order-reconciliation`: 1,141 tests (64 new), Ruff lint/format, eleven README examples, offline packages/built-wheel demo and dashboard structural checks pass. Shared main remains separate; no new remote CI or live-company guarantee is claimed.
 
 ## Explicit saved-found application — 2026-10-30

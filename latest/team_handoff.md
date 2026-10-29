@@ -1,5 +1,42 @@
 # Team handoff
 
+## Current main integration and intake outcome — 2026-10-30
+
+Application **`01c419a7f42ed819b13d7b15438b2324ead2f63f`** is committed, pushed to `origin/main`
+and exact-ref verified. It includes completed reconciliation `bac8ab9`, intake
+`8291b2b` and their review base, plus the small optional automatic-confirmation
+handoff and bilingual merchant reply. Workspace main merges `b5c21d6` / `077d45c`
+include `fb256f4` / `6dfdf08` and shared reservation history. This current section
+supersedes dated unmerged/separate-branch claims below; retain those as history.
+
+Verification: **1,364 offline tests, including 27 new connection cases**, Ruff
+lint/format and eleven README examples pass. Windows verification uses UTF-8 for
+existing Arabic files. Schema stays v5; no new table/service/port/dependency or
+refactor. New connection production diff is **117 added / 6 removed / 111 net**,
+excluding merged pre-existing features/tests/docs/generated files. The regenerated
+dashboard shows **30/62**; exact embedding, syntax/graph and offline browser counts,
+selection and responsive layouts pass at 360/736/1024 widths.
+
+`SingleOrderConversation` uses its complete readiness/confirmation gate and the
+existing reviewer/submission SQLite adapters on the same database, then delegates
+once and reports the real outcome. Acceptance/found preserves the official number,
+rejection reasons and failed/unknown/noncreation remain distinct, and local save/case
+conflict warnings remain explicit. Reply failure never repeats creation. Intake
+closes at submission start; omitted submitter preserves the preview's review-only
+behavior. Report-attempt deduplication is in-process, with durable channel receipt/
+restart handling still host-owned. No new live model/company/WhatsApp evidence,
+spending, real-data permission, menu/queue/amendments, broader recovery or deployment.
+T001/T007, paused geography and existing budgets remain unchanged.
+
+Owner-approved future sequential work targets main directly; AGENTS.md and
+team_workflow.md persist the revised policy. This integration reservation is the only
+current scope here; older product-ownership tables below are historical checkpoints.
+Unrelated/paused work is preserved. Publishing this workspace checkpoint precedes
+retirement of only the two named completed branches per repository, with exact
+ancestry verification and clean worktree detachment. Retirement is still pending.
+See [scope, merge decisions and evidence](intake_submission_integration.md).
+
+
 ## Saved found application reservation closed — 2026-10-30
 
 Reservation `3b0c18aeecfaf38ed743569f9a82419a65522869` is closed after paired task publication and exact remote-ref verification: application **`bac8ab9caf97141914c14005454b9b73dfc91d74`**, workspace **`fb256f499bb67a7ba15aec3598bb01e1afb8e2e9`**, both on existing `codex/confirmed-order-reconciliation`. This commit is coordination only; no task/application-main integration, PR or deployment. All separate intake/grounding additions, checkouts, geography pause and budgets remain intact.
@@ -542,7 +579,7 @@ All 100 decisions are accepted. The owner refreshed the GitHub CLI credential an
 
 This workspace checkpoint closes the reservation and pairs its documents/dashboard with that exact application SHA. Publish it normally and verify both actual remote refs/statuses; read its actual workspace commit ID from Git. Accepted Stage 0 is a synthetic local foundation. T001, real retention and external company contracts remain open. Stages 1–4 execution and live LLM/integration verification remain future work.
 
-## Active product increments
+## Historical product increment ownership (pre-consolidation)
 
 ### Owner pause — geography, 2026-10-28
 

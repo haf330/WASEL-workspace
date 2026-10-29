@@ -1,5 +1,21 @@
 # Core order intake discussion — 2026-10-23
 
+## Intake-to-submission connection accepted — 2026-10-30
+
+Owner approved execution of the consolidation prompt with the eight review revisions.
+This supersedes the earlier intake-only exclusion of an optional submission handoff
+and the requirement to keep completed intake/reconciliation on separate task branches.
+Reuse the full conversation confirmation/readiness gate and a shared existing SQLite
+review/submission database. Keep incomplete inputs/transcripts transient and real-data
+storage disabled. Submit automatically after trusted confirmation with no second
+merchant command. Close intake when submission starts; later instructions/amendments
+remain deferred. Use one pure en/ar outcome formatter plus minimal existing-conversation
+wiring, without new services/ports/tables/schema versions. Distinguish company evidence
+from local persistence/application and messaging acknowledgment. Never infer creation
+retry authority or real channel/model/company acceptance from offline verification.
+Per-instance reporting attempts are not a durable outbox or restart delivery guarantee.
+
+
 ## Bounded reconciliation implementation — 2026-10-29
 
 Accepted eligibility/ownership answers below were recorded before product edits in `9dc5afe`. Application `a6457100d38283cba47571f1814a358ac36608b0` now implements the [bounded contract](confirmed_order_reconciliation_increment.md): saved-unknown-only eligibility; one durable claim with concurrent-state reads; separate established lookup context and exact prepared request; one lookup with full binding/chronology validation; found case application with explicit provenance while preserving original creation evidence; authoritative noncreation separate from rejected/failed and retry authority. Failed/uncertain saving preserves valid observed official numbers; case conflicts retain evidence without overwriting another revision.

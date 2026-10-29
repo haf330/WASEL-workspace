@@ -9,11 +9,22 @@ Accepted by the workspace owner on 2026-10-26: share planning/instructions in a 
 - Keep independent Git histories and remotes. There is no submodule, subtree or copy of application files in the workspace repository, and no workspace planning/instruction files in the application repository.
 - Use ordinary local checkouts. Shared Git history is the synchronization mechanism. Do not maintain another editable `transfer/`, ZIP export or cloud-synced copy as an additional source of truth. This existing checkout remains inside iCloud; that is not the teammate-sharing mechanism and it retains the previously documented environment caveat.
 
-## Branch lifetime — owner direction, 2026-10-29
+## Branch lifetime — owner direction, 2026-10-30
 
-Reuse one cumulative task branch per active owner/workstream for sequential increments. Use focused commits for each bounded increment; a new increment alone is not a reason for a new branch/worktree. Create a separate branch only when parallel ownership or isolation actually needs it, and keep normal reservations/scope decisions. Retire superseded branch labels after verifying inclusion or preserving exact tips with published archive tags. Preserve teammate-owned and paused branches. Branch cleanup does not silently integrate divergent product work into main.
+Sequential work targets `main` directly in both repositories, with focused verified
+commits. A new prompt or increment is not a reason for a new branch/worktree. Use
+at most one cumulative integration branch when explicitly needed; integrate each
+verified increment into `main` promptly. Separate branches for parallel ownership
+require explicit owner authorization. This supersedes the 2026-10-29 default of
+keeping intake and reconciliation as separate continuation branches.
 
-Current continuation branch for completed review/submission/reconciliation work is `codex/confirmed-order-reconciliation`; its implementation includes the earlier application increments. Keep independent intake and paused geography separate. Earlier branch names in historical handoffs now resolve through `archive/2026-10-29/<old-branch>` tags. See `latest/branch_cleanup_2026-10-29.md` for exact tips and recovery. This replaces the practice of leaving a new branch behind for every sequential task, not the ownership/decision gates.
+For this consolidation, merge the completed application tips `bac8ab9` and `8291b2b`
+and workspace tips `fb256f4` and `6dfdf08`, preserving histories and both sets of
+documentation. Retire only their named task pointers after exact ancestry checks
+against published `main`. Detach clean old worktrees before removing their branch
+labels; preserve their files and unrelated/paused geography/source-price pointers.
+Never force-push or delete unique/unintegrated work. Existing archive tags remain
+historical recovery points; instructions are workflow policy, not GitHub enforcement.
 
 ## Start a session
 
@@ -21,7 +32,7 @@ Current continuation branch for completed review/submission/reconciliation work 
 2. Fetch both configured origins. On a clean shared `main` with its expected upstream, use `git pull --ff-only` and `git -C WASEL pull --ff-only`. If either checkout is dirty, diverged, on a task branch or has no upstream, inspect the situation before integration; do not blindly pull/rebase/stash. Fetch failure means synchronization is unverified: offline reading/discussion may continue with an explicit stale-state warning, but do not claim a fresh baseline or begin potentially conflicting shared implementation.
 3. Read the three living documents, product README, relevant decision notes, and affected code/tests. State the application and workspace commit IDs being used. A teammate's new push does not update an agent's previous understanding; pull at a safe boundary and reread changed decisions/files before continuing dependent work.
 4. Before a new product increment, check the active-task table in `team_handoff.md`. Record the owner, scope, branches and base application/workspace commits, then commit and push that reservation to workspace `main`. Start shared implementation only once the reservation is published. If the reservation push is rejected, fetch/reconcile and check for competing work before proceeding. A reservation coordinates intent; it is not a filesystem or distributed lock.
-5. Keep one owner per overlapping contract/module or shared design decision at a time. Parallel independent increments use separate task branches in the relevant repositories and record them in the table. Preserve an existing suitable user branch. Agree how concurrent branches will be integrated before marking their combined behavior complete; do not merge another owner's unfinished work.
+5. Keep one owner per overlapping contract/module or shared design decision at a time. Explicitly owner-authorized parallel increments may use separate task branches in the relevant repositories and must record them in the table. Sequential increments use main. Preserve an existing suitable user branch. Agree how concurrent branches will be integrated before marking their combined behavior complete; do not merge another owner's unfinished work.
 
 Repository creation, this initial documentation baseline and ordinary read-only/design discussion do not require a product task reservation. Recording the starting SHAs before the reservation avoids trying to put a commit's own hash inside itself.
 

@@ -1,5 +1,18 @@
 # WASEL shared workspace
 
+## Current unified main — 2026-10-30
+
+Both completed intake and reconciliation histories are integrated locally on main;
+application `01c419a` is published with the optional confirmed-intake submission
+connection and bilingual merchant outcome replies. The local playground remains
+review-only unless its composition supplies a submitter. Sequential work now targets
+main directly; see AGENTS.md and team_workflow.md. Verification: 1,364 offline tests,
+Ruff and eleven README examples pass; dashboard 30/62 is regenerated and checked.
+[Current handoff](latest/team_handoff.md) and [integration record](latest/intake_submission_integration.md)
+identify repository pairing, publication/retirement status and limits. Older dated
+checkpoint and branch statements below remain historical evidence.
+
+
 ## Local intake conversation playground
 
 Use [the local playground](experiments/intake-playground/README.md) to type invented merchant messages through the actual model/tool intake loop, automatic supplied checking and full-summary review, inspect state/issues and approve naturally or export conversations for review. Run from this workspace with the application's existing development environment:
