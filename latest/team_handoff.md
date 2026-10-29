@@ -1,5 +1,10 @@
 # Team handoff
 
+## Bounded reconciliation policy settled; implementation starting — 2026-10-29
+
+Owner explicitly accepts one durable reconciliation claim per submission, concurrent callers reading existing state, and temporary blocking of interrupted/denied/inconclusive investigations. Safe recovery remains required through a separate future protocol; this is not a permanent restriction. Saved-unknown-only eligibility was already accepted. These answers supersede pending-policy text below. Continue existing published reservation `9a44cf5`, isolated paired `codex/confirmed-order-reconciliation` branches from application `2b5b182` / workspace design `ce70578`. No ownership expansion or intake/geography edit. Record implementation/check evidence at closure; no new behavior is claimed by this acceptance checkpoint.
+
+
 ## Bounded confirmed-order reconciliation reserved; execution policy pending — 2026-10-29
 
 **Current design checkpoint:** main reservation `9a44cf58d5b4a9f21992f77b2885098cbe66e753` is published/remote-verified; task intention `b88c056` precedes design. Source inspection and fresh verification confirm the inherited application checkpoint: **1,010 tests pass**, including all 53 submission cases; focused submission/lookup/simulator run passes 161 tests. Python 3.12.10 / Pydantic 2.14.1 / pytest 9.1.1. Two sandbox runs were stopped after stalling in Windows asyncio loopback initialization; loopback-enabled reruns with external connections/DNS blocked pass. All product files remain unchanged. Workspace task branch publishes the inspected proposal, living-document/decision updates and regenerated dashboard; source/export structural checks at 360/736/1024 pass, 27/59. No visual browser QA or new remote CI claim.

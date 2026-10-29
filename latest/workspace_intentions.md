@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Implement accepted bounded reconciliation — 2026-10-29
+
+Continue published reservation `9a44cf58d5b4a9f21992f77b2885098cbe66e753`, paired branches `codex/confirmed-order-reconciliation`, isolated workspace/application worktrees. Starting workspace `ce70578e7108d0a54c58cfff4ef770bba68bca08`, application `2b5b182cc5e1a1a87e67841e33115112f022546c`; both clean and both origins refreshed. Main/intake refs unchanged from the inspected checkpoint. Owner has now accepted both execution choices: only durable unknown creation results; one durable reconciliation claim without replay. Interrupted/denied/inconclusive investigations stay blocked temporarily, with separate safe recovery still required later.
+
+Implement new reconciliation domain/store/coordinator, explicit SQLite schema migration, synthetic loopback demo and meaningful integration tests. Preserve exact creation/context/history, validate new context and exact lookup chronology/binding, persist found/noncreation/failure evidence with case provenance, retain observed official numbers on write failures and case conflicts. Verify all affected behavior, README examples, lint/format, offline packages; update product docs, living docs, dashboard, decisions and handoff; publish paired scoped task branches and verify exact refs. Preserve all exclusions and ownership recorded in the scope; no product edit precedes this intention/acceptance commit.
+
+
 ## Bounded confirmed-order reconciliation — intention, 2026-10-29
 
 **Design checkpoint, implementation pending:** reservation published and remote-verified on workspace main as `9a44cf58d5b4a9f21992f77b2885098cbe66e753`; task intention `b88c056` precedes substantive design. Read [the inspected contract, accepted eligibility and pending lookup-ownership question](confirmed_order_reconciliation_increment.md). Inherited baseline verified: 161 focused tests and all 1,010 application tests pass on Python 3.12.10, using actual synthetic services/SQLite and external-network-blocked loopback verification. Dashboard source/export and inventory/graph/selection checks pass at 360/736/1024 widths, remaining 27/59. No new visual browser QA. No product code or new reconciliation tests exist; product README/guide were reviewed and left unchanged. Proposed scope and pending policy are reflected in the living documents/decision ledger. This is a published planning checkpoint, not a completed reconciliation increment.

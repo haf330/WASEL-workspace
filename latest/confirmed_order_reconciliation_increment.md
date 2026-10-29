@@ -1,5 +1,10 @@
 # Bounded confirmed-order reconciliation
 
+## Accepted execution policy — owner answer, 2026-10-29
+
+The owner answered yes to one durable reconciliation claim per submission, with concurrent callers reading its existing state. Interrupted, denied and inconclusive investigations remain blocked **temporarily in this slice**. Safe recovery through a separate protocol remains required future work; this restriction is not a permanent product limitation. Together with accepted saved-unknown-only eligibility, this settles the execution policy before product edits. Implement the inspected bounded contract below without another approval step. No creation retry or dispatch reopening is authorized. Earlier pending-policy paragraphs describe the preceding planning checkpoint, now superseded by these explicit answers.
+
+
 ## Reservation and decision gate — 2026-10-29
 
 The new reconciliation owner reserves one application-owned lookup for an eligible uncertain/interrupted submission. Paired task branches: `codex/confirmed-order-reconciliation`; application base `2b5b182cc5e1a1a87e67841e33115112f022546c`, workspace base `774b5fa4c6bda18f1eb3c5ee7b666ce37ce392eb`. Shared-main reservation base `f62189841fa341391e9fa8be59838fe8b5a80da2`. Existing checkouts, intake ownership and reservations remain intact. Completed submission is separately published, not assumed integrated.

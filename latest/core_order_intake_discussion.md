@@ -1,5 +1,10 @@
 # Core order intake discussion — 2026-10-23
 
+## Bounded reconciliation execution accepted — 2026-10-29
+
+Owner explicitly accepts one durable reconciliation claim per submission; concurrent callers read existing state. Interrupted, denied and inconclusive investigations remain blocked for this increment. The owner emphasizes this is a temporary safety restriction: a separately agreed safe-recovery protocol is required later. Together with the accepted saved-unknown-only eligibility, the [inspected execution contract](confirmed_order_reconciliation_increment.md) is ready for implementation. No timeout/liveness assertion, takeover, automatic repeated lookup, creation retry or T007 guarantee is inferred. Earlier pending notes are superseded by these answers.
+
+
 ## Bounded reconciliation — eligibility accepted, ownership pending, 2026-10-29
 
 The new owner inspected the completed submission implementation and proposed [one bounded reconciliation operation](confirmed_order_reconciliation_increment.md). The owner answered “Yes — saved unknown only (recommended)” on 2026-10-29: this slice is restricted to durably saved unknown creation results, leaving all unfinished claims blocked. The second question remains pending: one durable lookup claim per submission without replay after interruption/restart or failure. No acceptance of that ownership policy is recorded. These scope proposals preserve eventual interrupted recovery and existing lookup authority/finality semantics; they do not supersede that requirement or establish company guarantees. Proposed found application preserves the original creation report/history with lookup provenance; authoritative noncreation remains separate from rejected/failed and grants no retry authority. No product edit has occurred.
