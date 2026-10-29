@@ -1,5 +1,11 @@
 # Team handoff
 
+## Supplied Talabetak route workbook analysis — 2026-10-29
+
+Intention `703024a` preceded substantive analysis. Both intended origins fetched; application remains `31ac53f5bf5d4b8834d0831021422acd1c654bea`, workspace remains on `codex/single-order-intake-discussion`. [Findings](talabetak_route_data_analysis.md) verify all seven sheets, 2,773 exact area labels/2,925 mapping rows, 61 routes/seven warehouse categories, internally consistent joins/counts, eight ordinary split areas, 144 bulky overlays, 248 flagged labels and historical source-total reconciliation. Source hash is recorded; private workbook/lock file remain untracked and unchanged. Draft status, incomplete map evidence, old Notes wording and missing authority/API/service/allocation details prevent treating it as active routing policy. T006 now records the supplied evidence and focused follow-ups.
+
+Reviewed/linked all three living documents; application README and dashboard remain accurate for unchanged behavior and scope, so no product edit or dashboard regeneration is needed (27/59). No model/provider call, paid evaluation, raw-data export, company-data import, product implementation, teammate message, main merge or deployment. Geographic pause and existing owners remain unchanged. Publish reviewed workspace records only; main integration remains outstanding under the sync audit. These checks validate workbook structure/arithmetic, not resolver accuracy or live company policy.
+
 ## Publication versus integration audit — 2026-10-29
 
 See [repository synchronization audit](repository_sync_audit.md). Both original checkouts clean; completed intake application 31ac53f and separate submission 2b5b182 are published on task branches, while application main remains 03fb2e6. Workspace main reservations were read but not merged into this discussion branch. Prospective merges reveal shared workspace document conflicts and application README conflict between intake/submission. There is no active merge or evidence of lost published intake commits; full main integration and combined verification remain outstanding. Latest submission workspace handoff 774b5fa confirms implementation, superseding older pending-implementation descriptions in historical notes. No branch merged or product/geographic work performed by the audit.

@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Supplied route reference analysis — 2026-10-29
+
+`latest/talabetak_route_data_analysis.md` records structural findings and proposed uses of the owner-supplied route workbook. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T006 records the remaining authority, identifiers, service and allocation questions. Geographic implementation/evaluation remains paused.
+
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 
 Owner agrees to move toward Stage 3 while recording and resolving the remaining Stage 2 gaps later. This is a sequencing decision, not Stage 2 completion or production acceptance. Current single-order local workflow remains implemented with hardening/acceptance pending. Defer the generic-landmark clarification/reviewer fix, broader owner-authored incomplete/conflict/correction/language tests, eventual real geographic composition after the pause, T001 incomplete-input retention and later model evaluation (latency, cost, accuracy and other relevant metrics). Minor duplicate summary/approval wording and portable optional-field deletion remain recorded gaps. Broader Stage 2 work, including batch intake and company submission/recovery, is not completed by the single-order slice.

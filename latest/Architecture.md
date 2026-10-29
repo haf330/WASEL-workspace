@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Supplied route reference evidence — 2026-10-29
+
+The owner supplied a Talabetak route workbook. [Read-only analysis](talabetak_route_data_analysis.md) finds 2,773 distinct area labels across 2,925 mapping rows, 61 routes and seven warehouse categories. The workbook describes itself as a draft; approval, API identifiers, service eligibility, split-route allocation and complete coverage remain unverified under T006/T002. It can inform company vocabulary, mapping candidates and later reviewed tests. It is not loaded into WASEL, and no routing policy or contract change is accepted. Geographic implementation/evaluation remains paused; existing capability and dashboard status are unchanged.
+
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 
 Owner agrees to move toward Stage 3 while recording and resolving the remaining Stage 2 gaps later. This is a sequencing decision, not Stage 2 completion or production acceptance. Current single-order local workflow remains implemented with hardening/acceptance pending. Defer the generic-landmark clarification/reviewer fix, broader owner-authored incomplete/conflict/correction/language tests, eventual real geographic composition after the pause, T001 incomplete-input retention and later model evaluation (latency, cost, accuracy and other relevant metrics). Minor duplicate summary/approval wording and portable optional-field deletion remain recorded gaps. Broader Stage 2 work, including batch intake and company submission/recovery, is not completed by the single-order slice.

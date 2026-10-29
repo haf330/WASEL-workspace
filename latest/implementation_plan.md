@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Supplied route reference evidence — 2026-10-29
+
+The owner supplied a Talabetak draft route workbook. [Analysis](talabetak_route_data_analysis.md) verifies 2,773 exact area labels, 2,925 assignment rows, 61 routes and seven warehouse categories, including shared-route and bulky-service cases and explicit map-quality warnings. This partially supplies reference material for T006; authority, active version, API identifiers, coverage, service applicability and final allocation remain open. No import, product change, geographic evaluation or contract revision is included. Existing scope/status/dashboard 27/59 and geographic pause remain unchanged.
+
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 
 Owner agrees to move toward Stage 3 while recording and resolving the remaining Stage 2 gaps later. This is a sequencing decision, not Stage 2 completion or production acceptance. Current single-order local workflow remains implemented with hardening/acceptance pending. Defer the generic-landmark clarification/reviewer fix, broader owner-authored incomplete/conflict/correction/language tests, eventual real geographic composition after the pause, T001 incomplete-input retention and later model evaluation (latency, cost, accuracy and other relevant metrics). Minor duplicate summary/approval wording and portable optional-field deletion remain recorded gaps. Broader Stage 2 work, including batch intake and company submission/recovery, is not completed by the single-order slice.
