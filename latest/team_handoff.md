@@ -1,5 +1,9 @@
 # Team handoff
 
+## All-flow Luna migration reserved — 2026-10-29
+
+Same intake owner reserves replacement of active Gemini intake/reply/audit/geographic configuration with GPT-6 Luna/Azure. Owner explicitly authorizes this migration; intention d69e6db on codex/single-order-intake-discussion precedes product work, app base e998beb. Add supported endpoint token/reasoning configuration, preserve historical screening inputs, original ledgers, routing rules, company simulation and old sessions. Controlled and bounded real-model verification plus paired docs/dashboard are required. No full campaign, new allowance, submission/channel/retention or main product integration. Preserve separate reconciliation ownership and paused geographic benchmark.
+
 ## Branch labels consolidated — 2026-10-29
 
 Owner requested quick cleanup of accumulated branches. Remote branches reduced from nine to four in each repository: main, cumulative `codex/confirmed-order-reconciliation`, independent intake and paused geography. Old UTF-8/checking/review/submission labels retired after remote-verified archive tags; obsolete workspace architecture-review label also retired locally. All retired tips, unique workspace review notes and checkout files are preserved. No code/main integration or teammate/paused-branch change. [Exact archive/recovery record](branch_cleanup_2026-10-29.md). Reuse the current cumulative branch for this owner's sequential increments; do not create a branch for every task by default. Scope/reservation gates remain.
