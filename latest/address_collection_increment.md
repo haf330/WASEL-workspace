@@ -25,3 +25,12 @@ Actual provider output repeated identical JSON action objects. A minimal harness
 Original address/source-excerpt selection still depends on the intake model. Substring evidence does not prove semantic truth, detect all omissions or resolve correction/negation generally. Existing 48 KB long-context failure, T001 retention, production reference authority and broad acceptance remain open. The full geographic campaign stays paused; this increment is bounded collection wiring.
 
 Final sampled ledger checkpoint (shared activity, not exclusive task attribution): intake US$0.847565625 reserved / US$1.152434375 remains, 144 calls and six unknown-cost holds; geography US$6.24544263 reserved / US$3.75455737 remains. No reset/top-up. Private input/reference/ledger/diagnostics remain excluded. Fresh preview http://127.0.0.1:8774/ preserves the older processes/sessions. Dashboard remains 27/59 with incomplete acceptance white. Browser visual QA is not claimed; HTTP/script/source checks are structural.
+
+## Publication
+
+Application 4ea5a8d and matching workspace implementation afc949b are pushed to
+the established cumulative intake branches; both remote refs were verified.
+Exact application [CI run 40952215822](https://github.com/haf330/WASEL/actions/runs/40952215822)
+passed. Shared workspace main closure 0385d7c contains coordination only. Product
+main integration/deployment remain separate. The original workbook and Excel
+lock file remain untracked user inputs; application working tree is clean.
