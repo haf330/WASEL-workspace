@@ -56,6 +56,20 @@ def main():
         assert not state["last_error"], state["last_error"]
         if turn:
             assert state["model_calls_this_turn"] <= 6
+        if not state["review"]["checks"]:
+            print(
+                json.dumps(
+                    {
+                        "probe": label,
+                        "status": state["status"],
+                        "issues": state["issues"],
+                        "semantic": state["semantic_review"],
+                    },
+                    ensure_ascii=False,
+                ),
+                flush=True,
+            )
+            raise AssertionError("Live review did not retain current checks")
         result = state["review"]["checks"]["geo_resolution"]
         print(
             json.dumps(
@@ -146,11 +160,12 @@ def main():
             "weight_kg": None,
         },
     )
-    before_geo = runtime.ledger.reserved_usd
     state = app.turn(missing, "proceed")
     assert not state["last_error"], state["last_error"]
     assert "weight_kg" in state["missing"] and state["check_request"] is None
-    assert runtime.ledger.reserved_usd == before_geo
+    # The original shared ledger may change through another preview/probe.
+    # Assert this session made no geographic evaluation instead.
+    assert getattr(missing, "geographic_diagnostics", None) is None
     # Print only the returned question for human review; never save a transcript.
     print(
         json.dumps({"probe": "required_weight", "reply": missing.transcript[-1]["text"]}),

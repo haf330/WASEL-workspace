@@ -28,8 +28,8 @@ from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySetti
 from workflow import conversation
 
 HERE = Path(__file__).resolve().parent
-MODEL = "google/gemini-3.7-flash"
-PROVIDER = "google-vertex/global"
+MODEL = "openai/gpt-6-luna"
+PROVIDER = "azure"
 BACKUP_MODEL = "openai/gpt-6-luna"
 BACKUP_PROVIDER = "azure"
 REVIEW_PROMPT = (ROOT / "WASEL/src/wasel_core/intake/semantic_instructions.md").read_text(

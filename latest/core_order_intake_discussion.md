@@ -1,5 +1,9 @@
 # Core order intake discussion — 2026-10-23
 
+## Model selection revision — 2026-10-29
+
+Owner explicitly requests Luna instead of Gemini across current flows, superseding the Gemini primary/geographic selection and earlier intake-only experiment. Active endpoint is GPT-6 Luna/Azure for intake/reply/audit and geography. Original budgets, guards, company/reference rules and limited test scope remain. Requested-field answers retain completion using no_change; current-message intent evidence is still required for actual intent changes. The runtime instruction now states that rule explicitly after a real Luna violation. See current handoff for actual verification and remaining context/quality limits.
+
 This records agreed intended behavior and the resulting Stage 0 contracts. CanonicalOrderDraft, GeoResolution, and OrderCaseFile (with OrderConfirmation, OrderSubmission, and SubmissionStatus) are implemented. The user explicitly authorized the revised case contract after this review. Account-context, company-validation, company-creation, company-lookup and geographic-operation input/interface and complete-case storage contracts are also implemented. Small complete-order checking and structured single-order review/confirmation workflows are implemented below; other workflows and live integrations remain incomplete. Company capabilities remain unverified under questions_for_talabetak.md.
 
 ## Geographic/intake implementation evidence — 2026-10-29

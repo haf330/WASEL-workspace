@@ -1,5 +1,9 @@
 # Local single-order conversation host
 
+## Active all-Luna preview — 2026-10-29
+
+Run `--live --routing-settings WASEL/examples/routing-intake.toml --port 8773`. Defaults now select GPT-6 Luna/Azure for intake, natural replies and semantic review; routing settings select the same model/provider for geographic reasoning. Existing bounded backup remains on Luna/Azure; Gemini is not an active fallback. Google geographic evidence remains available separately. Historical comparisons and older running previews below retain their earlier configurations. Original ledgers, six-start limit, 48 KB context guard and company simulation are unchanged. Live migration evidence and limitations are in the latest team handoff. Missing-weight completion passed within five starts; a longer correction replay hit the retained 48 KB context guard. Use the final preview at http://127.0.0.1:8773/.
+
 ## Luna intake preview — 2026-10-29
 
 Use port 8771 with `--live --model openai/gpt-6-luna --provider azure --routing-settings WASEL/examples/routing-intake.toml`. The proposal phase explicitly uses reasoning effort none for Luna function calling. Existing default model, geographic model and fallback policy are unchanged. The exact owner-message replay correctly asks for a valid phone and more destination detail; this is one live example, not general accuracy acceptance. Twelve host tests and 51 fixture assertions pass. Original budgets and older preview sessions are preserved.

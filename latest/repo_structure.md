@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Current all-Luna deployment — 2026-10-29
+
+Intake, natural replies, semantic audit/backup and configured geographic reasoning now use GPT-6 Luna/Azure. New geographic endpoint settings select max_completion_tokens and reasoning none; original ledgers/routing rules remain. Historical Gemini settings and old running previews are preserved, not active defaults. Final preview: http://127.0.0.1:8773/. Application b54a368; scoped reservation 46818f1 / intention d69e6db.
+
+1051 app tests, 12 host tests, 51 assertions, lint/format, eleven README examples and builds pass. Real normal/heavy geography, semantic review and missing-weight continuation exercised; the latter succeeds within five starts after explicit continuation instruction clarification. Long correction context still can hit the existing 48 KB guard. This is bounded wiring evidence, not broad language/geographic acceptance. Full evidence/cost checkpoints and failed-probe limits are in the current team handoff. Dashboard remains 27/59. Company checks remain simulated; no main integration/deployment.
+
 ## Bounded Luna intake preview — 2026-10-29
 
 Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
