@@ -1,5 +1,13 @@
 # Team handoff
 
+## Failed preview inspection — 2026-10-29
+
+Owner-supplied invented-data export inspected locally; no external replay or product change. Application remains 4ea5a8d. First intake proposal succeeds, followed by code-owned reply. Its early address assessment runs two model attempts: first HTTP attempt reaches the configured 30-second bound, records temporary_transport_failure and retries; the second ends temporarily_unavailable. Total assessment time is 34.27 seconds. No Google lookup or evidence HTTP request starts. Assessment ran and failed before evidence; final routing was never eligible.
+
+Both later merchant messages produce the host's generic connection/unusable-data error before a proposal is applied. Only one applied proposal appears in the trace; corrected phone and new locality are absent from saved details/observations. Pending interpretation gates older readiness; no complete-order request, checks, summary, confirmation or creation occurs. The generic host exception merges HTTP transport errors and JSON decoding errors, so the export cannot establish the exact cause of those later failures or whether the remote provider executed/billed them. Eight unknown-cost holds remain; this inspection makes no usage change. Do not infer a particular Azure outage or poor geographic reasoning from this trace.
+
+Export-only assertions verify these observations. No red-capable live reproduction/provider root-cause diagnosis or fix is claimed; paid replay is unnecessary to explain this captured incident. Debugging workflow stops at the evidence boundary. Next proposed work is content-free operator failure classification (timeout/connection/malformed response), preserving merchant details and existing retry/limit policy. New intake retries, fallback/model changes and broader availability behavior remain unapproved. Existing living-document/product README/dashboard capability statements remain accurate; no scope/status/inventory change or regeneration is needed. Raw export, contacts and address text remain uncommitted. Existing previews are preserved.
+
 ## Address collection improvements complete — 2026-10-29
 
 Application `4ea5a8d42665e7af46f9b7b487068dac61638fce` on `codex/single-order-intake` pairs with this workspace checkpoint on `codex/single-order-intake-discussion`. Pre-work intention fea30bd and shared-main reservation 4d90a65 preceded edits from app b54a368 / workspace ea9d7b9. Same owner implements all four approved collection improvements; separate reconciliation and paused full geographic campaign remain independent. Product main is not integrated or deployed.
