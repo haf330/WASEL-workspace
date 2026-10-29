@@ -1,5 +1,11 @@
 # Team handoff
 
+## Required weight for every order — 2026-10-29
+
+Intention `331d992` precedes this documentation correction. Owner says "no, always ask for the weight": obtain valid positive total order weight for every order, including outside Beirut; ask when missing/invalid, reuse valid supplied weight and hold intake readiness until supplied. This supersedes the prior missing-weight policy gap and Beirut-only recommendation. Record it as accepted future WASEL intake policy, not implemented runtime behavior or direct company API evidence. The provisional >10 kg bulky / positive <=10 kg normal test assumption remains, as do the bounded Achrafiye assignments and one-route outside-Beirut rule.
+
+Updated intake ledger/spec, T002/T006, route analysis and all three living documents. Current optional weight schema, application `31ac53f5bf5d4b8834d0831021422acd1c654bea`, geographic model inputs and pause remain unchanged. README/dashboard reviewed against unchanged product behavior and tracked scope/status; dashboard stays 27/59 without regeneration. No code/workbook edit, model/provider call, product test or main integration. Publish reviewed records on the existing discussion branch. Remaining source workbook/lock file are untracked user inputs; corrected full mappings, company Beirut scope, IDs and actual bulky rules remain external gaps.
+
 ## Routing clarification and test assumptions — 2026-10-29
 
 Intention `76710d6` preceded record updates from workspace `c665f1a` / application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Owner reports Talabetak's rule: at most one normal and one bulky route per Beirut area; one route per outside-Beirut area. Use normal BM01/BEY-WH3 and bulky BC12/BEY-WH2 only for the bounded Achrafiye example. Supersede earlier workload/multiple-normal-route proposals for the working design, preserving historical workbook findings. Merchant-supplied weight feeds company eligibility. Owner authorizes assuming total-order weight and choosing a changeable number for tests: use >10 kg bulky and positive <=10 kg normal, exactly 10 kg normal. Those are test assumptions, not actual Talabetak thresholds or implemented configuration.

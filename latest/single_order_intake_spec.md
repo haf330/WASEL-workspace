@@ -2,6 +2,10 @@
 
 Status: narrow transient application integration implemented on `codex/single-order-intake` at `31ac53f` including semantic review; local invented-data host exercises actual model calls and supplied checking/review. Broad language accuracy, live integration and T001 remain incomplete. The dated decisions/revisions in core_order_intake_discussion.md are authoritative. Earlier dated pre-implementation checkpoints below are historical.
 
+## Required weight — accepted future behavior, 2026-10-29
+
+Owner correction: "no, always ask for the weight". Every order must provide valid positive total order weight, including destinations outside Beirut. Ask when weight is missing or invalid; reuse already supplied valid weight. Missing/invalid weight holds intake readiness for checking, full summary and confirmation. This is a WASEL intake requirement, separate from nonblocking geographic uncertainty. It supersedes treating weight as optional during intake. The current reusable `weight_kg` schema remains optional and this intake guard is not implemented. Preserve the provisional configurable test rule: total order >10 kg bulky, positive <=10 kg normal, exactly 10 kg normal. The actual company rule remains unverified. No runtime or geographic work is included in this record.
+
 ## Scope and evidence
 
 Prepare one order from text across messages, using supplied trusted account context. Invented data only, incomplete state in memory only. The owner supplies synthetic message texts; do not generate replacement conversations. T001 and real processing/retention permission remain unanswered. Initial intake live-LLM testing ceiling is US$2, independent of the paused geography campaign; verify prices, bounded costs and separate accounting before paid calls. The experimental endpoint and bounded execution defaults are recorded in experiments/intake-playground/README.md. Production selection/settings and broad real-LLM acceptance criteria remain unsettled.
