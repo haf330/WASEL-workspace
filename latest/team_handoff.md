@@ -1,5 +1,11 @@
 # Team handoff
 
+## Geographic/intake implementation readiness — 2026-10-29
+
+Intention `1b572e1` precedes assessment from workspace `00a780b` / application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Settled curation/weight/test-threshold rules are retained. Asked three material questions: test Beirut scope from the legacy group; >10 kg handling for 27 normal-only Beirut-group areas (recommend preserve area/unresolved unsupported routing); and Talabetak external-processing approval (otherwise recommend invented maps for initial real-model wiring). Answers remain pending; recommendations are not accepted decisions. See the current integration assessment/T006.
+
+Both ignored credential key names are present without exposing values; no provider access/capability is established. Read-only geographic ledger: US$5.35321983 reserved / US$4.64678017 remaining under unchanged US$10. Current intake lacks the later geographic live settings/template and prompt/provider changes; branch/configuration reconciliation and published-main reservation are agent-owned technical prerequisites before product edits, not user approval questions. Both origins fetched; no app change, test, model/provider call, reset/new allowance, branch merge or benchmark restart. Reviewed living documents/README/dashboard; no accepted scope/status/count change or regeneration (27/59). Publish this focused workspace readiness record; app and source/curated data remain unchanged.
+
 ## Curated routing reference completed locally — 2026-10-29
 
 Intention `e2ec53e` precedes preparation from workspace `4083ad5` / application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Owner chooses an independent working copy: remove explicit warned areas, choose lowest-numbered ordinary route per retained conflict and drop unrelated columns while preserving separate bulky service. This supersedes the prior Achrafiye-only/pending local-selection scope. Verified 2,525 areas / 2,661 assignments (2,525 normal, 136 bulky), after 248 warned areas / 257 rows and seven alternative ordinary rows are removed. Beirut Central District is excluded by its warning. Source remains unchanged; source hash/row lineage and override/exclusion audit are retained locally.
