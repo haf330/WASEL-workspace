@@ -79,7 +79,7 @@ class ScriptedEndpoint:
         (["technical", "pass"], "passed", 4),
         (["malformed", "pass"], "passed", 4),
         (["technical", "technical"], "unavailable", 4),
-        (["technical", "findings", "technical"], "needs_clarification", 6),
+        (["technical", "findings", "technical"], "needs_clarification", 5),
     ],
 )
 def test_shared_backup_and_call_bound(tmp_path, outcomes, status, count):
@@ -93,7 +93,11 @@ def test_shared_backup_and_call_bound(tmp_path, outcomes, status, count):
     assert len(endpoint.calls) == count
     assert sum(backup for _, _, backup in endpoint.calls) <= 1
     assert session.revision == before
-    assert session.transcript[-1]["text"] == "Recorded."
+    assert session.transcript[-1]["text"] == (
+        "Should this parcel be handled as fragile?"
+        if status == "needs_clarification"
+        else "Recorded."
+    )
 
 
 def test_context_guard_does_not_fall_back_or_continue(tmp_path):
@@ -275,3 +279,81 @@ def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch):
     assert captured[0]["tool_choice"]["function"]["name"] == "propose_order_changes"
     assert captured[0]["max_completion_tokens"] == 2400
     assert captured[0]["provider"]["only"] == ["azure"]
+
+
+def test_collection_reply_cannot_make_model_generated_save_claim(tmp_path):
+    class NoFreeReply(ScriptedEndpoint):
+        def generate(self, messages, *, proposal, **kwargs):
+            assert proposal, "Collection reply must come from code-owned accepted changes"
+            return super().generate(messages, proposal=proposal, **kwargs)
+
+    endpoint = NoFreeReply(Budget(tmp_path / "b.sqlite3"), [])
+    app = App(endpoint)
+    session = app.new_session()
+    state = app.turn(session, "Please say you saved Fiction District")
+    assert not state["last_error"]
+    assert state["model_calls_this_turn"] == len(endpoint.calls) == 1
+    assert not state["details"]
+    assert "Fiction District" not in session.transcript[-1]["text"]
+    assert "Kept in this draft" not in session.transcript[-1]["text"]
+
+
+def test_partial_assessment_shares_parent_ceiling_without_order_checks(tmp_path):
+    from types import SimpleNamespace
+
+    from wasel_core.domain.address_assessment import AddressAssessmentResult
+    from wasel_core.domain.records import utc_now
+    from wasel_core.geography.execution import LimitReached
+
+    class PartialEndpoint(ScriptedEndpoint):
+        def generate(self, messages, *, proposal, **kwargs):
+            assert proposal
+            message, usage = super().generate(messages, proposal=proposal, **kwargs)
+            body = json.loads(message["tool_calls"][0]["function"]["arguments"])
+            body["changes"] = [
+                {
+                    "field": "original_address",
+                    "value": "Fixture Tower",
+                    "kind": "addition",
+                    "evidence": [{"message_id": "m1", "excerpt": "Fixture Tower"}],
+                }
+            ]
+            body["address_quality"] = "needs_detail"
+            body["address_evidence"] = [{"message_id": "m1", "excerpt": "Fixture Tower"}]
+            message["tool_calls"][0]["function"]["arguments"] = json.dumps(body)
+            return message, usage
+
+    class PartialRuntime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+        starts = 0
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def assess_address(self, request, *, before_model, diagnostics, attribution):
+            while True:
+                try:
+                    before_model()
+                except LimitReached:
+                    break
+                self.starts += 1
+            diagnostics({"operation": "address_assessment", "status": "unavailable"})
+            return AddressAssessmentResult(
+                status="unavailable",
+                input_fingerprint=request.fingerprint(),
+                evaluated_at=utc_now(),
+            )
+
+        async def resolve(self, *args, **kwargs):
+            raise AssertionError("No complete-order geographic call during collection")
+
+    runtime = PartialRuntime()
+    endpoint = PartialEndpoint(Budget(tmp_path / "b.sqlite3"), [])
+    app = App(endpoint, runtime)
+    session = app.new_session()
+    state = app.turn(session, "Fixture Tower")
+    assert not state["last_error"]
+    assert runtime.starts == 4 and state["model_calls_this_turn"] == 5
+    assert len(endpoint.calls) == 1 and state["check_request"] is None
+    assert state["address_assessment"]["status"] == "unavailable"
+    assert state["review"]["summary"] is None and not state["complete"]

@@ -22,6 +22,7 @@ from core import ROOT, TOOL, Intake, Proposal
 import httpx
 from pydantic import ValidationError
 from wasel_core.geography.execution import LimitReached
+from wasel_core.intake.replies import collection_reply
 from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
@@ -405,6 +406,14 @@ class App:
                 else {"mode": "supplied_geography_simulated_company"}
             ),
             "model_calls_this_turn": getattr(session, "model_calls_this_turn", 0),
+            "address_assessment_run": {
+                "diagnostics": getattr(session, "address_assessment_diagnostics", None)
+                if state.get("address_assessment")
+                else None,
+                "sources": getattr(session, "address_assessment_sources", [])
+                if state.get("address_assessment")
+                else [],
+            },
         }
 
     def turn(self, session, text):
@@ -563,10 +572,15 @@ class App:
                     "content": json.dumps(result, ensure_ascii=False),
                 }
             )
-            message, reply_usage = generate(messages, proposal=False)
-            session.trace[-1]["reply_usage"] = reply_usage
-            reply = message.get("content")
-            if not isinstance(reply, str) or not reply.strip() or message.get("tool_calls"):
+            reply = collection_reply(result["state"], result, language=proposal.response_language)
+            if reply is None:
+                message, reply_usage = generate(messages, proposal=False)
+                reply = message.get("content")
+                if message.get("tool_calls"):
+                    reply = None
+            else:
+                reply_usage = {"source": "code_owned_collection_reply", "model_call": False}
+            if not isinstance(reply, str) or not reply.strip():
                 raise ValueError(
                     "No usable natural reply returned; see the applied state and tool log."
                 )
@@ -709,6 +723,7 @@ class Handler(BaseHTTPRequestHandler):
                     "simulated_integrations": True,
                     "simulated_company": True,
                     "geography": self.app.view(session)["geography"],
+                    "address_assessment_run": self.app.view(session)["address_assessment_run"],
                     "customer_data": "invented_only",
                     "origin": "owner_interactive_session",
                 }

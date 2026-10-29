@@ -1,5 +1,13 @@
 # Core order intake discussion — 2026-10-23
 
+## Accepted revision: address assessment during collection — 2026-10-29
+
+Owner said “ok implement” after accepting all four improvements: retain every source-evidenced clarification (including uncertainty), derive save acknowledgements from accepted state changes, investigate named places during collection through a separate bounded address-only operation, and ask naturally whether anything remains before explicit completion. This revises the previous collection-only adequacy bottleneck and deferral of this narrow landmark fix. It does not authorize early routing, automatic completion, summary approval or company creation. Original address, full-order gates, explicit-no-more-detail fallback and existing routing/weight rules remain.
+
+The immutable partial request carries original/clarified address, map, trusted country and chronological source observations, including grounded question options when answering a place question. Sufficient/needs_detail/ambiguous/unavailable results bind the whole request. Evidence failure does not label an address invalid. Current sufficient results can satisfy address adequacy; unavailable leaves an existing intake judgment intact and can retry on a later turn. Source observations and acknowledgements still depend on the model identifying relevant source excerpts; broader semantic extraction accuracy is unresolved.
+
+Implemented/verified boundaries and actual failures are in address_collection_increment.md. The user explicitly approved replaying the attached synthetic conversation through Luna and Google after automatic review requested that narrower permission. No real-customer retention or new usage allowance is inferred.
+
 ## Model selection revision — 2026-10-29
 
 Owner explicitly requests Luna instead of Gemini across current flows, superseding the Gemini primary/geographic selection and earlier intake-only experiment. Active endpoint is GPT-6 Luna/Azure for intake/reply/audit and geography. Original budgets, guards, company/reference rules and limited test scope remain. Requested-field answers retain completion using no_change; current-message intent evidence is still required for actual intent changes. The runtime instruction now states that rule explicitly after a real Luna violation. See current handoff for actual verification and remaining context/quality limits.

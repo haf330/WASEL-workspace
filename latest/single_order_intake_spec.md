@@ -1,6 +1,14 @@
 # Single-order intake working specification — 2026-10-28
 
-Status: configured local intake, semantic review and actual geographic composition are implemented on `codex/single-order-intake` at `e998beb`. The invented-customer host uses simulated company checks. Broad language/geographic acceptance, real company/channel integration and T001 remain incomplete. Dated decisions in core_order_intake_discussion.md are authoritative; earlier checkpoints below are historical.
+## Implemented collection revision — 2026-10-29
+
+The four owner-approved collection improvements are implemented on the cumulative intake branches: retain source-evidenced address clarification and uncertainty; acknowledge only actual stored changes; assess partial addresses with bounded model/Google evidence before complete-order readiness; ask naturally for explicit completion. This supersedes deferral of the narrow landmark/collection fix, not broader intake/geographic acceptance. Original address and chronological source observations remain. Partial assessment has no fabricated complete order, weight/service/routing decision, company validation or confirmation authority. Complete-order checking/summary still requires all required details and explicit completion. Route policy, original ledgers/limits and simulated company checks remain unchanged.
+
+New modules: `domain/address_assessment.py`, `ports/address_assessment.py`, `geography/address_assessor.py`, `intake/replies.py`. The coordinator binds assessment to current address/map/country/observations, rejects stale results and supplies it to semantic review. The runtime composes existing provider/ledger infrastructure. The workspace host injects this port and displays assessment separately from complete-order routing; code owns collection/update save wording, while pure-review model replies remain. See [implementation evidence and limitations](address_collection_increment.md).
+
+Verification: 1078 app tests, 14 host tests, 51 existing fixture assertions, Ruff, eleven README examples and source/wheel builds pass. Bounded actual Luna/Google replay retains the later locality, asks grounded questions before completion and produces no premature summary/checks. Failed attempts and variable candidate quality remain explicitly recorded; no broad accuracy claim. Fresh preview 8774 preserves 8773 and other prior sessions. Dashboard stays 27/59; broad acceptance, T001, company/channel/submission/deployment remain incomplete.
+
+Status: configured local intake, semantic review, collection-time address assessment and actual geographic composition are implemented on `codex/single-order-intake` at `4ea5a8d`. The invented-customer host uses simulated company checks. Broad language/geographic acceptance, real company/channel integration and T001 remain incomplete. Dated decisions in core_order_intake_discussion.md are authoritative; earlier checkpoints below are historical.
 
 ## Current local geographic/intake integration — 2026-10-29
 

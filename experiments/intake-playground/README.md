@@ -1,5 +1,27 @@
 # Local single-order conversation host
 
+## Current address-collection preview — 2026-10-29
+
+Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8774`.
+This fresh process preserves older conversations. Partial address assessment now
+runs independently of order completion, using Luna/Google and the original
+geographic ledger. The inspector shows it separately from final route resolution.
+Code constructs collection/update acknowledgements from actual saved changes and
+asks targeted place or natural completion questions. Pure review replies retain
+the existing model path. Full checks/summary still require explicit completion.
+
+Original address and source-evidenced uncertain clarification observations remain;
+structured evidence is reduced to address fields. Model excerpt selection and
+candidate reasoning can still fail. 1078 app tests, 14 host tests, 51 fixture
+assertions and the bounded real replay establish wiring, not broad accuracy.
+See `latest/address_collection_increment.md` for observed failures and limits.
+
+The paid `live_address_probe.py --live --export PATH` replays only the attached
+owner-declared synthetic export, requires actual early evidence lookup and saves
+no transcript. `--expect-address-fragment TEXT --expect-partial` adds assertions.
+It uses the original ledgers and requires permission for external processing of
+the supplied payload. Never publish the export or use real customer details.
+
 ## Active all-Luna preview — 2026-10-29
 
 Run `--live --routing-settings WASEL/examples/routing-intake.toml --port 8773`. Defaults now select GPT-6 Luna/Azure for intake, natural replies and semantic review; routing settings select the same model/provider for geographic reasoning. Existing bounded backup remains on Luna/Azure; Gemini is not an active fallback. Google geographic evidence remains available separately. Historical comparisons and older running previews below retain their earlier configurations. Original ledgers, six-start limit, 48 KB context guard and company simulation are unchanged. Live migration evidence and limitations are in the latest team handoff. Missing-weight completion passed within five starts; a longer correction replay hit the retained 48 KB context guard. Use the final preview at http://127.0.0.1:8773/.
