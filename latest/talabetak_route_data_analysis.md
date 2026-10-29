@@ -1,6 +1,8 @@
 # Supplied Talabetak route data analysis
 
-Reviewed 2026-10-29. This is read-only company-data analysis, not an accepted routing policy or product increment. Geographic implementation/evaluation remains paused.
+Current test integration (2026-10-29): the independent curated reference is now loaded by configured intake and the actual resolver. Owner accepts legacy Beirut test scope and sole routes at all weights, and reports company-reference external-processing approval confirmed. Required weight and the provisional >10 kg dual-service rule are implemented for local invented-customer testing. Earlier runtime/permission gaps below describe their dated checkpoints. Production policy/API authority and broad acceptance remain open; see `geographic_intake_integration.md`.
+
+Initial review 2026-10-29 was read-only company-data analysis, not production routing authority. Subsequent local test preparation and integration are recorded above; the full geographic campaign remains paused.
 
 ## Independent working copy — prepared 2026-10-29
 

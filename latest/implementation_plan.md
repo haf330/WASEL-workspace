@@ -1,6 +1,14 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## Independent routing test reference prepared — 2026-10-29
+## Current local geographic/intake integration — 2026-10-29
+
+The bounded integration is implemented on the intake task branches after intention `90a0d61` and published-main reservation `f621898`. Clean merge `831d3ea` reconciles completed geographic code. Configured intake requires positive total weight; actual geographic composition uses the independent partial reference, sole assignments for every weight and a configurable >10 kg bulky split for dual assignments. Owner accepts legacy Beirut test scope and reports external-processing approval confirmed. Company validation remains simulated.
+
+Checks pass: 1,050 full app tests, 11 host tests, 51 assertions, Ruff, eleven README examples, source/wheel builds and isolated wheel verification. Preserved live dev-01 resolves normal BM12/WH3 and heavy BC13/WH2; dev-19 heavy resolves BC12/WH2. Missing-weight question and the subsequent full automatic intake/audit/geography/reply turn pass within four starts. Four geographic model calls, no Google evidence calls; no broad benchmark/Stage 1 acceptance claim. Intake has US$1.360101300 and geography US$4.58053267 reservation headroom under original ceilings.
+
+These current results supersede earlier unimplemented/pending-answer descriptions for this bounded scope. [Evidence, costs and limitations](geographic_intake_integration.md) distinguish actual model wiring from broad language/geographic acceptance, verified production mappings, T001 and live company/channel integration, which remain incomplete. Dashboard remains 27/59. Task-branch publication is separate from main integration/deployment.
+
+## Historical reference preparation checkpoint — 2026-10-29
 
 Owner replaces the Achrafiye-only proposal with a curated working dataset: remove explicit warned areas, choose the lowest-numbered ordinary route in retained conflicts, preserve bulky service and remove unrelated columns. Verified local copy retains 2,525 areas / 2,661 assignments after excluding 248 flagged areas / 257 rows and seven conflicting alternatives. JSON working data, audit and one XLSX export are ignored local artifacts; sanitized reusable tooling is in `experiments/routing-reference/`. Seven display columns retain area/context, service, warehouse code/name and route ID/name. Source is unchanged. Four sanitized tests, full saved-cell/source-choice verification, source hash, table/filter/frozen panes, visual workbook QA, Ruff and JS syntax checks pass. This completes test-data preparation only: no product loader, weight guard, resolver integration, LLM/provider call or live acceptance. Dashboard data evidence is updated with the item still white and totals 27/59; export is regenerated with exact source embedding, matching totals and valid script syntax. These are structural checks; no new browser QA is claimed.
 

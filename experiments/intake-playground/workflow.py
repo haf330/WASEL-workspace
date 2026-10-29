@@ -1,4 +1,4 @@
-"""Explicitly invented local services for the application conversation coordinator."""
+"""Local conversation wiring: configured geography and simulated company/messaging."""
 
 from uuid import UUID
 
@@ -53,12 +53,42 @@ class SuppliedCompany:
         )
 
 
+class LiveGeography:
+    def __init__(self, session, runtime):
+        self.session = session
+        self.runtime = runtime
+
+    async def resolve_geography(self, request):
+        self.session.geographic_attribution = {"sources": []}
+        self.session.geographic_diagnostics = None
+
+        def before_model():
+            guard = getattr(self.session, "geographic_model_guard", None)
+            if guard is not None:
+                guard()
+
+        def diagnostics(value):
+            self.session.geographic_diagnostics = value
+
+        def attribution(value):
+            self.session.geographic_attribution = value
+
+        return await self.runtime.resolve(
+            request, before_model=before_model, diagnostics=diagnostics, attribution=attribution
+        )
+
+
 def conversation(session):
     if not hasattr(session, "flow"):
         session.company = SuppliedCompany()
         session.flow = SingleOrderConversation(
             session,
-            OrderChecker(SuppliedGeography(session), session.company),
+            OrderChecker(
+                LiveGeography(session, session.routing_runtime)
+                if getattr(session, "routing_runtime", None) is not None
+                else SuppliedGeography(session),
+                session.company,
+            ),
             OrderReviewer(TransientOrderReviews(), RecordingMessagingAdapter()),
             MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
             UUID(session.id),

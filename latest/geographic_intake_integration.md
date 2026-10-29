@@ -1,5 +1,37 @@
 # Geographic resolver and current intake connection — assessment, 2026-10-29
 
+## Verified bounded integration and remaining gaps — 2026-10-29
+
+The accepted answers are in `core_order_intake_discussion.md`: legacy Beirut test scope, owner-reported company-reference external-processing approval, sole assignment at all weights and dual-service >10 kg rule. They supersede the pending choices in the dated assessment below. Intention `90a0d61` / main reservation `f621898` preceded implementation; completed geographic code merged cleanly at `831d3ea`. The independent reference and original workbook remain unchanged and private.
+
+Implemented product files are `wasel_core/intake/state.py`, runtime instructions, `wasel_runtime/routing_reference.py`, `intake_geography.py`, the HTTP parent-limit hook and `examples/routing-intake.toml`. Shared workspace host/probes remain in `experiments/intake-playground/`. Required weight is configured in that host; the generic draft field remains optional. Local reference retrieval exposes only eligible assignments with source-row references and content/policy version binding. Bilingual normalization, optional written articles and bounded spelling similarity improve recall but do not establish geographic truth. Exact local name hits can exclude other alternatives; landmark-only/map-only and unseen transliterations can miss the correct area. Empty/partial candidates remain explicit; full-catalogue model context is not used.
+
+Offline checks include the unchanged original workbook hash and local Achrafiye BM01/WH3 versus BC12/WH2 service policy. Suite evidence: 1,050 app tests; 11 host tests including shared six-start retry/reply bounds and stale-source hiding; 51 preserved fixture assertions; lint/format, eleven README examples, source/wheel build and installed-wheel imports/prompt/local-loader verification. Config/provider failures remain explicit. Synthetic tests validate contracts and policy, not actual reasoning.
+
+Live checks use preserved `examples/geography/development.json` dev-01/dev-19 address texts, existing invented structured order fields, controlled total weights and the owner's existing `perfect`/`proceed` wording. No replacement merchant conversation set or transcript file was authored. Initial intake balance was already US$0.539006450 reserved, reflecting earlier owner activity; use actual ledger reads rather than the older US$0.477428450 checkpoint.
+
+| Probe | Observed result |
+| --- | --- |
+| dev-01 at 10 kg, then actual intake/audit/reply | Resolved BM12 / BEY-WH3; semantic audit passed; three intake starts after structured setup |
+| Same address, structured correction to 11 kg | New request/summary and resolved BC13 / BEY-WH2; subsequent semantic audit passed |
+| dev-19 at 11 kg | Resolved BC12 / BEY-WH2; this area has two assignments, not a sole route |
+| Missing weight, otherwise complete structured fixture | Actual reply asks for total kilograms; no geographic request while weight missing |
+| Structured weight answer after that question | Actual automatic proposal/audit/geography/summary/reply path passed within four model starts; BM12 / BEY-WH3 |
+
+Two initial probe assertions were wrong and corrected without changing product behavior: checking for absent confirmation after a later valid approval, and expecting dev-19 to be a sole-route area. The live outputs were correct. Those runs stopped at the bad assertions; only remaining checks were then run. Sole-route all-weight behavior is verified offline, not claimed as a separate live sole-route probe.
+
+There were twelve new intake model calls, US$0.100892250 reported, and four geographic model calls, US$0.016626750 reported. Geographic allowance conservatively reserves upper bounds: +US$0.06624750, now US$5.41946733 reserved / US$4.58053267 remaining. Intake now US$0.639898700 reserved, US$0.399898700 reported, US$1.360101300 remaining; 76 total calls, four unchanged unknown-cost holds. No ledger reset, new allowance, Google evidence request or final30/full campaign occurred. Geographic calls took 5.47–7.85 seconds in this sample; no latency guarantee follows.
+
+Before calls, exact Gemini 3.7 Flash / google-vertex/global endpoint metadata, required structured-output/tool capabilities, ZDR eligibility and US$0.75/3.75 per-million prices were rechecked. Google official pricing retained the US$0.017 conservative request bound; unused model candidates were not freshly verified. Sources: [OpenRouter endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints), [ZDR](https://openrouter.ai/docs/guides/features/zdr), [Google pricing](https://developers.google.com/maps/billing-and-pricing/pricing). No model/provider swap.
+
+Fresh preview 8770 preserves older owner sessions. Safe current result/diagnostics and returned Google attribution links are available in the inspector; no Google source display was exercised by these zero-evidence live calls. Browser review confirms the empty routing-enabled page and geographic-mode text; broader visual/accessibility QA is not claimed. Full coverage/production IDs, verified aliases/boundaries, actual bulky rules, broad language/geographic acceptance, T001 and live company/channel integration remain incomplete. Publication is paired task branches, not product-main integration or deployment.
+
+## Publication checkpoint
+
+Application `e998bebd426938e5955ddbbfcd51615de73dfe24` is committed locally with merge `831d3ea`. This workspace commit records the matching host/evidence. Transient GitHub DNS failures interrupted fetches, then app publication succeeded through established Git transport. Connected GitHub tools cannot access these private repositories. Refresh/inspect remote refs, publish this matching workspace checkpoint and close main reservation f621898 after verifying the pair. The shared record must distinguish task-branch publication from product-main integration/deployment.
+
+## Historical assessment before implementation
+
 ## Implementation readiness questions — 2026-10-29
 
 Owner asks whether to start implementation and what remains blocking. Intention `1b572e1` precedes this readiness check, from workspace `00a780b` / application `31ac53f`. The curated test-data scope, all-order required weight, provisional total-order >10 kg rule, minimum normal-route overrides and nonblocking geographic uncertainty are already settled. Do not ask those again.

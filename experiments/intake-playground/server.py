@@ -21,8 +21,10 @@ from core import ROOT, TOOL, Intake, Proposal
 
 import httpx
 from pydantic import ValidationError
+from wasel_core.geography.execution import LimitReached
 from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
-
+from wasel_runtime.geography.settings import load_credentials_file
+from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
 from workflow import conversation
 
 HERE = Path(__file__).resolve().parent
@@ -330,14 +332,35 @@ class Endpoint:
 
 
 class App:
-    def __init__(self, endpoint):
+    def __init__(self, endpoint, routing_runtime=None):
         self.endpoint = endpoint
+        self.routing_runtime = routing_runtime
         self.sessions = {}
         self.lock = threading.Lock()
         self.csrf = secrets.token_urlsafe(24)
 
+    def new_session(self):
+        session = Intake(
+            geography_context=(
+                self.routing_runtime.reference.snapshot_for if self.routing_runtime else None
+            )
+        )
+        session.routing_runtime = self.routing_runtime
+        self.sessions[session.id] = session
+        return session
+
     def view(self, session):
-        return conversation(session).snapshot() | {
+        flow = conversation(session)
+        state = flow.snapshot()
+        review = flow.review()
+        current_geography = bool(
+            state["status"] == "ready_for_checking"
+            and session.check_request
+            and review
+            and review.checks
+            and review.checks.matches_request(session.check_request)
+        )
+        return state | {
             "budget": self.endpoint.budget.view(),
             "model": self.endpoint.model,
             "provider": self.endpoint.provider,
@@ -359,6 +382,26 @@ class App:
             "review_prompt": REVIEW_PROMPT,
             "review_prompt_version": "semantic-review-v1",
             "simulated_integrations": True,
+            "simulated_company": True,
+            "geography": (
+                self.routing_runtime.view()
+                | {
+                    "result_current": current_geography,
+                    "sources": (
+                        getattr(session, "geographic_attribution", {}).get("sources", [])
+                        if current_geography
+                        else []
+                    ),
+                    "diagnostics": (
+                        getattr(session, "geographic_diagnostics", None)
+                        if current_geography
+                        else None
+                    ),
+                }
+                if self.routing_runtime
+                else {"mode": "supplied_geography_simulated_company"}
+            ),
+            "model_calls_this_turn": getattr(session, "model_calls_this_turn", 0),
         }
 
     def turn(self, session, text):
@@ -388,9 +431,19 @@ class App:
             if calls_used >= 6:
                 raise ValueError("Six-call turn limit reached; no extra call made.")
             calls_used += 1
+            session.model_calls_this_turn = calls_used
             return self.endpoint.generate(
                 messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout
             )
+
+        def geographic_model_guard():
+            nonlocal calls_used
+            # Preserve the existing six-model-HTTP-start limit for the complete
+            # merchant turn, reserving its final slot for the natural reply.
+            if calls_used >= 5:
+                raise LimitReached("conversation_model_call_limit")
+            calls_used += 1
+            session.model_calls_this_turn = calls_used
 
         async def audit(request):
             nonlocal backup_used
@@ -470,6 +523,8 @@ class App:
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ]
         applied = False
+        session.model_calls_this_turn = 0
+        session.geographic_model_guard = geographic_model_guard
         try:
             message, usage = generate(messages, proposal=True, timeout=MAX_CALL_SECONDS)
             calls = message.get("tool_calls") or []
@@ -490,7 +545,8 @@ class App:
                         {
                             "id": summary_id,
                             "role": "agent",
-                            "text": "SIMULATED CHECKS · Review this order:\n" + review.summary.text,
+                            "text": "SIMULATED COMPANY CHECKS · Review this order:\n"
+                            + review.summary.text,
                         }
                     )
             session.trace[-1]["proposal_usage"] = usage
@@ -522,6 +578,8 @@ class App:
             safe = str(error).split("\n")[0][:400]
             session.last_error = safe
             session.transcript.append({"id": "error-" + message_id, "role": "system", "text": safe})
+        finally:
+            session.geographic_model_guard = None
         return self.view(session)
 
     def simulate_check(self, session, mode):
@@ -539,7 +597,11 @@ class App:
             result = asyncio.run(flow.checker.check_order(session.check_request))
         return {
             "simulated": True,
-            "source": "locally supplied results; no geographic/company network call",
+            "source": (
+                "actual geographic evaluation; supplied simulated company checks"
+                if self.routing_runtime
+                else "locally supplied results; no geographic/company network call"
+            ),
             "intake_revision": session.revision,
             "matches_request": result.matches_request(session.check_request),
             "blocks_submission": result.blocks_submission,
@@ -623,8 +685,7 @@ class Handler(BaseHTTPRequestHandler):
                 old = body.get("session_id")
                 if old:
                     self.app.sessions.pop(old, None)
-                session = Intake()
-                self.app.sessions[session.id] = session
+                session = self.app.new_session()
                 return self.send(200, self.app.view(session))
             session = self.app.sessions.get(body.get("session_id"))
             if not session:
@@ -643,6 +704,9 @@ class Handler(BaseHTTPRequestHandler):
                     "snapshot": conversation(session).snapshot(),
                     "synthetic": True,
                     "simulated_integrations": True,
+                    "simulated_company": True,
+                    "geography": self.app.view(session)["geography"],
+                    "customer_data": "invented_only",
                     "origin": "owner_interactive_session",
                 }
                 result["budget"] = self.app.endpoint.budget.view()
@@ -690,7 +754,14 @@ def main():
     parser.add_argument("--backup-model", default=BACKUP_MODEL)
     parser.add_argument("--backup-provider", default=BACKUP_PROVIDER)
     parser.add_argument("--credentials-file", type=Path, default=ROOT / "WASEL" / ".env")
+    parser.add_argument(
+        "--routing-settings",
+        type=Path,
+        help="Explicit approved local reference/geographic settings; requires --live.",
+    )
     args = parser.parse_args()
+    if args.routing_settings and not args.live:
+        parser.error("--routing-settings requires --live; no geographic fallback is supplied")
     # Parse only the one known key, without executing a shell or printing values.
     key = os.environ.get("OPENROUTER_API_KEY", "")
     if not key and args.credentials_file.is_file():
@@ -712,11 +783,18 @@ def main():
         if not key:
             raise SystemExit("OpenRouter key missing. No key was printed or sent to the browser.")
         endpoint.verify()
+    routing_runtime = None
+    if args.routing_settings:
+        if args.credentials_file.is_file():
+            load_credentials_file(args.credentials_file)
+        routing_runtime = IntakeGeography(IntakeGeographySettings.load(args.routing_settings))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    server.app = App(endpoint)
+    server.app = App(endpoint, routing_runtime)
     print(f"WASEL intake experiment: http://127.0.0.1:{args.port}", flush=True)
     print(
-        "Live model enabled; geography/company supplied only."
+        "Live model and geographic resolver enabled; company checks remain simulated."
+        if routing_runtime
+        else "Live model enabled; geography/company supplied only."
         if args.live
         else "Offline UI only; live model disabled.",
         flush=True,

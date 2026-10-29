@@ -13,15 +13,16 @@ from core import FIELDS, ROOT, Intake, Proposal
 
 # isort: split
 
-from wasel_core.intake.semantic import ReviewUnavailable
-
 from server import PROMPT, App, Budget, Endpoint, TechnicalFailure
+from wasel_core.intake.semantic import ReviewUnavailable
 from workflow import conversation
 
 
-def seed_review(session):
+def seed_review(session, *, order_overrides=None):
     flow = conversation(session)
     raw = json.loads((ROOT / "WASEL/examples/order-checking/request.json").read_text())["order"]
+    raw["weight_kg"] = "1"
+    raw.update(order_overrides or {})
     source = json.dumps(raw)
     session.transcript.append({"id": "fixture-record", "role": "merchant", "text": source})
     turn = flow.begin_turn("fixture-completion", "proceed")
@@ -58,13 +59,14 @@ def seed_review(session):
     asyncio.run(flow.apply(proposal, turn=turn))
     flow.semantic_reviewer = None
     review = flow.review()
-    session.transcript.append(
-        {
-            "id": "summary-" + str(review.summary.message_reference),
-            "role": "agent",
-            "text": review.summary.text,
-        }
-    )
+    if review and review.summary:
+        session.transcript.append(
+            {
+                "id": "summary-" + str(review.summary.message_reference),
+                "role": "agent",
+                "text": review.summary.text,
+            }
+        )
     return flow
 
 

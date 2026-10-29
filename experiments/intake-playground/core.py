@@ -30,5 +30,7 @@ def simulated_account():
 
 
 class Intake(ProductIntake):
-    def __init__(self):
-        super().__init__(simulated_account())
+    def __init__(self, *, geography_context=None):
+        super().__init__(
+            simulated_account(), require_weight=True, geography_context=geography_context
+        )

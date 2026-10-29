@@ -1,5 +1,54 @@
 # Local single-order conversation host
 
+## Routing-enabled preview — 2026-10-29
+
+From the workspace root:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/server.py --live --routing-settings WASEL/examples/routing-intake.toml --port 8770
+```
+
+Open http://127.0.0.1:8770/. Earlier sessions at 8766–8769 remain intact.
+This mode uses the actual geographic resolver with the ignored curated reference;
+company checks remain simulated. Weight is required for every order in all modes.
+A sole assignment covers every weight; dual assignments use normal through 10 kg
+and bulky above 10 kg. These are configurable test rules, not company production
+policy. Both recognized provider keys load from the ignored credential file.
+Missing reference/approval/credentials stop routing startup; no silent fallback.
+
+The partial local name/article/spelling shortlist can miss applicable areas,
+especially map-only/landmark-only or unfamiliar transliterations. No match stays
+unresolved. Weight/address edits invalidate old checking/approval. The inspector
+shows current geographic results, safe diagnostics and returned Google source
+links. Rechecking can make paid geographic calls. Six model HTTP starts per
+merchant turn now includes geography/retries/audit/repair/backup/reply, with the
+last slot reserved for the reply. The original separate ledgers remain US$2 for
+intake and US$10 for geography. Use invented customer inputs only.
+
+Verification: 1,050 app tests, 11 host tests, 51 assertions, lint/format, eleven
+README examples, source/wheel builds and installed-wheel loader/prompt checks.
+Limited live preserved-development probes verified normal/heavy routing and the
+missing-weight question → structured answer → automatic checking/review path.
+Two initial probe assertions were corrected; product routes were correct. See
+`latest/geographic_intake_integration.md` for exact evidence and limits. This does
+not establish broad language/geographic accuracy or production data authority.
+
+Explicit **paid** reproduction, only under the original allowance:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/live_routing_probe.py --live
+```
+
+The probe uses preserved dev-01/dev-19 addresses and existing invented structured
+fixtures/owner wording. It writes no transcript. `--weight-only` or
+`--remaining-only` can select unfinished checks without repeating completed ones.
+Latest checkpoints: intake US$0.639898700 reserved / US$1.360101300 remains;
+geography US$5.41946733 reserved / US$4.58053267 remains. Later owner activity can
+change these. No budget reset or new allowance occurred.
+
+Earlier sections below retain dated evidence. Their supplied-only descriptions
+apply to mode without `--routing-settings` and earlier previews.
+
 The application now owns the intake state/proposal/runtime instructions and
 `SingleOrderConversation` coordinator. This workspace host supplies the real
 OpenRouter tool loop, invented account defaults, supplied geography/company results,
@@ -11,11 +60,11 @@ or button. Code correlates approval to the current pre-turn summary and checks.
 `Recheck supplied scenario` is an optional test control, not the normal progression.
 The host keeps all partial inputs/reviews/transcripts in memory; T001 remains open.
 
-Current integrated preview: port 8768. Old previews on 8766/8767 retain their old
+Earlier integrated preview: port 8768. Old previews on 8766/8767 retain their old
 in-memory sessions and Python implementations. Do not reload them expecting the
 new workflow or assume sessions migrate between processes.
 
-A local workspace experiment for typing invented merchant messages and inspecting the real-model intake loop. This is not the production intake implementation or a live WhatsApp integration. The application repository is unchanged.
+A local workspace experiment for typing invented merchant messages and inspecting the real-model intake loop. This is not the production intake implementation or a live WhatsApp integration. The application intake implementation is imported by this host.
 
 ## Run
 
@@ -44,7 +93,7 @@ The code can check source membership, field types and transition gates. It canno
 
 Invented data only. T001 and permission to process or retain real customer details remain unresolved. Messages, state, replies and traces are in process memory, with no browser localStorage or server transcript files. Explicit exports contain all of these and the instruction version. Budget metadata alone persists in ignored `scratch/intake-playground/usage.sqlite3`; it contains model/provider, attempt state, token counts where available and costs, not conversation content. Do not commit this file or exports.
 
-The separate intake allowance is **US$2**. The geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection and the exact configured provider; only the explicit semantic-review technical backup is allowed, with no automatic provider rerouting. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
+The separate intake allowance is **US$2**. In supplied-only mode the geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection and the exact configured provider; only the explicit semantic-review technical backup is allowed, with no automatic provider rerouting. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
 
 At most six model requests per merchant turn (normally three when reviewing), a configured 35-second HTTP timeout, 2,400 output tokens and 48,000 serialized request bytes per call. A merchant message is at most 6,000 UTF-8 bytes; the conversation is capped at 80 visible entries. Context is rejected rather than silently truncated. One intake repair/re-review and one shared technical-failure reviewer backup are allowed. There is no automatic intake/reply retry. Portable versus strict output schemas and token/reasoning parameters follow verified endpoint capabilities.
 

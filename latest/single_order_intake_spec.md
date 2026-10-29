@@ -1,10 +1,19 @@
 # Single-order intake working specification — 2026-10-28
 
-Status: narrow transient application integration implemented on `codex/single-order-intake` at `31ac53f` including semantic review; local invented-data host exercises actual model calls and supplied checking/review. Broad language accuracy, live integration and T001 remain incomplete. The dated decisions/revisions in core_order_intake_discussion.md are authoritative. Earlier dated pre-implementation checkpoints below are historical.
+Status: configured local intake, semantic review and actual geographic composition are implemented on `codex/single-order-intake` at `e998beb`. The invented-customer host uses simulated company checks. Broad language/geographic acceptance, real company/channel integration and T001 remain incomplete. Dated decisions in core_order_intake_discussion.md are authoritative; earlier checkpoints below are historical.
 
-## Required weight — accepted future behavior, 2026-10-29
+## Current local geographic/intake integration — 2026-10-29
 
-Owner correction: "no, always ask for the weight". Every order must provide valid positive total order weight, including destinations outside Beirut. Ask when weight is missing or invalid; reuse already supplied valid weight. Missing/invalid weight holds intake readiness for checking, full summary and confirmation. This is a WASEL intake requirement, separate from nonblocking geographic uncertainty. It supersedes treating weight as optional during intake. The current reusable `weight_kg` schema remains optional and this intake guard is not implemented. Preserve the provisional configurable test rule: total order >10 kg bulky, positive <=10 kg normal, exactly 10 kg normal. The actual company rule remains unverified. No runtime or geographic work is included in this record.
+Current configured host behavior now requires positive total order weight for every order and injects eligible company candidates before actual geographic checking. Sole assignments apply at every weight; dual assignments use normal through 10 kg and bulky above 10 kg. Legacy Beirut scope and threshold remain replaceable test assumptions. The generic draft field remains optional. Owner reports company-reference external-processing approval confirmed; customer inputs stay invented.
+
+Address/weight edits require new checks, a new summary and new confirmation; missing/invalid weight blocks readiness. Geographic uncertainty remains nonblocking review, while destination-detail clarification remains intake responsibility. Partial name/article/spelling retrieval can miss the correct area and cannot establish outside coverage. Company checks stay simulated. Actual geography shares the six-model-start merchant-turn ceiling and retains its separate original ledger. Preview 8770 exposes current geographic results/diagnostics/source links while preserving older sessions.
+
+These current results supersede earlier unimplemented/pending-answer descriptions for this bounded scope. [Evidence, costs and limitations](geographic_intake_integration.md) distinguish actual model wiring from broad language/geographic acceptance, verified production mappings, T001 and live company/channel integration, which remain incomplete. Dashboard remains 27/59. Task-branch publication is separate from main integration/deployment.
+
+
+## Required weight — accepted policy, implemented in configured host, 2026-10-29
+
+Owner correction: "no, always ask for the weight". Every order must provide valid positive total order weight, including destinations outside Beirut. Ask when weight is missing or invalid; reuse already supplied valid weight. Missing/invalid weight holds intake readiness for checking, full summary and confirmation. This is a WASEL intake requirement, separate from nonblocking geographic uncertainty. It supersedes treating weight as optional during intake. The reusable `weight_kg` schema remains optional; the configured local host enforces this intake guard. Preserve the provisional configurable test rule: total order >10 kg bulky, positive <=10 kg normal, exactly 10 kg normal. The actual company rule remains unverified. See the current integration section for implementation and evidence.
 
 ## Scope and evidence
 

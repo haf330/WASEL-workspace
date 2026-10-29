@@ -1,8 +1,16 @@
 # WASEL — Scalable Repository Structure
 
-## Curated routing reference tools and local data — 2026-10-29
+## Current local geographic/intake integration — 2026-10-29
 
-`experiments/routing-reference/` now contains generic Python curation/verification, sanitized unit cases, an artifact-tool XLSX exporter and instructions. The company-derived independent JSON working copy, source-lineage/exclusion audit, one-sheet XLSX review export and previews live only in ignored `scratch/routing-data/`; neither source nor derived private data is committed. The prepared reference has 2,525 areas / 2,661 normal/bulky assignments, using owner-selected exclusions and numeric-minimum route overrides. Application layout/runtime remain unchanged; future test integration uses this curated reference instead of the original workbook. Production data/API authority remains open.
+Application additions: `src/wasel_runtime/routing_reference.py` validates/retrieves local candidates and selects eligible service; `intake_geography.py` composes actual geographic dependencies; `examples/routing-intake.toml` selects local data/settings/policy. `wasel_core/intake/state.py` adds configured required-weight/context injection, with affected instructions/tests and `docs/routing-intake.md`. Generic draft weight stays optional. Geographic HTTP dispatch supports the host's parent-call guard.
+
+Workspace `experiments/intake-playground/` now supplies explicit `--routing-settings`, current geographic diagnostics/source attribution, shared call counting and `live_routing_probe.py` using preserved development inputs. Private JSON/audit/XLSX, ledgers, builds and temporary environments remain ignored under scratch/application local data. No company catalogue, credential or customer transcript is committed. Preview 8770 preserves older owner sessions. Clean merge `831d3ea` reconciles geographic code with intake; product-main/submission branches remain separate.
+
+These current results supersede earlier unimplemented/pending-answer descriptions for this bounded scope. [Evidence, costs and limitations](geographic_intake_integration.md) distinguish actual model wiring from broad language/geographic acceptance, verified production mappings, T001 and live company/channel integration, which remain incomplete. Dashboard remains 27/59. Task-branch publication is separate from main integration/deployment.
+
+## Historical reference preparation checkpoint — 2026-10-29
+
+`experiments/routing-reference/` now contains generic Python curation/verification, sanitized unit cases, an artifact-tool XLSX exporter and instructions. The company-derived independent JSON working copy, source-lineage/exclusion audit, one-sheet XLSX review export and previews live only in ignored `scratch/routing-data/`; neither source nor derived private data is committed. The prepared reference has 2,525 areas / 2,661 normal/bulky assignments, using owner-selected exclusions and numeric-minimum route overrides. At preparation, application runtime was unchanged; the current integration above now uses this curated reference instead of the workbook. Production data/API authority remains open.
 
 ## Supplied route reference analysis — 2026-10-29
 

@@ -9,9 +9,8 @@ from core import FIELDS, ROOT, Intake, Proposal
 
 # isort: split
 
-from wasel_core.intake.semantic import AuditReport, audit_request
-
 from server import PROMPT, REVIEW_PROMPT, Budget, Endpoint
+from wasel_core.intake.semantic import AuditReport, audit_request
 
 sys.path.insert(0, str(ROOT / "experiments/stage2-span-grounding"))
 from stage2_span_grounding_experiment_cases import ALL_CASE_BY_ID  # noqa: E402

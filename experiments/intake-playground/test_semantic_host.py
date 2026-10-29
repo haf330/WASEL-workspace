@@ -8,10 +8,9 @@ from core import Intake
 
 import httpx
 import pytest
-from wasel_core.intake.semantic import AUDIT_FIELDS
-
 from live_probe import seed_review
 from server import App, Budget, Endpoint, TechnicalFailure
+from wasel_core.intake.semantic import AUDIT_FIELDS
 
 
 class ScriptedEndpoint:
@@ -181,3 +180,60 @@ def test_review_wire_has_schema_no_tools_and_fixed_route(
             endpoint.backup_model,
             endpoint.backup_provider,
         )
+
+
+@pytest.mark.parametrize("outcomes,expected_calls", [(["pass"], 3), (["technical", "pass"], 2)])
+def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, expected_calls):
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geo import GeoResolution
+    from wasel_core.domain.records import utc_now
+    from wasel_core.geography.execution import LimitReached
+
+    class BoundedRuntime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+        starts = 0
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def resolve(self, request, *, before_model, diagnostics, attribution):
+            while True:
+                try:
+                    before_model()
+                except LimitReached:
+                    break
+                self.starts += 1
+            diagnostics({"stop": "conversation_model_call_limit"})
+            return GeoResolution(
+                draft_id=request.order.draft_id,
+                input_fingerprint=GeoResolution.fingerprint_for(request.order, country_code="LB"),
+                status="unresolved",
+                evaluated_at=utc_now(),
+                reasons=("missing_mapping",),
+            )
+
+    endpoint = ScriptedEndpoint(Budget(tmp_path / "budget.sqlite3"), outcomes)
+    runtime = BoundedRuntime()
+    app = App(endpoint, runtime)
+    session = app.new_session()
+    # Seed preserved structured fixture using supplied services, then connect the
+    # instrumented runtime and invalidate checks to exercise automatic rechecking.
+    session.routing_runtime = None
+    flow = seed_review(session)
+    from workflow import LiveGeography
+
+    flow.checker.geography = LiveGeography(session, runtime)
+    flow.reviewer.invalidate_checks(flow.key, "Scripted fresh check")
+    state = app.turn(session, "perfect")
+    assert not state["last_error"]
+    assert runtime.starts == expected_calls
+    assert runtime.starts + len(endpoint.calls) == state["model_calls_this_turn"] == 6
+    assert session.geographic_model_guard is None
+    assert session.transcript[-1]["text"] == "Recorded."
+    assert "weight_kg" in state["required_fields"]
+    assert state["geography"]["mode"] == "live_geography_simulated_company"
+    session.invalid["weight_kg"] = "Scripted invalid correction"
+    stale = app.view(session)["geography"]
+    assert not stale["result_current"] and stale["diagnostics"] is None
+    assert stale["sources"] == []
