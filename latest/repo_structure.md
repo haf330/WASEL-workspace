@@ -1,5 +1,16 @@
 # WASEL — Scalable Repository Structure
 
+## Bounded reconciliation application additions — 2026-10-29
+
+Verified application `a6457100d38283cba47571f1814a358ac36608b0`: **1,077 tests (67 new)**, Ruff, eleven README examples, offline packages and built-wheel demos pass. Full verification and publication details are in the closing handoff. Earlier pending-policy sections below are historical and superseded.
+
+Isolated paired `codex/confirmed-order-reconciliation` branches retain workspace base `774b5fa`, application base `2b5b182`, intention `b88c056`, main reservation `9a44cf5`, inspected design `ce70578` and pre-product acceptance/intention `9dc5afe`. Original checkouts and intake work remain untouched; no main application integration is assumed.
+
+New application files: `domain/reconciliation.py` (durable investigation and honest observation/persistence outcome), `ports/reconciliation.py` (atomic claim/evidence/case seam), `reconciliation/{__init__,coordinator}.py`, `memory/reconciliations.py`, schema v5 in `memory/database.py`, `wasel_runtime/order_reconciliation.py`, `tests/integration/test_order_reconciliation.py`, and `docs/order-reconciliation.md`. Product README/submission guide link the bounded operation and temporary safety restriction. Existing order/lookup/creation schemas, dependencies and reserved intake/reviewer/geography source are unchanged.
+
+One new table retains the original execution snapshot, lookup actor/context/request, result/interruption and case-application provenance. Creation journal/attempts remain immutable. Runtime demos use temporary synthetic files and actual loopback services; generated test/build artifacts stay ignored in the task workspace's `scratch/`. Dashboard adds only bounded lookup (28/60); broad recovery remains incomplete. A separate safe-recovery protocol is future work, not a permanent prohibition on interrupted/denied/inconclusive investigations. Final verified evidence and SHAs are in the closing handoff.
+
+
 ## Bounded reconciliation reserved; policy pending — 2026-10-29
 
 Isolated sibling `WASEL-reconciliation-workspace/` and its independent `WASEL/` worktree use paired `codex/confirmed-order-reconciliation` branches, based on workspace `774b5fa` / application `2b5b182`. Original checkouts are preserved. Workspace main reservation `9a44cf5` and task intention `b88c056` precede substantive design. [Scope/proposals](confirmed_order_reconciliation_increment.md) reserve new reconciliation modules plus narrowly necessary SQLite changes, runtime demo/tests and documentation; no product file has changed. Existing intake/geography owners remain separate. Proposed file names/layout are not implemented inventory.

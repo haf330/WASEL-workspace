@@ -1,5 +1,12 @@
 # Core order intake discussion — 2026-10-23
 
+## Bounded reconciliation implementation — 2026-10-29
+
+Accepted eligibility/ownership answers below were recorded before product edits in `9dc5afe`. Application `a6457100d38283cba47571f1814a358ac36608b0` now implements the [bounded contract](confirmed_order_reconciliation_increment.md): saved-unknown-only eligibility; one durable claim with concurrent-state reads; separate established lookup context and exact prepared request; one lookup with full binding/chronology validation; found case application with explicit provenance while preserving original creation evidence; authoritative noncreation separate from rejected/failed and retry authority. Failed/uncertain saving preserves valid observed official numbers; case conflicts retain evidence without overwriting another revision.
+
+All 1,077 tests (67 new), lint/format, README examples, offline packages and built-wheel loopback demonstrations pass. Local synthetic verification does not establish company guarantees under T007. Interrupted/denied/inconclusive investigations stay blocked **temporarily**, as the owner explicitly directed; safe recovery through a separate protocol remains future required work. Unfinished creation, repeat investigations/result reapplication, safe retries, later instructions/amendments, real integrations and T001/T007 are not completed. Earlier pending-policy text describes historical checkpoints and is superseded by explicit accepted answers and this result.
+
+
 ## Bounded reconciliation execution accepted — 2026-10-29
 
 Owner explicitly accepts one durable reconciliation claim per submission; concurrent callers read existing state. Interrupted, denied and inconclusive investigations remain blocked for this increment. The owner emphasizes this is a temporary safety restriction: a separately agreed safe-recovery protocol is required later. Together with the accepted saved-unknown-only eligibility, the [inspected execution contract](confirmed_order_reconciliation_increment.md) is ready for implementation. No timeout/liveness assertion, takeover, automatic repeated lookup, creation retry or T007 guarantee is inferred. Earlier pending notes are superseded by these answers.
