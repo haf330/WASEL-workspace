@@ -28,7 +28,7 @@ Fresh preview 8770 preserves older owner sessions. Safe current result/diagnosti
 
 ## Publication checkpoint
 
-Application `e998bebd426938e5955ddbbfcd51615de73dfe24` is committed locally with merge `831d3ea`. This workspace commit records the matching host/evidence. Transient GitHub DNS failures interrupted fetches, then app publication succeeded through established Git transport. Connected GitHub tools cannot access these private repositories. Refresh/inspect remote refs, publish this matching workspace checkpoint and close main reservation f621898 after verifying the pair. The shared record must distinguish task-branch publication from product-main integration/deployment.
+Application `e998bebd426938e5955ddbbfcd51615de73dfe24` with merge `831d3ea` and matching workspace implementation checkpoint `d95cf241cd2e890c06c1e6274aa64a9ddbe973b0` are published and remote-verified. Shared-main reservation closure `06b54170f09180b84179d556eea415265fdd8eaa` preserves the separate reconciliation owner. [CI run 40918808530](https://github.com/haf330/WASEL/actions/runs/40918808530) completed successfully for the exact app commit. This later documentation checkpoint records publication/CI only. Transient GitHub DNS failures recovered; the connected GitHub tool cannot access these private repositories, so established Git/gh transport was used. Task-branch publication remains separate from product-main integration/deployment.
 
 ## Historical assessment before implementation
 
