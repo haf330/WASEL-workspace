@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded Luna intake preview — 2026-10-29
+
+Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
+
 ## Current local geographic/intake integration — 2026-10-29
 
 The bounded integration is implemented on the intake task branches after intention `90a0d61` and published-main reservation `f621898`. Clean merge `831d3ea` reconciles completed geographic code. Configured intake requires positive total weight; actual geographic composition uses the independent partial reference, sole assignments for every weight and a configurable >10 kg bulky split for dual assignments. Owner accepts legacy Beirut test scope and reports external-processing approval confirmed. Company validation remains simulated.

@@ -237,3 +237,41 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
     stale = app.view(session)["geography"]
     assert not stale["result_current"] and stale["diagnostics"] is None
     assert stale["sources"] == []
+
+
+def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch):
+    import time
+
+    endpoint = Endpoint(
+        "synthetic-placeholder",
+        Budget(tmp_path / "b.sqlite3"),
+        True,
+        model="openai/gpt-6-luna",
+        provider="azure",
+    )
+    endpoint.verified_at[(endpoint.model, endpoint.provider, False)] = time.time()
+    endpoint.route_names[(endpoint.model, endpoint.provider)] = "Azure"
+    endpoint.token_parameters[(endpoint.model, endpoint.provider)] = "max_completion_tokens"
+    captured = []
+
+    def respond(request):
+        captured.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "model": endpoint.model,
+                "provider": "Azure",
+                "usage": {"cost": 0},
+                "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}],
+            },
+        )
+
+    original = httpx.Client
+    monkeypatch.setattr(
+        httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(respond), **kw)
+    )
+    endpoint.generate([{"role": "user", "content": "{}"}], proposal=True, timeout=35)
+    assert captured[0]["reasoning"] == {"effort": "none"}
+    assert captured[0]["tool_choice"]["function"]["name"] == "propose_order_changes"
+    assert captured[0]["max_completion_tokens"] == 2400
+    assert captured[0]["provider"]["only"] == ["azure"]

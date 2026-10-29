@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded Luna intake preview — 2026-10-29
+
+Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
+
 ## Current local geographic/intake integration — 2026-10-29
 
 The configured local host now requires positive total order weight and injects trusted partial company candidates through the existing `OrderCheckRequest`/checker boundary. `RoutingReference` owns file validation, bilingual/article/spelling candidate retrieval, source/version binding and service policy. `IntakeGeography` composes the existing actual resolver, OpenRouter/Google adapters and original geographic ledger. No replacement intake/checker or submission path was introduced. Clean merge `831d3ea` reconciles the completed geographic checkpoint with intake; product main remains separate.

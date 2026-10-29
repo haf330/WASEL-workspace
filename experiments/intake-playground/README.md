@@ -1,5 +1,9 @@
 # Local single-order conversation host
 
+## Luna intake preview — 2026-10-29
+
+Use port 8771 with `--live --model openai/gpt-6-luna --provider azure --routing-settings WASEL/examples/routing-intake.toml`. The proposal phase explicitly uses reasoning effort none for Luna function calling. Existing default model, geographic model and fallback policy are unchanged. The exact owner-message replay correctly asks for a valid phone and more destination detail; this is one live example, not general accuracy acceptance. Twelve host tests and 51 fixture assertions pass. Original budgets and older preview sessions are preserved.
+
 ## Routing-enabled preview — 2026-10-29
 
 From the workspace root:

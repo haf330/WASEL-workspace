@@ -239,6 +239,9 @@ class Endpoint:
         token_parameter = self.token_parameters.get((model, provider), "max_tokens")
         if token_parameter != "max_tokens":
             body[token_parameter] = body.pop("max_tokens")
+        if proposal and model == "openai/gpt-6-luna":
+            # Luna Chat Completions function calling requires reasoning none.
+            body["reasoning"] = {"effort": "none"}
         if not proposal and not audit:
             body.pop("tools")
             body.pop("tool_choice")

@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Bounded Luna intake preview — 2026-10-29
+
+Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
+
 ## Current local geographic/intake integration — 2026-10-29
 
 Application additions: `src/wasel_runtime/routing_reference.py` validates/retrieves local candidates and selects eligible service; `intake_geography.py` composes actual geographic dependencies; `examples/routing-intake.toml` selects local data/settings/policy. `wasel_core/intake/state.py` adds configured required-weight/context injection, with affected instructions/tests and `docs/routing-intake.md`. Generic draft weight stays optional. Geographic HTTP dispatch supports the host's parent-call guard.
