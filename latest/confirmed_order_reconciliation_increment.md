@@ -1,5 +1,9 @@
 # Bounded confirmed-order reconciliation
 
+## Saved found application continuation — 2026-10-30
+
+The owner authorized the next bounded slice and then explicitly requested minimal complexity/no further scope expansion. Application `bac8ab9caf97141914c14005454b9b73dfc91d74` extends the existing cumulative branch with `apply_saved_found`, using established authority and durable validated found/conflict evidence only. Existing SQLite atomically compares the current revision and saves case/receipt/audit. No account/creation/lookup calls, new claim/table/recovery state machine or original-history rewrite. Full offline verification passes 1,141 tests (64 new), lint/format, eleven README examples, packages and zero-call demo. [Contract, final evidence and complexity review](saved_found_application_increment.md). Earlier statements that all reapplication is future work are superseded only for this slice; broader interrupted/unsuccessful-investigation recovery remains temporarily blocked and explicitly incomplete.
+
 ## Completed bounded slice — 2026-10-29
 
 Application **`a6457100d38283cba47571f1814a358ac36608b0`** is committed, pushed and remote-verified on `codex/confirmed-order-reconciliation`, based on completed submission `2b5b182cc5e1a1a87e67841e33115112f022546c`. Matching workspace branch is `codex/confirmed-order-reconciliation`, starting at submission workspace `774b5fa`, with pre-design intention `b88c056`, published main reservation `9a44cf58d5b4a9f21992f77b2885098cbe66e753`, inspected design `ce70578` and pre-product owner acceptance/intention `9dc5afe`. Read this closing record's enclosing commit for its actual workspace SHA. Paired task publication is not main application integration; no PR/merge/deployment is included.

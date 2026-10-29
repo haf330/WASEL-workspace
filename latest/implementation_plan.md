@@ -1,5 +1,13 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+Verified application `bac8ab9caf97141914c14005454b9b73dfc91d74` on cumulative `codex/confirmed-order-reconciliation`: 1,141 tests (64 new), Ruff lint/format, eleven README examples, offline packages/built-wheel demo and dashboard structural checks pass. Shared main remains separate; no new remote CI or live-company guarantee is claimed.
+
+## Saved found/conflict application — 2026-10-30
+
+The existing bounded reconciliation item now includes explicit local application of saved validated found/conflict evidence. `apply_saved_found` loads durable source evidence and current case, checks exact compatibility and atomically compares revision while saving case/receipt/audit in existing SQLite. It makes zero account/creation/lookup calls; matching repeats are harmless and failures preserve the saved number. The original unknown creation and lookup conflict stay history. No new service abstraction, table, claim, automatic recovery or state machine is introduced. [Decision/evidence record](saved_found_application_increment.md) and closing handoff state actual verification.
+
+Dashboard remains 28/60, extending the existing bounded item while leaving broad outcome recovery white. Smallest next increment is to agree one narrowly defined failed-investigation recovery case before implementing a separate recovery executor; no recovery work is implemented or authorized here. Unfinished/interrupted creation, unsuccessful/repeated investigations, liveness, safe creation retries, later-instruction queues/amendments, live company/channel integration and T001/T007 remain incomplete. Intake ownership/additions and geographic pause/budgets are preserved. No further edge-case or infrastructure expansion is part of this increment.
+
 ## Bounded reconciliation implemented; broader recovery incomplete — 2026-10-29
 
 Verified application `a6457100d38283cba47571f1814a358ac36608b0`: **1,077 tests (67 new)**, Ruff, eleven README examples, offline packages and built-wheel demos pass. Full verification and publication details are in the closing handoff. Earlier pending-policy sections below are historical and superseded.

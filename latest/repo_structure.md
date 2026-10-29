@@ -1,5 +1,13 @@
 # WASEL — Scalable Repository Structure
 
+Verified application `bac8ab9caf97141914c14005454b9b73dfc91d74` on cumulative `codex/confirmed-order-reconciliation`: 1,141 tests (64 new), Ruff lint/format, eleven README examples, offline packages/built-wheel demo and dashboard structural checks pass. Shared main remains separate; no new remote CI or live-company guarantee is claimed.
+
+## Saved-found local application additions — 2026-10-30
+
+The existing reconciliation domain, port, coordinator and SQLite adapter now support explicit `apply_saved_found` after a saved found/conflict. Two typed records describe the durable receipt and operation outcome. The receipt is optional JSON in the existing v5 row; no new table, migration, service class, store protocol, dependency or recovery infrastructure is added. New files are the offline `wasel_runtime/saved_found_application.py` demonstration and `tests/integration/test_saved_found_application.py`. Product README/reconciliation/submission guides document authority, exact compatibility, provenance, concurrency and write uncertainty. The runtime demo is synthetic support, not another production workflow.
+
+Existing cumulative paired branches and independent repository roots are retained. Generated verification files remain ignored under task `scratch/`; other checkouts, independent intake additions/ownership and paused geography stay intact. [Scope/decisions and simplicity review](saved_found_application_increment.md), closing handoff and existing 28/60 dashboard carry the evidence. No PR, product-main merge or deployment.
+
 ## Branch consolidation — 2026-10-29
 
 One cumulative order-work branch now replaces obsolete per-increment branch labels. All historical worktree folders/files remain; their retired clean branches are detached snapshots at the same commits. Published archive tags preserve every retired tip, including unique workspace review notes. Independent intake/source-price worktree and paused geography remain separate. See [archive/recovery and current refs](branch_cleanup_2026-10-29.md). Product structure and verification status are unchanged.

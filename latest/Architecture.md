@@ -1,5 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+Verified application `bac8ab9caf97141914c14005454b9b73dfc91d74` on cumulative `codex/confirmed-order-reconciliation`: 1,141 tests (64 new), Ruff lint/format, eleven README examples, offline packages/built-wheel demo and dashboard structural checks pass. Shared main remains separate; no new remote CI or live-company guarantee is claimed.
+
+## Explicit saved-found application — 2026-10-30
+
+The next bounded reconciliation slice adds `apply_saved_found(store, key, context)` in the existing application coordinator. It uses established trusted merchant-scoped context and loads only durable validated found evidence originally saved with a case revision conflict. No company calls occur. Exact current order/confirmation/country/original unknown submission are required; later current geography is preserved. Matching acceptance is a stable read-only result; incompatible state/number and another revision race cannot overwrite the case.
+
+Existing SQLite transaction/revision mechanisms atomically save case acceptance, one typed application receipt in the existing reconciliation JSON and metadata audit. Original lookup conflict, unknown creation report, journal and attempts remain unchanged. Uncertain/failed writes retain the saved number and warn; an explicit later call inspects durable state. No table/schema version, claim, worker or recovery state machine is added. Simplicity review removed a proposed separate coordinator class/store protocol; the existing reconciliation module and port are reused. Receipt and result records carry required provenance and honest persistence status.
+
+See [accepted scope and complexity review](saved_found_application_increment.md) and closing handoff for actual verification/publication. This supersedes older statements that all result reapplication is future work, only for saved found/conflict evidence. Broad creation/investigation recovery remains incomplete; interrupted/denied/inconclusive investigation restrictions stay temporary. Intake work/ownership, geography pause, T001/T007 and budgets remain separate. Dashboard updates the existing bounded-reconciliation item; inventory remains 28/60.
+
 ## Bounded saved-unknown reconciliation — implemented 2026-10-29
 
 Verified application `a6457100d38283cba47571f1814a358ac36608b0`: **1,077 tests (67 new)**, Ruff, eleven README examples, offline packages and built-wheel demos pass. Full verification and publication details are in the closing handoff. Earlier pending-policy sections below are historical and superseded.
