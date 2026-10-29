@@ -1,5 +1,11 @@
 # Team handoff
 
+## Geographic/intake integration assessment and conflict count — 2026-10-29
+
+Intention `3697841` precedes the [read-only assessment](geographic_intake_integration.md), based on application `31ac53f5bf5d4b8834d0831021422acd1c654bea` / workspace `f1c2f23`. Current checker already supports the resolver; playground injects a simulated result, intake omits company definitions and required-weight guard. Current intake/geographic branches have four unique commits each; latest published geographic prompt/provider changes are not present in intake. Preserve separate ownership and inspect/reconcile a chosen increment rather than blindly merging.
+
+Asked whether to start with Achrafiye only; owner asks how many conflicts exist, so integration scope remains pending. Verified eight areas with two ordinary routes in the source file, seven unresolved after the owner's Achrafiye choice; all pairs share warehouses. Route table and T006 list exact choices. This is separate from 248 geographic warning labels. No product/schema/workbook edit, test, paid/provider/model call, credential access, branch merge or geography-campaign restart. Living documents/README/dashboard reviewed; implementation and 27/59 remain unchanged, with no regeneration needed. Publish reviewed assessment/count records on the current discussion branch; app/source inputs unchanged.
+
 ## Required weight for every order — 2026-10-29
 
 Intention `331d992` precedes this documentation correction. Owner says "no, always ask for the weight": obtain valid positive total order weight for every order, including outside Beirut; ask when missing/invalid, reuse valid supplied weight and hold intake readiness until supplied. This supersedes the prior missing-weight policy gap and Beirut-only recommendation. Record it as accepted future WASEL intake policy, not implemented runtime behavior or direct company API evidence. The provisional >10 kg bulky / positive <=10 kg normal test assumption remains, as do the bounded Achrafiye assignments and one-route outside-Beirut rule.
