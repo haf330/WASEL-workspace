@@ -1,5 +1,10 @@
 # Workspace intentions
 
+## Close bounded reconciliation reservation — 2026-10-29
+
+Application `a6457100d38283cba47571f1814a358ac36608b0` / workspace `737231562448261d86b7170f8bf77390658a5d9d` are committed, pushed and remote-verified on paired `codex/confirmed-order-reconciliation` branches. Publish only this narrow main coordination closure from refreshed main `06b54170f09180b84179d556eea415265fdd8eaa`, preserving its intake closure and all unrelated records. Close the reconciliation row, record completed checks and required future safe recovery, and synchronize its own scope document. No task-branch merge, application-main change, PR or additional product work. This finishes the original published reservation/intention; it is not a retrospective pre-work claim. Exact tests/limits and task pairing are in the handoff.
+
+
 ## Geographic/intake bounded integration — completed and published, 2026-10-29
 
 Pre-work intention 90a0d61 and shared-main reservation f621898 preceded product changes. Verified paired task commits are application `e998bebd426938e5955ddbbfcd51615de73dfe24` and workspace `d95cf241cd2e890c06c1e6274aa64a9ddbe973b0`. Required weight, curated reference/service policy and actual resolver/checker/review host composition are implemented and bounded live-tested. 1050 app tests, 11 host tests, 51 assertions, lint/format, examples, builds and installed-wheel checks pass. Both task refs verified after transient DNS recovery; close the narrow reservation on shared main without merging product/docs branches or altering the separate reconciliation owner. Full acceptance/production mappings/T001 remain incomplete; original data, budgets and owner sessions preserved. See the paired handoff/evidence for exact limits.
