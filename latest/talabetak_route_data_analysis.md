@@ -2,6 +2,12 @@
 
 Reviewed 2026-10-29. This is read-only company-data analysis, not an accepted routing policy or product increment. Geographic implementation/evaluation remains paused.
 
+## Later owner clarification — supersedes specified proposals below, 2026-10-29
+
+The owner reports Talabetak clarified that Beirut areas have at most one normal and one bulky route; outside Beirut each area has one route. For our Achrafiye case, use normal `BM01` / `BEY-WH3` and bulky `BC12` / `BEY-WH2`. This supersedes the earlier workload/multiple-normal-route proposal for the working design. The original draft's split rows remain historical observations, not current assignment instructions. A corrected complete mapping, company Beirut scope, API identifiers and active-plan evidence are still needed; the Achrafiye example does not choose replacements for other areas.
+
+The owner says merchants supply weight and company rules define bulky orders. The owner then authorized assuming per-order weight and choosing a replaceable test threshold. Adopt **total order weight >10 kg as bulky; positive weight <=10 kg as normal**, with exactly 10 kg normal, as a configurable future test assumption only. No actual company threshold, universal mandatory-weight rule or missing-weight outcome is inferred. No product/configuration change, workbook edit, company-data import or evaluation occurred. See the dated routing section in `core_order_intake_discussion.md` and current T002/T006 gaps. The original analysis below is retained as source evidence; its open-rule and allocation proposals must be read with this later clarification.
+
 ## Source and authority
 
 The owner supplied `Talabetak_Route_Plan_v7.xlsx` and said it came from Talabetak. Its SHA-256 is `99b201e50efdc639d850f149fe6f33e08601531c119b52adf66ed760ebf65b30`. The private source and Excel lock file remain local and untracked. No raw workbook export or driver roster is included in this record.
@@ -96,7 +102,7 @@ Reviewed application `31ac53f5bf5d4b8834d0831021422acd1c654bea`:
 
 Proposed direction: use the file first as a versioned company reference and review dataset. Keep geographic interpretation, parcel/service eligibility and final dispatch allocation distinct in responsibility. The existing joint reasoning over address and applicable company definitions can remain; this does not require multiple agents or a replacement architecture. Retain current partial/unresolved behavior while contract questions are settled.
 
-## Questions that remain external
+## Original external questions — partially superseded by the clarification above
 
 Tracked under T006 in `questions_for_talabetak.md`, with T002 for API compatibility:
 

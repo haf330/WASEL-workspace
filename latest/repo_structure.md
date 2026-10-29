@@ -2,7 +2,7 @@
 
 ## Supplied route reference analysis — 2026-10-29
 
-`latest/talabetak_route_data_analysis.md` records structural findings and proposed uses of the owner-supplied route workbook. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T006 records the remaining authority, identifiers, service and allocation questions. Geographic implementation/evaluation remains paused.
+`latest/talabetak_route_data_analysis.md` records structural findings and a later owner-reported routing clarification. `latest/core_order_intake_discussion.md` records the current one-normal/one-bulky Beirut rule, one-route outside-Beirut rule, bounded Achrafiye assignments and owner-authorized provisional total-order >10 kg bulky test rule. The threshold is a future replaceable company-policy setting; no runtime configuration, schema or input contract was changed. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T002/T006 retain exact external rules, corrected mappings, Beirut scope, IDs and missing-weight questions. Geographic implementation/evaluation remains paused.
 
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 
