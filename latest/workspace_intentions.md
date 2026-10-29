@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Consolidate branch labels — intention, 2026-10-29
+
+Owner asks why task branches accumulated and requests an appropriate quick resolution. Start: workspace `737231562448261d86b7170f8bf77390658a5d9d`, application `a6457100d38283cba47571f1814a358ac36608b0`; both clean, both origins refreshed. Keep the current cumulative `codex/confirmed-order-reconciliation` branch for this owner's continuing order work, plus main. Preserve teammate intake/source-price worktrees and paused geographic branches.
+
+Plan: verify ancestry, archive retired tips under recoverable `archive/2026-10-29/...` tags, publish/verify those tags before removing redundant local/remote branch labels for completed UTF-8 fixes, shared checking, review and submission. Workspace-only obsolete architecture-review label may also retire after ancestry verification. The old workspace review branch has unique planning notes: archive its exact tip rather than discarding or merging them. Detach only clean obsolete owner checkouts at the same commit, preserving every file/directory and ignored artifact. No product merge, code change, tests, PR, teammate branch edit or worktree deletion. Record final refs and adopt reuse of one cumulative branch per active owner/workstream; individual increments use focused commits, with new branches only when isolation is needed. This updates the earlier per-increment practice at the owner's direction.
+
+
 ## Implement accepted bounded reconciliation — 2026-10-29
 
 **Completed bounded slice:** application `a6457100d38283cba47571f1814a358ac36608b0` is committed, pushed and remote-verified. One saved-unknown lookup claim, separate context, exact prepared request, honest evidence/case provenance and preserved observed numbers are implemented under accepted policy. All 1,077 tests (67 new), Ruff, eleven README examples, offline packages/wheel demos and 28/60 dashboard structural checks pass. The transient unchanged geographic deadline failure passed alone and in the full rerun; geography was not edited. See the current handoff for exact evidence/remaining gaps and the enclosing commit for the workspace SHA. Temporary blocking is not a permanent product limitation: a separate safe-recovery protocol remains required. No main product integration, PR, real service/model/Google call, spend, external message or takeover. Final intake/main refresh is recorded in the handoff; preserve their independent completed branches.
