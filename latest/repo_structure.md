@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Bounded intake grounding — 2026-10-30
+
+Application `intake/grounding.py` adds finite Decimal/fragility interpretation and raw occurrence/negation checks through existing `state.py`/`check_evidence` field holds. `tests/integration/test_intake_grounding.py` adds 63 offline regressions; `docs/intake-grounding.md` lists exact supported forms and limits. Existing coordinator and schemas remain; there is no separate delivery-instruction field or intake service. Workspace host fixture citations/hold assertions are updated without live execution. Existing checkouts are preserved; linked `WASEL-intake-workspace/` checkouts reuse the cumulative remote intake branches. [Evidence and handoff](intake_grounding_increment.md); dashboard remains 27/59.
+
 ## Address conversation repair — 2026-10-29
 
 The confirmed saved-question/repeated-confirmation regression is repaired in the cumulative intake increment. Adequacy evidence and questions remain observations; only accepted field changes or explicit source-evidenced address_statements add delivery facts. The existing proposal now classifies place_question/cannot_identify using current-message evidence. The assessment request binds that dialogue kind; its result adds code-derived candidate descriptions/map links from known findings. Questions cannot grant sufficiency. Collection replies answer the place question from those findings and ask an alternative locating clue after inability, preserving actual-change acknowledgements and all completion/check/approval gates.

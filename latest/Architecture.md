@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded intake grounding — 2026-10-30
+
+The existing intake reducer now checks supported price/fragility values against exact cited evidence and applies bounded negation guards to fragility and address-carried delivery instructions, including asserted address statements. Unsupported attribution and ambiguous references/occurrences retain affected-field holds; older values/defaults cannot restore readiness. Raw source/quote/order and existing semantic review, completion, checker and confirmation architecture remain. No new service/schema/pipeline or prompt. [Scope, ownership and actual offline evidence](intake_grounding_increment.md): 1,153 application tests, 14 scripted host tests and 54 fixture assertions pass; c06/r06 are reproduced before and held after. Dashboard stays 27/59. General semantics/extractor accuracy, T001/T007 and production readiness remain open.
+
 ## Address conversation repair — 2026-10-29
 
 The confirmed saved-question/repeated-confirmation regression is repaired in the cumulative intake increment. Adequacy evidence and questions remain observations; only accepted field changes or explicit source-evidenced address_statements add delivery facts. The existing proposal now classifies place_question/cannot_identify using current-message evidence. The assessment request binds that dialogue kind; its result adds code-derived candidate descriptions/map links from known findings. Questions cannot grant sufficiency. Collection replies answer the place question from those findings and ask an alternative locating clue after inability, preserving actual-change acknowledgements and all completion/check/approval gates.

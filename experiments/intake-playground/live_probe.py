@@ -34,7 +34,8 @@ def seed_review(session, *, order_overrides=None):
                     "field": k,
                     "value": v,
                     "kind": "addition",
-                    "evidence": [{"message_id": "fixture-record", "excerpt": json.dumps(v)}],
+                    # Cite the structured field attribution, not an anonymous scalar.
+                    "evidence": [{"message_id": "fixture-record", "excerpt": source}],
                 }
                 for k, v in raw.items()
                 if k in FIELDS and v is not None

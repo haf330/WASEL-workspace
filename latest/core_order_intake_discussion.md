@@ -1,5 +1,9 @@
 # Core order intake discussion — 2026-10-23
 
+## Accepted bounded source grounding — 2026-10-30
+
+The user's grounding task authorizes the finite deterministic c06/r06 fix within existing intake, with unsupported/ambiguous evidence held for clarification and exact raw provenance preserved. Decimal numeric equality is accepted: 18.45 citing 18.4500 passes; implementation preserves the first cited scale. No monetary thresholds, inferred company rules, currency conversion or sender-phone assumptions. Delivery instructions retain the existing address carrier rather than adding the experiment's flat slot. Per-field evidence refusal retains an invalid hold and independent valid updates; shared interpretation references remain atomic. User later authorizes the bounded handoff after progress checks and one explicit pause-only message; the interrupted source-price chat acknowledged pause, while completed separate repair remains preserved. See [actual implementation, evidence and remaining limits](intake_grounding_increment.md). General linguistic/semantic acceptance and T001/T007 remain unresolved.
+
 ## Accepted repair: questions are not delivery facts — 2026-10-29
 
 Owner authorized “let’s work on a fix” after reviewing the captured clarification loop. This supersedes automatic promotion of generic address_evidence into clarified_address. Evidence observations remain chronological context; accepted field changes and explicit address_statements retain source-evidenced locating facts/uncertainty. An ordinary question is not an address addition, correction, confirmation or statement that no further detail is available. Current-message evidenced dialogue classification uses the existing proposal call; no new classifier call or phrase list.

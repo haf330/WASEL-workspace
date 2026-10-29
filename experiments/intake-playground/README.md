@@ -1,5 +1,16 @@
 # Local single-order conversation host
 
+## Bounded grounding compatibility — 2026-10-30
+
+The application now refuses unsupported price/fragility attribution and clipped
+negation using its existing field holds. See `WASEL/docs/intake-grounding.md` for
+the finite vocabulary and address-carried instruction behavior. Structured seed
+proposals cite their actual complete JSON source; positive price corrections cite
+their own fixture values. Offline verification asserts foreign-source holds and
+subsequent repair. **14 scripted host tests and 54 fixture assertions pass** with
+external sockets/DNS blocked; host lint/format passes. No live probe, new model
+call, budget change, host retry change or restarted owner session is included.
+
 ## Current repaired address-dialogue preview — 2026-10-29
 
 Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8776`.

@@ -1,5 +1,9 @@
 # Single-order intake working specification — 2026-10-28
 
+## Bounded source grounding implemented — 2026-10-30
+
+The authorized increment closes the exact c06 ungrounded-price/r06 clipped-negation controls within the current reducer. Supported price/fragility attribution, exact unique merchant source quotes and conservative raw occurrence guards now hold invalid/ambiguous fields even over old values/defaults. Delivery instructions stay in address fields, including guarded explicit statements. Shared interpretation prevalidation, semantic review, completion/check/summary/confirmation and partial state remain. Exact bounded forms/failures are in product `docs/intake-grounding.md`; [workspace evidence](intake_grounding_increment.md) records 1,153 app tests, 14 scripted host tests, 54 assertions and before/after controls. This supersedes older “both findings open” descriptions only for the documented deterministic forms, not broad language acceptance, arbitrary correction chains or T001/T007. Dashboard remains 27/59; no model calls or production-readiness claim.
+
 ## Address conversation repair — 2026-10-29
 
 The confirmed saved-question/repeated-confirmation regression is repaired in the cumulative intake increment. Adequacy evidence and questions remain observations; only accepted field changes or explicit source-evidenced address_statements add delivery facts. The existing proposal now classifies place_question/cannot_identify using current-message evidence. The assessment request binds that dialogue kind; its result adds code-derived candidate descriptions/map links from known findings. Questions cannot grant sufficiency. Collection replies answer the place question from those findings and ask an alternative locating clue after inability, preserving actual-change acknowledgements and all completion/check/approval gates.

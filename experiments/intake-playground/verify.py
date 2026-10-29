@@ -3,6 +3,7 @@
 No network calls, no extractor accuracy claims, no new conversational dataset.
 """
 
+import gc
 import json
 import tempfile
 from pathlib import Path
@@ -54,6 +55,16 @@ def change(field, value, kind="addition"):
         "kind": kind,
         "evidence": [{"message_id": "fixture-record", "excerpt": source}],
     }
+
+
+def evidenced_price(current, value):
+    """A structured fixture correction with its actual cited value."""
+    text = json.dumps(fixture["order"] | {"order_price": value}, ensure_ascii=False)
+    message_id = f"price-record-{len(current.transcript)}"
+    current.transcript.append({"id": message_id, "role": "merchant", "text": text})
+    result = change("order_price", value, "correction")
+    result["evidence"] = [{"message_id": message_id, "excerpt": text}]
+    return result
 
 
 s = session()
@@ -124,26 +135,27 @@ s.apply(
 )
 check(s.details["parcel_count"] == 3)
 check("order_price" in s.invalid)
-s.apply(proposal(changes=[change("order_price", "0", "correction")], intent="no_change"))
+s.apply(proposal(changes=[evidenced_price(s, "0")], intent="no_change"))
 check(s.snapshot()["status"] == "ready_for_checking")
-s.apply(proposal(changes=[change("order_price", "1.234500", "correction")], intent="no_change"))
+s.apply(proposal(changes=[evidenced_price(s, "1.234500")], intent="no_change"))
 check(s.snapshot()["canonical_order"]["order_price"] == "1.234500")
+latest_evidence = [{"message_id": s.transcript[-1]["id"], "excerpt": s.transcript[-1]["text"]}]
 revision = s.revision
-try:
-    bad = change("customer_name", "ignored")
-    bad["evidence"][0]["message_id"] = "foreign"
-    s.apply(proposal(changes=[bad]))
-except ValueError:
-    pass
-else:
-    raise AssertionError("Foreign evidence was accepted")
-check(s.revision == revision)
+old_name = s.details["customer_name"]
+bad = change("customer_name", "ignored")
+bad["evidence"][0]["message_id"] = "foreign"
+result = s.apply(proposal(changes=[bad], intent="no_change"))
+check(bool(result["rejected"]) and s.details["customer_name"] == old_name)
+check("customer_name" in s.invalid)
+check(s.revision > revision and s.check_request is None)
+s.apply(proposal(changes=[change("customer_name", old_name, "correction")], intent="no_change"))
+check(s.snapshot()["status"] == "ready_for_checking")
 s.apply(proposal(changes=[change("merchant_id", "foreign", "correction")], intent="no_change"))
 check("merchant_id" not in s.details)
 check(bool(s.trace[-1]["result"]["rejected"]))
-s.apply(proposal(intent="continue"))
+s.apply(proposal(intent="continue", intent_evidence=latest_evidence))
 check(not s.complete and s.snapshot()["status"] == "collecting")
-s.apply(proposal(intent="finished"))
+s.apply(proposal(intent="finished", intent_evidence=latest_evidence))
 check(s.snapshot()["status"] == "ready_for_checking")
 s.apply(proposal(address_quality="needs_detail", intent="no_change"))
 check(s.snapshot()["status"] == "needs_details")
@@ -184,7 +196,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check(budget.view()["calls"] == 33)
     check(Budget(Path(tmp) / "usage.sqlite3").view()["reserved_usd"] == "1.98")
     check("transcript" not in Path(tmp, "usage.sqlite3").read_bytes().decode(errors="ignore"))
-s.apply(proposal(intent="cancel"))
+    # Release unreachable sqlite connection cycles before Windows fixture cleanup.
+    gc.collect()
+s.apply(proposal(intent="cancel", intent_evidence=latest_evidence))
 check(s.snapshot()["status"] == "cancelled")
 try:
     s.apply(proposal())
