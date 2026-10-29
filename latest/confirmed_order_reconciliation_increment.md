@@ -1,0 +1,13 @@
+# Bounded confirmed-order reconciliation
+
+## Reservation and decision gate — 2026-10-29
+
+The new reconciliation owner reserves one application-owned lookup for an eligible uncertain/interrupted submission. Paired task branches: `codex/confirmed-order-reconciliation`; application base `2b5b182cc5e1a1a87e67841e33115112f022546c`, workspace base `774b5fa4c6bda18f1eb3c5ee7b666ce37ce392eb`. Shared-main reservation base `f62189841fa341391e9fa8be59838fe8b5a80da2`. Existing checkouts, intake ownership and reservations remain intact. Completed submission is separately published, not assumed integrated.
+
+Before product edits, inspect current submission/lookup/case/journal/SQLite/synthetic contracts and settle genuine policy gaps. An interruption timestamp, cancellation, process loss or local timeout does not prove a dispatched company request cannot finish later. No lease/liveness authority exists today. Define eligibility, lookup ownership with uncertain commits/interruption, and application of found/noncreation evidence without rewriting the creation report. This document currently records intended scope, not accepted new execution policy.
+
+Intended behavior: load the exact saved creation request and evidence; obtain established account context for the new lookup without changing creation context; execute one existing lookup-port call; validate exact binding and chronology; atomically retain lookup evidence/provenance and appropriate case changes. Preserve official numbers observed even if local saving fails. Found may establish acceptance; authoritative noncreation is separate evidence and never automatically rejected/failed or safe retry permission. Empty, denied, unavailable, invalid and inconclusive results preserve uncertainty. Never resend creation or reopen its claim.
+
+Completion requires an actual synthetic demonstration and meaningful durable SQLite integration checks covering active submission refusal, concurrency, interruption/restart, binding/chronology, found/noncreation/inconclusive, access/transport/data failures, uncertain writes, accepted-number persistence failure and case conflicts. Update affected product guide/README, living documents, dashboard, decisions and handoff; publish exact paired task SHAs. Tests prove local behavior only. Recovery as a whole remains incomplete.
+
+Exclusions: intake/reviewer takeover, geography work, real company/channel/LLM/Google calls, evaluation spending, T001/T007 settlement, merchant command/confirmation step, later-instruction queue, amendments, rejection correction/resubmission, automatic retries/polling, invented company guarantees, PR, unrelated merge, deployment or messages to another chat.
