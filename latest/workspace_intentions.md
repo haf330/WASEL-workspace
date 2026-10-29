@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Geographic/intake bounded integration — completed and published, 2026-10-29
+
+Pre-work intention 90a0d61 and shared-main reservation f621898 preceded product changes. Verified paired task commits are application `e998bebd426938e5955ddbbfcd51615de73dfe24` and workspace `d95cf241cd2e890c06c1e6274aa64a9ddbe973b0`. Required weight, curated reference/service policy and actual resolver/checker/review host composition are implemented and bounded live-tested. 1050 app tests, 11 host tests, 51 assertions, lint/format, examples, builds and installed-wheel checks pass. Both task refs verified after transient DNS recovery; close the narrow reservation on shared main without merging product/docs branches or altering the separate reconciliation owner. Full acceptance/production mappings/T001 remain incomplete; original data, budgets and owner sessions preserved. See the paired handoff/evidence for exact limits.
+
 ## Bounded confirmed-order reconciliation — intention, 2026-10-29
 
 Owner requests one application-owned lookup for an eligible uncertain/interrupted submission, preserving the exact creation journal, attempt history and original context. Actual paired branches `codex/confirmed-order-reconciliation` were verified absent and created in isolated `WASEL-reconciliation-workspace/` and its independent `WASEL/` worktree. Starting task bases: workspace `774b5fa4c6bda18f1eb3c5ee7b666ce37ce392eb`, application `2b5b182cc5e1a1a87e67841e33115112f022546c`. Refreshed shared mains: workspace `f62189841fa341391e9fa8be59838fe8b5a80da2`, application `03fb2e61510b744e8efb06b73d97ce790b79d8c0`. Separate intake is now `31ac53f5bf5d4b8834d0831021422acd1c654bea` (workspace `90a0d610b7b2f093560fec7b54f94d17c3158147`); preserve its ownership and newly published reservations. Submission/reviewer are published task work, not assumed integrated.
