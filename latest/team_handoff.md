@@ -29,11 +29,13 @@ spending, real-data permission, menu/queue/amendments, broader recovery or deplo
 T001/T007, paused geography and existing budgets remain unchanged.
 
 Owner-approved future sequential work targets main directly; AGENTS.md and
-team_workflow.md persist the revised policy. This integration reservation is the only
-current scope here; older product-ownership tables below are historical checkpoints.
-Unrelated/paused work is preserved. Publishing this workspace checkpoint precedes
-retirement of only the two named completed branches per repository, with exact
-ancestry verification and clean worktree detachment. Retirement is still pending.
+team_workflow.md persist the revised policy. The integration reservation is now closed. Older product-ownership tables below
+retain their checkpoint history; unrelated/paused work is preserved. Workspace
+content checkpoint `070d1aad60c15e1ada0e91fa34c868d8ecf37d3e` was published before
+retirement. All four exact original tips passed published-main ancestry checks.
+Both named completed pointers in each repository are deleted locally and remotely;
+remote absence is verified. Four clean old worktrees are detached at their original
+tips with files intact. No unrelated pointer, file or history was deleted.
 See [scope, merge decisions and evidence](intake_submission_integration.md).
 
 

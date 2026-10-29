@@ -98,3 +98,22 @@ Preserve worktree files by detaching clean old checkouts, and preserve unrelated
 source-price/geography pointers. No force push, history rewriting, PR or deployment.
 The owner-approved main-first workflow is persisted in AGENTS.md/team_workflow.md;
 it is an instruction policy, not a new server-side branch protection mechanism.
+
+
+### Completed retirement — 2026-10-30
+
+Application main `01c419a7f42ed819b13d7b15438b2324ead2f63f` and workspace content
+checkpoint `070d1aad60c15e1ada0e91fa34c868d8ecf37d3e` were published and exact-ref
+verified before retirement. All original tips in the pairing table pass ancestry
+checks against their published `origin/main`. Deleted pointers, locally and remotely:
+
+- Application: `codex/confirmed-order-reconciliation` and `codex/single-order-intake`.
+- Workspace: `codex/confirmed-order-reconciliation` and `codex/single-order-intake-discussion`.
+
+Remote absence is verified. `WASEL-intake-workspace` and
+`WASEL-reconciliation-workspace` (including their nested application checkouts) were
+clean and are now detached at their original exact tips. Their files remain intact;
+no worktree directory was removed. Unrelated source-price and paused geography
+pointers and prior archive tags remain. History is recoverable through main or the
+exact saved SHAs; no force-push or rewrite occurred. The final workspace closure
+commit follows the content checkpoint above and is reported at publication.

@@ -531,3 +531,17 @@ intake_submission_integration.md. Publish this workspace checkpoint before retir
 only the named integrated pointers; cleanup is pending exact published ancestry.
 No new branch/worktree, paid/service/model/channel calls, core refactor, schema/table,
 queue/router/amendment workflow, real-data enablement, PR or deployment.
+
+
+## Main integration and branch retirement complete — 2026-10-30
+
+Application `01c419a7f42ed819b13d7b15438b2324ead2f63f` and workspace content
+checkpoint `070d1aad60c15e1ada0e91fa34c868d8ecf37d3e` were published and exact-ref
+verified before cleanup. Exact completed tips bac8ab9/8291b2b (application) and
+fb256f4/6dfdf08 (workspace) are ancestors of their published main. Retired only
+application codex/confirmed-order-reconciliation + codex/single-order-intake and
+workspace codex/confirmed-order-reconciliation + codex/single-order-intake-discussion
+locally/remotely; remote absence verified. Four old clean worktrees remain detached
+at those same tips, with files intact. Unrelated/paused source-price/geography refs
+and existing archive tags remain. Reservation 94afefd is closed; final workspace
+closure commit is reported after committing/publishing, without a self-hash claim.

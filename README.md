@@ -2,8 +2,8 @@
 
 ## Current unified main — 2026-10-30
 
-Both completed intake and reconciliation histories are integrated locally on main;
-application `01c419a` is published with the optional confirmed-intake submission
+Both completed intake and reconciliation histories are integrated and published on
+main in both repositories; application `01c419a` is published with the optional confirmed-intake submission
 connection and bilingual merchant outcome replies. The local playground remains
 review-only unless its composition supplies a submitter. Sequential work now targets
 main directly; see AGENTS.md and team_workflow.md. Verification: 1,364 offline tests,
