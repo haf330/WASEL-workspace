@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Assess geographic resolver and intake connection — intention, 2026-10-29
+
+Owner asks whether to start connecting geographic resolution to the current intake. Bases: workspace `f1c2f230e30a884d0d9dda1ab4efa1c128875a9e`; application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Both established origins fetched. Inspect actual intake/checker/resolver composition, required-weight gap, published geographic work and current ownership/decisions read-only. Define the smallest checkable integration, accepted normal/bulky test rules and remaining material choices before product edits. Treat this as starting integration work, without silently restarting the paused geographic benchmark, spending, sending company data externally, merging another owner or declaring full mapping/API authority. No product code, workbook or credentials change in this assessment; no paid/model/provider call. Record findings and any necessary scope questions, preserve user source inputs and publish reviewed workspace records on the existing branch.
+
 ## Require weight for every order — intention, 2026-10-29
 
 Owner corrects the proposed Beirut-only weight question: "no, always ask for the weight". Bases: workspace `af4cfabc8823fd38888d5cd08787b3c18d4a3005`; application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Record the accepted intake requirement to obtain valid weight for every order, including outside Beirut; ask when absent/invalid, without repeating already supplied valid information. Supersede missing-weight policy uncertainty for this intake requirement while preserving the provisional total-order >10 kg test rule. Update affected decision/question/living/handoff records, review README/dashboard and preserve product/geographic pause. Documentation only: no runtime/schema or workbook change, paid call, product test or merge. Publish reviewed workspace records on the current branch.
