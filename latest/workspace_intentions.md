@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Reserve geographic/intake test integration — intention, 2026-10-29
+
+Owner-approved continuation is recorded at workspace `90a0d61` before product edits, from app `31ac53f5bf5d4b8834d0831021422acd1c654bea` and geographic checkpoint `6f2d2757c8c1449e45975b6e225e651d7f9f232b`. Publish the same-intake-owner reservation on shared main. Implement configured required weight, curated reference/service selection, bounded candidate context and actual resolver/checker/review host wiring; preserve existing guards, budgets, private data and separate submission ownership. Test with offline checks plus bounded real-model development probes using invented/nonprivate customer inputs. No full benchmark, final30, real customer retention, live company/channel/submission, deployment, source-data publication or main product merge. Update and publish paired task-branch evidence normally. This reservation itself changes coordination records only.
+
 ## Standing instruction — 2026-10-28
 
 The owner requested: "always at least commit intentions in workspace" and "commit workspace what you think should be committed". Record and commit intentions for substantive work, including scratch experiments and planning-only tasks. Preserve the difference between an intention, completed work, verified work and published work. `AGENTS.md` and `team_workflow.md` carry the standing rule.
