@@ -1,0 +1,824 @@
+"""Local experimental conversation server. No transcript or key logging/storage."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import os
+import secrets
+import sqlite3
+import threading
+import time
+from decimal import Decimal
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from core import ROOT, TOOL, Intake, Proposal
+
+# isort: split
+
+import httpx
+from pydantic import ValidationError
+from wasel_core.geography.execution import LimitReached
+from wasel_core.intake.replies import collection_reply
+from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
+from wasel_runtime.geography.settings import load_credentials_file
+from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
+from workflow import conversation
+
+HERE = Path(__file__).resolve().parent
+MODEL = "openai/gpt-6-luna"
+PROVIDER = "azure"
+BACKUP_MODEL = "openai/gpt-6-luna"
+BACKUP_PROVIDER = "azure"
+REVIEW_PROMPT = (ROOT / "WASEL/src/wasel_core/intake/semantic_instructions.md").read_text(
+    encoding="utf-8"
+)
+INPUT_PRICE = Decimal("0.75")
+OUTPUT_PRICE = Decimal("3.75")
+MAX_TOKENS = 2400
+MAX_CONTEXT_BYTES = 48000
+MAX_CALL_SECONDS = 35
+CALL_RESERVATION = Decimal("0.06")
+LIMIT = Decimal("2")
+PROMPT = (ROOT / "WASEL/src/wasel_core/intake/instructions.md").read_text(encoding="utf-8")
+
+
+class Budget:
+    def __init__(self, path):
+        self.path = path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(path) as db:
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS budget(id INTEGER PRIMARY KEY, ceiling TEXT, reserved TEXT, reported TEXT, calls INTEGER, unknown INTEGER)"
+            )
+            db.execute("INSERT OR IGNORE INTO budget VALUES(1,'2','0','0',0,0)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY, status TEXT, model TEXT, provider TEXT, reported TEXT, prompt_tokens INTEGER, completion_tokens INTEGER)"
+            )
+            rows = db.execute("SELECT reported FROM attempts").fetchall()
+            if rows:
+                # Reconcile only known provider-reported usage; unknown requests keep their full hold.
+                committed = sum(
+                    (Decimal(row[0]) if row[0] is not None else CALL_RESERVATION for row in rows),
+                    Decimal("0"),
+                )
+                db.execute("UPDATE budget SET reserved=? WHERE id=1", (str(committed),))
+            if db.execute("SELECT ceiling FROM budget WHERE id=1").fetchone()[0] != "2":
+                raise ValueError("Intake budget limit mismatch; refusing to reset it.")
+
+    def view(self):
+        with sqlite3.connect(self.path) as db:
+            ceiling, reserved, reported, calls, unknown = db.execute(
+                "SELECT ceiling,reserved,reported,calls,unknown FROM budget WHERE id=1"
+            ).fetchone()
+        return {
+            "ceiling_usd": ceiling,
+            "reserved_usd": reserved,
+            "reported_usd": reported,
+            "remaining_reservation_usd": str(Decimal(ceiling) - Decimal(reserved)),
+            "calls": calls,
+            "unknown_cost_calls": unknown,
+            "per_call_reservation_usd": str(CALL_RESERVATION),
+        }
+
+    def reserve(self, model=MODEL, provider=PROVIDER):
+        with sqlite3.connect(self.path) as db:
+            db.execute("BEGIN IMMEDIATE")
+            ceiling, reserved = map(
+                Decimal, db.execute("SELECT ceiling,reserved FROM budget WHERE id=1").fetchone()
+            )
+            if reserved + CALL_RESERVATION > ceiling:
+                raise ValueError(
+                    "Intake budget exhausted. No call was made. Export your case; the budget is not reset by New conversation."
+                )
+            db.execute(
+                "UPDATE budget SET reserved=?, calls=calls+1, unknown=unknown+1 WHERE id=1",
+                (str(reserved + CALL_RESERVATION),),
+            )
+            cursor = db.execute(
+                "INSERT INTO attempts(status,model,provider) VALUES('reserved',?,?)",
+                (model, provider),
+            )
+            return cursor.lastrowid
+
+    def finish(self, attempt, reply):
+        usage = reply.get("usage") or {}
+        cost = usage.get("cost")
+        amount = Decimal(str(cost)) if cost is not None else None
+        if amount is not None and (not amount.is_finite() or amount < 0):
+            raise ValueError("Invalid usage cost returned by model provider.")
+        with sqlite3.connect(self.path) as db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT status FROM attempts WHERE id=?", (attempt,)).fetchone()
+            if row is None or row[0] != "reserved":
+                raise ValueError("Budget attempt is missing or already settled.")
+            total = Decimal(db.execute("SELECT reported FROM budget WHERE id=1").fetchone()[0])
+            if amount is not None:
+                reserved = Decimal(
+                    db.execute("SELECT reserved FROM budget WHERE id=1").fetchone()[0]
+                )
+                db.execute(
+                    "UPDATE budget SET reported=?,reserved=?,unknown=unknown-1 WHERE id=1",
+                    (str(total + amount), str(reserved - CALL_RESERVATION + amount)),
+                )
+            db.execute(
+                "UPDATE attempts SET status='returned',reported=?,prompt_tokens=?,completion_tokens=? WHERE id=?",
+                (
+                    str(amount) if amount is not None else None,
+                    usage.get("prompt_tokens"),
+                    usage.get("completion_tokens"),
+                    attempt,
+                ),
+            )
+
+
+class TechnicalFailure(ValueError):
+    """Unusable remote review attempt; local guard failures are different."""
+
+
+class Endpoint:
+    def __init__(
+        self,
+        key,
+        budget,
+        enabled,
+        *,
+        model=MODEL,
+        provider=PROVIDER,
+        backup_model=BACKUP_MODEL,
+        backup_provider=BACKUP_PROVIDER,
+    ):
+        self.key = key
+        self.budget = budget
+        self.enabled = enabled
+        self.model, self.provider = model, provider
+        self.backup_model, self.backup_provider = backup_model, backup_provider
+        self.verified_at = {}
+        self.route_names = {}
+        self.token_parameters = {}
+        self.reasoning_mandatory = {}
+
+    def verify(self, model=None, provider=None, *, audit=False):
+        model, provider = model or self.model, provider or self.provider
+        # Public metadata request only. No generation and no geographic API.
+        with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
+            response = client.get(f"https://openrouter.ai/api/v1/models/{model}/endpoints")
+            response.raise_for_status()
+            endpoints = response.json()["data"]["endpoints"]
+        matches = [e for e in endpoints if e.get("tag") == provider and e.get("status") == 0]
+        if not matches:
+            raise TechnicalFailure("Selected endpoint is unavailable.")
+        if len(matches) != 1:
+            raise ValueError("Selected endpoint metadata is ambiguous.")
+        endpoint = matches[0]
+        required = {"response_format", "structured_outputs"} if audit else {"tools", "tool_choice"}
+        supported = set(endpoint["supported_parameters"])
+        token_parameter = next(
+            (name for name in ("max_tokens", "max_completion_tokens") if name in supported), None
+        )
+        if token_parameter is None:
+            raise ValueError("Selected route lacks a supported output-token bound.")
+        if not required <= supported:
+            raise ValueError("Selected endpoint does not advertise required tools support.")
+        if (
+            Decimal(endpoint["pricing"]["prompt"]) * 1_000_000 > INPUT_PRICE
+            or Decimal(endpoint["pricing"]["completion"]) * 1_000_000 > OUTPUT_PRICE
+        ):
+            raise ValueError("Endpoint price exceeds configured ceiling; no model calls allowed.")
+        with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
+            response = client.get("https://openrouter.ai/api/v1/endpoints/zdr")
+            response.raise_for_status()
+            eligible = response.json()["data"]
+        if not any(e.get("model_id") == model and e.get("tag") == provider for e in eligible):
+            raise ValueError(
+                "Selected route is not listed for zero-data-retention; no call allowed."
+            )
+        with httpx.Client(timeout=15, trust_env=False, follow_redirects=False) as client:
+            response = client.get("https://openrouter.ai/api/v1/models")
+            response.raise_for_status()
+            metadata = next((m for m in response.json()["data"] if m["id"] == model), None)
+        if metadata is None:
+            raise ValueError("Selected model metadata missing; no inference allowed.")
+        self.reasoning_mandatory[model] = bool((metadata.get("reasoning") or {}).get("mandatory"))
+        self.route_names[(model, provider)] = endpoint["provider_name"]
+        self.token_parameters[(model, provider)] = token_parameter
+        self.verified_at[(model, provider, audit)] = time.time()
+
+    def generate(self, messages, *, proposal, timeout, audit=False, backup=False):
+        if not self.enabled or not self.key:
+            raise ValueError(
+                "Live model is disabled or credentials are missing. Restart with --live and an ignored credentials file."
+            )
+        model = self.backup_model if backup else self.model
+        provider = self.backup_provider if backup else self.provider
+        verified = self.verified_at.get((model, provider, audit), 0)
+        if time.time() - verified > 3600:
+            try:
+                self.verify(model, provider, audit=audit)
+            except httpx.HTTPError as error:
+                raise TechnicalFailure("Endpoint metadata service unavailable") from error
+        # Repeating identical pricing metadata does not reset/reserve any usage.
+        body = {
+            "model": model,
+            "messages": messages,
+            "provider": {
+                "only": [provider],
+                "allow_fallbacks": False,
+                "require_parameters": True,
+                "data_collection": "deny",
+                "zdr": True,
+            },
+            "max_tokens": MAX_TOKENS,
+            "tools": [TOOL],
+            "tool_choice": {"type": "function", "function": {"name": "propose_order_changes"}}
+            if proposal
+            else "none",
+        }
+        token_parameter = self.token_parameters.get((model, provider), "max_tokens")
+        if token_parameter != "max_tokens":
+            body[token_parameter] = body.pop("max_tokens")
+        if proposal and model == "openai/gpt-6-luna":
+            # Luna Chat Completions function calling requires reasoning none.
+            body["reasoning"] = {"effort": "none"}
+        if not proposal and not audit:
+            body.pop("tools")
+            body.pop("tool_choice")
+            body["messages"] = [dict(item) for item in messages]
+            body["messages"][0]["content"] += (
+                "\nThis is the FINAL REPLY phase. The proposal tool has finished. "
+                "Return one concise merchant-facing reply, with no tool call or JSON. "
+                "Read the actual final tool result. Do not mention internal semantic review."
+            )
+        if audit:
+            body.pop("tools")
+            body.pop("tool_choice")
+            if not self.reasoning_mandatory.get(model, True):
+                body["reasoning"] = {"enabled": False}
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "order_semantic_audit",
+                    "strict": True,
+                    "schema": audit_schema(strict_objects=model.startswith("openai/")),
+                },
+            }
+        if len(json.dumps(body, ensure_ascii=False).encode()) > MAX_CONTEXT_BYTES:
+            raise ValueError(
+                "Conversation context limit reached; no silent truncation. Export and start a new conversation."
+            )
+        attempt = self.budget.reserve(model, provider)
+        try:
+            with httpx.Client(
+                timeout=min(timeout, MAX_CALL_SECONDS), trust_env=False, follow_redirects=False
+            ) as client:
+                response = client.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    json=body,
+                    headers={
+                        "Authorization": "Bearer " + self.key,
+                        "X-OpenRouter-Title": "WASEL local intake experiment",
+                    },
+                )
+            if not response.is_success:
+                try:
+                    reported = response.json().get("error", {})
+                    detail = str(reported.get("message", ""))[:350]
+                    raw = (reported.get("metadata") or {}).get("raw")
+                    if isinstance(raw, str):
+                        parsed = json.loads(raw)
+                        detail += " " + str((parsed.get("error") or {}).get("message", ""))[:500]
+                except (ValueError, AttributeError, TypeError):
+                    detail = ""
+                failure = ValueError if response.status_code in (401, 403) else TechnicalFailure
+                raise failure(
+                    f"Model request failed (HTTP {response.status_code}). {detail} No automatic retry or fallback. Reserved cost remains held."
+                )
+            reply = response.json()
+            self.budget.finish(attempt, reply)
+        except (httpx.HTTPError, json.JSONDecodeError):
+            raise TechnicalFailure(
+                "Model connection failed or returned unusable data. No automatic retry. Reserved cost remains held; external usage may be unknown."
+            ) from None
+        expected_provider = self.route_names.get((model, provider), "").casefold()
+        if (
+            reply.get("model") != model
+            or str(reply.get("provider", "")).casefold() != expected_provider
+        ):
+            raise ValueError("Unexpected returned model/provider; result not applied.")
+        choices = reply.get("choices", [])
+        if len(choices) != 1 or choices[0].get("finish_reason") in ("length", "content_filter"):
+            raise TechnicalFailure(
+                f"Model output unusable ({choices[0].get('finish_reason') if choices else 'no choice'}); no automatic retry."
+            )
+        message = choices[0]["message"]
+        if message.get("refusal"):
+            raise TechnicalFailure("Model refused this request; no changes assumed.")
+        return message, {
+            "finish_reason": choices[0].get("finish_reason"),
+            "returned_tool_count": len(message.get("tool_calls") or []),
+            "content_type": type(message.get("content")).__name__,
+            "attempt": attempt,
+            "route": provider,
+            "instruction_fingerprint": hashlib.sha256(
+                json.dumps(
+                    [m.get("content") for m in body["messages"] if m.get("role") == "system"]
+                ).encode()
+            ).hexdigest(),
+            "model": reply["model"],
+            "provider": reply["provider"],
+            "reported_cost_usd": str((reply.get("usage") or {}).get("cost")),
+            "prompt_tokens": (reply.get("usage") or {}).get("prompt_tokens"),
+            "completion_tokens": (reply.get("usage") or {}).get("completion_tokens"),
+        }
+
+
+class App:
+    def __init__(self, endpoint, routing_runtime=None):
+        self.endpoint = endpoint
+        self.routing_runtime = routing_runtime
+        self.sessions = {}
+        self.lock = threading.Lock()
+        self.csrf = secrets.token_urlsafe(24)
+
+    def new_session(self):
+        session = Intake(
+            geography_context=(
+                self.routing_runtime.reference.snapshot_for if self.routing_runtime else None
+            )
+        )
+        session.routing_runtime = self.routing_runtime
+        self.sessions[session.id] = session
+        return session
+
+    def view(self, session):
+        flow = conversation(session)
+        state = flow.snapshot()
+        review = flow.review()
+        current_geography = bool(
+            state["status"] == "ready_for_checking"
+            and session.check_request
+            and review
+            and review.checks
+            and review.checks.matches_request(session.check_request)
+        )
+        return state | {
+            "budget": self.endpoint.budget.view(),
+            "model": self.endpoint.model,
+            "provider": self.endpoint.provider,
+            "live": self.endpoint.enabled and bool(self.endpoint.key),
+            "prompt": PROMPT,
+            "prompt_version": "single-order-intake-v2-semantic",
+            "limits": {
+                "model_calls_per_turn": 6,
+                "model_seconds_per_call": MAX_CALL_SECONDS,
+                "context_bytes": MAX_CONTEXT_BYTES,
+            },
+            "semantic_models": {
+                "primary": self.endpoint.model,
+                "primary_route": self.endpoint.provider,
+                "backup": self.endpoint.backup_model,
+                "backup_route": self.endpoint.backup_provider,
+            },
+            "semantic_model_calls": getattr(session, "semantic_calls", []),
+            "review_prompt": REVIEW_PROMPT,
+            "review_prompt_version": "semantic-review-v1",
+            "simulated_integrations": True,
+            "simulated_company": True,
+            "geography": (
+                self.routing_runtime.view()
+                | {
+                    "result_current": current_geography,
+                    "sources": (
+                        getattr(session, "geographic_attribution", {}).get("sources", [])
+                        if current_geography
+                        else []
+                    ),
+                    "diagnostics": (
+                        getattr(session, "geographic_diagnostics", None)
+                        if current_geography
+                        else None
+                    ),
+                }
+                if self.routing_runtime
+                else {"mode": "supplied_geography_simulated_company"}
+            ),
+            "model_calls_this_turn": getattr(session, "model_calls_this_turn", 0),
+            "address_assessment_run": {
+                "diagnostics": getattr(session, "address_assessment_diagnostics", None)
+                if state.get("address_assessment")
+                else None,
+                "sources": getattr(session, "address_assessment_sources", [])
+                if state.get("address_assessment")
+                else [],
+            },
+        }
+
+    def turn(self, session, text):
+        if session.cancelled:
+            raise ValueError("This conversation was cancelled. Start a new conversation.")
+        if Decimal(self.endpoint.budget.view()["remaining_reservation_usd"]) < 6 * CALL_RESERVATION:
+            raise ValueError(
+                "Not enough intake budget remains for the six-call turn ceiling (US$0.36 headroom). Export the conversation; no call was made."
+            )
+        if len(text.encode()) > 6000 or len(session.transcript) >= 80:
+            raise ValueError(
+                "Message/conversation limit reached. Export and start a new conversation."
+            )
+        if len(session.history) and session.last_error:
+            # Rebuild the textual context from existing visible turns, avoiding half tool exchanges.
+            session.history = []
+        message_id = "m" + str(1 + sum(m["role"] == "merchant" for m in session.transcript))
+        flow = conversation(session)
+        calls_used = 0
+        backup_used = False
+        session.semantic_calls = getattr(session, "semantic_calls", [])
+
+        def generate(
+            messages, *, proposal=False, audit=False, backup=False, timeout=MAX_CALL_SECONDS
+        ):
+            nonlocal calls_used
+            if calls_used >= 6:
+                raise ValueError("Six-call turn limit reached; no extra call made.")
+            calls_used += 1
+            session.model_calls_this_turn = calls_used
+            return self.endpoint.generate(
+                messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout
+            )
+
+        def geographic_model_guard():
+            nonlocal calls_used
+            # Preserve the existing six-model-HTTP-start limit for the complete
+            # merchant turn, reserving its final slot for the natural reply.
+            if calls_used >= 5:
+                raise LimitReached("conversation_model_call_limit")
+            calls_used += 1
+            session.model_calls_this_turn = calls_used
+
+        async def audit(request):
+            nonlocal backup_used
+            messages = [
+                {"role": "system", "content": REVIEW_PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        request | {"intake_instructions": PROMPT}, ensure_ascii=False
+                    ),
+                },
+            ]
+            for backup in (False, True):
+                if backup and backup_used:
+                    break
+                if backup:
+                    backup_used = True
+                try:
+                    message, usage = generate(messages, audit=True, backup=backup)
+                    session.semantic_calls.append(
+                        usage | {"input_fingerprint": request["input_fingerprint"]}
+                    )
+                    try:
+                        report = AuditReport.model_validate_json(message.get("content", ""))
+                        return report.check(request)
+                    except (ValidationError, ValueError, TypeError) as error:
+                        raise TechnicalFailure("Unusable structured semantic review") from error
+                except TechnicalFailure:
+                    session.semantic_calls.append(
+                        {
+                            "technical_failure": True,
+                            "backup": backup,
+                            "input_fingerprint": request["input_fingerprint"],
+                        }
+                    )
+            raise ReviewUnavailable()
+
+        async def repair(request, report):
+            messages = [
+                {"role": "system", "content": PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "semantic_request": request,
+                            "review_findings": report.model_dump(mode="json"),
+                            "instruction": "One repair attempt: verify findings against original sources. Correct clear errors using propose_order_changes; retain actual uncertainty for merchant clarification. Do not mention internal review.",
+                        },
+                        ensure_ascii=False,
+                    ),
+                },
+            ]
+            message, usage = generate(messages, proposal=True)
+            session.semantic_calls.append(usage | {"phase": "intake_repair"})
+            tool_calls = message.get("tool_calls") or []
+            if (
+                len(tool_calls) != 1
+                or tool_calls[0].get("function", {}).get("name") != "propose_order_changes"
+            ):
+                raise ValueError("Expected exactly one repair proposal")
+            return Proposal.model_validate_json(tool_calls[0]["function"]["arguments"])
+
+        flow.semantic_reviewer = audit
+        flow.repair = repair
+        turn = flow.begin_turn(message_id, text)
+        before = flow.snapshot()
+        # Every invocation gets visible messages plus current state, never hidden future cases.
+        visible = [
+            {"id": m["id"], "role": m["role"], "text": m["text"]} for m in session.transcript
+        ]
+        context = {
+            "current_state": {k: v for k, v in before.items() if k not in ("transcript", "trace")},
+            "conversation": visible,
+        }
+        messages = [
+            {"role": "system", "content": PROMPT},
+            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+        ]
+        applied = False
+        session.model_calls_this_turn = 0
+        session.geographic_model_guard = geographic_model_guard
+        try:
+            message, usage = generate(messages, proposal=True, timeout=MAX_CALL_SECONDS)
+            calls = message.get("tool_calls") or []
+            if (
+                len(calls) != 1
+                or calls[0].get("function", {}).get("name") != "propose_order_changes"
+            ):
+                raise ValueError("Expected one proposal tool call; no state changes assumed.")
+            toolcall = calls[0]
+            proposal = Proposal.model_validate_json(toolcall["function"]["arguments"])
+            result = asyncio.run(flow.apply(proposal, turn=turn))
+            applied = True
+            review = flow.review()
+            if review and review.summary:
+                summary_id = "summary-" + str(review.summary.message_reference)
+                if not any(item["id"] == summary_id for item in session.transcript):
+                    session.transcript.append(
+                        {
+                            "id": summary_id,
+                            "role": "agent",
+                            "text": "SIMULATED COMPANY CHECKS · Review this order:\n"
+                            + review.summary.text,
+                        }
+                    )
+            session.trace[-1]["proposal_usage"] = usage
+            messages.append(
+                {"role": "assistant", "content": message.get("content"), "tool_calls": calls}
+            )
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": toolcall["id"],
+                    "content": json.dumps(result, ensure_ascii=False),
+                }
+            )
+            reply = collection_reply(result["state"], result, language=proposal.response_language)
+            if reply is None:
+                message, reply_usage = generate(messages, proposal=False)
+                reply = message.get("content")
+                if message.get("tool_calls"):
+                    reply = None
+            else:
+                reply_usage = {"source": "code_owned_collection_reply", "model_call": False}
+            if not isinstance(reply, str) or not reply.strip():
+                raise ValueError(
+                    "No usable natural reply returned; see the applied state and tool log."
+                )
+            session.transcript.append({"id": "a" + message_id[1:], "role": "agent", "text": reply})
+            session.trace[-1]["reply_usage"] = reply_usage
+            if session.address_quality == "needs_detail":
+                # This records a returned question opportunity, not proof of semantic quality.
+                session.address_challenged = True
+        except (ValueError, ValidationError, KeyError, TypeError) as error:
+            if not applied:
+                flow.fail_turn()
+            safe = str(error).split("\n")[0][:400]
+            session.last_error = safe
+            session.transcript.append({"id": "error-" + message_id, "role": "system", "text": safe})
+        finally:
+            session.geographic_model_guard = None
+        return self.view(session)
+
+    def simulate_check(self, session, mode):
+        flow = conversation(session)
+        state = session.snapshot()
+        if state["status"] != "ready_for_checking" or not session.check_request:
+            raise ValueError("Resolve intake issues and finish entry before supplied checking.")
+        session.company.mode = mode
+        if flow.key:
+            review = asyncio.run(
+                flow.reviewer.recheck(flow.key, flow.checker, request=session.check_request)
+            )
+            result = review.checks
+        else:
+            result = asyncio.run(flow.checker.check_order(session.check_request))
+        return {
+            "simulated": True,
+            "source": (
+                "actual geographic evaluation; supplied simulated company checks"
+                if self.routing_runtime
+                else "locally supplied results; no geographic/company network call"
+            ),
+            "intake_revision": session.revision,
+            "matches_request": result.matches_request(session.check_request),
+            "blocks_submission": result.blocks_submission,
+            "needs_operations_review": result.needs_operations_review,
+            "result": result.model_dump(mode="json"),
+            "state": self.view(session),
+        }
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "WASELIntakeExperiment"
+
+    def log_message(self, *_):
+        pass
+
+    @property
+    def app(self):
+        return self.server.app
+
+    def send(self, status, payload, content_type="application/json; charset=utf-8"):
+        body = (
+            payload.encode()
+            if isinstance(payload, str)
+            else json.dumps(payload, ensure_ascii=False).encode()
+        )
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'",
+        )
+        self.end_headers()
+        self.wfile.write(body)
+
+    def valid_host(self):
+        return self.headers.get("Host") in (
+            f"127.0.0.1:{self.server.server_port}",
+            f"localhost:{self.server.server_port}",
+        )
+
+    def do_GET(self):
+        if not self.valid_host():
+            return self.send(403, {"error": "Local host only."})
+        if self.path == "/":
+            return self.send(
+                200, (HERE / "index.html").read_text(encoding="utf-8"), "text/html; charset=utf-8"
+            )
+        if self.path == "/api/config":
+            return self.send(
+                200,
+                {
+                    "csrf": self.app.csrf,
+                    "model": self.app.endpoint.model,
+                    "provider": self.app.endpoint.provider,
+                    "live": self.app.endpoint.enabled and bool(self.app.endpoint.key),
+                    "budget": self.app.endpoint.budget.view(),
+                },
+            )
+        return self.send(404, {"error": "Not found."})
+
+    def do_POST(self):
+        if not self.valid_host() or self.headers.get("X-Wasel-Token") != self.app.csrf:
+            return self.send(403, {"error": "Local session authorization required."})
+        origin = self.headers.get("Origin")
+        if origin and origin not in (
+            f"http://127.0.0.1:{self.server.server_port}",
+            f"http://localhost:{self.server.server_port}",
+        ):
+            return self.send(403, {"error": "Same-origin requests only."})
+        if not self.app.lock.acquire(blocking=False):
+            return self.send(409, {"error": "Another turn is running. Wait for it to finish."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if size <= 0 or size > 12000:
+                raise ValueError("Request size is invalid.")
+            body = json.loads(self.rfile.read(size))
+            if self.path == "/api/new":
+                old = body.get("session_id")
+                if old:
+                    self.app.sessions.pop(old, None)
+                session = self.app.new_session()
+                return self.send(200, self.app.view(session))
+            session = self.app.sessions.get(body.get("session_id"))
+            if not session:
+                raise ValueError("Conversation is not active. Start a new one.")
+            if self.path == "/api/message":
+                text = body.get("text")
+                if not isinstance(text, str) or not text.strip():
+                    raise ValueError("Enter a merchant message.")
+                if body.get("synthetic") is not True:
+                    raise ValueError(
+                        "Use invented data only and acknowledge the test-data checkbox."
+                    )
+                return self.send(200, self.app.turn(session, text.strip()))
+            if self.path == "/api/export":
+                result = session.export() | {
+                    "snapshot": conversation(session).snapshot(),
+                    "synthetic": True,
+                    "simulated_integrations": True,
+                    "simulated_company": True,
+                    "geography": self.app.view(session)["geography"],
+                    "address_assessment_run": self.app.view(session)["address_assessment_run"],
+                    "customer_data": "invented_only",
+                    "origin": "owner_interactive_session",
+                }
+                result["budget"] = self.app.endpoint.budget.view()
+                result["model"] = self.app.endpoint.model
+                result["provider"] = self.app.endpoint.provider
+                result["semantic_models"] = self.app.view(session)["semantic_models"]
+                result["review_prompt"] = REVIEW_PROMPT
+                result["semantic_model_calls"] = getattr(session, "semantic_calls", [])
+                result["prompt"] = PROMPT
+                result["prompt_version"] = "single-order-intake-v2-semantic"
+                result["review_prompt_version"] = "semantic-review-v1"
+                return self.send(200, result)
+            if self.path == "/api/check":
+                mode = body.get("mode", "normal")
+                if mode not in ("normal", "blocking"):
+                    raise ValueError("Unknown supplied-check scenario.")
+                return self.send(200, self.app.simulate_check(session, mode))
+            return self.send(404, {"error": "Not found."})
+        except (ValueError, ValidationError, TypeError, KeyError):
+            return self.send(
+                400,
+                {
+                    "error": "Request could not be processed. Check the active conversation and request details."
+                },
+            )
+        except Exception:
+            return self.send(
+                500,
+                {
+                    "error": "Local harness error. No retry was made; inspect current state before continuing."
+                },
+            )
+        finally:
+            self.app.lock.release()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument(
+        "--live", action="store_true", help="Allow paid model calls under separate intake budget."
+    )
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--provider", default=PROVIDER)
+    parser.add_argument("--backup-model", default=BACKUP_MODEL)
+    parser.add_argument("--backup-provider", default=BACKUP_PROVIDER)
+    parser.add_argument("--credentials-file", type=Path, default=ROOT / "WASEL" / ".env")
+    parser.add_argument(
+        "--routing-settings",
+        type=Path,
+        help="Explicit approved local reference/geographic settings; requires --live.",
+    )
+    args = parser.parse_args()
+    if args.routing_settings and not args.live:
+        parser.error("--routing-settings requires --live; no geographic fallback is supplied")
+    # Parse only the one known key, without executing a shell or printing values.
+    key = os.environ.get("OPENROUTER_API_KEY", "")
+    if not key and args.credentials_file.is_file():
+        for line in args.credentials_file.read_text(encoding="utf-8").splitlines():
+            name, sep, value = line.partition("=")
+            if sep and name.strip() == "OPENROUTER_API_KEY":
+                key = value.strip().strip("\"'")
+    budget = Budget(ROOT / "scratch" / "intake-playground" / "usage.sqlite3")
+    endpoint = Endpoint(
+        key,
+        budget,
+        args.live,
+        model=args.model,
+        provider=args.provider,
+        backup_model=args.backup_model,
+        backup_provider=args.backup_provider,
+    )
+    if args.live:
+        if not key:
+            raise SystemExit("OpenRouter key missing. No key was printed or sent to the browser.")
+        endpoint.verify()
+    routing_runtime = None
+    if args.routing_settings:
+        if args.credentials_file.is_file():
+            load_credentials_file(args.credentials_file)
+        routing_runtime = IntakeGeography(IntakeGeographySettings.load(args.routing_settings))
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    server.app = App(endpoint, routing_runtime)
+    print(f"WASEL intake experiment: http://127.0.0.1:{args.port}", flush=True)
+    print(
+        "Live model and geographic resolver enabled; company checks remain simulated."
+        if routing_runtime
+        else "Live model enabled; geography/company supplied only."
+        if args.live
+        else "Offline UI only; live model disabled.",
+        flush=True,
+    )
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

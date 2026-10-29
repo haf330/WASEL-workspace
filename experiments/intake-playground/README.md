@@ -1,0 +1,267 @@
+# Local single-order conversation host
+
+## Bounded grounding compatibility — 2026-10-30
+
+The application now refuses unsupported price/fragility attribution and clipped
+negation using its existing field holds. See `WASEL/docs/intake-grounding.md` for
+the finite vocabulary and address-carried instruction behavior. Structured seed
+proposals cite their actual complete JSON source; positive price corrections cite
+their own fixture values. Offline verification asserts foreign-source holds and
+subsequent repair. **14 scripted host tests and 54 fixture assertions pass** with
+external sockets/DNS blocked; host lint/format passes. No live probe, new model
+call, budget change, host retry change or restarted owner session is included.
+
+## Current repaired address-dialogue preview — 2026-10-29
+
+Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8776`.
+The previous 8774 conversation is preserved; 8775 is an intermediate repair preview.
+Generic adequacy evidence and place questions no longer edit the address. The
+proposal separately marks source-evidenced address statements and current place
+questions/inability to identify a candidate. Replies quote current provider
+information/map links and ask for a different clue instead of repeating the same
+candidate confirmation. A question does not grant completion or sufficiency.
+
+`live_address_dialogue_probe.py --live --export PATH` runs a focused paid
+regression under the existing ledgers. It seeds only the already-captured original
+address, excludes the identity-bearing first order message, and reuses the owner's
+existing address discussion. It saves no transcript. This isolates dialogue from
+initial extraction; an earlier unseeded probe failed because the model omitted
+the abbreviated address. No whole-conversation extraction-accuracy claim is made.
+See `latest/address_dialogue_repair.md` for results and limits.
+
+## Current address-collection preview — 2026-10-29
+
+Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8774`.
+This fresh process preserves older conversations. Partial address assessment now
+runs independently of order completion, using Luna/Google and the original
+geographic ledger. The inspector shows it separately from final route resolution.
+Code constructs collection/update acknowledgements from actual saved changes and
+asks targeted place or natural completion questions. Pure review replies retain
+the existing model path. Full checks/summary still require explicit completion.
+
+Original address and source-evidenced uncertain clarification observations remain;
+structured evidence is reduced to address fields. Model excerpt selection and
+candidate reasoning can still fail. 1078 app tests, 14 host tests, 51 fixture
+assertions and the bounded real replay establish wiring, not broad accuracy.
+See `latest/address_collection_increment.md` for observed failures and limits.
+
+The paid `live_address_probe.py --live --export PATH` replays only the attached
+owner-declared synthetic export, requires actual early evidence lookup and saves
+no transcript. `--expect-address-fragment TEXT --expect-partial` adds assertions.
+It uses the original ledgers and requires permission for external processing of
+the supplied payload. Never publish the export or use real customer details.
+
+## Active all-Luna preview — 2026-10-29
+
+Run `--live --routing-settings WASEL/examples/routing-intake.toml --port 8773`. Defaults now select GPT-6 Luna/Azure for intake, natural replies and semantic review; routing settings select the same model/provider for geographic reasoning. Existing bounded backup remains on Luna/Azure; Gemini is not an active fallback. Google geographic evidence remains available separately. Historical comparisons and older running previews below retain their earlier configurations. Original ledgers, six-start limit, 48 KB context guard and company simulation are unchanged. Live migration evidence and limitations are in the latest team handoff. Missing-weight completion passed within five starts; a longer correction replay hit the retained 48 KB context guard. Use the final preview at http://127.0.0.1:8773/.
+
+## Luna intake preview — 2026-10-29
+
+Use port 8771 with `--live --model openai/gpt-6-luna --provider azure --routing-settings WASEL/examples/routing-intake.toml`. The proposal phase explicitly uses reasoning effort none for Luna function calling. Existing default model, geographic model and fallback policy are unchanged. The exact owner-message replay correctly asks for a valid phone and more destination detail; this is one live example, not general accuracy acceptance. Twelve host tests and 51 fixture assertions pass. Original budgets and older preview sessions are preserved.
+
+## Routing-enabled preview — 2026-10-29
+
+From the workspace root:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/server.py --live --routing-settings WASEL/examples/routing-intake.toml --port 8770
+```
+
+Open http://127.0.0.1:8770/. Earlier sessions at 8766–8769 remain intact.
+This mode uses the actual geographic resolver with the ignored curated reference;
+company checks remain simulated. Weight is required for every order in all modes.
+A sole assignment covers every weight; dual assignments use normal through 10 kg
+and bulky above 10 kg. These are configurable test rules, not company production
+policy. Both recognized provider keys load from the ignored credential file.
+Missing reference/approval/credentials stop routing startup; no silent fallback.
+
+The partial local name/article/spelling shortlist can miss applicable areas,
+especially map-only/landmark-only or unfamiliar transliterations. No match stays
+unresolved. Weight/address edits invalidate old checking/approval. The inspector
+shows current geographic results, safe diagnostics and returned Google source
+links. Rechecking can make paid geographic calls. Six model HTTP starts per
+merchant turn now includes geography/retries/audit/repair/backup/reply, with the
+last slot reserved for the reply. The original separate ledgers remain US$2 for
+intake and US$10 for geography. Use invented customer inputs only.
+
+Verification: 1,050 app tests, 11 host tests, 51 assertions, lint/format, eleven
+README examples, source/wheel builds and installed-wheel loader/prompt checks.
+Limited live preserved-development probes verified normal/heavy routing and the
+missing-weight question → structured answer → automatic checking/review path.
+Two initial probe assertions were corrected; product routes were correct. See
+`latest/geographic_intake_integration.md` for exact evidence and limits. This does
+not establish broad language/geographic accuracy or production data authority.
+
+Explicit **paid** reproduction, only under the original allowance:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/live_routing_probe.py --live
+```
+
+The probe uses preserved dev-01/dev-19 addresses and existing invented structured
+fixtures/owner wording. It writes no transcript. `--weight-only` or
+`--remaining-only` can select unfinished checks without repeating completed ones.
+Latest checkpoints: intake US$0.639898700 reserved / US$1.360101300 remains;
+geography US$5.41946733 reserved / US$4.58053267 remains. Later owner activity can
+change these. No budget reset or new allowance occurred.
+
+Earlier sections below retain dated evidence. Their supplied-only descriptions
+apply to mode without `--routing-settings` and earlier previews.
+
+The application now owns the intake state/proposal/runtime instructions and
+`SingleOrderConversation` coordinator. This workspace host supplies the real
+OpenRouter tool loop, invented account defaults, supplied geography/company results,
+recording messaging and local chat UI. It does not create a company order.
+
+Checking runs automatically after readiness. The full summary appears in chat and
+in the review panel. Approve naturally or give corrections; no required keyword
+or button. Code correlates approval to the current pre-turn summary and checks.
+`Recheck supplied scenario` is an optional test control, not the normal progression.
+The host keeps all partial inputs/reviews/transcripts in memory; T001 remains open.
+
+Earlier integrated preview: port 8768. Old previews on 8766/8767 retain their old
+in-memory sessions and Python implementations. Do not reload them expecting the
+new workflow or assume sessions migrate between processes.
+
+A local workspace experiment for typing invented merchant messages and inspecting the real-model intake loop. This is not the production intake implementation or a live WhatsApp integration. The application intake implementation is imported by this host.
+
+## Run
+
+From the workspace root, use the application's existing Python 3.12+ development environment (Pydantic, phonenumbers and httpx from its lockfile):
+
+```bash
+uv run --project WASEL python experiments/intake-playground/server.py --live --port 8769
+```
+
+Open the port selected in your startup command. The updated semantic-review preview uses **http://127.0.0.1:8769**; older owner sessions are preserved at 8766/8767/8768. `--port` selects another loopback port. The already-approved selected endpoint is `google/gemini-3.7-flash` through `google-vertex/global`, with returned provider label `Google`. The server loads only `OPENROUTER_API_KEY` from the environment or the ignored `WASEL/.env`; use `--credentials-file /absolute/path/to/ignored/file` if needed. Keys never reach the browser or exports. Without `--live`, the UI and explicit model-disabled errors work, but there is no fake conversational fallback.
+
+No new installation or frontend build is needed. Do not change the paused geography setup to run this experiment. Stop the terminal process with Ctrl+C when finished; all transcript state is then lost.
+
+## Try combinations
+
+1. Acknowledge invented data only. Type as the merchant in Arabic, English or Arabizi. No sample conversation is generated or prefilled.
+2. Enter sends; Shift+Enter inserts a newline. The model proposes changes through the one tool, code validates them, the applicable semantic review/repair path runs, and a final model call writes a natural reply from the result.
+3. Inspect accepted details, missing/invalid/conflicting fields, evidence references, completion, actual proposals/results and the complete draft/check request when ready.
+4. Once ready, application checking runs automatically using invented local geography/company results. Review the full summary and approve naturally or request corrections. Merchant approval stays local; no company order, geographic/company network call or operations delivery occurs. The optional **Recheck supplied scenario** control tests a changed supplied company result.
+5. Add review notes and **Export conversation** to download a case. Notes are not sent to the model. Export origin is `owner_interactive_session`; this is an observation, not an independently verified expected answer or acceptance result.
+6. **New conversation** clears the current in-memory session and its UI notes. It does not reset spend. Refresh starts a fresh session; prior server sessions remain only in memory until the process stops. Keep a case only by explicit export.
+
+The code can check source membership, field types and transition gates. It cannot prove that the model understood a correction, noticed every conflict, asked the right question or judged address detail correctly. Contextual address adequacy and explicit-no-more-detail interpretation remain model judgments. The `address_challenged` flag records a returned reply opportunity while detail was needed, not proof that its wording was a good question. Inspect the actual reply before treating a case as a reference.
+
+## Data and spending limits
+
+Invented data only. T001 and permission to process or retain real customer details remain unresolved. Messages, state, replies and traces are in process memory, with no browser localStorage or server transcript files. Explicit exports contain all of these and the instruction version. Budget metadata alone persists in ignored `scratch/intake-playground/usage.sqlite3`; it contains model/provider, attempt state, token counts where available and costs, not conversation content. Do not commit this file or exports.
+
+The separate intake allowance is **US$2**. In supplied-only mode the geographic ledger is never read or changed. Metadata/prices are checked before live startup and refreshed after an hour; exact selected-route prices may not exceed US$0.75/million input and US$3.75/million output. The request enforces ZDR, no data collection and the exact configured provider; only the explicit semantic-review technical backup is allowed, with no automatic provider rerouting. See [routing documentation](https://openrouter.ai/docs/guides/routing/provider-selection), [tool-calling documentation](https://openrouter.ai/docs/guides/features/tool-calling) and [endpoint metadata](https://openrouter.ai/api/v1/models/google/gemini-3.7-flash/endpoints).
+
+At most six model requests per merchant turn (normally three when reviewing), a configured 35-second HTTP timeout, 2,400 output tokens and 48,000 serialized request bytes per call. A merchant message is at most 6,000 UTF-8 bytes; the conversation is capped at 80 visible entries. Context is rejected rather than silently truncated. One intake repair/re-review and one shared technical-failure reviewer backup are allowed. There is no automatic intake/reply retry. Portable versus strict output schemas and token/reasoning parameters follow verified endpoint capabilities.
+
+Before each request, reserve US$0.06. Require US$0.36 headroom for the six-call ceiling before starting a turn. Known provider-reported costs replace their reservation; unknown/failed requests keep the full reservation. Restart reconciles only recorded known costs; it does not reset the campaign. Local ceilings/reservations are conservative accounting, not a guarantee about the external invoice. If a request fails after the tool applied changes, those changes remain visible; a failed interpretation prevents an older ready state from being used. Do not assume a failed turn had no effects. HTTP requests are loopback-bound and same-origin/token checked; the harness is not an authentication or hosting solution.
+
+## Verification and limits
+
+```bash
+uv run --project WASEL python experiments/intake-playground/verify.py
+uv run --project WASEL ruff check --config experiments/intake-playground/pyproject.toml experiments/intake-playground
+uv run --project WASEL ruff format --check --config experiments/intake-playground/pyproject.toml experiments/intake-playground
+```
+
+51 offline assertions pass using existing structured application fixtures. They cover partial updates, invalid-correction holds, evidence scope, protected metadata, exact decimals, defaults, completion/cancellation, stale-message gating, stable request snapshots, supplied-check composition and budget exhaustion/restart/settlement. These are contract checks, not newly generated merchant conversations or NLP accuracy evidence. Seven local HTTP/UI-contract checks also passed for page/config loading, token/origin protection, empty export and the readiness gate, without model calls.
+
+Live wiring smoke check on 2026-10-28 used only the owner's already supplied city-only text `Beirut`. Two initial requests returned HTTP 400; simplifying the exported function schema and omitting the optional reasoning setting allowed the next proposal/reply pair to complete. A final browser probe after state/cost guard refinements also passed. Both preserved `Beirut`, reported `needs_detail` and asked for a more specific address. Six requests total: two failed requests with unknown cost and four returned requests reporting US$0.00629325. Cost after known-cost reconciliation: US$0.12629325 committed/reserved, US$1.87370675 remaining. These numbers are a checkpoint; the running UI is authoritative for later owner testing. These are two wiring probes on the same input, not held-out extraction accuracy, multiturn consistency or general acceptance. The final no-change/unclear-intent hold refinement has offline regression coverage after these probes; no broader live rerun is claimed.
+
+Visual verification is limited to the narrow Codex browser viewport. The responsive desktop layout is present but desktop visual QA is not claimed. No production registration, deployment, live company fact or geographic acceptance is established. Application source is now integrated on the paired intake task branch; shared-main status is in the workspace handoff.
+
+Acknowledgement regression: unchanged proposals preserve revision, draft timestamp, accepted field provenance and exact request fingerprint. Repeated values stay in the trace without replacing accepted sources. Mixed corrections and workflow changes still advance state. The fingerprint assertion failed before the fix and passes now. No new model calls were needed for this deterministic state correction. A running process must be restarted or a new port used to load changed Python source; the previous in-memory run is not migrated automatically.
+
+## Connected integration verification — 2026-10-28
+
+25 application integration tests and 318 affected application tests pass (one
+geographic-executor composition test deliberately deselected); 51 existing host
+assertions, Ruff checks and browser-script syntax pass. No geographic evaluation
+was run. The merged offline span-grounding experiment separately passes 366 tests
+with its documented scratch basetemp; this does not establish model accuracy.
+
+Three real-model proposal/reply probes use only the owner's existing `proceed`,
+`perfect`, and `Beirut` wording. Approval and acknowledgement use an existing
+invented structured order seeded directly into review, not a model-extracted full
+conversation. All three pass, six successful calls, US$0.02953950 reported new cost.
+The acknowledgement was interpreted as repeated approval and preserved revision,
+request, summary and original confirmation evidence. No transcript was written.
+Budget after probes: US$0.17628900 committed/reserved of US$2; US$1.82371100 remains,
+22 total requests, two historical unknown-cost requests retain US$0.12. This is a
+checkpoint; the UI shows later spending. No geographic budget was read or used.
+
+Reproduce those **paid** wiring probes only with existing authorization/budget:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/live_probe.py --live
+```
+
+Broader Arabic/English/Arabizi accuracy, mixed-language corrections and real-channel
+approval provenance remain unverified. The portable selected-model tool schema
+uses text values; nullable optional-field deletion is not yet exposed through that
+schema even though direct typed state proposals support null. No company rules or
+permission guarantees are inferred from supplied results. The new UI's connected
+review panel and defaults were checked in the browser accessibility tree; no new
+visual-layout or screen-reader-quality claim is made.
+
+Current application target `446180d` additionally rejects integral float-valued
+proposal arguments before coercion; three regressions failed before the fix and
+pass afterward. No new paid call or prompt change. The plan reconciliation in
+latest/single_order_intake_plan_reconciliation.md records broader source-value,
+correction/reference/negation and extraction-binding gaps. Independent review is
+pending; local wiring success is not general intake acceptance.
+
+Known readiness findings: the independent review's existing negative controls
+were rerun against `446180d`. A price `999` citing `18.4500` and a clipped-negation
+`fragile=true` proposal both still reach ready (two unsafe controls, expected
+probe exit 1). This demonstrates missing validation, not observed LLM error rates.
+This raw-Intake checkpoint predates the configured semantic reviewer below; an expanding code-language rulebook was not accepted.
+Use this host only for invented-data exploration, not intake acceptance.
+
+## Semantic reviewer loop
+
+The host now injects the application-owned read-only semantic audit before summary
+or confirmation. It reviews completed intake and every later reply after a summary
+exists. Findings return to intake for one repair/re-review or merchant clarification.
+Technical failure permits one shared backup attempt; exhausted review failure may
+continue normally when no finding remains. Review mechanics stay internal to the
+merchant flow, with reports/model identities in the operator inspection/export.
+Local credential/budget/full-context guards stop processing. Supplied/simulated
+service labels remain visible. No live geography/company/channel or creation call.
+
+Current provisional routes: Gemini primary, `openai/gpt-6-luna` / `azure` backup.
+`--model`, `--provider`, `--backup-model`, `--backup-provider` configure replacements;
+route capability/ZDR/price checks still apply. Model choice is experimental.
+Requests use supported output-token parameters and model reasoning requirements.
+Six calls maximum, normally three when reviewing; output 2,400 tokens and configured
+HTTP timeout 35 seconds each. One backup is shared across review/re-review. Require
+US$0.36 reservation headroom in the existing US$2 ledger; no reset/additional funds.
+Earlier two-call/no-fallback descriptions above are historical and superseded for
+the semantic host; no automatic intake/reply retry is introduced.
+
+Offline checks:
+
+```bash
+python experiments/intake-playground/verify.py
+python -m pytest experiments/intake-playground/test_semantic_host.py -q
+```
+
+Explicit paid controls (existing authorization and remaining intake budget required):
+
+```bash
+python experiments/intake-playground/live_semantic_probe.py --live
+python experiments/intake-playground/live_semantic_probe.py --live --backup
+python experiments/intake-playground/live_probe.py --live
+python experiments/intake-playground/live_probe.py --live --backup-path
+```
+
+The last command scripts a primary-review outage but calls the actual selected
+backup and main agent. It is not evidence of a real provider outage. Other paid
+audit probes use preserved c06/r06 controls; they are not a generated conversation
+dataset or a broad model comparison. No transcript files are written by probes.
+Cohere failed three bounded audit attempts and was replaced by owner-selected
+GPT-6 Luna/Azure, which passed all three reviewer controls. Failed unknown-cost
+calls retain their full reservations. T001 and broader language acceptance remain
+open; do not use real merchant/customer data.
