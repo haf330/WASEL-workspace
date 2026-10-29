@@ -1,5 +1,10 @@
 # Team handoff
 
+## Publication versus integration audit — 2026-10-29
+
+See [repository synchronization audit](repository_sync_audit.md). Both original checkouts clean; completed intake application 31ac53f and separate submission 2b5b182 are published on task branches, while application main remains 03fb2e6. Workspace main reservations were read but not merged into this discussion branch. Prospective merges reveal shared workspace document conflicts and application README conflict between intake/submission. There is no active merge or evidence of lost published intake commits; full main integration and combined verification remain outstanding. Latest submission workspace handoff 774b5fa confirms implementation, superseding older pending-implementation descriptions in historical notes. No branch merged or product/geographic work performed by the audit.
+
+
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 
 Owner agrees to move toward Stage 3 while recording and resolving the remaining Stage 2 gaps later. This is a sequencing decision, not Stage 2 completion or production acceptance. Current single-order local workflow remains implemented with hardening/acceptance pending. Defer the generic-landmark clarification/reviewer fix, broader owner-authored incomplete/conflict/correction/language tests, eventual real geographic composition after the pause, T001 incomplete-input retention and later model evaluation (latency, cost, accuracy and other relevant metrics). Minor duplicate summary/approval wording and portable optional-field deletion remain recorded gaps. Broader Stage 2 work, including batch intake and company submission/recovery, is not completed by the single-order slice.
