@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Close bounded grounding handoff — 2026-10-30
+
+Real pre-work intention `4a08144` and shared-main reservation `4824ea7` preceded product edits. The user explicitly authorized bounded ownership checks and one pause-only message; the interrupted overlapping source-price chat acknowledged pause/no uncommitted work, clean local worktrees and completed separate repair were preserved, and no inaccessible teammate acknowledgement was inferred. Application `8291b2b63b50f9252ab4da8c5f66555cb2cbab81` and workspace `6dfdf0856f5a9c70d13b25e66caccf3aea7a1ef1` are now published and exact-ref-verified on their existing cumulative intake branches. Close only the bounded grounding reservation; no task branch/code integration into main.
+
+Evidence: unchanged c06/r06 baseline defects reproduce; exact committed export holds both and retains the ready control; all 63 new exported regressions pass. Final 1153 app tests, 14 host tests, 54 fixture assertions, lint/format and eleven README examples pass offline, with no actual model/Google/company call. Product/living/decision/spec/handoff/dashboard evidence is on the paired workspace branch; dashboard remains 27/59. See its intake_grounding_increment.md for actual source forms, initial failed-run dispositions and limits. T001/T007, general semantics/extractor accuracy, old/new correction chains, reply metadata, real integration/retention and production readiness remain unresolved. No further chat message, spending, PR, unrelated merge or deployment.
+
 ## Address conversation repair reservation closed — 2026-10-29
 
 Reservation 4b01784 is closed after paired publication and remote-ref verification: application `1c98ce216fbd60680571775059491829f3e198f4` on codex/single-order-intake; workspace implementation `13825cc2ac98b18602b5f67a561e27403b9ce912` on codex/single-order-intake-discussion. Exact application CI run 40958517657 passed. Coordination only; no product-main integration/deployment or separate-owner change. Preserve independent reconciliation and paused full geographic campaign.
