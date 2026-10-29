@@ -1,5 +1,13 @@
 # Team handoff
 
+## Active-flow Luna migration closed — 2026-10-29
+
+Reservation 46818f1 is closed after paired publication/remote verification: application `b54a3682b0880c11bcf4af6a469713a28cd058d0` on codex/single-order-intake; workspace `ea9d7b92077b84a2aebe7871c8e2ad5ca384c79b` on codex/single-order-intake-discussion. Exact app CI run 40937959005 passed. Same intake owner, no separate branch or ownership transfer. This shared-main commit changes coordination only; product/main integration remains separate.
+
+Active intake/reply/semantic-review/backup/geographic model configuration now selects GPT-6 Luna/Azure, with supported token/reasoning parameters. No active Gemini fallback; historical screening artifacts preserved. Google geographic evidence remains separate. One explicit runtime instruction clarification retains accepted requested-field completion semantics after a live Luna intent-evidence violation. Source data, routing rules, limits, original ledgers, company simulation and old sessions preserved. Final preview http://127.0.0.1:8773/.
+
+1051 app tests, 12 host tests, 51 assertions, lint/format, eleven README examples and source/wheel builds pass. Real normal/heavy geography, connected semantic pass and five-start missing-weight continuation observed. Initial review hold, intent violation, a probe shared-ledger assumption and retained 48 KB correction-context failure are recorded honestly in the paired handoff. No general accuracy/quality equivalence or full campaign claim. Shared ledger checkpoint: intake 0.841734370 USD reserved, 1.158265630 remains; geography 5.46271783 reserved, 4.53728217 remains. No new allowance, full benchmark, company/channel/submission, customer retention or deployment. Separate reconciliation/paused campaign ownership remains unchanged; task dashboards stay 27/59.
+
 ## All-flow Luna migration reserved — 2026-10-29
 
 Same intake owner reserves replacement of active Gemini intake/reply/audit/geographic configuration with GPT-6 Luna/Azure. Owner explicitly authorizes this migration; intention d69e6db on codex/single-order-intake-discussion precedes product work, app base e998beb. Add supported endpoint token/reasoning configuration, preserve historical screening inputs, original ledgers, routing rules, company simulation and old sessions. Controlled and bounded real-model verification plus paired docs/dashboard are required. No full campaign, new allowance, submission/channel/retention or main product integration. Preserve separate reconciliation ownership and paused geographic benchmark.
