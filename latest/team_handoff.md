@@ -1,5 +1,9 @@
 # Team handoff
 
+## Address collection improvements reserved — 2026-10-29
+
+Same intake owner reserves the four owner-approved improvements: source-evidenced clarification retention; code-owned collection/update acknowledgements and follow-ups; bounded address-only evidence assessment before complete-order readiness; natural explicit completion question. App base b54a368 / workspace ea9d7b9, pre-work intention fea30bd; cumulative intake branches remain. New partial assessment returns only address sufficiency/ambiguity/question context, never fabricated complete orders, routing/weight eligibility, company validation or confirmation. Preserve validation, original addresses, uncertain source observations, correction/confirmation gates, existing provider/usage/six-start/context/time limits and old sessions. Real exact-owner-message replay and bounded tests/docs/dashboard are required. No transcript publication, replacement conversation dataset, full campaign, new budget, company/channel/submission/retention/deployment or unrelated ownership change. Separate reconciliation and paused geography campaign remain independent.
+
 ## Active-flow Luna migration closed — 2026-10-29
 
 Reservation 46818f1 is closed after paired publication/remote verification: application `b54a3682b0880c11bcf4af6a469713a28cd058d0` on codex/single-order-intake; workspace `ea9d7b92077b84a2aebe7871c8e2ad5ca384c79b` on codex/single-order-intake-discussion. Exact app CI run 40937959005 passed. Same intake owner, no separate branch or ownership transfer. This shared-main commit changes coordination only; product/main integration remains separate.
