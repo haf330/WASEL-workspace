@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Bounded reconciliation reserved; policy pending — 2026-10-29
+
+Isolated sibling `WASEL-reconciliation-workspace/` and its independent `WASEL/` worktree use paired `codex/confirmed-order-reconciliation` branches, based on workspace `774b5fa` / application `2b5b182`. Original checkouts are preserved. Workspace main reservation `9a44cf5` and task intention `b88c056` precede substantive design. [Scope/proposals](confirmed_order_reconciliation_increment.md) reserve new reconciliation modules plus narrowly necessary SQLite changes, runtime demo/tests and documentation; no product file has changed. Existing intake/geography owners remain separate. Proposed file names/layout are not implemented inventory.
+
 ## Confirmed-order first creation attempt — 2026-10-28
 
 Actual application additions on isolated `codex/confirmed-order-submission`, based on completed reviewer `ecb8765`: `src/wasel_core/domain/submission.py` (frozen execution and observed/durable outcome), `ports/submission.py` (pure preparation/execution and atomic store seams), `submission/{__init__,coordinator}.py`, `memory/submissions.py`, schema v4 in `memory/database.py`, `src/wasel_runtime/simulator/submission.py` (exact synthetic preparation through the existing creation port), `src/wasel_runtime/order_submission.py`, `tests/integration/test_order_submission.py`, `docs/order-submission.md` and product README updates. No dependency change or reserved intake/reviewer/geography edit. The existing immutable journals/attempts/cases and metadata audit are reused; only one per-draft execution table is added by explicit migration.

@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded reconciliation reserved; policy pending — 2026-10-29
+
+A separate bounded reconciliation operation is reserved on `codex/confirmed-order-reconciliation`, based on completed submission `2b5b182` / workspace `774b5fa`. [Inspected contract and pending execution choices](confirmed_order_reconciliation_increment.md) proposes durable-unknown-only eligibility and one durable lookup claim, with preserved creation history, separate lookup context/provenance, honest noncreation and observed-number persistence warnings. The owner accepted saved-unknown-only eligibility on 2026-10-29; the one-claim lookup policy remains unanswered. No reconciliation implementation is claimed. Active/unfinished creation remains ineligible under the proposal, and eventual interrupted recovery stays required. T001/T007 and this owner's geography/intake exclusions remain intact.
+
 ## Confirmed-order first creation attempt — implemented 2026-10-28
 
 The successor owner accepted one initial creation attempt and explicitly deferred lookup execution. `OrderSubmitter` now loads the saved current checked/confirmed WhatsApp review, freezes the exact creation request/reference and actual synthetic translated parameters, and executes through the existing company-creation port. An atomic SQLite v4 claim binds the draft to one execution with its review, immutable journal, prepared/dispatch-started attempt records, pending complete case and audit. Concurrent callers/restart never acquire dispatch authority from an existing claim; uncertain claim commitment prevents the original caller from dispatching. Review changes before claim are refused atomically; changes after claim cannot alter the request. Existing reviewer evidence has no invented expiry and geographic uncertainty stays nonblocking.

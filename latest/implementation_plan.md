@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded reconciliation reserved; policy pending — 2026-10-29
+
+Workspace main reservation `9a44cf5` assigns this owner one bounded lookup increment from completed submission application `2b5b182` / workspace `774b5fa`; isolated paired branches are `codex/confirmed-order-reconciliation`. [The inspected contract](confirmed_order_reconciliation_increment.md) records accepted saved-unknown-only eligibility (owner answer, 2026-10-29) and one pending proposal: a durable lookup claim without replay. Keep unfinished/interrupted creation recovery, polling, safe retries and real T007 guarantees visibly incomplete. Product edits await the remaining lookup-ownership answer. The inherited baseline passes all 1,010 tests (161 focused submission/lookup/simulator checks); no new reconciliation behavior is verified. Dashboard remains **27/59**, with outcome reconciliation white.
+
 ## Confirmed-order initial creation attempt — implemented 2026-10-28
 
 Owner accepted the [bounded first-attempt contract](confirmed_order_submission_increment.md#accepted-execution-slice--owner-answers-2026-10-28), explicitly deferring lookup execution. `OrderSubmitter` now advances one complete saved checked/confirmed WhatsApp review to one synthetic company-creation call without another merchant command or approval. Atomic SQLite v4 ownership stores the frozen request/reference/actual translated parameters, review, pending case, attempt evidence and audit before possible dispatch. Only a newly confirmed claim can execute. Repeated/concurrent callers/restart cannot resend; uncertain claim commitments prevent dispatch. Review races before claim refuse, while later changes cannot mutate the in-flight request.
