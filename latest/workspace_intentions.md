@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Inspect clarification loop and saved questions — intention, 2026-10-29
+
+Owner supplies another invented-data export and says the conversation got messed up. Initial inspection shows successful evidence calls, repeated candidate confirmation after uncertainty, and merchant questions appended to clarified_address despite empty changes. Bases workspace 5b7419e / application 4ea5a8d. Continue bounded offline reproduction against actual state/reply code; distinguish source observations from delivery facts and model judgments from code reply selection. No paid replay, raw transcript publication, product edit, retry/model change or new contract is authorized by this inspection. Record findings, practical repair direction and actual evidence.
+
 ## Inspect failed preview export — 2026-10-29
 
 Owner says “look” and supplies another invented-data preview export. Initial read shows unavailable assessment and two later model-call errors. Continue read-only investigation of exported diagnostics and error boundaries; do not replay externally, add retries, change models/product policy or save the raw transcript. Bases workspace 466d5b9 / application 4ea5a8d. Distinguish observed timeout/transport failure from unproven provider root cause; record sanitized findings and remaining observability gaps. No product increment or main reservation is needed for this inspection.
