@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Replace active Gemini flows with Luna — intention, 2026-10-29
+
+Owner explicitly requests Luna instead of Gemini across current flows. Bases: workspace 6989e8d / app e998beb. Publish a narrow shared-main reservation; update intake/reply/audit defaults and geographic deployment selection to Luna/Azure, including explicit supported token/reasoning settings. Preserve historical screening candidates, routing rules, prompts, original ledgers/budgets and existing sessions. Verify actual intake/audit/geographic calls on preserved cases, controlled wire and full affected checks; start a separate all-Luna preview. No new fallback policy, acceptance campaign, company/channel/submission or customer retention. Update product/living/dashboard/handoff evidence and publish paired cumulative branches.
+
 ## Luna intake experiment — intention, 2026-10-29
 
 Owner accepts testing GPT-6 Luna/Azure for intake after Gemini route outages. Bases: workspace b4f2060; application e998beb. Workspace host only: use existing model/provider CLI selection, add explicit reasoning none for Luna tool calls, verify controlled wire and replay the supplied export message under the original intake ledger. Keep geographic model/rules, application source, budgets and old sessions unchanged; no automatic fallback-policy change. Start a separate preview if successful, record actual clarification/limits and checks; no broad accuracy claim or raw transcript publication. Review living docs/README/dashboard and publish focused workspace evidence.
