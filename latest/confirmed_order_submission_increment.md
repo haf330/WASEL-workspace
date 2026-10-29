@@ -1,5 +1,70 @@
 # Confirmed-order submission — independent implementation reservation
 
+## Implemented and verified first-attempt slice — 2026-10-28
+
+Application `2b5b182cc5e1a1a87e67841e33115112f022546c` is committed, pushed and
+remote-verified on `codex/confirmed-order-submission`. It implements the accepted
+slice below: current saved review gating, atomic durable dispatch ownership and
+frozen request/reference/actual synthetic parameters, one creation call, atomic
+case/outcome/attempt/audit persistence and explicit observation-versus-durability
+results. Interruption, unknown commitment and later callers never authorize resend.
+Matching acceptance returns the official number even when its local save fails,
+with an explicit persistence/reconciliation warning. It is implemented submission
+execution, not just reservation/contracts; actual lookup/recovery remains deferred.
+
+Verification: 53 new integration cases and 1,010 total application tests pass,
+plus Ruff, eleven README examples, offline sdist/wheel builds and accepted/unknown
+built-wheel loopback demonstrations. Actual synthetic services and SQLite cover
+concurrency without company duplicate protection, hard process stops before/after
+creation, restart, exact HTTP parameters, lost replies, uncertain commits with and
+without actual commitment, rollback, mismatched reports, permissions, review races,
+case conflicts and explicit migration. Dashboard source/export regenerated and
+structurally checked at 27/59; broad live/retry submission and reconciliation remain
+incomplete. Exact paired checkpoint and remaining gaps are in `team_handoff.md`.
+No new remote CI success or visual browser QA claim. Original reservation/start
+notes below are historical; they no longer describe the current implementation.
+
+## Accepted execution slice — owner answers, 2026-10-28
+
+The successor owner explicitly answered **yes** to deferring lookup execution and
+**yes** to the proposed failure contract. These answers settle the previously
+pending choices; implement now without another approval step. One initial creation
+call, no automatic resend or polling. Unknown/interrupted outcomes durably require
+lookup; actual lookup and eventual reconciliation are the next increment. A pending
+claim may still be executing and alone is not permission to start lookup.
+
+Load saved current noninvalidated review evidence for the exact order, with no
+invented expiry. Atomically claim merchant/draft and save frozen creation request,
+reference, actual adapter parameters, attempt evidence and pending complete case
+before dispatch. An unconfirmed claim commit prevents this caller from executing.
+Only that newly successful claim permits the single call; repeated callers and
+restart never acquire it again. A claim precedes possible dispatch and cannot prove
+that the network call actually began. In-flight inputs stay frozen.
+
+Matching accepted results require the official number; rejected/failed/unknown
+retain their existing meanings. Cancellation/programming errors remain visible
+and unfinished claims block resending. If an observed matching result cannot be
+saved, return it with explicit persistence-unconfirmed/reconciliation-required
+status, preserving an accepted official number without claiming durable success.
+Never turn storage failure into proof of company noncreation.
+
+Scoped mechanics: new `domain/submission.py`, `ports/submission.py`,
+`memory/submissions.py` and `submission/` coordinator; explicit application SQLite
+schema v4 adds one per-draft execution table. Reuse immutable journals, attempt
+events, complete cases and metadata audit; claim and final outcome each write
+related records atomically. No edits to reserved intake/reviewer modules.
+A new synthetic prepared-creation adapter exposes exact parameters before calling
+the existing company-creation port. Tests demonstrate local workflow safety only,
+not company idempotency/exactly-once guarantees. T001/T007 remain unresolved.
+
+Successor checkpoint, 28 October 2026: refreshed both origins and continued existing
+reservation `f3830a9`. Paired `codex/confirmed-order-submission` branches now exist in
+isolated sibling workspace/application worktrees, based on workspace `f3830a946a97502c8bd64124c5a3b4f94ae66862`
+and application `ecb8765cc93ee2f8f47bdd1c3128f9fdc7af55cf`. Original checkouts remain
+untouched. Successor intention `2fd2ecf` precedes substantive changes. The proposed
+first-attempt/no-lookup scope and explicit accepted-result-persistence warning
+contract were presented to the owner; both await answers. No product edits yet.
+
 Owner direction, 28 October 2026: this chat is done reviewing and wants a separate
 increment it can reserve and build. Intake reservation `891d4e5` explicitly excludes
 creation/recovery. Keep that owner; reserve confirmed-order submission separately.
@@ -97,4 +162,4 @@ submission/recovery broadly complete from a narrow first-attempt implementation.
 No live company/WhatsApp integration, model/Google calls, paid evaluation, new
 merchant conversations, batch/spreadsheet intake, amendment, automatic retry,
 company-rule invention, retention/T001 decision, branch merge/deletion or PR.
-No application implementation or tests have run under this reservation yet.
+The original reservation preceded application edits/tests; current completion is recorded above.

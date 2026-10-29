@@ -1,9 +1,40 @@
 # WASEL — Scalable Repository Structure
 
+Verified application `bac8ab9caf97141914c14005454b9b73dfc91d74` on cumulative `codex/confirmed-order-reconciliation`: 1,141 tests (64 new), Ruff lint/format, eleven README examples, offline packages/built-wheel demo and dashboard structural checks pass. Shared main remains separate; no new remote CI or live-company guarantee is claimed.
+
+## Saved-found local application additions — 2026-10-30
+
+The existing reconciliation domain, port, coordinator and SQLite adapter now support explicit `apply_saved_found` after a saved found/conflict. Two typed records describe the durable receipt and operation outcome. The receipt is optional JSON in the existing v5 row; no new table, migration, service class, store protocol, dependency or recovery infrastructure is added. New files are the offline `wasel_runtime/saved_found_application.py` demonstration and `tests/integration/test_saved_found_application.py`. Product README/reconciliation/submission guides document authority, exact compatibility, provenance, concurrency and write uncertainty. The runtime demo is synthetic support, not another production workflow.
+
+Existing cumulative paired branches and independent repository roots are retained. Generated verification files remain ignored under task `scratch/`; other checkouts, independent intake additions/ownership and paused geography stay intact. [Scope/decisions and simplicity review](saved_found_application_increment.md), closing handoff and existing 28/60 dashboard carry the evidence. No PR, product-main merge or deployment.
+
 ## Branch consolidation — 2026-10-29
 
 One cumulative order-work branch now replaces obsolete per-increment branch labels. All historical worktree folders/files remain; their retired clean branches are detached snapshots at the same commits. Published archive tags preserve every retired tip, including unique workspace review notes. Independent intake/source-price worktree and paused geography remain separate. See [archive/recovery and current refs](branch_cleanup_2026-10-29.md). Product structure and verification status are unchanged.
 
+
+## Bounded reconciliation application additions — 2026-10-29
+
+Verified application `a6457100d38283cba47571f1814a358ac36608b0`: **1,077 tests (67 new)**, Ruff, eleven README examples, offline packages and built-wheel demos pass. Full verification and publication details are in the closing handoff. Earlier pending-policy sections below are historical and superseded.
+
+Isolated paired `codex/confirmed-order-reconciliation` branches retain workspace base `774b5fa`, application base `2b5b182`, intention `b88c056`, main reservation `9a44cf5`, inspected design `ce70578` and pre-product acceptance/intention `9dc5afe`. Original checkouts and intake work remain untouched; no main application integration is assumed.
+
+New application files: `domain/reconciliation.py` (durable investigation and honest observation/persistence outcome), `ports/reconciliation.py` (atomic claim/evidence/case seam), `reconciliation/{__init__,coordinator}.py`, `memory/reconciliations.py`, schema v5 in `memory/database.py`, `wasel_runtime/order_reconciliation.py`, `tests/integration/test_order_reconciliation.py`, and `docs/order-reconciliation.md`. Product README/submission guide link the bounded operation and temporary safety restriction. Existing order/lookup/creation schemas, dependencies and reserved intake/reviewer/geography source are unchanged.
+
+One new table retains the original execution snapshot, lookup actor/context/request, result/interruption and case-application provenance. Creation journal/attempts remain immutable. Runtime demos use temporary synthetic files and actual loopback services; generated test/build artifacts stay ignored in the task workspace's `scratch/`. Dashboard adds only bounded lookup (28/60); broad recovery remains incomplete. A separate safe-recovery protocol is future work, not a permanent prohibition on interrupted/denied/inconclusive investigations. Final verified evidence and SHAs are in the closing handoff.
+
+
+## Bounded reconciliation reserved; policy pending — 2026-10-29
+
+Isolated sibling `WASEL-reconciliation-workspace/` and its independent `WASEL/` worktree use paired `codex/confirmed-order-reconciliation` branches, based on workspace `774b5fa` / application `2b5b182`. Original checkouts are preserved. Workspace main reservation `9a44cf5` and task intention `b88c056` precede substantive design. [Scope/proposals](confirmed_order_reconciliation_increment.md) reserve new reconciliation modules plus narrowly necessary SQLite changes, runtime demo/tests and documentation; no product file has changed. Existing intake/geography owners remain separate. Proposed file names/layout are not implemented inventory.
+
+## Confirmed-order first creation attempt — 2026-10-28
+
+Actual application additions on isolated `codex/confirmed-order-submission`, based on completed reviewer `ecb8765`: `src/wasel_core/domain/submission.py` (frozen execution and observed/durable outcome), `ports/submission.py` (pure preparation/execution and atomic store seams), `submission/{__init__,coordinator}.py`, `memory/submissions.py`, schema v4 in `memory/database.py`, `src/wasel_runtime/simulator/submission.py` (exact synthetic preparation through the existing creation port), `src/wasel_runtime/order_submission.py`, `tests/integration/test_order_submission.py`, `docs/order-submission.md` and product README updates. No dependency change or reserved intake/reviewer/geography edit. The existing immutable journals/attempts/cases and metadata audit are reused; only one per-draft execution table is added by explicit migration.
+
+The coordinator loads exact saved review evidence, atomically claims before dispatch, freezes request/reference/actual parameters, runs one create and atomically saves matching outcome/case/number. Existing claims never dispatch again. Unknown commits and accepted-result persistence failure remain explicit; interruption/restart cannot blindly resend. 53 new integration tests and all 1,010 tests pass, with Ruff. Actual synthetic company and durable storage, hard process stops, concurrency, HTTP bytes/lost replies and write uncertainty are exercised. Exact SHAs and final package/documentation verification belong in `team_handoff.md`.
+
+Workspace base is published reservation `f3830a9`, avoiding unrelated unmerged review packs. The original workspace/application checkouts and separate intake/source-price worktree remain preserved. Runtime files live only in the independent application; planning/dashboard/intentions/handoff stay here. New generated verification/build artifacts remain ignored under the task workspace's `scratch/`. Dashboard 27/59 adds synthetic first-attempt execution only; lookup/reconciliation, live adapters, later instruction queue, amendments, T001/T007 and paused geography remain future/unresolved. These current additions supersede earlier creation-execution omissions, not their historical evidence.
 
 ## Reusable workspace experiment — 2026-10-28
 

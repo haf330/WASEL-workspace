@@ -6,6 +6,8 @@ This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) reposi
 - `latest/Architecture.md`, `latest/implementation_plan.md`, `latest/repo_structure.md` — living documents that distinguish current behavior from proposals.
 - `latest/team_workflow.md` — session start, task ownership and two-repository publishing protocol.
 - `latest/team_handoff.md` — current application checkpoint, active work, verification and remaining gaps.
+- `latest/confirmed_order_submission_increment.md` — accepted one-attempt submission contract and scoped implementation, with durable no-resend ownership and deferred lookup/reconciliation execution. See the handoff for exact task SHAs and verification.
+- `latest/saved_found_application_increment.md` — explicit local application of saved found/conflict evidence, verification and simplicity review; existing SQLite transactions and reconciliation contracts, with no new recovery infrastructure.
 - `latest/workspace_intentions.md` — committed task intentions and completion records, including scratch experiments and planning-only work. The owner requires at least this workspace record for substantive work.
 - [Stage 2 span-grounding experiment](experiments/stage2-span-grounding/README.md) — reusable offline prototype, synthetic reference cases, tests and candidate evaluator. Generated reports, exports, environments and temporary files remain ignored under `scratch/`; this experiment is not product runtime code or evidence of NLP accuracy.
 - `latest/core_order_intake_discussion.md` — accepted core-flow and contract decisions; `latest/questions_for_talabetak.md` keeps unverified company questions open.
