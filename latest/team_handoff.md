@@ -1,5 +1,10 @@
 # Team handoff
 
+## Branch labels consolidated — 2026-10-29
+
+Owner requested quick cleanup of accumulated branches. Remote branches reduced from nine to four in each repository: main, cumulative `codex/confirmed-order-reconciliation`, independent intake and paused geography. Old UTF-8/checking/review/submission labels retired after remote-verified archive tags; obsolete workspace architecture-review label also retired locally. All retired tips, unique workspace review notes and checkout files are preserved. No code/main integration or teammate/paused-branch change. [Exact archive/recovery record](branch_cleanup_2026-10-29.md). Reuse the current cumulative branch for this owner's sequential increments; do not create a branch for every task by default. Scope/reservation gates remain.
+
+
 ## Bounded reconciliation reservation closed — 2026-10-29
 
 Reservation `9a44cf58d5b4a9f21992f77b2885098cbe66e753` is closed after committed, pushed and remote-verified paired publication: application `a6457100d38283cba47571f1814a358ac36608b0` and workspace `737231562448261d86b7170f8bf77390658a5d9d`, both on `codex/confirmed-order-reconciliation`. This shared-main commit updates coordination only; neither task implementation nor its dashboard is merged into main.

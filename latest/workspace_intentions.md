@@ -1,5 +1,10 @@
 # Workspace intentions
 
+## Complete branch consolidation intention 8621844 — 2026-10-29
+
+Owner requested quick cleanup of accumulated branches. Remote branches reduced from nine to four in each repository: main, cumulative `codex/confirmed-order-reconciliation`, independent intake and paused geography. Old UTF-8/checking/review/submission labels retired after remote-verified archive tags; obsolete workspace architecture-review label also retired locally. All retired tips, unique workspace review notes and checkout files are preserved. No code/main integration or teammate/paused-branch change. [Exact archive/recovery record](branch_cleanup_2026-10-29.md). Reuse the current cumulative branch for this owner's sequential increments; do not create a branch for every task by default. Scope/reservation gates remain.
+
+
 ## Close bounded reconciliation reservation — 2026-10-29
 
 Application `a6457100d38283cba47571f1814a358ac36608b0` / workspace `737231562448261d86b7170f8bf77390658a5d9d` are committed, pushed and remote-verified on paired `codex/confirmed-order-reconciliation` branches. Publish only this narrow main coordination closure from refreshed main `06b54170f09180b84179d556eea415265fdd8eaa`, preserving its intake closure and all unrelated records. Close the reconciliation row, record completed checks and required future safe recovery, and synchronize its own scope document. No task-branch merge, application-main change, PR or additional product work. This finishes the original published reservation/intention; it is not a retrospective pre-work claim. Exact tests/limits and task pairing are in the handoff.
