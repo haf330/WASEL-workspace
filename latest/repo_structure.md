@@ -1,5 +1,10 @@
 # WASEL — Scalable Repository Structure
 
+## Branch consolidation — 2026-10-29
+
+One cumulative order-work branch now replaces obsolete per-increment branch labels. All historical worktree folders/files remain; their retired clean branches are detached snapshots at the same commits. Published archive tags preserve every retired tip, including unique workspace review notes. Independent intake/source-price worktree and paused geography remain separate. See [archive/recovery and current refs](branch_cleanup_2026-10-29.md). Product structure and verification status are unchanged.
+
+
 ## Bounded reconciliation application additions — 2026-10-29
 
 Verified application `a6457100d38283cba47571f1814a358ac36608b0`: **1,077 tests (67 new)**, Ruff, eleven README examples, offline packages and built-wheel demos pass. Full verification and publication details are in the closing handoff. Earlier pending-policy sections below are historical and superseded.

@@ -9,6 +9,12 @@ Accepted by the workspace owner on 2026-10-26: share planning/instructions in a 
 - Keep independent Git histories and remotes. There is no submodule, subtree or copy of application files in the workspace repository, and no workspace planning/instruction files in the application repository.
 - Use ordinary local checkouts. Shared Git history is the synchronization mechanism. Do not maintain another editable `transfer/`, ZIP export or cloud-synced copy as an additional source of truth. This existing checkout remains inside iCloud; that is not the teammate-sharing mechanism and it retains the previously documented environment caveat.
 
+## Branch lifetime — owner direction, 2026-10-29
+
+Reuse one cumulative task branch per active owner/workstream for sequential increments. Use focused commits for each bounded increment; a new increment alone is not a reason for a new branch/worktree. Create a separate branch only when parallel ownership or isolation actually needs it, and keep normal reservations/scope decisions. Retire superseded branch labels after verifying inclusion or preserving exact tips with published archive tags. Preserve teammate-owned and paused branches. Branch cleanup does not silently integrate divergent product work into main.
+
+Current continuation branch for completed review/submission/reconciliation work is `codex/confirmed-order-reconciliation`; its implementation includes the earlier application increments. Keep independent intake and paused geography separate. Earlier branch names in historical handoffs now resolve through `archive/2026-10-29/<old-branch>` tags. See `latest/branch_cleanup_2026-10-29.md` for exact tips and recovery. This replaces the practice of leaving a new branch behind for every sequential task, not the ownership/decision gates.
+
 ## Start a session
 
 1. Open the workspace root. Read `AGENTS.md` and `latest/team_handoff.md`. Inspect status, branch, origin and upstream in both repositories. Preserve any existing edits before integration; never auto-discard them.

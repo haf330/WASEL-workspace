@@ -1,5 +1,10 @@
 # Team handoff
 
+## Branch labels consolidated — 2026-10-29
+
+Owner requested quick cleanup of accumulated branches. Remote branches reduced from nine to four in each repository: main, cumulative `codex/confirmed-order-reconciliation`, independent intake and paused geography. Old UTF-8/checking/review/submission labels retired after remote-verified archive tags; obsolete workspace architecture-review label also retired locally. All retired tips, unique workspace review notes and checkout files are preserved. No code/main integration or teammate/paused-branch change. [Exact archive/recovery record](branch_cleanup_2026-10-29.md). Reuse the current cumulative branch for this owner's sequential increments; do not create a branch for every task by default. Scope/reservation gates remain.
+
+
 ## Bounded reconciliation completed and verified — 2026-10-29
 
 Application **`a6457100d38283cba47571f1814a358ac36608b0`** is committed, pushed and remote-verified on `codex/confirmed-order-reconciliation`, based on completed submission `2b5b182cc5e1a1a87e67841e33115112f022546c`. Matching workspace branch is `codex/confirmed-order-reconciliation`, starting at submission workspace `774b5fa`, with pre-design intention `b88c056`, published main reservation `9a44cf58d5b4a9f21992f77b2885098cbe66e753`, inspected design `ce70578` and pre-product owner acceptance/intention `9dc5afe`. Read this closing record's enclosing commit for its actual workspace SHA. Paired task publication is not main application integration; no PR/merge/deployment is included.
