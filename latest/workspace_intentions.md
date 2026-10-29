@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Grounding increment ownership check — intention, 2026-10-29
+
+Owner requests deterministic price/fragility grounding and clipped-negation checks within existing intake, with offline verification and reuse of the cumulative intake branches. Before product edits, refreshed both private origins: workspace main `4b01784d5d618a7b4450e0e79ecf4b7abde423e7` actively reserves an overlapping address-conversation repair to the existing sole intake owner. Published intake bases are application `4ea5a8d42665e7af46f9b7b487068dac61638fce` (`codex/single-order-intake`) and workspace `1e8b5e2ba5448ad4409f13cb1a5036242afd6d08` (`codex/single-order-intake-discussion`). No explicit handoff to this chat is recorded. Existing reconciliation workspace/application remain `e9fa3e789bdedf9c973fee05250cd5f85a205adf` / `a6457100d38283cba47571f1814a358ac36608b0`; preserve all checkouts and unrelated work.
+
+This checkpoint records the prerequisite inspection only on the existing workspace branch; it is not an intake reservation or ownership transfer. Pending owner clarification, inspect tracked historical probe definitions and run the unchanged c06/r06 alignment probe against an isolated export of current intake, with socket/DNS access forbidden. Do not edit product code, switch existing checkouts, reserve overlapping implementation, run live services, change budgets, message another chat, create a PR, merge or deploy. After a confirmed handoff, reuse the existing cumulative intake branches and publish the required narrow main reservation before implementation. Otherwise leave implementation with its recorded owner and report the reproduced gaps honestly.
+
 ## Consolidate branch labels — intention, 2026-10-29
 
 **Completed:** published and exact-tip-verified archive tags, retired five remote labels in each repository and eleven local labels total, preserved all checkouts/teammate/paused work, and reduced each remote to four heads. No product changes or integration. Updated standing workflow to reuse one cumulative branch per owner/workstream. See the archive/recovery record.
