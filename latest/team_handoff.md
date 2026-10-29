@@ -1,5 +1,11 @@
 # Team handoff
 
+## Grounding implementation prerequisite — 2026-10-29
+
+Owner now requests bounded deterministic source grounding within existing intake. Both origins fetched; shared main `4b01784` has an active overlapping address-conversation repair reservation for the existing sole intake owner. Published cumulative intake bases are application `4ea5a8d42665e7af46f9b7b487068dac61638fce` / workspace `1e8b5e2ba5448ad4409f13cb1a5036242afd6d08`. No handoff to this chat is recorded. The user was asked whether to keep implementation with that owner or explicitly hand it over while overlapping edits pause. This record does not transfer ownership, reserve competing work or change the cumulative intake branches.
+
+After intention `79b3d26`, the unchanged tracked alignment probe against isolated exact `4ea5a8d` reproduces both findings with socket/DNS access forbidden: unchanged c06 ready; c06 `999` citing `18.4500` ready; r06 `fragile=true` citing clipped `قابل للكسر` ready. Exit 1 / two unsafe-ready manual proposals. No model, Google, company or network verification call; no product change or completed hardening claim. Preserve all checkouts, semantic review, defaults/correction/readiness contracts and T001/T007. Required lint/format/full pytest/new regressions and paired intake implementation publication remain pending ownership resolution. Product/living/dashboard behavior claims remain unchanged. See the workspace intention for exact execution boundary; no transcript, PR, inter-chat message, merge or deployment.
+
 ## Branch labels consolidated — 2026-10-29
 
 Owner requested quick cleanup of accumulated branches. Remote branches reduced from nine to four in each repository: main, cumulative `codex/confirmed-order-reconciliation`, independent intake and paused geography. Old UTF-8/checking/review/submission labels retired after remote-verified archive tags; obsolete workspace architecture-review label also retired locally. All retired tips, unique workspace review notes and checkout files are preserved. No code/main integration or teammate/paused-branch change. [Exact archive/recovery record](branch_cleanup_2026-10-29.md). Reuse the current cumulative branch for this owner's sequential increments; do not create a branch for every task by default. Scope/reservation gates remain.
