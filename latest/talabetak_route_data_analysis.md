@@ -2,6 +2,10 @@
 
 Reviewed 2026-10-29. This is read-only company-data analysis, not an accepted routing policy or product increment. Geographic implementation/evaluation remains paused.
 
+## Independent working copy — prepared 2026-10-29
+
+Owner now directs a separate test dataset, excluding explicit warned entries and selecting the lowest-numbered normal route for conflicts. This supersedes the Achrafiye-only/pending local-selection proposals below. The original workbook remains unchanged. The independent JSON and single-sheet XLSX in ignored `scratch/routing-data/` retain 2,525 areas / 2,661 assignments (2,525 normal, 136 bulky), using seven display fields. All 248 warned areas / 257 rows are excluded before seven retained normal conflicts are reduced; Beirut Central District is excluded by its warning. These overrides are not verified company production rules. Missing/excluded entries remain unresolved, with partial coverage. Source hash/row lineage, exclusions and overrides are retained in local JSON/audit; reusable sanitized tooling is in `experiments/routing-reference/`. No product import, runtime integration, real LLM/provider call or new geographic acceptance is claimed.
+
 ## Later owner clarification — supersedes specified proposals below, 2026-10-29
 
 The owner reports Talabetak clarified that Beirut areas have at most one normal and one bulky route; outside Beirut each area has one route. For our Achrafiye case, use normal `BM01` / `BEY-WH3` and bulky `BC12` / `BEY-WH2`. This supersedes the earlier workload/multiple-normal-route proposal for the working design. The original draft's split rows remain historical observations, not current assignment instructions. A corrected complete mapping, company Beirut scope, API identifiers and active-plan evidence are still needed; the Achrafiye example does not choose replacements for other areas.

@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Curated routing reference tools and local data — 2026-10-29
+
+`experiments/routing-reference/` now contains generic Python curation/verification, sanitized unit cases, an artifact-tool XLSX exporter and instructions. The company-derived independent JSON working copy, source-lineage/exclusion audit, one-sheet XLSX review export and previews live only in ignored `scratch/routing-data/`; neither source nor derived private data is committed. The prepared reference has 2,525 areas / 2,661 normal/bulky assignments, using owner-selected exclusions and numeric-minimum route overrides. Application layout/runtime remain unchanged; future test integration uses this curated reference instead of the original workbook. Production data/API authority remains open.
+
 ## Supplied route reference analysis — 2026-10-29
 
 `latest/talabetak_route_data_analysis.md` records structural findings and a later owner-reported routing clarification. `latest/core_order_intake_discussion.md` records the current one-normal/one-bulky Beirut rule, one-route outside-Beirut rule, bounded Achrafiye assignments and owner-authorized provisional total-order >10 kg bulky test rule. The threshold is a future replaceable company-policy setting; no runtime configuration, schema or input contract was changed. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T002/T006 retain exact external rules, corrected mappings, Beirut scope, and IDs. The owner now requires valid total weight during all order intake, asking when missing/invalid; this intended policy is unimplemented and does not change the optional runtime schema. Geographic implementation/evaluation remains paused.

@@ -1,5 +1,9 @@
 # Geographic resolver and current intake connection — assessment, 2026-10-29
 
+## Superseding test-data scope decision — 2026-10-29
+
+Owner now chooses an independent curated working reference: exclude explicit warned areas, select the lowest-numbered normal route for retained conflicts, and keep only needed fields while preserving separate bulky assignments. This answers the earlier Achrafiye-only versus wider-data question in favor of the curated test dataset. Preparation is complete at 2,525 areas / 2,661 assignments, after 248 warned areas and seven alternative ordinary rows are removed; see `experiments/routing-reference/README.md`. The JSON working copy, audit and XLSX are local ignored files under `scratch/routing-data/`; use this dataset for subsequent test integration. It is a partial, owner-overridden company-derived reference, not verified production routing or permission to send it externally. Intake weight enforcement, actual resolver wiring, branch compatibility, scoped implementation reservation and real-LLM verification remain unimplemented; no product integration or benchmark restart occurs here. Earlier scope-pending statements below are historical and superseded by this decision.
+
 Owner asks to start connecting geographic resolution to the current intake. This record identifies the existing connection and gaps; no product implementation or paid call is included. Bases: workspace `f1c2f230e30a884d0d9dda1ab4efa1c128875a9e`, application `31ac53f5bf5d4b8834d0831021422acd1c654bea`. Intention `3697841` preceded inspection. Both origins fetched; existing branches and user workbook/lock file preserved.
 
 ## Existing code and branch facts
