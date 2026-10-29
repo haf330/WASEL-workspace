@@ -1,5 +1,23 @@
 # Local single-order conversation host
 
+## Current repaired address-dialogue preview — 2026-10-29
+
+Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8776`.
+The previous 8774 conversation is preserved; 8775 is an intermediate repair preview.
+Generic adequacy evidence and place questions no longer edit the address. The
+proposal separately marks source-evidenced address statements and current place
+questions/inability to identify a candidate. Replies quote current provider
+information/map links and ask for a different clue instead of repeating the same
+candidate confirmation. A question does not grant completion or sufficiency.
+
+`live_address_dialogue_probe.py --live --export PATH` runs a focused paid
+regression under the existing ledgers. It seeds only the already-captured original
+address, excludes the identity-bearing first order message, and reuses the owner's
+existing address discussion. It saves no transcript. This isolates dialogue from
+initial extraction; an earlier unseeded probe failed because the model omitted
+the abbreviated address. No whole-conversation extraction-accuracy claim is made.
+See `latest/address_dialogue_repair.md` for results and limits.
+
 ## Current address-collection preview — 2026-10-29
 
 Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8774`.

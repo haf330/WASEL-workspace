@@ -1,5 +1,11 @@
 # Core order intake discussion — 2026-10-23
 
+## Accepted repair: questions are not delivery facts — 2026-10-29
+
+Owner authorized “let’s work on a fix” after reviewing the captured clarification loop. This supersedes automatic promotion of generic address_evidence into clarified_address. Evidence observations remain chronological context; accepted field changes and explicit address_statements retain source-evidenced locating facts/uncertainty. An ordinary question is not an address addition, correction, confirmation or statement that no further detail is available. Current-message evidenced dialogue classification uses the existing proposal call; no new classifier call or phrase list.
+
+A location question about a suggested place receives available source-derived candidate information/map links, or an explicit inability to retrieve it. “I do not know whether that is the place” asks for another useful locating clue instead of repeating the candidate question. Candidate information never silently becomes the delivery destination. Completion, explicit-no-more-detail fallback, final routing/checking/summary/approval, budgets/provider/retry limits remain unchanged. See address_dialogue_repair.md for verified scope and remaining model-quality limits.
+
 ## Accepted revision: address assessment during collection — 2026-10-29
 
 Owner said “ok implement” after accepting all four improvements: retain every source-evidenced clarification (including uncertainty), derive save acknowledgements from accepted state changes, investigate named places during collection through a separate bounded address-only operation, and ask naturally whether anything remains before explicit completion. This revises the previous collection-only adequacy bottleneck and deferral of this narrow landmark fix. It does not authorize early routing, automatic completion, summary approval or company creation. Original address, full-order gates, explicit-no-more-detail fallback and existing routing/weight rules remain.

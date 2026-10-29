@@ -1,5 +1,11 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Address conversation repair — 2026-10-29
+
+The confirmed saved-question/repeated-confirmation regression is repaired in the cumulative intake increment. Adequacy evidence and questions remain observations; only accepted field changes or explicit source-evidenced address_statements add delivery facts. The existing proposal now classifies place_question/cannot_identify using current-message evidence. The assessment request binds that dialogue kind; its result adds code-derived candidate descriptions/map links from known findings. Questions cannot grant sufficiency. Collection replies answer the place question from those findings and ask an alternative locating clue after inability, preserving actual-change acknowledgements and all completion/check/approval gates.
+
+Collection-only Google grounding now requests locating information while retaining unchanged grounded summaries, verified source/country binding and existing budgets/HTTP limits; full routing query behavior stays unchanged. Existing ports/modules compose this repair, with no new external API, model selection, retry policy or company rule. Fresh final preview 8776 preserves 8774/8775 and older sessions. Final evidence, failed/limited probes and publication pairing are in [address conversation repair](address_dialogue_repair.md). Dashboard remains 27/59; broad extraction/language/geographic accuracy, T001 and live company/channel/submission remain incomplete.
+
 ## Address collection improvements — 2026-10-29
 
 The four owner-approved collection improvements are implemented on the cumulative intake branches: retain source-evidenced address clarification and uncertainty; acknowledge only actual stored changes; assess partial addresses with bounded model/Google evidence before complete-order readiness; ask naturally for explicit completion. This supersedes deferral of the narrow landmark/collection fix, not broader intake/geographic acceptance. Original address and chronological source observations remain. Partial assessment has no fabricated complete order, weight/service/routing decision, company validation or confirmation authority. Complete-order checking/summary still requires all required details and explicit completion. Route policy, original ledgers/limits and simulated company checks remain unchanged.
