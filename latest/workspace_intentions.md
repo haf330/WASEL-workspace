@@ -1,5 +1,18 @@
 # Workspace intentions
 
+## Google query excludes non-geographic detail — owner correction, 2026-10-30
+
+The owner clarifies that Google must receive the full useful geographic context,
+not necessarily the literal full address: omit non-useful details such as floor
+numbers. Preserve relevant city, neighborhood, street and landmarks together; do
+not reduce a search to an isolated clue or remove context needed for disambiguation.
+This supersedes the immediately preceding literal full-address description. The
+original/clarified address remains unchanged in the order. Source-bind extracted
+phrases to the supplied address, keep uncertainty visible, and never claim span
+checks prove relevance, completeness or geographic truth. The exact handling of
+ambiguous or potentially useful details should err toward preserving geographic
+context without inventing location facts; country and provider limits remain.
+
 ## Full-address Google lookup and clue extraction — owner direction, 2026-10-30
 
 The owner accepts the explained source-bound model clue extraction and clarifies
