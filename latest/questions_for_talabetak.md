@@ -1,5 +1,17 @@
 # Questions for Talabetak
 
+## Revised background handoff — 2026-10-30
+
+Owner intends WASEL to save a confirmed order, resolve geography internally, then
+send order and result in the background; unresolved cases go to Talabetak operations.
+Can Talabetak accept creation with unresolved geography and route it to operations,
+or does review need to precede creation? Provide supported submission/review fields,
+mechanism, acknowledgment and failure handling, and who owns follow-up. Confirm
+permission, retention and requirements for WASEL saving confirmed real orders;
+incomplete-order retention remains independently open under T001. Confirm current
+Beirut scope, route/branch/area mappings and weight-based service rules; the owner
+direction is not evidence of external API support or authoritative data.
+
 Record answers with their source and date. Open questions are not confirmed company requirements.
 
 ## T001 — Incomplete order information

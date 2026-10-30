@@ -1,5 +1,39 @@
 # Core order intake discussion — 2026-10-23
 
+## Revised intake and background geography direction — owner, 2026-10-30
+
+The owner revises the earlier model-led geographic conversation, address challenge
+and immediate post-confirmation submission direction. This is accepted product
+direction, not implemented behavior or authorization to begin a product increment.
+
+- Intake interprets merchant input into order fields, invokes deterministic checks,
+  asks only for missing or invalid required fields, presents a summary and waits for
+  confirmation. Valid positive weight remains required for every order. The address
+  must be present and valid text; preserve it as supplied, without asking for extra
+  geographic detail or waiting for geographic resolution before confirmation.
+- After confirmation, save the order in WASEL. Run geographic resolution internally
+  in the background, then send the order and geographic result to Talabetak in the
+  background. Unresolved results go to Talabetak operations for review. The exact
+  external handoff and company creation capabilities remain unverified.
+- Both inside and outside Beirut, identify the supported company area, branch and
+  route. Beirut requires enough evidence to identify the applicable area and route;
+  apply the normal/bulky distinction there. Outside Beirut, a town/area can be enough
+  and the same route handles both package types. Use the most specific area supported
+  by the complete address, geographic evidence and company reference; a broader place
+  can be context for a distinct narrower area. Do not guess a route from similarity.
+- This supersedes the earlier merchant-facing geographic challenge, pre-summary
+  geographic dependency and automatic submission immediately on confirmation as
+  target behavior. Existing code and synthetic tests still implement the earlier
+  flow. Earlier accepted required-weight policy is unchanged. Test mappings and the
+  provisional 10 kg threshold do not become verified company rules.
+
+Open design questions include exact meaning and handling of failed/unresolved
+resolution, the mechanism and timing of company submission and operations review,
+background persistence/recovery and merchant-facing status. T001 still governs
+incomplete-input retention; permission to save confirmed real orders and company
+API, review, mapping and safety capabilities must be established separately.
+No completeness or implementation claim follows from these decisions.
+
 ## Search before further locating questions — 2026-10-30
 
 Owner asks that the agent investigate the supplied place rather than repeatedly

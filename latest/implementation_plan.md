@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Revised direction pending design and implementation — 2026-10-30
+
+Owner-directed target: required-field intake and confirmation without geographic
+questions or a geographic dependency; WASEL saves the confirmed order, then runs
+internal geographic resolution and sends the order/result to Talabetak in the
+background. Unresolved cases go to Talabetak operations for review. Both Beirut and
+outside require area, branch and route; normal/bulky route distinction applies in
+Beirut only. Weight remains required for all orders. See the
+[decision record](core_order_intake_discussion.md#revised-intake-and-background-geography-direction--owner-2026-10-30).
+Earlier stage descriptions and 30/62 dashboard inventory describe existing/old
+scope, not completion of this target. Sequence, recovery, real integration and
+retention details need design and external answers before implementation.
+
 ## Read-only operational baseline — 2026-10-30
 
 Completed bounded offline measurement only: 96 sanitized cases, frozen observed

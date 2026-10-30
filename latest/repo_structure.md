@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## Revised target, no new files — 2026-10-30
+
+The owner revised the target to confirmed-order saving followed by background
+geography and Talabetak handoff; intake no longer challenges address detail or
+waits for geography. See [the decision record](core_order_intake_discussion.md#revised-intake-and-background-geography-direction--owner-2026-10-30).
+No implementation or repository layout changed. Existing host and application
+files below still implement the earlier sequence; background ownership, persistence
+and integration placement remain to be designed.
+
 ## Offline baseline inventory — 2026-10-30
 
 Application `tests/fixtures/talabetak_candidate_baseline.json` contains 96 sanitized

@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Revised target: confirmed intake before internal geography — 2026-10-30
+
+The owner now directs intake to collect and deterministically validate required
+fields, preserve the supplied address without geographic challenge, summarize and
+confirm; WASEL saves the confirmed order, resolves geography in the background and
+sends the order/result to Talabetak, with unresolved cases for operations review.
+Area, branch and route are needed both inside and outside Beirut; only Beirut uses
+normal/bulky routing distinction. Weight remains required everywhere. Evidence and
+company mappings must support the most specific area, not a guessed name match.
+[Accepted revisions and open decisions](core_order_intake_discussion.md#revised-intake-and-background-geography-direction--owner-2026-10-30).
+This target supersedes older proposed ordering below; current code has not changed.
+Real storage permission and company submission/review capabilities remain unverified.
+
 ## Offline Talabetak contract baseline — 2026-10-30
 
 The sanitized fixture and offline measurement script exercise unchanged

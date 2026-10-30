@@ -1,5 +1,18 @@
 # Team handoff
 
+## Intake and background geography revision — 2026-10-30
+
+Owner revised the target: collect/validate required fields including weight and
+present/confirm the supplied address without geographic questions; save confirmed
+orders in WASEL, resolve internally in the background, then hand order/result to
+Talabetak; unresolved cases go to Talabetak operations. Both inside and outside
+Beirut need area, branch and route; only Beirut distinguishes normal/bulky routing.
+See [accepted decisions and open questions](core_order_intake_discussion.md#revised-intake-and-background-geography-direction--owner-2026-10-30).
+Discussion only: no product changes or implementation authorization. Existing
+code still follows the old sequence. T001, confirmed-order storage permission,
+company handoff/review, mappings, reliability and merchant status remain open.
+Pre-work intention `6f98a9b`; application main `287a5f293664d682a8741d69d01169e597cf3149`.
+
 ## Offline Talabetak candidate baseline verified — 2026-10-30
 
 Application main **`287a5f293664d682a8741d69d01169e597cf3149`** adds only the

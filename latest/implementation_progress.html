@@ -1055,9 +1055,13 @@ textarea.form-control {
   line-height: 18px;
 }
 
-.form-select option {
+.form-select :is(option, optgroup) {
   color: var(--popover-foreground);
   background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
 }
 
 .form-select:not(:disabled):hover {
@@ -1844,6 +1848,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     &lt;span class=&quot;text-small text-muted&quot;&gt;30 Oct 2026 · maintained progress snapshot&lt;/span&gt;
   &lt;/div&gt;
   &lt;p class=&quot;map-browser-link text-small&quot;&gt;For the full browser view, &lt;a href=&quot;./implementation_progress.html&quot;&gt;open the progress overview&lt;/a&gt;.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;Owner revision, 30 Oct: intake confirmation precedes WASEL saving, background geography and Talabetak handoff; unresolved cases go to operations. The revised flow is not implemented. The map and 30/62 inventory below describe the previous tracked scope and existing components, not completion of the revised flow.&lt;/p&gt;
   &lt;div class=&quot;map-legend text-small&quot;&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch done&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Implemented&lt;/span&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Planned&lt;/span&gt;
