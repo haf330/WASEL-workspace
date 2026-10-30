@@ -1,5 +1,10 @@
 # Workspace intentions
 
+## Google-assisted company-area retrieval — reserved, 2026-10-30
+
+The owner authorizes the accepted Google-evidence and company-reference re-search
+increment while the price repair awaits their test. Bases: workspace `924924f96e33e04a6b73d5636590cf8d6071cd98`, application `f8db739a798b95d330de504982c621936709567d`. Sequential main; this chat owns the geographic retrieval seam. Preserve other work, existing budgets, privacy and sessions; no vector search, invented company mapping or production integration. Inspect contracts and implement bounded evidence-assisted retrieval with grounded company assignments and safe partial/unresolved fallback. Verify with focused offline tests and bounded real-model/provider calls if available within the existing ledger; update product and workspace records and publish paired verified commits.
+
 ## Broad price evidence repair verified — 2026-10-30
 
 Reservation `82c6842` closes for a bounded intake repair. Owner declined vector
