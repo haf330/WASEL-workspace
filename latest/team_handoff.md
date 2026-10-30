@@ -1,5 +1,28 @@
 # Team handoff
 
+## Background inspection repair verified — 2026-10-30
+
+Reservation `088c117` closes for a host-only repair. Application remains unchanged
+at `71a2f029250e9d0ab98b4792b6280e91c0b6d139`; workspace main contains server projection,
+regressions and documentation. Three red-before cases now pass: background creation
+attempt, current geography despite company-context enrichment, and completed recording
+send. Original bd1c85e5 persisted records also project correctly with zero replay.
+
+63 host tests, 54 existing fixture assertions, changed-file Ruff/format and dashboard
+source/export/JavaScript/32-of-64 structural checks pass. Pending/mapping-change/reopen/
+read-only/uncertain-send/claim-without-result cases preserve uncertainty. No paid call,
+company creation, notification or check replay for this fix. The database investigation
+confirmed full order/check/summary/confirmation in order_reviews and background identity/
+phase in jobs. Complete review is saved before summary; confirmation updates it and
+job saving precedes the WASEL acknowledgment. Actual company validation remains simulated.
+
+Corrected preview 8781 uses a separate ignored directory; 8780 and its sessions/data
+remain intact on loaded older code. No browser visual QA or real-delivery claim.
+Application README reviewed; no application capability change or empty app commit.
+[Storage explanation, exact scope and remaining limits](background_inspection_repair.md).
+Original workbook and its lock file preserved. Publish/verify workspace main with
+the unchanged paired application reference; obtain workspace SHA from Git.
+
 ## Background inspection repair — reserved, 2026-10-30
 
 Owner asks to correct stale creation/geographic/notification indicators seen in

@@ -1,5 +1,13 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Background inspection evidence corrected — 2026-10-30
+
+The playground now reads saved background execution/job evidence for creation and
+recording-send indicators. Geographic currency compares confirmed inputs separately
+from added company context and validates the mapping version. Pending and uncertain
+states remain explicit. No product workflow, application schema, retry or real-channel
+capability changed. [Repair and exact storage/check timing](background_inspection_repair.md).
+
 ## Confirmed intake before background processing — 2026-10-30
 
 The explicit intake-only synthetic composition now saves confirmed orders before

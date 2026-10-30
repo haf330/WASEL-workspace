@@ -510,6 +510,14 @@ class App:
             ]
         state["synthetic_submission"] = self.synthetic is not None
         state["submission"] = self.submission_view(session)
+        if self.background and flow.confirmed_saved:
+            submission = state["submission"]
+            execution = (submission.get("evidence") or {}).get("execution")
+            # A durable claim without a result does not prove an external call started.
+            state["review"]["company_creation_attempted"] = (
+                True if execution and execution.get("result") else None if execution else False
+            )
+            state["review"]["submission_status"] = submission["status"]
         if state["submission"]:
             # Derive visible text from retained evidence, even after a failed display.
             # This is local projection only: no messaging send, creation or reconciliation.
@@ -529,6 +537,22 @@ class App:
             and review.checks
             and review.checks.matches_request(session.check_request)
         )
+        if self.background and flow.confirmed_saved and self.routing_runtime:
+            # Background processing adds mapping context, but must retain the exact
+            # confirmed business inputs. Compare those separately from that enrichment.
+            request = session.check_request
+            current_geography = bool(
+                request
+                and review
+                and review.checks
+                and review.request.order == request.order
+                and review.request.account_context == request.account_context
+                and review.request.country_context == request.country_context
+                and review.request.company_geography is not None
+                and review.request.company_geography.mapping_version
+                == self.routing_runtime.view().get("reference_version")
+                and review.checks.matches_request(review.request)
+            )
         return state | {
             "budget": self.endpoint.budget.view(),
             "model": self.endpoint.model,
@@ -626,11 +650,33 @@ class App:
             )
         )
         send = flow.outcome_reports.get(outcome.fingerprint()) if outcome else None
+        report_status = send.status.value if send else "unconfirmed"
+        report_evidence = {"source": "conversation_send_result" if send else "not_recorded"}
+        if self.background and flow.confirmed_saved:
+            job = next((j for j in self.background.jobs() if j["id"] == session.id), None)
+            if job:
+                # done is committed only after a matching accepted recording-send result.
+                # This survives process restart but is not an actual channel delivery receipt.
+                report_status = (
+                    "accepted"
+                    if job["phase"] == "done"
+                    else (
+                        "pending"
+                        if job["phase"] in ("queued", "ready", "submitted")
+                        else "unconfirmed"
+                    )
+                )
+                report_evidence = {
+                    "source": "background_job_phase",
+                    "phase": job["phase"],
+                    "real_delivery_verified": False,
+                }
         return {
             "status": outcome.status if outcome else "unfinished",
             "text": text,
             "evidence": outcome.model_dump(mode="json") if outcome else None,
-            "report_send_status": send.status.value if send else "unconfirmed",
+            "report_send_status": report_status,
+            "report_send_evidence": report_evidence,
             "intake_closed": True,
         }
 

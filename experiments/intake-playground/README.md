@@ -1,5 +1,13 @@
 # Local single-order conversation host
 
+## Corrected background inspection — 2026-10-30
+
+Use port 8781 for a fresh corrected preview; older 8780 sessions keep their loaded
+code. The host reads durable company execution and completed recording-send phase
+for inspection. A current geographic evaluation can still be unresolved. Recording
+acceptance is not real delivery. See `latest/background_inspection_repair.md` for
+exact storage/check timing and limits. No status view reexecutes work.
+
 ## Confirmed-order background preview — 2026-10-30
 
 From the workspace root, use a new port and an explicit ignored synthetic directory:
