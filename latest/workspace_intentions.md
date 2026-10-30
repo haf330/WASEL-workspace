@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Investigate geographic evidence failures — intention, 2026-10-30
+
+The owner asks to investigate empty Google grounding responses and unreliable model
+lookup decisions. Inspect the actual provider and resolver paths, existing real-call
+observations and official Google documentation; develop bounded, testable options,
+explain evidence, uncertainty, costs and failure behavior. No product behavior change
+is authorized by this investigation alone. Preserve budgets, private data, live
+sessions and workbook; avoid new paid calls unless necessary within the existing
+allowance. Bases: workspace `8a297364000fa0e0c36fcecfc14c8e66599ad816`, application
+`de91b44439bcd40eef12f777b7134ad3b3e28aed`. Record findings in workspace.
+
 ## Google-assisted company search — implemented with live gaps, 2026-10-30
 
 Reservation `5916ea2` preceded edits. Application `de91b44439bcd40eef12f777b7134ad3b3e28aed` adds evidence-based
