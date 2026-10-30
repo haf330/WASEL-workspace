@@ -1,5 +1,17 @@
 # Team handoff
 
+## Geographic evidence investigation — 2026-10-30
+
+Investigation only; application remains `de91b44439bcd40eef12f777b7134ad3b3e28aed`.
+Three bounded live A/B comparisons found the constructed Google query empty while
+the original location wording returned grounded summaries; returned source identity
+is not always the initial autocomplete place. Local tests independently reproduced
+both a missing mandatory lookup guard and the broad exact-match suppression of fuzzy
+specific candidates. Details, Google primary sources, limits and proposed validation
+are in [geographic search investigation](geographic_search_investigation.md).
+Geographic reserved allowance is $8.88190383 of $10, not an invoice. No product
+change, new company fact, or broad live acceptance. Preserve workbook and sessions.
+
 ## Google-assisted company search — implemented with live gaps, 2026-10-30
 
 Reservation `5916ea2` preceded edits. Application `de91b44439bcd40eef12f777b7134ad3b3e28aed` adds evidence-based

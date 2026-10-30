@@ -1,0 +1,118 @@
+# Geographic evidence and lookup investigation — 2026-10-30
+
+Scope: investigation at application `de91b44439bcd40eef12f777b7134ad3b3e28aed`
+and workspace base `8a297364000fa0e0c36fcecfc14c8e66599ad816`. No product code
+changed. Existing synthetic inputs, fixed provider, existing US$10 geographic ledger,
+country/attribution safeguards and partial test reference were retained. No raw
+provider content, place IDs, customer information or credentials were saved.
+
+## Google response: query construction is a strong lead
+
+Current flow obtains autocomplete predictions and Place Details, checks country,
+then forms a grounding query from the selected label, formatted address and place ID.
+For the background resolver it prefixes a request for street, district and city.
+An empty response yields `ambiguous_or_invalid_grounding` and no findings. A
+controlled transport replay with `{}` reproduces that result deterministically;
+it confirms the adapter's behavior, not why Google returned the empty response.
+
+Three bounded same-evaluation comparisons used the original synthetic location text
+against the exact constructed query produced for the same initial lookup. The
+constructed query returned no summary or places in all three. The original location
+query returned a summary with one, two, and one place respectively. The two sources
+in the Arabic example included the initially selected place; the single source in the
+repeated Dam w Farez example did not. Source identity was not captured in the first
+comparison. This is narrow, nondeterministic observational evidence, not a failure
+rate, proof of place correctness or a production acceptance test. The query format
+is a strong suspect; individual query components, ranking, service behavior and
+local coverage remain unisolated. No exact constructed query or raw result was logged.
+The geographic ledger reserved US$8.88190383 of the original US$10 after the calls;
+reservation is conservative and not an invoice.
+
+Google documents `search_places` as a natural-language place search that returns a
+summary and source places, with location context and attribution requirements:
+https://developers.google.com/maps/ai/maps-experience-agent-tools/search-places .
+Its current product page states Grounding Lite is now called Maps Experience agent
+tools: https://developers.google.com/maps/ai/maps-experience-agent-tools . These docs
+do not promise every query produces a result or establish why this query returned `{}`.
+
+Potential implementation: test a bounded natural geographic query against the
+existing grounded API, then validate actual returned source IDs, country and
+attribution separately. A different returned place is an alternative, not proof of
+the original predicted place. Preserve the strict unique-map-link identity check.
+Do not silently expose raw Places fields to the LLM when grounding is empty: the
+existing provider deliberately excludes them, and Google content-use/LLM terms and
+attribution must be verified for any different use. Google explicitly says the LLM
+must comply with Google Maps Platform terms:
+https://developers.google.com/maps/ai/grounding-lite . Do not equate an empty
+response with proof of no geographic place. Google retries, HTTP budget, deadlines,
+usage reservations and provider failures must stay bounded. A multi-source result
+can consume additional country-verification requests under the four-request limit.
+
+## Search selection: prompt alone is not enforcement
+
+`GeographicResolver._evaluate` accepts a model `finish` when the result matches the
+order, assignment and citation constraints. It does not independently require a
+lookup when a potentially specific clue remains unexamined. A deterministic scripted
+model returned a syntactically valid broad-area conclusion for an address with an
+additional specific-place phrase; the resolver returned `resolved` without calling
+the evidence provider. This reproduces the lack of a host gate, not a measurement of
+the real model's error frequency. The prior live broad-match error preceded the v6
+prompt; v6 then requested lookup on two examples, and another call exhausted its
+output-correction allowance before lookup. Exact invalid model payloads were not
+retained, so its precise cause cannot be determined.
+
+A possible guard: use code-owned conservative triggers for observable risk (such as
+no candidate, genuinely conflicting candidates, or a separately identified but
+unaccounted-for place clue) and require a bounded evidence attempt before permitting
+a resolved broad assignment. Model interpretation can propose clues, but code must
+control the gate and fail closed to unresolved when the required check cannot be
+completed or remains inconclusive. Triggers need measurable rules: leftover words
+alone cannot reliably tell a neighborhood from building details, instructions,
+Arabic spelling, or a person's name; indiscriminately requiring Google for every
+extra token wastes calls and can block valid addresses. A semantic model's confidence
+alone is not deterministic evidence. An optional independent evidence step, or a
+structured clue extraction plus conservative host gate, trades latency/cost and
+false review rates against missed specifics; test both on representative cases before
+choosing precise criteria. The accepted product direction already favors review over
+a guessed route. Existing company validation/review must remain unchanged.
+
+## Retrieval is a third bottleneck
+
+`RoutingReference._candidates` runs fuzzy search only when there are zero exact
+matches. With the current local partial reference, input `Tripoli, Dam w Farez`
+returns the broad Tripoli candidate but not Dam Wal Farz. Searching the evidence
+text `Tripoli, Dam w Farez` also misses Dam Wal Farz. Searching only `Dam w Farez`
+finds it alongside the original Tripoli candidate. Thus a richer Google response
+containing both a broad exact name and an approximate specific name may still fail
+to retrieve the specific company area. These are observations against an owner-
+curated test reference, not verification of company policy or geographic truth.
+
+A candidate repair should consider exact and bounded approximate signals together,
+retain the provenance and apply an explicit limit/ranking policy that does not let
+broad exact hits exclude specific alternatives. Fuzzy matches are candidates, not
+proof. Measure both missed candidates and extra/false matches using the existing
+sanitized 96-case baseline and representative new cases; verify weight selection,
+multiple places, no match, ambiguity and country/source constraints.
+
+## Recommendation and verification plan
+
+1. Make a small provider experiment using simple context-rich location wording.
+   Validate actual returned sources and country under current limits; compare with
+   the present constructed query on multiple invented cases and repeat trials.
+   Include empty results, partial/multiple sources, foreign sources, failure,
+   timeouts and attribution. Do not silently raise budgets.
+2. Improve bounded local retrieval to include specific approximate candidates even
+   when broad exact names are present. Compare recall and extra candidates against
+   the frozen baseline before relying on the output.
+3. Specify a testable host-owned evidence gate and run a focused actual-model test,
+   including already adequate exact areas, broad-plus-specific clues, streets and
+   buildings, conflicting pins, model invalid output, provider unavailability and
+   exhaustion. Ensure unresolved partial findings continue to submission and no
+   geographic questions are sent to the merchant.
+4. Test the complete background flow end to end with one genuinely successful live
+   Google finding that produces a newly retrieved supported company candidate;
+   separately test failure-to-review. Company mappings remain a test dataset and
+   company API integration is simulated.
+
+No vector search is proposed. No product change, new budget, production readiness or
+real company integration is claimed by this investigation.
