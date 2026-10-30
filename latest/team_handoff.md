@@ -1,5 +1,23 @@
 # Team handoff
 
+## Confirmed-order background processing — reserved, 2026-10-30
+
+Owner authorizes implementation after accepting required-field intake, immediate
+WASEL-save acknowledgment, later company-outcome notification, and separate
+post-confirmation amendments. Geographic technical failure exhausts bounded
+recovery then travels as unresolved with supported partial fields and an internal
+failure reason. Preserve approved retry/fallback bounds; never blindly recreate
+an uncertain company submission. No automatic cancellation/replacement.
+
+Owner: this intake chat, sequential main in both repositories. Bases workspace
+`7c43ee3`, application `287a5f2`. Implement in coherent verified increments: intake
+without geographic questioning/wait; durable confirmed-order handoff; internal
+geography and combined synthetic company submission/outcome. Validate code guards,
+restart/concurrency/failure paths and real model behavior within existing ledgers.
+No deployment, new budget/provider, real-company capability claim or raw export
+publication. Preserve source workbook and older running sessions. Record external
+payload/storage/mapping and amendment gaps for later.
+
 ## Single order and geographic result handoff — 2026-10-30
 
 Owner clarified that WASEL sends the order and geographic result together to
