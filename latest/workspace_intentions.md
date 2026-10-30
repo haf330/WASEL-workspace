@@ -1,5 +1,28 @@
 # Workspace intentions
 
+## Broad price evidence repair verified — 2026-10-30
+
+Reservation `82c6842` closes for a bounded intake repair. Owner declined vector
+search for now. Application `f8db739` updates the collection prompt and README;
+workspace adds targeted feedback in the existing one-correction host loop plus
+regression/replay evidence. Source, price, currency, confirmation and conflict guards
+remain unchanged. Resolver re-search is accepted in principle but unimplemented.
+
+Verified: 1,545 app tests, 64 host tests, 54 fixture assertions, Ruff/format and
+11 README examples; dashboard source/export/JavaScript 32/64 structural checks.
+A broad-citation host test failed before and passed after. Two focused real-model
+replays injected observed broad-citation shapes; one used real local correction and
+one used real “yes” after two broad citations. Both reached a summary with the
+price. These are controlled replays, not native model error-rate or broad-language
+proof. Intake reserved $1.130445310 at the second replay; no new budget or provider.
+
+Fresh preview http://127.0.0.1:8783/ uses an independent ignored directory. Older
+sessions preserved; old processes load the new prompt on subsequent turns but retain
+their previously loaded Python code. No visual browser QA, real company/channel,
+or geographic call is claimed. Full evidence in [price repair](price_evidence_repair.md).
+Repeated invalid actions still fail visibly; T001/T006/T007 and broad acceptance
+remain open. Workbook and lock preserved. Publish/verify matching private main refs.
+
 ## Broad price evidence and clarification — reserved, 2026-10-30
 
 Owner directs fixing export 06483c1f and chooses no vector search for now.

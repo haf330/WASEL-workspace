@@ -973,7 +973,7 @@ class App:
                                     {
                                         "validation_error": failure,
                                         "changes_applied": False,
-                                        "instruction": "No changes have been saved. One local correction remains within the same turn budget. Read the original sources and fix the proposal. Preserve exact numeric tokens, including trailing zeros; do not invent evidence or waive guards. Missing/code-invalid fields do not need duplicate issue entries with empty evidence.",
+                                        "instruction": "No changes have been saved. One local correction remains within the same turn budget. Read the original sources and fix the proposal. Preserve exact numeric tokens, including trailing zeros; do not invent evidence or waive guards. If order_price evidence is an entire message containing unrelated numbers, cite the shortest exact price phrase from the original merchant message, including its currency when supplied; do not cite the full order. A yes to a prior price question refers to that question: reuse the original exact price phrase with its original message ID, not yes as the price. Keep all genuinely conflicting cited prices and currencies unresolved. Missing/code-invalid fields do not need duplicate issue entries with empty evidence.",
                                     },
                                     ensure_ascii=False,
                                     separators=(",", ":"),

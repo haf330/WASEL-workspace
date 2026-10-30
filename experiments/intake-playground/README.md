@@ -1,5 +1,13 @@
 # Local single-order conversation host
 
+## Broad price evidence repair — 2026-10-30
+
+Use a fresh process for updated host code. The intake prompt requests the exact
+price phrase, and the existing one-correction host feedback explains how to narrow
+a whole-message price citation or interpret a yes to the preceding price question.
+No source/amount/currency guards, model provider or budget changed. See
+`latest/price_evidence_repair.md` for focused replay evidence and remaining gaps.
+
 ## Intake confirmation and price repair — 2026-10-30
 
 A fresh preview on port 8782 loads the updated application code. Natural “perfect”

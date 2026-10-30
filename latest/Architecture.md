@@ -1,5 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Broad price evidence repair — 2026-10-30
+
+The intake prompt and existing one-correction host feedback now ask for the exact
+price phrase and link an affirmative clarification back to its original source.
+Source, amount, currency and conflict gates remain; the model still owns semantic
+interpretation. A red-before host replay and two bounded real-model correction/
+clarification replays passed. This does not establish broad language accuracy.
+No vector search for now, per owner; resolver re-search remains unimplemented.
+[Evidence and limits](price_evidence_repair.md).
+
 ## Resolver evidence-assisted re-search direction — 2026-10-30
 
 Owner accepts seeking Google evidence when a plausible initial company-area match
