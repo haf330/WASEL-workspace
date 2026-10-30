@@ -1,5 +1,16 @@
 # Team handoff
 
+## Background inspection repair — reserved, 2026-10-30
+
+Owner asks to correct stale creation/geographic/notification indicators seen in
+export bd1c85e5 and explain confirmed-order storage/check timing. Same intake owner;
+workspace main `3c1fe2c`, application main `71a2f02`. Reproduce through the actual
+host with synthetic durable jobs, correct read-only projections from current review,
+submission and notification evidence, and cover pending/failed/restarted states.
+No new company/geographic/model call, retry authority, budget, raw export publication
+or source workbook change. Update relevant docs/dashboard/handoff and publish a
+focused verified increment. Existing previews/sessions must be preserved.
+
 ## Confirmed background increment verified — 2026-10-30
 
 Reservation `1c9777a` closes for the bounded local/synthetic increment. Application
