@@ -1,17 +1,49 @@
 # Team handoff
 
-## Bounded baseline grounding hardening — reserved, 2026-10-30
+## Bounded baseline grounding hardening — verified, 2026-10-30
 
 | Owner | Scope | Application main base | Workspace main base | Status |
 | --- | --- | --- | --- | --- |
-| Codex (this grounding chat) | Three baseline wording/prohibition fixes; focused offline regressions; explicit historical/current measurement expectations and matching docs | `71a2f029250e9d0ab98b4792b6280e91c0b6d139` | `ef3ab62e6c96b4c7e1c6088723054a4fcd9366d9` | Pre-work intention; publish before implementation. Sequential main, no delegation or broader intake ownership transfer. |
+| Codex (this grounding chat) | Three baseline wording/prohibition fixes; focused offline regressions; explicit historical/current measurement expectations and matching docs | `71a2f029250e9d0ab98b4792b6280e91c0b6d139` | `ef3ab62e6c96b4c7e1c6088723054a4fcd9366d9` | Narrow reservation `a59b51c` closed by verified application `b6add78` and this paired workspace record. Sequential main, no delegation or broader ownership transfer. |
 
-Keep frozen sanitized fixture/observations unchanged. No phone/routing/prompt/
-provider/workflow/schema/dependency/company-policy changes or external validation
-calls. Preserve completed background/inspection work and unrelated paused work.
-Run red-before/green-after focused tests, full app checks and sanitized report;
-publish app then workspace. Dashboard remains 32/64; broader acceptance and T006
-stay open. See the pre-work entry in workspace_intentions.md.
+Application **`b6add787f810e1e42c28b271a374071331c210d4`** is committed, pushed and
+remote-main verified first. Pre-work intention/reservation `a59b51c` was published
+before implementation. Refreshed bases above preserve newer completed background/
+inspection work beyond the supplied `d851cf6` / `287a5f2` checkpoints. Both origins
+were refreshed again before publication, with no intervening changes.
+
+Runtime logic changes only the three recognizers: full fragility badge, final-price
+label and whole-word prohibition markers. Owner steering simplified the fixture/
+runner to six explicit `current_baseline` additions; every original fixture field,
+historical/full-reference observation and sanitized reference remains unchanged.
+No phone/routing/prompt/provider/workflow/schema/dependency/company-policy change.
+
+Verification: **1,542 full application tests**, **45 focused regressions** (31 fail
+and 14 pass against the saved exact pre-fix module; all 45 pass afterward), **101
+baseline tests**, Ruff lint/format (**147 files**) and **11 README Python examples**
+pass. Sanitized 96-case report: exactly six reviewed historical differences/resolved
+gaps, zero unexpected differences. F2 **1/2 (50%) → 2/2 (100%)**; F3 **4/8 (50%) →
+8/8 (100%)**; M3 **1/3 (33.33%) → 2/3 (66.67%)**. Full instructions, prior phrases,
+occurrence/negation checks, exact values, conflicts and malformed evidence stay guarded.
+
+Remaining measured misses: five P2 bare foreign formats (034/036/038/040/042), M3
+uncited cross-field conflict (064), R2 Dora side (089), all SYN-ORD IDs. Fuzzy/partial
+routing and production authority remain open; route expectations stay
+`owner_curated_test_reference`, T006 open. No new private full-reference run, external
+network/LLM/Google validation call, private artifact/catalog publication or broader
+intake/geography acceptance. External sockets/DNS were blocked; existing synthetic
+HTTP uses loopback. Initial sandbox asyncio stall was stopped; final permitted full
+run passed. Generated reports and task-local guard stay ignored in scratch.
+
+All three living documents, README/grounding guide, intentions and dashboard evidence
+reviewed/updated. Exact staged privacy/scope/whitespace and unchanged historical fixture
+checks pass. Dashboard renderer used with existing wrapper styles preserved; source/
+export embedding, JavaScript/graph and unchanged **32/64 tracked** totals pass (two
+additional untracked visual nodes). No new browser visual QA claim. T001/T006/T007,
+real integrations, paused work and old sessions remain open/preserved. Detailed
+[before/after progression and reproduction](talabetak_candidate_baseline.md).
+The enclosing workspace commit is the paired record; verify both remote main refs
+and clean trees rather than inventing a self-reference here.
 
 ## Background inspection repair verified — 2026-10-30
 

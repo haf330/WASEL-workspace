@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded grounding wording/prohibition repair — 2026-10-30
+
+Only the existing grounding recognizers change: full `الطرد قابل للكسر`, the
+bounded `السعر النهائي` label, and whole-word `ممنوع`/`عدم` instruction guards.
+Full instructions remain verbatim; clips and positive rewrites reject. Existing
+occurrence, exact-value/currency, provenance and negation safeguards remain.
+No intake workflow, schema, dependency, phone/routing or model/provider change.
+Six explicit fixture `current_baseline` additions preserve all historical
+observations. Sanitized F2: 1/2 → 2/2; F3: 4/8 → 8/8; M3: 1/3 → 2/3.
+Seven desired misses remain across P2, uncited M3 and Dora R2; fuzzy retrieval,
+owner-curated route authority/T006 and broad acceptance remain open. Dashboard
+stays 32/64. [Historical/current evidence](talabetak_candidate_baseline.md).
+
 ## Background inspection evidence corrected — 2026-10-30
 
 The playground now reads saved background execution/job evidence for creation and

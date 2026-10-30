@@ -1,5 +1,17 @@
 # WASEL — Scalable Repository Structure
 
+## Bounded grounding baseline follow-up — 2026-10-30
+
+Existing `intake/grounding.py` adds only the full fragility badge, final-price label
+and prohibition markers. Regressions stay in `tests/integration/test_intake_grounding.py`;
+the existing baseline runner/unit tests compare historical observations with six
+reviewed `current_baseline` fixture entries. No new runtime module or test harness.
+All original fixture content/full-reference observations remain unchanged. Standard
+pytest needs only the sanitized 11-area slice; private artifacts/reports stay ignored.
+Product README/grounding guide and [before/after evidence](talabetak_candidate_baseline.md)
+describe the three fixes and remaining phone/uncited-conflict/routing misses.
+Dashboard stays 32/64; no broader workflow/geographic acceptance advances.
+
 ## Background inspection evidence corrected — 2026-10-30
 
 The playground now reads saved background execution/job evidence for creation and

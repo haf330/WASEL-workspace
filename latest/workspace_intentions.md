@@ -1,5 +1,36 @@
 # Workspace intentions
 
+## Bounded baseline grounding hardening — completed, 2026-10-30
+
+Published pre-work intention/reservation `a59b51c` preceded implementation. Application
+`b6add787f810e1e42c28b271a374071331c210d4` is committed/pushed/remote-main verified
+before this paired workspace record. Sequential main preserved refreshed bases
+`ef3ab62` / `71a2f02`, completed background/inspection increments and paused work.
+
+Only three grounding recognizers changed. Later owner steering supersedes the
+initial byte-for-byte fixture constraint solely by allowing six explicit
+`current_baseline` additions. All original fixture data and frozen historical/full-
+reference observations are unchanged, independently compared with the base commit.
+Tests use direct current-or-historical expectations; no separate registry/epoch
+harness. Focused regressions live in the existing integration test module.
+
+Evidence: 31/45 focused cases fail against exact saved pre-fix code, all 45 pass after;
+1,542 full tests, 101 baseline tests, Ruff lint/format (147 files), 11 README examples
+and sanitized 96-case report pass. Exactly six reviewed corrections, no unexpected
+differences; F2 1/2 → 2/2, F3 4/8 → 8/8, M3 1/3 → 2/3. External network/DNS blocked;
+zero LLM/Google calls. Existing synthetic HTTP uses loopback. Task guard/reports stay
+ignored. Initial sandbox stall and interrupted diagnostic runs make no pass claim;
+the final full run passed in 154.10 seconds.
+
+Living documents, product README/grounding guide, historical/current baseline record
+and handoff updated. Dashboard source/export evidence, embedding/JS/graph and
+unchanged 32/64 tracked totals checked; existing wrapper styles retained. Exact staged
+privacy/scope/whitespace reviewed. No private artifacts/catalog, new dependencies,
+schema, workflow, routing/phone/model/provider/company-policy changes or acceptance
+count advance. Seven measured P2/uncited-M3/Dora-R2 misses plus fuzzy/partial routing,
+T001/T006/T007, broad intake/geographic acceptance and real integrations remain open.
+See [full progression and limitations](talabetak_candidate_baseline.md).
+
 ## Bounded baseline grounding hardening — intention, 2026-10-30
 
 Owner requests only the three sanitized-baseline wording/prohibition repairs:

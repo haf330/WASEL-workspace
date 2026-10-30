@@ -1,5 +1,19 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded baseline wording/prohibition follow-up — 2026-10-30
+
+The authorized deterministic slice corrects full fragility-badge/final-price wording
+and prohibition clipping/rewriting in the existing grounding module. Sanitized
+measurements: F2 1/2 (50%) → 2/2 (100%); F3 4/8 (50%) → 8/8 (100%);
+M3 1/3 (33.33%) → 2/3 (66.67%). Six explicit current expectations retain frozen
+history; no generated expectations or private reference is needed for pytest.
+Remaining measured misses: five bare foreign formats (P2), uncited cross-field
+conflict (M3), Dora side (R2). Fuzzy routing/partial coverage and production
+authority remain open; T006 stays open. No phone/routing/prompt/provider/workflow/
+schema/dependency/company-policy expansion or live validation. Dashboard evidence
+is updated without increasing 32/64 or completing broader intake/geography items.
+[Exact progression, regressions and limits](talabetak_candidate_baseline.md).
+
 ## Background inspection evidence corrected — 2026-10-30
 
 The playground now reads saved background execution/job evidence for creation and

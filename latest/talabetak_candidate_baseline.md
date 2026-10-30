@@ -1,5 +1,65 @@
 # Talabetak offline contract baseline — 2026-10-30
 
+## Current bounded hardening, preserving historical observations — 2026-10-30
+
+Owner-authorized follow-up on refreshed application main `71a2f02` / workspace
+`ef3ab62`; pre-work intention/reservation `a59b51c` was published first. The
+sections below this follow-up retain the historical measurement at `5e126b3` /
+artifact `287a5f2`; their open-wording descriptions are historical, not current.
+Verified follow-up application main: `b6add787f810e1e42c28b271a374071331c210d4`.
+
+Runtime changes are confined to three recognizer additions in `grounding.py`:
+full `الطرد قابل للكسر` means true; whole-word `ممنوع`/`عدم` prefixes protect
+address/instruction evidence; `السعر النهائي` precedes `السعر` in price labels.
+Existing occurrence, negation, exact Decimal, currency, malformed-evidence and
+conflicting-citation checks remain. Full prohibitions stay verbatim; both clipped
+citations and positive rewrites of fully cited prohibitions reject.
+
+Later owner steering permits only six explicit `current_baseline` additions to
+the fixture. All original fields, cases, `observed_baseline` and full-reference
+observations are unchanged; expectations were written from the reviewed request,
+never generated from runtime output. Tests compare current-or-historical values
+directly. The report compares both, exposing historical differences without
+failing standard pytest for intentional corrections. Unexpected differences still
+fail; remaining desired-outcome misses remain visible.
+
+| Bucket | Historical | Current sanitized slice | Intentional change |
+| --- | --- | --- | --- |
+| F2 | 1/2 (50%) | 2/2 (100%) | SYN-ORD-073 accepts the full badge; 074's supported substring still passes |
+| F3 | 4/8 (50%) | 8/8 (100%) | SYN-ORD-076/078/080/082 reject prohibition clips in both address fields; full instructions still pass |
+| M3 | 1/3 (33.33%) | 2/3 (66.67%) | SYN-ORD-063 accepts full final-price wording, exact 21 USD; conflicting cited amounts still reject |
+
+The sanitized 96-case report has exactly six historical differences/resolved
+gaps and zero unexpected differences. Other bucket numerators/denominators and
+routing diagnostics are unchanged. Its 13 historical desired-outcome misses
+remain traceable, with these seven remaining misses separately reported:
+
+- P2: SYN-ORD-034/036/038/040/042, the five bare foreign phone formats (5/10 hits).
+- M3: SYN-ORD-064, a conflicting explicitly uncited delivery note (2/3 hits).
+- R2: SYN-ORD-089, the Dora side of the locality conflict (3/4 both-side hits).
+
+Partial retrieval, exact-hit suppression of fuzzy alternatives and extra fuzzy
+candidates remain limitations even where bucket targets pass. Route expectations
+remain `owner_curated_test_reference`; T006 stays open. No new full private catalog
+evaluation, geographic/phone change, model/prompt/provider/workflow/schema/dependency
+or company-policy change. No private artifacts are added. The full-reference tables
+below remain historical measurements, not a claimed new full-reference run.
+
+Final focused regressions live alongside existing grounding tests. Against the
+saved exact pre-fix module: 31 fail / 14 pass; after: all 45 pass. They cover both
+instruction carriers, full/clip/rewrite/structured evidence, repeated occurrences,
+word boundaries, prior negations, mismatches, conflicting currencies/amounts,
+malformed quotes and deliberately uncited amounts. Validation uses an inherited
+external network/DNS guard; the measurement additionally forbids all sockets.
+An initial sandbox integration run stalled in Windows asyncio and was stopped;
+loopback-permitted focused validation passed. Final full suite: **1,542 tests pass**,
+including the 45 new focused cases; Ruff lint/format and 11 README examples pass.
+Exact paired commits are recorded in the closing handoff. Generated reports stay ignored in
+scratch. Dashboard evidence is refreshed with counts unchanged at 32/64; broad
+intake/geography acceptance, T001/T006/T007 and real integrations remain open.
+
+## Historical baseline record
+
 Read-only measurement of application `5e126b30750963ff805734102b2f661346288c5f`.
 Verified artifact commit: `287a5f293664d682a8741d69d01169e597cf3149` on application main.
 Pre-work intention `e86a160` was committed and pushed before artifact/test changes.
