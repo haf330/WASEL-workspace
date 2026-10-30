@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Resolver decisions and conversation review — intention, 2026-10-30
+
+Owner supports the proposed stronger clue-based resolver strategy, asks what remains
+to settle before implementation, and supplies export bb733a69 for review. Inspect
+accepted decisions, relevant behavior and sanitized run evidence; explain unresolved
+material choices with recommendations and retain privacy. Discussion only, with no
+product changes or paid calls. Preserve workbook and sessions. Bases: workspace
+`dac6ba7bc8e92dacdbea1d7a47d2bc4d7ef60f1f`, application
+`de91b44439bcd40eef12f777b7134ad3b3e28aed`.
+
 ## Geographic evidence investigation — 2026-10-30
 
 Investigation only; application remains `de91b44439bcd40eef12f777b7134ad3b3e28aed`.
