@@ -1,5 +1,22 @@
 # Workspace intentions
 
+## Stronger geographic search — reserved, 2026-10-30
+
+The owner directs us to continue the agreed resolver improvements. Bases: workspace
+`2c2d6e27b2d50a93c740781bc558726b4ddb21b9`, application
+`ac21e482b560a5e0ba4cd6916867125ba9dd2baa`. Sequential main; this chat owns the
+geographic retrieval, Google grounding and conservative evidence-gating increment.
+Use minimally necessary geographic clues, source/country checks and actual company
+assignments; preserve uncertain partial results, background confirmation flow,
+existing traces, invented-only setup, workbook and prior sessions. No vector search
+or unverified company policy. Examine current code and accepted constraints, implement
+and test bounded local search and Google query improvements plus a demonstrable
+host-owned gate for identified unaddressed specific clues. Use real synthetic model
+and Google calls where possible under the owner's continued-spending direction;
+record conservative reservations separately from reported cost. Verify failure,
+false-positive and specific-place cases; report incomplete live evidence honestly.
+Update product docs, living records/dashboard and publish paired commits.
+
 ## Geographic run tracing — verified, 2026-10-30
 
 Reservation `7939f79` preceded implementation. Application `ac21e482b560a5e0ba4cd6916867125ba9dd2baa` adds an
