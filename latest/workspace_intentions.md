@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Resolver search direction and intake export review — intention, 2026-10-30
+
+Owner accepts seeking Google evidence when an initial plausible area leaves a
+more-specific address clue unexplained, asks whether vector search is appropriate,
+and supplies synthetic export 06483c1f for inspection. Record accepted direction,
+evidence-based recommendation and the observed repeated price-evidence failure.
+Discussion/documentation only; no new product code, paid calls, dataset publication
+or assumptions about company capabilities. Bases workspace `88e8a02`, application
+`12a64a1`. Preserve workbook, local data and active sessions.
+
 ## Intake confirmation/price repair verified; retrieval discussion open — 2026-10-30
 
 Reservation `196c03c` closes for the bounded intake repair and read-only retrieval
