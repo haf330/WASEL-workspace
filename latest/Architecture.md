@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Intake confirmation and price repair — 2026-10-30
+
+The intake-only prompt clarifies contextual “perfect” approval and exact current
+intent/summary evidence. Currency-bearing proposed prices are normalized while
+retaining exact source, amount and currency checks. A focused real-model probe and
+negative controls passed; broad language reliability and repeated malformed-action
+failure remain open. [Run diagnosis and retrieval discussion](intake_retrieval_discussion.md).
+Resolver retrieval behavior remains unchanged pending discussion.
+
 ## Bounded grounding wording/prohibition repair — 2026-10-30
 
 Only the existing grounding recognizers change: full `الطرد قابل للكسر`, the

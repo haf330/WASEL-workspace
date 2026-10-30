@@ -1,5 +1,16 @@
 # Local single-order conversation host
 
+## Intake confirmation and price repair — 2026-10-30
+
+A fresh preview on port 8782 loads the updated application code. Natural “perfect”
+after the displayed summary is explicitly taught as confirmation; the existing
+exact-summary and correction gates remain. Currency-bearing price proposals are
+normalized only with source/currency checks. One focused real-model synthetic
+probe passed initial Hotel Dieu-style extraction, 20$ and “perfect”. Two repeated
+malformed actions can still fail visibly. Older processes retain loaded Python code
+but read collection instructions from disk on each turn; preserve their sessions.
+See `latest/intake_retrieval_discussion.md` for retrieval limitations and evidence.
+
 ## Corrected background inspection — 2026-10-30
 
 Use port 8781 for a fresh corrected preview; older 8780 sessions keep their loaded

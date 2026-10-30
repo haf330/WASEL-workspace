@@ -1,5 +1,31 @@
 # Team handoff
 
+## Intake confirmation/price repair verified; retrieval discussion open — 2026-10-30
+
+Reservation `196c03c` closes for the bounded intake repair and read-only retrieval
+investigation. Application main `12a64a1` retains teammate grounding `b6add78` and
+adds source/currency-checked parsing of currency-bearing price proposals plus clearer
+collection instructions for contextual “perfect” and exact intent/summary evidence.
+No resolver retrieval behavior changed; options remain a discussion, not a decision.
+
+Verification: 1,545 app tests, 63 playground tests, 54 fixture checks, Ruff/format,
+eleven README examples, offline package builds and dashboard 32/64 structural checks.
+One price regression failed before/passed after; amount/currency mismatch controls
+remain blocked. One focused real Luna run with invented fixture data, 20$, supplied
+Hotel Dieu clue and “perfect” reached summary and confirmation, no background/company
+call. Intake ledger reserved $1.126573855 at that point. No broad acceptance claimed.
+Export 57dd4ab0 retained no invalid action payloads: one correction was attempted and
+the final action lacked required evidence; no changes or geography were applied.
+Repeated malformed actions still fail visibly without invented evidence.
+
+New preview http://127.0.0.1:8782/ responds on root/config, no visual browser QA.
+Older process sessions are preserved; they retain loaded Python but dynamically read
+collection prompt file, so prompt edits also affect their later turns. No company or
+Google run in this repair. See [analysis, evidence and retrieval proposal](intake_retrieval_discussion.md).
+T001/T006/T007, real company/channel, retrieval quality, long-context and broad
+language acceptance remain open. Workbook and lock preserved. Application SHA
+`12a64a1` is the committed checkpoint; publish and verify both private main refs.
+
 ## Intake evidence and resolver retrieval — reserved, 2026-10-30
 
 Owner supplies synthetic export 57dd4ab0, asks what happened, authorizes fixing
