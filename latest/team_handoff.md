@@ -1,5 +1,18 @@
 # Team handoff
 
+## Bounded baseline grounding hardening — reserved, 2026-10-30
+
+| Owner | Scope | Application main base | Workspace main base | Status |
+| --- | --- | --- | --- | --- |
+| Codex (this grounding chat) | Three baseline wording/prohibition fixes; focused offline regressions; explicit historical/current measurement expectations and matching docs | `71a2f029250e9d0ab98b4792b6280e91c0b6d139` | `ef3ab62e6c96b4c7e1c6088723054a4fcd9366d9` | Pre-work intention; publish before implementation. Sequential main, no delegation or broader intake ownership transfer. |
+
+Keep frozen sanitized fixture/observations unchanged. No phone/routing/prompt/
+provider/workflow/schema/dependency/company-policy changes or external validation
+calls. Preserve completed background/inspection work and unrelated paused work.
+Run red-before/green-after focused tests, full app checks and sanitized report;
+publish app then workspace. Dashboard remains 32/64; broader acceptance and T006
+stay open. See the pre-work entry in workspace_intentions.md.
+
 ## Background inspection repair verified — 2026-10-30
 
 Reservation `088c117` closes for a host-only repair. Application remains unchanged

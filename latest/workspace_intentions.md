@@ -1,5 +1,28 @@
 # Workspace intentions
 
+## Bounded baseline grounding hardening — intention, 2026-10-30
+
+Owner requests only the three sanitized-baseline wording/prohibition repairs:
+full `الطرد قابل للكسر`, word-bounded `ممنوع`/`عدم` instruction guards, and
+exact `السعر النهائي` price attribution. Refreshed clean main bases: workspace
+`ef3ab62e6c96b4c7e1c6088723054a4fcd9366d9`, application
+`71a2f029250e9d0ab98b4792b6280e91c0b6d139`. These preserve newer completed
+background/inspection increments beyond the owner's supplied checkpoints.
+
+This chat owns the narrow grounding module, focused regressions, measurement
+runner/tests and related documentation on main, sequentially without delegation.
+First prove focused tests fail; retain the fixture/frozen observations byte for
+byte and add explicit reviewed current expectations. Report historical gaps,
+corrections and remaining misses separately. Run application Ruff lint/format,
+full pytest, README examples and the sanitized measurement offline with external
+network/DNS blocked; inspect exact staged scope/privacy/whitespace. Publish the
+verified application first, then paired workspace evidence and remote references.
+
+No phone, routing, model/prompt/provider, workflow, schema, dependency or company
+policy changes; no private data/full catalog publication or live calls. Bare
+foreign digits, uncited conflicts, routing/fuzzy limits, T006 and broader intake/
+geographic acceptance remain open. Dashboard scope/counts stay 32/64.
+
 ## Background inspection repair verified — 2026-10-30
 
 Reservation `088c117` closes for a host-only repair. Application remains unchanged
