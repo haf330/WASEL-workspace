@@ -122,6 +122,24 @@ def conversational_state(state):
     return value
 
 
+def locating_fingerprint(state):
+    """Identify address clues only; unrelated order changes cannot trigger a repeat search."""
+    details = state["details"]
+    clues = {
+        name: details.get(name) for name in ("original_address", "clarified_address", "map_link")
+    }
+    observations = []
+    for item in state.get("address_observations", []):
+        clue = {name: item[name] for name in ("excerpt", "question_options") if name in item}
+        if clue and clue not in observations:
+            observations.append(clue)
+    clues["observations"] = observations
+    if not any(clues.values()):
+        return None
+    clues["country"] = state["defaults"].get("delivery_country")
+    return hashlib.sha256(json.dumps(clues, sort_keys=True).encode()).hexdigest()
+
+
 class Budget:
     def __init__(self, path):
         self.path = path
@@ -283,7 +301,17 @@ class Endpoint:
         self.token_parameters[(model, provider)] = token_parameter
         self.verified_at[(model, provider, audit)] = time.time()
 
-    def generate(self, messages, *, proposal, timeout, audit=False, backup=False, lookup=False):
+    def generate(
+        self,
+        messages,
+        *,
+        proposal,
+        timeout,
+        audit=False,
+        backup=False,
+        lookup=False,
+        force_lookup=False,
+    ):
         if not self.enabled or not self.key:
             raise ValueError(
                 "Live model is disabled or credentials are missing. Restart with --live and an ignored credentials file."
@@ -308,8 +336,10 @@ class Endpoint:
                 "zdr": True,
             },
             "max_tokens": MAX_TOKENS,
-            "tools": [TOOL, LOOKUP_TOOL] if lookup else [TOOL],
-            "tool_choice": "required"
+            "tools": [LOOKUP_TOOL] if force_lookup else [TOOL, LOOKUP_TOOL] if lookup else [TOOL],
+            "tool_choice": {"type": "function", "function": {"name": "lookup_address"}}
+            if force_lookup
+            else "required"
             if lookup
             else (
                 {"type": "function", "function": {"name": "propose_order_changes"}}
@@ -533,6 +563,7 @@ class App:
             backup=False,
             timeout=MAX_CALL_SECONDS,
             lookup=False,
+            force_lookup=False,
         ):
             nonlocal calls_used
             if calls_used >= 6:
@@ -540,6 +571,8 @@ class App:
             calls_used += 1
             session.model_calls_this_turn = calls_used
             kwargs = {"lookup": True} if lookup else {}
+            if force_lookup:
+                kwargs["force_lookup"] = True
             return self.endpoint.generate(
                 messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout, **kwargs
             )
@@ -645,20 +678,33 @@ class App:
         session.geographic_model_guard = geographic_model_guard
         try:
             planning_corrections = 0
+            force_lookup_next = False
+            initial_lookups = len(getattr(session, "address_lookups", []))
+            required_context = None
             for planning_step in range(3):
+                force_lookup = force_lookup_next
+                force_lookup_next = False
                 allow_lookup = (
                     self.routing_runtime is not None
                     and planning_step < 2
                     and not planning_corrections
                 )
-                message, usage = generate(messages, proposal=True, lookup=allow_lookup)
+                allow_lookup = allow_lookup or force_lookup
+                message, usage = generate(
+                    messages, proposal=True, lookup=allow_lookup, force_lookup=force_lookup
+                )
                 calls = message.get("tool_calls") or []
                 if len(calls) != 1:
                     raise ValueError("Expected one tool action at a time; no state change assumed")
                 toolcall = calls[0]
                 function = toolcall.get("function", {})
+                if force_lookup and function.get("name") != "lookup_address":
+                    raise ValueError(
+                        "Required geographic lookup was not returned; no proposal applied"
+                    )
                 if function.get("name") == "propose_order_changes":
                     failure = None
+                    preview = None
                     try:
                         proposal = decode_proposal(
                             function["arguments"], on_repeated=repeated_proposal
@@ -677,6 +723,59 @@ class App:
                             if isinstance(error, ValidationError)
                             else [{"reason": str(error).split("\n")[0][:350]}]
                         )
+                    context_key = locating_fingerprint(preview["state"]) if preview else None
+                    searches = getattr(session, "address_lookups", [])
+                    needs_search = (
+                        self.routing_runtime is not None
+                        and preview
+                        and proposal.intent != "cancel"
+                        and (
+                            before["address_quality"] == "needs_detail"
+                            or preview["state"]["address_quality"] == "needs_detail"
+                        )
+                        and not preview["state"].get("selected_place")
+                        and context_key
+                        and len(searches) == initial_lookups
+                        and not any(
+                            entry.get("address_context_fingerprint") == context_key
+                            for entry in searches
+                        )
+                    )
+                    if needs_search:
+                        if planning_step != 0:
+                            raise ValueError(
+                                "Geographic lookup required but planning limit cannot fit lookup and final proposal; no extra call made"
+                            )
+                        required_context = context_key
+                        force_lookup_next = True
+                        if failure:
+                            planning_corrections += 1
+                        session.model_normalizations.append(
+                            {"kind": "geographic_lookup_handoff", "count": 1}
+                        )
+                        messages.extend(
+                            [
+                                {
+                                    "role": "assistant",
+                                    "content": message.get("content"),
+                                    "tool_calls": calls,
+                                },
+                                {
+                                    "role": "tool",
+                                    "tool_call_id": toolcall["id"],
+                                    "content": json.dumps(
+                                        {
+                                            "changes_applied": False,
+                                            "geographic_lookup_required": True,
+                                            "validation_error": failure or [],
+                                            "instruction": "Before asking for more locating detail, investigate the available address/place clues. The next action must be lookup_address. Form a necessary place-only query from original merchant sources and context, preserving uncertainty. No identity, phone, price or weight. After the lookup, return the final source-evidenced proposal with independent valid facts and any corrections. Search results are candidates, not destination selection or completion.",
+                                        },
+                                        ensure_ascii=False,
+                                    ),
+                                },
+                            ]
+                        )
+                        continue
                     if failure and not planning_corrections and planning_step < 2:
                         planning_corrections += 1
                         session.model_normalizations.append(
@@ -733,6 +832,8 @@ class App:
                         {"id": presentation, "role": "agent", "text": "\n".join(text_parts)}
                     )
                 entry = {
+                    "required_handoff": force_lookup,
+                    "address_context_fingerprint": required_context or locating_fingerprint(before),
                     "request": request.model_dump(mode="json"),
                     "result": report.model_dump(mode="json"),
                     "presentation_reference": presentation if report.findings else None,
@@ -763,6 +864,8 @@ class App:
                 raise ValueError("Conversation planning limit reached before an order proposal")
             result = asyncio.run(flow.apply(proposal, turn=turn))
             applied = True
+            for entry in getattr(session, "address_lookups", [])[initial_lookups:]:
+                entry["address_context_fingerprint"] = locating_fingerprint(result["state"])
             review = flow.review()
             if review and review.summary:
                 summary_id = "summary-" + str(review.summary.message_reference)

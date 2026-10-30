@@ -1,5 +1,42 @@
 # Workspace intentions
 
+## Skipped-search repair verified — 2026-10-30
+
+Reservation/intention c755418 preceded this bounded repair. Application checkpoint
+`5e126b30750963ff805734102b2f661346288c5f` on main updates the prompt/product guides; the paired workspace
+commit containing this entry carries host orchestration, regressions, probe and
+status records. Same intake owner; no new branch/delegation/deployment. Close only
+this skipped-search increment, not broader contextual intake acceptance.
+
+Recorded export: three proposal-only turns, zero lookups; no Google failure.
+Host preview now requires one lookup for unsearched unresolved source clues,
+followed by the final proposal. Luna forms the query. Exact locating context is
+reused; unrelated facts/repeated source IDs do not force repeats. Empty/unavailable
+attempts count; cancellation and supported selection skip work. Existing three
+planning/six-start, ledger/provider/context/time/output/transport and source/value/
+selection/completion/confirmation gates remain. Exhausted planning fails visibly.
+
+Verification: red-before/green-after real-host seam; 1,388 app tests, 29 host tests,
+54 fixture assertions, Ruff, eleven README examples, packages and 30/62 dashboard
+structural checks. Native real address-only replay and captured no-search decision
+plus real forced handoff each returned one candidate, without selection/completion/
+summary. Controlled run used four logical slots including one replay, three actual
+model starts. First controlled probe had a missing tool-call type, failed HTTP400,
+then passed after the probe fix; its hold remains. No full-flow pass is claimed.
+
+The owner explicitly approved new-export address-only excerpts after automatic
+review rejected the earlier live command; no rejected-command call was made.
+No identity/contact/price/weight went to the model/evidence calls. Last probe
+ledger: intake $1.101167435/$2 (353 calls, nine unknown holds), geography
+$8.13074043/$10 reserved. No reset/new allowance. Fresh preview 8779; old sessions
+preserved. Full evidence: [search repair](search_before_clarification_increment.md).
+Reply may still demand unnecessary building detail; prior retention, selection
+meaning, saved-change claims and completion/context gaps stay open. T001/T007,
+production mappings and real integrations remain open. Source workbook preserved.
+Application exact-commit CI run 41038017518 passed. Application main is pushed;
+publish and verify its paired workspace main checkpoint.
+
+
 ## Investigate skipped geographic search — intention, 2026-10-30
 
 Owner supplies synthetic export c694969d and says “i want it to look for it and it

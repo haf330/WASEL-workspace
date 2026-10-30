@@ -1,5 +1,34 @@
 # Local single-order conversation host
 
+## Search-before-clarification repair — 2026-10-30
+
+Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8779`.
+The older 8778 session stays on its loaded code.
+
+The export showed three proposal-only turns and zero lookups. A host backstop now
+hands unresolved source clues to a required `lookup_address` action before the
+final proposal. It uses the existing three planning/six model-start ceilings;
+exhausted planning fails visibly. The model still forms the query from original
+sources and writes the reply. Country/source/selection/completion gates remain.
+Locating-context fingerprints avoid repeated forced lookups for unchanged clues,
+including empty/unavailable evidence attempts; unrelated fields and repeated source
+IDs alone do not trigger another search. Explicit cancellation skips this work.
+
+`live_search_handoff_probe.py --live --export PATH` seeds only the captured accepted
+address and retained uncertain locality, then runs the original third merchant
+excerpt. This isolates the missed-search transition, not initial extraction or a
+full order. `--captured-decision` replays the observed initial no-search proposal;
+all subsequent model/evidence calls are real. Its host call counter includes that
+one replayed planning step. Neither mode supplies identity/contact/price/weight.
+The owner explicitly approved these exact excerpts for Luna/Azure via OpenRouter
+and resulting place-only Google queries after automatic review requested narrower
+approval. Keep synthetic console output in ignored scratch. No new allowance.
+
+See `latest/search_before_clarification_increment.md` for final evidence and limits.
+The earlier seven-turn failures below remain unresolved; a search-only pass is not
+a full conversation pass.
+
+
 ## Current contextual host — 2026-10-30
 
 Start with `--live --routing-settings WASEL/examples/routing-intake.toml --port 8778`.

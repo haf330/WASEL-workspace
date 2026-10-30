@@ -1,5 +1,32 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Search before further locating questions — 2026-10-30
+
+Owner asks that the agent investigate the supplied place rather than repeatedly
+request details. Export inspection confirms zero lookups across three turns; this
+was skipped model tool choice, not a Google failure. The host now previews an
+unresolved-address proposal and requires one read-only lookup when source clues
+exist and their locating context has no attempt. Luna forms the query. It then
+returns the final proposal from actual evidence; no automatic place selection or
+completion. This supersedes optional search before another generic locating ask.
+
+The existing three planning/six model-start bounds remain. A prior correction that
+leaves insufficient planning space fails visibly, without an extra call. Context
+fingerprints include country/address/map/distinct locating observations, not
+unrelated fields or repeated source IDs. Empty/unavailable attempts do not cause
+an unchanged automatic retry. Cancellation and already selected supported places
+skip the handoff. No message taxonomy, budget/provider/transport-policy change or
+new runtime module. The application prompt and experimental host/tests changed.
+
+1,388 app tests, 29 host tests and 54 assertions verify bounded wiring. A focused
+real address-only replay searched and returned one candidate without selection or
+completion; full intake acceptance remains incomplete. Initial extraction,
+question/selection meaning, saved-change wording and long-context completion gaps
+from the prior increment are not closed by this fix. See
+[exact evidence and limits](search_before_clarification_increment.md). Dashboard
+scope remains 30/62; broad language/geographic items stay incomplete.
+
+
 ## Model-led contextual intake — 2026-10-30
 
 The owner authorized this redesign with “ok, let’s go”. This supersedes active

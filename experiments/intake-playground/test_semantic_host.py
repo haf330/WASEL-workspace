@@ -240,7 +240,8 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
     assert stale["sources"] == []
 
 
-def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch):
+@pytest.mark.parametrize("mode", ["proposal", "offer_lookup", "force_lookup"])
+def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch, mode):
     import time
 
     endpoint = Endpoint(
@@ -271,9 +272,22 @@ def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch):
     monkeypatch.setattr(
         httpx, "Client", lambda **kw: original(transport=httpx.MockTransport(respond), **kw)
     )
-    endpoint.generate([{"role": "user", "content": "{}"}], proposal=True, timeout=35)
+    endpoint.generate(
+        [{"role": "user", "content": "{}"}],
+        proposal=True,
+        timeout=35,
+        lookup=mode == "offer_lookup",
+        force_lookup=mode == "force_lookup",
+    )
     assert captured[0]["reasoning"] == {"effort": "none"}
-    assert captured[0]["tool_choice"]["function"]["name"] == "propose_order_changes"
+    names = [tool["function"]["name"] for tool in captured[0]["tools"]]
+    if mode == "offer_lookup":
+        assert captured[0]["tool_choice"] == "required"
+        assert names == ["propose_order_changes", "lookup_address"]
+    else:
+        expected = "lookup_address" if mode == "force_lookup" else "propose_order_changes"
+        assert captured[0]["tool_choice"]["function"]["name"] == expected
+        assert names == [expected]
     assert captured[0]["max_completion_tokens"] == 2400
     assert captured[0]["provider"]["only"] == ["azure"]
 
@@ -379,6 +393,7 @@ def test_model_can_lookup_before_proposal_and_answer_without_saving_question(tmp
     assert state["model_calls_this_turn"] == 3 and not state["details"]
     assert state["review"]["summary"] is None and not state["complete"]
     assert state["place_presentation"] == "places-m1-1"
+    assert state["address_lookups"][0]["required_handoff"] is False
     assert session.transcript[-1]["text"].startswith("Maps places Fixture Tower")
 
 
@@ -584,3 +599,205 @@ def test_conversational_projection_keeps_current_holds_and_evidence_without_audi
     assert projected["semantic_review"]["latest_attempt"] == latest
     assert state["semantic_review"]["attempts"] == [old, latest]
     assert "canonical_order" not in projected and "check_request" not in projected
+
+
+@pytest.mark.parametrize("lookup_status", ["completed", "temporarily_unavailable"])
+def test_needs_detail_proposal_cannot_skip_search_with_available_place_clues(
+    tmp_path, lookup_status
+):
+    """Replay the captured no-search decision; source data contains no order identity."""
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geographic_evidence import GeoEvidenceResult
+    from wasel_core.domain.records import utc_now
+
+    class SkippingEndpoint(ScriptedEndpoint):
+        forced = 0
+
+        def generate(self, messages, *, proposal, force_lookup=False, **kwargs):
+            if force_lookup:
+                self.forced += 1
+                return {
+                    "tool_calls": [
+                        {
+                            "id": "required-search",
+                            "function": {
+                                "name": "lookup_address",
+                                "arguments": json.dumps(
+                                    {
+                                        "query": "geffinor Beirut",
+                                        "map_link": "",
+                                        "evidence": [
+                                            {"message_id": "m1", "excerpt": "geffinor"},
+                                            {"message_id": "m1", "excerpt": "beirut"},
+                                        ],
+                                    }
+                                ),
+                            },
+                        }
+                    ]
+                }, {}
+            if not proposal:
+                return {"content": "Here is the place evidence; is that your destination?"}, {}
+            message, usage = super().generate(messages, proposal=proposal, **kwargs)
+            body = json.loads(message["tool_calls"][0]["function"]["arguments"])
+            body.update(
+                address_quality="needs_detail",
+                address_evidence=[
+                    {"message_id": "m1", "excerpt": "geffinor ba3ref enno bi beirut"}
+                ],
+            )
+            # Same decision shape as the captured export: propose, ask, no lookup.
+            message["tool_calls"][0]["function"]["arguments"] = json.dumps(body)
+            return message, usage
+
+    class Runtime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+        calls = 0
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def lookup_evidence(self, request, **kwargs):
+            self.calls += 1
+            assert request.query == "geffinor Beirut"
+            return GeoEvidenceResult(
+                provider="synthetic",
+                input_fingerprint=request.fingerprint(),
+                retrieved_at=utc_now(),
+                status=lookup_status,
+                reason="synthetic evidence outage" if lookup_status != "completed" else None,
+            )
+
+    endpoint = SkippingEndpoint(Budget(tmp_path / "b.sqlite3"), [])
+    runtime = Runtime()
+    app = App(endpoint, runtime)
+    session = app.new_session()
+    state = app.turn(session, "wel geffinor ba3ref enno bi beirut")
+    assert not state["last_error"]
+    assert runtime.calls == endpoint.forced == 1, "Place clues must be searched before asking again"
+    assert state["model_calls_this_turn"] == 4
+    assert state["address_lookups"][0]["required_handoff"] is True
+    assert not state["selected_place"] and not state["complete"]
+    repeated = app.turn(session, "huwwe l mabna")
+    assert not repeated["last_error"]
+    assert runtime.calls == endpoint.forced == 1, (
+        "Unchanged locating context must not force another search"
+    )
+    assert repeated["model_calls_this_turn"] == 2
+
+
+def test_search_context_changes_only_with_locating_clues_or_country():
+    from copy import deepcopy
+
+    from server import locating_fingerprint
+
+    state = {
+        "details": {"original_address": "Fixture Tower"},
+        "address_observations": [],
+        "defaults": {"delivery_country": "LB"},
+    }
+    changed = deepcopy(state)
+    changed["details"].update(customer_phone="+9613000000", weight_kg="15")
+    assert locating_fingerprint(changed) == locating_fingerprint(state)
+    changed["address_observations"].append({"message_id": "locality", "excerpt": "Test City"})
+    assert locating_fingerprint(changed) != locating_fingerprint(state)
+    duplicate = deepcopy(changed)
+    duplicate["address_observations"].append({"message_id": "repeat", "excerpt": "Test City"})
+    assert locating_fingerprint(duplicate) == locating_fingerprint(changed)
+    country = deepcopy(state)
+    country["defaults"]["delivery_country"] = "FR"
+    assert locating_fingerprint(country) != locating_fingerprint(state)
+
+
+@pytest.mark.parametrize("mode", ["ignored_required_lookup", "planning_exhausted"])
+def test_required_search_cannot_be_bypassed_or_expand_the_planning_limit(tmp_path, mode):
+    from types import SimpleNamespace
+
+    class Runtime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def lookup_evidence(self, request, **kwargs):
+            raise AssertionError("No valid lookup action was returned")
+
+    class EndpointWithBadPlan(ScriptedEndpoint):
+        attempts = 0
+
+        def generate(self, messages, *, force_lookup=False, **kwargs):
+            self.attempts += 1
+            message, usage = super().generate(messages, **kwargs)
+            function = message["tool_calls"][0]["function"]
+            if mode == "planning_exhausted" and self.attempts == 1:
+                function["arguments"] = "{"
+            else:
+                body = json.loads(function["arguments"])
+                body.update(
+                    address_quality="needs_detail",
+                    address_evidence=[{"message_id": "m1", "excerpt": "Fixture Tower"}],
+                )
+                function["arguments"] = json.dumps(body)
+            return message, usage
+
+    app = App(EndpointWithBadPlan(Budget(tmp_path / "b.sqlite3"), []), Runtime())
+    state = app.turn(app.new_session(), "Fixture Tower")
+    expected = (
+        "Required geographic lookup" if mode == "ignored_required_lookup" else "planning limit"
+    )
+    assert expected in state["last_error"]
+    assert state["model_calls_this_turn"] == 2 and not state["details"]
+    assert not state["complete"] and not state["selected_place"]
+
+
+def test_cancel_does_not_search_unresolved_address(tmp_path):
+    from types import SimpleNamespace
+
+    from wasel_core.intake.state import Proposal
+    from workflow import conversation
+
+    class Runtime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def lookup_evidence(self, request, **kwargs):
+            raise AssertionError("Cancellation must not dispatch geographic work")
+
+    class CancellingEndpoint(ScriptedEndpoint):
+        def generate(self, messages, *, proposal, **kwargs):
+            message, usage = super().generate(messages, proposal=proposal, **kwargs)
+            if proposal:
+                function = message["tool_calls"][0]["function"]
+                body = json.loads(function["arguments"])
+                body.update(
+                    intent="cancel", intent_evidence=[{"message_id": "m2", "excerpt": "Cancel"}]
+                )
+                function["arguments"] = json.dumps(body)
+            return message, usage
+
+    app = App(CancellingEndpoint(Budget(tmp_path / "b.sqlite3"), []), Runtime())
+    session = app.new_session()
+    conversation(session).begin_turn("m1", "Fixture Tower")
+    evidence = [{"message_id": "m1", "excerpt": "Fixture Tower"}]
+    session.apply(
+        Proposal.model_validate(
+            {
+                "changes": [
+                    {
+                        "field": "original_address",
+                        "value": "Fixture Tower",
+                        "kind": "addition",
+                        "evidence": evidence,
+                    }
+                ],
+                "address_quality": "needs_detail",
+                "address_evidence": evidence,
+            }
+        )
+    )
+    state = app.turn(session, "Cancel")
+    assert not state["last_error"] and state["cancelled"]
+    assert not state["address_lookups"] and state["model_calls_this_turn"] == 2
