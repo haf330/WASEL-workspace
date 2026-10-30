@@ -1,5 +1,11 @@
 # Team handoff
 
+## Address repair final publication record — 2026-10-30
+
+The resumed intake chat completed its pending documentation-only publication at 75307ce, then detected the owner's newer main-first integration/branch-retirement checkpoint f9de38b. Application repair 1c98ce2 is already an ancestor of published application main 01c419a; this completion adds no runtime behavior, model calls, spending, tests or deployment. Preserve the current integration handoff, 1364-test evidence, 30/62 dashboard and all later grounding/submission work. Earlier 1090-test/27-of-59 repair evidence remains historical, not the current total.
+
+Repair implementation publication 1c98ce2/13825cc and exact CI run 40958517657 were verified; narrow coordination closure is 8b57cff. The final record preserves the unique documentation history from 75307ce while retaining current-main specification/status instead of restoring its older application pointer. The previously retired workspace task ref was inadvertently recreated by the completion push; retire it again only after this record is published and exact-main ancestry is verified. Keep the local old application files/8776 preview intact, detaching its clean retired task label. This follows the owner's current main-first workflow; no new task branch or product-main merge is needed. The older preview remains review-only and is not a test of current integrated submission behavior.
+
 ## Current main integration and intake outcome — 2026-10-30
 
 Application **`01c419a7f42ed819b13d7b15438b2324ead2f63f`** is committed, pushed to `origin/main`

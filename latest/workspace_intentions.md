@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Address repair final publication record — 2026-10-30
+
+The resumed intake chat completed its pending documentation-only publication at 75307ce, then detected the owner's newer main-first integration/branch-retirement checkpoint f9de38b. Application repair 1c98ce2 is already an ancestor of published application main 01c419a; this completion adds no runtime behavior, model calls, spending, tests or deployment. Preserve the current integration handoff, 1364-test evidence, 30/62 dashboard and all later grounding/submission work. Earlier 1090-test/27-of-59 repair evidence remains historical, not the current total.
+
+Repair implementation publication 1c98ce2/13825cc and exact CI run 40958517657 were verified; narrow coordination closure is 8b57cff. The final record preserves the unique documentation history from 75307ce while retaining current-main specification/status instead of restoring its older application pointer. The previously retired workspace task ref was inadvertently recreated by the completion push; retire it again only after this record is published and exact-main ancestry is verified. Keep the local old application files/8776 preview intact, detaching its clean retired task label. This follows the owner's current main-first workflow; no new task branch or product-main merge is needed. The older preview remains review-only and is not a test of current integrated submission behavior.
+
 ## Close bounded grounding handoff — 2026-10-30
 
 Real pre-work intention `4a08144` and shared-main reservation `4824ea7` preceded product edits. The user explicitly authorized bounded ownership checks and one pause-only message; the interrupted overlapping source-price chat acknowledged pause/no uncommitted work, clean local worktrees and completed separate repair were preserved, and no inaccessible teammate acknowledgement was inferred. Application `8291b2b63b50f9252ab4da8c5f66555cb2cbab81` and workspace `6dfdf0856f5a9c70d13b25e66caccf3aea7a1ef1` are now published and exact-ref-verified on their existing cumulative intake branches. Close only the bounded grounding reservation; no task branch/code integration into main.
