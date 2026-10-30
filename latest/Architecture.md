@@ -1,5 +1,20 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Offline Talabetak contract baseline — 2026-10-30
+
+The sanitized fixture and offline measurement script exercise unchanged
+CanonicalOrderDraft, grounded_value and RoutingReference.snapshot_for contracts.
+Standard pytest uses 11 areas / 14 assignments; the private 2,525-area reference
+is an explicit standalone-script opt-in, with separate metrics. Desired outcomes
+and frozen observed behavior stay distinct. No WASEL/src change or runtime fix.
+Open gaps: full `الطرد قابل للكسر`, `السعر النهائي`, `ممنوع`/`عدم` clipping,
+bare foreign digits, uncited price conflicts, exact-hit suppression of fuzzy
+alternatives and extra candidates on a larger reference. Source inspection corrects
+El Marj to BQ04 and جبل محسن to TR05; Tripoli/TR09 is retained, not Check-excluded.
+All route expectations remain owner_curated_test_reference from the v7 review draft,
+18 Oct 2026; T006 stays open. Dashboard counts stay 30/62. See
+[separate results, provenance and limits](talabetak_candidate_baseline.md).
+
 ## Connected synthetic playground submission — 2026-10-30
 
 The existing playground now has an explicit `--synthetic-submission` opt-in.

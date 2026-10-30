@@ -1,5 +1,19 @@
 # Curated routing test reference
 
+## Offline contract baseline (2026-10-30)
+
+`talabetak_baseline.py` delegates to the application's reusable measurement script.
+From workspace root, use
+`uv run --offline --project WASEL python experiments/routing-reference/talabetak_baseline.py`
+for the sanitized CI slice.
+Add `--full-reference scratch/routing-data/wasel-routing-test-v1.json` to explicitly
+opt into the verified private 2,525-area reference. Redirect reports into ignored
+scratch. Standard application pytest always uses the bundled sanitized slice;
+no environment variable can silently enable private data. Both executions block
+sockets/DNS and compare frozen observations separately from desired targets.
+See [verified hashes, source corrections and separate bucket metrics](../../latest/talabetak_candidate_baseline.md).
+Neither source originals nor the full catalog belong in Git. T006 stays open.
+
 Workspace-only data preparation authorized by the owner on 2026-10-29. This is not product runtime code, a company adapter or verified geographic reasoning. No model or provider is called.
 
 ## Working data and ownership

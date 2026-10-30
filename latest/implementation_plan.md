@@ -1,5 +1,19 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Read-only operational baseline — 2026-10-30
+
+Completed bounded offline measurement only: 96 sanitized cases, frozen observed
+behavior versus desired targets, 11-area CI slice and separate opt-in 2,525-area
+reference evaluation. The new tests pass while exposing operational misses;
+no runtime implementation or dashboard completion item advances (30/62 stays).
+Future fixes require their own authorized increments: full `الطرد قابل للكسر`
+and `السعر النهائي` wording, `ممنوع`/`عدم` clipping, bare foreign phone exports,
+uncited cross-field conflicts and incomplete/extra routing candidates. Exact
+source evidence corrects illustrative BQ02/TR02 to BQ04/TR05 and the alleged
+Tripoli/TR01 Check exclusion to retained TR09. T006 remains open; owner-curated
+v7 draft expectations are not production authority. See
+[bucket results and verified source hashes](talabetak_candidate_baseline.md).
+
 ## Connected synthetic playground submission — 2026-10-30
 
 The existing playground now has an explicit `--synthetic-submission` opt-in.

@@ -1,5 +1,61 @@
 # Team handoff
 
+## Offline Talabetak candidate baseline verified — 2026-10-30
+
+Application main **`287a5f293664d682a8741d69d01169e597cf3149`** adds only the
+sanitized fixture, measurement script, tests and README. Workspace intention
+**`e86a160`** was committed and pushed before substantive changes. Starting main
+commits were workspace `753f3d009be8727dfa544766ffc4d4173e16dbbc` and application
+`5e126b30750963ff805734102b2f661346288c5f`; origins were refreshed before work
+and before publication. Sequential main workflow; no branches, delegation or
+runtime ownership transfer. This bounded baseline intention is closed.
+
+All three supplied originals were located and SHA-256 verified. The valid export
+is the top-level Downloads workbook; its same-named sibling in FW__Data_Needed
+is an attachment-removal notice and was rejected. Source/copy hashes match;
+private originals, extraction/images, full catalog and generated reports remain
+ignored in scratch. Existing curate.py generated 2,525 areas / 2,661 assignments
+only after verifying v7. No raw record, original identity/phone/order ID or full
+catalog is committed. Sanitized identities/subscriber digits were independently
+invented and checked against the original export; private directions removed.
+
+96 cases freeze observed behavior separately from desired targets. Standard
+pytest uses only 11 areas / 14 assignments. The standalone workspace entry point
+explicitly opts into the full reference via --full-reference; default execution
+never loads private data. Both offline runs block sockets/DNS, call no model or
+provider and report each bucket separately. No WASEL/src file changed.
+
+Verification: **1,489 full application tests**, including **101 new baseline
+tests**, Ruff lint/format (**160 files**) and **11 README Python examples** pass.
+Workspace entry-point lint/format and both reports pass; all 96 frozen observations
+match independently in each report. Privacy review, source/copy hashes, staged
+whitespace and unchanged src/dashboard checks pass. An initial check invocation
+scanned the parent workspace rather than the application; it was stopped and
+corrected without changing archival files. Report-only invariants were tightened
+and the final full suite plus final-fixture focused tests passed afterwards.
+
+R1 route recall @1/@8 is 5/5 and dual service 2/2 in each reference. R2 locality
+recall @1 is 4/8 and @8 is 7/8; both-side recall 3/4 (2/3 real source conflicts,
+1/1 synthetic note projection). Dora remains missed. R3 stays partial with excluded
+assignments absent 2/2; full reference adds fuzzy Ras Beirut for actually excluded
+Beirut Central District. R4 no-match 2/2 and missing-weight rejection 1/1 in each.
+Full reference adds extra Achrafiye and Hasbaiya candidates; metrics are never pooled.
+
+Open baseline gaps: full `الطرد قابل للكسر` rejects; its supported substring passes.
+`ممنوع`/`عدم` clips are accepted in both address fields. `السعر النهائي` produces
+unsupported wording, distinct from conflicting cited values; uncited price conflicts
+are outside grounded_value scope. All five bare foreign formats reject under LB;
+their + forms pass. No runtime fixes or new live acceptance are claimed.
+
+Source corrections: El Marj is BQ04/BQA-WH1; جبل محسن is TR05/TRI-WH1, not the
+illustrative BQ02/TR02. Tripoli/TR09 and Dam Wal Farz/TR05 are retained, not
+Check-excluded in this v7. All expectations remain owner_curated_test_reference
+from Notes!A1's 18 Oct 2026 review draft; T006 stays open. Dashboard remains 30/62.
+Broader intake/geography acceptance, real integrations and T001/T007 remain open.
+See [verified sources, complete bucket tables and reproduction](talabetak_candidate_baseline.md).
+This enclosing workspace commit is the paired record; verify both published main
+refs at takeover rather than assuming two-repository publication is atomic.
+
 ## Connected synthetic playground submission verified — 2026-10-30
 
 Reservation `448d535` is closed by this verified workspace main increment. The

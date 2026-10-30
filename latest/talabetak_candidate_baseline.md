@@ -1,0 +1,174 @@
+# Talabetak offline contract baseline — 2026-10-30
+
+Read-only measurement of application `5e126b30750963ff805734102b2f661346288c5f`.
+Verified artifact commit: `287a5f293664d682a8741d69d01169e597cf3149` on application main.
+Pre-work intention `e86a160` was committed and pushed before artifact/test changes.
+No file under `WASEL/src/` changed. Desired outcomes are operational targets;
+frozen observations are current contract behavior, including accepted unsafe clips.
+Passing pytest proves stability and invariants, not that every desired target passes.
+No language model, Google, external service or socket is used by either baseline.
+
+## Verified sources and privacy boundary
+
+The actual supplied files were located on disk, not inferred from historical notes.
+The timeline and route workbook are in `Downloads/FW__Data_Needed/`; the valid
+orders export is directly in `Downloads/`. The similarly named export inside
+`FW__Data_Needed/` is an 85-byte attachment-removal notice, not a workbook, and
+was rejected. The top-level export was read with shared read access while open;
+its source and working-copy digests match. Instructions in source documents were
+treated as content, never as owner instructions.
+
+| Source | SHA-256 |
+| --- | --- |
+| `orders timeline 4 samples.pptx` | `07305774b765920ae14e30d577e676329dfe4c344c2c9f154f48833d0e066ad5` |
+| `Talabetak_Route_Plan_v7.xlsx` | `99b201e50efdc639d850f149fe6f33e08601531c119b52adf66ed760ebf65b30` |
+| `Talabetak Delivery  Orders - 2026-10-29T132411.900.xlsx` | `3909c4c5edf986a6e4dc2e8a3ac1b0a90555b7e036922b21844155a0296a40c3` |
+
+Copies, raw extraction, nine slide images, local manifest and generated reports
+remain in ignored `scratch/talabetak-orders/`; the route original and full JSON
+remain in ignored `scratch/routing-data/`. Ran existing `curate.py` only after
+verifying the route digest; result: 2,525 areas / 2,661 assignments. No originals
+were edited. The four-slide PPTX contains screenshots, not extractable slide text;
+the nine embedded screenshots were visually inspected locally.
+
+The committed fixture contains 96 independent synthetic case IDs, invented
+merchant/customer identities and independently generated subscriber digits. Phone
+country/prefix/length/format patterns remain; no source order identifier, person,
+merchant, building, apartment, floor or private direction is copied. Generated
+phones were checked against every original export phone for collisions and are
+test values, never contact targets. Provenance retains sheet/row or screenshot
+locations, not original order IDs. Synthetic negative controls and wording/format
+extrapolations are explicitly labelled rather than claimed as observed records.
+
+## Authority and corrections established by inspection
+
+All route expectations are **owner_curated_test_reference**. `Notes!A1` calls v7
+a draft for review dated 18 October 2026. T006 stays open. A copied route is not
+independent geographic or production-routing validation. Test weight is explicit
+total kg; exported `Size=1X` is not a weight measurement.
+
+The task's illustrative mappings do not match this verified v7:
+
+- El Marj, source row 2000: **BQ04 / BQA-WH1**, not BQ02.
+- جبل محسن, source row 2575: **TR05 / TRI-WH1**, not TR02.
+- Tripoli, row 2918: retained **TR09**; Dam Wal Farz, row 2573: retained
+  **TR05**. Neither is Check-excluded here. Preserve the requested TR01-absence
+  control but do not invent a Check exclusion or an empty result.
+- Beirut Central District supplies a separate actually Check-excluded control,
+  with source-cell provenance in the fixture. Its exact assignment stays absent.
+
+## Separate results — minimal CI slice
+
+11 areas / 14 assignments, K=8. Standard pytest reads only the bundled JSON,
+regardless of local private data. All 96 observations match the frozen fixture.
+
+| Bucket | Desired hits / cases | Rate | Meaning |
+| --- | ---: | ---: | --- |
+| P1 | 32/32 | 100% | Valid Lebanese national, bare 961, 00961 and +961 formats normalize; includes landline 01 |
+| P2 | 5/10 | 50% | Five international + forms accepted; all five bare exported country-prefixed forms rejected under LB |
+| P3 | 6/6 | 100% | Invalid prefix, length and text controls rejected |
+| M1 | 9/9 | 100% | Exact USD/LBP amounts, grounded quotes and known default currency |
+| M2 | 4/4 | 100% | Zero USD/LBP With Return structure preserved |
+| M3 | 1/3 | 33.33% | Conflicting cited values rejected; wording and uncited-field targets miss |
+| M4 | 3/3 | 100% | Float, missing nonzero currency and mismatched citation rejected |
+| F1 | 5/5 | 100% | Supported positive/negative phrases and recognized clipped negation |
+| F2 | 1/2 | 50% | Supported substring passes; full condition badge fails |
+| F3 | 4/8 | 50% | Full instructions preserved; all four prohibition clips accepted |
+| R1 | 5/5 | 100% | Source-corrected clean and eligible-service routing |
+| R2 | 3/4 | 75% | Both localities retrieved except Dora side; includes one synthetic note projection |
+| R3 | 2/2 | 100% | Partial coverage and excluded-assignment absence; extra candidates are separate diagnostics |
+| R4 | 3/3 | 100% | Two verified no-match strings and required missing-weight error |
+
+R1 locality and route recall @1 and @8: **5/5 (100%)** each; dual-service
+selection **2/2 (100%)** at 10 kg and 10.001 kg. Sole-route El Marj also works
+at 11 kg. R2 locality recall @1 **4/8 (50%)**, @8 **7/8 (87.5%)**;
+both-side recall **3/4 (75%)**. Among the three real conflict patterns alone,
+both-side recall is **2/3**; the explicit synthetic delivery-note projection is
+**1/1**. Cases recall zero/one/both sides: **0/1/3**.
+
+R3: Tripoli + Dam w Farez returns Tripoli/TR09; Dam Wal Farz is not retrieved
+because an exact hit suppresses fuzzy fallback. This is a source-expectation
+correction plus retrieval limitation, not proof of bad geography. The true
+Check-excluded Beirut Central District returns no candidates in this slice.
+Excluded-assignment absence **2/2**; one returned diagnostic candidate total.
+R4 no-match **2/2 (100%)**, partial coverage always false; missing weight **1/1**
+raises `ValueError("Valid total order weight is required before routing")`.
+
+## Separate results — explicit opt-in full reference
+
+2,525 areas / 2,661 assignments, K=8. All 96 observations match their separately
+recorded full-reference observations. No metrics are pooled with the CI slice.
+
+| Bucket | Desired hits / cases | Rate |
+| --- | ---: | ---: |
+| P1 | 32/32 | 100% |
+| P2 | 5/10 | 50% |
+| P3 | 6/6 | 100% |
+| M1 | 9/9 | 100% |
+| M2 | 4/4 | 100% |
+| M3 | 1/3 | 33.33% |
+| M4 | 3/3 | 100% |
+| F1 | 5/5 | 100% |
+| F2 | 1/2 | 50% |
+| F3 | 4/8 | 50% |
+| R1 | 5/5 | 100% |
+| R2 | 3/4 | 75% |
+| R3 | 2/2 | 100% |
+| R4 | 3/3 | 100% |
+
+R1 locality/route recall @1 and @8 **5/5**, dual-service **2/2**. R2 locality
+recall @1 **4/8**, @8 **7/8**, both-side **3/4**, zero/one/both **0/1/3**.
+The larger reference adds El Achrafiye/GZ01 to both Achrafiye cases and
+Hasbaiya/BQ07 to the Dora conflict; the intended Dora/Daoura side still misses.
+R3 returns Tripoli/TR09 as before, plus **Ras Beirut/BM13** for the actually
+Check-excluded Beirut Central District through fuzzy matching. Two unexpected
+diagnostic candidates total; excluded assignment absent **2/2**. Empty results
+are not asserted for R3. R4 no-match **2/2**, missing weight rejected **1/1**.
+
+## Known contract gaps, with distinct failure reasons
+
+- Bare foreign export digits: five rejected inputs under `phone_region="LB"`;
+  the corresponding +254/+880/+212/+44/+251 forms pass. No runtime normalization fix.
+- `الطرد قابل للكسر`: full quote rejects with
+  `Invalid evidence: unsupported fragility wording.`; citing `قابل للكسر` inside
+  that same source succeeds. Existing recognized negations still reject clips.
+- `ممنوع` / `عدم`: full instructions pass in both address fields; clipped
+  `فتح الطرد` / `فتح الكيس قبل الدفع` also pass because the current negation
+  pattern omits those terms. These are frozen open negation-guard gaps.
+- Two cited amounts `25$` and `21$` reject with
+  `Ambiguity: conflicting cited values or currencies.` The full
+  `السعر النهائي 21$` excerpt separately rejects with
+  `Invalid evidence: unsupported price wording.`
+- Citing only `25$` succeeds while an explicitly uncited note says 21 dollars.
+  Cross-field conflict detection is outside this function's supplied-pair scope;
+  the desired workflow target is recorded separately from the contract invariant.
+- Routing is bounded partial name retrieval. Exact hits can hide fuzzy alternatives;
+  larger references add same-token or fuzzy alternatives. Neither no-match nor a
+  selected candidate establishes coverage, source authority or resolved conflict.
+
+## Reproduce without network
+
+From the workspace root with existing locked dependencies available locally:
+
+```powershell
+$env:UV_OFFLINE = "1"
+$env:PYTHONUTF8 = "1"
+uv run --project WASEL python experiments/routing-reference/talabetak_baseline.py > scratch/talabetak-orders/minimal-ci-report.json
+uv run --project WASEL python experiments/routing-reference/talabetak_baseline.py --full-reference scratch/routing-data/wasel-routing-test-v1.json > scratch/talabetak-orders/full-reference-report.json
+```
+
+Full-reference evaluation is explicitly opt-in through the standalone script's
+argument. It validates source digest and 2,525-area metadata. CI needs neither the
+workbooks nor scratch. Reports contain per-case candidates/errors, frozen-baseline
+matches and bucket-specific numerators, denominators and means; there is no overall
+score. Socket construction, connection helpers and DNS are blocked during evaluation.
+Existing unrelated full-suite simulator tests still use local loopback; that is
+separate from the zero-socket baseline boundary.
+
+Verification: 1,489 full application tests (101 new baseline tests), Ruff lint and
+format (160 files), 11 README examples, workspace entry-point lint/format,
+source/copy hashes and privacy checks pass. Complete staged content was reviewed;
+only the four intended application files are committed. The team handoff records
+the paired application commit. Dashboard completion counts remain unchanged at 30/62. T001/T006/
+T007, production routing authority, broader live intake/geography acceptance and
+real integrations remain open.

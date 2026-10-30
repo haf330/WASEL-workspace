@@ -1,5 +1,20 @@
 # WASEL — Scalable Repository Structure
 
+## Offline baseline inventory — 2026-10-30
+
+Application `tests/fixtures/talabetak_candidate_baseline.json` contains 96 sanitized
+cases and the minimal 11-area/14-assignment routing slice. Tests live in
+`tests/unit/test_talabetak_candidate_baseline.py`; reusable read-only measurement
+is in `scripts/talabetak_candidate_baseline.py`. No `WASEL/src/` changes.
+Workspace `experiments/routing-reference/talabetak_baseline.py` is the standalone
+entry point for default slice or explicit full-reference evaluation. Originals,
+raw extraction/images, source manifest and generated reports stay ignored under
+`scratch/talabetak-orders/`; verified v7 and the 2,525-area JSON stay under
+`scratch/routing-data/`. No private dependency is needed by standard pytest.
+[The baseline record](talabetak_candidate_baseline.md) separates desired targets,
+current gaps (badge/price wording, prohibition clips, foreign digits, conflicts and
+fuzzy candidates), source corrections and draft authority. Dashboard stays 30/62.
+
 ## Connected synthetic playground submission — 2026-10-30
 
 The existing playground now has an explicit `--synthetic-submission` opt-in.

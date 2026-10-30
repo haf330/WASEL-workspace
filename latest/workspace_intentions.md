@@ -723,3 +723,23 @@ after publishing, rather than an invented self-reference here.
 ## Talabetak offline candidate baseline — pre-work intention, 2026-10-30
 
 Owner requests deterministic read-only measurement of CanonicalOrderDraft, grounded_value and RoutingReference.snapshot_for on sanitized operational patterns. Bases after successful origin fetch: workspace main 753f3d009be8727dfa544766ffc4d4173e16dbbc; application main 5e126b30750963ff805734102b2f661346288c5f; both clean and synchronized. Work sequentially on main. First locate and hash all three supplied originals; keep private working copies and the full curated reference only in ignored scratch. If originals cannot be found, report the prerequisite gap rather than fabricate provenance. Add a minimal sanitized CI fixture, observed-versus-desired contract tests and separate opt-in full-reference reporting; no WASEL/src edits, external calls during baseline execution, raw records or full catalog commits. Verify Ruff/full pytest, review living documents/README without advancing dashboard counts, publish application then workspace and record actual evidence and gaps. This intention precedes substantive artifact/test changes.
+
+### Completed verification — 2026-10-30
+
+Intention e86a160 was published before substantive changes. Application main
+287a5f293664d682a8741d69d01169e597cf3149 contains 96 sanitized cases and 101 new
+tests; 1,489 full tests, Ruff lint/format (160 files) and 11 README examples pass.
+All original/copy hashes and privacy checks pass. Valid original export was found
+at the owner's top-level Downloads path; the similarly named 85-byte sibling is
+a removal notice and was rejected. Full 2,525-area reference generated only from
+verified v7. Raw working material and generated reports stay ignored in scratch.
+Standard pytest uses an 11-area/14-assignment slice; explicit standalone full
+evaluation is separate. All 96 frozen observations match in both offline reports.
+No sockets/model/provider calls in the baseline, no WASEL/src or dashboard changes.
+Known gaps remain recorded: full badge and السعر النهائي wording, ممنوع/عدم clips,
+bare foreign digits, uncited price conflicts, missed Dora side and extra/fuzzy
+candidate behavior. Verified v7 corrects El Marj to BQ04, جبل محسن to TR05 and
+Tripoli to retained TR09; no invented exclusion or production authority. T006
+remains open, dashboard stays 30/62. Living documents and product README updated.
+Publish the paired workspace record after the application; actual remote equality
+and clean statuses are checked at completion. See talabetak_candidate_baseline.md.
