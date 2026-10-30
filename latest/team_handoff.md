@@ -1,5 +1,16 @@
 # Team handoff
 
+## Resolver direction and synthetic run review — 2026-10-30
+
+Owner supports stronger clue-based search and requests remaining decisions, plus
+review of synthetic export bb733a69. Price 20 USD and contextual confirmation passed;
+the 15 kg Hotel Dieu case resolved to the eligible test assignment and the same
+result entered simulated creation. Background Google activity and loaded resolver
+version are not proven by the export; repeated summary acknowledgement is redundant.
+No product change or paid call. The accepted direction and gaps are documented in
+[geographic search investigation](geographic_search_investigation.md). Application
+remains `de91b44439bcd40eef12f777b7134ad3b3e28aed`; preserve prior sessions/workbook.
+
 ## Geographic evidence investigation — 2026-10-30
 
 Investigation only; application remains `de91b44439bcd40eef12f777b7134ad3b3e28aed`.

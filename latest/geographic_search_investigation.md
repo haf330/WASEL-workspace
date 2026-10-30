@@ -116,3 +116,47 @@ multiple places, no match, ambiguity and country/source constraints.
 
 No vector search is proposed. No product change, new budget, production readiness or
 real company integration is claimed by this investigation.
+
+## Owner direction and run bb733a69 — 2026-10-30
+
+The owner supports the proposed stronger clue-based search and asks what remains
+before implementation. This accepts the direction discussed in chat: identify
+possible specific clues, search company areas using multiple signals, use bounded
+Google evidence when needed, and evaluate an accountable route only against the
+company reference. The proposed host gate tracks identified clues and does not prove
+that model extraction has found all clues. No owner choice of new threshold, model,
+spending ceiling, new external provider or production company rule is inferred.
+Maintain previously accepted unresolved/partial behavior, live-data limits and
+existing US$10 geographic allowance; `8.88190383` was the last recorded reservation
+before this run, not an invoice or a guarantee of sufficient remaining test budget.
+
+The supplied owner-interactive synthetic export shows a single order at the Beirut
+Hotel Dieu test area. `20$` was proposed as amount `20` and currency `USD`, both
+citing the exact price phrase, and was accepted without another price question.
+The model accepted `perfect` as confirmation of the presented summary. One parcel
+was the configured test default. The summary and subsequent acknowledgement both
+asked for confirmation; this is redundant wording, not evidence of a duplicate order.
+No address question was asked. Before confirmation geography was deferred; the
+simulated company check completed without reported issues.
+
+After confirmation, the saved background result is `resolved`, locality Hotel Dieu,
+Beirut, with test branch `BEY-WH2` and route `BC12`. It cites the original address,
+country context and one company test-reference entry, not a Google source. The
+15 kg weight is above the configured 10 kg provisional test threshold. The same
+geographic result appears in the synthetic submission request; the background job
+and simulated notification report completion/acceptance. This is not a real Talabetak
+order, authoritative route verification, or broad accuracy evidence. The export has
+no background diagnostics and no Google source attribution; that does not establish
+whether a lookup occurred or which loaded resolver version executed. Preview 8783
+was started before application `de91b44`; already running processes may retain older
+Python code. No raw transcript, customer name or phone is copied into workspace.
+
+Remaining implementation questions are technical, not already unanswered owner
+policy: define conservative and testable trigger behavior; bound candidate ranking,
+source/country validation, latency and retries within existing limits; evaluate false
+matches, missed clues, failures and live provider behavior. A model may omit a clue,
+so a deterministic gate cannot by itself guarantee all meaningful clues are found.
+A correct test route or one successful price example is not full acceptance. The
+work has not been authorized for implementation by this discussion and remains
+separate from current code behavior; confirm authorization when the owner directs the
+next increment. T006 and real company/channel/retention remain open.
