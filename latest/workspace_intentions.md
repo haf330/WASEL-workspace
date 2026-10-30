@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Geographic run tracing — reserved, 2026-10-30
+
+Owner requests per-run visibility into Google responses and resolver decisions,
+including background processing, and authorizes working freely on testing costs
+because prior reservations overestimate actual costs. Bases: workspace
+`ed5b21c4f3103b55d72f384af597b88f90dd0494`, application
+`de91b44439bcd40eef12f777b7134ad3b3e28aed`. Sequential main; this chat owns the
+synthetic playground and geographic diagnostics seam. Inspect existing privacy,
+provider-source and retention constraints; preserve real-data restrictions, keys,
+prior sessions and workbook. Implement bounded, order-correlated inspectable traces
+of actual provider findings/failures and resolver actions/candidates, with honest
+missing-data behavior and appropriate synthetic tests and live verification. No
+production company integration, geographic routing-policy change or vector search.
+Record any budget/configuration change and distinguish reservation from actual cost.
+Update affected records and publish paired verified commits.
+
 ## Resolver direction and synthetic run review — 2026-10-30
 
 Owner supports stronger clue-based search and requests remaining decisions, plus
