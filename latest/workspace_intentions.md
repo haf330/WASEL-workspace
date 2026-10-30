@@ -1,5 +1,19 @@
 # Workspace intentions
 
+## Full-address Google lookup and clue extraction — owner direction, 2026-10-30
+
+The owner accepts the explained source-bound model clue extraction and clarifies
+that Google should receive the full supplied address context, not individual clues.
+For background geographic text lookup, retain the original address and any current
+clarified address together as supplied; the model may classify exact source spans
+for company-reference searches, but cannot replace Google's full-address text with
+only one clue. A supplied map link remains a separate supported lookup input. This
+revises the earlier minimal landmark-only query direction for this increment. The
+full address may contain more geographic detail; current invented-data restriction,
+country/source checks and provider-content limits remain. Exact phrase validation
+proves source presence, not semantic correctness or completeness. Resume existing
+reservation `dbe71b3`; no new company policy, vector search or production data.
+
 ## Clue extraction discussion — implementation paused, 2026-10-30
 
 After reservation `dbe71b3`, the owner asks for an explanation of how geographic

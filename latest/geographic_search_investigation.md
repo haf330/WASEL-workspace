@@ -1,5 +1,19 @@
 # Geographic evidence and lookup investigation — 2026-10-30
 
+## Full-address Google lookup and clue extraction — owner direction, 2026-10-30
+
+The owner accepts the explained source-bound model clue extraction and clarifies
+that Google should receive the full supplied address context, not individual clues.
+For background geographic text lookup, retain the original address and any current
+clarified address together as supplied; the model may classify exact source spans
+for company-reference searches, but cannot replace Google's full-address text with
+only one clue. A supplied map link remains a separate supported lookup input. This
+revises the earlier minimal landmark-only query direction for this increment. The
+full address may contain more geographic detail; current invented-data restriction,
+country/source checks and provider-content limits remain. Exact phrase validation
+proves source presence, not semantic correctness or completeness. Resume existing
+reservation `dbe71b3`; no new company policy, vector search or production data.
+
 Scope: investigation at application `de91b44439bcd40eef12f777b7134ad3b3e28aed`
 and workspace base `8a297364000fa0e0c36fcecfc14c8e66599ad816`. No product code
 changed. Existing synthetic inputs, fixed provider, existing US$10 geographic ledger,
