@@ -1,5 +1,35 @@
 # Team handoff
 
+## Investigate skipped geographic search — intention, 2026-10-30
+
+Owner supplies synthetic export c694969d and says “i want it to look for it and it
+is not”. Initial read-only inspection already established zero geographic lookups,
+three proposal-only decisions, and a reply claiming locality retention despite
+only a phone change. No product fix or paid replay has happened for this follow-up.
+Bases: workspace main 543f15ebe7339c7b0f2359d87b94c852b4cce7ca; application main
+28a7b2070323b6342b0c99fb838dc838e9882a15. Both origins fetched with no newer main.
+
+Same intake owner reserves a bounded search-before-clarification repair. Build a
+red-capable captured-decision replay at the real host seam, distinguish skipped
+tool selection from missing tool advertisement or exhausted limits, and fix the
+narrow routing of a needs-detail proposal with available address clues into one
+read-only evidence attempt before another generic locating request. Reuse the
+existing model to form a source-bound query; no message taxonomy, fabricated
+location, automatic selection/completion, broad extractor repair or new workflow.
+Preserve independent valid facts, current sources, actual-result reply authority,
+three planning/six total model starts, original ledgers, provider/context/output/
+transport limits, partial-reference routing and integrated submission/reconciliation.
+Avoid repeat forced searches for unchanged locating context. Fail visibly if the
+existing planning bound cannot accommodate required work; no hidden extra call.
+
+Use only necessary original address-only excerpts for actual model/Google checks;
+no owner identity/contact replay, new budget or broad conversation campaign.
+Update affected product/living/decision/dashboard/handoff records, verify offline
+and with bounded real calls, then publish focused paired main checkpoints. Do not
+claim previous initial-retention, selection-meaning or completion/context failures
+are solved by this narrow repair. Preserve the source workbook and old sessions.
+
+
 ## Contextual wiring checkpoint; live acceptance incomplete — 2026-10-30
 
 Pre-work intention/reservation `9a10417` is fulfilled only for the bounded
