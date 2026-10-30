@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Intake and background geography architecture discussion — intention, 2026-10-30
+
+Record the owner's revised intake, confirmation, WASEL saving, background geography
+and Talabetak review/submission direction, distinguishing accepted product intent
+from implemented behavior and unverified company capabilities. Identify unresolved
+sequence and integration questions. Discussion and documentation only; no product
+code, real integrations, external processing, deployment or paid calls. Preserve
+the untracked source workbook. Starting shared main: workspace `d851cf6`,
+application `287a5f2`.
+
 ## Skipped-search repair verified — 2026-10-30
 
 Reservation/intention c755418 preceded this bounded repair. Application checkpoint
