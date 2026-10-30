@@ -1,5 +1,15 @@
 # Team handoff
 
+## Broad price evidence and clarification — reserved, 2026-10-30
+
+Owner directs fixing export 06483c1f and chooses no vector search for now.
+Workspace base `b9f2091`; application base `12a64a1`. Same intake owner; sequential
+main. Reproduce broad price citation and repeated clarification at the real host
+seam. Improve source selection/correction without weakening conflict, currency,
+exact-source or confirmation guards; keep existing model/provider/budget limits.
+Verify synthetic offline regressions and bounded real-model behavior; preserve old
+sessions and workbook. Record unresolved retrieval work separately.
+
 ## Resolver evidence-assisted re-search direction — 2026-10-30
 
 Owner accepts seeking Google evidence when a plausible initial company-area match
