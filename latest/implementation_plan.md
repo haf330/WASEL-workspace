@@ -4,8 +4,10 @@
 
 Owner-directed target: required-field intake and confirmation without geographic
 questions or a geographic dependency; WASEL saves the confirmed order, then runs
-internal geographic resolution and sends the order/result to Talabetak in the
-background. Unresolved cases go to Talabetak operations for review. Both Beirut and
+internal geographic resolution and sends the order and result together to Talabetak
+in the background. Unresolved results include supported partial fields; unknown
+fields remain unset. Talabetak operations handle review without a separate WASEL
+operations message. Both Beirut and
 outside require area, branch and route; normal/bulky route distinction applies in
 Beirut only. Weight remains required for all orders. See the
 [decision record](core_order_intake_discussion.md#revised-intake-and-background-geography-direction--owner-2026-10-30).

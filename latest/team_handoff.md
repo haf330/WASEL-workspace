@@ -1,5 +1,14 @@
 # Team handoff
 
+## Single order and geographic result handoff — 2026-10-30
+
+Owner clarified that WASEL sends the order and geographic result together to
+Talabetak. Unresolved results carry supported partial fields, with unknown fields
+unset; Talabetak operations handle review internally. No separate WASEL-to-operations
+message. This clarifies the entry below; external payload/capability remains open.
+Pre-work intention `8b76816`; application remains `287a5f293664d682a8741d69d01169e597cf3149`.
+Documentation only; no product change, paid call or company call.
+
 ## Intake and background geography revision — 2026-10-30
 
 Owner revised the target: collect/validate required fields including weight and

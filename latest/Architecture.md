@@ -5,7 +5,9 @@
 The owner now directs intake to collect and deterministically validate required
 fields, preserve the supplied address without geographic challenge, summarize and
 confirm; WASEL saves the confirmed order, resolves geography in the background and
-sends the order/result to Talabetak, with unresolved cases for operations review.
+sends order and result together to Talabetak: unresolved results retain supported
+partial fields and leave unknown fields unset. Talabetak operations handle review;
+WASEL sends no separate operations message.
 Area, branch and route are needed both inside and outside Beirut; only Beirut uses
 normal/bulky routing distinction. Weight remains required everywhere. Evidence and
 company mappings must support the most specific area, not a guessed name match.

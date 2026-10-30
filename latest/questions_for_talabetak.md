@@ -3,10 +3,11 @@
 ## Revised background handoff — 2026-10-30
 
 Owner intends WASEL to save a confirmed order, resolve geography internally, then
-send order and result in the background; unresolved cases go to Talabetak operations.
-Can Talabetak accept creation with unresolved geography and route it to operations,
-or does review need to precede creation? Provide supported submission/review fields,
-mechanism, acknowledgment and failure handling, and who owns follow-up. Confirm
+send the order and its resolved/unresolved result together, including supported
+partial fields. Talabetak operations handle unresolved orders inside Talabetak;
+there is no separate WASEL operations message. Can the creation operation accept
+this status and partial fields and make them available to operations? Provide the
+payload schema, acknowledgment and failure handling and operational review workflow. Confirm
 permission, retention and requirements for WASEL saving confirmed real orders;
 incomplete-order retention remains independently open under T001. Confirm current
 Beirut scope, route/branch/area mappings and weight-based service rules; the owner

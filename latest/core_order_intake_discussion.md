@@ -13,8 +13,12 @@ direction, not implemented behavior or authorization to begin a product incremen
   geographic detail or waiting for geographic resolution before confirmation.
 - After confirmation, save the order in WASEL. Run geographic resolution internally
   in the background, then send the order and geographic result to Talabetak in the
-  background. Unresolved results go to Talabetak operations for review. The exact
-  external handoff and company creation capabilities remain unverified.
+  background in one handoff. Resolved results include the supported geographic
+  fields; unresolved results include the unresolved status and all supported partial
+  fields, leaving the rest unset. Talabetak operations handle unresolved orders within
+  Talabetak. WASEL sends no separate operations message. Owner clarification,
+  2026-10-30, supersedes wording that implied a separate WASEL review delivery.
+  The external handoff and company creation capabilities remain unverified.
 - Both inside and outside Beirut, identify the supported company area, branch and
   route. Beirut requires enough evidence to identify the applicable area and route;
   apply the normal/bulky distinction there. Outside Beirut, a town/area can be enough
@@ -27,8 +31,8 @@ direction, not implemented behavior or authorization to begin a product incremen
   flow. Earlier accepted required-weight policy is unchanged. Test mappings and the
   provisional 10 kg threshold do not become verified company rules.
 
-Open design questions include exact meaning and handling of failed/unresolved
-resolution, the mechanism and timing of company submission and operations review,
+Open design questions include handling technical failures and incomplete outcomes,
+the external payload contract and Talabetak handling of unresolved orders,
 background persistence/recovery and merchant-facing status. T001 still governs
 incomplete-input retention; permission to save confirmed real orders and company
 API, review, mapping and safety capabilities must be established separately.

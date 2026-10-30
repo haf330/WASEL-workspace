@@ -8,6 +8,10 @@ review, with no separate WASEL operations message. Update affected living plans,
 company questions, dashboard and handoff; no product implementation or paid calls.
 Bases: workspace `a21c304`, application `287a5f2`. Preserve the source workbook.
 
+Result: clarified the one-payload handoff and company-owned review in the decision
+ledger, living documents, company questions, dashboard and handoff. The actual
+company payload and support for unresolved partial results remain unverified.
+
 ## Intake and background geography architecture discussion — intention, 2026-10-30
 
 Record the owner's revised intake, confirmation, WASEL saving, background geography
