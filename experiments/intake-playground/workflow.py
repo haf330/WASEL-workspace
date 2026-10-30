@@ -78,30 +78,6 @@ class LiveGeography:
         )
 
 
-class LiveAddressAssessment:
-    def __init__(self, session):
-        self.session = session
-
-    async def assess_address(self, request):
-        self.session.address_assessment_sources = []
-        self.session.address_assessment_diagnostics = None
-
-        def before_model():
-            guard = getattr(self.session, "geographic_model_guard", None)
-            if guard:
-                guard()
-
-        def diagnostics(value):
-            self.session.address_assessment_diagnostics = value
-
-        def attribution(value):
-            self.session.address_assessment_sources = value["sources"]
-
-        return await self.session.routing_runtime.assess_address(
-            request, before_model=before_model, diagnostics=diagnostics, attribution=attribution
-        )
-
-
 def conversation(session):
     if not hasattr(session, "flow"):
         session.company = SuppliedCompany()
@@ -116,8 +92,5 @@ def conversation(session):
             OrderReviewer(TransientOrderReviews(), RecordingMessagingAdapter()),
             MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
             UUID(session.id),
-            address_assessor=LiveAddressAssessment(session)
-            if getattr(session, "routing_runtime", None) is not None
-            else None,
         )
     return session.flow

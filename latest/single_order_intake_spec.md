@@ -1,5 +1,44 @@
 # Single-order intake working specification — 2026-10-28
 
+## Model-led contextual intake — 2026-10-30
+
+The owner authorized this redesign with “ok, let’s go”. This supersedes active
+fixed collection replies and narrow dialogue classification. Luna reads the
+visible conversation, chooses read-only geography or source-evidenced changes,
+and writes the reply from actual accepted results. `intake/tools.py` defines
+lookup arguments and the active decoder. Code retains source/value/country,
+completion and exact-summary approval checks. Model wording remains probabilistic.
+
+At most three planning calls/two lookups run, with one local validation correction
+inside that limit and the existing six-model-start ceiling. No transport retry,
+model/provider, budget or company policy changed. Prior presented findings require
+matching presentation IDs and current merchant evidence for selection. Selection
+stores the supported map link but cannot finish an order or approve a summary.
+Repeated references add no address text. Address changes clear selection metadata.
+Legacy typed assessor/dialogue fields and reply helpers remain compatible but are
+not active host dependencies. Final complete-order checking and integrated optional
+submission/reconciliation remain; preview has no submitter and simulated company.
+
+The 48 KB ceiling remains. Replies use full visible conversation and settled
+state without duplicate planning exchanges or derived check-request/draft copies.
+Semantic review factors repeated structures into lossless shared-value references,
+retaining every source/history entry and the original input fingerprint. No silent
+message truncation is used. Original ledgers, privacy/evidence/time/output limits
+and the geographic final-reply guard remain.
+
+See [implementation, actual live failures and limits](contextual_intake_increment.md).
+Current offline result: 1,388 app tests, 21 host tests and 54 fixture assertions
+pass, along with Ruff, eleven README examples, packages and dashboard structural
+checks. The latest authorized seven-turn real replay **fails** initial retention,
+question/selection semantics and completion/approval context size (57,110/66,274
+bytes). No full live pass or reliable contextual intake release is claimed.
+Conversational state exposes latest audit plus outstanding-field evidence; full
+history stays with semantic review. Offline guards do not establish broad accuracy. Initial extraction, completion
+interpretation and natural wording have failed in real attempts and stay recorded.
+Broad language/geographic acceptance, production mapping authority, T001/T007 and
+real channels/company remain open. Dashboard scope stays **30/62**.
+
+
 ## Bounded source grounding implemented — 2026-10-30
 
 The authorized increment closes the exact c06 ungrounded-price/r06 clipped-negation controls within the current reducer. Supported price/fragility attribution, exact unique merchant source quotes and conservative raw occurrence guards now hold invalid/ambiguous fields even over old values/defaults. Delivery instructions stay in address fields, including guarded explicit statements. Shared interpretation prevalidation, semantic review, completion/check/summary/confirmation and partial state remain. Exact bounded forms/failures are in product `docs/intake-grounding.md`; [workspace evidence](intake_grounding_increment.md) records 1,153 app tests, 14 scripted host tests, 54 assertions and before/after controls. This supersedes older “both findings open” descriptions only for the documented deterministic forms, not broad language acceptance, arbitrary correction chains or T001/T007. Dashboard remains 27/59; no model calls or production-readiness claim.

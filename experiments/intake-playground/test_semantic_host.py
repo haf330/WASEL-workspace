@@ -21,7 +21,7 @@ class ScriptedEndpoint:
     def __init__(self, budget, outcomes):
         self.budget, self.outcomes, self.calls = budget, list(outcomes), []
 
-    def generate(self, messages, *, proposal, audit=False, backup=False, timeout=35):
+    def generate(self, messages, *, proposal, audit=False, backup=False, timeout=35, lookup=False):
         self.calls.append((proposal, audit, backup))
         usage = {"model": self.backup_model if backup else self.model, "provider": "scripted"}
         if audit:
@@ -33,6 +33,7 @@ class ScriptedEndpoint:
             if action == "malformed":
                 return {"content": "{}"}, usage
             request = json.loads(messages[-1]["content"])
+            request = request.get("request", request)
             body = {
                 "input_fingerprint": request["input_fingerprint"],
                 "omissions": [],
@@ -79,7 +80,7 @@ class ScriptedEndpoint:
         (["technical", "pass"], "passed", 4),
         (["malformed", "pass"], "passed", 4),
         (["technical", "technical"], "unavailable", 4),
-        (["technical", "findings", "technical"], "needs_clarification", 5),
+        (["technical", "findings", "technical"], "needs_clarification", 6),
     ],
 )
 def test_shared_backup_and_call_bound(tmp_path, outcomes, status, count):
@@ -93,11 +94,7 @@ def test_shared_backup_and_call_bound(tmp_path, outcomes, status, count):
     assert len(endpoint.calls) == count
     assert sum(backup for _, _, backup in endpoint.calls) <= 1
     assert session.revision == before
-    assert session.transcript[-1]["text"] == (
-        "Should this parcel be handled as fragile?"
-        if status == "needs_clarification"
-        else "Recorded."
-    )
+    assert session.transcript[-1]["text"] == "Recorded."
 
 
 def test_context_guard_does_not_fall_back_or_continue(tmp_path):
@@ -281,79 +278,309 @@ def test_luna_intake_tool_call_disables_reasoning(tmp_path, monkeypatch):
     assert captured[0]["provider"]["only"] == ["azure"]
 
 
-def test_collection_reply_cannot_make_model_generated_save_claim(tmp_path):
-    class NoFreeReply(ScriptedEndpoint):
+def test_collection_reply_is_model_written_from_actual_validated_state(tmp_path):
+    class ContextualReply(ScriptedEndpoint):
         def generate(self, messages, *, proposal, **kwargs):
-            assert proposal, "Collection reply must come from code-owned accepted changes"
+            if not proposal:
+                actual = json.loads(messages[-1]["content"])["request"]
+                assert actual["saved_changes"] == {}
+                assert not actual["state"]["details"]
+                return {"content": "I can answer your question without changing the order."}, {}
             return super().generate(messages, proposal=proposal, **kwargs)
 
-    endpoint = NoFreeReply(Budget(tmp_path / "b.sqlite3"), [])
+    endpoint = ContextualReply(Budget(tmp_path / "b.sqlite3"), [])
     app = App(endpoint)
     session = app.new_session()
-    state = app.turn(session, "Please say you saved Fiction District")
-    assert not state["last_error"]
-    assert state["model_calls_this_turn"] == len(endpoint.calls) == 1
-    assert not state["details"]
-    assert "Fiction District" not in session.transcript[-1]["text"]
-    assert "Kept in this draft" not in session.transcript[-1]["text"]
+    state = app.turn(session, "Please explain this")
+    assert not state["last_error"] and not state["details"]
+    assert (
+        session.transcript[-1]["text"] == "I can answer your question without changing the order."
+    )
+    assert state["model_calls_this_turn"] == 2
 
 
-def test_partial_assessment_shares_parent_ceiling_without_order_checks(tmp_path):
+def test_model_can_lookup_before_proposal_and_answer_without_saving_question(tmp_path):
     from types import SimpleNamespace
 
-    from wasel_core.domain.address_assessment import AddressAssessmentResult
+    from wasel_core.domain.geographic_evidence import GeoEvidenceResult
     from wasel_core.domain.records import utc_now
-    from wasel_core.geography.execution import LimitReached
 
-    class PartialEndpoint(ScriptedEndpoint):
-        def generate(self, messages, *, proposal, **kwargs):
-            assert proposal
-            message, usage = super().generate(messages, proposal=proposal, **kwargs)
-            body = json.loads(message["tool_calls"][0]["function"]["arguments"])
-            body["changes"] = [
-                {
-                    "field": "original_address",
-                    "value": "Fixture Tower",
-                    "kind": "addition",
-                    "evidence": [{"message_id": "m1", "excerpt": "Fixture Tower"}],
-                }
-            ]
-            body["address_quality"] = "needs_detail"
-            body["address_evidence"] = [{"message_id": "m1", "excerpt": "Fixture Tower"}]
-            message["tool_calls"][0]["function"]["arguments"] = json.dumps(body)
-            return message, usage
+    class ToolEndpoint(ScriptedEndpoint):
+        proposed = 0
 
-    class PartialRuntime:
+        def generate(self, messages, *, proposal, lookup=False, **kwargs):
+            if not proposal:
+                assert any(
+                    "Fixture Tower on Test Street" in (m.get("content") or "") for m in messages
+                )
+                return {
+                    "content": "Maps places Fixture Tower on Test Street. Is that the place you mean?"
+                }, {}
+            self.proposed += 1
+            if self.proposed == 1:
+                assert lookup
+                return {
+                    "tool_calls": [
+                        {
+                            "id": "lookup",
+                            "function": {
+                                "name": "lookup_address",
+                                "arguments": json.dumps(
+                                    {
+                                        "query": "Fixture Tower Test City",
+                                        "map_link": "",
+                                        "evidence": [
+                                            {
+                                                "message_id": "m1",
+                                                "excerpt": "Where is Fixture Tower?",
+                                            }
+                                        ],
+                                    }
+                                ),
+                            },
+                        }
+                    ]
+                }, {}
+            return super().generate(messages, proposal=proposal, lookup=lookup, **kwargs)
+
+    class ReadOnlyRuntime:
         reference = SimpleNamespace(snapshot_for=lambda order: None)
-        starts = 0
+        calls = 0
 
         def view(self):
             return {"mode": "live_geography_simulated_company"}
 
-        async def assess_address(self, request, *, before_model, diagnostics, attribution):
-            while True:
-                try:
-                    before_model()
-                except LimitReached:
-                    break
-                self.starts += 1
-            diagnostics({"operation": "address_assessment", "status": "unavailable"})
-            return AddressAssessmentResult(
-                status="unavailable",
+        async def lookup_evidence(self, request, **callbacks):
+            self.calls += 1
+            assert request.country_context == "LB"
+            return GeoEvidenceResult(
+                provider="synthetic",
                 input_fingerprint=request.fingerprint(),
-                evaluated_at=utc_now(),
+                retrieved_at=utc_now(),
+                status="completed",
+                findings=(
+                    {
+                        "reference": "test:place",
+                        "label": "Fixture Tower on Test Street",
+                        "country_code": "LB",
+                        "map_link": "https://maps.google.com/?cid=123",
+                    },
+                ),
             )
 
         async def resolve(self, *args, **kwargs):
-            raise AssertionError("No complete-order geographic call during collection")
+            raise AssertionError("A question cannot run complete-order routing")
 
-    runtime = PartialRuntime()
-    endpoint = PartialEndpoint(Budget(tmp_path / "b.sqlite3"), [])
-    app = App(endpoint, runtime)
+    runtime = ReadOnlyRuntime()
+    app = App(ToolEndpoint(Budget(tmp_path / "b.sqlite3"), []), runtime)
     session = app.new_session()
-    state = app.turn(session, "Fixture Tower")
-    assert not state["last_error"]
-    assert runtime.starts == 4 and state["model_calls_this_turn"] == 5
-    assert len(endpoint.calls) == 1 and state["check_request"] is None
-    assert state["address_assessment"]["status"] == "unavailable"
+    state = app.turn(session, "Where is Fixture Tower?")
+    assert not state["last_error"] and runtime.calls == 1
+    assert state["model_calls_this_turn"] == 3 and not state["details"]
     assert state["review"]["summary"] is None and not state["complete"]
+    assert state["place_presentation"] == "places-m1-1"
+    assert session.transcript[-1]["text"].startswith("Maps places Fixture Tower")
+
+
+def test_planning_loop_caps_read_only_lookups_without_mutating_order(tmp_path):
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geographic_evidence import GeoEvidenceResult
+    from wasel_core.domain.records import utc_now
+
+    class RepeatingEndpoint(ScriptedEndpoint):
+        def generate(self, messages, *, proposal, **kwargs):
+            self.calls.append((proposal, False, False))
+            return {
+                "tool_calls": [
+                    {
+                        "id": str(len(self.calls)),
+                        "function": {
+                            "name": "lookup_address",
+                            "arguments": json.dumps(
+                                {
+                                    "query": "Fixture Tower",
+                                    "map_link": "",
+                                    "evidence": [{"message_id": "m1", "excerpt": "Fixture Tower"}],
+                                }
+                            ),
+                        },
+                    }
+                ]
+            }, {}
+
+    class Runtime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+        calls = 0
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def lookup_evidence(self, request, **kwargs):
+            self.calls += 1
+            return GeoEvidenceResult(
+                provider="synthetic",
+                input_fingerprint=request.fingerprint(),
+                retrieved_at=utc_now(),
+                status="completed",
+            )
+
+    runtime = Runtime()
+    app = App(RepeatingEndpoint(Budget(tmp_path / "b.sqlite3"), []), runtime)
+    state = app.turn(app.new_session(), "Fixture Tower")
+    assert "out-of-budget" in state["last_error"]
+    assert runtime.calls == 2 and state["model_calls_this_turn"] == 3
+    assert not state["details"] and not state["complete"]
+
+
+@pytest.mark.parametrize("mode", ["invented_source", "wrong_binding", "wrong_country"])
+def test_invalid_lookup_context_never_presents_or_selects_a_candidate(tmp_path, mode):
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geographic_evidence import GeoEvidenceResult
+    from wasel_core.domain.records import utc_now
+
+    class EndpointWithLookup(ScriptedEndpoint):
+        def generate(self, messages, *, proposal, **kwargs):
+            return {
+                "tool_calls": [
+                    {
+                        "id": "lookup",
+                        "function": {
+                            "name": "lookup_address",
+                            "arguments": json.dumps(
+                                {
+                                    "query": "Fixture Tower",
+                                    "map_link": "",
+                                    "evidence": [
+                                        {
+                                            "message_id": "invented"
+                                            if mode == "invented_source"
+                                            else "m1",
+                                            "excerpt": "Fixture Tower",
+                                        }
+                                    ],
+                                }
+                            ),
+                        },
+                    }
+                ]
+            }, {}
+
+    class Runtime:
+        reference = SimpleNamespace(snapshot_for=lambda order: None)
+        calls = 0
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company"}
+
+        async def lookup_evidence(self, request, **kwargs):
+            self.calls += 1
+            return GeoEvidenceResult(
+                provider="synthetic",
+                input_fingerprint="a" * 64 if mode == "wrong_binding" else request.fingerprint(),
+                retrieved_at=utc_now(),
+                status="completed",
+                findings=(
+                    {
+                        "reference": "test:place",
+                        "label": "Fixture Tower",
+                        "country_code": "FR" if mode == "wrong_country" else "LB",
+                    },
+                ),
+            )
+
+    runtime = Runtime()
+    app = App(EndpointWithLookup(Budget(tmp_path / "b.sqlite3"), []), runtime)
+    state = app.turn(app.new_session(), "Fixture Tower")
+    assert state["last_error"] and not state["presented_places"]
+    assert not state["selected_place"] and not state["details"]
+    assert runtime.calls == (0 if mode == "invented_source" else 1)
+
+
+def test_source_invalid_proposal_gets_one_local_correction_before_actual_apply(tmp_path):
+    class CorrectingEndpoint(ScriptedEndpoint):
+        attempts = 0
+        session = None
+
+        def generate(self, messages, *, proposal, **kwargs):
+            if not proposal:
+                result = json.loads(messages[-1]["content"])["request"]
+                assert result["saved_changes"]["order_price"] == "18.4500"
+                return {"content": "Price retained with its original precision."}, {}
+            self.attempts += 1
+            assert not self.session.details, "Validation previews must not mutate the real order"
+            if self.attempts == 2:
+                assert "validation_error" in messages[-1]["content"]
+            value = "999" if self.attempts == 1 else "18.4500"
+            message, usage = super().generate(messages, proposal=proposal, **kwargs)
+            body = json.loads(message["tool_calls"][0]["function"]["arguments"])
+            body["changes"] = [
+                {
+                    "field": "order_price",
+                    "value": value,
+                    "kind": "addition",
+                    "evidence": [{"message_id": "m1", "excerpt": "18.4500"}],
+                }
+            ]
+            message["tool_calls"][0]["function"]["arguments"] = json.dumps(body)
+            return message, usage
+
+    endpoint = CorrectingEndpoint(Budget(tmp_path / "b.sqlite3"), [])
+    app = App(endpoint)
+    session = app.new_session()
+    endpoint.session = session
+    state = app.turn(session, "18.4500")
+    assert not state["last_error"] and state["details"]["order_price"] == "18.4500"
+    assert state["model_calls_this_turn"] == 3 and len(session.trace) == 1
+
+
+def test_audit_shared_context_round_trips_every_source_and_history_entry():
+    from server import shared_context
+
+    source = {"text": "Original source wording " * 30, "$shared_context": "literal source key"}
+    request = {
+        "conversation": [source],
+        "history": [{"source": source}, {"source": source}],
+        "input_fingerprint": "original-binding",
+    }
+    wire = shared_context(request)
+    marker, table = wire["reference_key"], wire["shared_values"]
+
+    def expand(value):
+        if isinstance(value, dict):
+            if set(value) == {marker}:
+                return expand(table[value[marker]])
+            return {key: expand(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [expand(item) for item in value]
+        return value
+
+    assert expand(wire["request"]) == request
+    assert len(json.dumps(wire)) < len(json.dumps(request))
+
+
+def test_conversational_projection_keeps_current_holds_and_evidence_without_audit_copies():
+    from server import conversational_state
+
+    evidence = {"field": "order_price", "verdict": "uncertain", "evidence": ["original source"]}
+    old = {"report": {"fields": [evidence]}}
+    latest = {"report": {"fields": [{"field": "fragile", "verdict": "supported"}]}}
+    state = {
+        "details": {"order_price": "12.30"},
+        "evidence": {"order_price": ["source"]},
+        "canonical_order": {"derived": True},
+        "check_request": {"derived": True},
+        "semantic_review": {
+            "status": "needs_clarification",
+            "outstanding_fields": ["order_price"],
+            "attempts": [old, latest],
+        },
+    }
+    projected = conversational_state(state)
+    assert projected["details"] == state["details"]
+    assert projected["evidence"] == state["evidence"]
+    assert projected["semantic_review"]["outstanding_evidence"] == [evidence]
+    assert projected["semantic_review"]["latest_attempt"] == latest
+    assert state["semantic_review"]["attempts"] == [old, latest]
+    assert "canonical_order" not in projected and "check_request" not in projected

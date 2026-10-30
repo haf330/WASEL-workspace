@@ -1,5 +1,40 @@
 # Team handoff
 
+## Contextual wiring checkpoint; live acceptance incomplete — 2026-10-30
+
+Pre-work intention/reservation `9a10417` is fulfilled only for the bounded
+experimental wiring checkpoint, application `28a7b2070323b6342b0c99fb838dc838e9882a15` on main. The user goal of
+reliable contextual intake remains open. Do not describe this as a full fix or
+passing end-to-end flow. See [complete evidence and limits](contextual_intake_increment.md).
+Same intake owner; no new branch/worktree, delegation, deployment or company call.
+Workspace implementation is the commit containing this entry; obtain its SHA from
+Git rather than treating the reservation as its publication reference.
+
+Verified: 1,388 app tests, 21 host tests, 54 assertions, Ruff, eleven README examples,
+packages/wheel content, dashboard source embedding/JavaScript and 30/62 scope.
+Latest real seven-turn probe fails initial address retention, question/selection
+semantics, and completion/approval context size (57,110 / 66,274 bytes). Earlier
+focused paths passed and one reached a summary, but no full live pass exists.
+The last changed-map adequacy reset is verified offline after that live probe.
+No new model replay is implied by final artifact/HTTP checks. Fresh diagnostic
+preview is http://127.0.0.1:8778/; older sessions remain. No visual browser QA.
+
+Current model-led tool loop replaces active fixed replies/dialogue categories;
+code retains actual state/provenance/approval gates. One local validation correction
+fits three planning steps/six total model starts. Full sources remain; state
+projections/lossless sharing reduce duplication but have not solved all context
+failures. Do not increase budgets/limits or change model/provider without a scoped
+accepted revision. Initial extraction, selection meaning and natural reply truth
+remain necessary repairs. Core integrated submission/reconciliation is preserved;
+preview omits submitter and company checks are simulated. T001/T007, production
+mappings, broad language/geography acceptance and real integrations remain open.
+Shared ledger: intake $1.037230305/$2 reserved (339 calls, eight unknown holds);
+geography $8.02874043/$10 reserved. No reset/top-up or raw transcript publication.
+Untracked original workbook is preserved. Application main remote ref is verified
+at 28a7b20; exact-commit CI run 41033860480 passed. Publish the paired workspace
+commit and verify its remote ref; live acceptance remains incomplete.
+
+
 ## Model-led intake conversation reserved — intention, 2026-10-30
 
 Owner says “ok, let’s go” after accepting that the model should interpret each full-context message, choose an answer/clarification/change/tool action and write the reply; code validates state changes and protects completion/routing/approval. This revises the fixed collection-reply and narrow dialogue-category approach, not the accepted business safeguards. Bases workspace 5ea365a / integrated application main 01c419a (old 8776 preview remains at 1c98ce2). Sequential work uses main in both repositories; same intake owner, no new branch/worktree.

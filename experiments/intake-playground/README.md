@@ -1,5 +1,32 @@
 # Local single-order conversation host
 
+## Current contextual host — 2026-10-30
+
+Start with `--live --routing-settings WASEL/examples/routing-intake.toml --port 8778`.
+Older processes keep their loaded behavior and sessions. Luna chooses read-only
+Google evidence and source-evidenced changes, then writes the natural reply. Code
+checks sources/values, prior presentations, completion and exact summary approval.
+The active host no longer injects the partial assessor or fixed collection replies.
+The optional core submitter is omitted. See `WASEL/docs/address-assessment.md` and
+`latest/contextual_intake_increment.md` for actual passing/failed evidence and limits.
+
+`live_contextual_probe.py --live --export PATH [--with-order-fixture]` reuses an
+owner-declared synthetic export. It extracts the address discussion without owner
+identity/contact fields and never seeds the address. Optional fixture mode locally
+validates existing synthetic non-address fields before completion/approval checks;
+it does not establish numeric extraction. All turn failures are reported. External
+fixture processing requires authorization; original ledgers and limits apply.
+Probe output can contain synthetic replies: keep it in ignored scratch, not shared
+records/routine diagnostics. The owner approved the current fixture processing.
+
+Audit wire encoding factors repeated structures into lossless references without
+dropping sources/history. A round-trip test checks exact reconstruction and marker
+collision handling. Replies receive full visible conversation and actual state,
+excluding duplicate planning/derived-check payloads. The 48 KB ceiling still fails
+visibly. The latest seven-turn replay fails initial retention, question/selection
+semantics and completion/approval context size; no full live pass is claimed. Earlier dated checkpoints below describe prior host versions.
+
+
 ## Bounded grounding compatibility — 2026-10-30
 
 The application now refuses unsupported price/fragility attribution and clipped

@@ -22,8 +22,8 @@ from core import ROOT, TOOL, Intake, Proposal
 import httpx
 from pydantic import ValidationError
 from wasel_core.geography.execution import LimitReached
-from wasel_core.intake.replies import collection_reply
 from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
+from wasel_core.intake.tools import LOOKUP_TOOL, AddressLookup, decode_proposal
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
 from workflow import conversation
@@ -44,6 +44,82 @@ MAX_CALL_SECONDS = 35
 CALL_RESERVATION = Decimal("0.06")
 LIMIT = Decimal("2")
 PROMPT = (ROOT / "WASEL/src/wasel_core/intake/instructions.md").read_text(encoding="utf-8")
+
+
+def shared_context(value):
+    """Losslessly factor repeated audit structures; retain every source/history entry."""
+    counts, keys = {}, set()
+
+    def key(item):
+        return json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+    def collect(item):
+        if isinstance(item, (dict, list)):
+            encoded = key(item)
+            if len(encoded.encode()) >= 200:
+                counts[encoded] = counts.get(encoded, 0) + 1
+            if isinstance(item, dict):
+                keys.update(item)
+                children = item.values()
+            else:
+                children = item
+            for child in children:
+                collect(child)
+
+    collect(value)
+    marker = "$shared_context"
+    while marker in keys:
+        marker += "_"
+    references, table = {}, {}
+
+    def encode(item):
+        if not isinstance(item, (dict, list)):
+            return item
+        encoded = key(item)
+        if counts.get(encoded, 0) > 1:
+            if encoded in references:
+                return {marker: references[encoded]}
+            reference = "value-" + str(len(references) + 1)
+            references[encoded] = reference
+            table[reference] = children(item)
+            return {marker: reference}
+        return children(item)
+
+    def children(item):
+        if isinstance(item, dict):
+            return {name: encode(child) for name, child in item.items()}
+        return [encode(child) for child in item]
+
+    encoded = encode(value)
+    return {
+        "encoding": "Lossless shared values. Expand each single-key reference object using shared_values. Every source and history entry is retained; references are storage aliases, not new evidence.",
+        "reference_key": marker,
+        "shared_values": table,
+        "request": encoded,
+    }
+
+
+def conversational_state(state):
+    """Expose current workflow decisions; full audit history stays with the reviewer."""
+    value = {
+        k: v
+        for k, v in state.items()
+        if k not in ("transcript", "trace", "canonical_order", "check_request")
+    }
+    if "semantic_review" in value:
+        review = value["semantic_review"]
+        attempts = review.get("attempts", [])
+        outstanding = set(review.get("outstanding_fields", []))
+        value["semantic_review"] = {k: v for k, v in review.items() if k != "attempts"} | {
+            "latest_attempt": attempts[-1] if attempts else None,
+            "outstanding_evidence": [
+                field
+                for attempt in attempts
+                for field in (attempt.get("report") or {}).get("fields", [])
+                if field["field"] in outstanding and field["verdict"] != "supported"
+            ],
+        }
+    return value
 
 
 class Budget:
@@ -207,7 +283,7 @@ class Endpoint:
         self.token_parameters[(model, provider)] = token_parameter
         self.verified_at[(model, provider, audit)] = time.time()
 
-    def generate(self, messages, *, proposal, timeout, audit=False, backup=False):
+    def generate(self, messages, *, proposal, timeout, audit=False, backup=False, lookup=False):
         if not self.enabled or not self.key:
             raise ValueError(
                 "Live model is disabled or credentials are missing. Restart with --live and an ignored credentials file."
@@ -232,10 +308,14 @@ class Endpoint:
                 "zdr": True,
             },
             "max_tokens": MAX_TOKENS,
-            "tools": [TOOL],
-            "tool_choice": {"type": "function", "function": {"name": "propose_order_changes"}}
-            if proposal
-            else "none",
+            "tools": [TOOL, LOOKUP_TOOL] if lookup else [TOOL],
+            "tool_choice": "required"
+            if lookup
+            else (
+                {"type": "function", "function": {"name": "propose_order_changes"}}
+                if proposal
+                else "none"
+            ),
         }
         token_parameter = self.token_parameters.get((model, provider), "max_tokens")
         if token_parameter != "max_tokens":
@@ -265,9 +345,10 @@ class Endpoint:
                     "schema": audit_schema(strict_objects=model.startswith("openai/")),
                 },
             }
-        if len(json.dumps(body, ensure_ascii=False).encode()) > MAX_CONTEXT_BYTES:
+        request_bytes = len(json.dumps(body, ensure_ascii=False, separators=(",", ":")).encode())
+        if request_bytes > MAX_CONTEXT_BYTES:
             raise ValueError(
-                "Conversation context limit reached; no silent truncation. Export and start a new conversation."
+                f"Conversation context limit reached ({request_bytes} bytes; audit={audit}); no silent truncation. Export and start a new conversation."
             )
         attempt = self.budget.reserve(model, provider)
         try:
@@ -370,7 +451,7 @@ class App:
             "provider": self.endpoint.provider,
             "live": self.endpoint.enabled and bool(self.endpoint.key),
             "prompt": PROMPT,
-            "prompt_version": "single-order-intake-v2-semantic",
+            "prompt_version": "single-order-intake-v3-contextual",
             "limits": {
                 "model_calls_per_turn": 6,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
@@ -406,6 +487,8 @@ class App:
                 else {"mode": "supplied_geography_simulated_company"}
             ),
             "model_calls_this_turn": getattr(session, "model_calls_this_turn", 0),
+            "address_lookups": getattr(session, "address_lookups", []),
+            "model_output_normalizations": getattr(session, "model_normalizations", []),
             "address_assessment_run": {
                 "diagnostics": getattr(session, "address_assessment_diagnostics", None)
                 if state.get("address_assessment")
@@ -435,17 +518,30 @@ class App:
         calls_used = 0
         backup_used = False
         session.semantic_calls = getattr(session, "semantic_calls", [])
+        session.model_normalizations = []
+
+        def repeated_proposal(count):
+            session.model_normalizations.append(
+                {"kind": "identical_proposal_copies", "count": count}
+            )
 
         def generate(
-            messages, *, proposal=False, audit=False, backup=False, timeout=MAX_CALL_SECONDS
+            messages,
+            *,
+            proposal=False,
+            audit=False,
+            backup=False,
+            timeout=MAX_CALL_SECONDS,
+            lookup=False,
         ):
             nonlocal calls_used
             if calls_used >= 6:
                 raise ValueError("Six-call turn limit reached; no extra call made.")
             calls_used += 1
             session.model_calls_this_turn = calls_used
+            kwargs = {"lookup": True} if lookup else {}
             return self.endpoint.generate(
-                messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout
+                messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout, **kwargs
             )
 
         def geographic_model_guard():
@@ -464,7 +560,9 @@ class App:
                 {
                     "role": "user",
                     "content": json.dumps(
-                        request | {"intake_instructions": PROMPT}, ensure_ascii=False
+                        shared_context(request) | {"intake_instructions": PROMPT},
+                        ensure_ascii=False,
+                        separators=(",", ":"),
                     ),
                 },
             ]
@@ -505,6 +603,7 @@ class App:
                             "instruction": "One repair attempt: verify findings against original sources. Correct clear errors using propose_order_changes; retain actual uncertainty for merchant clarification. Do not mention internal review.",
                         },
                         ensure_ascii=False,
+                        separators=(",", ":"),
                     ),
                 },
             ]
@@ -516,7 +615,9 @@ class App:
                 or tool_calls[0].get("function", {}).get("name") != "propose_order_changes"
             ):
                 raise ValueError("Expected exactly one repair proposal")
-            return Proposal.model_validate_json(tool_calls[0]["function"]["arguments"])
+            return decode_proposal(
+                tool_calls[0]["function"]["arguments"], on_repeated=repeated_proposal
+            )
 
         flow.semantic_reviewer = audit
         flow.repair = repair
@@ -527,26 +628,139 @@ class App:
             {"id": m["id"], "role": m["role"], "text": m["text"]} for m in session.transcript
         ]
         context = {
-            "current_state": {k: v for k, v in before.items() if k not in ("transcript", "trace")},
+            "current_state": conversational_state(before),
             "conversation": visible,
         }
         messages = [
             {"role": "system", "content": PROMPT},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+            {
+                "role": "user",
+                "content": json.dumps(
+                    shared_context(context), ensure_ascii=False, separators=(",", ":")
+                ),
+            },
         ]
         applied = False
         session.model_calls_this_turn = 0
         session.geographic_model_guard = geographic_model_guard
         try:
-            message, usage = generate(messages, proposal=True, timeout=MAX_CALL_SECONDS)
-            calls = message.get("tool_calls") or []
-            if (
-                len(calls) != 1
-                or calls[0].get("function", {}).get("name") != "propose_order_changes"
-            ):
-                raise ValueError("Expected one proposal tool call; no state changes assumed.")
-            toolcall = calls[0]
-            proposal = Proposal.model_validate_json(toolcall["function"]["arguments"])
+            planning_corrections = 0
+            for planning_step in range(3):
+                allow_lookup = (
+                    self.routing_runtime is not None
+                    and planning_step < 2
+                    and not planning_corrections
+                )
+                message, usage = generate(messages, proposal=True, lookup=allow_lookup)
+                calls = message.get("tool_calls") or []
+                if len(calls) != 1:
+                    raise ValueError("Expected one tool action at a time; no state change assumed")
+                toolcall = calls[0]
+                function = toolcall.get("function", {})
+                if function.get("name") == "propose_order_changes":
+                    failure = None
+                    try:
+                        proposal = decode_proposal(
+                            function["arguments"], on_repeated=repeated_proposal
+                        )
+                        preview = session.preview(proposal)
+                        if preview["rejected"]:
+                            failure = preview["rejected"]
+                    except (ValueError, ValidationError, KeyError, TypeError) as error:
+                        if planning_corrections or planning_step >= 2:
+                            raise
+                        failure = (
+                            [
+                                {"field": ".".join(map(str, e["loc"])), "reason": e["type"]}
+                                for e in error.errors()
+                            ]
+                            if isinstance(error, ValidationError)
+                            else [{"reason": str(error).split("\n")[0][:350]}]
+                        )
+                    if failure and not planning_corrections and planning_step < 2:
+                        planning_corrections += 1
+                        session.model_normalizations.append(
+                            {"kind": "local_proposal_validation_feedback", "count": 1}
+                        )
+                        messages.append(
+                            {
+                                "role": "assistant",
+                                "content": message.get("content"),
+                                "tool_calls": calls,
+                            }
+                        )
+                        messages.append(
+                            {
+                                "role": "tool",
+                                "tool_call_id": toolcall["id"],
+                                "content": json.dumps(
+                                    {
+                                        "validation_error": failure,
+                                        "changes_applied": False,
+                                        "instruction": "No changes have been saved. One local correction remains within the same turn budget. Read the original sources and fix the proposal. Preserve exact numeric tokens, including trailing zeros; do not invent evidence or waive guards. Missing/code-invalid fields do not need duplicate issue entries with empty evidence.",
+                                    },
+                                    ensure_ascii=False,
+                                    separators=(",", ":"),
+                                ),
+                            }
+                        )
+                        continue
+                    break
+                if function.get("name") != "lookup_address" or not allow_lookup:
+                    raise ValueError("Unavailable or out-of-budget conversation tool")
+                lookup = AddressLookup.model_validate_json(function["arguments"])
+                limit = getattr(
+                    getattr(self.routing_runtime, "geography_settings", None), "limits", None
+                )
+                request = lookup.request(
+                    session, result_limit=min(getattr(limit, "findings", 5), 5)
+                )
+                sources, diagnostics = {}, []
+                report = asyncio.run(
+                    self.routing_runtime.lookup_evidence(
+                        request, diagnostics=diagnostics.append, attribution=sources.update
+                    )
+                )
+                if turn != flow.turn or not report.matches_request(request):
+                    raise ValueError("Geographic evidence does not match the current tool request")
+                presentation = "places-" + message_id + "-" + str(planning_step + 1)
+                if report.findings:
+                    session.present_places(report.findings, presentation_reference=presentation)
+                    text_parts = ["Google Maps place information:"]
+                    for place in report.findings:
+                        text_parts += [place.label, str(place.map_link or "")]
+                    session.transcript.append(
+                        {"id": presentation, "role": "agent", "text": "\n".join(text_parts)}
+                    )
+                entry = {
+                    "request": request.model_dump(mode="json"),
+                    "result": report.model_dump(mode="json"),
+                    "presentation_reference": presentation if report.findings else None,
+                    "diagnostics": diagnostics[-1] if diagnostics else None,
+                    "sources": sources.get("sources", []),
+                    "usage": usage,
+                }
+                session.address_lookups = [*getattr(session, "address_lookups", []), entry]
+                messages.append(
+                    {"role": "assistant", "content": message.get("content"), "tool_calls": calls}
+                )
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": toolcall["id"],
+                        "content": json.dumps(
+                            {
+                                "result": entry["result"],
+                                "presentation_reference": entry["presentation_reference"],
+                                "instruction": "Evidence was displayed as candidate information. It is not an accepted merchant destination. A selection must refer to a presentation visible BEFORE the current merchant message.",
+                            },
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                        ),
+                    }
+                )
+            else:
+                raise ValueError("Conversation planning limit reached before an order proposal")
             result = asyncio.run(flow.apply(proposal, turn=turn))
             applied = True
             review = flow.review()
@@ -562,24 +776,35 @@ class App:
                         }
                     )
             session.trace[-1]["proposal_usage"] = usage
-            messages.append(
-                {"role": "assistant", "content": message.get("content"), "tool_calls": calls}
-            )
-            messages.append(
+            # The reply needs the full visible conversation and actual settled result,
+            # not duplicate planning exchanges and derived company-check request payloads.
+            # No merchant/source message is removed; the same byte ceiling still applies.
+            reply_result = {k: v for k, v in result.items() if k not in ("state", "repair")} | {
+                "state": conversational_state(result["state"])
+            }
+            messages = [
+                {"role": "system", "content": PROMPT},
+                {
+                    "role": "user",
+                    "content": json.dumps(
+                        {"conversation": session.transcript},
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                    ),
+                },
+                {"role": "assistant", "content": message.get("content"), "tool_calls": calls},
                 {
                     "role": "tool",
                     "tool_call_id": toolcall["id"],
-                    "content": json.dumps(result, ensure_ascii=False),
-                }
-            )
-            reply = collection_reply(result["state"], result, language=proposal.response_language)
-            if reply is None:
-                message, reply_usage = generate(messages, proposal=False)
-                reply = message.get("content")
-                if message.get("tool_calls"):
-                    reply = None
-            else:
-                reply_usage = {"source": "code_owned_collection_reply", "model_call": False}
+                    "content": json.dumps(
+                        shared_context(reply_result), ensure_ascii=False, separators=(",", ":")
+                    ),
+                },
+            ]
+            message, reply_usage = generate(messages, proposal=False)
+            reply = message.get("content")
+            if message.get("tool_calls"):
+                reply = None
             if not isinstance(reply, str) or not reply.strip():
                 raise ValueError(
                     "No usable natural reply returned; see the applied state and tool log."
@@ -592,7 +817,27 @@ class App:
         except (ValueError, ValidationError, KeyError, TypeError) as error:
             if not applied:
                 flow.fail_turn()
-            safe = str(error).split("\n")[0][:400]
+            if isinstance(error, ValidationError):
+                known = set(Proposal.model_fields) | {
+                    "message_id",
+                    "excerpt",
+                    "field",
+                    "value",
+                    "kind",
+                    "evidence",
+                }
+                codes = [
+                    ".".join(
+                        str(part) if isinstance(part, int) or part in known else "unknown_field"
+                        for part in item["loc"]
+                    )
+                    + ":"
+                    + item["type"]
+                    for item in error.errors()
+                ]
+                safe = "Invalid model action: " + ", ".join(codes)[:350]
+            else:
+                safe = str(error).split("\n")[0][:400]
             session.last_error = safe
             session.transcript.append({"id": "error-" + message_id, "role": "system", "text": safe})
         finally:
@@ -642,7 +887,7 @@ class Handler(BaseHTTPRequestHandler):
         body = (
             payload.encode()
             if isinstance(payload, str)
-            else json.dumps(payload, ensure_ascii=False).encode()
+            else json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
         )
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -724,6 +969,7 @@ class Handler(BaseHTTPRequestHandler):
                     "simulated_company": True,
                     "geography": self.app.view(session)["geography"],
                     "address_assessment_run": self.app.view(session)["address_assessment_run"],
+                    "address_lookups": self.app.view(session)["address_lookups"],
                     "customer_data": "invented_only",
                     "origin": "owner_interactive_session",
                 }
@@ -734,7 +980,7 @@ class Handler(BaseHTTPRequestHandler):
                 result["review_prompt"] = REVIEW_PROMPT
                 result["semantic_model_calls"] = getattr(session, "semantic_calls", [])
                 result["prompt"] = PROMPT
-                result["prompt_version"] = "single-order-intake-v2-semantic"
+                result["prompt_version"] = "single-order-intake-v3-contextual"
                 result["review_prompt_version"] = "semantic-review-v1"
                 return self.send(200, result)
             if self.path == "/api/check":
