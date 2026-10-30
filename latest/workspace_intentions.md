@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Clue extraction discussion — implementation paused, 2026-10-30
+
+After reservation `dbe71b3`, the owner asks for an explanation of how geographic
+clues will be extracted before implementation. No product edits, tests or paid calls
+have occurred under this reservation. Discuss a proposed source-bound model
+extraction, deterministic source-span validation and bounded company searches;
+recognize that valid spans do not prove semantic meaning or completeness. Keep
+unsettled details as proposals and preserve accepted geographic policies. Resume
+implementation only after addressing the owner's request. Application remains
+`ac21e482b560a5e0ba4cd6916867125ba9dd2baa`.
+
 ## Stronger geographic search — reserved, 2026-10-30
 
 The owner directs us to continue the agreed resolver improvements. Bases: workspace
