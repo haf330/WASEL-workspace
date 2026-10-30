@@ -26,7 +26,7 @@
 <section class="section"><h2>Automatic checking and review</h2><p class="small">Checks run automatically when intake is ready, followed by the full summary and natural chat approval. Company checks are simulated. Geographic processing is shown below. Rechecking can make a paid geographic request when live geography is enabled.</p><div class="checks"><select id="scenario" aria-label="Supplied company check result"><option value="normal">Simulated company: no errors</option><option value="blocking">Simulated company: blocking error</option></select><button id="check" disabled>Recheck order</button></div><div id="check-result" class="small">No checks run.</div></section>
 <section id="submission-panel" class="section" hidden><h2>Synthetic company outcome</h2><p id="submission-status" class="small" aria-live="polite"></p><pre id="submission-text" dir="auto"></pre><button id="view-state" type="button">Show current state</button><details><summary>Submission evidence</summary><pre id="submission-evidence"></pre></details></section><section class="section"><h2>Order review</h2><p id="review-status" class="small">Collecting details.</p><pre id="review-summary">The full summary appears after successful checks.</pre></section>
 <section class="section"><h2>Geographic evidence requested by the model</h2><pre id="assessment-result">No current address assessment.</pre><div id="assessment-sources" class="small"></div></section>
-<section class="section"><h2>Geographic result</h2><p id="geo-mode" class="small">Loading geographic configuration…</p><pre id="geo-result">No current geographic result.</pre><div id="geo-sources" class="small"></div></section>
+<section class="section"><h2>Geographic result</h2><p id="geo-mode" class="small">Loading geographic configuration…</p><pre id="geo-result">No current geographic result.</pre><div id="geo-sources" class="small"></div><details><summary>Background resolver trace</summary><p class="small">Model actions, company candidates and Google lookup outcomes for this run. Google summaries appear here during this session with their sources; exports retain lookup metadata and references, not summary text. This is not private model reasoning.</p><div id="geo-trace" class="small">No trace available yet.</div></details></section>
 <section class="section"><h2>Inspect the turn</h2><p class="small">Structured tool requests and actual code results. This is not private model reasoning.</p><details><summary id="trace-count">Tool activity · 0 turns</summary><pre id="trace">No proposals yet.</pre></details><details><summary>Complete draft and checking request</summary><pre id="canonical">Not ready yet.</pre></details><details><summary>Internal semantic audit (test inspection)</summary><pre id="semantic"></pre></details><details><summary>Agent instructions</summary><pre id="prompt" class="prompt">Loading…</pre></details></section>
 <section class="section"><h2>Your review notes</h2><label for="notes" class="small">What should have happened? Include these notes in an export.</label><textarea id="notes" class="notes" placeholder="Write an observation or expected behavior…"></textarea><p class="small">Notes are not sent to the model. Exports are observations, not verified reference answers.</p></section>
 <section class="section"><h2>Intake testing budget</h2><div id="budget" class="budget">Loading…</div><details><summary>Model and execution limits</summary><p class="small" id="model"></p><p class="small">At most six model HTTP starts per merchant turn, including geographic attempts. Intake/review/reply limits: 35 seconds and 2,400 output tokens per call. Geography has its own configured deadline, tokens and ledger. One repair/re-review and one shared technical-failure backup; no automatic intake or reply retry. Context is bounded; it is not silently truncated. Invalid proposals are shown as errors.</p><p class="small">Reservation is conservative bookkeeping, not the provider invoice. Known reported costs release unused reservation; failed or unknown requests retain their full reservation. Starting a new conversation does not reset spending.</p></details></section>
@@ -84,6 +84,7 @@ function renderGeography(){
   const result=live&&!geo.result_current?null:state.review?.checks?.geo_resolution;
   $('geo-result').textContent=result?JSON.stringify({result,run:geo.diagnostics},null,2):'No current geographic result.';
   const sources=$('geo-sources');sources.replaceChildren();
+  renderGeoTrace(geo.trace);
   if(!result)return;
   for(const source of geo.sources||[]){
     const line=document.createElement('p');
@@ -95,6 +96,28 @@ function renderGeography(){
       const link=document.createElement('a');link.href=url.href;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';line.append(link);
     }
     if(line.childNodes.length)sources.append(line);
+  }
+}
+function renderGeoTrace(trace){
+  const container=$('geo-trace');container.replaceChildren();
+  if(!trace){container.textContent='No trace available for this run. Earlier sessions cannot be reconstructed.';return;}
+  if(!trace.events?.length){container.textContent='Background processing started; no trace events recorded yet.';return;}
+  for(const [index,event] of trace.events.entries()){
+    const item=document.createElement('details');
+    const title=document.createElement('summary');title.textContent=(index+1)+'. '+event.kind.replaceAll('_',' ');item.append(title);
+    const metadata={...event};delete metadata.findings;delete metadata.sources;
+    if(event.findings)metadata.finding_count=event.findings.length;
+    const details=document.createElement('pre');details.dir='auto';details.textContent=JSON.stringify(metadata,null,2);item.append(details);
+    for(const finding of event.findings||[]){
+      const source=(event.sources||[]).find(s=>s.reference===finding.reference);
+      const text=document.createElement('p');text.dir='auto';text.textContent=source?finding.label:'Source attribution unavailable; finding text is not shown.';item.append(text);
+      if(source){const line=document.createElement('p');for(const [label,value] of [['Google Maps',source.url],[source.attribution?.title,source.attribution?.url]]){
+        if(!label||!value)continue;let url;try{url=new URL(value)}catch{continue}
+        if(url.protocol!=='https:')continue;if(line.childNodes.length)line.append(document.createTextNode(' · '));
+        const link=document.createElement('a');link.href=url.href;link.textContent=label;link.target='_blank';link.rel='noopener noreferrer';line.append(link);
+      }if(line.childNodes.length)item.append(line);}
+    }
+    container.append(item);
   }
 }
 async function newConversation(){if(state?.transcript.length&&!confirm('Start a new conversation? Export first if you want to keep this one. The current conversation will be cleared.'))return;busy(true);try{state=await api('/api/new',{session_id:state?.session_id});$('messages').innerHTML='<div class="empty"><h2>A fresh conversation.</h2><p>Type as the merchant. No details carry over from the previous conversation.</p></div>';$('notes').value='';lastCheck=null;$('check-result').textContent='No checks run.';render();$('input').value='';}catch(e){error(e.message)}finally{busy(false);$('input').focus()}}

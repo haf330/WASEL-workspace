@@ -32,6 +32,20 @@ from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySetti
 
 from workflow import conversation, synthetic_submission
 
+
+def sanitize_geographic_export(result):
+    """Keep safe trace metadata, without archiving provider finding content."""
+    for geography in (result["snapshot"].get("geography"), result.get("geography")):
+        trace = geography.get("trace") if geography else None
+        if trace:
+            for event in trace.get("events", []):
+                if event.get("kind") == "evidence_result":
+                    findings = event.pop("findings", [])
+                    event["finding_count"] = len(findings)
+                    event["finding_references"] = [finding.get("reference") for finding in findings]
+                    event.pop("sources", None)
+
+
 HERE = Path(__file__).resolve().parent
 MODEL = "openai/gpt-6-luna"
 PROVIDER = "azure"
@@ -553,6 +567,11 @@ class App:
                 == self.routing_runtime.view().get("reference_version")
                 and review.checks.matches_request(review.request)
             )
+        background_trace = (
+            self.background.geographic_trace_for(session.id)
+            if self.background and hasattr(self.background, "geographic_trace_for")
+            else None
+        )
         return state | {
             "budget": self.endpoint.budget.view(),
             "model": self.endpoint.model,
@@ -584,13 +603,16 @@ class App:
                 self.routing_runtime.view()
                 | {
                     "result_current": current_geography,
+                    "trace": background_trace,
                     "sources": (
-                        getattr(session, "geographic_attribution", {}).get("sources", [])
+                        (background_trace or {}).get("sources", [])
+                        or getattr(session, "geographic_attribution", {}).get("sources", [])
                         if current_geography
                         else []
                     ),
                     "diagnostics": (
-                        getattr(session, "geographic_diagnostics", None)
+                        (background_trace or {}).get("diagnostics")
+                        or getattr(session, "geographic_diagnostics", None)
                         if current_geography
                         else None
                     ),
@@ -1268,6 +1290,7 @@ class Handler(BaseHTTPRequestHandler):
                     "customer_data": "invented_only",
                     "origin": "owner_interactive_session",
                 }
+                sanitize_geographic_export(result)
                 result["budget"] = self.app.endpoint.budget.view()
                 result["model"] = self.app.endpoint.model
                 result["provider"] = self.app.endpoint.provider

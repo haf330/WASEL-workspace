@@ -211,3 +211,82 @@ def test_background_claim_without_result_keeps_attempt_uncertain(tmp_path):
     assert state["review"]["company_creation_attempted"] is None
     assert state["submission"]["status"] == "unfinished"
     assert state["submission"]["report_send_status"] == "unconfirmed"
+
+
+def test_background_trace_is_order_bound_and_export_omits_provider_text(tmp_path):
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geo import GeoResolution
+    from wasel_core.domain.geographic_resolution import CompanyGeoSnapshot
+    from wasel_core.domain.records import utc_now
+
+    from server import sanitize_geographic_export
+
+    snapshot = CompanyGeoSnapshot(
+        source_references=("synthetic:mapping",),
+        scope_description="Synthetic trace",
+        coverage_complete=False,
+        mapping_version="test-v1",
+    )
+
+    class TracedRuntime:
+        reference = SimpleNamespace(snapshot_for=lambda order: snapshot)
+
+        def view(self):
+            return {"mode": "live_geography_simulated_company", "reference_version": "test-v1"}
+
+        async def resolve_with_context(self, request, *, trace, diagnostics, attribution):
+            trace({"kind": "started", "company_geography": {"areas": []}})
+            trace(
+                {
+                    "kind": "evidence_result",
+                    "status": "completed",
+                    "reason": None,
+                    "findings": [{"reference": "google:fixture", "label": "Provider summary"}],
+                    "sources": [{"reference": "google:fixture", "url": "https://maps.google.com/"}],
+                }
+            )
+            diagnostics({"model_attempts": 2})
+            attribution(
+                {"sources": [{"reference": "google:fixture", "url": "https://maps.google.com/"}]}
+            )
+            return GeoResolution(
+                draft_id=request.order.draft_id,
+                input_fingerprint=GeoResolution.fingerprint_for(
+                    request.order, country_code=request.country_context
+                ),
+                evaluated_at=utc_now(),
+                status="unresolved",
+                reasons=("missing_mapping",),
+                mapping_version="test-v1",
+            ), snapshot
+
+    runtime = TracedRuntime()
+    synthetic = synthetic_submission(tmp_path / "data")
+    jobs = background_orders(tmp_path / "data", synthetic, runtime)
+    endpoint = MerchantEndpoint(Budget(tmp_path / "usage.sqlite3"), ["pass"] * 8)
+    app = App(endpoint, runtime, synthetic=synthetic, intake_only=True, background=jobs)
+    session = app.new_session()
+    endpoint.session = session
+    app.turn(session, MESSAGE)
+    app.turn(session, "That is all")
+    app.turn(session, "Confirm")
+    asyncio.run(jobs.run_pending())
+    state = app.view(session)
+    trace = state["geography"]["trace"]
+    assert trace["events"][1]["findings"][0]["label"] == "Provider summary"
+    assert state["geography"]["diagnostics"]["model_attempts"] == 2
+    assert jobs.geographic_trace_for("some-other-order") is None
+    import copy
+
+    result = {"snapshot": copy.deepcopy(state), "geography": copy.deepcopy(state["geography"])}
+    sanitize_geographic_export(result)
+    for geography in (result["snapshot"]["geography"], result["geography"]):
+        event = geography["trace"]["events"][1]
+        assert event["finding_count"] == 1
+        assert event["finding_references"] == ["google:fixture"]
+        assert "findings" not in event and "sources" not in event
+    assert (
+        jobs.geographic_trace_for(session.id)["events"][1]["findings"][0]["label"]
+        == "Provider summary"
+    )

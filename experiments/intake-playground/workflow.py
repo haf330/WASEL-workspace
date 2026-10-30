@@ -1,5 +1,8 @@
 """Local conversation wiring: configured geography and simulated company/messaging."""
 
+import copy
+import threading
+from collections import OrderedDict
 from uuid import UUID
 
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
@@ -162,10 +165,41 @@ def conversation(session):
 def background_orders(directory, synthetic, runtime):
     from wasel_runtime.confirmed_orders import ConfirmedOrders
 
+    traces = OrderedDict()
+    trace_lock = threading.Lock()
+
+    def trace_for(order_id):
+        with trace_lock:
+            return copy.deepcopy(traces.get(str(order_id)))
+
     class Geography:
         async def resolve_with_context(self, request):
             if runtime and hasattr(runtime, "resolve_with_context"):
-                return await runtime.resolve_with_context(request)
+                order_id = str(request.order.draft_id)
+                with trace_lock:
+                    traces[order_id] = {"events": [], "diagnostics": None, "sources": []}
+                    traces.move_to_end(order_id)
+                    while len(traces) > 128:
+                        traces.popitem(last=False)
+
+                def add_event(event):
+                    with trace_lock:
+                        if order_id in traces and len(traces[order_id]["events"]) < 100:
+                            traces[order_id]["events"].append(copy.deepcopy(event))
+
+                def diagnostics(value):
+                    with trace_lock:
+                        if order_id in traces:
+                            traces[order_id]["diagnostics"] = copy.deepcopy(value)
+
+                def attribution(value):
+                    with trace_lock:
+                        if order_id in traces:
+                            traces[order_id]["sources"] = copy.deepcopy(value.get("sources", []))
+
+                return await runtime.resolve_with_context(
+                    request, trace=add_event, diagnostics=diagnostics, attribution=attribution
+                )
             return await self.resolve_geography(request), request.company_geography
 
         async def resolve_geography(self, request):
@@ -184,10 +218,12 @@ def background_orders(directory, synthetic, runtime):
     path = directory / "confirmed-jobs.sqlite3"
     ConfirmedOrders.initialize(path)
     reviewer = OrderReviewer(SQLiteOrderReviews(synthetic[0]), RecordingMessagingAdapter())
-    return ConfirmedOrders(
+    jobs = ConfirmedOrders(
         path,
         reviewer,
         OrderChecker(Geography(), SuppliedCompany()),
         OrderSubmitter(SQLiteSubmissions(synthetic[0]), PreparedSimulatorCreation(synthetic[1])),
         geography_context=runtime.reference.snapshot_for if runtime else None,
     )
+    jobs.geographic_trace_for = trace_for
+    return jobs

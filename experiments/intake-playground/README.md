@@ -436,3 +436,14 @@ Cohere failed three bounded audit attempts and was replaced by owner-selected
 GPT-6 Luna/Azure, which passed all three reviewer controls. Failed unknown-cost
 calls retain their full reservations. T001 and broader language acceptance remain
 open; do not use real merchant/customer data.
+
+## Background resolver trace — synthetic mode
+
+With the intake-only background profile, open **Geographic result → Background
+resolver trace** after confirming an invented order. The trace is tied to that order
+and shows the model's actual actions, candidates, lookup outcomes and final result.
+Validated Google summaries appear with their Google Maps source links in the active
+session; the explicit export retains lookup metadata and source references but not
+the finding summaries. Empty responses show their shape and failure reason. Traces
+live only in server memory and are unavailable after restart or for older sessions.
+They do not reveal private model reasoning or verify company mappings.

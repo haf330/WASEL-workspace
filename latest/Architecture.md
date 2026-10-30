@@ -1,5 +1,29 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Background geographic run tracing — 2026-10-30
+
+The local synthetic playground now associates in-memory resolver traces with each
+confirmed order. The inspector shows company candidates, parsed model actions,
+validation failures, Google response shape and lookup status/reason, validated
+Google summaries with source links, re-search candidates, final result and safe
+diagnostics. This is observable execution, not private model reasoning. Traces
+are bounded to 100 events and 128 orders per process and are unavailable after
+restart or for earlier runs. Explicit exports include metadata and source references
+but exclude Google finding summaries; routine diagnostics remain content-free.
+No raw provider payload, credentials or customer-data retention is added.
+
+Controlled application and host tests cover trace events, failure, isolation,
+nonblocking trace-sink failure and export filtering. A live synthetic playground
+order exercised real model/Google calls: Google returned an empty grounding response,
+the trace displayed `ambiguous_or_invalid_grounding`, and the unresolved result
+reached the simulated company. A separate probe scripted the first lookup, then used
+live Google and model calls; it also showed the failure in the trace. These tests
+prove inspection of those outcomes, not successful Google search or routing accuracy.
+The owner permits continued testing spend; the configured US$10 reservation ceiling
+is unchanged for this increment. Real company/channel, T001/T006, the stronger
+resolver strategy and complete geographic acceptance remain open.
+
+
 ## Google-assisted company search — 2026-10-30
 
 The confirmed-order background composition can now re-search the local company

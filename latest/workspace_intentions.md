@@ -1,6 +1,30 @@
 # Workspace intentions
 
-## Geographic run tracing — reserved, 2026-10-30
+## Geographic run tracing — verified, 2026-10-30
+
+Reservation `7939f79` preceded implementation. Application `ac21e482b560a5e0ba4cd6916867125ba9dd2baa` adds an
+optional nonblocking resolver trace callback and safe Google response-shape events.
+The synthetic background playground binds bounded in-memory traces to each order;
+its inspector displays parsed actions, company candidates, lookup status/reason,
+validated Google summaries and source links, final result and diagnostics. Explicit
+exports keep metadata/references but omit finding summaries; traces are unavailable
+after restart or for earlier runs. No hidden model reasoning, raw provider payload,
+production integration or routing-policy change is claimed.
+
+Verification: 1,553 application tests, 65 host tests, 54 offline fixture checks,
+Ruff/format, dashboard source/export 32/64 and JavaScript checks pass. Fresh preview
+http://127.0.0.1:8784/ preserves old processes. A real invented-address run exercised
+native model choice and Google; the inspector showed an empty grounding shape,
+`ambiguous_or_invalid_grounding`, and an unresolved result sent to the simulator.
+A separate scripted-first-action/live-remainder probe also traced that failure.
+Successful live Google summary display was not established; controlled tests cover
+its event structure, isolation, failed sink and export filtering. No broad geographic
+accuracy, company mapping authority or real company/channel is claimed. Geographic
+reservation after live run: $8.99346073 of $10 (not invoice). Owner permits continued
+spending; existing numeric ceiling was not changed in this increment. Preserve the
+workbook and prior sessions. See [geographic search investigation](geographic_search_investigation.md).
+
+## Geographic run tracing — reservation closed, 2026-10-30
 
 Owner requests per-run visibility into Google responses and resolver decisions,
 including background processing, and authorizes working freely on testing costs
