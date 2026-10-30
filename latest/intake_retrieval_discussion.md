@@ -1,5 +1,33 @@
 # Intake repair and resolver retrieval discussion — 2026-10-30
 
+## Owner-accepted geographic search direction — 2026-10-30
+
+Owner accepts the proposed sequence and explicitly answers yes: seek Google
+geographic evidence if the initial match is implausible, ambiguous, incomplete,
+or plausible but leaves a more-specific address clue unexplained. Search the
+company reference again using supported new place clues. Preserve actual company
+assignments and return unresolved/partial rather than guess. This is accepted
+product direction, not implemented behavior, a settled detailed tool contract,
+or evidence of company mapping authority. Existing company/reference and provider
+limits remain; exact stop/retry criteria, cost, privacy and quality checks require
+further design. No vector-search decision has been accepted by the owner.
+
+Recommendation: first evaluate local exact/alias and approximate name search, plus
+bounded Google-evidence-assisted re-search; compare missing and extra candidates.
+Consider vector embeddings only if measured multilingual/transliteration retrieval
+improves without unacceptable false matches. An embedding score is candidate
+ranking, never evidence that a route or geographic location is correct. A vector
+database is not needed merely because the reference has 2,525 local test areas.
+
+Export 06483c1f reveals a separate remaining intake defect. The model proposed the
+correct numeric 20 but cited the full order message, which also contains weight and
+phone digits. The price grounding parser rejected the broad excerpt as ambiguous.
+After “yes”, the model reused the same broad excerpt and WASEL repeated the same
+question. No order summary, resolver or submission followed. The earlier 20$-in-
+proposal repair did not solve source-span selection or follow-up interpretation.
+Do not weaken conflicting-price/currency or exact-source safeguards. This finding is
+unfixed and needs a scoped investigation and realistic, privacy-preserving validation.
+
 ## Export 57dd4ab0
 
 The first turn stopped with `intent_evidence requires exact merchant quotes`.

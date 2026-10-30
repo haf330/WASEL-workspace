@@ -10,6 +10,10 @@ Discussion/documentation only; no new product code, paid calls, dataset publicat
 or assumptions about company capabilities. Bases workspace `88e8a02`, application
 `12a64a1`. Preserve workbook, local data and active sessions.
 
+Result: recorded the accepted evidence-assisted re-search direction, recommendation
+to evaluate simple retrieval before vectors, and the unfixed full-message price
+evidence failure. No product implementation or provider call.
+
 ## Intake confirmation/price repair verified; retrieval discussion open — 2026-10-30
 
 Reservation `196c03c` closes for the bounded intake repair and read-only retrieval

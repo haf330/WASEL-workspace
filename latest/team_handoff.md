@@ -1,5 +1,19 @@
 # Team handoff
 
+## Resolver evidence-assisted re-search direction — 2026-10-30
+
+Owner accepts seeking Google evidence when a plausible initial company-area match
+leaves a more-specific address clue unexplained, then re-searching the company
+reference. This is accepted direction, not implemented execution; vector search is
+an unaccepted option, with local name/alias search recommended first. The new
+synthetic export shows a separate unfixed price issue: broad full-message evidence
+is rejected and “yes” repeats the same price question. See
+[decision and observed failure](intake_retrieval_discussion.md). Existing company
+and model limits and external-authority gaps remain.
+
+Intention `5110fa2`; application remains `12a64a1`. Discussion only; no product
+change or paid call. Workbook and active sessions preserved.
+
 ## Intake confirmation/price repair verified; retrieval discussion open — 2026-10-30
 
 Reservation `196c03c` closes for the bounded intake repair and read-only retrieval
