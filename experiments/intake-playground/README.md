@@ -1,5 +1,24 @@
 # Local single-order conversation host
 
+## Confirmed-order background preview — 2026-10-30
+
+From the workspace root, use a new port and an explicit ignored synthetic directory:
+
+```bash
+uv run --project WASEL python experiments/intake-playground/server.py --live --intake-only --synthetic-submission --background-directory scratch/intake-playground/background-orders --routing-settings WASEL/examples/routing-intake.toml --port 8780
+```
+
+Confirmation returns a WASEL-save acknowledgment without geographic work. A worker
+processes saved jobs and records the later synthetic company outcome. The browser checks saved-job status for up to three minutes and displays the
+available later outcome; manual Show current state remains available. Restart with the same directory to resume
+pending jobs; older previews/sessions are not changed. Incomplete conversations
+remain transient. Company and messaging are simulated. The worker blocks unexpected
+failures for investigation; uncertain notifications and company creation never
+silently resend. Detailed limits: `WASEL/docs/confirmed-background-orders.md`.
+The live fixture probe is explicit paid execution using original ledgers:
+`python experiments/intake-playground/live_background_probe.py --live --routing`.
+It reports assertions/fields without exporting raw conversations. No new allowance.
+
 ## Current synthetic submission mode — 2026-10-30
 
 Review-only is still the default. To connect merchant confirmation to the local

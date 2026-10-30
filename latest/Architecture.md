@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Confirmed intake before background processing — 2026-10-30
+
+The explicit intake-only synthetic composition now saves confirmed orders before
+internal geography and combined order/result creation. It acknowledges WASEL saving
+and records a later company-outcome notification. Address presence/text checks remain;
+there are no geographic questions or calls before confirmation. Existing approved
+retry/fallback bounds, durable creation claims and partial results remain. The new
+job store is separate from application schema v5. Unexpected failures block for
+investigation; notification recovery, amendments and real adapters remain incomplete.
+[Implementation, focused live evidence and later work](confirmed_background_increment.md).
+Earlier pre-summary geography descriptions below are historical/legacy composition;
+this does not establish real Talabetak/WhatsApp operation or broad model acceptance.
+
 ## Revised target: confirmed intake before internal geography — 2026-10-30
 
 The owner now directs intake to collect and deterministically validate required

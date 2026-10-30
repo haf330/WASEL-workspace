@@ -2,7 +2,6 @@
 
 from uuid import UUID
 
-from core import ROOT, simulated_account
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.checking import OrderChecker, OrderReviewer
 from wasel_core.domain.geo import GeoResolution
@@ -21,9 +20,11 @@ from wasel_runtime.simulator.fixtures import AccountCatalog, load_catalogs
 from wasel_runtime.simulator.state import SimulatorState
 from wasel_runtime.simulator.submission import PreparedSimulatorCreation
 
+from core import ROOT, simulated_account
 
-def synthetic_submission(directory, *, scenario=None):
-    """Fresh process-owned synthetic databases; no network client or restart replay."""
+
+def synthetic_submission(directory, *, scenario=None, resume=False):
+    """Fresh synthetic databases, or explicit reopening for the background profile."""
     settings = load_settings(ROOT / "WASEL/examples/simulator.toml")
     settings = settings.model_copy(
         update={
@@ -31,8 +32,10 @@ def synthetic_submission(directory, *, scenario=None):
             "simulator_database": directory / "company.sqlite3",
         }
     )
-    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
-    SimulatorState.initialize(settings.simulator_database)
+    if not resume or not settings.application_database.exists():
+        SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+    if not resume or not settings.simulator_database.exists():
+        SimulatorState.initialize(settings.simulator_database)
     account = simulated_account()
     # Bind the existing invented playground identity to the existing simulator.
     catalogs = (
@@ -140,12 +143,46 @@ def conversation(session):
             OrderChecker(
                 LiveGeography(session, session.routing_runtime)
                 if getattr(session, "routing_runtime", None) is not None
+                and not session.defer_geography
                 else SuppliedGeography(session),
                 session.company,
+                defer_geography=session.defer_geography,
             ),
             OrderReviewer(store, RecordingMessagingAdapter()),
             MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
             UUID(session.id),
             submitter=submitter,
+            confirmed_handler=session.background.enqueue
+            if getattr(session, "background", None)
+            else None,
         )
     return session.flow
+
+
+def background_orders(directory, synthetic, runtime):
+    from wasel_runtime.confirmed_orders import ConfirmedOrders
+
+    class Geography:
+        async def resolve_geography(self, request):
+            if runtime:
+                return await runtime.resolve(request)
+            return GeoResolution(
+                draft_id=request.order.draft_id,
+                input_fingerprint=GeoResolution.fingerprint_for(
+                    request.order, country_code=request.country_context
+                ),
+                evaluated_at=utc_now(),
+                status="unresolved",
+                reasons=("missing_mapping",),
+            )
+
+    path = directory / "confirmed-jobs.sqlite3"
+    ConfirmedOrders.initialize(path)
+    reviewer = OrderReviewer(SQLiteOrderReviews(synthetic[0]), RecordingMessagingAdapter())
+    return ConfirmedOrders(
+        path,
+        reviewer,
+        OrderChecker(Geography(), SuppliedCompany()),
+        OrderSubmitter(SQLiteSubmissions(synthetic[0]), PreparedSimulatorCreation(synthetic[1])),
+        geography_context=runtime.reference.snapshot_for if runtime else None,
+    )

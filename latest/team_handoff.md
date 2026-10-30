@@ -1,5 +1,37 @@
 # Team handoff
 
+## Confirmed background increment verified — 2026-10-30
+
+Reservation `1c9777a` closes for the bounded local/synthetic increment. Application
+main `71a2f029250e9d0ab98b4792b6280e91c0b6d139` implements deferred intake/checking,
+collection prompt, revision-protected geographic attachment, evaluation_incomplete
+reason and durable synthetic jobs using existing submission claims. Workspace main
+contains host composition, paid probe, regressions and paired evidence. Same intake
+owner; sequential main, no branch/delegation/deployment. Original workbook preserved.
+
+Verified: 1,497 application tests, eleven README Python examples, application Ruff,
+55 host tests, 54 fixture assertions and changed-host-file Ruff/format pass. Offline
+sdist/wheel build includes new runtime and prompt. Dashboard source/export embedding,
+JavaScript syntax and 32/64 totals pass. Broader host-directory lint exposes existing
+import-order errors in untouched historical probes/tests; no unrelated fixes included.
+Initial full-suite failures were sandbox loopback restrictions; permitted rerun passed.
+
+Focused real Luna collection/summary/confirmation accepts the supplied broad
+Tripoli/جبل محسن address with invented host identity/phone and no pre-confirmation
+geographic calls/questions. The queued job then uses real geographic reasoning to
+resolve جبل محسن، طرابلس / TRI-WH1 / TR05 and completes one simulated company creation
+and recording notification. Original intake ledger US$1.121221920 reserved; no new
+allowance/provider. Full transcripts and runtime databases stay ignored. This is one
+live model example, not general acceptance or real company/channel delivery.
+
+Fresh explicit mode preview http://127.0.0.1:8780/ uses ignored persistent background
+files; root/config HTTP 200, no new model call from HTTP inspection, no visual browser
+QA. Old previews/sessions preserved. Unexpected job errors block; automatic blocked-job
+and notification recovery, real adapters, safe creation retry orchestration and
+amendments remain later work. See [complete evidence and later items](confirmed_background_increment.md).
+Both real storage permission and Talabetak payload/mapping/creation guarantees remain
+unverified. Read actual workspace publication SHA from Git; no self-reference invented.
+
 ## Confirmed-order background processing — reserved, 2026-10-30
 
 Owner authorizes implementation after accepting required-field intake, immediate

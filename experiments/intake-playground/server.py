@@ -29,6 +29,7 @@ from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_sch
 from wasel_core.intake.tools import LOOKUP_TOOL, AddressLookup, decode_proposal
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
+
 from workflow import conversation, synthetic_submission
 
 HERE = Path(__file__).resolve().parent
@@ -350,6 +351,20 @@ class Endpoint:
                 else "none"
             ),
         }
+        if getattr(self, "intake_only", False) and proposal:
+            import copy
+
+            tool = copy.deepcopy(TOOL)
+            fields = tool["function"]["parameters"]["properties"]
+            for name in list(fields):
+                if name.startswith("address_") or name.startswith("place_"):
+                    fields.pop(name)
+            tool["function"]["parameters"]["required"] = [
+                name
+                for name in tool["function"]["parameters"].get("required", [])
+                if name in fields
+            ]
+            body["tools"] = [tool]
         token_parameter = self.token_parameters.get((model, provider), "max_tokens")
         if token_parameter != "max_tokens":
             body[token_parameter] = body.pop("max_tokens")
@@ -450,10 +465,15 @@ class Endpoint:
 
 
 class App:
-    def __init__(self, endpoint, routing_runtime=None, *, synthetic=None):
+    def __init__(
+        self, endpoint, routing_runtime=None, *, synthetic=None, intake_only=False, background=None
+    ):
         self.endpoint = endpoint
         self.routing_runtime = routing_runtime
         self.synthetic = synthetic
+        self.intake_only = intake_only
+        self.background = background
+        self.endpoint.intake_only = intake_only
         self.sessions = {}
         self.lock = threading.Lock()
         self.csrf = secrets.token_urlsafe(24)
@@ -461,9 +481,13 @@ class App:
     def new_session(self):
         session = Intake(
             geography_context=(
-                self.routing_runtime.reference.snapshot_for if self.routing_runtime else None
+                self.routing_runtime.reference.snapshot_for
+                if self.routing_runtime and not self.intake_only
+                else None
             )
         )
+        session.defer_geography = self.intake_only
+        session.background = self.background
         session.routing_runtime = self.routing_runtime
         session.synthetic_submission = self.synthetic
         self.sessions[session.id] = session
@@ -472,6 +496,18 @@ class App:
     def view(self, session):
         flow = conversation(session)
         state = flow.snapshot()
+        state["background"] = self.background.jobs() if self.background else None
+        if flow.confirmed_saved:
+            state["transcript"] = [
+                *state["transcript"],
+                {
+                    "id": "wasel-saved",
+                    "role": "agent",
+                    "text": "تم حفظ الطلب. سنبلغك بنتيجة المعالجة."
+                    if getattr(session, "submission_language", "en") == "ar"
+                    else "Your order is saved. We will notify you when processing is complete.",
+                },
+            ]
         state["synthetic_submission"] = self.synthetic is not None
         state["submission"] = self.submission_view(session)
         if state["submission"]:
@@ -498,8 +534,12 @@ class App:
             "model": self.endpoint.model,
             "provider": self.endpoint.provider,
             "live": self.endpoint.enabled and bool(self.endpoint.key),
-            "prompt": PROMPT,
-            "prompt_version": "single-order-intake-v3-contextual",
+            "prompt": (ROOT / "WASEL/src/wasel_core/intake/collection_instructions.md").read_text()
+            if self.intake_only
+            else PROMPT,
+            "prompt_version": "required-fields-intake-v1"
+            if self.intake_only
+            else "single-order-intake-v3-contextual",
             "limits": {
                 "model_calls_per_turn": 6,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
@@ -549,7 +589,22 @@ class App:
 
     def submission_view(self, session):
         flow = conversation(session)
-        if not flow.submission_started:
+        if self.background and flow.confirmed_saved:
+            execution = self.background.submitter.store.load(flow.key)
+            if execution:
+                flow.submission_outcome = SubmissionOutcome(execution=execution)
+            else:
+                job = next((j for j in self.background.jobs() if j["id"] == session.id), None)
+                blocked = job is not None and job["phase"] == "blocked"
+                return {
+                    "status": "blocked" if blocked else "queued",
+                    "text": "Saved in WASEL; background processing needs review."
+                    if blocked
+                    else "Saved in WASEL; background processing is pending.",
+                    "report_send_status": "pending",
+                    "intake_closed": True,
+                }
+        elif not flow.submission_started:
             return None
         outcome = flow.submission_outcome
         if outcome is None and flow.key:
@@ -580,8 +635,13 @@ class App:
         }
 
     def turn(self, session, text):
+        prompt = (
+            (ROOT / "WASEL/src/wasel_core/intake/collection_instructions.md").read_text()
+            if self.intake_only
+            else PROMPT
+        )
         flow = conversation(session)
-        if flow.submission_started:
+        if flow.submission_started or flow.confirmed_saved:
             # The existing gate refuses further intake; viewing evidence never resends.
             flow.begin_turn("closed", text)
         if session.cancelled:
@@ -619,7 +679,7 @@ class App:
             lookup=False,
             force_lookup=False,
         ):
-            nonlocal calls_used
+            nonlocal calls_used, backup_used
             if calls_used >= 6:
                 raise ValueError("Six-call turn limit reached; no extra call made.")
             calls_used += 1
@@ -627,9 +687,24 @@ class App:
             kwargs = {"lookup": True} if lookup else {}
             if force_lookup:
                 kwargs["force_lookup"] = True
-            return self.endpoint.generate(
-                messages, proposal=proposal, audit=audit, backup=backup, timeout=timeout, **kwargs
-            )
+            try:
+                return self.endpoint.generate(
+                    messages,
+                    proposal=proposal,
+                    audit=audit,
+                    backup=backup,
+                    timeout=timeout,
+                    **kwargs,
+                )
+            except TechnicalFailure:
+                if not self.intake_only or backup or backup_used or calls_used >= 6:
+                    raise
+                backup_used = True
+                calls_used += 1
+                session.model_calls_this_turn = calls_used
+                return self.endpoint.generate(
+                    messages, proposal=proposal, audit=audit, backup=True, timeout=timeout, **kwargs
+                )
 
         def geographic_model_guard():
             nonlocal calls_used
@@ -647,7 +722,7 @@ class App:
                 {
                     "role": "user",
                     "content": json.dumps(
-                        shared_context(request) | {"intake_instructions": PROMPT},
+                        shared_context(request) | {"intake_instructions": prompt},
                         ensure_ascii=False,
                         separators=(",", ":"),
                     ),
@@ -680,7 +755,7 @@ class App:
 
         async def repair(request, report):
             messages = [
-                {"role": "system", "content": PROMPT},
+                {"role": "system", "content": prompt},
                 {
                     "role": "user",
                     "content": json.dumps(
@@ -706,7 +781,7 @@ class App:
                 tool_calls[0]["function"]["arguments"], on_repeated=repeated_proposal
             )
 
-        flow.semantic_reviewer = audit
+        flow.semantic_reviewer = None if self.intake_only else audit
         flow.repair = repair
         turn = flow.begin_turn(message_id, text)
         before = flow.snapshot()
@@ -719,7 +794,7 @@ class App:
             "conversation": visible,
         }
         messages = [
-            {"role": "system", "content": PROMPT},
+            {"role": "system", "content": prompt},
             {
                 "role": "user",
                 "content": json.dumps(
@@ -740,6 +815,7 @@ class App:
                 force_lookup_next = False
                 allow_lookup = (
                     self.routing_runtime is not None
+                    and not self.intake_only
                     and planning_step < 2
                     and not planning_corrections
                 )
@@ -781,6 +857,7 @@ class App:
                     searches = getattr(session, "address_lookups", [])
                     needs_search = (
                         self.routing_runtime is not None
+                        and not self.intake_only
                         and preview
                         and proposal.intent != "cancel"
                         and (
@@ -919,7 +996,7 @@ class App:
             session.submission_language = proposal.response_language
             result = asyncio.run(flow.apply(proposal, turn=turn))
             applied = True
-            if flow.submission_started:
+            if flow.submission_started or flow.confirmed_saved:
                 return self.view(session)
             for entry in getattr(session, "address_lookups", [])[initial_lookups:]:
                 entry["address_context_fingerprint"] = locating_fingerprint(result["state"])
@@ -943,7 +1020,7 @@ class App:
                 "state": conversational_state(result["state"])
             }
             messages = [
-                {"role": "system", "content": PROMPT},
+                {"role": "system", "content": prompt},
                 {
                     "role": "user",
                     "content": json.dumps(
@@ -981,7 +1058,7 @@ class App:
                 raise
             if not applied and not flow.submission_started:
                 flow.fail_turn()
-            if flow.submission_started:
+            if flow.submission_started or flow.confirmed_saved:
                 safe = "Synthetic submission/reporting interrupted. Review the available outcome evidence; verification may be needed. No resend was attempted."
             elif isinstance(error, ValidationError):
                 known = set(Proposal.model_fields) | {
@@ -1151,8 +1228,8 @@ class Handler(BaseHTTPRequestHandler):
                 result["semantic_models"] = self.app.view(session)["semantic_models"]
                 result["review_prompt"] = REVIEW_PROMPT
                 result["semantic_model_calls"] = getattr(session, "semantic_calls", [])
-                result["prompt"] = PROMPT
-                result["prompt_version"] = "single-order-intake-v3-contextual"
+                result["prompt"] = visible["prompt"]
+                result["prompt_version"] = visible["prompt_version"]
                 result["review_prompt_version"] = "semantic-review-v1"
                 return self.send(200, result)
             if self.path == "/api/check":
@@ -1181,6 +1258,16 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--intake-only",
+        action="store_true",
+        help="Collect required fields without geographic questions or calls.",
+    )
+    parser.add_argument(
+        "--background-directory",
+        type=Path,
+        help="Explicit synthetic durable background directory; requires --intake-only and --synthetic-submission.",
+    )
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument(
         "--synthetic-submission",
@@ -1201,6 +1288,10 @@ def main():
         help="Explicit approved local reference/geographic settings; requires --live.",
     )
     args = parser.parse_args()
+    if args.intake_only and not args.background_directory:
+        parser.error("--intake-only requires --background-directory and --synthetic-submission")
+    if args.background_directory and not (args.intake_only and args.synthetic_submission):
+        parser.error("--background-directory requires --intake-only --synthetic-submission")
     if args.routing_settings and not args.live:
         parser.error("--routing-settings requires --live; no geographic fallback is supplied")
     # Parse only the one known key, without executing a shell or printing values.
@@ -1231,11 +1322,34 @@ def main():
         routing_runtime = IntakeGeography(IntakeGeographySettings.load(args.routing_settings))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     synthetic = (
-        synthetic_submission(ROOT / "scratch/intake-playground/submissions" / uuid4().hex)
+        synthetic_submission(
+            args.background_directory
+            or ROOT / "scratch/intake-playground/submissions" / uuid4().hex,
+            resume=bool(args.background_directory),
+        )
         if args.synthetic_submission
         else None
     )
-    server.app = App(endpoint, routing_runtime, synthetic=synthetic)
+    background = None
+    if args.background_directory:
+        from workflow import background_orders
+
+        background = background_orders(args.background_directory, synthetic, routing_runtime)
+    server.app = App(
+        endpoint,
+        routing_runtime,
+        synthetic=synthetic,
+        intake_only=args.intake_only,
+        background=background,
+    )
+    if background:
+
+        def process():
+            while True:
+                asyncio.run(background.run_pending())
+                time.sleep(1)
+
+        threading.Thread(target=process, daemon=True).start()
     if synthetic:
         print(
             "SYNTHETIC SUBMISSION enabled: local simulator only; no real company or WhatsApp.",

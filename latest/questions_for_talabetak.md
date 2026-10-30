@@ -1,5 +1,11 @@
 # Questions for Talabetak
 
+Confirmed-background implementation uses simulated company/messaging only. Still
+needed: supported create payload for resolved/unresolved partial geographic fields,
+permissions/retention for confirmed real orders, mapping/service authority and
+creation finality/retry/reconciliation guarantees. A later merchant notification
+must reflect actual creation evidence. Separate amendments need T003 answers.
+
 ## Revised background handoff — 2026-10-30
 
 Owner intends WASEL to save a confirmed order, resolve geography internally, then
