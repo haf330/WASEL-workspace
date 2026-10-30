@@ -1,5 +1,22 @@
 # Workspace intentions
 
+## Intake evidence and resolver retrieval — reserved, 2026-10-30
+
+Owner supplies synthetic export 57dd4ab0, asks what happened, authorizes fixing
+natural confirmation and valid-price handling, and asks to understand/discuss the
+resolver candidate-retrieval limitation together. Same intake owner; sequential main.
+Bases workspace `199f6c3`, application `b6add78`. Preserve teammate's grounding
+changes, original workbook, live sessions, prior decisions and original budgets.
+
+Build red-capable evidence-bound regressions for natural confirmation, a cited valid
+currency-bearing price and repeated malformed intent evidence. Diagnose before fixes;
+retain exact summary/actor, source/value/correction, six-start, privacy and no-duplicate
+submission gates. Use real model calls for any changed LLM behavior within existing
+limits and approved synthetic data; report gaps rather than claiming broad accuracy.
+Investigate retrieval read-only and discuss options before changing its architecture.
+No new provider, budget, production company behavior or new geographic policy.
+Update affected documentation/dashboard and publish focused paired main checkpoints.
+
 ## Bounded baseline grounding hardening — completed, 2026-10-30
 
 Published pre-work intention/reservation `a59b51c` preceded implementation. Application
