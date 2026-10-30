@@ -14,7 +14,7 @@ New modules: `domain/address_assessment.py`, `ports/address_assessment.py`, `geo
 
 Verification: 1078 app tests, 14 host tests, 51 existing fixture assertions, Ruff, eleven README examples and source/wheel builds pass. Bounded actual Luna/Google replay retains the later locality, asks grounded questions before completion and produces no premature summary/checks. Failed attempts and variable candidate quality remain explicitly recorded; no broad accuracy claim. Fresh preview 8774 preserves 8773 and other prior sessions. Dashboard stays 27/59; broad acceptance, T001, company/channel/submission/deployment remain incomplete.
 
-Status: configured local intake, semantic review, collection-time address assessment and actual geographic composition are implemented on `codex/single-order-intake` at `4ea5a8d`. The invented-customer host uses simulated company checks. Broad language/geographic acceptance, real company/channel integration and T001 remain incomplete. Dated decisions in core_order_intake_discussion.md are authoritative; earlier checkpoints below are historical.
+Status: configured local intake, semantic review, collection-time address assessment and actual geographic composition are implemented on `codex/single-order-intake` at `1c98ce2`, including the address-dialogue repair. The invented-customer host uses simulated company checks. Broad language/geographic acceptance, real company/channel integration and T001 remain incomplete. Dated decisions in core_order_intake_discussion.md are authoritative; earlier checkpoints below are historical.
 
 ## Current local geographic/intake integration — 2026-10-29
 
