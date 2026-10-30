@@ -1,5 +1,15 @@
 # Core order intake discussion — 2026-10-23
 
+## Clue-based background resolver — owner direction, 2026-10-30
+
+The owner accepts source-bound model extraction for company searches and clarifies
+that Google receives relevant geographic context together, while details such as
+floors should be omitted when not useful. This supersedes the earlier literal
+full-address Google query description; the saved address remains unchanged. The
+subsequent implementation and its live/controlled limits are recorded in
+[geographic search investigation](geographic_search_investigation.md).
+
+
 ## Confirmed background increment verified — 2026-10-30
 
 Reservation `1c9777a` closes for the bounded local/synthetic increment. Application

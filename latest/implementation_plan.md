@@ -1,5 +1,34 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Clue-based geographic search — 2026-10-30
+
+The synthetic background resolver requests source-bound address excerpts from the
+model, checks each against the original or clarified address, and searches company
+areas separately for broad and specific area clues. Existing weight-selected company
+assignments remain authoritative within the partial test reference. Code preserves
+all identified location-related excerpts together in Google text searches, excludes
+classified non-location details, and rejects recognized floor-detail overlaps. It
+keeps the saved full address unchanged. A bounded gate requests evidence for new or
+unmatched specific-area candidates and prevents unsupported broad resolution. Model
+classification and omissions are not deterministically verified; floor patterns and
+spelling coverage are not exhaustive. No vector search is used.
+
+The background Google connector now sends the contextual location text directly to
+Grounding Lite and verifies country and attribution for each returned source; map
+links retain their separate identity checks. Empty/invalid/foreign evidence is not
+accepted. Evidence-assisted re-search retains existing mapping and assignment guards.
+Identical repeated JSON actions are normalized; conflicting actions remain invalid.
+The existing one-correction limit and nonblocking background failure handling remain.
+
+A focused real model/Google probe and a full synthetic playground conversation both
+resolved Tripoli/Dam w Farez to test area Dam Wal Farz and its TR05 assignment. The
+saved invented address retained floor 3; the actual Google query omitted it. One
+incorrect fuzzy candidate also appeared, and the live model needed one correction for
+malformed JSON. These results do not establish broad geographic accuracy, complete
+floor filtering, verified company policy or real Talabetak integration. No raw
+Google summaries, customer identity or transcript were added to workspace records.
+
+
 ## Background geographic run tracing — 2026-10-30
 
 The local synthetic playground now associates in-memory resolver traces with each

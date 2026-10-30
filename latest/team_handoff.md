@@ -1,5 +1,32 @@
 # Team handoff
 
+## Stronger geographic search — verified increment, 2026-10-30
+
+Reservation `dbe71b3` and subsequent owner corrections precede application
+`8fc04345541224595a7711f190ae3246df7e6bc4`. The background resolver validates exact model-proposed address
+excerpts, searches individual broad/specific company clues, limits candidate work,
+and builds Google queries from relevant excerpts together. Common floor overlaps
+are rejected; the saved order remains unchanged. A code-owned specific-clue gate
+seeks evidence and holds unsupported broad assignments unresolved. Google text now
+uses a direct grounded search with source/country/attribution checks; unique-map-link
+identity remains separately enforced. Identical repeated JSON actions are normalized;
+conflicting/malformed actions stay invalid. No vector search or verified company
+policy is claimed.
+
+Final checks: 1,566 application tests, 65 host tests, 101 frozen-baseline tests,
+54 fixture checks, Ruff/format, dashboard 32/64 source/export and JavaScript checks.
+A native real model/Google synthetic order in preview 8785 retained floor 3 on the
+saved order, sent `Tripoli, Dam w Farez` to Google, received one verified finding,
+resolved test area Dam Wal Farz to TRI-WH1/TR05, and sent that result to the
+simulator. The model needed one correction; local retrieval included an extra fuzzy
+candidate. Earlier live attempts failed or produced malformed model output. One
+positive case does not prove broad geographic accuracy or complete floor filtering;
+model clue omissions remain possible. T001/T006 and real company/channel remain open.
+Fresh final preview http://127.0.0.1:8786/ preserves older sessions. Geographic
+reservation at the test was $9.20402073 of the configured $10 (not invoice); the
+owner permits more testing but the configured ceiling remains. No raw Google summary,
+customer data or credentials were added to shared records.
+
 ## Google query excludes non-geographic detail — owner correction, 2026-10-30
 
 The owner clarifies that Google must receive the full useful geographic context,
@@ -38,7 +65,7 @@ unsettled details as proposals and preserve accepted geographic policies. Resume
 implementation only after addressing the owner's request. Application remains
 `ac21e482b560a5e0ba4cd6916867125ba9dd2baa`.
 
-## Stronger geographic search — reserved, 2026-10-30
+## Stronger geographic search — reservation closed, 2026-10-30
 
 The owner directs us to continue the agreed resolver improvements. Bases: workspace
 `2c2d6e27b2d50a93c740781bc558726b4ddb21b9`, application
