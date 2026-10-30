@@ -163,6 +163,11 @@ def background_orders(directory, synthetic, runtime):
     from wasel_runtime.confirmed_orders import ConfirmedOrders
 
     class Geography:
+        async def resolve_with_context(self, request):
+            if runtime and hasattr(runtime, "resolve_with_context"):
+                return await runtime.resolve_with_context(request)
+            return await self.resolve_geography(request), request.company_geography
+
         async def resolve_geography(self, request):
             if runtime:
                 return await runtime.resolve(request)

@@ -1,6 +1,23 @@
 # Team handoff
 
-## Google-assisted company-area retrieval — reserved, 2026-10-30
+## Google-assisted company search — implemented with live gaps, 2026-10-30
+
+Reservation `5916ea2` preceded edits. Application `de91b44439bcd40eef12f777b7134ad3b3e28aed` adds evidence-based
+company re-search and carries the expanded snapshot into confirmed-order background
+checking and review; playground composition uses it. Controlled regressions cover
+new candidates, exact assignment validation, provider failure and persisted handoff.
+The model requests evidence based on its judgment; this is not guaranteed.
+
+Verification: 1,550 application tests, 64 host tests, 54 fixture checks and Ruff pass.
+Real calls found lookup selection in two examples but no usable provider findings;
+`ambiguous_or_invalid_grounding` was traced to an empty Google response. Another
+model attempt failed validation before lookup, and an earlier prompt resolved the
+broad candidate without lookup. No live successful new-area retrieval or broad
+accuracy is claimed. Geographic ledger reserved $8.67564643 of $10. Original
+limits, partial test reference, T006, simulated company and real-channel gaps remain.
+No vector search. Preserve existing sessions and workbook. Dashboard remains 32/64.
+
+## Google-assisted company-area retrieval — reservation closed, 2026-10-30
 
 The owner authorizes the accepted Google-evidence and company-reference re-search
 increment while the price repair awaits their test. Bases: workspace `924924f96e33e04a6b73d5636590cf8d6071cd98`, application `f8db739a798b95d330de504982c621936709567d`. Sequential main; this chat owns the geographic retrieval seam. Preserve other work, existing budgets, privacy and sessions; no vector search, invented company mapping or production integration. Inspect contracts and implement bounded evidence-assisted retrieval with grounded company assignments and safe partial/unresolved fallback. Verify with focused offline tests and bounded real-model/provider calls if available within the existing ledger; update product and workspace records and publish paired verified commits.

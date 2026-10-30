@@ -1,5 +1,27 @@
 # WASEL — Scalable Repository Structure
 
+## Google-assisted company search — 2026-10-30
+
+The confirmed-order background composition can now re-search the local company
+reference using actual returned geographic findings. It keeps the original candidates,
+adds bounded evidence-matched entries with trusted weight-selected assignments, and
+passes the expanded snapshot through the existing checker and durable review before
+synthetic submission. Google findings are clues, not company assignments. Existing
+country/source validation, limits, budgets and unresolved fallback remain. No vector
+search or production mapping authority is added. The model is instructed to request
+Google when a more-specific named place is missing, but its choice is not deterministic.
+
+Controlled tests verify the re-search and persisted snapshot. In real synthetic-place
+probes, the model requested Google twice but the provider returned `invalid_provider_data`
+with no usable findings; a direct repeat identified `ambiguous_or_invalid_grounding`.
+Another model attempt exhausted its correction without a lookup. One earlier attempt
+resolved the broad candidate without looking up the more-specific clue. The revised
+prompt encouraged lookup in two probes but does not prove reliable enforcement.
+Direct provider inspection found an empty structured response and empty text JSON.
+A live successful evidence-to-new-company-area result and broad geographic accuracy remain open.
+The existing partial owner-curated test reference, T006, real company/channel and
+recovery limitations remain. Geographic ledger reserved $8.67564643 of $10 after probes.
+
 ## Broad price evidence repair — 2026-10-30
 
 The intake prompt and existing one-correction host feedback now ask for the exact
