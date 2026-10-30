@@ -719,3 +719,7 @@ geography acceptance, real delivery and broader recovery remain incomplete.
 Exact startup and detailed evidence: [connected synthetic playground](connected_synthetic_playground.md).
 The workspace publication SHA is the enclosing commit, verified against origin/main
 after publishing, rather than an invented self-reference here.
+
+## Talabetak offline candidate baseline — pre-work intention, 2026-10-30
+
+Owner requests deterministic read-only measurement of CanonicalOrderDraft, grounded_value and RoutingReference.snapshot_for on sanitized operational patterns. Bases after successful origin fetch: workspace main 753f3d009be8727dfa544766ffc4d4173e16dbbc; application main 5e126b30750963ff805734102b2f661346288c5f; both clean and synchronized. Work sequentially on main. First locate and hash all three supplied originals; keep private working copies and the full curated reference only in ignored scratch. If originals cannot be found, report the prerequisite gap rather than fabricate provenance. Add a minimal sanitized CI fixture, observed-versus-desired contract tests and separate opt-in full-reference reporting; no WASEL/src edits, external calls during baseline execution, raw records or full catalog commits. Verify Ruff/full pytest, review living documents/README without advancing dashboard counts, publish application then workspace and record actual evidence and gaps. This intention precedes substantive artifact/test changes.
