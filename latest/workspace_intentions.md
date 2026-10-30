@@ -669,3 +669,7 @@ locally/remotely; remote absence verified. Four old clean worktrees remain detac
 at those same tips, with files intact. Unrelated/paused source-price/geography refs
 and existing archive tags remain. Reservation 94afefd is closed; final workspace
 closure commit is reported after committing/publishing, without a self-hash claim.
+
+## Connected synthetic playground submission — reserved 2026-10-30
+
+Owner requests explicit opt-in synthetic submission in the existing playground on main, with no branch/worktree. Bases after refreshing origins: application 5e126b30750963ff805734102b2f661346288c5f; workspace 3cd46cf (supersedes supplied older baseline). This chat owns playground composition, failure handling, offline host integration tests and affected documentation/dashboard. Reuse existing reviewer/submitter, SQLite schema v5, recording messaging, formatter and synthetic simulator. Preserve review-only mode, old sessions and unrelated paused work. No model/Google calls, prompt/provider/budget/retry changes, real company/WhatsApp, transcript/incomplete persistence, polling/replay/recovery framework or amendment workflow. Publish this reservation before implementation; verify confirmation-to-one-creation and honest visible bilingual outcomes/failures, full offline application checks and browser UI, then publish verified main changes. Production changes only for a demonstrated integration defect.
