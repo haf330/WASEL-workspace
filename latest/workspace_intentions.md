@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Clarify single Talabetak order handoff — intention, 2026-10-30
+
+Record owner clarification: one order handoff includes resolved or unresolved
+geography with supported partial fields; Talabetak owns subsequent operations
+review, with no separate WASEL operations message. Update affected living plans,
+company questions, dashboard and handoff; no product implementation or paid calls.
+Bases: workspace `a21c304`, application `287a5f2`. Preserve the source workbook.
+
 ## Intake and background geography architecture discussion — intention, 2026-10-30
 
 Record the owner's revised intake, confirmation, WASEL saving, background geography
