@@ -1,5 +1,38 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Connected synthetic playground submission — 2026-10-30
+
+The existing playground now has an explicit `--synthetic-submission` opt-in.
+Review-only remains the default, and existing running previews/sessions are untouched.
+In this mode `OrderReviewer(SQLiteOrderReviews(...))` and
+`OrderSubmitter(SQLiteSubmissions(...), PreparedSimulatorCreation(...))` share one
+fresh isolated synthetic schema-v5 application database per server process. The
+existing `SimulatedCompany` runs in process with its own existing simulator database;
+no company/WhatsApp network client is composed. Complete checked reviews and submission
+evidence persist; incomplete intake, messages and transcripts remain transient.
+Generated databases remain ignored under `scratch/intake-playground/submissions/`.
+
+Trusted current-summary confirmation automatically invokes the existing coordinator
+once. The visible chat projects the exact English/Arabic `submission_reply`, including
+official synthetic company numbers, rejection reasons, definitive failure, unknown/
+unfinished outcomes and unconfirmed persistence. No final model reply is requested
+after submission starts. Intake edits and test rechecking are closed by the existing
+submission gate; use New conversation for another order. Failed sends or later display
+failures never invalidate saved confirmation or confer resend authority. The manual
+Show current state control reads this process's available evidence without creation,
+send, lookup, polling, reconciliation or restart replay. Recording send status is
+separate from company outcome and is not actual delivery evidence.
+
+Verification is offline scripted host wiring, not new language/geographic accuracy
+or company/channel delivery proof. Full application: 1,388 tests, Ruff lint/format,
+11 README examples. Playground: 23 new submission cases plus 29 existing host cases,
+54 existing fixture checks, Ruff lint/format; browser inspected bilingual output and
+closed controls. No paid model/Google call, prompt/provider/budget/retry-policy change,
+schema/table/migration, service/port/dependency, queue/worker/recovery framework,
+amendment workflow or production code change. Prior live contextual-intake failures,
+T001/T007 and unrelated paused work remain open. See
+[startup, scope and evidence](connected_synthetic_playground.md).
+
 ## Search before further locating questions — 2026-10-30
 
 Owner asks that the agent investigate the supplied place rather than repeatedly

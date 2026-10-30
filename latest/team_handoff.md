@@ -1,5 +1,50 @@
 # Team handoff
 
+## Connected synthetic playground submission verified — 2026-10-30
+
+Reservation `448d535` is closed by this verified workspace main increment. The
+application remains unchanged at **`5e126b30750963ff805734102b2f661346288c5f`**;
+there is no empty application commit. Both origins were refreshed before work,
+and newer contextual/search commits were fast-forwarded and preserved. This chat
+owns only the opt-in playground composition/failure handling/tests/documentation.
+No branch/worktree, paused-work modification or old-preview/session reset occurred.
+
+`--synthetic-submission` uses the existing coordinator, SQLite review/submission
+stores on one fresh schema-v5 synthetic application database, prepared creation,
+in-process company simulator and recording messaging. Trusted confirmation triggers
+one creation automatically; the visible English/Arabic reply is code-owned and
+includes the actual official SIM number or honest rejection/failure/uncertainty.
+The model writes no additional reply after submission starts. Existing gate closes
+intake and rechecking. New conversation starts another order. Manual Show current
+state and explicit export expose available evidence without resend or reconciliation.
+Send/late-display failures preserve saved confirmation and observed company evidence.
+Unknown/unfinished and unconfirmed persistence remain explicit. Review-only stays
+the default and transient. Incomplete inputs/transcripts are not persisted.
+
+Verification: **1,388 full application offline tests**, Ruff lint/format (142 files),
+eleven README Python examples; **52 playground host tests (23 new)**, 54 existing
+fixture checks and playground Ruff (17 files) pass. Loopback HTTP regression proves
+failed display response followed by manual state/export cannot repeat creation.
+Actual browser input-to-summary-to-confirmation showed English and Arabic official
+numbers and disabled edits/recheck; manual view retained the same outcome. All
+interpretation was scripted offline, with zero paid model/Google calls or new
+language/delivery evidence. Windows sandbox asyncio required permitted local socket
+access; initial hung attempts were stopped. Prior live intake failures remain open.
+
+Production code added: **0**. Playground runtime/UI: **163 added / 17 removed / 146
+net lines** across server.py, workflow.py and index.html (physical Git lines; the
+existing HTML/JS is compact). New host tests: **348 lines**. Documentation/dashboard
+are counted separately. Application README/guides reviewed and remain accurate for
+unchanged core composition. Living documents updated; dashboard renderer regenerated,
+scope remains **30/62**. No schema/table/migration, dependency, service/port, queue,
+worker, retry/poll/restart-replay framework, prompt/provider/budget change, real company
+or WhatsApp call, amendment workflow or deployment. T001/T007, broad language/
+geography acceptance, real delivery and broader recovery remain incomplete.
+
+Exact startup and detailed evidence: [connected synthetic playground](connected_synthetic_playground.md).
+The workspace publication SHA is the enclosing commit, verified against origin/main
+after publishing, rather than an invented self-reference here.
+
 ## Skipped-search repair verified — 2026-10-30
 
 Reservation/intention c755418 preceded this bounded repair. Application checkpoint

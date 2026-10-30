@@ -2,6 +2,7 @@
 
 from uuid import UUID
 
+from core import ROOT, simulated_account
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.checking import OrderChecker, OrderReviewer
 from wasel_core.domain.geo import GeoResolution
@@ -9,7 +10,53 @@ from wasel_core.domain.messaging import MessageRecipient
 from wasel_core.domain.records import utc_now
 from wasel_core.domain.validation import CompanyOrderValidationResult
 from wasel_core.intake.review import SingleOrderConversation
+from wasel_core.memory.database import SQLiteDatabase
+from wasel_core.memory.order_reviews import SQLiteOrderReviews
+from wasel_core.memory.submissions import SQLiteSubmissions
 from wasel_core.memory.transient_reviews import TransientOrderReviews
+from wasel_core.submission import OrderSubmitter
+from wasel_runtime.settings import load_settings
+from wasel_runtime.simulator.company import SimulatedCompany
+from wasel_runtime.simulator.fixtures import AccountCatalog, load_catalogs
+from wasel_runtime.simulator.state import SimulatorState
+from wasel_runtime.simulator.submission import PreparedSimulatorCreation
+
+
+def synthetic_submission(directory, *, scenario=None):
+    """Fresh process-owned synthetic databases; no network client or restart replay."""
+    settings = load_settings(ROOT / "WASEL/examples/simulator.toml")
+    settings = settings.model_copy(
+        update={
+            "application_database": directory / "application.sqlite3",
+            "simulator_database": directory / "company.sqlite3",
+        }
+    )
+    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+    SimulatorState.initialize(settings.simulator_database)
+    account = simulated_account()
+    # Bind the existing invented playground identity to the existing simulator.
+    catalogs = (
+        AccountCatalog.model_validate(
+            {
+                "merchants": [
+                    {"merchant_id": account.merchant_id, "display_name": account.merchant_name}
+                ],
+                "accounts": [
+                    {
+                        "actor_reference": "synthetic:merchant",
+                        "actor_id": account.actor_id,
+                        "entry_mode": "merchant",
+                        "merchant_ids": [account.merchant_id],
+                    }
+                ],
+            }
+        ),
+        load_catalogs(settings)[1],
+    )
+    return (
+        SQLiteDatabase(settings.application_database, dataset="synthetic"),
+        SimulatedCompany(settings, scenario=scenario, catalogs=catalogs),
+    )
 
 
 class SuppliedGeography:
@@ -81,6 +128,13 @@ class LiveGeography:
 def conversation(session):
     if not hasattr(session, "flow"):
         session.company = SuppliedCompany()
+        synthetic = getattr(session, "synthetic_submission", None)
+        store = SQLiteOrderReviews(synthetic[0]) if synthetic else TransientOrderReviews()
+        submitter = (
+            OrderSubmitter(SQLiteSubmissions(synthetic[0]), PreparedSimulatorCreation(synthetic[1]))
+            if synthetic
+            else None
+        )
         session.flow = SingleOrderConversation(
             session,
             OrderChecker(
@@ -89,8 +143,9 @@ def conversation(session):
                 else SuppliedGeography(session),
                 session.company,
             ),
-            OrderReviewer(TransientOrderReviews(), RecordingMessagingAdapter()),
+            OrderReviewer(store, RecordingMessagingAdapter()),
             MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
             UUID(session.id),
+            submitter=submitter,
         )
     return session.flow

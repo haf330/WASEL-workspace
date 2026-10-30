@@ -14,6 +14,7 @@ import time
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from uuid import uuid4
 
 from core import ROOT, TOOL, Intake, Proposal
 
@@ -21,12 +22,14 @@ from core import ROOT, TOOL, Intake, Proposal
 
 import httpx
 from pydantic import ValidationError
+from wasel_core.domain.submission import SubmissionOutcome
 from wasel_core.geography.execution import LimitReached
+from wasel_core.intake.replies import submission_reply
 from wasel_core.intake.semantic import AuditReport, ReviewUnavailable, audit_schema
 from wasel_core.intake.tools import LOOKUP_TOOL, AddressLookup, decode_proposal
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
-from workflow import conversation
+from workflow import conversation, synthetic_submission
 
 HERE = Path(__file__).resolve().parent
 MODEL = "openai/gpt-6-luna"
@@ -447,9 +450,10 @@ class Endpoint:
 
 
 class App:
-    def __init__(self, endpoint, routing_runtime=None):
+    def __init__(self, endpoint, routing_runtime=None, *, synthetic=None):
         self.endpoint = endpoint
         self.routing_runtime = routing_runtime
+        self.synthetic = synthetic
         self.sessions = {}
         self.lock = threading.Lock()
         self.csrf = secrets.token_urlsafe(24)
@@ -461,12 +465,26 @@ class App:
             )
         )
         session.routing_runtime = self.routing_runtime
+        session.synthetic_submission = self.synthetic
         self.sessions[session.id] = session
         return session
 
     def view(self, session):
         flow = conversation(session)
         state = flow.snapshot()
+        state["synthetic_submission"] = self.synthetic is not None
+        state["submission"] = self.submission_view(session)
+        if state["submission"]:
+            # Derive visible text from retained evidence, even after a failed display.
+            # This is local projection only: no messaging send, creation or reconciliation.
+            state["transcript"] = [
+                *state["transcript"],
+                {
+                    "id": "submission-outcome",
+                    "role": "agent",
+                    "text": "SYNTHETIC COMPANY · " + state["submission"]["text"],
+                },
+            ]
         review = flow.review()
         current_geography = bool(
             state["status"] == "ready_for_checking"
@@ -529,7 +547,43 @@ class App:
             },
         }
 
+    def submission_view(self, session):
+        flow = conversation(session)
+        if not flow.submission_started:
+            return None
+        outcome = flow.submission_outcome
+        if outcome is None and flow.key:
+            # Only inspect this process's attempted submission; never resume dispatch.
+            try:
+                execution = flow.submitter.store.load(flow.key)
+                if execution:
+                    outcome = SubmissionOutcome(execution=execution)
+            except Exception:
+                pass  # Unreadable storage cannot establish noncreation.
+        language = getattr(session, "submission_language", "en")
+        text = (
+            submission_reply(outcome, language=language)
+            if outcome
+            else (
+                "تعذّر التحقق من نتيجة الطلب بعد. يلزم التحقق؛ لم تتم إعادة الإرسال."
+                if language == "ar"
+                else "The order outcome could not be verified yet. Verification is needed; no resend was attempted."
+            )
+        )
+        send = flow.outcome_reports.get(outcome.fingerprint()) if outcome else None
+        return {
+            "status": outcome.status if outcome else "unfinished",
+            "text": text,
+            "evidence": outcome.model_dump(mode="json") if outcome else None,
+            "report_send_status": send.status.value if send else "unconfirmed",
+            "intake_closed": True,
+        }
+
     def turn(self, session, text):
+        flow = conversation(session)
+        if flow.submission_started:
+            # The existing gate refuses further intake; viewing evidence never resends.
+            flow.begin_turn("closed", text)
         if session.cancelled:
             raise ValueError("This conversation was cancelled. Start a new conversation.")
         if Decimal(self.endpoint.budget.view()["remaining_reservation_usd"]) < 6 * CALL_RESERVATION:
@@ -862,8 +916,11 @@ class App:
                 )
             else:
                 raise ValueError("Conversation planning limit reached before an order proposal")
+            session.submission_language = proposal.response_language
             result = asyncio.run(flow.apply(proposal, turn=turn))
             applied = True
+            if flow.submission_started:
+                return self.view(session)
             for entry in getattr(session, "address_lookups", [])[initial_lookups:]:
                 entry["address_context_fingerprint"] = locating_fingerprint(result["state"])
             review = flow.review()
@@ -917,10 +974,16 @@ class App:
             if session.address_quality == "needs_detail":
                 # This records a returned question opportunity, not proof of semantic quality.
                 session.address_challenged = True
-        except (ValueError, ValidationError, KeyError, TypeError) as error:
-            if not applied:
+        except Exception as error:
+            if not flow.submission_started and not isinstance(
+                error, (ValueError, ValidationError, KeyError, TypeError)
+            ):
+                raise
+            if not applied and not flow.submission_started:
                 flow.fail_turn()
-            if isinstance(error, ValidationError):
+            if flow.submission_started:
+                safe = "Synthetic submission/reporting interrupted. Review the available outcome evidence; verification may be needed. No resend was attempted."
+            elif isinstance(error, ValidationError):
                 known = set(Proposal.model_fields) | {
                     "message_id",
                     "excerpt",
@@ -949,6 +1012,8 @@ class App:
 
     def simulate_check(self, session, mode):
         flow = conversation(session)
+        if flow.submission_started:
+            raise ValueError("Submission has started. Use New conversation for another order.")
         state = session.snapshot()
         if state["status"] != "ready_for_checking" or not session.check_request:
             raise ValueError("Resolve intake issues and finish entry before supplied checking.")
@@ -1055,6 +1120,8 @@ class Handler(BaseHTTPRequestHandler):
             session = self.app.sessions.get(body.get("session_id"))
             if not session:
                 raise ValueError("Conversation is not active. Start a new one.")
+            if self.path == "/api/view":
+                return self.send(200, self.app.view(session))
             if self.path == "/api/message":
                 text = body.get("text")
                 if not isinstance(text, str) or not text.strip():
@@ -1065,8 +1132,10 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 return self.send(200, self.app.turn(session, text.strip()))
             if self.path == "/api/export":
+                visible = self.app.view(session)
                 result = session.export() | {
-                    "snapshot": conversation(session).snapshot(),
+                    "snapshot": visible,
+                    "transcript": visible["transcript"],
                     "synthetic": True,
                     "simulated_integrations": True,
                     "simulated_company": True,
@@ -1114,6 +1183,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument(
+        "--synthetic-submission",
+        action="store_true",
+        help="Opt in to local synthetic company creation after confirmation; never real delivery.",
+    )
+    parser.add_argument(
         "--live", action="store_true", help="Allow paid model calls under separate intake budget."
     )
     parser.add_argument("--model", default=MODEL)
@@ -1156,7 +1230,17 @@ def main():
             load_credentials_file(args.credentials_file)
         routing_runtime = IntakeGeography(IntakeGeographySettings.load(args.routing_settings))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    server.app = App(endpoint, routing_runtime)
+    synthetic = (
+        synthetic_submission(ROOT / "scratch/intake-playground/submissions" / uuid4().hex)
+        if args.synthetic_submission
+        else None
+    )
+    server.app = App(endpoint, routing_runtime, synthetic=synthetic)
+    if synthetic:
+        print(
+            "SYNTHETIC SUBMISSION enabled: local simulator only; no real company or WhatsApp.",
+            flush=True,
+        )
     print(f"WASEL intake experiment: http://127.0.0.1:{args.port}", flush=True)
     print(
         "Live model and geographic resolver enabled; company checks remain simulated."

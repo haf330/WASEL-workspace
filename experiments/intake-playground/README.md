@@ -1,5 +1,74 @@
 # Local single-order conversation host
 
+## Current synthetic submission mode — 2026-10-30
+
+Review-only is still the default. To connect merchant confirmation to the local
+synthetic company, run from the workspace root in PowerShell:
+
+```powershell
+$env:PYTHONUTF8 = "1"
+.\WASEL\.venv\Scripts\python.exe experiments/intake-playground/server.py --live --synthetic-submission --port 8780
+```
+
+Open http://127.0.0.1:8780/. Use the existing application environment and credentials;
+`--live` retains existing paid language calls and budgets when **you** send messages.
+This increment was verified without paid model/Google calls. Add your existing
+`--routing-settings WASEL/examples/routing-intake.toml` only when you intend to use
+the separately configured geographic calls. No routing settings are needed for
+supplied geographic checks. To inspect the UI without model calls, omit `--live`;
+there is no scripted conversational fallback in the normal startup command.
+
+The banner says **SYNTHETIC SUBMISSION · local simulator only**. Enter invented
+details, explicitly finish entry, review the exact full summary, and confirm it
+naturally. Current trusted confirmation triggers creation automatically; no submit
+button or extra merchant command is needed. Chat shows the actual code-owned outcome:
+an official `SIM-…` company number on acceptance, company reasons on rejection,
+honest definitive noncreation failure, or verification-needed unknown/unfinished
+state. Observed numbers remain visible if saving is unconfirmed, with an explicit
+warning. Code does not ask the model to write another submission claim.
+
+The outcome panel separates company evidence from recording-message send status.
+A failed/uncertain recording send does not negate company acceptance. After submission
+starts, editing and rechecking are disabled and the server gate also refuses them.
+Use **New conversation** for another order. **Show current state** manually reads
+the same in-memory session and its available submission evidence; it makes no company
+call or resend. Use it after a browser response/display failure. There is no automatic
+retry, polling, reconciliation or restart replay. A server restart/refresh does not
+resume this conversation. Old server processes and their sessions are preserved;
+choose a free port instead of restarting an old preview.
+
+The existing SQLite lifecycle creates a fresh isolated application schema-v5 database
+per server process under ignored `scratch/intake-playground/submissions/<random>/`,
+shared by review and submission stores. The company simulator has its own database
+there. Complete checked reviews/confirmation/creation evidence persist; incomplete
+intake and transcripts do not. Existing review-only mode remains transient. Explicit
+Export conversation includes visible outcome evidence; generated exports stay private
+and ignored. The simulator and recording messaging adapter are in process: **no real
+company or WhatsApp recipient can be contacted by submission**.
+
+Offline verification (PowerShell, UTF-8):
+
+```powershell
+$env:PYTHONUTF8 = "1"
+.\WASEL\.venv\Scripts\python.exe -m pytest experiments/intake-playground/test_semantic_host.py experiments/intake-playground/test_submission_host.py -q --basetemp=scratch/pytest-playground
+.\WASEL\.venv\Scripts\python.exe experiments/intake-playground/verify.py
+```
+
+23 new host integration cases use invented merchant messages and scripted interpretation
+through the actual host, intake/check/review, SQLite, coordinator and simulator.
+They cover exact official numbers, English/Arabic outcomes, stale/semantic/blocking/
+correction holds, repeated handling without duplicates even with simulator duplicate
+protection disabled, unknown outcomes, failed recording sends, display failure,
+unfinished execution, uncertain claims/saving, unreadable evidence, isolated lifecycle
+and unchanged review-only mode. These prove host wiring, not live language accuracy.
+The existing 29 host tests and 54 fixture checks also pass. The full application has
+1,388 offline passing tests; Ruff and eleven README examples pass. Existing failed
+live contextual-intake acceptance and T001/T007 remain unresolved.
+
+Earlier sections below retain their dated evidence and describe review-only mode
+unless explicitly noted. This section supersedes their blanket no-company-creation
+claims only for the opt-in local synthetic mode.
+
 ## Search-before-clarification repair — 2026-10-30
 
 Use `--live --routing-settings WASEL/examples/routing-intake.toml --port 8779`.
