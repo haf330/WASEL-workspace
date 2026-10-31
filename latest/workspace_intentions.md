@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Geographic flow failure diagnosis and repair — 2026-10-31
+
+Owner requests diagnosing and repairing inconsistent weak-spelling selections and
+ignored conflicting clues in the isolated end-to-end geographic experiment. Bases:
+workspace `2261600`, application `1642f4e`, refreshed. Construct red-capable replay
+regressions from synthetic scenarios, identify causes, test targeted general fixes and
+real model/provider behavior, including clear-city, typo-only and conflicting cases.
+Preserve model reasoning, compare whole company context, original text and existing
+ledger; use separate authorized paid experimental calls. Avoid product changes or
+unverified company rules and report limits, failures and route/service gaps honestly.
 ## Full company-first geographic strategy test — 2026-10-31
 
 Owner requests an end-to-end test of the discussed company-first flow. Bases:
