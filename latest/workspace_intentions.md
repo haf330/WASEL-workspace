@@ -1,5 +1,24 @@
 # Workspace intentions
 
+## Tool-loop resolver replaces the product resolver — intention, 2026-10-31
+
+Owner direction after the experiment (workspace `2cbc2bd`, application `5fda126`):
+implement the tool loop in place of the current geographic resolver. Plan: move the
+company search, loop, instructions and action schema into `wasel_core.geography`;
+add a Lebanon-restricted Google Places tool in `wasel_runtime` using the existing
+bounded HTTP, usage ledger and limits; `IntakeGeography.resolve` and
+`resolve_with_context` run the loop and return a result plus the company snapshot
+holding the chosen area, so existing result checks (route from the list, mapping
+version, evidence references) still apply. `OrderChecker` uses the returned snapshot
+when the geography port offers one, so intake-time checks accept areas found outside
+the initial name-search candidates. Address assessment and evidence lookup are
+unchanged. Old `GeographicResolver` stays in the code but is no longer wired; removal
+is a separate decision. Verify offline tests, Ruff, then a live answer-key run through
+the product runtime.
+
+Deferred by owner: the run with Google disabled (measures what Google adds to the
+loop) is kept for later, not run now.
+
 ## Tool-loop geographic resolver experiment — 2026-10-31
 
 Owner approves building and measuring a resolver that works like the manual answer-key
