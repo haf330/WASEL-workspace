@@ -136,7 +136,10 @@ def render_sheet(key: dict) -> str:
                 lines.append(f"- **Must not choose:** {', '.join(case['must_not'])}")
             if case.get("map_link"):
                 lines.append(f"- **Map link supplied:** {case['map_link']}")
-            lines += [f"- **Why:** {case['rationale']}", ""]
+            lines.append(f"- **Why:** {case['rationale']}")
+            if case.get("owner_note"):
+                lines.append(f"- **Owner:** {case['owner_note']}")
+            lines.append("")
     return "\n".join(lines).rstrip()
 
 

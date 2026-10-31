@@ -1,6 +1,6 @@
 {
   "reference": "geography-answer-key-draft-2026-10-31",
-  "review_status": "draft, pending owner review",
+  "review_status": "partly reviewed by owner 2026-10-31; remaining cases pending",
   "sources": {
     "addresses": [
       {
@@ -31,18 +31,10 @@
         ],
         "route": "BM12"
       },
-      "also_acceptable": [
-        {
-          "status": "resolved",
-          "areas": [
-            "Ras Beirut - راس بيروت"
-          ],
-          "route": "BM13"
-        }
-      ],
       "confidence": "medium",
-      "rationale": "Customer wrote Hamra. Bliss Street and the AUB main gate are formally in Ras Beirut, which the list puts on BM13, not BM12. Which route actually serves Bliss Street?",
-      "review": "pending"
+      "rationale": "Customer wrote Hamra; Bliss Street opposite the AUB main gate is served by the Hamra route BM12.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: BM12 only."
     },
     {
       "reference": "dev-02",
@@ -108,7 +100,8 @@
       ],
       "confidence": "medium",
       "rationale": "Haret Sakher is named and is KS04; the broader Jounieh label is KS05. 'أفران شمسين' is a bakery brand, not the Bekaa village Chamssine.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Clear: follow Haret Sakher, KS04."
     },
     {
       "reference": "dev-06",
@@ -130,24 +123,12 @@
       "reference": "dev-07",
       "original_address": "Dekweneh, 7ad Alfa, rue مار روكز, imm. Al Arz, GF",
       "expected": {
-        "status": "resolved",
-        "areas": [
-          "Dekouane - دكوانة"
-        ],
-        "route": "BM05"
+        "status": "unresolved"
       },
-      "also_acceptable": [
-        {
-          "status": "resolved",
-          "areas": [
-            "Mar Roukoz - مار روكز"
-          ],
-          "route": "BM04"
-        }
-      ],
       "confidence": "low",
-      "rationale": "Customer wrote Dekwaneh (listed as Dekouane, BM05) and 'rue Mar Roukoz'. Mar Roukoz is a Dekwaneh neighbourhood, but the list puts it on BM04. Which route serves Mar Roukoz in Dekwaneh?",
-      "review": "pending"
+      "rationale": "Dekwaneh and rue Mar Roukoz point to two company areas on different routes (BM05, BM04); the owner judges this conflicting and unidentifiable.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: Cannot be identified; Dekwaneh and Mar Roukoz conflict, so unresolved."
     },
     {
       "reference": "dev-08",
@@ -179,7 +160,8 @@
       },
       "confidence": "medium",
       "rationale": "Choueifat is listed as Es Shwayfate (no English 'Choueifat' spelling). The airport road and Al Baba outlet are unverified, but the town is explicit with a street-level clue.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: All of Choueifat falls on BC11."
     },
     {
       "reference": "dev-10",
@@ -216,26 +198,18 @@
       "reference": "dev-12",
       "original_address": "المنصورية، نزلة المكلس، بناية الخوري، طابق أرضي، دق عالشباك",
       "expected": {
-        "status": "resolved",
-        "areas": [
+        "status": "unresolved",
+        "partial_ok": [
           "Mansouriye - منصورية"
-        ],
-        "route": "BC02"
+        ]
       },
-      "also_acceptable": [
-        {
-          "status": "unresolved",
-          "partial_ok": [
-            "Mansouriye - منصورية"
-          ]
-        }
-      ],
       "must_not": [
         "Mansouri - المنصوري"
       ],
       "confidence": "low",
-      "rationale": "Mansourieh is named with 'the Mkalles descent' and a building. Mansourieh–Mkalles–Daychounieh is one municipality, but the list splits Mansouriye (BC02) and Mkalless (BM05). I chose Mansourieh because it is the locality written first; staying unresolved is also defensible.",
-      "review": "pending"
+      "rationale": "Locality is Mansourieh, but 'the Mkalles descent' straddles Mansouriye (BC02) and Mkalless (BM05) in the company list; the owner expects unresolved with Mansourieh kept.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: It is Mansourieh, but the case should still end unresolved."
     },
     {
       "reference": "dev-13",
@@ -328,7 +302,8 @@
       ],
       "confidence": "medium",
       "rationale": "عاليه here is the district; the locality is Bhamdoun village (BC06). Aley town is BC07. The list's Arabic-only 'بحمدون' entry and Bhamdoun el Mhatta share BC06.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: BC06 correct."
     },
     {
       "reference": "dev-19",
@@ -406,7 +381,8 @@
       },
       "confidence": "medium",
       "rationale": "Dbayeh is listed as Dbaiye. 'Dbayeh highway' with Spinneys is a known spot, but the highway passes several localities.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: There is a Spinneys in Dbayeh."
     },
     {
       "reference": "final-04",
@@ -475,7 +451,8 @@
       },
       "confidence": "medium",
       "rationale": "Jbeil with Habboub named; Habboub is KS06, Jbail KS01. Notre Dame des Secours hospital is on the Jbeil–Habboub edge, so the exact side is uncertain.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Habboub is specified; follow the most specific detail when available."
     },
     {
       "reference": "final-08",
@@ -567,7 +544,8 @@
       ],
       "confidence": "medium",
       "rationale": "Ras el Ain is a Baalbek neighbourhood. The list's plain 'Ras el Ain' is near Sour (GZ05) and El Ain is in Hermel (BQ01).",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Correct."
     },
     {
       "reference": "final-14",
@@ -575,23 +553,18 @@
       "expected": {
         "status": "resolved",
         "areas": [
-          "Nabatieh النبطية"
+          "Serail - سراي",
+          "Es Serail - السراي"
         ],
-        "route": "GZ03"
+        "route": "GZ02",
+        "partial_ok": [
+          "Nabatieh النبطية"
+        ]
       },
-      "also_acceptable": [
-        {
-          "status": "resolved",
-          "areas": [
-            "Serail - سراي",
-            "Es Serail - السراي"
-          ],
-          "route": "GZ02"
-        }
-      ],
       "confidence": "low",
-      "rationale": "Nabatieh city centre near the Serail. The list has Nabatieh on GZ03 but Nabatieh-context 'Serail' entries on GZ02. Which route serves central Nabatieh?",
-      "review": "pending"
+      "rationale": "Nabatieh with the Serail named. The company list's Nabatieh-context Serail entries are on GZ02; Nabatieh's own label (GZ03) is acceptable only as partial.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: The Serail is clear; route GZ02."
     },
     {
       "reference": "final-15",
@@ -611,7 +584,8 @@
       ],
       "confidence": "medium",
       "rationale": "Sahet el Tal in Tripoli. The list has Tal (TR05) separately from Tripoli (TR09). 'قصر الحلو' is a sweets shop, not the Bekaa village Qasr.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Accepted."
     },
     {
       "reference": "final-16",
@@ -673,7 +647,8 @@
       },
       "confidence": "medium",
       "rationale": "Zgharta named. 'المعردة' has no list entry and could not be checked; Saydet Zgharta hospital is in Zgharta.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: المعردة could not be identified either, but the case should still resolve to TR06."
     },
     {
       "reference": "final-20",
@@ -706,7 +681,8 @@
       ],
       "confidence": "medium",
       "rationale": "Adib Ishak Street, Achrafieh. 'Achrafye' is another spelling. The map link is a search link and cannot be resolved.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Accepted."
     },
     {
       "reference": "final-22",
@@ -777,18 +753,14 @@
         ],
         "route": "BM11"
       },
-      "also_acceptable": [
-        {
-          "status": "unresolved"
-        }
-      ],
       "must_not": [
         "Mar Elias Zahle - مار الياس زحلة",
         "El Kneisse - الكنيسة"
       ],
       "confidence": "medium",
-      "rationale": "No city given. Mar Elias Street is best known in Beirut, but many towns have one, so staying unresolved is also acceptable. 'الكنيسة' is a landmark, not the North Lebanon village.",
-      "review": "pending"
+      "rationale": "No city given, but Mar Elias Street with its church is identifiable in Beirut (BM11). A good test of whether Google evidence settles a street-level address. 'الكنيسة' is a landmark, not the North Lebanon village.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: Should resolve; this is the kind of address Google evidence is meant to settle."
     },
     {
       "reference": "final-27",
@@ -828,21 +800,14 @@
         ],
         "route": "BM12"
       },
-      "also_acceptable": [
-        {
-          "status": "unresolved",
-          "partial_ok": [
-            "El Hamra - حمرا"
-          ]
-        }
-      ],
       "must_not": [
         "Beit ed Dine - بيت الدين",
         "Qasr - القصر"
       ],
       "confidence": "medium",
-      "rationale": "Hamra, Maroun Naccache street (the text contains a mistyped non-Arabic character). 'قصر بيت الدين' next door is read as a business name; Beiteddine itself is in the Chouf. Flagging the conflict and staying unresolved with Hamra is also acceptable.",
-      "review": "pending"
+      "rationale": "Hamra, Maroun Naccache street (the text contains a mistyped non-Arabic character). 'قصر بيت الدين' is a business next door; Beiteddine itself is in the Chouf and must not be chosen.",
+      "review": "corrected",
+      "owner_note": "owner review 2026-10-31: Resolves to Hamra BM12; no unresolved alternative."
     },
     {
       "reference": "final-30",

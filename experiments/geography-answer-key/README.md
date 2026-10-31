@@ -2,8 +2,10 @@
 
 Drafted 2026-10-31 for owner review. This is an expected-answer key for the 50
 Gemini-generated Lebanese addresses, so the resolver can be measured instead of
-judged from single runs. It is a draft: every case has `review: pending` until the
-owner confirms or corrects it. It is not verified geography or company routing
+judged from single runs. Each case's `review` is `pending`, `confirmed` or
+`corrected`; owner decisions are quoted in `owner_note`. The owner reviewed the 17
+low/medium cases on 2026-10-31 (9 confirmed, 6 corrected); final-16, final-25 and
+the 33 high-confidence cases remain pending. It is not verified geography or company routing
 authority, and nothing here runs a model, Google or any network call.
 
 ## Contents
@@ -17,8 +19,9 @@ authority, and nothing here runs a model, Google or any network call.
 - `test_answer_key.py` — offline checks of the validator with synthetic data.
 - `retrieval_baseline.py` — measures only the first stage: whether the application's
   company-area search returns the expected area among its candidates, and whether
-  forbidden areas appear. Application `5fda126`, 2026-10-31: the expected area was
-  among the candidates for 42 of 46 expected-resolved cases. It was missing for
+  forbidden areas appear. Application `5fda126`, 2026-10-31, after the first owner
+  review: the expected area was among the candidates for 40 of 44 expected-resolved
+  cases (42 of 46 on the original draft). It was missing for
   dev-09 (Choueifat), dev-16 (Arabic بدارو), final-08 (Kaslik) and final-25
   (Jdeideh). 17 of 50 cases also retrieved at least one `must_not` area. These
   numbers measure a draft key and say nothing about the model's final choice.
