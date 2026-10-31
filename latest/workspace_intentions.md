@@ -1,5 +1,18 @@
 # Workspace intentions
 
+## Geographic response reliability and intake wording — reserved 2026-10-31
+
+Owner requests tracing El Marj and Taanayel candidates in the exported synthetic run,
+and fixing malformed geographic model responses and premature saved wording. Bases:
+workspace `76cc4a405706ac8996857749c3292c164473fe87`, application
+`27e93768d3d851efca4dd819544bdf1f206d501f`. Sequential main; this chat owns focused
+resolver-output reliability and intake reply wording, tests and records. Establish
+reproducible evidence before altering parsing; preserve source and assignment checks,
+uncertainty, user sessions, cost limits and no raw sensitive content in shared logs.
+Use synthetic real model calls where feasible. Update affected docs/dashboard and
+publish verified changes; distinguish remaining model reliability from deterministic
+fixes. Do not change routing policy or claim a geographic result is correct.
+
 ## Geographic relationships — implementation and limits, 2026-10-31
 
 Reservation `acd0cd2` precedes application `27e93768d3d851efca4dd819544bdf1f206d501f`.
