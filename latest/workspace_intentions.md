@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Playground recovery investigation — 2026-10-31
+
+The owner reports a playground request still running after refresh. Starting bases:
+workspace `64271050108971349823b803ac635424a0b93be0` and application
+`8fc04345541224595a7711f190ae3246df7e6bc4`. Initial read-only inspection and an
+unsuccessful isolated startup occurred before this entry. Continue diagnosing the
+stuck process and restore a separate local preview without stopping the existing
+session, replaying submissions or changing product behavior. Preserve local data and
+credentials; distinguish observed cause from hypotheses. Record results and limits.
+
 ## Stronger geographic search — verified increment, 2026-10-30
 
 Reservation `dbe71b3` and subsequent owner corrections precede application
