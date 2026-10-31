@@ -1,5 +1,19 @@
 # Team handoff
 
+## Full company-first geographic strategy test — 2026-10-31
+
+Intention `34e0cdb` precedes isolated `experiments/spelling-candidates/end_to_end.py`.
+Seventeen paid synthetic model calls and five Google Places searches ran outside the
+unchanged WASEL ledger; model reservations $0.0298911 are not invoice. Marj and Dam
+Wal Farz clear cases selected test candidates without Google; unlisted Tripoli looked
+up Google and remained unresolved. Typo-only chose Marj, unlike earlier uncertain runs.
+In conflicting Tripoli/Marj, the model chose Marj despite unresolved conflict after two
+searches. An experimental exact-original-area consistency check added afterward held a
+repeat unresolved when the model chose Taanayel. It is limited to the candidate
+shortlist and is not production protection. Thirteen offline tests and Ruff pass. No
+service-specific selection, real assignment, retries, confirmed-order integration or
+production behavior is verified; partial reference and model variability remain.
+
 ## Model comparison of geographic spelling candidates — 2026-10-31
 
 Intention `57a0a7f` precedes `experiments/spelling-candidates/compare_model.py`, a

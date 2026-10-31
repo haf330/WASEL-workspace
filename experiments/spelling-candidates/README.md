@@ -34,3 +34,17 @@ The company reference is partial and normal-service-only in this experiment. Res
 can be affected by ranking, truncation, model prompt, and model variability; compare
 repeated trials and unknown-area cases before drawing conclusions. This is not the
 live resolver, and no Google fallback is exercised. Do not commit provider outputs.
+
+## End-to-end company-first test
+
+`end_to_end.py --case marj|typo|conflict|district|unlisted` executes paid synthetic
+model extraction, company candidate retrieval, model assessment and up to two Google
+Places lookups when requested. It rechecks company area names appearing in Google place
+text as hypotheses and preserves their source. Candidate references are bounded to a
+12-result area shortlist. The script uses separate in-memory usage accounting; it does
+not change the WASEL ledger or submit orders. An experimental final consistency check
+holds an area choice when another exact original area clue remains unexplained.
+The check can miss truncated candidates and does not establish company boundaries.
+The prototype uses normal-service records, incomplete floor filtering and a partial
+reference; real service selection, retries and confirmed-order integration are absent.
+Do not commit raw output, company data or credentials.

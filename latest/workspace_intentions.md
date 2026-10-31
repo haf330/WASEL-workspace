@@ -11,6 +11,22 @@ model errors, unsupported coverage and partial results. Use real paid integratio
 under owner-authorized separate experimental accounting; keep existing application
 ledger and product code unchanged. Record every real request, results, verification,
 limitations and teammate work. Do not claim production readiness without evidence.
+
+### Results — 2026-10-31
+
+A separate live end-to-end prototype made 17 paid synthetic model calls and five
+Google Places searches, outside the unchanged shared ledger. Model reservations total
+$0.0298911, not invoice; Google costs require billing. In first runs the clear Marj and
+Dam Wal Farz cases selected expected test candidates without Google; unlisted Tripoli
+searched Google and remained unresolved. The typo-only case chose Marj, unlike previous
+runs that asked for evidence; correctness is unverified. A conflicting Tripoli/Marj
+case chose Marj after two irrelevant Google searches, overlooking Tripoli. Added an
+experimental consistency check for unexplained exact original area clues and reran:
+the model chose Taanayel after two searches, which the check held unresolved. The check
+is limited to shortlist matches and does not prove safety. Thirteen offline tests and
+Ruff pass. Partial company data, capped candidates, incomplete floor filtering, normal
+service only, no provider retries, no actual product or confirmed-order integration,
+and small unverified cases prevent production-readiness claims. No raw output committed.
 ## Model comparison of geographic spelling candidates — 2026-10-31
 
 Owner requests a live test of model comparison of original geographic address clues,
