@@ -1,5 +1,25 @@
 # Team handoff
 
+## Explicit parcel-service classification — reserved, 2026-10-31
+
+Owner requests replacing mandatory exact-weight intake with evidence-supported
+normal / bulky_heavy / unknown classification; exact weight stays optional and
+validated. Bases: workspace `4155bdcdbd265aefa4c62a99cc31c7cfba20f536`, application
+`714b7e509e52551537a7ebadebba2e9dbcfc4cfc`. Both origins refreshed; clean main
+checkouts, unrelated nearby-search experiments and paused geography preserved.
+This chat owns only this classification increment on existing main in both repos.
+Inspect existing models/intake/grounding/review/routing/fingerprints/translation,
+simulator and playground, then reuse those seams with no new service/schema or
+provider/budget/retry changes. Supersede required-weight policy explicitly; never
+infer category from 1X, fragility, price or numeric thresholds. Unknown dual-service
+routing retains partial locality and existing nonblocking operations review.
+Preserve rechecking, trusted exact-summary confirmation, submission-start guards,
+review-only mode and connected synthetic submission. Verify full offline suite,
+Ruff, README/playground checks with outbound calls blocked and loopback allowed;
+update living docs, decision/questions, dashboard and handoff. No paid/model/Google
+calls or real customer data leave this machine. Changed prompt/tool language
+acceptance remains pending. Publish this reservation before product implementation.
+
 ## Nearby Search capability investigation — 2026-10-31
 
 Intention `f56e1b3` records the owner's authorization to exceed the old limit. A
