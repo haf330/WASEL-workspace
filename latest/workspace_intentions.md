@@ -10,6 +10,24 @@ real model/provider behavior, including clear-city, typo-only and conflicting ca
 Preserve model reasoning, compare whole company context, original text and existing
 ledger; use separate authorized paid experimental calls. Avoid product changes or
 unverified company rules and report limits, failures and route/service gaps honestly.
+
+### Results — 2026-10-31
+
+Two red-capable synthetic selection replays failed before the experiment fix and pass
+after it: an unexplained exact original area clue and two fuzzy areas sharing the same
+exact city. The consistency check now examines all retrieved candidates, including
+those omitted from the displayed shortlist; suggestions are not independent evidence.
+The latter ambiguous-fuzzy replay is synthetic: the captured El Marf run had one fuzzy
+candidate with Riyaq context, so its correct final area remains unverified, not proven
+wrong. Repeated model choices can still vary. Added one bounded structured-format
+correction with deterministic success/failure tests; latest live runs did not trigger it.
+Eight live synthetic reruns made 22 model calls and six Google searches; model upper
+reservations $0.0382094 are separate from the unchanged WASEL ledger and not invoice.
+Clear Marj and Dam Wal Farz selected test candidates, the conflicting and unlisted
+examples remained unresolved, and typo-only selected El Marj in both retests without
+independent ground truth. Twenty offline tests and Ruff pass. Real company coverage,
+complete candidate retrieval, service selection, Google retry, product and notification
+integration remain unverified; no live resolver code changed.
 ## Full company-first geographic strategy test — 2026-10-31
 
 Owner requests an end-to-end test of the discussed company-first flow. Bases:

@@ -48,3 +48,12 @@ The check can miss truncated candidates and does not establish company boundarie
 The prototype uses normal-service records, incomplete floor filtering and a partial
 reference; real service selection, retries and confirmed-order integration are absent.
 Do not commit raw output, company data or credentials.
+
+The experiment checks a selected candidate against all locally retrieved matches,
+not only the displayed shortlist. An unexplained exact original area clue or two
+same-context fuzzy-area candidates causes an unresolved result; model suggestions do
+not count as independent original clues. This is a conservative experimental check,
+not an authoritative company rule. An invalid model action format gets one correction
+attempt, then remains unresolved. The correction path has deterministic tests; the
+latest live retest did not encounter the malformed output again. Model-only decisions
+can still vary, and a unique fuzzy match with context is not independently verified.

@@ -38,7 +38,7 @@ class Assessment(BaseModel):
     reason: str = Field(max_length=1200)
 
 
-def check(assessment, options):
+def check(assessment, options, all_candidates=None):
     refs = {o["reference"] for o in options}
     if assessment.action == "choose_candidate":
         if (
@@ -46,6 +46,14 @@ def check(assessment, options):
             or assessment.search_query is not None
         ):
             raise ValueError("invalid_candidate")
+        selected = next(
+            o for o in options if o["reference"] == assessment.candidate_reference
+        )
+        pool = all_candidates if all_candidates is not None else options
+        if conflicting_original_area_clues(selected, pool):
+            raise ValueError("conflicting_original_area")
+        if ambiguous_fuzzy_area(selected, pool):
+            raise ValueError("ambiguous_fuzzy_area")
     elif assessment.action == "lookup":
         if assessment.candidate_reference is not None or not assessment.search_query:
             raise ValueError("invalid_lookup")
@@ -73,6 +81,61 @@ def conflicting_original_area_clues(selected, options):
             and m["source"] not in explained
         }
     )
+
+
+def ambiguous_fuzzy_area(selected, options):
+    """Flag alternatives sharing an exact context and the same fuzzy area clue."""
+    original = [m for m in selected["matches"] if m["origin"] == "original"]
+    if any(m["field"] == "area" and m["mode"] == "exact" for m in original):
+        return False
+    weak = {
+        m["source"] for m in original if m["field"] == "area" and m["mode"] == "fuzzy"
+    }
+    context = {
+        m["source"]
+        for m in original
+        if m["field"] == "old_city" and m["mode"] == "exact"
+    }
+    if not weak or not context:
+        return False
+    for option in options:
+        if option is selected or option.get("matches") is selected.get("matches"):
+            continue
+        other = [m for m in option["matches"] if m["origin"] == "original"]
+        other_weak = {
+            m["source"] for m in other if m["field"] == "area" and m["mode"] == "fuzzy"
+        }
+        other_context = {
+            m["source"]
+            for m in other
+            if m["field"] == "old_city" and m["mode"] == "exact"
+        }
+        if weak & other_weak and context & other_context:
+            return True
+    return False
+
+
+async def parse_with_format_retry(raw, judge_model, ctx, messages, calls):
+    """Retry a malformed response once; never retry a rejected selection here."""
+    try:
+        return Assessment.model_validate_json(raw)
+    except ValidationError:
+        print("MODEL FORMAT correction requested", flush=True)
+        ctx.start_model()
+        calls["model"] += 1
+        messages = [
+            *messages,
+            {"role": "assistant", "content": raw},
+            {
+                "role": "user",
+                "content": "Return one object in the required schema, with action, candidate_reference, search_query and reason. Use null for unused fields.",
+            },
+        ]
+        corrected = await judge_model.complete(messages, ctx)
+        try:
+            return Assessment.model_validate_json(corrected)
+        except ValidationError:
+            return None
 
 
 def google_area_clues(places, records):
@@ -183,31 +246,30 @@ async def run(case):
                 "total_candidates": total,
                 "google_evidence": google_evidence,
             }
-            raw = await judge_model.complete(
-                [
-                    {"role": "system", "content": prompt},
-                    {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
-                ],
-                ctx,
+            messages = [
+                {"role": "system", "content": prompt},
+                {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
+            ]
+            raw = await judge_model.complete(messages, ctx)
+            parsed = await parse_with_format_retry(
+                raw, judge_model, ctx, messages, calls
             )
+            if parsed is None:
+                print(
+                    "FINAL unresolved: invalid model format after correction",
+                    flush=True,
+                )
+                break
             try:
-                decision = check(Assessment.model_validate_json(raw), options)
-            except (ValidationError, ValueError) as error:
-                print("INVALID ACTION", type(error).__name__, raw[:2000], flush=True)
+                decision = check(parsed, options, combined)
+            except ValueError as error:
+                print("FINAL unresolved: validation", str(error)[:200], flush=True)
                 break
             print("DECISION", decision.model_dump_json(), flush=True)
             if decision.action == "choose_candidate":
                 item = next(
                     x for x in options if x["reference"] == decision.candidate_reference
                 )
-                conflict = conflicting_original_area_clues(item, options)
-                if conflict:
-                    print(
-                        "FINAL unresolved: conflicting original area clues",
-                        conflict,
-                        flush=True,
-                    )
-                    break
                 print(
                     "SELECTED",
                     item["area"],

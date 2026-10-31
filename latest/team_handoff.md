@@ -1,5 +1,19 @@
 # Team handoff
 
+## Geographic flow failure diagnosis and repair — 2026-10-31
+
+Intention `df0037a` preceded isolated experiment repairs. Two synthetic red-capable
+replays (unexplained exact area; same-context competing fuzzy areas) now pass; checks
+include all retrieved matches rather than only the displayed shortlist and ignore
+model suggestions as independent original clues. Added one bounded format correction,
+with deterministic success/failure tests; live retests did not trigger it. Eight
+synthetic live reruns made 22 model and six Google requests; separate model reservations
+$0.0382094 are not invoice and shared ledger unchanged. Clear Marj/Dam Wal Farz selected
+candidates, conflict/unlisted stayed unresolved. Typo-only chose El Marj in two retests,
+but lacks independent truth and model variability remains. Twenty offline tests and
+Ruff pass. No product resolver, service-specific assignment, real coverage, provider
+retry or end-to-end order integration is verified. Preserve the original company data.
+
 ## Full company-first geographic strategy test — 2026-10-31
 
 Intention `34e0cdb` precedes isolated `experiments/spelling-candidates/end_to_end.py`.
