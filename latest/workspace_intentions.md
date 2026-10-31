@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Company-first Google fallback experiment — 2026-10-31
+
+Owner asks to continue company-first resolver investigation. Bases workspace
+`41b8a8a`, application local `714b7e5`, remote parcel commit `1642f4e` with paired
+workspace handoff pending. Work only in isolated experiments. For weak or conflicting
+company matches, test real Google Places text search, recheck company fields against
+returned geographic names and allow a real model to assess findings. Use synthetic
+addresses, independent request accounting (owner lifted prior limit), preserve the
+existing ledger and teammate work. Report exact observed behavior, ambiguity,
+attribution and missing end-to-end product integration; never assume map proximity
+establishes company coverage. Verify and share the experiment record.
 ## Cross-field company clue experiment — 2026-10-31
 
 Owner directs comparing extracted address text with all company area, route-name and
