@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Draft geographic answer key for the 50 Gemini addresses — 2026-10-31
+
+Owner asks for drafted expected answers for the 20 development and 30 final
+Gemini-generated addresses kept only on unmerged `codex/stage1-live-verification`
+(`28c69d4`, `d794ab2`). Bases: workspace `8b71726`, application `5fda126`. Copy the
+exact address texts into a new `experiments/geography-answer-key/` with provenance,
+draft per-case expected outcome (acceptable company areas/routes or unresolved) from
+the owner-curated v7 test reference and public knowledge, with confidence and notes,
+plus a readable review sheet. Draft labels are hypotheses pending owner review, not
+geographic truth or company authority. No product change, model, Google or paid call.
+
 ## Company-first resolver integration — 2026-10-31
 
 Owner authorizes integrating the reached strategy, preserving teammate changes and
