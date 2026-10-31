@@ -12,6 +12,21 @@ mandatory initial Google search, preserve focused model follow-ups and existing
 eligibility/result/confirmation/background gates. Keep original addresses unchanged.
 Verify appropriate offline and real synthetic model behavior; record the remaining
 Google effectiveness and ambiguity limitations without claiming coverage or readiness.
+
+### Integration results
+
+Final integration verification: 1,756 full application tests, 121 focused resolver/
+reference/runtime checks and 64 intake/submission host tests pass; Ruff passes.
+Four real synthetic integrated evaluations were run under separate temporary usage
+accounting (reservation total $0.1395660, not billing; existing ledger unchanged).
+Marj retained locality and Bekaa branch with unresolved route in both trials. Tripoli
+resolved to TR05 in one trial and failed after invalid model actions in another.
+These observations keep general reasoning and Google effectiveness explicitly open.
+
+The current baseline adds only SYN-ORD-092 candidate retrieval; earlier historical
+observations and teammate parcel-service changes are preserved. Existing production
+Google adapter is retained; direct experimental Places data is not promoted into the
+production evidence contract. See company_first_resolver_notes.md for follow-up.
 ## Geographic flow failure diagnosis and repair — 2026-10-31
 
 Owner requests diagnosing and repairing inconsistent weak-spelling selections and

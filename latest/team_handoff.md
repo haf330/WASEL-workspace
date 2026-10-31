@@ -1,5 +1,24 @@
 # Team handoff
 
+## Company-first resolver integration — 2026-10-31
+
+Reservation `e39b90a` precedes application `5fda126` integration of combined area/context/route
+retrieval, fuzzy candidates alongside exact broad context, bounded model spelling
+variants, company-first comparison and focused lookup questions. Original address and
+teammate parcel-service eligibility remain unchanged; source/assignment/relationship
+and partial-result gates are retained. Existing grounded Google adapter remains.
+
+Final integration verification: 1,756 full application tests, 121 focused resolver/
+reference/runtime checks and 64 intake/submission host tests pass; Ruff passes.
+Four real synthetic integrated evaluations were run under separate temporary usage
+accounting (reservation total $0.1395660, not billing; existing ledger unchanged).
+Marj retained locality and Bekaa branch with unresolved route in both trials. Tripoli
+resolved to TR05 in one trial and failed after invalid model actions in another.
+These observations keep general reasoning and Google effectiveness explicitly open.
+
+Resume from latest/company_first_resolver_notes.md. Do not claim Google success or
+full geography acceptance. No external deployment or production-order submission.
+
 ## Geographic flow failure diagnosis and repair — 2026-10-31
 
 Intention `df0037a` preceded isolated experiment repairs. Two synthetic red-capable
