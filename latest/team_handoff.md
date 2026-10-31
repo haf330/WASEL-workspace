@@ -1,6 +1,27 @@
 # Team handoff
 
-## Geographic response reliability and intake wording — reserved 2026-10-31
+## Geographic response reliability — verified increment, 2026-10-31
+
+Reservation `a49edd5` precedes application `b361bf9`. A captured synthetic model
+response contained a valid initial clues object plus premature lookup and finish
+objects. The resolver now keeps only the validated initial action for the specific
+observed sequence, with later actions discarded and normal evidence checks retained.
+Conflicting and malformed actions remain invalid. In two real model/Google probes,
+the recovery triggered and both runs reached Google and remained unresolved. A real
+playground test also discarded a premature plan, rejected one non-source clue and
+recovered through correction; the result remained unresolved, with Taanayel locality
+potentially reflecting the landmark instead of the delivery destination. That partial
+locality problem requires investigation and is not fixed by this increment.
+
+The intake-only host emits a fixed English/Arabic summary confirmation request before
+approval. The application prompt also avoids premature saved claims. Actual playground
+confirmation and simulated submission completed. Checks: 1,577 application tests,
+66 host tests, Ruff/format and dashboard source/export checks. Preview 8791 uses the
+new code; older sessions remain. Geographic reservations at preview start were about
+$9.496 of the existing $10 ceiling. The old port 8786 hang and broader model reliability
+remain open; no real company integration is claimed.
+
+## Geographic response reliability and intake wording — reservation closed 2026-10-31
 
 Owner requests tracing El Marj and Taanayel candidates in the exported synthetic run,
 and fixing malformed geographic model responses and premature saved wording. Bases:

@@ -1,5 +1,27 @@
 # WASEL — Scalable Repository Structure
 
+## Geographic response reliability and summary wording — 2026-10-31
+
+An invented live probe captured a model response containing an initial valid clue
+object followed by a premature lookup and finish. The resolver now accepts only the
+validated initial clue object in the narrow allowed sequence, discards later actions,
+and runs normal source, evidence and company checks. Conflicting clues, malformed
+trailing actions and other invalid output remain rejected. Two real synthetic probes
+exercised discarded premature actions and reached Google; both finished unresolved.
+The change does not establish broad model-output or geographic accuracy.
+
+The intake-only playground emits a fixed bilingual confirmation request when it first
+presents a summary; it does not call the model to claim the order is already saved.
+The intake instruction also prohibits premature saved claims. Other replies remain
+model-generated. In the owner's prior run, El Marj was an initial address/company
+candidate; Google located Cascada in Taanayel and the evidence-based company search
+introduced Taanayel. The two test areas share BQA-WH1 but have different routes. The
+mall's location does not by itself establish the delivery destination. A later live
+end-to-end synthetic run remained unresolved but recorded the landmark locality
+Taanayel; whether this partial locality is supported needs investigation. The old 8786
+hang remains open; no real company integration or verified production mapping is claimed.
+
+
 ## Geographic relationships and gate evidence — 2026-10-31
 
 Background resolution now records each area clue and its company candidate references.

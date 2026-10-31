@@ -580,7 +580,7 @@ class App:
             "prompt": (ROOT / "WASEL/src/wasel_core/intake/collection_instructions.md").read_text()
             if self.intake_only
             else PROMPT,
-            "prompt_version": "required-fields-intake-v1"
+            "prompt_version": "required-fields-intake-v2"
             if self.intake_only
             else "single-order-intake-v3-contextual",
             "limits": {
@@ -1069,6 +1069,7 @@ class App:
             for entry in getattr(session, "address_lookups", [])[initial_lookups:]:
                 entry["address_context_fingerprint"] = locating_fingerprint(result["state"])
             review = flow.review()
+            summary_added = False
             if review and review.summary:
                 summary_id = "summary-" + str(review.summary.message_reference)
                 if not any(item["id"] == summary_id for item in session.transcript):
@@ -1080,7 +1081,18 @@ class App:
                             + review.summary.text,
                         }
                     )
+                    summary_added = True
             session.trace[-1]["proposal_usage"] = usage
+            if self.intake_only and summary_added:
+                reply = (
+                    "يرجى تأكيد الملخص أعلاه أو إخبارنا بما تريد تصحيحه."
+                    if proposal.response_language == "ar"
+                    else "Please confirm the summary above or tell us what to correct."
+                )
+                session.transcript.append(
+                    {"id": "a" + message_id[1:], "role": "agent", "text": reply}
+                )
+                return self.view(session)
             # The reply needs the full visible conversation and actual settled result,
             # not duplicate planning exchanges and derived company-check request payloads.
             # No merchant/source message is removed; the same byte ceiling still applies.

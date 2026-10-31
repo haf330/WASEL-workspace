@@ -1,5 +1,10 @@
 # Local single-order conversation host
 
+In intake-only mode, a newly displayed order summary gets a fixed confirmation
+request in the selected response language. The host does not claim the order is saved
+before confirmation. Other replies remain model-generated.
+
+
 ## Broad price evidence repair — 2026-10-30
 
 Use a fresh process for updated host code. The intake prompt requests the exact

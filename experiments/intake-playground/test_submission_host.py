@@ -7,13 +7,14 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
-from server import App, Budget, Handler, ThreadingHTTPServer
-from test_semantic_host import ScriptedEndpoint
 from wasel_core.checking import ReviewRefused
 from wasel_core.intake.replies import submission_reply
 from wasel_core.memory.database import MemoryUnavailable, SQLiteDatabase, UnknownCommit
 from wasel_core.memory.order_reviews import SQLiteOrderReviews
 from wasel_core.memory.submissions import SQLiteSubmissions
+
+from server import App, Budget, Handler, ThreadingHTTPServer
+from test_semantic_host import ScriptedEndpoint
 from workflow import conversation, synthetic_submission
 
 DETAILS = {
@@ -93,12 +94,13 @@ class MerchantEndpoint(ScriptedEndpoint):
         }, {}
 
 
-def setup(tmp_path, *, scenario="unprotected", synthetic=True, language="en"):
+def setup(tmp_path, *, scenario="unprotected", synthetic=True, language="en", intake_only=False):
     endpoint = MerchantEndpoint(Budget(tmp_path / "budget.sqlite3"), ["pass"] * 8)
     endpoint.language = language
     app = App(
         endpoint,
         synthetic=synthetic_submission(tmp_path / "run", scenario=scenario) if synthetic else None,
+        intake_only=intake_only,
     )
     session = app.new_session()
     endpoint.session = session
@@ -116,6 +118,19 @@ def setup(tmp_path, *, scenario="unprotected", synthetic=True, language="en"):
             wraps=flow.submitter.creation.execute_prepared
         )
     return app, session, flow
+
+
+@pytest.mark.parametrize(
+    ("language", "expected"),
+    [
+        ("en", "Please confirm the summary above or tell us what to correct."),
+        ("ar", "يرجى تأكيد الملخص أعلاه أو إخبارنا بما تريد تصحيحه."),
+    ],
+)
+def test_intake_only_summary_reply_does_not_claim_order_is_saved(tmp_path, language, expected):
+    app, session, flow = setup(tmp_path, intake_only=True, language=language)
+    assert flow.review().summary and not flow.confirmed_saved
+    assert session.transcript[-1]["text"] == expected
 
 
 def orders(app):
