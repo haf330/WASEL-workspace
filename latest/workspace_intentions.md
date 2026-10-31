@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Resolver operation explanation — 2026-10-31
+
+The owner requests a visual explanation of the existing geographic resolver before
+any further product work. Starting workspace `2d3e1419f1450fbc557a48c7093e7571372922a1`,
+application `566404fecaafbe64417902ec5d60128602b34959`. Inspect code and the latest
+synthetic run; present confirmation, background work, retrieval, evidence, gates,
+submission and known limits. Do not change application behavior, run paid calls or
+expose credentials/customer data. The visual is conversation-scoped.
+
 ## Candidate-focused geographic evidence — implementation and limits, 2026-10-31
 
 Reservation `72a7249` precedes application `566404fecaafbe64417902ec5d60128602b34959`. Candidate-specific
