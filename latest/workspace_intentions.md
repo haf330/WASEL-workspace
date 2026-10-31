@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Resolver operation explanation — completed 2026-10-31
+
+The owner requested an explanation before further product work. Inspected application
+`566404fecaafbe64417902ec5d60128602b34959`, current background and resolver code,
+provider handling and the recent synthetic run. A conversation-scoped interactive
+explanation covers confirmation/storage, candidate retrieval, model clues, Google,
+comparison, deterministic gates, background submission and current limits. It notes
+that cited evidence is not semantic proof and that company/channel integrations are
+simulated. Verified rendering and step selection in a local preview. No application
+code, product behavior, provider calls or geographic outcomes were changed.
+
 ## Resolver operation explanation — 2026-10-31
 
 The owner requests a visual explanation of the existing geographic resolver before
