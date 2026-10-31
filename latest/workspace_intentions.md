@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Cross-field company clue experiment — 2026-10-31
+
+Owner directs comparing extracted address text with all company area, route-name and
+old-city fields without treating model clue categories as authoritative. Workspace
+base `13fe565`, local application base `714b7e5`; a newer application `1642f4e` has
+appeared while the paired parcel handoff is pending. Avoid all product files. Refine
+isolated synthetic prototype, test strong, ambiguous, unmatched and route-only
+matches, and retest actual extracted clues. Keep geographic proof and Google fallback
+separate; do not claim untested integration or real company coverage. Record evidence.
 ## Company-first clue matching experiment — 2026-10-31
 
 Owner confirms company-first matching with geographic clues and Google fallback only
