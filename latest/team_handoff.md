@@ -1,5 +1,17 @@
 # Team handoff
 
+## Model comparison of geographic spelling candidates — 2026-10-31
+
+Intention `57a0a7f` precedes `experiments/spelling-candidates/compare_model.py`, a
+synthetic experiment, not the product resolver. Two four-case model trials made 16
+calls with separate in-memory reservations totaling $0.0266326, not invoice. The
+initial prompt overrequired the landmark for corroborated Marj. After a general
+instruction that an absent landmark alone is not a conflict, the model selected El
+Marj/Riyaq and Dam Wal Farz and asked for evidence on typo-only and conflicting cases.
+These are single runs, not accuracy or company-route proof; partial reference, capped
+shortlist, label quality, model variability and untested Google/service paths remain.
+Seven offline tests and Ruff pass. Shared ledger and product behavior unchanged.
+
 ## Geographic spelling candidate experiment — 2026-10-31
 
 Intention `b1c4538` preceded isolated `experiments/spelling-candidates/`; no product

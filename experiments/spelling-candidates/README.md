@@ -22,3 +22,15 @@ The second command makes three paid synthetic model requests with a separate in-
 allowance; it does not use or change the WASEL ledger. It needs existing local test
 reference and credentials. Do not commit provider output or credentials. No product
 code is modified.
+
+## Model comparison test
+
+`compare_model.py` makes eight paid synthetic model requests (clue extraction and
+candidate assessment for four addresses) with separate in-memory accounting. It
+shortlists at most 12 area-name candidates using a provisional deterministic rank,
+then asks the model to choose or request more evidence. It checks that chosen
+references exist, but it does not validate factual reasoning or assign a real route.
+The company reference is partial and normal-service-only in this experiment. Results
+can be affected by ranking, truncation, model prompt, and model variability; compare
+repeated trials and unknown-area cases before drawing conclusions. This is not the
+live resolver, and no Google fallback is exercised. Do not commit provider outputs.

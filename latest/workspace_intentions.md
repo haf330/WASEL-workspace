@@ -9,6 +9,19 @@ typo-only and conflicting/ambiguous cases. Do not count model suggestions as ind
 proof, automatically assign real routes or change product behavior. Record candidate
 selection, evidence and reasons, costs separately from the shared ledger, and limits.
 Verify offline checks and publish the workspace record; preserve teammate work.
+
+### Results — 2026-10-31
+
+Two synthetic four-case live trials made 16 model calls, with separate conservative
+in-memory reservations of $0.0131399 and $0.0134927 (not invoice). Initial prompt
+returned more-evidence for the corroborated Marj case solely because the landmark
+was absent from company data. A revised general instruction that missing landmarks
+alone are not conflicts led to El Marj/Riyaq selected, while typo-only and conflicting
+examples requested more evidence and Tripoli/Dam Wal Farez selected Dam Wal Farz.
+All results are single runs under each prompt, not measured accuracy or geographic
+truth. Partial reference, 12-area shortlist, unvalidated labels/variants, model
+variability and service-specific selection remain limits. No Google fallback or product
+behavior tested. Seven offline tests and Ruff passed; provider output stays uncommitted.
 ## Geographic spelling candidate experiment — 2026-10-31
 
 Owner requests testing model-suggested spelling variants alongside deterministic
