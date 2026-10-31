@@ -1,5 +1,34 @@
 # Workspace intentions
 
+## Explicit cross-field price conflict — intention, 2026-10-31
+
+Owner authorizes the proposed bounded SYN-ORD-064/M3 increment. Clean refreshed
+main bases: workspace `1f0b65b2877c5c03a9086cdece7673fcef9db618`, application
+`12ae14dc4fc7589775687b785a16fc7d796d4b13`. This chat owns only price-context
+grounding helpers/intake wiring, focused regressions, one reviewed fixture addition,
+measurement-seam clarification and matching documents. Sequential main, no delegation.
+
+Compare the proposed/current price with complete supported explicit price clauses
+in this order's merchant messages, including existing address/instruction carriers;
+do not infer price from arbitrary numbers or assistant messages. Whole labelled
+clauses and standalone currency amounts use existing exact-price parsing. Supported
+plain-text `تصحيح السعر ...` can supersede earlier statements in transcript order;
+final-price wording or a model correction flag alone cannot erase conflicting
+context. Hold price on conflicting amounts/currencies, including later notes with
+no price proposal; preserve independent fields and raw evidence. Existing citation,
+invalid-field, correction, completion/check/review/confirmation guards remain.
+
+Prove regressions red before the fix; retain all historical observations and eleven
+prior current values. Add one explicit current expectation, never generated from
+runtime. Measure the supplied-context guard honestly rather than claiming the
+existing citation-only function scans unavailable fields. Target M3 2/3 to 3/3;
+leave R2/fuzzy routing, unsupported language, general correction semantics,
+T001/T006/T007 and broad intake/geographic acceptance open. No schema/dependency,
+phone/routing/prompt/provider/company-policy changes, private artifacts/catalog or
+external network/LLM/Google validation. Run full offline checks/sanitized report,
+review README/living docs/dashboard (32/64 unchanged) and exact staged privacy/
+scope/whitespace. Publish application first, paired workspace next; verify refs/trees.
+
 ## Bare foreign phone formats — completed, 2026-10-31
 
 Pre-work intention/reservation `f9af6fa` was committed/pushed before changes.

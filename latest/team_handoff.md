@@ -1,5 +1,24 @@
 # Team handoff
 
+## Explicit cross-field price conflict — reserved, 2026-10-31
+
+This chat owns the bounded M3/SYN-ORD-064 intake price-context repair. Main bases:
+workspace `1f0b65b2877c5c03a9086cdece7673fcef9db618`, application
+`12ae14dc4fc7589775687b785a16fc7d796d4b13`, both freshly synchronized/clean. No
+overlapping active price reservation found; preserve previous completed work,
+previews and paused work. Commit/publish this intention before implementation.
+
+Existing exact price parsing will compare supported complete merchant price clauses
+with the proposed/current price, including uncited notes and omission-only turns.
+Only a supported explicit raw correction can supersede earlier conflicting clauses;
+model correction flags alone cannot. Preserve independent fields, raw citations and
+invalid/check/review gates. Red-first focused tests, one literal current expectation
+retaining all history/eleven earlier current values, honest measurement-seam labels,
+full offline checks and matching docs precede app-then-workspace publication. No
+external validation calls/private data/new schema/dependency/prompt/provider/phone/
+routing/company policy. Broad language/correction acceptance, R2/fuzzy routing and
+T001/T006/T007 remain open; dashboard stays 32/64. See workspace_intentions.md.
+
 ## Bare foreign phone formats — verified, 2026-10-31
 
 Narrow reservation/intention `f9af6fa` is closed by application
