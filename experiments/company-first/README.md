@@ -23,3 +23,16 @@ accepted product direction. Correctness depends on identifying that case and on 
 clue labels; a model may call an old city a specific area or a governorate broad
 context. A larger, validated geographic reference and actual fallback implementation
 are needed before any product use.
+
+## Cross-field comparison
+
+`cross_field.py` compares every non-`other` clue with the company area, old-city and
+route fields. Labels do not choose the field, although `specific_area` remains a
+fallback hint for an otherwise unmatched clue and `other` is filtered. Area matches
+can be disambiguated by a unique matching old-city context only when they match the
+same area clue. Route/old-city matches alone do not select an area. A unique exact
+area match can be a candidate even when the model calls it broad. This is an
+experimental ranking rule, not verified geography, company coverage, service/weight
+selection, or a production resolver. The fuzzy cutoff and model labels need broader
+assessment, including floor filtering and distinct area conflicts. Google remains a
+placeholder. `live_clues.py` reports both sketches using three paid model calls.

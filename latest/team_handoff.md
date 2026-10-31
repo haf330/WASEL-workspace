@@ -1,5 +1,18 @@
 # Team handoff
 
+## Cross-field company clue experiment — 2026-10-31
+
+Intention `ce28768` precedes an isolated extension to `experiments/company-first/`.
+Non-other clues are compared with all three company fields, with model labels still
+used to flag unmatched specific clues. In a replay of real extracted clues against
+the partial private test reference, the Marj clue matched El Marj/Riyaq and El
+Marji/Keserwan; matching Riyaq old-city context selected the former as a candidate.
+A fresh three-case paid synthetic model probe also selected a Marj candidate and
+requested the placeholder fallback for unknown-quarter and typo-only cases. Separate
+in-memory reservation was $0.0055105, not invoice; WASEL ledger unchanged. Fifteen
+offline tests and Ruff pass. No Google fallback, production resolver, coverage,
+service-selection or broader correctness is established. Preserve teammate parcel work.
+
 ## Company-first clue experiment — 2026-10-31
 
 Intention `8d426ba` preceded an isolated `experiments/company-first/` sketch; no

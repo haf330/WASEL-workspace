@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import httpx
+from cross_field import compare
 from prototype import Clue, CompanyArea, evaluate
 from pydantic import ValidationError
 from wasel_core.geography.execution import EvaluationContext, UsageAllowance
@@ -68,6 +69,8 @@ async def run():
                 print("CLUES", turn.model_dump_json(), flush=True)
                 clues = [Clue(c.text, c.kind) for c in turn.clues]
                 print("SKETCH", json.dumps(evaluate(clues, RECORDS)), flush=True)
+                result = compare(clues, RECORDS)
+                print("CROSS FIELD", result["action"], result.get("reason"), flush=True)
             except (ValueError, ValidationError):
                 print("INVALID", raw[:3000], flush=True)
         print("SEPARATE MODEL RESERVATION", allowance.reserved_usd, flush=True)
