@@ -1,5 +1,16 @@
 # Team handoff
 
+## Draft geographic answer key — 2026-10-31
+
+Intention `eaa079b`; application unchanged at `5fda126`. The 50 Gemini addresses,
+previously only on unmerged `codex/stage1-live-verification`, now live in
+`experiments/geography-answer-key/` with drafted expected areas/routes, forbidden
+areas, confidence and rationale. **Draft, pending owner review**; low/medium cases
+first. Company-search baseline: expected area retrieved for 42/46 resolved cases;
+17/50 retrieve a forbidden area. Next: owner review, then a repeated resolver
+baseline scored separately for correct, unresolved and wrong-route results, before
+changing name matching or guards. No model/Google call; dashboard unchanged.
+
 ## Company-first resolver integration — 2026-10-31
 
 Reservation `e39b90a` precedes application `5fda126` integration of combined area/context/route

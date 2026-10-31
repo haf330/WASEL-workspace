@@ -11,6 +11,17 @@ the owner-curated v7 test reference and public knowledge, with confidence and no
 plus a readable review sheet. Draft labels are hypotheses pending owner review, not
 geographic truth or company authority. No product change, model, Google or paid call.
 
+### Drafting results
+
+Intention `eaa079b`. `experiments/geography-answer-key/` holds the 50 exact addresses
+with drafted outcomes: 46 resolved, 4 unresolved; confidence 33 high, 14 medium,
+3 low (dev-07, dev-12, final-14). Every cited area exists in the curated reference
+with the stated normal route; schema/unit checks and Ruff pass. All cases remain
+`review: pending`. Offline retrieval baseline at application `5fda126`: the expected
+area is among candidates for 42/46 resolved cases (misses Choueifat, Arabic بدارو,
+Kaslik, Jdeideh); 17/50 also retrieve a `must_not` area. No resolver run, model,
+Google or paid call; product, living documents and dashboard unchanged.
+
 ## Company-first resolver integration — 2026-10-31
 
 Owner authorizes integrating the reached strategy, preserving teammate changes and

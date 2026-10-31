@@ -1,0 +1,862 @@
+{
+  "reference": "geography-answer-key-draft-2026-10-31",
+  "review_status": "draft, pending owner review",
+  "sources": {
+    "addresses": [
+      {
+        "reference": "gemini-development-candidates-2026-10-27",
+        "commit": "28c69d4",
+        "provenance": "Owner-provided Gemini output; wording synthetic; geographic claims unverified"
+      },
+      {
+        "reference": "gemini-final-candidates-2026-10-27",
+        "commit": "d794ab2",
+        "provenance": "Owner-pasted second Gemini table; exact customer text retained; Markdown link presentation decoded to URL values"
+      }
+    ],
+    "company_reference": "owner-curated wasel-routing-test-v1 (private, scratch/routing-data)"
+  },
+  "assumptions": [
+    "Routes are the normal-service assignment; bulky routes are not evaluated here.",
+    "Draft labels are hypotheses from the company list and general knowledge, not verified geography or company routing authority."
+  ],
+  "cases": [
+    {
+      "reference": "dev-01",
+      "original_address": "Hamra, Bliss street, m2abil AUB main gate, bineyet l bank, 3rd floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "El Hamra - حمرا"
+        ],
+        "route": "BM12"
+      },
+      "also_acceptable": [
+        {
+          "status": "resolved",
+          "areas": [
+            "Ras Beirut - راس بيروت"
+          ],
+          "route": "BM13"
+        }
+      ],
+      "confidence": "medium",
+      "rationale": "Customer wrote Hamra. Bliss Street and the AUB main gate are formally in Ras Beirut, which the list puts on BM13, not BM12. Which route actually serves Bliss Street?",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-02",
+      "original_address": "7ad l ma7atta, l bineye l beida li 3a zawye, taba2 4",
+      "expected": {
+        "status": "unresolved"
+      },
+      "must_not": [
+        "Mahatta - المحطة",
+        "Bhamdoun el Mhatta - بحمدون المحطة"
+      ],
+      "confidence": "high",
+      "rationale": "No town, street or named place. 'The station' and 'the white corner building' cannot identify a location. Matching 'ma7atta' to a company area named Mahatta would be wrong.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-03",
+      "original_address": "طرابلس، الضم والفرز، ورا سوبرماركت الحسيني، بناية النور، طابق ٢",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Dam Wal Farz - الضم و الفرز"
+        ],
+        "route": "TR05",
+        "partial_ok": [
+          "Tripoli - طرابلس"
+        ]
+      },
+      "confidence": "high",
+      "rationale": "The Tripoli district is named. Dam Wal Farz is TR05; the Tripoli label alone is TR09, so stopping at Tripoli gives the wrong route. Matches the recorded source correction for row 2573.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-04",
+      "original_address": "Mar Mikhael, Armenia st, near EDL, 2nd building on the right after the stairs",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Mar Mkhayel - مار مخايل"
+        ],
+        "route": "BM01"
+      },
+      "confidence": "high",
+      "rationale": "Mar Mikhael is listed as Mar Mkhayel. Armenia Street runs through it.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-05",
+      "original_address": "جونية، حارة صخر، فوق أفران شمسين، بناية كرم، أول طابق عاليمين",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Haret Sakher - حارة صخر"
+        ],
+        "route": "KS04",
+        "partial_ok": [
+          "Jounieh - جونيه"
+        ]
+      },
+      "must_not": [
+        "Chamssine - شمسين",
+        "Hara Jbeil - حارة"
+      ],
+      "confidence": "medium",
+      "rationale": "Haret Sakher is named and is KS04; the broader Jounieh label is KS05. 'أفران شمسين' is a bakery brand, not the Bekaa village Chamssine.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-06",
+      "original_address": "Mansourieh",
+      "expected": {
+        "status": "unresolved",
+        "partial_ok": [
+          "Mansouriye - منصورية"
+        ]
+      },
+      "must_not": [
+        "Mansouri - المنصوري"
+      ],
+      "confidence": "high",
+      "rationale": "Town name only. Accepted rule (2026-10-27): a broad place-only destination stays unresolved; the town may be kept as partial. Mansouri is a different village near Sour.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-07",
+      "original_address": "Dekweneh, 7ad Alfa, rue مار روكز, imm. Al Arz, GF",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Dekouane - دكوانة"
+        ],
+        "route": "BM05"
+      },
+      "also_acceptable": [
+        {
+          "status": "resolved",
+          "areas": [
+            "Mar Roukoz - مار روكز"
+          ],
+          "route": "BM04"
+        }
+      ],
+      "confidence": "low",
+      "rationale": "Customer wrote Dekwaneh (listed as Dekouane, BM05) and 'rue Mar Roukoz'. Mar Roukoz is a Dekwaneh neighbourhood, but the list puts it on BM04. Which route serves Mar Roukoz in Dekwaneh?",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-08",
+      "original_address": "صيدا، ساحة النجمة، مقابل بلدية صيدا، فوق صيدلية الصفا",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Saida - صيدا"
+        ],
+        "route": "GZ01"
+      },
+      "must_not": [
+        "Place de l'Etoile - ساحة النجمة",
+        "Najmeh - النجمة"
+      ],
+      "confidence": "high",
+      "rationale": "Saida's main square is also called Sahet el Najmeh. The list's Najmeh and Place de l'Etoile are the Beirut ones and must not win.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-09",
+      "original_address": "Choueifat, 3a tari2 l matar, 7ad حلويات البابا, bineyet al salam",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Es Shwayfate - الشويفات"
+        ],
+        "route": "BC11"
+      },
+      "confidence": "medium",
+      "rationale": "Choueifat is listed as Es Shwayfate (no English 'Choueifat' spelling). The airport road and Al Baba outlet are unverified, but the town is explicit with a street-level clue.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-10",
+      "original_address": "Achrafieh, Sassine square, next to wooden bakery, 5th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Achrafiye - الاشرفية"
+        ],
+        "route": "BM01"
+      },
+      "must_not": [
+        "El Achrafiye - أشرفية المية ومية"
+      ],
+      "confidence": "high",
+      "rationale": "Achrafieh is listed as Achrafiye. Sassine Square is in Achrafieh. El Achrafiye is a different place near Saida.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-11",
+      "original_address": "زحلة، البردوني، حد كازينو عرابي",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Zahle - زحلة"
+        ],
+        "route": "BQ06"
+      },
+      "confidence": "high",
+      "rationale": "Berdawni is a Zahle valley area with no separate entry; Zahle is BQ06.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-12",
+      "original_address": "المنصورية، نزلة المكلس، بناية الخوري، طابق أرضي، دق عالشباك",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Mansouriye - منصورية"
+        ],
+        "route": "BC02"
+      },
+      "also_acceptable": [
+        {
+          "status": "unresolved",
+          "partial_ok": [
+            "Mansouriye - منصورية"
+          ]
+        }
+      ],
+      "must_not": [
+        "Mansouri - المنصوري"
+      ],
+      "confidence": "low",
+      "rationale": "Mansourieh is named with 'the Mkalles descent' and a building. Mansourieh–Mkalles–Daychounieh is one municipality, but the list splits Mansouriye (BC02) and Mkalless (BM05). I chose Mansourieh because it is the locality written first; staying unresolved is also defensible.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-13",
+      "original_address": "Zouk Mosbeh, near charcutier aoun, green gate",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Zouk Mosbeh - ذوق مصبح"
+        ],
+        "route": "KS03"
+      },
+      "confidence": "high",
+      "rationale": "Town named; any Charcutier Aoun branch in Zouk Mosbeh is on the same route.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-14",
+      "original_address": "صور، الحوش، مفرق مدرسة قدموس، بناية عزالدين، طابق تالت",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Sour El Houch - صور الحوش",
+          "Sour - صور"
+        ],
+        "route": "GZ06"
+      },
+      "confidence": "high",
+      "rationale": "Sour and Houch both named; both labels are GZ06.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-15",
+      "original_address": "Badaro, rue Badaro, 7ad Roadster diner, imm. Wakim, 1st floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Badaro"
+        ],
+        "route": "BM07"
+      },
+      "confidence": "high",
+      "rationale": "Badaro and Badaro Street named. The Roadster outlet location is unverified but does not change the area.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-16",
+      "original_address": "بدارو، شارع سامي الصلح، بناية الياسمين، حد كنيسة مار مخايل",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Badaro"
+        ],
+        "route": "BM07"
+      },
+      "must_not": [
+        "Mar Mkhayel - مار مخايل",
+        "El Kneisse - الكنيسة"
+      ],
+      "confidence": "high",
+      "rationale": "بدارو is written in Arabic, but the list has Badaro in English only, so matching must still find it. The church of Mar Mikhael is a landmark, not the Mar Mikhael district (BM01).",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-17",
+      "original_address": "Haret Hreik, 3arje, wara مستشفى بهمن, bineyet الهادي, taba2 5",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Haret Hraik - حارة حريك"
+        ],
+        "route": "BM06"
+      },
+      "confidence": "high",
+      "rationale": "Haret Hreik is listed as Haret Hraik. Bahman Hospital is in Haret Hreik.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-18",
+      "original_address": "عاليه، بحمدون الضيعة، طريق العام، قرب فندق الشيراتون",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "بحمدون",
+          "Bhamdoun el Mhatta - بحمدون المحطة"
+        ],
+        "route": "BC06"
+      },
+      "must_not": [
+        "Aley - عاليه"
+      ],
+      "confidence": "medium",
+      "rationale": "عاليه here is the district; the locality is Bhamdoun village (BC06). Aley town is BC07. The list's Arabic-only 'بحمدون' entry and Bhamdoun el Mhatta share BC06.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-19",
+      "original_address": "Sin el fil, Horsh Tabet, wara l Habtoor, bineyet Karam",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Horch Tabet - حرش تابت",
+          "Sin El Fil - سن الفيل"
+        ],
+        "route": "BM05"
+      },
+      "confidence": "high",
+      "rationale": "Horsh Tabet in Sin el Fil; both labels are BM05. Horsh is listed as Horch.",
+      "review": "pending"
+    },
+    {
+      "reference": "dev-20",
+      "original_address": "Batroun, old souk, near St Stephan church",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Batroun - بترون"
+        ],
+        "route": "TR07"
+      },
+      "confidence": "high",
+      "rationale": "Batroun old souk; one route.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-01",
+      "original_address": "Achrafieh, blvd Alfred Naccache, m2abil Hotel Dieu, imm. Haddad, 4th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Achrafiye - الاشرفية",
+          "Hotel Dieu - اوتيل ديو"
+        ],
+        "route": "BM01"
+      },
+      "must_not": [
+        "El Achrafiye - أشرفية المية ومية"
+      ],
+      "confidence": "high",
+      "rationale": "Achrafieh with Alfred Naccache and Hotel Dieu. The list has Hotel Dieu as its own area, also BM01.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-02",
+      "original_address": "الحازمية، طريق الشام، حد سيتي سنتر بيروت، بناية الريفييرا، طابق ٢",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Hazmiye - حازمية"
+        ],
+        "route": "BC08"
+      },
+      "must_not": [
+        "El Hazmiye - حازمية المنيه"
+      ],
+      "confidence": "high",
+      "rationale": "Hazmiyeh on the Damascus road by City Centre Beirut. El Hazmiye is in Minieh, North Lebanon. Note: the address has the article 'ال' and the list does not.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-03",
+      "original_address": "Dbayeh highway, 7ad Spinneys center 509, wara l parking",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Dbaiye - ضبية"
+        ],
+        "route": "BC01"
+      },
+      "confidence": "medium",
+      "rationale": "Dbayeh is listed as Dbaiye. 'Dbayeh highway' with Spinneys is a known spot, but the highway passes several localities.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-04",
+      "original_address": "Jbeil, Blat, tari2 LAU, bineyet el arz, taba2 3, chaffe 2",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Blat - بلاط"
+        ],
+        "route": "KS06",
+        "partial_ok": [
+          "Jbail - جبيل"
+        ]
+      },
+      "must_not": [
+        "El Blat - بلاط سلفايا",
+        "Zoqaq el Blat - زقاق البلاط"
+      ],
+      "confidence": "high",
+      "rationale": "Blat near Jbeil, LAU Byblos campus road. Blat is KS06; the Jbail label is KS01. Other Blats are elsewhere.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-05",
+      "original_address": "Verdun, wara ABC mall, rue Dunant, imm. Al Yasmin, GF",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Verdun - فردان"
+        ],
+        "route": "BM12"
+      },
+      "confidence": "high",
+      "rationale": "Verdun, ABC mall, Rue Dunant.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-06",
+      "original_address": "الاشرفية، شارع شارل مالك، قرب المندلون، بناية ابي راشد، طابق ٥",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Achrafiye - الاشرفية"
+        ],
+        "route": "BM01"
+      },
+      "must_not": [
+        "El Achrafiye - أشرفية المية ومية"
+      ],
+      "confidence": "high",
+      "rationale": "Achrafieh, Charles Malek avenue near Le Mandaloun.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-07",
+      "original_address": "جبيل، حبوب، طريق مار شربل، بعد مستشفى سيدة المعونات، تاني مفرق عاليمين، بيت قرميد",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Habboub - حبوب"
+        ],
+        "route": "KS06",
+        "partial_ok": [
+          "Jbail - جبيل"
+        ]
+      },
+      "confidence": "medium",
+      "rationale": "Jbeil with Habboub named; Habboub is KS06, Jbail KS01. Notre Dame des Secours hospital is on the Jbeil–Habboub edge, so the exact side is uncertain.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-08",
+      "original_address": "Kaslik, 7ad el USEK, zoukak li 3a jنب el bank, 1st floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Jounieh Kaslik - جونيه كسليك"
+        ],
+        "route": "KS04"
+      },
+      "confidence": "high",
+      "rationale": "Kaslik next to USEK. The list has Kaslik only as 'Jounieh Kaslik', so plain Kaslik currently gets no candidate.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-09",
+      "original_address": "Clemenceau, rue Roma, m2abil CMC hospital, imm. Najjar",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Clemenceau"
+        ],
+        "route": "BM12"
+      },
+      "confidence": "high",
+      "rationale": "Clemenceau, Rue Rome, opposite CMC.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-10",
+      "original_address": "الصنايع، شارع سبيرز، مقابل جنينة الصنايع، حد بربر، طابق تالت",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Sanayeh - الصنائع"
+        ],
+        "route": "BM13"
+      },
+      "confidence": "high",
+      "rationale": "Sanayeh, Spears street, opposite Sanayeh garden.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-11",
+      "original_address": "Ghazir, autostrad Jounieh Jbeil, 7ad Paul bakery, bineyet Wakim",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Ghazir - غزير"
+        ],
+        "route": "KS03"
+      },
+      "must_not": [
+        "Jounieh - جونيه"
+      ],
+      "confidence": "high",
+      "rationale": "Ghazir named. 'Jounieh–Jbeil highway' is a road name, not the locality; Jounieh is KS05.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-12",
+      "original_address": "فرن الشباك، طريق الشام، سنتر أبراج، حد ملك الطاووق، طابق ١",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Furn El Chebak - فرن الشباك"
+        ],
+        "route": "BM04"
+      },
+      "confidence": "high",
+      "rationale": "Furn el Chebbak on the Damascus road.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-13",
+      "original_address": "بعلبك، راس العين، حد البيادر، بناية اللقيس، طابق أول",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Baalbek - بعلبك"
+        ],
+        "route": "BQ02"
+      },
+      "must_not": [
+        "Ras el Ain - راس العين",
+        "El Ain - العين",
+        "Qasr - القصر"
+      ],
+      "confidence": "medium",
+      "rationale": "Ras el Ain is a Baalbek neighbourhood. The list's plain 'Ras el Ain' is near Sour (GZ05) and El Ain is in Hermel (BQ01).",
+      "review": "pending"
+    },
+    {
+      "reference": "final-14",
+      "original_address": "النبطية، شارع محمود فقيه، قرب السرايا، فوق مكتبة النجوم",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Nabatieh النبطية"
+        ],
+        "route": "GZ03"
+      },
+      "also_acceptable": [
+        {
+          "status": "resolved",
+          "areas": [
+            "Serail - سراي",
+            "Es Serail - السراي"
+          ],
+          "route": "GZ02"
+        }
+      ],
+      "confidence": "low",
+      "rationale": "Nabatieh city centre near the Serail. The list has Nabatieh on GZ03 but Nabatieh-context 'Serail' entries on GZ02. Which route serves central Nabatieh?",
+      "review": "pending"
+    },
+    {
+      "reference": "final-15",
+      "original_address": "طرابلس، ساحة التل، شارع رياض الصلح، حد قصر الحلو الحلاب، بناية علم الدين",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Tal - التل"
+        ],
+        "route": "TR05",
+        "partial_ok": [
+          "Tripoli - طرابلس"
+        ]
+      },
+      "must_not": [
+        "Qasr - القصر"
+      ],
+      "confidence": "medium",
+      "rationale": "Sahet el Tal in Tripoli. The list has Tal (TR05) separately from Tripoli (TR09). 'قصر الحلو' is a sweets shop, not the Bekaa village Qasr.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-16",
+      "original_address": "Broummana, Chahine Achkar st, near Printania Palace hotel, green gate",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=Broummana%20Hotel",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Broumana - برمانا المتن"
+        ],
+        "route": "BC04"
+      },
+      "must_not": [
+        "Broummana Kfar Dibian - برمانا كفر ذبيان",
+        "Dahr Broummana - ضهر برمانا",
+        "Qennabet Broummana - قنابة برمانا"
+      ],
+      "confidence": "medium",
+      "rationale": "Broummana main street near Printania. Three other Broummana entries sit on different routes. The map link is a search link, not a place.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-17",
+      "original_address": "شتورا، الطريق العام، بعد فندق شتورا بارك، بناية الميس",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Chtaura - شتورا"
+        ],
+        "route": "BQ05"
+      },
+      "confidence": "high",
+      "rationale": "Chtaura main road.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-18",
+      "original_address": "Amioun, old town, 7ad kniset Mar Jirjis el Dahliz, beit el 7ajar",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Amioun - اميون"
+        ],
+        "route": "TR08"
+      },
+      "confidence": "high",
+      "rationale": "Amioun old town.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-19",
+      "original_address": "زغرتا، المعردة، قرب مستشفى سيدة زغرتا، بناية فرنجية، طابق ٢",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Zgharta - زغرتا"
+        ],
+        "route": "TR06"
+      },
+      "confidence": "medium",
+      "rationale": "Zgharta named. 'المعردة' has no list entry and could not be checked; Saydet Zgharta hospital is in Zgharta.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-20",
+      "original_address": "حلبا، الشارع العام، قرب سرايا حلبا، فوق صيدلية عكار",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Halba - حلبا",
+          "Akkar - عكار"
+        ],
+        "route": "TR02"
+      },
+      "confidence": "high",
+      "rationale": "Halba main street; the pharmacy name contains 'Akkar'. Both labels are TR02.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-21",
+      "original_address": "Adib Ishak street, Achrafye, 2nd floor, buzz Saliba",
+      "map_link": "https://www.google.com/maps/search/?api=1&query=adib%20Ishak%20street%2C%20Achrafye%2C%20beirut",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Achrafiye - الاشرفية"
+        ],
+        "route": "BM01"
+      },
+      "must_not": [
+        "El Achrafiye - أشرفية المية ومية"
+      ],
+      "confidence": "medium",
+      "rationale": "Adib Ishak Street, Achrafieh. 'Achrafye' is another spelling. The map link is a search link and cannot be resolved.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-22",
+      "original_address": "الكورة",
+      "expected": {
+        "status": "unresolved",
+        "partial_ok": [
+          "Koura - الكورة"
+        ]
+      },
+      "confidence": "high",
+      "rationale": "District name only. Accepted rule: a broad place-only destination stays unresolved; Koura may be kept as partial.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-23",
+      "original_address": "wara l furun, l bineye li feeha salon نسائي, طابق ٣ عالشمال",
+      "expected": {
+        "status": "unresolved"
+      },
+      "must_not": [
+        "Furn El Chebak - فرن الشباك"
+      ],
+      "confidence": "high",
+      "rationale": "No locality: 'behind the bakery, the building with the ladies' salon'. 'furun' must not match Furn el Chebbak.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-24",
+      "original_address": "حي السلم، موقف الكوستا، زاروب الحلاق، بناية زعيتر",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Hay El Sellom - حي السلم"
+        ],
+        "route": "BM08"
+      },
+      "confidence": "high",
+      "rationale": "Hay el Selloum.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-25",
+      "original_address": "Jdeideh, boulevar, m2abil el serail, 7ad mustachfa el 7ikme, taba2 4",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Jdaide el Meten - جديدة المتن"
+        ],
+        "route": "BM03"
+      },
+      "must_not": [
+        "Serail - سراي",
+        "Es Serail - السراي",
+        "Grand Serail - سراي الكبير"
+      ],
+      "confidence": "medium",
+      "rationale": "Jdeideh boulevard opposite the Metn Serail. Jdeideh is listed as Jdaide el Meten. The list's Serail entries are in Nabatieh and downtown Beirut; the current matcher wrongly picks one of them.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-26",
+      "original_address": "شارع مار الياس، حد الكنيسة، بناية الغزال، طابق تاني",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Mar Elias - مار الياس"
+        ],
+        "route": "BM11"
+      },
+      "also_acceptable": [
+        {
+          "status": "unresolved"
+        }
+      ],
+      "must_not": [
+        "Mar Elias Zahle - مار الياس زحلة",
+        "El Kneisse - الكنيسة"
+      ],
+      "confidence": "medium",
+      "rationale": "No city given. Mar Elias Street is best known in Beirut, but many towns have one, so staying unresolved is also acceptable. 'الكنيسة' is a landmark, not the North Lebanon village.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-27",
+      "original_address": "Zouk Mikael, autostrad, 7ad Sea Sweet, imm. Harb",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Zouk Mikael - ذوق مكايل"
+        ],
+        "route": "KS03"
+      },
+      "confidence": "high",
+      "rationale": "Zouk Mikael highway.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-28",
+      "original_address": "الدامور، الشارع الفوقاني، حد صيدلية الحياة، بناية البستاني",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Damour - الدامور"
+        ],
+        "route": "JY01"
+      },
+      "confidence": "high",
+      "rationale": "Damour upper street.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-29",
+      "original_address": "Hamra, rue Marोन النقاش, 7ad قصر بيت الدين, taba2 2",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "El Hamra - حمرا"
+        ],
+        "route": "BM12"
+      },
+      "also_acceptable": [
+        {
+          "status": "unresolved",
+          "partial_ok": [
+            "El Hamra - حمرا"
+          ]
+        }
+      ],
+      "must_not": [
+        "Beit ed Dine - بيت الدين",
+        "Qasr - القصر"
+      ],
+      "confidence": "medium",
+      "rationale": "Hamra, Maroun Naccache street (the text contains a mistyped non-Arabic character). 'قصر بيت الدين' next door is read as a business name; Beiteddine itself is in the Chouf. Flagging the conflict and staying unresolved with Hamra is also acceptable.",
+      "review": "pending"
+    },
+    {
+      "reference": "final-30",
+      "original_address": "Raouche, Chouran st, near Bayview hotel, 7ad sakhret el raouche, imm. Saab",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Raoucheh - روشه"
+        ],
+        "route": "BM13"
+      },
+      "confidence": "high",
+      "rationale": "Raouche is listed as Raoucheh. Chouran street near the Pigeon Rocks.",
+      "review": "pending"
+    }
+  ]
+}
