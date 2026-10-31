@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Company-first clue matching experiment — 2026-10-31
+
+Owner confirms company-first matching with geographic clues and Google fallback only
+for weak or conflicting matches. Bases workspace `efcc652`, application `714b7e5`.
+Preserve the teammate's active parcel-service/routing work. First evaluate an isolated
+synthetic prototype across strong, typo, broad-plus-unlisted and ambiguous cases;
+identify when Google is needed and avoid assuming company coverage or resolving from
+broad old-city/route evidence alone. No production edits or overriding existing ledger.
+Verify and record evidence, limitations and remaining decisions before proposing any
+product integration; live model/provider behavior must not be inferred from offline tests.
 ## Explicit parcel-service classification — reserved, 2026-10-31
 
 Owner requests replacing mandatory exact-weight intake with evidence-supported
