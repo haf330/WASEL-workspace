@@ -1,5 +1,18 @@
 # Team handoff
 
+## Nearby Search capability investigation — 2026-10-31
+
+Intention `f56e1b3` records the owner's authorization to exceed the old limit. A
+separate Google Places probe (`experiments/candidate-first/places_nearby.py`) made
+seven paid requests outside the unchanged WASEL ledger: three Place Details, three
+Nearby Search, one Text Search. Cascada and Tripoli Castle each returned 20 nearby
+places (500 m, distance-ranked), largely businesses. Location-biased Text Search for
+Marj returned a locality point about 2.07 km straight-line from Cascada; this is no
+company-boundary or route proof. No model, end-to-end resolver or product code was
+changed. Raw output was not committed. Google describes address descriptors as
+experimental outside India. Three existing retrieval tests and Ruff pass. Preserve the
+existing ledger and account for the seven separate calls; actual billing is unknown.
+
 ## Nearby geographic context experiment — 2026-10-31
 
 Intention `044c37a` preceded `experiments/candidate-first/nearby_context.py`, a

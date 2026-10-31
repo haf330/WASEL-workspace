@@ -50,3 +50,14 @@ It prints findings and source attributions but does not call the model or resolv
 company area. Calls are paid and can stop at existing time, HTTP and budget limits.
 Do not commit output, credentials or routing data. An empty structured response is
 reported as a provider error; it is not evidence that nearby places do not exist.
+
+## Places Nearby Search investigation
+
+`places_nearby.py --case marj` or `--case tripoli` makes paid Place Details and
+Nearby Search (New) calls directly with the existing Google credentials. It uses a
+fixed, public example place ID, requests a 500 m circle ranked by distance and up to
+20 results, and prints their fields. `--search-text 'Marj Lebanon'` adds a paid
+location-biased Text Search. The text is an example, not a special resolution rule.
+These experimental calls do not use or change the WASEL ledger; their count must be
+recorded separately and actual costs checked in Google billing. Do not commit raw
+Google responses. This is not an end-to-end address lookup or company-route decision.

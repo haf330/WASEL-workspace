@@ -10,6 +10,19 @@ separate paid experimental calls rather than altering or resetting ledger histor
 Use known landmark identity only as a test input, not a product rule. Observe actual
 nearby names, source fields and limitations, and avoid private customer data. Record
 findings, independent request counts and unresolved routing/company boundaries.
+
+### Results — 2026-10-31
+
+Google Nearby Search worked for two known synthetic landmark IDs. Cascada and Tripoli
+Castle each returned 20 nearby records inside a 500 m query; the former results were
+mostly businesses, not a Marj area. A separate location-biased Text Search for Marj
+returned one locality point about 2.07 km straight-line from Cascada; this is not proof
+of a boundary or company assignment. Seven Google Places requests were made separately
+from the unchanged $9.99190063 WASEL reservation ledger: three Place Details, three
+Nearby Search and one Text Search. Actual billing is not known. Google says nearby
+address descriptors are experimental outside India. No model or product resolver was
+run, and no end-to-end generalization is established. Offline retrieval tests and Ruff
+passed. Public example IDs and code are tracked; raw provider outputs are not.
 ## Nearby geographic context experiment — 2026-10-31
 
 Owner requests a general Google query for nearby areas, streets and landmarks and
