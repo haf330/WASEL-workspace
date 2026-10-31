@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Candidate-first Google comparison experiment — 2026-10-31
+
+Owner requests an experiment that retrieves company candidates using area, route
+name and old-city clues, asks Google to compare them with address context, and keeps
+the model available to reason and request follow-up evidence. Starting workspace
+`7358cd216567727a01671df819ac44ca7378d93d`, application
+`566404fecaafbe64417902ec5d60128602b34959`. Use synthetic geographic cases and the
+existing partial test reference, preserve original user sessions and secrets, make
+no production behavior changes. Record actual provider output, candidate retrieval,
+model choices and evidence/semantic limitations; compare against existing behavior
+where supported. Respect configured budget/limits and label synthetic outcomes.
+
 ## Resolver operation explanation — completed 2026-10-31
 
 The owner requested an explanation before further product work. Inspected application
