@@ -11,6 +11,21 @@ addresses, independent request accounting (owner lifted prior limit), preserve t
 existing ledger and teammate work. Report exact observed behavior, ambiguity,
 attribution and missing end-to-end product integration; never assume map proximity
 establishes company coverage. Verify and share the experiment record.
+
+### Results — 2026-10-31
+
+Three live Google Places text requests and four separate synthetic model calls were
+made outside the preserved WASEL ledger. In the typo example Google returned Riyaq
+landmarks and no evidence identifying El Marf; local recheck retained fallback. The
+model tried a broad Riyaq resolution but returned an invalid structured action. For
+Tripoli/Dam Wal Farz, Google returned a dessert shop named Dam w Farez in Tripoli; the
+exact matcher found only Tripoli in its address, not the spelling variant. The sketch
+retained ambiguity between broad Tripoli and Dam Wal Farz; model favored the specific
+area but emitted invalid actions, including on one correction attempt. No valid model
+follow-up or final route was established. Seventeen offline tests and Ruff pass.
+This exposes limitations in clue specificity, distinguishing landmarks from areas,
+variant matching and model action validity. Live resolver and shared ledger unchanged;
+raw Google results uncommitted. These probes do not validate company geography.
 ## Cross-field company clue experiment — 2026-10-31
 
 Owner directs comparing extracted address text with all company area, route-name and

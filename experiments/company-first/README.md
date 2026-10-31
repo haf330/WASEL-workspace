@@ -36,3 +36,16 @@ experimental ranking rule, not verified geography, company coverage, service/wei
 selection, or a production resolver. The fuzzy cutoff and model labels need broader
 assessment, including floor filtering and distinct area conflicts. Google remains a
 placeholder. `live_clues.py` reports both sketches using three paid model calls.
+
+## Google fallback probe
+
+`google_fallback.py --case typo` and `--case district` use the private partial test
+reference plus paid Google Places Text Search and model calls. Calls use separate
+experimental accounting, not the unchanged WASEL ledger. These synthetic examples are
+not customer data. Returned place names/addresses are matched as search clues, not
+company identity or destination proof. The script permits up to one format correction
+and bounded model-requested follow-ups, but the exercised runs did not reach a valid
+follow-up. The `google` decision is a prototype, not the live resolver. Inspect all
+outputs carefully; Google place names can describe businesses rather than areas and the
+simple exact matching can confuse broad context with a specific geographic clue. Do not
+commit provider output or credentials.

@@ -1,5 +1,18 @@
 # Team handoff
 
+## Company-first Google fallback experiment — 2026-10-31
+
+Intention `7b6a87f` precedes `experiments/company-first/google_fallback.py`; no product
+or shared ledger changes. Three direct paid Google Places text requests and four paid
+synthetic model calls used separate experimental accounting. Riyaq/El Marf returned
+Riyaq landmarks, not support for El Marf; model's broad resolution was structurally
+invalid. Tripoli/Dam Wal Farz returned a dessert shop named Dam w Farez; exact matching
+picked only broad Tripoli, and the sketch did not distinguish broad from specific
+company matches. The model favored Dam Wal Farz but returned invalid actions even on
+one correction. No valid follow-up or final route was established. Seventeen offline
+tests and Ruff pass. Need stronger candidate comparison and action reliability before
+any end-to-end or product claim; continue preserving the parcel-service work.
+
 ## Cross-field company clue experiment — 2026-10-31
 
 Intention `ce28768` precedes an isolated extension to `experiments/company-first/`.
