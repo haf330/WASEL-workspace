@@ -1,5 +1,29 @@
 # Workspace intentions
 
+## Cross-field company clue experiment — 2026-10-31
+
+Owner directs comparing extracted address text with all company area, route-name and
+old-city fields without treating model clue categories as authoritative. Workspace
+base `13fe565`, local application base `714b7e5`; a newer application `1642f4e` has
+appeared while the paired parcel handoff is pending. Avoid all product files. Refine
+isolated synthetic prototype, test strong, ambiguous, unmatched and route-only
+matches, and retest actual extracted clues. Keep geographic proof and Google fallback
+separate; do not claim untested integration or real company coverage. Record evidence.
+
+### Results — 2026-10-31
+
+Cross-field sketch compares non-other clues with area, old-city and route names;
+model categories are not used to choose fields but still signal unmatched specific
+clues and filter other. A single exact area is a candidate; one matching old-city
+context can distinguish same-name area matches. Route/context-only, conflicts and
+unmatched specific clues fall back; fuzzy spelling only corroborates an exact match.
+The prior real-model Marj clue extraction against the partial private test reference
+matched El Marj under Riyaq and El Marji under Keserwan; Riyaq context selected El
+Marj as candidate. It was not tested as a confirmed real company assignment. Three
+new synthetic model calls separately reserved $0.0055105 (not invoice); the Marj
+case selected a candidate, unknown-quarter and typo-only requested the placeholder
+fallback. Fifteen offline tests and Ruff pass. Actual Google fallback, service-specific
+assignments, floor filtering, wider accuracy and production integration remain untested.
 ## Company-first clue matching experiment — 2026-10-31
 
 Owner confirms company-first matching with geographic clues and Google fallback only
@@ -51,7 +75,8 @@ Published reservation `efcc6525372a82d21501d3bdf8f2a036be4791c9` preceded produc
 work. Application **`1642f4e210b41992fb036683800001d29216b137`** is committed, pushed and exact
 remote-main verified. This paired workspace record closes only the classification
 increment; workspace refresh fast-forwarded independent company-first experiments
-through `13fe565` intact. Existing main in both repos; no branch/worktree/delegation.
+through `13fe565`, then merged the later published `ce28768` / `41b8a8a` records
+intact before publication. Existing main in both repos; no branch/worktree/delegation.
 
 Offline verified: **1,753 full application tests**, **358 final focused tests**,
 **78 playground host tests**, **54 playground assertions**, **11 README Python examples**,

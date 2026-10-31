@@ -92,8 +92,10 @@ was published before implementation, from workspace `4155bdc` and application
 `714b7e5`. Verified application main is **`1642f4e210b41992fb036683800001d29216b137`**,
 committed, pushed and exact remote-ref verified before this paired workspace record.
 The final refresh preserved independent workspace company-first experiments
-`8d426ba` / `13fe565` by inspected fast-forward; they do not alter this product
-increment or authorize calls under this task. Both checkouts use existing main,
+`8d426ba` / `13fe565` by inspected fast-forward, then merged the independently
+published `ce28768` / `41b8a8a` experiment records while publishing this completed
+increment. Those changes do not alter product behavior or authorize calls under
+this task. Both checkouts use existing main,
 with no new branch/worktree/delegation. Paused work and prior previews remain.
 
 Offline verified: **1,753 full application tests**, **358 final focused tests**,
