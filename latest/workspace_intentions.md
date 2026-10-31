@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Model comparison of geographic spelling candidates — 2026-10-31
+
+Owner requests a live test of model comparison of original geographic address clues,
+model-suggested spellings and company candidates. Bases workspace `93c5923`, app
+`1642f4e`. Use isolated synthetic inputs and the partial test reference; test clear,
+typo-only and conflicting/ambiguous cases. Do not count model suggestions as independent
+proof, automatically assign real routes or change product behavior. Record candidate
+selection, evidence and reasons, costs separately from the shared ledger, and limits.
+Verify offline checks and publish the workspace record; preserve teammate work.
 ## Geographic spelling candidate experiment — 2026-10-31
 
 Owner requests testing model-suggested spelling variants alongside deterministic
