@@ -16,6 +16,18 @@ pending, dev vs held-out final. Tune only on dev cases. Owner authorizes paid mo
 and Google calls without a budget cap; separate experimental accounting with a
 safety stop, shared ledger untouched. No product change unless results justify it.
 
+### Experiment results
+
+Intention `015a9fb`. `experiments/agentic-resolver/` holds the search, loop, frozen
+instructions, runner, scorer and 9 offline tests (Ruff passes). Instructions were
+tuned on dev cases only (v2 13/20 → v5 39/40). Frozen campaign, 50 cases × 3:
+tool loop 138/150 correct (held-out final 79/90), 3 wrong route, 9 missed, 0 failed,
+reported model cost $0.04, 32 Google requests. Current resolver 24/150 (final
+15/90), 5 wrong route, 58 missed, 63 failed (all its own `invalid_model_output`),
+$0.18, 227 Google requests; its first campaign was discarded as throttling-only.
+Single model, partly reviewed key; Google's contribution not isolated. No product
+change; living documents and dashboard unchanged pending an owner decision.
+
 ## Draft geographic answer key for the 50 Gemini addresses — 2026-10-31
 
 Owner asks for drafted expected answers for the 20 development and 30 final

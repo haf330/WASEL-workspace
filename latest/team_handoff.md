@@ -1,5 +1,15 @@
 # Team handoff
 
+## Tool-loop geographic resolver experiment — 2026-10-31
+
+Intention `015a9fb`; application unchanged at `5fda126`. Isolated
+`experiments/agentic-resolver/` gives the model company-search and Google tools in a
+short loop; code accepts only searched areas and takes routes from the list. On the
+answer key (50 × 3, GPT-6 Luna): tool loop 138/150 correct, held-out 79/90, 3 wrong
+routes; current product resolver 24/150, 63 of its own invalid-output failures.
+Open: final-14/final-26 patterns, Google contribution (no-Google run), 33 unreviewed
+key cases, other models. Product integration is not decided or started.
+
 ## Draft geographic answer key — 2026-10-31
 
 Intention `eaa079b`; application unchanged at `5fda126`. The 50 Gemini addresses,
