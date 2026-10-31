@@ -10,6 +10,18 @@ focused follow-ups. Use diverse cases, preserve unrelated teammate work, existin
 limits and shared ledger, and report empty responses, model failures and unresolved
 results honestly. Do not claim company boundary knowledge or a production change.
 
+### Results — 2026-10-31
+
+The separate address-led experiment asks Google for location context before the
+model compares company candidates. Marj returned one Cascada finding whose summary
+repeated the address area names; the model finished unresolved. That summary does
+not independently prove each geographic relationship. A generic-school Tripoli
+example returned Tripoli Castle; the model requested a relationship lookup but
+included incompatible fields in its JSON, so the experiment rejected it. These two
+cases do not establish robustness, test a named unlisted neighborhood, or validate
+company boundaries. No product behavior changed. Raw outputs stay ignored. The shared
+ledger records $9.95790063 in reservations against its $10 cap, not an invoice.
+
 ## Explicit cross-field price conflict — intention, 2026-10-31
 
 Owner authorizes the proposed bounded SYN-ORD-064/M3 increment. Clean refreshed

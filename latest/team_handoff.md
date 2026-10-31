@@ -1,5 +1,17 @@
 # Team handoff
 
+## General address-led evidence experiment — 2026-10-31
+
+Intention `7320a58` preceded the separate `experiments/candidate-first/address_led.py`
+probe, based on application `12ae14d`. It does not change product behavior. The
+Marj location query returned a Cascada finding naming the address clues, but its
+summary could echo the request; the model concluded unresolved. A generic-school
+Tripoli query returned Tripoli Castle; the model emitted an invalid lookup action
+and the probe rejected it. These two cases do not validate geographic relationships,
+company routes, or named unlisted-neighborhood handling. Preserve raw outputs in
+ignored scratch. Ledger reservations are $9.95790063 of $10, not actual cost; respect
+this cap. The active price task remains independent and must not be overwritten.
+
 ## Explicit cross-field price conflict — reserved, 2026-10-31
 
 This chat owns the bounded M3/SYN-ORD-064 intake price-context repair. Main bases:

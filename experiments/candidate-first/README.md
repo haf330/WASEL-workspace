@@ -24,3 +24,19 @@ or provider error is reported as such, not treated as an assignment.
 The three cases demonstrate retrieval, not a representative accuracy evaluation.
 The company-reference file is private and not supplied by this experiment. The local
 configuration describes it as a partial test reference, not a validated map.
+
+## Address-led variant
+
+`address_led.py` retains the same bounded experimental model and candidate retrieval,
+but asks Google to locate geographic clues before comparing them with company data.
+It includes a generic-school Tripoli variation; that case does not establish coverage
+for an unlisted named neighborhood. Examples:
+
+```sh
+python experiments/candidate-first/address_led.py --case marj
+python experiments/candidate-first/address_led.py --case tripoli --live
+```
+
+A Google-generated summary may repeat details from its query. A linked place and
+country validation do not independently verify every geographic relationship in that
+summary. The experiment does not verify route boundaries or make assignments.
