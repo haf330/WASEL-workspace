@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Full company-first geographic strategy test — 2026-10-31
+
+Owner requests an end-to-end test of the discussed company-first flow. Bases:
+workspace `ae9cec0`, application `1642f4e`. Build an isolated synthetic prototype
+covering model clue/variant extraction, local company retrieval, model comparison,
+model-directed Google Places fallback and re-comparison. Test clear, typo-only,
+conflicting and unlisted cases; preserve source text and distinguish hypotheses,
+model errors, unsupported coverage and partial results. Use real paid integrations
+under owner-authorized separate experimental accounting; keep existing application
+ledger and product code unchanged. Record every real request, results, verification,
+limitations and teammate work. Do not claim production readiness without evidence.
 ## Model comparison of geographic spelling candidates — 2026-10-31
 
 Owner requests a live test of model comparison of original geographic address clues,
