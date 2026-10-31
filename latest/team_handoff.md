@@ -1,5 +1,17 @@
 # Team handoff
 
+## Playground recovery — 2026-10-31
+
+Port 8786 remained live with a request thread sampled waiting on a Python lock;
+no active remote network connection was observed. This does not identify the lock
+or establish the earlier generic error's cause. Its process and session were not
+terminated. An independent preview on 8787 uses a fresh isolated background directory
+and rebuilt temporary Python environment after the old temporary environment lacked
+required files. HTTP and browser initialization succeeded; no message or live model
+call was sent for verification. Existing budget ledgers remain shared; the simulator
+is still local. No application code was changed. Root cause and prevention remain open.
+The initial read-only inspection and failed startup preceded the intention checkpoint.
+
 ## Stronger geographic search — verified increment, 2026-10-30
 
 Reservation `dbe71b3` and subsequent owner corrections precede application
