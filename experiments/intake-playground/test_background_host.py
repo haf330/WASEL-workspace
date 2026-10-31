@@ -290,3 +290,23 @@ def test_background_trace_is_order_bound_and_export_omits_provider_text(tmp_path
         jobs.geographic_trace_for(session.id)["events"][1]["findings"][0]["label"]
         == "Provider summary"
     )
+
+
+def test_candidate_comparison_export_retains_model_explanations():
+    from server import sanitize_geographic_export
+
+    assessment = {
+        "candidate_reference": "synthetic:area",
+        "assessment": "supports",
+        "explanation": "Provider summary",
+        "evidence_references": ["google:fixture"],
+    }
+    events = [
+        {"kind": "candidate_comparison", "assessments": [assessment.copy()]},
+        {"kind": "model_action", "action": {"candidate_assessments": [assessment.copy()]}},
+    ]
+    result = {"snapshot": {"geography": {"trace": {"events": events}}}, "geography": None}
+    sanitize_geographic_export(result)
+    assert events[0]["assessments"][0]["explanation"] == "Provider summary"
+    assert events[1]["action"]["candidate_assessments"][0]["explanation"] == "Provider summary"
+    assert events[0]["assessments"][0]["evidence_references"] == ["google:fixture"]

@@ -1,5 +1,14 @@
 # Core order intake discussion — 2026-10-23
 
+## Owner decision: compare geographic and company candidates — 2026-10-31
+
+The owner directs the resolver to compare multiple company-area candidates against
+Google evidence and permit follow-up Google searches about company candidates using
+the full useful address context. A similar name or nearby landmark does not alone
+establish identity; unresolved conflicts and supported partial information remain.
+See geographic_search_investigation.md for implementation evidence and limitations.
+
+
 ## Owner decision: geographic relationships — 2026-10-31
 
 The owner approves considering landmark location and relationships among clues,

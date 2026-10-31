@@ -1,6 +1,26 @@
 # Team handoff
 
-## Evidence-based company candidate comparison — reserved 2026-10-31
+## Candidate-focused geographic evidence — implementation and limits, 2026-10-31
+
+Reservation `72a7249` precedes application `566404fecaafbe64417902ec5d60128602b34959`. Candidate-specific
+lookups bind a supplied company reference and its name to the useful address context;
+unknown references and duplicate searches are rejected. The model can compare
+candidates with cited evidence. An unresolved model conclusion with an uninvestigated
+uncertain candidate can trigger one bounded follow-up; a validated partial checkpoint
+survives optional technical failure. Model explanations appear live and in exports;
+Google finding summaries are omitted from exports.
+
+Checks: 1,585 application tests, 67 playground host tests, Ruff/format, dashboard
+32/64 source/export checks. A real synthetic Marj probe searched the address and the
+El Marj company candidate, then compared El Marj and Taanayel and returned unresolved
+with a proposed partial test assignment. This does not prove geographic correctness or
+verify company mappings. The unresolved landmark-versus-destination partial-locality
+risk and old port 8786 hang remain open. Final preview http://127.0.0.1:8794/ uses
+current code and preserves earlier sessions. Geographic reservations at preview start
+were about $9.708 of the configured $10 ceiling; not invoice. No real Talabetak or
+WhatsApp integration is claimed.
+
+## Evidence-based company candidate comparison — reservation closed 2026-10-31
 
 Owner authorizes comparing multiple company-area candidates against geographic
 findings and allowing follow-up Google searches for candidate areas using full useful

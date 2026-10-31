@@ -1,6 +1,27 @@
 # Geographic evidence and lookup investigation — 2026-10-30
 
-## Evidence-based company candidate comparison — reserved 2026-10-31
+## Company candidate evidence comparison — 2026-10-31
+
+The confirmed-order background resolver supports candidate-specific Google lookups
+using an existing supplied area reference, its name and the useful address context.
+It can make distinct candidate lookups within the existing budgets. When the model
+would finish unresolved with an uninvestigated uncertain candidate, code can request
+one bounded follow-up and ask it to reconsider; validated unresolved checkpoints
+survive optional technical failure. The model can report candidate assessments and
+source references; conflicting selected-candidate assessments prevent resolved status.
+These are model claims, not proof that similar Google and company names are the same
+place. Company assignments, country/source checks and nonblocking uncertainty remain.
+
+A real synthetic Marj probe searched the address, then the El Marj company candidate,
+compared El Marj and Taanayel and remained unresolved, retaining a model-proposed
+partial test assignment. This does not establish geographic correctness, broad live
+accuracy, production mapping or real company integration. The earlier risk of a
+landmark locality being treated as a delivery locality remains open. The playground
+shows comparison explanations in live traces and exports; exports omit Google finding
+summaries while retaining assessment metadata and references. Existing limits remain.
+
+
+## Evidence-based company candidate comparison — reservation closed 2026-10-31
 
 Owner authorizes comparing multiple company-area candidates against geographic
 findings and allowing follow-up Google searches for candidate areas using full useful

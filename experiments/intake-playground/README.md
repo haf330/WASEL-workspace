@@ -1,5 +1,10 @@
 # Local single-order conversation host
 
+Candidate comparison explanations and Google findings appear in the live resolver
+trace. Explicit exports retain candidate assessments, explanations and source
+references but omit Google finding summaries.
+
+
 In intake-only mode, a newly displayed order summary gets a fixed confirmation
 request in the selected response language. The host does not claim the order is saved
 before confirmation. Other replies remain model-generated.
