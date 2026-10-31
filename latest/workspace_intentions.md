@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Nearby Search capability investigation — 2026-10-31
+
+Owner explicitly lifts the previous spending limit and requests investigation of
+location-based nearby geographic information. Bases: workspace `625c3f8`, application
+`714b7e5`. Inspect Google primary documentation and run a small separate synthetic
+Places API probe. Preserve the existing WASEL ledger and application behavior; report
+separate paid experimental calls rather than altering or resetting ledger history.
+Use known landmark identity only as a test input, not a product rule. Observe actual
+nearby names, source fields and limitations, and avoid private customer data. Record
+findings, independent request counts and unresolved routing/company boundaries.
 ## Nearby geographic context experiment — 2026-10-31
 
 Owner requests a general Google query for nearby areas, streets and landmarks and
