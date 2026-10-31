@@ -1,21 +1,46 @@
 # Team handoff
 
-## Bare foreign phone formats — reserved, 2026-10-31
+## Bare foreign phone formats — verified, 2026-10-31
 
-This chat owns the bounded five-case P2 normalization increment on main. Bases:
+Narrow reservation/intention `f9af6fa` is closed by application
+**`12ae14dc4fc7589775687b785a16fc7d796d4b13`** and this paired workspace record.
+Application main was committed, pushed and remote-ref verified first. Bases:
 workspace `5e0bce75047f7d20cdf453a60ec73fdd7737dd8c`, application
 `566404fecaafbe64417902ec5d60128602b34959`; no overlapping active phone reservation
-was found. Publish this intention before implementation. Preserve newer geography/
-background work, old previews and unrelated paused work. No delegation/branch.
+was found. Pre-work intention was committed/published before implementation; both
+origins refreshed again before publication with no newer main. Sequential main,
+no delegation/branch; newer geography/background/experimental work is preserved.
 
-Keep known region required for unprefixed numbers; compare valid regional and strict
-bare country-prefixed interpretations and reject conflicting E.164 values. Preserve
-existing explicit/national/malformed-input behavior. Red-first focused tests, five
-reviewed current fixture additions preserving history, full offline app checks and
-sanitized report precede app-then-workspace publication. No external validation
-network/LLM/Google, new dependency/schema, routing/prompt/provider/workflow/company
-policy or private artifacts. M3 uncited conflicts, R2/fuzzy routing, T006 and broad
-acceptance remain open; dashboard stays 32/64. See workspace_intentions.md.
+The existing model validator adds an exact international interpretation for bare
+ASCII country-prefixed digits with a known supported region. Different valid regional
+and international E.164 numbers reject as ambiguous; `+`/`00` disambiguates. Existing
+national parsing/explicit formats and unknown-region/invalid-primary guards remain.
+Both phone fields share it; intake source/evidence stays verbatim and rejected
+corrections keep the invalid hold until repaired. No country inference/digit repair
+or formatted/Unicode bare foreign expansion is added by this fallback.
+
+Verification: **1,630 full application tests**, **45 focused model/intake regressions**
+(17 fail / 28 pass before; 45 pass after), **193 model/baseline tests**, Ruff lint/
+format (**147 files**), **11 README examples** and sanitized 96-case report pass.
+P2 **5/10 (50%) → 10/10 (100%)**. Five explicit `current_baseline` additions preserve
+every original fixture field/historical/full-reference observation and six previous
+current values. Eleven cumulative historical corrections, zero unexpected differences.
+Only measured misses: SYN-ORD-064 (uncited M3 conflict) and SYN-ORD-089 (Dora R2).
+The existing runner is unchanged; no separate expectation registry/harness was added.
+
+All validation was offline with external network/DNS blocked (including child Python
+processes); existing synthetic HTTP uses loopback. No LLM/Google/provider call, private
+artifact/full catalog, dependency/schema, grounding/price/routing/prompt/provider/
+workflow/company-policy change. Old previews, ledgers and paused work remain intact.
+Ruff/README, all three living documents, decision ledger, baseline record, intentions
+and dashboard evidence were reviewed/updated. Exact staged privacy/scope/whitespace
+and original-fixture comparisons pass. Dashboard renderer used with existing wrapper
+styles retained; exact source/export embedding, JS/graph and unchanged **32/64 tracked**
+scope/statuses pass. No new visual QA or broader intake/geographic acceptance claim.
+T001/T006/T007, partial/fuzzy routing, real company/phone ownership/reachability and
+production authority remain open; route reference stays owner_curated_test_reference.
+See [full progression and limitations](talabetak_candidate_baseline.md). The enclosing
+workspace commit is the paired record; verify actual remote main refs and clean trees.
 
 ## Candidate-first experiment — 2026-10-31
 

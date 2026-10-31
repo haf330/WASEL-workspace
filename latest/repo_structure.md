@@ -1,5 +1,16 @@
 # WASEL — Scalable Repository Structure
 
+## Existing phone validator follow-up — 2026-10-31
+
+Only `domain/models.py` gains runtime logic for strict bare international digits
+and ambiguity refusal. Model tests stay in `test_order_draft.py`; intake provenance/
+hold tests stay in `test_intake_grounding.py`. Five explicit current fixture entries
+and existing baseline assertions record P2 5/10 → 10/10 while retaining all historical
+observations/six prior current values. No new runtime module, dependency or harness;
+standard tests use only the sanitized slice. README and [baseline record](talabetak_candidate_baseline.md)
+describe known-region/ASCII/exact-digit bounds. Dashboard stays 32/64; uncited price,
+routing/fuzzy limits, T006 and broader intake/geographic acceptance remain open.
+
 ## Company candidate evidence comparison — 2026-10-31
 
 The confirmed-order background resolver supports candidate-specific Google lookups

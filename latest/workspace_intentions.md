@@ -1,5 +1,35 @@
 # Workspace intentions
 
+## Bare foreign phone formats — completed, 2026-10-31
+
+Pre-work intention/reservation `f9af6fa` was committed/pushed before changes.
+Application `12ae14dc4fc7589775687b785a16fc7d796d4b13` is pushed and remote-main
+verified before this paired workspace record. Refreshed bases `5e0bce7` / `566404f`
+and newer geographic/background/experimental work are preserved; sequential main,
+no branch/delegation or broader intake ownership transfer.
+
+One existing validator gains strict bare-ASCII international interpretation with
+a known region and ambiguity refusal. Both phone fields, raw evidence, national/
+explicit formats, unknown-region guard and correction holds are covered. New
+fallback never infers country from identity/address or repairs digits. Five literal
+current fixture additions preserve every historical field and six prior current
+values; no runner change or new harness/dependency/schema. P2 5/10 → 10/10.
+
+Evidence: 17 focused failures / 28 passes before, all 45 after; 1,630 full tests
+in 151.74 seconds, 193 model/baseline tests, Ruff lint/format (147 files), 11 README
+examples and sanitized report pass. Eleven cumulative corrections, zero unexpected
+differences; only measured misses are uncited M3 (064) and Dora R2 (089). External
+network/DNS blocked, zero LLM/Google calls; only existing synthetic loopback HTTP.
+Reports, metadata inspection and validation guard remain ignored in scratch.
+
+Living docs/decision ledger/README/baseline/handoff updated; dashboard renderer,
+embedding/JS/graph and unchanged 32/64 tracked scope/statuses checked with existing
+wrapper styles preserved. Exact staged privacy/scope/whitespace and historical-data
+comparison pass. No private catalog/artifacts, prompt/provider, company/routing/price/
+workflow changes or acceptance count increase. Known-region/ASCII bounds, real phone
+ownership/reachability, T001/T006/T007, fuzzy/partial routing and broad intake/geographic
+acceptance remain open. Publish app first then this record; verify paired remote refs.
+
 ## Bare foreign phone formats — intention, 2026-10-31
 
 Owner says go ahead on the proposed bounded P2 increment. Refreshed clean main

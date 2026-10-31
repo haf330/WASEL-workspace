@@ -1,5 +1,55 @@
 # Talabetak offline contract baseline — 2026-10-30
 
+## Bare foreign phone follow-up — 2026-10-31
+
+Owner approved the next bounded P2 increment. Refreshed bases: application
+`566404f` / workspace `5e0bce7`; pre-work intention/reservation `f9af6fa` was
+committed and published first. Subsequent sections preserve the earlier grounding
+checkpoint and original historical report; their remaining-phone-gap descriptions
+are historical. No earlier observation or reviewed expectation is overwritten.
+Verified phone follow-up application main: `12ae14dc4fc7589775687b785a16fc7d796d4b13`.
+
+With a known supported phone region, the existing model validator additionally
+tests bare ASCII digits as a full international number. Its E.164 digits must
+equal the complete input; no new trunk-prefix/digit repair or country guessing.
+Valid national and international interpretations that identify different numbers
+reject as ambiguous; explicit `+` or `00` disambiguates. Both phone fields share
+the check. Existing national parsing, explicit formats, unknown-region rejection,
+invalid primary versus valid alternative, and raw intake evidence remain intact.
+The new fallback is limited to bare ASCII digits; formatted/Unicode bare foreign
+inputs are not newly supported. Existing metadata-valid national behavior remains.
+
+| Bucket | Historical | Grounding checkpoint | Phone follow-up |
+| --- | --- | --- | --- |
+| P2 | 5/10 (50%) | 5/10 (50%) | 10/10 (100%) |
+| F2 | 1/2 (50%) | 2/2 (100%) | 2/2 (100%) |
+| F3 | 4/8 (50%) | 8/8 (100%) | 8/8 (100%) |
+| M3 | 1/3 (33.33%) | 2/3 (66.67%) | 2/3 (66.67%) |
+
+Five explicit `current_baseline` additions, SYN-ORD-034/036/038/040/042, accept
+the independently synthetic +254/+880/+212/+44/+251 equivalents. Expectations
+were written from reviewed values, never generated from the changed validator.
+The six earlier current values and every original fixture field/full-reference
+observation remain unchanged. No new runner machinery is needed: the existing
+historical/current comparisons expose eleven cumulative historical corrections,
+including five from this increment, and zero unexpected differences.
+
+Only two measured desired misses remain: SYN-ORD-064 (uncited cross-field price
+conflict, M3), SYN-ORD-089 (Dora side of R2). Partial/fuzzy routing, production
+authority, T006 and broad intake/geographic acceptance remain open. Standard
+pytest and the report use the sanitized 11-area/14-assignment slice only; no
+private catalog evaluation or new private artifact is included.
+
+Focused model/intake regressions: 17 fail and 28 pass before the fix; all 45
+pass after. All **1,630 full application tests**, the 193 model/baseline tests,
+Ruff lint/format (147 files) and 11 README examples pass. The closing handoff records
+exact publication evidence. Validation uses
+the existing task-local external network/DNS guard (inherited by Python children);
+measurement additionally forbids every socket. No model/Google/provider call,
+dependency/schema, grounding/price/routing/prompt or company-policy change.
+Dashboard evidence only is updated, with completion counts/statuses unchanged at
+32/64. Generated reports and the validation guard remain ignored under scratch.
+
 ## Current bounded hardening, preserving historical observations — 2026-10-30
 
 Owner-authorized follow-up on refreshed application main `71a2f02` / workspace

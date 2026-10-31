@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded P2 phone-format increment — 2026-10-31
+
+The approved five-case bare foreign phone repair uses the existing metadata
+validator and known-region requirement. Accept a strict full international-digit
+interpretation; reject different valid regional/international numbers for explicit
+prefix clarification. Preserve national/explicit formats, input evidence and existing
+invalid-field holds. P2 5/10 (50%) → 10/10 (100%); 45 focused regressions are red-first.
+Five reviewed current expectations retain all historical/six prior current values;
+no new baseline harness or private reference. Uncited price M3 and Dora R2 remain
+measured misses; routing/fuzzy limits, T006 and broad acceptance stay open. No new
+schema/dependency/prompt/provider/company policy or dashboard completion advance
+(32/64). [Exact evidence, scope and limits](talabetak_candidate_baseline.md).
+
 ## Company candidate evidence comparison — 2026-10-31
 
 The confirmed-order background resolver supports candidate-specific Google lookups

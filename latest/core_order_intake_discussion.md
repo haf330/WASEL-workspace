@@ -1,5 +1,17 @@
 # Core order intake discussion — 2026-10-23
 
+## Owner-approved bounded foreign phone repair — 2026-10-31
+
+Owner says go ahead on the five sanitized P2 bare country-prefixed formats, with
+existing national handling preserved and ambiguity rejected. Keep a known region
+required for unprefixed input; compare the regional parse with an exact valid
+international interpretation of bare ASCII digits. Different valid E.164 values
+require explicit `+`/`00`; no country inference from customer/address, new digit
+repair or policy about ownership/reachability. Both phone fields share validation;
+raw evidence remains unchanged. [Tests and baseline progression](talabetak_candidate_baseline.md)
+record the bounded implementation, leaving phone requirements/company capability,
+uncited price/routing misses, T006 and general intake acceptance open.
+
 ## Owner decision: compare geographic and company candidates — 2026-10-31
 
 The owner directs the resolver to compare multiple company-area candidates against

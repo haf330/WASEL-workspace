@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded bare foreign phone normalization — 2026-10-31
+
+The existing model validator accepts bare ASCII country-prefixed digits only with
+a known region and an exact valid E.164 interpretation. Distinct valid regional/
+international numbers reject as ambiguous; `+`/`00` disambiguates. Both phone fields
+share this check; existing national parsing, raw evidence and unknown-region guards
+remain. No extractor, schema, dependency, phone-country inference or workflow change.
+Five explicit reviewed current fixture values preserve all history and six earlier
+grounding expectations. P2 5/10 → 10/10; uncited M3 and Dora R2 remain measured misses.
+Routing/fuzzy limits, T006 and broader acceptance remain open; dashboard stays 32/64.
+[Behavior, before/after evidence and remaining limits](talabetak_candidate_baseline.md).
+
 ## Company candidate evidence comparison — 2026-10-31
 
 The confirmed-order background resolver supports candidate-specific Google lookups
