@@ -1,5 +1,21 @@
 # Team handoff
 
+## Geographic relationships and gate diagnostics — reserved 2026-10-31
+
+The owner authorizes the discussed increment: use location and relationships among
+address clues and landmark evidence; avoid treating every specific clue as a separate
+required company match; explain gate decisions; retain supported partial results and
+use an applicable company assignment when an area is established. Bases: workspace
+`ccae8513067e446ecce5639537a8d85b0e9736d6`, application
+`8fc04345541224595a7711f190ae3246df7e6bc4`. Sequential main; this chat owns resolver,
+Google evidence and corresponding tests and documentation. Preserve original addresses,
+source binding, company assignment validation, uncertainty, background submission,
+existing sessions and the partial test-reference caveat. Do not invent provider or
+company facts. Verify representative broad/specific, typo, conflict, provider failure
+and partial cases plus real synthetic model/Google behavior when available. Update
+living documents, README and dashboard; publish verified paired changes. The 8786
+playground hang remains a separate unresolved issue.
+
 ## Playground recovery — 2026-10-31
 
 Port 8786 remained live with a request thread sampled waiting on a Python lock;
