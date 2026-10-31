@@ -1,6 +1,25 @@
 # Team handoff
 
-## Geographic relationships and gate diagnostics — reserved 2026-10-31
+## Geographic relationships — implementation and limits, 2026-10-31
+
+Reservation `acd0cd2` precedes application `27e93768d3d851efca4dd819544bdf1f206d501f`.
+The relationship gate records per-clue matches and evidence-linked model assessments;
+unknown, conflicting and unsupported relationships prevent resolved status. Code
+completes a unique cited company assignment for a resolved area and retains supported
+model-proposed partial results. Google natural searches now request location and
+relationships. These checks do not establish semantic truth or company authority.
+
+Verification: 1,575 application tests and 64 playground host tests passed, plus Ruff,
+format and dashboard 32/64 source/export checks. A real synthetic El Marj probe (before
+final selected-area-reference hardening) obtained a location-focused Google finding
+and remained unresolved with test locality, branch and route retained. A separate full
+synthetic replay and a later real probe failed before Google after malformed model
+responses; live reliability is incomplete. No successful final live resolution is
+claimed. Preview http://127.0.0.1:8789/ uses final code; old sessions preserved.
+The configured geographic ledger held about $9.301 of $10 at preview start. The old
+8786 hanging request remains unresolved. No real company integration is claimed.
+
+## Geographic relationships and gate diagnostics — reservation closed 2026-10-31
 
 The owner authorizes the discussed increment: use location and relationships among
 address clues and landmark evidence; avoid treating every specific clue as a separate

@@ -1,5 +1,13 @@
 # Core order intake discussion — 2026-10-23
 
+## Owner decision: geographic relationships — 2026-10-31
+
+The owner approves considering landmark location and relationships among clues,
+with an applicable company assignment filled when its area is supported. Preserve
+independently supported partial fields and keep genuine conflicts unresolved. The
+implementation and validation limits are in geographic_search_investigation.md.
+
+
 ## Clue-based background resolver — owner direction, 2026-10-30
 
 The owner accepts source-bound model extraction for company searches and clarifies

@@ -1,5 +1,27 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Geographic relationships and gate evidence — 2026-10-31
+
+Background resolution now records each area clue and its company candidate references.
+A model may cite a returned geographic finding when it identifies a same-area or
+broader-context relationship to a proposed area; explicit conflicts, uncertainty or
+unsupported relationships prevent resolved status. Citations and company assignments
+are structurally validated, not proof that the model's geographic interpretation is
+true. A resolved model conclusion citing exactly one company area with one complete
+applicable assignment can have missing branch and route filled from that assignment;
+ambiguous assignments are not filled. Existing unresolved conclusions retain their
+validated partial fields. The natural Google query asks where landmarks are and how
+clues relate while preserving the original geographic query; country/source/attribution
+checks and background behavior remain. No company policy or source truth is inferred.
+
+In a real synthetic El Marj probe, Google returned a location-focused Cascada finding;
+the result remained unresolved with El Marj and its test branch/route retained. A full
+synthetic replay and another real probe failed before Google after two malformed model
+responses. This is not proof of broad geographic quality or reliable live resolution;
+the model can misclassify clues or misuse citations. The existing 8786 playground
+hang remains unresolved. Test data and routes are not verified production authority.
+
+
 ## Clue-based geographic search — 2026-10-30
 
 The synthetic background resolver requests source-bound address excerpts from the
