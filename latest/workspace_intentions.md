@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Remove the previous geographic resolver — intention, 2026-11-01
+
+Owner approved deleting the unwired `GeographicResolver` after the tool loop replaced
+it (application `25ccb09`). Remove the resolver, its prompt module, the evaluation
+CLI commands and their tests; keep offline setup/ledger commands, address assessment,
+grounded Google evidence and the historical evaluation datasets and reports. Move the
+model protocol and configuration fingerprint into kept modules; rewrite tests that
+composed the old resolver to use the tool loop. Older experiment scripts that import
+it stay as historical records of their campaigns.
+
 ## Tool-loop resolver replaces the product resolver — intention, 2026-10-31
 
 Owner direction after the experiment (workspace `2cbc2bd`, application `5fda126`):
