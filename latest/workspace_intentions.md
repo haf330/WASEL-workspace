@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Nearby geographic context experiment — 2026-10-31
+
+Owner requests a general Google query for nearby areas, streets and landmarks and
+inspection of actual sourced results, with Marj as one test rather than a special
+rule. Bases: workspace `9138cd6`, application `714b7e5`. Run a separate bounded
+synthetic probe under the existing shared usage ledger and limits; compare another
+case if capacity permits. No product changes, company coverage claims, ledger
+reset or private outputs in Git. Record actual evidence and incomplete checks.
+
 ## Explicit cross-field price conflict — completed, 2026-10-31
 
 Pre-work intention/reservation `0fe09de` preceded implementation. Application main
