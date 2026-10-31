@@ -9,6 +9,17 @@ synthetic probe under the existing shared usage ledger and limits; compare anoth
 case if capacity permits. No product changes, company coverage claims, ledger
 reset or private outputs in Git. Record actual evidence and incomplete checks.
 
+### Results — 2026-10-31
+
+Two live Google-only probes used the same general nearby-context question for Marj
+and Tripoli. Both returned an empty structured payload; the existing adapter reported
+invalid_provider_data / ambiguous_or_invalid_grounding, with no findings or source
+attributions. This does not establish that Google Maps lacks nearby information or
+that all prompts fail. No model or production resolver was invoked. Existing ledger
+reservations reached $9.99190063 of the $10 ceiling, not actual billing; less than one
+$0.017 request reservation remains. Raw results stay in ignored scratch. The probe,
+question and cases are reusable; no company area or route was selected.
+
 ## Explicit cross-field price conflict — completed, 2026-10-31
 
 Pre-work intention/reservation `0fe09de` preceded implementation. Application main

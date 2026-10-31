@@ -40,3 +40,13 @@ python experiments/candidate-first/address_led.py --case tripoli --live
 A Google-generated summary may repeat details from its query. A linked place and
 country validation do not independently verify every geographic relationship in that
 summary. The experiment does not verify route boundaries or make assignments.
+
+## Nearby-context Google-only probe
+
+`nearby_context.py --case marj` or `--case tripoli` sends an invented geographic
+address to Google using the existing credentials and shared ledger. It asks for nearby
+areas, streets and landmarks and distinguishes searched places from supplied names.
+It prints findings and source attributions but does not call the model or resolve a
+company area. Calls are paid and can stop at existing time, HTTP and budget limits.
+Do not commit output, credentials or routing data. An empty structured response is
+reported as a provider error; it is not evidence that nearby places do not exist.

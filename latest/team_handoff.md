@@ -1,5 +1,16 @@
 # Team handoff
 
+## Nearby geographic context experiment — 2026-10-31
+
+Intention `044c37a` preceded `experiments/candidate-first/nearby_context.py`, a
+Google-only synthetic probe with application `714b7e5`. Both Marj and Tripoli
+requests returned empty structured payloads; the adapter returned
+`invalid_provider_data / ambiguous_or_invalid_grounding`, no findings or attribution.
+Do not infer Google Maps lacks the information. No model or product change was made.
+Ledger reservations now $9.99190063 of $10, not the bill; a single request requires
+$0.017 reservation. Raw outputs remain in ignored scratch. Further live research needs
+the existing cap reviewed without resetting the ledger or bypassing its limits.
+
 ## General address-led evidence experiment — 2026-10-31
 
 Intention `7320a58` preceded the separate `experiments/candidate-first/address_led.py`
