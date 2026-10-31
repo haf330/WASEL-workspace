@@ -12,24 +12,57 @@ company routes, or named unlisted-neighborhood handling. Preserve raw outputs in
 ignored scratch. Ledger reservations are $9.95790063 of $10, not actual cost; respect
 this cap. The active price task remains independent and must not be overwritten.
 
-## Explicit cross-field price conflict — reserved, 2026-10-31
+## Explicit cross-field price conflict — verified, 2026-10-31
 
-This chat owns the bounded M3/SYN-ORD-064 intake price-context repair. Main bases:
+Narrow intention/reservation `0fe09de` closes with application main
+**`714b7e509e52551537a7ebadebba2e9dbcfc4cfc`** and this paired workspace record.
+Application committed/pushed/remote-main verified first. Starting main bases:
 workspace `1f0b65b2877c5c03a9086cdece7673fcef9db618`, application
 `12ae14dc4fc7589775687b785a16fc7d796d4b13`, both freshly synchronized/clean. No
-overlapping active price reservation found; preserve previous completed work,
-previews and paused work. Commit/publish this intention before implementation.
+overlapping active price reservation was found; pre-work intention was published
+before implementation. Final refresh found independent workspace experiments
+`7320a58`/`80549f5`; their four-file diff was reviewed and fast-forwarded intact.
+No application change came with them. The final refresh before refinement publication
+found no newer refs. Sequential main, no delegation, branch or broader ownership transfer.
 
-Existing exact price parsing will compare supported complete merchant price clauses
-with the proposed/current price, including uncited notes and omission-only turns.
-Only a supported explicit raw correction can supersede earlier conflicting clauses;
-model correction flags alone cannot. Preserve independent fields, raw citations and
-invalid/check/review gates. Red-first focused tests, one literal current expectation
-retaining all history/eleven earlier current values, honest measurement-seam labels,
-full offline checks and matching docs precede app-then-workspace publication. No
-external validation calls/private data/new schema/dependency/prompt/provider/phone/
-routing/company policy. Broad language/correction acceptance, R2/fuzzy routing and
-T001/T006/T007 remain open; dashboard stays 32/64. See workspace_intentions.md.
+The existing exact parser now supports a separate intake-context guard, called before
+price acceptance and on later turns without price changes. Supported whole merchant
+price clauses, including address notes, hold conflicting amounts/units. Independent
+valid changes/raw evidence and existing invalid/check/summary/confirmation gates
+remain. Plain supported `تصحيح السعر ...` supersedes older contextual amounts;
+model flags/final-price wording alone do not. Amount-only corrections cannot erase
+conflicting units. Initial guard `81c96ce` passed 1,670 tests; final review exposed
+ambiguous labelled clauses blocking later complete corrections. Three red-first
+recovery cases and a small refinement fix that hold without dropping currency safety.
+
+Final checks: **1,673 full application tests**, **43 focused cases** (33 fail / 10
+pass against saved exact pre-increment grounding/intake modules; all 43 pass after),
+**101 baseline tests**, Ruff lint/format (**147 files**), **11 README examples** and
+sanitized 96-case report pass. M3 **2/3 (66.67%) → 3/3 (100%)**. One literal reviewed
+current expectation preserves every original fixture field/historical/full-reference
+observation and eleven prior current values. Twelve cumulative historical corrections,
+zero unexpected differences; only measured miss is SYN-ORD-089 (Dora R2).
+
+The citation-only `grounded_value` API stays narrow and unchanged. The runner labels
+SYN-ORD-064 `grounded_value_with_supplied_price_context`: validate the citation then
+provide the already recorded note to the same guard used by intake. Its historical
+accepted value remains visible; this is an explicitly broader supplied-input seam.
+No new framework/schema/dependency, phone/routing/provider/prompt/company-policy
+change or private artifact/catalog. All validation blocks external network/DNS,
+including child Python; synthetic HTTP uses loopback. No LLM/Google/provider call,
+budget change or old-preview/session reset from this increment. Reports and saved
+baseline modules stay ignored under scratch.
+
+All three living docs, decision ledger, product README/grounding guide, baseline,
+intentions and dashboard evidence updated. Exact staged privacy/scope/whitespace
+and historical-fixture comparisons pass. Renderer used with existing wrapper styles
+retained; source/export embedding, JS/graph and unchanged **32/64 tracked** scope/
+completion states pass. No new visual QA or broader intake/geographic acceptance.
+Unsupported wording/general old-new chains, R2/fuzzy/partial routing, production
+authority and T001/T006/T007 remain open; routes stay owner_curated_test_reference.
+[Exact progression, finite recognizer and limitations](talabetak_candidate_baseline.md).
+The enclosing workspace commit is the paired record; verify actual remote main refs
+and clean trees rather than inventing a self-reference here.
 
 ## Bare foreign phone formats — verified, 2026-10-31
 

@@ -1,5 +1,18 @@
 # Core order intake discussion — 2026-10-23
 
+## Owner-approved bounded explicit price conflict — 2026-10-31
+
+Owner authorizes implementing the proposed uncited cross-field price-conflict
+increment: compare explicit merchant prices, hold on conflicting amounts/units,
+preserve independent fields/raw sources, and require clarification absent an
+explicit correction. The finite implementation reuses the existing full-clause
+price parser. Plain supported `تصحيح السعر ...` follows transcript order; final-
+price wording/model flags alone are insufficient. Unsupported prose and general
+old/new interpretation stay semantic-review concerns. The guard neither writes
+price nor clears holds; valid cited repair and fresh summary/confirmation remain.
+The historical pure-citation baseline is retained while current SYN-ORD-064
+explicitly measures supplied context. [Evidence and limits](talabetak_candidate_baseline.md).
+
 ## Owner-approved bounded foreign phone repair — 2026-10-31
 
 Owner says go ahead on the five sanitized P2 bare country-prefixed formats, with

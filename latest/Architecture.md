@@ -1,5 +1,19 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded explicit price-context guard — 2026-10-31
+
+Intake now compares a proposed/current price with supported complete merchant
+price clauses in its transcript, including existing address carriers and later
+notes without a price proposal. Amount/currency conflicts set the existing price
+hold; independent valid fields and raw evidence survive. Citation-only grounding
+remains unchanged. Supported plain `تصحيح السعر ...` supersedes earlier context;
+model flags/final-price wording alone cannot, and later conflicts reopen the hold.
+No new schema, dependency, model, prompt or workflow. One reviewed current fixture
+addition labels the supplied-context seam honestly: M3 2/3 → 3/3, with all history
+and eleven earlier expectations preserved. R2 Dora/fuzzy routing, unsupported
+language/general correction chains and broad acceptance remain open; dashboard
+stays 32/64. [Exact boundaries and evidence](talabetak_candidate_baseline.md).
+
 ## Bounded bare foreign phone normalization — 2026-10-31
 
 The existing model validator accepts bare ASCII country-prefixed digits only with

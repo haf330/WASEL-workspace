@@ -1,5 +1,40 @@
 # Workspace intentions
 
+## Explicit cross-field price conflict — completed, 2026-10-31
+
+Pre-work intention/reservation `0fe09de` preceded implementation. Application main
+`714b7e509e52551537a7ebadebba2e9dbcfc4cfc` is committed/pushed/remote-ref verified
+before this paired workspace record. Starting bases `1f0b65b` / `12ae14d` preserved;
+final refresh integrated unrelated `7320a58`/`80549f5` workspace experiments without
+product changes or overlap. Sequential main, no branch/delegation/ownership expansion.
+
+One pure guard in existing grounding plus small intake wiring compares supported
+merchant price clauses with the proposed/current price, including uncited notes and
+later no-price turns. Conflicts retain price holds and invalidate old approval;
+independent fields/evidence survive. Supported plain `تصحيح السعر ...` can supersede
+earlier context; model flags/final-price wording alone cannot. Complete corrected
+units repair earlier ambiguous labelled clauses; amount-only correction cannot
+erase currency conflicts. Initial guard `81c96ce` passed 1,670 tests; a reviewed
+recovery edge got three failing regressions and a verified follow-up commit, without
+amending published history.
+
+Final evidence: 33 focused failures / 10 passes against exact saved pre-increment
+modules, all 43 pass after; **1,673 full tests in 152.13 seconds**, 101 baseline tests,
+Ruff lint/format (147 files), 11 README examples and sanitized report pass. One
+literal current fixture addition retains all history/eleven earlier current values.
+M3 2/3 → 3/3, twelve cumulative historical corrections, zero unexpected differences;
+only measured miss is Dora R2. The runner honestly labels the supplied-context seam;
+the citation-only function is unchanged. No registry or separate workflow framework.
+
+Validation blocked external network/DNS; existing synthetic HTTP uses loopback.
+Zero LLM/Google/provider calls, private artifacts/catalog, schema/dependency, phone/
+routing/prompt/provider/company-policy changes or budget/session resets. Saved base
+modules and reports remain ignored. README/living/decision/baseline/handoff records
+updated; dashboard source/export/JS/graph and unchanged 32/64 tracked states verified,
+existing wrapper styles preserved. Exact staged privacy/scope/whitespace and original
+fixture comparisons pass. Finite language/general correction semantics, partial/fuzzy
+routing, production authority, T001/T006/T007 and broad acceptance remain open.
+
 ## General address-led geographic evidence experiment — 2026-10-31
 
 Owner requests testing the agreed general approach without tailoring to Marj. Bases:

@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded uncited explicit-price conflict — 2026-10-31
+
+The authorized M3 increment adds supported whole-clause merchant price comparison
+at intake, including later notes without a price proposal. Conflicts hold only
+the price through existing invalid/check/review gates. A supported plain raw
+`تصحيح السعر ...` can supersede earlier context; flags/final-price wording alone
+cannot. No arbitrary number extraction, new schema/dependency/prompt/provider or
+company policy. M3 2/3 → 3/3 uses one reviewed current expectation and an explicitly
+labelled supplied-context measurement; all historical/eleven earlier current
+observations survive. Broader language/correction chains, R2 Dora/fuzzy routing,
+T006 and broad intake/geographic acceptance remain open. Dashboard completion
+remains 32/64. [Before/after evidence and limitations](talabetak_candidate_baseline.md).
+
 ## Bounded P2 phone-format increment — 2026-10-31
 
 The approved five-case bare foreign phone repair uses the existing metadata

@@ -1,5 +1,72 @@
 # Talabetak offline contract baseline — 2026-10-30
 
+## Explicit price-context follow-up — 2026-10-31
+
+Owner authorizes bounded SYN-ORD-064/M3 hardening from application `12ae14d` /
+workspace `1f0b65b`; pre-work intention/reservation `0fe09de` was committed and
+published first. Earlier phone/grounding/baseline sections below remain historical
+checkpoints; their open-M3 statements describe those checkpoints.
+Verified application main: `714b7e509e52551537a7ebadebba2e9dbcfc4cfc`, including
+initial guard `81c96ce` and the reviewed ambiguous-clause recovery refinement.
+
+The citation-only `grounded_value` contract remains unchanged: it cannot inspect
+unavailable fields and still accepts `25$` when supplied only that citation. Intake
+now separately calls one pure `check_price_context` guard with its order-scoped
+transcript, both before price acceptance and on later turns without a price change.
+Complete supported labelled clauses and standalone currency amounts use existing
+Decimal/currency parsing. Only merchant text is considered; newlines and `;`/`؛`
+separate clauses. Structured canonical price fields retain existing cited-change
+semantics; their original/clarified address strings add contextual clauses. Other
+numbers/prose are not converted to prices. Ambiguous labelled prices need
+clarification; unsupported surrounding wording remains outside this finite guard.
+
+Supported plain-text `تصحيح السعر ...` supersedes earlier contextual amounts.
+An amount-only correction cannot erase conflicting units. Final-price wording,
+model correction flags, quoted/negated/unsupported cues and JSON key order cannot
+authorize supersession. Later conflicts reopen the hold. Duplicate source IDs
+cannot authorize corrections. The guard never writes prices/changes raw text or
+clears invalid holds on its own: valid cited repair, fresh checking/summary and
+subsequent confirmation remain required. Independent valid fields still apply.
+
+| Bucket | Historical | Phone checkpoint | Context follow-up |
+| --- | --- | --- | --- |
+| M3 | 1/3 (33.33%) | 2/3 (66.67%) | 3/3 (100%) |
+| P2 | 5/10 (50%) | 10/10 (100%) | 10/10 (100%) |
+| F2 | 1/2 (50%) | 2/2 (100%) | 2/2 (100%) |
+| F3 | 4/8 (50%) | 8/8 (100%) | 8/8 (100%) |
+
+SYN-ORD-064 gets one literal reviewed `current_baseline` rejection. All original
+fields, historical/full-reference observations and eleven earlier current values
+are unchanged. The existing runner explicitly marks its measurement scope as
+`grounded_value_with_supplied_price_context`: it validates the citation first,
+then supplies the fixture's already recorded uncited note to the same guard used
+by intake. This is a broader supplied-input seam, not a fabricated change in the
+old citation-only API. Direct and integration tests preserve that distinction.
+
+The sanitized 96-case report has twelve cumulative historical corrections and zero
+unexpected differences. Only SYN-ORD-089 (Dora side of R2) remains a measured miss;
+partial/fuzzy routing and extra candidates remain limitations even where bucket
+targets pass. All route expectations remain owner_curated_test_reference; T006
+stays open. No private reference run/artifact, phone/routing/provider/prompt,
+schema/dependency or company-policy change is included.
+
+Final focused regressions: 33 fail / 10 pass against saved exact pre-fix grounding
+and intake modules; all 43 pass after. They cover both carriers/orderings, same-
+message clauses, currency/amount ambiguity, unsupported cues, independent fields,
+omission-only approval invalidation, valid correction/reconfirmation and nearby
+unrelated-number controls. Final review exposed a recovery edge: earlier ambiguous
+labelled clauses blocked even complete valid corrections. Three additional red-
+before/green-after cases verify that explicit amount/currency clarification repairs
+that hold while an amount-only correction cannot erase ambiguous units. Baseline
+tests (101), Ruff lint/format (147 files), 11 README examples and all **1,673 full
+application tests** pass; the closing handoff records the exact paired commits.
+Validation blocks external network/DNS including child Python processes; existing
+synthetic HTTP uses loopback. No model/Google call or budget change. Reports and
+saved baseline modules remain ignored in scratch. Dashboard evidence only changes,
+with 32/64 completion states/counts unchanged. T001/T006/T007, general language/
+old-new correction meaning, broader intake/geographic acceptance and real
+integrations remain open.
+
 ## Bare foreign phone follow-up — 2026-10-31
 
 Owner approved the next bounded P2 increment. Refreshed bases: application

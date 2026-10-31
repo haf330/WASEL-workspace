@@ -1,5 +1,16 @@
 # WASEL — Scalable Repository Structure
 
+## Existing intake price-context guard — 2026-10-31
+
+`intake/grounding.py` adds one pure context guard; `state.py` invokes it for price
+changes and later omission-only turns. Existing field holds/check/review machinery
+is reused. Tests remain in `test_intake_grounding.py`; the existing measurement
+runner labels SYN-ORD-064's added supplied-context check, while the original
+citation-only observation and eleven current expectations remain unchanged.
+One literal current fixture addition records M3 2/3 → 3/3. No new module/schema/
+dependency/harness, private catalog or phone/routing/provider change. Dashboard
+stays 32/64; [scope and remaining language/routing gaps](talabetak_candidate_baseline.md).
+
 ## Existing phone validator follow-up — 2026-10-31
 
 Only `domain/models.py` gains runtime logic for strict bare international digits
