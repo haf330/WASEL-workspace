@@ -1,0 +1,25 @@
+# Company-first clue experiment
+
+This is an offline decision sketch, not a resolver or a validated company rule.
+`prototype.py` accepts pre-classified synthetic clues and area records. A unique
+exact specific-area match can yield a candidate when old-city context agrees; a fuzzy
+spelling can corroborate a separate exact clue but cannot choose a record on its own.
+The cutoff and simplistic context logic are experimental. Route names are outputs,
+not independently validated company coverage. Unknown/conflicting clues and duplicate
+candidates go to a placeholder `google` action; no Google call is implemented.
+
+```sh
+python -m pytest -q experiments/company-first
+```
+
+`live_clues.py` makes three paid model requests using synthetic input and a separate
+in-memory allowance; it leaves WASEL's shared ledger unchanged. The live prompt is a
+small experimental prompt, not the complete production resolver prompt. It prints
+model clues and the sketch's outcome. Do not commit raw provider outputs or credentials.
+
+The sketch's broad-only fallback is deliberately conservative and is not a company
+policy: an address with only a valid outside-Beirut town can be sufficient under the
+accepted product direction. Correctness depends on identifying that case and on model
+clue labels; a model may call an old city a specific area or a governorate broad
+context. A larger, validated geographic reference and actual fallback implementation
+are needed before any product use.

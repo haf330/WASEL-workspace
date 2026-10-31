@@ -1,5 +1,17 @@
 # Team handoff
 
+## Company-first clue experiment — 2026-10-31
+
+Intention `8d426ba` preceded an isolated `experiments/company-first/` sketch; no
+product behavior or active parcel-service work was changed. Seven offline synthetic
+tests pass. Three paid model-clue calls used a separate in-memory allowance with
+$0.0055105 reserved (not invoice); the original WASEL ledger was not changed. The
+model labeled Riyaq specific and Bekaa broad in the Marj address, causing the simple
+sketch to request Google. Unknown-quarter and typo-only inputs also requested fallback.
+This exposes a need to compare clue labels with company context, not treat them as
+infallible. The broad-only sketch behavior is not policy: an outside-Beirut town can
+be sufficient. No Google fallback is implemented or end-to-end correctness established.
+
 ## Explicit parcel-service classification — reserved, 2026-10-31
 
 Owner requests replacing mandatory exact-weight intake with evidence-supported

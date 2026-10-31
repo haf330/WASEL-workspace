@@ -10,6 +10,21 @@ identify when Google is needed and avoid assuming company coverage or resolving 
 broad old-city/route evidence alone. No production edits or overriding existing ledger.
 Verify and record evidence, limitations and remaining decisions before proposing any
 product integration; live model/provider behavior must not be inferred from offline tests.
+
+### Results — 2026-10-31
+
+Isolated sketch accepts a unique exact specific area and consistent old-city context;
+fuzzy spelling can corroborate a separate exact clue but cannot decide by itself.
+Seven synthetic offline tests passed, including broad-only, unmatched, conflicting,
+duplicate and corroborated typo cases. The sketch's blanket broad-only fallback is
+not a product decision: an outside-Beirut town may itself be sufficient.
+Three separate paid synthetic model-clue calls used an in-memory allowance (reserved
+$0.0055105 separately, not invoice; existing WASEL ledger unchanged). The model
+classified Riyaq as specific and Bekaa as broad in the Marj address; this simplistic
+sketch consequently requested Google, rather than choosing Marj. It correctly sent
+the unknown-quarter and typo-only examples to the fallback placeholder. This is not
+an end-to-end provider test or proof of geographic correctness. No Google fallback or
+production integration was implemented. Teammate's active parcel/routing work remains.
 ## Explicit parcel-service classification — reserved, 2026-10-31
 
 Owner requests replacing mandatory exact-weight intake with evidence-supported
