@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Company-first resolver integration — 2026-10-31
+
+Owner authorizes integrating the reached strategy, preserving teammate changes and
+recording unresolved Google effectiveness for later work. Bases workspace `318a0a6`,
+application `1642f4e`; origins synchronized and only unrelated Excel files untracked.
+Own resolver/retrieval/model clue integration, tests and paired documentation. Search
+all company fields jointly, keep source excerpts separate from bounded spelling
+suggestions, retain fuzzy candidates alongside exact context, remove label-driven
+mandatory initial Google search, preserve focused model follow-ups and existing
+eligibility/result/confirmation/background gates. Keep original addresses unchanged.
+Verify appropriate offline and real synthetic model behavior; record the remaining
+Google effectiveness and ambiguity limitations without claiming coverage or readiness.
 ## Geographic flow failure diagnosis and repair — 2026-10-31
 
 Owner requests diagnosing and repairing inconsistent weak-spelling selections and
