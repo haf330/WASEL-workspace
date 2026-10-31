@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Geographic spelling candidate experiment — 2026-10-31
+
+Owner requests testing model-suggested spelling variants alongside deterministic
+fuzzy search. Bases workspace `8271163`, application `1642f4e`, both refreshed.
+Use an isolated synthetic prototype and real model calls; preserve original address,
+label suggestions and fuzzy hits, compare entire company context, and do not equate
+similarity with confirmed area. Test corroborated typo, uncorroborated and competing
+names, and preservation of non-geographic details. Do not change product resolver,
+shared budget ledger or teammate work; account for authorized paid calls separately.
+Record exact observed evidence and unresolved risks before proposing integration.
 ## Company-first Google fallback experiment — 2026-10-31
 
 Owner asks to continue company-first resolver investigation. Bases workspace
