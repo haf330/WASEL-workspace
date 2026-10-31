@@ -1,5 +1,18 @@
 # Team handoff
 
+## Geographic spelling candidate experiment — 2026-10-31
+
+Intention `b1c4538` preceded isolated `experiments/spelling-candidates/`; no product
+change. Six paid synthetic model calls across two trials used separate in-memory
+reservations totaling $0.0092032, not invoice; shared WASEL ledger unchanged. For the
+full address the model suggested El Marj for El Marf, supported by original Arabic
+and Riyaq matches. Fuzzy retrieval also found unrelated similar names. In the shorter
+address the model labeled El Marf other; the revised sketch retained it for local
+search and fuzzy retrieval returned El Marj and alternatives. Four offline tests and
+Ruff pass. Floor filtering is partial, no candidate ranking/model decision/Google
+fallback or geographic correctness is established, and source provenance is retained.
+Raw provider outputs are not committed.
+
 ## Company-first Google fallback experiment — 2026-10-31
 
 Intention `7b6a87f` precedes `experiments/company-first/google_fallback.py`; no product

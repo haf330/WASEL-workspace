@@ -10,6 +10,21 @@ similarity with confirmed area. Test corroborated typo, uncorroborated and compe
 names, and preservation of non-geographic details. Do not change product resolver,
 shared budget ledger or teammate work; account for authorized paid calls separately.
 Record exact observed evidence and unresolved risks before proposing integration.
+
+### Results — 2026-10-31
+
+Six paid synthetic model calls across two trials used independent in-memory allowance
+reservations of $0.0046016 each (not invoices); shared WASEL ledger unchanged. In the
+full address, the model suggested El Marj for El Marf; exact Arabic and Riyaq context
+also matched the El Marj record. Code fuzzy retrieval also found El Marj and unrelated
+similar area names, showing why similarity is not an assignment. In the typo-only
+case the model classified El Marf as other and supplied no suggestion; after adjusting
+the probe to retain uncertain non-floor excerpts locally, fuzzy retrieval found El
+Marj and other candidates. In the Tripoli example fuzzy matching found Dam Wal Farz.
+Four offline tests pass, including provenance, retaining other, known floor exclusion
+and fabricated excerpts; Ruff passes. Floor filtering is incomplete, full candidate
+ranking and actual Google/model assessment are not implemented, and no product code
+or company assignment changed. Raw provider output is not committed.
 ## Company-first Google fallback experiment — 2026-10-31
 
 Owner asks to continue company-first resolver investigation. Bases workspace
