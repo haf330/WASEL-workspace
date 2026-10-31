@@ -1,5 +1,21 @@
 # Geographic evidence and lookup investigation — 2026-10-30
 
+## Evidence-based company candidate comparison — reserved 2026-10-31
+
+Owner authorizes comparing multiple company-area candidates against geographic
+findings and allowing follow-up Google searches for candidate areas using full useful
+address context. Bases: workspace `ddf6c61e57b5b68fdc46f01540221b3da697755f`,
+application `b361bf93e14fcddf12c1175cb6b89ab2dc6c1b3c`. Sequential main; this chat
+owns geographic reasoning, candidate lookup and tracing, tests and documentation.
+Preserve source binding, non-geographic filtering, country/attribution checks,
+company assignment validation, unresolved/partial handling and existing sessions.
+A name match is not company identity proof, a landmark is not the destination,
+and proximity alone is insufficient. Keep failure/retry limits and report incomplete
+real evidence honestly; do not infer company policy or modify customer intake.
+Verify multi-candidate/follow-up/duplicate/failure cases and use real synthetic model
+and Google probes when supported by existing budget. Update living documents, README,
+dashboard and publish paired commits. The prior playground hang remains separate.
+
 ## Geographic response reliability and summary wording — 2026-10-31
 
 An invented live probe captured a model response containing an initial valid clue
