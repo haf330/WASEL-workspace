@@ -1,5 +1,19 @@
 # Team handoff
 
+## Tool-loop resolver is now the product resolver — 2026-11-01
+
+`IntakeGeography.resolve`/`resolve_with_context` run
+`wasel_core.geography.tool_loop.ToolLoopResolver` (company search, Lebanon-only
+Google Places tool, finish accepted only for a searched area; route from the
+reference). See WASEL `docs/routing-intake.md`. The old `GeographicResolver` is still
+in the code but unwired. `OrderChecker` uses the snapshot returned by
+`resolve_with_context`; reviews keep the checked request. `geography-luna.toml`
+limits raised (180 s, 12 model attempts, 3 Google searches); model retries now pause.
+The playground gives geography its own 12 model calls per turn. Live answer-key
+check: 138/150 correct (held-out 81/90), $0.06. Open: final-14 Serail and
+final-26 Mar Elias patterns, 33 answer-key cases awaiting owner review, the
+Google-off measurement (deferred by owner), and whether to delete the old resolver.
+
 ## Tool-loop geographic resolver experiment — 2026-10-31
 
 Intention `015a9fb`; application unchanged at `5fda126`. Isolated

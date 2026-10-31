@@ -112,6 +112,11 @@ class LiveGeography:
         self.runtime = runtime
 
     async def resolve_geography(self, request):
+        result, _ = await self.resolve_with_context(request)
+        return result
+
+    async def resolve_with_context(self, request):
+        # The checker validates against the snapshot holding the area the loop chose.
         self.session.geographic_attribution = {"sources": []}
         self.session.geographic_diagnostics = None
 
@@ -126,7 +131,7 @@ class LiveGeography:
         def attribution(value):
             self.session.geographic_attribution = value
 
-        return await self.runtime.resolve(
+        return await self.runtime.resolve_with_context(
             request, before_model=before_model, diagnostics=diagnostics, attribution=attribution
         )
 

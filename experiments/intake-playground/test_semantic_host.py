@@ -11,7 +11,7 @@ import pytest
 from wasel_core.intake.semantic import AUDIT_FIELDS
 
 from live_probe import seed_review
-from server import App, Budget, Endpoint, TechnicalFailure
+from server import GEOGRAPHIC_CALLS_PER_TURN, App, Budget, Endpoint, TechnicalFailure
 
 
 class ScriptedEndpoint:
@@ -184,8 +184,8 @@ def test_review_wire_has_schema_no_tools_and_fixed_route(
         )
 
 
-@pytest.mark.parametrize("outcomes,expected_calls", [(["pass"], 3), (["technical", "pass"], 2)])
-def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, expected_calls):
+@pytest.mark.parametrize("outcomes", [["pass"], ["technical", "pass"]])
+def test_geography_has_own_turn_allowance_and_preserves_reply(tmp_path, outcomes):
     from types import SimpleNamespace
 
     from wasel_core.domain.geo import GeoResolution
@@ -199,7 +199,7 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
         def view(self):
             return {"mode": "live_geography_simulated_company"}
 
-        async def resolve(self, request, *, before_model, diagnostics, attribution):
+        async def resolve_with_context(self, request, *, before_model, diagnostics, attribution):
             while True:
                 try:
                     before_model()
@@ -213,7 +213,7 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
                 status="unresolved",
                 evaluated_at=utc_now(),
                 reasons=("missing_mapping",),
-            )
+            ), request.company_geography
 
     endpoint = ScriptedEndpoint(Budget(tmp_path / "budget.sqlite3"), outcomes)
     runtime = BoundedRuntime()
@@ -229,8 +229,9 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
     flow.reviewer.invalidate_checks(flow.key, "Scripted fresh check")
     state = app.turn(session, "perfect")
     assert not state["last_error"]
-    assert runtime.starts == expected_calls
-    assert runtime.starts + len(endpoint.calls) == state["model_calls_this_turn"] == 6
+    # Geography is bounded separately; the merchant turn keeps all six of its calls.
+    assert runtime.starts == GEOGRAPHIC_CALLS_PER_TURN
+    assert len(endpoint.calls) == state["model_calls_this_turn"] <= 6
     assert session.geographic_model_guard is None
     assert session.transcript[-1]["text"] == "Recorded."
     assert "weight_kg" not in state["required_fields"]

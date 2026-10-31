@@ -58,6 +58,7 @@ INPUT_PRICE = Decimal("0.75")
 OUTPUT_PRICE = Decimal("3.75")
 MAX_TOKENS = 2400
 MAX_CONTEXT_BYTES = 48000
+GEOGRAPHIC_CALLS_PER_TURN = 12
 MAX_CALL_SECONDS = 35
 CALL_RESERVATION = Decimal("0.06")
 LIMIT = Decimal("2")
@@ -585,6 +586,7 @@ class App:
             else "single-order-intake-v4-parcel-service",
             "limits": {
                 "model_calls_per_turn": 6,
+                "geographic_model_calls_per_turn": GEOGRAPHIC_CALLS_PER_TURN,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
                 "context_bytes": MAX_CONTEXT_BYTES,
             },
@@ -774,14 +776,16 @@ class App:
                     messages, proposal=proposal, audit=audit, backup=True, timeout=timeout, **kwargs
                 )
 
+        geographic_calls_used = 0
+
         def geographic_model_guard():
-            nonlocal calls_used
-            # Preserve the existing six-model-HTTP-start limit for the complete
-            # merchant turn, reserving its final slot for the natural reply.
-            if calls_used >= 5:
+            nonlocal geographic_calls_used
+            # The tool-loop resolver searches in several short model steps. It has
+            # its own per-turn allowance so the merchant turn's six calls stay intact.
+            if geographic_calls_used >= GEOGRAPHIC_CALLS_PER_TURN:
                 raise LimitReached("conversation_model_call_limit")
-            calls_used += 1
-            session.model_calls_this_turn = calls_used
+            geographic_calls_used += 1
+            session.geographic_model_calls_this_turn = geographic_calls_used
 
         async def audit(request):
             nonlocal backup_used

@@ -1,8 +1,8 @@
 # Tool-loop geographic resolver (experiment)
 
 Built 2026-10-31 to test whether a resolver that works like a person matching
-addresses by hand beats the current product resolver. Experimental code, not product
-behavior. It is measured against [the geography answer key](../geography-answer-key/README.md).
+addresses by hand beats the current product resolver. Now the product resolver
+(see the product runtime check below); this folder keeps the experiment. It is measured against [the geography answer key](../geography-answer-key/README.md).
 
 ## How it works
 
@@ -79,6 +79,17 @@ Caveats: one model and one answer key drafted by Claude and only partly owner-re
 and an earlier model; its unresolved-with-partial answers count as misses when the
 key expects a route. Google's own contribution is not isolated: a run with Google
 disabled would measure it.
+
+Product runtime check, 2026-11-01: the loop moved into `wasel_core.geography.tool_loop`
+and wired into `IntakeGeography` (reason codes and clarified address added to the
+instructions), 50 cases × 3 through `run.py current --parallel`: 138/150 correct
+(held-out final 81/90), 4 wrong route (final-14 ×3, final-15 ×1), 7 missed, 1 failed
+(provider throttling after the runner's retries), reported model cost $0.06, 32 Google
+requests. 43 runs hit provider throttling and needed the runner's paused retry; the
+model adapter now pauses 2 s and 6 s between its own retries (added after this run
+started, so not measured here).
+
+Deferred by owner: a run with Google disabled, to measure what Google adds.
 
 ## Commands
 

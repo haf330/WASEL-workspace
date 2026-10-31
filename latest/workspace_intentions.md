@@ -19,6 +19,16 @@ the product runtime.
 Deferred by owner: the run with Google disabled (measures what Google adds to the
 loop) is kept for later, not run now.
 
+### Replacement result — 2026-11-01
+
+Implemented as planned, plus: `OrderCheckResult.matches_current_inputs`; reviews
+store the checked request; `ConfirmedOrders` relies on the checker; old method
+renamed `resolve_with_search`; OpenRouter retries pause 2 s/6 s; playground
+geography has its own 12-call turn allowance. 1,771 application and 78 playground
+tests pass; Ruff clean. Live 50 × 3 through the product runtime: 138/150 correct
+(final 81/90), 4 wrong route, 7 missed, 1 failed, $0.06, 32 Google requests.
+Google-off run still deferred.
+
 ## Tool-loop geographic resolver experiment — 2026-10-31
 
 Owner approves building and measuring a resolver that works like the manual answer-key
