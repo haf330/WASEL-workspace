@@ -1,5 +1,25 @@
 # Local single-order conversation host
 
+## Explicit parcel classification — 2026-10-31
+
+Exact weight is optional in both profiles. Preserve valid supplied kilograms; repair
+invalid supplied values. `parcel_service` holds normal, bulky_heavy or explicit unknown,
+with source evidence. Where needed ask “Is the parcel bulky or heavy?” / “هل الطرد كبير
+الحجم أو ثقيل؟”. Never derive category from 1X, fragility, price, merchant identity or
+kilograms; never invent kilograms. Sole assignments cover both categories; unknown
+dual-service areas retain locality but no eligible service/route, for existing
+nonblocking operations review. Intake-only mode still performs geography after approval.
+Category changes require current checks and a new exact summary/confirmation. The
+simulator receives category and nullable weight verbatim. Review-only stays the default;
+trusted current approval still starts automatic synthetic submission when enabled.
+
+Use a fresh process for these code changes and preserve old sessions. Old weight-only
+records/callers remain readable, but the former 10 kg selector is ignored and fresh
+dual-service contexts remain unresolved until classified. Size codes, production
+criteria and API representation remain unverified company questions. Changed prompts/
+tools have **pending real-model acceptance**; no paid/model/Google calls ran for this
+increment. Offline tests establish transitions/guards, not multilingual accuracy.
+
 Candidate comparison explanations and Google findings appear in the live resolver
 trace. Explicit exports retain candidate assessments, explanations and source
 references but omit Google finding summaries.
@@ -250,15 +270,15 @@ uv run --project WASEL python experiments/intake-playground/server.py --live --r
 
 Open http://127.0.0.1:8770/. Earlier sessions at 8766–8769 remain intact.
 This mode uses the actual geographic resolver with the ignored curated reference;
-company checks remain simulated. Weight is required for every order in all modes.
-A sole assignment covers every weight; dual assignments use normal through 10 kg
-and bulky above 10 kg. These are configurable test rules, not company production
-policy. Both recognized provider keys load from the ignored credential file.
+company checks remain simulated. Exact weight is optional. A sole assignment covers
+both categories; dual assignments use explicit normal/bulky_heavy classification.
+Unknown retains locality but no eligible assignment. The former 10 kg test rule is
+superseded and is not company production policy. Both recognized provider keys load from the ignored credential file.
 Missing reference/approval/credentials stop routing startup; no silent fallback.
 
 The partial local name/article/spelling shortlist can miss applicable areas,
 especially map-only/landmark-only or unfamiliar transliterations. No match stays
-unresolved. Weight/address edits invalidate old checking/approval. The inspector
+unresolved. Category/weight/address edits invalidate old checking/approval. The inspector
 shows current geographic results, safe diagnostics and returned Google source
 links. Rechecking can make paid geographic calls. Six model HTTP starts per
 merchant turn now includes geography/retries/audit/repair/backup/reply, with the
@@ -267,8 +287,8 @@ intake and US$10 for geography. Use invented customer inputs only.
 
 Verification: 1,050 app tests, 11 host tests, 51 assertions, lint/format, eleven
 README examples, source/wheel builds and installed-wheel loader/prompt checks.
-Limited live preserved-development probes verified normal/heavy routing and the
-missing-weight question → structured answer → automatic checking/review path.
+Historical live probes under the superseded weight policy verified normal/heavy
+routing and the missing-weight question → structured answer → automatic checking/review path.
 Two initial probe assertions were corrected; product routes were correct. See
 `latest/geographic_intake_integration.md` for exact evidence and limits. This does
 not establish broad language/geographic accuracy or production data authority.
@@ -280,7 +300,8 @@ uv run --project WASEL python experiments/intake-playground/live_routing_probe.p
 ```
 
 The probe uses preserved dev-01/dev-19 addresses and existing invented structured
-fixtures/owner wording. It writes no transcript. `--weight-only` or
+fixtures/owner wording. The revised probe is pending live acceptance and writes no
+transcript. `--classification-only` (legacy alias `--weight-only`) or
 `--remaining-only` can select unfinished checks without repeating completed ones.
 Latest checkpoints: intake US$0.639898700 reserved / US$1.360101300 remains;
 geography US$5.41946733 reserved / US$4.58053267 remains. Later owner activity can

@@ -1,5 +1,11 @@
 # Geographic resolver and current intake connection — assessment, 2026-10-29
 
+**Historical checkpoint:** its mandatory-weight and 10 kg test rules are superseded
+by the 2026-10-31 [explicit parcel-service decision](parcel_service_classification.md).
+Exact weight is optional; categories need source evidence, and unknown dual-service
+routing remains unresolved/nonblocking. The dated live evidence below is historical
+and does not establish acceptance of the changed classification prompts/tools.
+
 ## Verified bounded integration and remaining gaps — 2026-10-29
 
 The accepted answers are in `core_order_intake_discussion.md`: legacy Beirut test scope, owner-reported company-reference external-processing approval, sole assignment at all weights and dual-service >10 kg rule. They supersede the pending choices in the dated assessment below. Intention `90a0d61` / main reservation `f621898` preceded implementation; completed geographic code merged cleanly at `831d3ea`. The independent reference and original workbook remain unchanged and private.

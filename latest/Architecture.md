@@ -1,5 +1,45 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Explicit parcel service; optional exact weight — 2026-10-31
+
+The owner's explicit revision supersedes mandatory weight and the provisional 10 kg
+test split. The existing canonical draft adds optional `parcel_service` with normal,
+bulky_heavy or explicit unknown. Omitted older values stay unclassified, never normal;
+positive exact weight remains validated when voluntarily supplied. No inference from
+1X, fragility, price, merchant identity or numeric thresholds; no fabricated kilograms.
+Ask “Is the parcel bulky or heavy?” where the service distinction is needed.
+
+Existing source/evidence, intake, semantic review, reference selection, fingerprints,
+full summary, confirmation and synthetic translation/simulator seams are reused.
+A sole assignment covers both categories without classification; unknown dual-service
+areas retain the locality candidate with no eligible assignment and nonblocking
+unresolved/missing_mapping operations review. Category edits recheck/reconfirm;
+post-submission edits remain refused. Review-only and automatic synthetic submission
+remain. `require_weight` is retained as a no-op; old `bulky_above_kg` inputs are ignored.
+Absent new fields preserve legacy JSON/fingerprints/summaries; explicit unknown is
+retained. New routing contexts use a new selector-version binding. SQLite stays v5;
+no services, dependencies, tables, migrations, budgets or retry policies are added.
+
+Changed runtime instructions/tools have **pending real-model language acceptance**:
+this task allows no model/Google/paid calls. Offline guards/wiring do not advance
+production, geographic or broad language acceptance. Size codes, production bulky/heavy
+criteria and API representation remain company questions. Prior dated weight-policy
+evidence below describes historical checkpoints, not the current intake rule.
+[Decision, compatibility and verification](parcel_service_classification.md).
+
+Offline verified: **1,753 full application tests**, **358 final focused tests**,
+**78 playground host tests**, **54 playground assertions**, **11 README Python examples**,
+application Ruff lint/format (147 files) and changed playground Python lint/format
+(six files). UTF-8 Windows execution blocks outbound network/DNS, including child
+Python, while permitting loopback simulator/internal asyncio sockets. Browser QA
+used a fresh isolated scripted invented-data preview: human parcel-service labels,
+source attribution, exact summary and no weight for weight-free intake render.
+The preview was not a live-model test. The dashboard renderer regenerated the export
+with existing wrapper styles retained; exact embedding, JS/graph and unchanged
+**32/64** scope/status checks pass. No broader visual/geographic acceptance is claimed.
+
+Application main: `1642f4e210b41992fb036683800001d29216b137`.
+
 ## Bounded explicit price-context guard — 2026-10-31
 
 Intake now compares a proposed/current price with supported complete merchant
@@ -95,7 +135,7 @@ hang remains unresolved. Test data and routes are not verified production author
 
 The synthetic background resolver requests source-bound address excerpts from the
 model, checks each against the original or clarified address, and searches company
-areas separately for broad and specific area clues. Existing weight-selected company
+areas separately for broad and specific area clues. Existing classification-selected company
 assignments remain authoritative within the partial test reference. Code preserves
 all identified location-related excerpts together in Google text searches, excludes
 classified non-location details, and rejects recognized floor-detail overlaps. It
@@ -148,7 +188,7 @@ resolver strategy and complete geographic acceptance remain open.
 
 The confirmed-order background composition can now re-search the local company
 reference using actual returned geographic findings. It keeps the original candidates,
-adds bounded evidence-matched entries with trusted weight-selected assignments, and
+adds bounded evidence-matched entries with trusted classification-selected assignments, and
 passes the expanded snapshot through the existing checker and durable review before
 synthetic submission. Google findings are clues, not company assignments. Existing
 country/source validation, limits, budgets and unresolved fallback remain. No vector
@@ -451,11 +491,11 @@ Intake, natural replies, semantic audit/backup and configured geographic reasoni
 
 Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
 
-## Current local geographic/intake integration — 2026-10-29
+## Historical local geographic/intake integration — 2026-10-29 (weight policy superseded)
 
-The configured local host now requires positive total order weight and injects trusted partial company candidates through the existing `OrderCheckRequest`/checker boundary. `RoutingReference` owns file validation, bilingual/article/spelling candidate retrieval, source/version binding and service policy. `IntakeGeography` composes the existing actual resolver, OpenRouter/Google adapters and original geographic ledger. No replacement intake/checker or submission path was introduced. Clean merge `831d3ea` reconciles the completed geographic checkpoint with intake; product main remains separate.
+**Historical weight policy; superseded on 2026-10-31 by [explicit classification](parcel_service_classification.md).** The configured local host now requires positive total order weight and injects trusted partial company candidates through the existing `OrderCheckRequest`/checker boundary. `RoutingReference` owns file validation, bilingual/article/spelling candidate retrieval, source/version binding and service policy. `IntakeGeography` composes the existing actual resolver, OpenRouter/Google adapters and original geographic ledger. No replacement intake/checker or submission path was introduced. Clean merge `831d3ea` reconciles the completed geographic checkpoint with intake; product main remains separate.
 
-Sole assignments cover every weight. Dual assignments use normal through 10 kg and bulky above 10 kg. Legacy Beirut scope and threshold are configurable test assumptions. Owner reports company-reference external-processing approval confirmed; customer inputs remain invented. Bounded candidates can miss the correct area, especially landmark-only/map-only/unfamiliar transliterations; no-match remains unresolved. Weight/address edits invalidate old checks/approval. Company checks stay simulated, and uncertainty stays nonblocking operations review. The six-model-start turn bound includes geographic attempts; separate original ledgers remain.
+**Historical weight policy; superseded on 2026-10-31 by [explicit classification](parcel_service_classification.md).** Sole assignments cover every weight. Dual assignments use normal through 10 kg and bulky above 10 kg. Legacy Beirut scope and threshold are configurable test assumptions. Owner reports company-reference external-processing approval confirmed; customer inputs remain invented. Bounded candidates can miss the correct area, especially landmark-only/map-only/unfamiliar transliterations; no-match remains unresolved. Weight/address edits invalidate old checks/approval. Company checks stay simulated, and uncertainty stays nonblocking operations review. The six-model-start turn bound includes geographic attempts; separate original ledgers remain.
 
 These current results supersede earlier unimplemented/pending-answer descriptions for this bounded scope. [Evidence, costs and limitations](geographic_intake_integration.md) distinguish actual model wiring from broad language/geographic acceptance, verified production mappings, T001 and live company/channel integration, which remain incomplete. Dashboard remains 27/59. Task-branch publication is separate from main integration/deployment.
 
@@ -465,7 +505,7 @@ Owner authorizes a separate test reference derived from the supplied workbook: e
 
 ## Supplied route reference evidence — 2026-10-29
 
-The owner supplied a Talabetak route workbook. [Read-only analysis](talabetak_route_data_analysis.md) finds 2,773 distinct area labels across 2,925 mapping rows, 61 routes and seven warehouse categories. Later owner-reported Talabetak clarification supersedes the draft's workload/multiple-normal-route proposal for the working design: Beirut areas have at most one normal and one bulky route; areas outside Beirut have one route. Use normal BM01/BEY-WH3 and bulky BC12/BEY-WH2 for the owner's Achrafiye example. Merchant-supplied weight feeds company eligibility rules. The owner separately authorized a per-order test assumption; use total weight >10 kg as bulky, positive weight <=10 kg as normal, with a replaceable company-policy threshold when implemented. This is not a confirmed company threshold or implemented configuration. See the dated routing ledger in `core_order_intake_discussion.md`. Draft approval, corrected full mappings, Beirut scope, API IDs, actual rules and complete coverage remain open under T006/T002. Owner correction on 2026-10-29 requires valid total weight for every order, including outside Beirut: ask when missing/invalid, reuse supplied valid weight, and hold intake readiness until supplied. The reusable schema remains optional; configured intake now enforces the policy as described above. The earlier analysis alone made no product change; the full geographic acceptance campaign remains paused.
+**Historical weight policy; superseded on 2026-10-31 by [explicit classification](parcel_service_classification.md).** The owner supplied a Talabetak route workbook. [Read-only analysis](talabetak_route_data_analysis.md) finds 2,773 distinct area labels across 2,925 mapping rows, 61 routes and seven warehouse categories. Later owner-reported Talabetak clarification supersedes the draft's workload/multiple-normal-route proposal for the working design: Beirut areas have at most one normal and one bulky route; areas outside Beirut have one route. Use normal BM01/BEY-WH3 and bulky BC12/BEY-WH2 for the owner's Achrafiye example. Merchant-supplied weight feeds company eligibility rules. The owner separately authorized a per-order test assumption; use total weight >10 kg as bulky, positive weight <=10 kg as normal, with a replaceable company-policy threshold when implemented. This is not a confirmed company threshold or implemented configuration. See the dated routing ledger in `core_order_intake_discussion.md`. Draft approval, corrected full mappings, Beirut scope, API IDs, actual rules and complete coverage remain open under T006/T002. Owner correction on 2026-10-29 requires valid total weight for every order, including outside Beirut: ask when missing/invalid, reuse supplied valid weight, and hold intake readiness until supplied. The reusable schema remains optional; configured intake now enforces the policy as described above. The earlier analysis alone made no product change; the full geographic acceptance campaign remains paused.
 
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 

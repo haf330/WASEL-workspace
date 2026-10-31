@@ -21,9 +21,7 @@ def check(condition):
 
 
 fixture = json.loads((ROOT / "WASEL/examples/order-checking/request.json").read_text())
-# Structured fixture update for the now-required deployment field, not a new
-# merchant conversation or a claimed company threshold.
-fixture["order"]["weight_kg"] = "1"
+# Exercise complete intake without optional weight or parcel classification.
 source = json.dumps(fixture["order"], ensure_ascii=False)
 
 

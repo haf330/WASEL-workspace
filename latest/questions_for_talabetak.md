@@ -1,5 +1,18 @@
 # Questions for Talabetak
 
+## Parcel-service questions — unresolved, 2026-10-31 (T002/T006)
+
+The owner supersedes WASEL's mandatory exact-weight requirement and former 10 kg
+test selector. The order export has no kilogram field; sample screenshots reportedly
+show Order Size 1X; v7 distinguishes normal and bulky/heavy without a verified cutoff.
+What do 1X and other size codes mean? What authoritative production criteria distinguish
+normal from bulky/heavy, who supplies the category, and how do they apply per parcel
+versus per order? Which API field/allowed values represent the category and explicit
+unknown, is weight optional, and how are unresolved service/route and supported partial
+geography accepted and surfaced to company operations? Please supply sourced examples,
+validation rules and current mappings. No cutoff, code meaning or API capability is
+assumed. [Accepted WASEL behavior and compatibility](parcel_service_classification.md).
+
 Confirmed-background implementation uses simulated company/messaging only. Still
 needed: supported create payload for resolved/unresolved partial geographic fields,
 permissions/retention for confirmed real orders, mapping/service authority and
@@ -16,7 +29,7 @@ this status and partial fields and make them available to operations? Provide th
 payload schema, acknowledgment and failure handling and operational review workflow. Confirm
 permission, retention and requirements for WASEL saving confirmed real orders;
 incomplete-order retention remains independently open under T001. Confirm current
-Beirut scope, route/branch/area mappings and weight-based service rules; the owner
+Beirut scope, route/branch/area mappings and authoritative parcel-service criteria; the owner
 direction is not evidence of external API support or authoritative data.
 
 Record answers with their source and date. Open questions are not confirmed company requirements.
@@ -35,7 +48,7 @@ Stage 0 foundation update — 2026-10-26: synthetic case/conversation/audit/requ
 
 Status: Open. Customer and phone decisions are tentative pending this answer.
 
-Weight clarification — 2026-10-29: the owner reports merchants supply weight during order entry and company rules classify bulky orders. For testing only, the owner authorizes assuming total order weight and choosing a replaceable threshold; use >10 kg bulky, positive <=10 kg normal, with exactly 10 kg normal. These are WASEL test assumptions, not confirmed Talabetak rules. The current optional `weight_kg` contract is unchanged. Later confirm the actual rule, unit, threshold/boundary, per-order versus per-parcel interpretation, any other conditions and API representation. Later owner correction, 2026-10-29: "no, always ask for the weight". Accepted WASEL intake policy requires valid positive total weight for every order, including outside Beirut. Ask when missing/invalid, reuse already supplied valid weight and hold intake readiness until weight is supplied. This settles the WASEL requirement; actual company validation/API support remains external. No runtime/schema change or geographic-blocking rule is implemented.
+Historical weight clarification — 2026-10-29 (superseded by the 2026-10-31 revision above): the owner reports merchants supply weight during order entry and company rules classify bulky orders. For testing only, the owner authorizes assuming total order weight and choosing a replaceable threshold; use >10 kg bulky, positive <=10 kg normal, with exactly 10 kg normal. These are WASEL test assumptions, not confirmed Talabetak rules. The current optional `weight_kg` contract is unchanged. Later confirm the actual rule, unit, threshold/boundary, per-order versus per-parcel interpretation, any other conditions and API representation. Later owner correction, 2026-10-29: "no, always ask for the weight". Accepted WASEL intake policy requires valid positive total weight for every order, including outside Beirut. Ask when missing/invalid, reuse already supplied valid weight and hold intake readiness until weight is supplied. This settles the WASEL requirement; actual company validation/API support remains external. No runtime/schema change or geographic-blocking rule is implemented.
 
 The user reports that Talabetak enforces order-entry checks through its website. WASEL must apply the applicable rules to WhatsApp intake too. Please provide the complete current create/update validation rules, including conditional requirements, limits, allowed values, and representative failing examples. Which checks run only in the website, and which are enforced by the backend/API? Is there a validation-only endpoint that checks an order without creating it? How are rule changes communicated? Include checks dependent on account permissions, merchant settings, or current company data. This requirement is agreed; the exact rules and mechanisms remain unverified.
 

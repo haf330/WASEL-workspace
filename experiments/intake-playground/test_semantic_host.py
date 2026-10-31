@@ -8,9 +8,10 @@ from core import Intake
 
 import httpx
 import pytest
+from wasel_core.intake.semantic import AUDIT_FIELDS
+
 from live_probe import seed_review
 from server import App, Budget, Endpoint, TechnicalFailure
-from wasel_core.intake.semantic import AUDIT_FIELDS
 
 
 class ScriptedEndpoint:
@@ -232,7 +233,7 @@ def test_geography_shares_turn_ceiling_and_preserves_reply(tmp_path, outcomes, e
     assert runtime.starts + len(endpoint.calls) == state["model_calls_this_turn"] == 6
     assert session.geographic_model_guard is None
     assert session.transcript[-1]["text"] == "Recorded."
-    assert "weight_kg" in state["required_fields"]
+    assert "weight_kg" not in state["required_fields"]
     assert state["geography"]["mode"] == "live_geography_simulated_company"
     session.invalid["weight_kg"] = "Scripted invalid correction"
     stale = app.view(session)["geography"]
@@ -755,6 +756,7 @@ def test_cancel_does_not_search_unresolved_address(tmp_path):
     from types import SimpleNamespace
 
     from wasel_core.intake.state import Proposal
+
     from workflow import conversation
 
     class Runtime:
