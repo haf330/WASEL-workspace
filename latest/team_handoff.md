@@ -12,7 +12,13 @@ limits raised (180 s, 12 model attempts, 3 Google searches); model retries now p
 The playground gives geography its own 12 model calls per turn. Live answer-key
 check: 138/150 correct (held-out 81/90), $0.06. Open: final-14 Serail and
 final-26 Mar Elias patterns, 33 answer-key cases awaiting owner review, the
-Google-off measurement (deferred by owner), and whether to delete the old resolver.
+Google-off measurement (deferred by owner).
+
+Update, application `0653235`: the old resolver, its prompt and the
+resolve/screen/pilot/evaluate commands are deleted (last in `25ccb09`). Setup and
+ledger commands remain under `python -m wasel_runtime.geography`. Older experiment
+scripts in candidate-first, spelling-candidates and company-first need an
+application checkout at or before `25ccb09` to run.
 
 ## Tool-loop geographic resolver experiment — 2026-10-31
 

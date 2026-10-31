@@ -10,6 +10,17 @@ model protocol and configuration fingerprint into kept modules; rewrite tests th
 composed the old resolver to use the tool loop. Older experiment scripts that import
 it stay as historical records of their campaigns.
 
+### Removal result — 2026-11-01
+
+Application `0653235`: deleted `resolver.py`, `reasoning.py`, `evaluation.py` and the
+resolve/screen/pilot/evaluate commands with three test files; `python -m
+wasel_runtime.geography` keeps config-check/doctor/budget-init/budget-status (new
+test). `OpenRouterModel` now requires a schema. 1,678 application, 78 playground and
+9 experiment tests pass; Ruff and README examples pass. Docs describe the tool loop;
+old evaluation docs and suites are marked historical. Six older experiment scripts
+(candidate-first, spelling-candidates, company-first) import the removed resolver
+and only run against application commits up to `25ccb09`.
+
 ## Tool-loop resolver replaces the product resolver — intention, 2026-10-31
 
 Owner direction after the experiment (workspace `2cbc2bd`, application `5fda126`):
