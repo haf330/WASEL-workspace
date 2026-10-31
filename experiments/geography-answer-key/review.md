@@ -322,7 +322,7 @@ or `corrected`.
 - **Why:** Sahet el Tal in Tripoli. The list has Tal (TR05) separately from Tripoli (TR09). 'قصر الحلو' is a sweets shop, not the Bekaa village Qasr.
 - **Owner:** owner review 2026-10-31: Accepted.
 
-### final-16 — review: pending
+### final-16 — review: confirmed
 
 > Broummana, Chahine Achkar st, near Printania Palace hotel, green gate
 
@@ -330,6 +330,7 @@ or `corrected`.
 - **Must not choose:** Broummana Kfar Dibian - برمانا كفر ذبيان, Dahr Broummana - ضهر برمانا, Qennabet Broummana - قنابة برمانا
 - **Map link supplied:** https://www.google.com/maps/search/?api=1&query=Broummana%20Hotel
 - **Why:** Broummana main street near Printania. Three other Broummana entries sit on different routes. The map link is a search link, not a place.
+- **Owner:** owner review 2026-10-31: BC04; this kind of same-name ambiguity should be settled by Google evidence.
 
 ### final-19 — review: confirmed
 
@@ -349,13 +350,14 @@ or `corrected`.
 - **Why:** Adib Ishak Street, Achrafieh. 'Achrafye' is another spelling. The map link is a search link and cannot be resolved.
 - **Owner:** owner review 2026-10-31: Accepted.
 
-### final-25 — review: pending
+### final-25 — review: confirmed
 
 > Jdeideh, boulevar, m2abil el serail, 7ad mustachfa el 7ikme, taba2 4
 
 - **Expected:** Jdaide el Meten - جديدة المتن → BM03
 - **Must not choose:** Serail - سراي, Es Serail - السراي, Grand Serail - سراي الكبير
 - **Why:** Jdeideh boulevard opposite the Metn Serail. Jdeideh is listed as Jdaide el Meten. The list's Serail entries are in Nabatieh and downtown Beirut; the current matcher wrongly picks one of them.
+- **Owner:** owner review 2026-10-31: Jdeideh can be resolved even though the hospital could not be located; keep BM03.
 
 ### final-26 — review: corrected
 

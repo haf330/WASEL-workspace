@@ -4,7 +4,7 @@ Drafted 2026-10-31 for owner review. This is an expected-answer key for the 50
 Gemini-generated Lebanese addresses, so the resolver can be measured instead of
 judged from single runs. Each case's `review` is `pending`, `confirmed` or
 `corrected`; owner decisions are quoted in `owner_note`. The owner reviewed the 17
-low/medium cases on 2026-10-31 (9 confirmed, 6 corrected); final-16, final-25 and
+low/medium cases on 2026-10-31 (11 confirmed, 6 corrected);
 the 33 high-confidence cases remain pending. It is not verified geography or company routing
 authority, and nothing here runs a model, Google or any network call.
 

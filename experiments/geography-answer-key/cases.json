@@ -605,7 +605,8 @@
       ],
       "confidence": "medium",
       "rationale": "Broummana main street near Printania. Three other Broummana entries sit on different routes. The map link is a search link, not a place.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: BC04; this kind of same-name ambiguity should be settled by Google evidence."
     },
     {
       "reference": "final-17",
@@ -741,7 +742,8 @@
       ],
       "confidence": "medium",
       "rationale": "Jdeideh boulevard opposite the Metn Serail. Jdeideh is listed as Jdaide el Meten. The list's Serail entries are in Nabatieh and downtown Beirut; the current matcher wrongly picks one of them.",
-      "review": "pending"
+      "review": "confirmed",
+      "owner_note": "owner review 2026-10-31: Jdeideh can be resolved even though the hospital could not be located; keep BM03."
     },
     {
       "reference": "final-26",

@@ -26,8 +26,8 @@ Owner review, same day, of the 17 low/medium cases: 9 confirmed, 6 corrected.
 dev-07 (conflicting Dekwaneh/Mar Roukoz) and dev-12 (Mansourieh, kept as partial)
 become unresolved; final-14 resolves to the Nabatieh Serail on GZ02; dev-01 is BM12
 only; final-26 and final-29 must resolve (final-26 is a Google-evidence test).
-Owner rule: follow the most specific detail when available. final-16 and final-25
-await clarification; 33 high-confidence cases remain pending. Key now 44 resolved /
+Owner rule: follow the most specific detail when available. final-16 (BC04) and
+final-25 (BM03) then confirmed; owner wants same-name cases like final-16 settled by Google. 33 high-confidence cases remain pending. Key now 44 resolved /
 6 unresolved; retrieval baseline 40/44, 17/50 with a forbidden candidate.
 
 ## Company-first resolver integration — 2026-10-31

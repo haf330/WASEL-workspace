@@ -6,7 +6,7 @@ Intention `eaa079b`; application unchanged at `5fda126`. The 50 Gemini addresses
 previously only on unmerged `codex/stage1-live-verification`, now live in
 `experiments/geography-answer-key/` with drafted expected areas/routes, forbidden
 areas, confidence and rationale. Owner reviewed the 17 low/medium cases the same
-day (9 confirmed, 6 corrected, recorded in `owner_note`); final-16, final-25 and 33
+day (11 confirmed, 6 corrected, recorded in `owner_note`); 33
 high-confidence cases remain pending. Key: 44 resolved, 6 unresolved. Company-search
 baseline: expected area retrieved for 40/44 resolved cases; 17/50 retrieve a
 forbidden area. Next: owner review, then a repeated resolver
