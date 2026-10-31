@@ -580,9 +580,9 @@ class App:
             "prompt": (ROOT / "WASEL/src/wasel_core/intake/collection_instructions.md").read_text()
             if self.intake_only
             else PROMPT,
-            "prompt_version": "required-fields-intake-v2"
+            "prompt_version": "optional-weight-parcel-service-v3"
             if self.intake_only
-            else "single-order-intake-v3-contextual",
+            else "single-order-intake-v4-parcel-service",
             "limits": {
                 "model_calls_per_turn": 6,
                 "model_seconds_per_call": MAX_CALL_SECONDS,
@@ -596,7 +596,7 @@ class App:
             },
             "semantic_model_calls": getattr(session, "semantic_calls", []),
             "review_prompt": REVIEW_PROMPT,
-            "review_prompt_version": "semantic-review-v1",
+            "review_prompt_version": "semantic-review-v2-parcel-service",
             "simulated_integrations": True,
             "simulated_company": True,
             "geography": (

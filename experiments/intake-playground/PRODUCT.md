@@ -1,5 +1,25 @@
 # Intake conversation playground
 
+## Explicit parcel classification — 2026-10-31
+
+Exact weight is optional in both profiles. Preserve valid supplied kilograms; repair
+invalid supplied values. `parcel_service` holds normal, bulky_heavy or explicit unknown,
+with source evidence. Where needed ask “Is the parcel bulky or heavy?” / “هل الطرد كبير
+الحجم أو ثقيل؟”. Never derive category from 1X, fragility, price, merchant identity or
+kilograms; never invent kilograms. Sole assignments cover both categories; unknown
+dual-service areas retain locality but no eligible service/route, for existing
+nonblocking operations review. Intake-only mode still performs geography after approval.
+Category changes require current checks and a new exact summary/confirmation. The
+simulator receives category and nullable weight verbatim. Review-only stays the default;
+trusted current approval still starts automatic synthetic submission when enabled.
+
+Use a fresh process for these code changes and preserve old sessions. Old weight-only
+records/callers remain readable, but the former 10 kg selector is ignored and fresh
+dual-service contexts remain unresolved until classified. Size codes, production
+criteria and API representation remain unverified company questions. Changed prompts/
+tools have **pending real-model acceptance**; no paid/model/Google calls ran for this
+increment. Offline tests establish transitions/guards, not multilingual accuracy.
+
 ## Current synthetic submission mode — 2026-10-30
 
 Review-only is still the default. To connect merchant confirmation to the local

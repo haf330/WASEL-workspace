@@ -1,5 +1,19 @@
 # Talabetak offline contract baseline — 2026-10-30
 
+## Classification policy revision — 2026-10-31
+
+The original fixture inputs, numeric evidence, desired outcomes and historical/full
+observations remain intact. Four literal `current_baseline` additions (085, 086, 088,
+096) record the owner's explicit policy revision: weight-only dual-service areas now
+retain locality candidates with no selected assignment; missing weight no longer
+rejects routing. Three `current_desired_outcome` additions (085/086/096) explicitly
+measure unresolved service under that new policy; the original targets remain visible.
+The runner reports `policy_revision_ids` separately, handles empty assignments, and
+computes historical metrics against historical targets. No historical kilograms are
+reinterpreted as category, and these policy changes are not language/geographic accuracy
+improvements. The prior twelve measured phone/price/grounding corrections and the Dora
+R2 gap are separate. [Classification decision](parcel_service_classification.md).
+
 ## Explicit price-context follow-up — 2026-10-31
 
 Owner authorizes bounded SYN-ORD-064/M3 hardening from application `12ae14d` /

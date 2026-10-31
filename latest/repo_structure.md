@@ -1,5 +1,45 @@
 # WASEL — Scalable Repository Structure
 
+## Explicit parcel service; optional exact weight — 2026-10-31
+
+The owner's explicit revision supersedes mandatory weight and the provisional 10 kg
+test split. The existing canonical draft adds optional `parcel_service` with normal,
+bulky_heavy or explicit unknown. Omitted older values stay unclassified, never normal;
+positive exact weight remains validated when voluntarily supplied. No inference from
+1X, fragility, price, merchant identity or numeric thresholds; no fabricated kilograms.
+Ask “Is the parcel bulky or heavy?” where the service distinction is needed.
+
+Existing source/evidence, intake, semantic review, reference selection, fingerprints,
+full summary, confirmation and synthetic translation/simulator seams are reused.
+A sole assignment covers both categories without classification; unknown dual-service
+areas retain the locality candidate with no eligible assignment and nonblocking
+unresolved/missing_mapping operations review. Category edits recheck/reconfirm;
+post-submission edits remain refused. Review-only and automatic synthetic submission
+remain. `require_weight` is retained as a no-op; old `bulky_above_kg` inputs are ignored.
+Absent new fields preserve legacy JSON/fingerprints/summaries; explicit unknown is
+retained. New routing contexts use a new selector-version binding. SQLite stays v5;
+no services, dependencies, tables, migrations, budgets or retry policies are added.
+
+Changed runtime instructions/tools have **pending real-model language acceptance**:
+this task allows no model/Google/paid calls. Offline guards/wiring do not advance
+production, geographic or broad language acceptance. Size codes, production bulky/heavy
+criteria and API representation remain company questions. Prior dated weight-policy
+evidence below describes historical checkpoints, not the current intake rule.
+[Decision, compatibility and verification](parcel_service_classification.md).
+
+Offline verified: **1,753 full application tests**, **358 final focused tests**,
+**78 playground host tests**, **54 playground assertions**, **11 README Python examples**,
+application Ruff lint/format (147 files) and changed playground Python lint/format
+(six files). UTF-8 Windows execution blocks outbound network/DNS, including child
+Python, while permitting loopback simulator/internal asyncio sockets. Browser QA
+used a fresh isolated scripted invented-data preview: human parcel-service labels,
+source attribution, exact summary and no weight for weight-free intake render.
+The preview was not a live-model test. The dashboard renderer regenerated the export
+with existing wrapper styles retained; exact embedding, JS/graph and unchanged
+**32/64** scope/status checks pass. No broader visual/geographic acceptance is claimed.
+
+Application main: `1642f4e210b41992fb036683800001d29216b137`.
+
 ## Existing intake price-context guard — 2026-10-31
 
 `intake/grounding.py` adds one pure context guard; `state.py` invokes it for price
@@ -91,7 +131,7 @@ hang remains unresolved. Test data and routes are not verified production author
 
 The synthetic background resolver requests source-bound address excerpts from the
 model, checks each against the original or clarified address, and searches company
-areas separately for broad and specific area clues. Existing weight-selected company
+areas separately for broad and specific area clues. Existing classification-selected company
 assignments remain authoritative within the partial test reference. Code preserves
 all identified location-related excerpts together in Google text searches, excludes
 classified non-location details, and rejects recognized floor-detail overlaps. It
@@ -144,7 +184,7 @@ resolver strategy and complete geographic acceptance remain open.
 
 The confirmed-order background composition can now re-search the local company
 reference using actual returned geographic findings. It keeps the original candidates,
-adds bounded evidence-matched entries with trusted weight-selected assignments, and
+adds bounded evidence-matched entries with trusted classification-selected assignments, and
 passes the expanded snapshot through the existing checker and durable review before
 synthetic submission. Google findings are clues, not company assignments. Existing
 country/source validation, limits, budgets and unresolved fallback remain. No vector
@@ -442,9 +482,9 @@ Intake, natural replies, semantic audit/backup and configured geographic reasoni
 
 Workspace host now supports Luna Chat Completions tool calls with explicit reasoning effort none. Owner-authorized Luna/Azure preview 8771 successfully challenges the invalid phone and incomplete address in the exact supplied message. This is a local model experiment using existing configuration, not a product/default/geographic-model change or broad acceptance. Twelve host tests, 51 fixture assertions and Ruff pass; application e998beb and dashboard scope/status 27/59 remain unchanged. Full evidence, budgets and preserved-session limits are in the current team handoff.
 
-## Current local geographic/intake integration — 2026-10-29
+## Historical local geographic/intake integration — 2026-10-29 (weight policy superseded)
 
-Application additions: `src/wasel_runtime/routing_reference.py` validates/retrieves local candidates and selects eligible service; `intake_geography.py` composes actual geographic dependencies; `examples/routing-intake.toml` selects local data/settings/policy. `wasel_core/intake/state.py` adds configured required-weight/context injection, with affected instructions/tests and `docs/routing-intake.md`. Generic draft weight stays optional. Geographic HTTP dispatch supports the host's parent-call guard.
+**Historical weight policy; superseded on 2026-10-31 by [explicit classification](parcel_service_classification.md).** Application additions: `src/wasel_runtime/routing_reference.py` validates/retrieves local candidates and selects eligible service; `intake_geography.py` composes actual geographic dependencies; `examples/routing-intake.toml` selects local data/settings/policy. `wasel_core/intake/state.py` adds configured required-weight/context injection, with affected instructions/tests and `docs/routing-intake.md`. Generic draft weight stays optional. Geographic HTTP dispatch supports the host's parent-call guard.
 
 Workspace `experiments/intake-playground/` now supplies explicit `--routing-settings`, current geographic diagnostics/source attribution, shared call counting and `live_routing_probe.py` using preserved development inputs. Private JSON/audit/XLSX, ledgers, builds and temporary environments remain ignored under scratch/application local data. No company catalogue, credential or customer transcript is committed. Preview 8770 preserves older owner sessions. Clean merge `831d3ea` reconciles geographic code with intake; product-main/submission branches remain separate.
 
@@ -456,7 +496,7 @@ These current results supersede earlier unimplemented/pending-answer description
 
 ## Supplied route reference analysis — 2026-10-29
 
-`latest/talabetak_route_data_analysis.md` records structural findings and a later owner-reported routing clarification. `latest/core_order_intake_discussion.md` records the current one-normal/one-bulky Beirut rule, one-route outside-Beirut rule, bounded Achrafiye assignments and owner-authorized provisional total-order >10 kg bulky test rule. The threshold is a future replaceable company-policy setting; no runtime configuration, schema or input contract was changed. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T002/T006 retain exact external rules, corrected mappings, Beirut scope, and IDs. The owner now requires valid total weight during all order intake, asking when missing/invalid; this intended policy is unimplemented and does not change the optional runtime schema. Geographic implementation/evaluation remains paused.
+**Historical weight policy; superseded on 2026-10-31 by [explicit classification](parcel_service_classification.md).** `latest/talabetak_route_data_analysis.md` records structural findings and a later owner-reported routing clarification. `latest/core_order_intake_discussion.md` records the current one-normal/one-bulky Beirut rule, one-route outside-Beirut rule, bounded Achrafiye assignments and owner-authorized provisional total-order >10 kg bulky test rule. The threshold is a future replaceable company-policy setting; no runtime configuration, schema or input contract was changed. The private XLSX and Excel lock file remain local, untracked inputs; no raw export, company-data import or application layout change was made. T002/T006 retain exact external rules, corrected mappings, Beirut scope, and IDs. The owner now requires valid total weight during all order intake, asking when missing/invalid; this intended policy is unimplemented and does not change the optional runtime schema. Geographic implementation/evaluation remains paused.
 
 ## Accepted sequencing: Stage 3 planning with Stage 2 gaps deferred — 2026-10-28
 

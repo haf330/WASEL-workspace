@@ -1,5 +1,21 @@
 # Core order intake discussion — 2026-10-23
 
+## Accepted revision — explicit parcel classification, 2026-10-31
+
+Source: the owner's classification-increment request. **Supersedes** the 2026-10-29
+mandatory exact-weight intake requirement and provisional 10 kg test selector.
+Exact weight is optional and validated if supplied. Use evidence-supported normal /
+bulky_heavy / unknown; absent is unclassified. Ask “Is the parcel bulky or heavy?”
+where needed. A sole assignment covers both categories; unknown dual-service routing
+retains supported locality and stays unresolved/nonblocking for operations. Preserve
+exact-summary confirmation and automatic synthetic submission guards. No category
+inference from size/1X, fragility, price, merchant identity or numeric weight; never
+manufacture kilograms. Older numeric evidence is retained, not reclassified. Old
+require_weight is a no-op and old threshold settings are ignored. Company criteria,
+size codes and API fields remain unverified. No paid/model/Google calls are authorized;
+changed prompt/tool language acceptance remains pending. Earlier dated answers below
+are history, not current policy. [Complete decision](parcel_service_classification.md).
+
 ## Owner-approved bounded explicit price conflict — 2026-10-31
 
 Owner authorizes implementing the proposed uncited cross-field price-conflict

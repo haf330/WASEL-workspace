@@ -138,6 +138,47 @@ def orders(app):
         return db.execute("SELECT * FROM orders").fetchall()
 
 
+@pytest.mark.parametrize("category", [None, "normal", "bulky_heavy", "unknown"])
+@pytest.mark.parametrize("synthetic", [False, True])
+def test_optional_weight_classification_review_and_synthetic_translation(
+    tmp_path, monkeypatch, category, synthetic
+):
+    import sys
+
+    details = {field: value for field, value in DETAILS.items() if field != "weight_kg"}
+    if category is not None:
+        details["parcel_service"] = category
+    monkeypatch.setattr(sys.modules[__name__], "DETAILS", details)
+    monkeypatch.setattr(
+        sys.modules[__name__], "MESSAGE", MESSAGE.replace("weight 1 kg.", category or "")
+    )
+    app, session, flow = setup(tmp_path, synthetic=synthetic)
+    state = app.turn(session, "Yes, the summary is correct.")
+    assert not state["last_error"]
+    assert flow.review().confirmation_usable and flow.intake.draft.weight_kg is None
+    assert flow.intake.draft.parcel_service == category
+    if not synthetic:
+        assert not flow.submission_started and flow.snapshot()["review"]["status"] == "confirmed"
+        return
+    execution = SQLiteSubmissions(app.synthetic[0]).load(flow.key)
+    translated = json.loads(execution.journal.translated_parameters_json)
+    assert translated["order"].get("parcel_service") == category
+    assert translated["order"]["weight_kg"] is None
+    assert flow.submission_outcome.status == "accepted" and len(orders(app)) == 1
+    stored = json.loads(orders(app)[0]["request"])
+    assert (
+        stored["order"].get("parcel_service") == category and stored["order"]["weight_kg"] is None
+    )
+    with pytest.raises(ReviewRefused, match="submission_started"):
+        app.turn(session, "Actually the parcel is bulky or heavy")
+    reopened = SQLiteDatabase(app.synthetic[0].path, dataset="synthetic")
+    assert SQLiteOrderReviews(reopened).load(flow.key).confirmation_usable
+    assert (
+        SQLiteSubmissions(reopened).load(flow.key).journal.translated_parameters_json
+        == execution.journal.translated_parameters_json
+    )
+
+
 @pytest.mark.parametrize("language", ["en", "ar"])
 def test_messages_through_confirmation_official_number_and_no_duplicate(tmp_path, language):
     app, session, flow = setup(tmp_path, language=language)
@@ -172,6 +213,83 @@ def test_messages_through_confirmation_official_number_and_no_duplicate(tmp_path
         assert db.execute("SELECT count(*) FROM messages").fetchone()[0] == 0
     fresh = app.new_session()
     assert not fresh.transcript and not conversation(fresh).submission_started
+
+
+@pytest.mark.parametrize("category", [None, "unknown"])
+def test_unknown_dual_service_submits_supported_locality_without_route(
+    tmp_path, monkeypatch, category
+):
+    import sys
+    from types import SimpleNamespace
+
+    from wasel_core.domain.geo import GeoResolution
+    from wasel_core.domain.records import utc_now
+    from wasel_runtime.routing_reference import RoutingData, RoutingPolicy, RoutingReference
+
+    details = {k: v for k, v in DETAILS.items() if k != "weight_kg"}
+    if category:
+        details["parcel_service"] = category
+    monkeypatch.setattr(sys.modules[__name__], "DETAILS", details)
+    monkeypatch.setattr(
+        sys.modules[__name__], "MESSAGE", MESSAGE.replace("weight 1 kg.", category or "")
+    )
+    app, session, flow = setup(tmp_path)
+    rows = [
+        dict(
+            reference=f"synthetic:{i}",
+            area="Synthetic Area Alpha",
+            area_context="Test group",
+            service=service,
+            branch_id=f"B{i}",
+            branch_name="Synthetic branch",
+            route_id=f"R{i}",
+            route_name="Synthetic route",
+            source_row=i,
+        )
+        for i, service in [(2, "normal"), (3, "bulky")]
+    ]
+    reference = RoutingReference(
+        RoutingData(
+            version="synthetic-v1",
+            status="owner_curated_test_reference",
+            source_sha256="a" * 64,
+            source_sheet="Synthetic",
+            coverage_complete=False,
+            policy={},
+            counts={"retained_assignments": 2, "retained_areas": 1},
+            assignments=rows,
+        ),
+        RoutingPolicy(dual_service_group="Test group"),
+    )
+    flow.intake.geography_context = reference.snapshot_for
+
+    async def partial(request):
+        area = request.company_geography.areas[0]
+        assert not area.assignments and "parcel service is unknown" in area.description
+        return GeoResolution(
+            draft_id=request.order.draft_id,
+            input_fingerprint=GeoResolution.fingerprint_for(request.order, country_code="LB"),
+            evaluated_at=utc_now(),
+            status="unresolved",
+            locality=area.name,
+            country_code="LB",
+            reasons=("missing_mapping",),
+            evidence_references=(area.reference,),
+            mapping_version=reference.version,
+        )
+
+    flow.checker.geography = SimpleNamespace(resolve_geography=partial)
+    flow.reviewer.invalidate_checks(flow.key, "Fresh synthetic dual-service context")
+    # Mapping-only rechecking preserves the exact business summary; the current
+    # merchant reply can approve it after fresh checks. Category edits differ.
+    state = app.turn(session, "Yes, the summary is correct.")
+    assert not state["last_error"] and flow.submission_outcome.status == "accepted"
+    submitted = json.loads(orders(app)[0]["request"])
+    assert submitted["order"]["weight_kg"] is None
+    assert submitted["order"].get("parcel_service") == category
+    assert submitted["geo_resolution"]["locality"] == "Synthetic Area Alpha"
+    assert submitted["geo_resolution"]["route_id"] is None
+    assert submitted["geo_resolution"]["status"] == "unresolved"
 
 
 @pytest.mark.parametrize("hold", ["stale", "semantic", "blocking", "correction"])

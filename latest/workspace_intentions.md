@@ -75,7 +75,7 @@ sketch consequently requested Google, rather than choosing Marj. It correctly se
 the unknown-quarter and typo-only examples to the fallback placeholder. This is not
 an end-to-end provider test or proof of geographic correctness. No Google fallback or
 production integration was implemented. Teammate's active parcel/routing work remains.
-## Explicit parcel-service classification — reserved, 2026-10-31
+## Explicit parcel-service classification — verified, 2026-10-31
 
 Owner requests replacing mandatory exact-weight intake with evidence-supported
 normal / bulky_heavy / unknown classification; exact weight stays optional and
@@ -94,6 +94,46 @@ Ruff, README/playground checks with outbound calls blocked and loopback allowed;
 update living docs, decision/questions, dashboard and handoff. No paid/model/Google
 calls or real customer data leave this machine. Changed prompt/tool language
 acceptance remains pending. Publish this reservation before product implementation.
+
+### Closure — 2026-10-31
+
+Published reservation `efcc6525372a82d21501d3bdf8f2a036be4791c9` preceded product
+work. Application **`1642f4e210b41992fb036683800001d29216b137`** is committed, pushed and exact
+remote-main verified. This paired workspace record closes only the classification
+increment; workspace refresh fast-forwarded independent company-first experiments
+through `13fe565`, then merged the later published `ce28768` / `41b8a8a` records
+intact before publication. Existing main in both repos; no branch/worktree/delegation.
+
+Offline verified: **1,753 full application tests**, **358 final focused tests**,
+**78 playground host tests**, **54 playground assertions**, **11 README Python examples**,
+application Ruff lint/format (147 files) and changed playground Python lint/format
+(six files). UTF-8 Windows execution blocks outbound network/DNS, including child
+Python, while permitting loopback simulator/internal asyncio sockets. Browser QA
+used a fresh isolated scripted invented-data preview: human parcel-service labels,
+source attribution, exact summary and no weight for weight-free intake render.
+The preview was not a live-model test. The dashboard renderer regenerated the export
+with existing wrapper styles retained; exact embedding, JS/graph and unchanged
+**32/64** scope/status checks pass. No broader visual/geographic acceptance is claimed.
+
+Source-bound normal/bulky_heavy/unknown replaces mandatory kilograms. Sole assignments
+cover both categories; unknown dual-service retains locality without an eligible
+route and remains nonblocking for submission. Existing check/summary/confirmation/
+submission-start gates, review-only and synthetic submission are verified. Weight-only
+records retain exact evidence and legacy serialization; no numeric category inference,
+and old threshold inputs are ignored. Four explicit measurement policy revisions
+retain all history and twelve prior expectations, with no unexpected differences.
+
+Production runtime Python: **201 added / 35 removed / +166 net**; runtime instructions
+20/2/+18. Playground runtime/UI: **5 added / 6 removed / -1 net**. Tests, helpers and
+documentation are counted separately in [the decision/evidence record](parcel_service_classification.md).
+Changed prompt/tool **live-language acceptance remains pending**; no model/Google/paid
+call, customer-data transmission, provider/budget/retry/dependency/schema change or
+broader production/geographic/language acceptance. Size codes, actual bulky/heavy
+criteria and API representation remain unresolved company questions. Paused work,
+prior previews and the untracked playground uv.lock are preserved; that lockfile is
+excluded because ownership is unestablished. The enclosing workspace commit is the
+paired publication record; verify actual remote refs at handoff.
+
 
 ## Nearby Search capability investigation — 2026-10-31
 
