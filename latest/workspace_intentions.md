@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## General address-led geographic evidence experiment — 2026-10-31
+
+Owner requests testing the agreed general approach without tailoring to Marj. Bases:
+workspace `0fe09de`, application `12ae14d`. Keep this as a separate synthetic
+experiment before changing the live resolver. Compare location-oriented Google
+requests, address clues and multiple company candidates; allow model reasoning and
+focused follow-ups. Use diverse cases, preserve unrelated teammate work, existing
+limits and shared ledger, and report empty responses, model failures and unresolved
+results honestly. Do not claim company boundary knowledge or a production change.
+
 ## Explicit cross-field price conflict — intention, 2026-10-31
 
 Owner authorizes the proposed bounded SYN-ORD-064/M3 increment. Clean refreshed
