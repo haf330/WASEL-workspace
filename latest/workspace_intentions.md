@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Tool-loop geographic resolver experiment — 2026-10-31
+
+Owner approves building and measuring a resolver that works like the manual answer-key
+matching. Bases: workspace `0a55fd8`, application `5fda126`. Build isolated
+`experiments/agentic-resolver/`: a company search tool over all labels in both scripts
+with article and Lebanese spelling folding plus fuzzy fallback; a Google Places tool
+(Lebanon only) returning place and locality names; a finish step that code accepts only
+for a searched area, taking the route from the company list. Instructions carry the
+owner-confirmed rules (most specific detail; town-only or no locality unresolved;
+landmarks and brands are not localities; conflicting specific areas unresolved).
+Measure the current resolver and the new loop on all 50 answer-key cases, three runs
+each, same GPT-6 Luna model; score correct / unresolved / wrong route, reviewed vs
+pending, dev vs held-out final. Tune only on dev cases. Owner authorizes paid model
+and Google calls without a budget cap; separate experimental accounting with a
+safety stop, shared ledger untouched. No product change unless results justify it.
+
 ## Draft geographic answer key for the 50 Gemini addresses — 2026-10-31
 
 Owner asks for drafted expected answers for the 20 development and 30 final
