@@ -1,5 +1,22 @@
 # Team handoff
 
+## Bare foreign phone formats — reserved, 2026-10-31
+
+This chat owns the bounded five-case P2 normalization increment on main. Bases:
+workspace `5e0bce75047f7d20cdf453a60ec73fdd7737dd8c`, application
+`566404fecaafbe64417902ec5d60128602b34959`; no overlapping active phone reservation
+was found. Publish this intention before implementation. Preserve newer geography/
+background work, old previews and unrelated paused work. No delegation/branch.
+
+Keep known region required for unprefixed numbers; compare valid regional and strict
+bare country-prefixed interpretations and reject conflicting E.164 values. Preserve
+existing explicit/national/malformed-input behavior. Red-first focused tests, five
+reviewed current fixture additions preserving history, full offline app checks and
+sanitized report precede app-then-workspace publication. No external validation
+network/LLM/Google, new dependency/schema, routing/prompt/provider/workflow/company
+policy or private artifacts. M3 uncited conflicts, R2/fuzzy routing, T006 and broad
+acceptance remain open; dashboard stays 32/64. See workspace_intentions.md.
+
 ## Candidate-first experiment — 2026-10-31
 
 Reservation `57507c3` precedes a separate offline retrieval and live Google/model

@@ -1,5 +1,31 @@
 # Workspace intentions
 
+## Bare foreign phone formats — intention, 2026-10-31
+
+Owner says go ahead on the proposed bounded P2 increment. Refreshed clean main
+bases: workspace `5e0bce75047f7d20cdf453a60ec73fdd7737dd8c`, application
+`566404fecaafbe64417902ec5d60128602b34959`. Preserve the newer geographic,
+background and experimental work. This chat owns only existing phone validation,
+focused model/intake tests, five reviewed baseline expectations and matching docs.
+Sequential main; no branch, delegation or broader intake ownership transfer.
+
+Retain the existing known-region requirement for unprefixed input and all explicit
+international, national and malformed-input guards. For bare digits compare the
+valid regional interpretation with a strict full country-prefixed interpretation;
+accept only one unique E.164 result and reject conflicting interpretations. Do not
+infer a country from address/customer identity or repair digits/trunk prefixes.
+Prove focused regressions fail before fixing; target P2 5/10 to 10/10 only where
+safe. Preserve every historical fixture observation and existing six current values;
+write five explicit reviewed current expectations, never generated from runtime.
+
+Run Ruff lint/format, full pytest, README examples and sanitized report offline with
+external network/DNS blocked. No LLM, Google, private artifact/catalog, dependency,
+schema, prompt/provider, routing or company-policy change. Uncited price conflicts,
+routing/fuzzy limits, T006 and broad intake/geographic acceptance remain open.
+Review living records/README/dashboard and exact staged privacy/scope/whitespace;
+publish verified application first, paired workspace second, verify refs/clean trees.
+Dashboard completion counts/statuses remain unchanged at 32/64.
+
 ## Candidate-first Google comparison experiment — 2026-10-31
 
 Owner requests an experiment that retrieves company candidates using area, route
