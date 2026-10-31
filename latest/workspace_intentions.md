@@ -12,6 +12,21 @@ no production behavior changes. Record actual provider output, candidate retriev
 model choices and evidence/semantic limitations; compare against existing behavior
 where supported. Respect configured budget/limits and label synthetic outcomes.
 
+### Experiment results — 2026-10-31
+
+The offline exact-phrase prototype found 168 Marj, 389 Tripoli and 163 Hamra
+matches before a five-record cap, largely due to broad old-city or shared-route
+matches. It is not a production ranking or service selection. In two live Marj
+probes the candidate-comparison Google request returned no usable evidence; on the
+repeat its structured payload was empty. In one probe the model requested a narrower
+search, which returned Cascada in Taanayel, and then concluded unresolved. In the
+other the model emitted multiple actions and the probe rejected them. Neither result
+establishes which company area is correct. Three offline retrieval tests passed.
+No WASEL application behavior or architecture was changed. Raw outputs remain in
+ignored scratch; the probe and sanitized cases are in experiments/candidate-first.
+Existing conservative ledger reservations after probes: $9.88577243 of $10, not an
+invoice. Live behavior needs further investigation; real company mapping is unverified.
+
 ## Resolver operation explanation — completed 2026-10-31
 
 The owner requested an explanation before further product work. Inspected application

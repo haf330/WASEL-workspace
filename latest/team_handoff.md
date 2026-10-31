@@ -1,5 +1,20 @@
 # Team handoff
 
+## Candidate-first experiment — 2026-10-31
+
+Reservation `57507c3` precedes a separate offline retrieval and live Google/model
+probe under `experiments/candidate-first/`. It changes no application behavior.
+A three-field exact-phrase search produced 168 Marj, 389 Tripoli and 163 Hamra
+matches before the five-candidate cutoff; broad company context creates noise. Two
+live Marj comparison requests produced no usable Google evidence. The repeat's
+structured payload was empty. One model follow-up found Cascada in Taanayel, then
+concluded unresolved; another emitted multiple actions and was rejected. Three
+retrieval tests passed. These synthetic probes do not verify geography or company
+mappings. Raw outputs remain ignored. The existing ledger reserved $9.88577243 of
+its $10 cap (reservations, not invoice); retain the cap and ledger. Further work
+should test targeted Google queries and stronger candidate selection before any
+architecture change.
+
 ## Resolver operation explanation — completed 2026-10-31
 
 The owner requested an explanation before further product work. Inspected application
