@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Repository cleanup — intention, 2026-11-01
+
+Owner approved: (1) delete ignored local clutter (caches, .DS_Store, WASEL/dist,
+WASEL/output, one-off scratch logs/diffs/scripts; keep scratch/routing-data,
+scratch/agentic-resolver, scratch/intake-playground); (2) remove superseded resolver
+experiments candidate-first, company-first, spelling-candidates and the playground's
+live_routing_probe.py; (3) remove the old resolver's campaign settings, suites and
+evaluation reports from the application and trim README references; (4) delete the
+merged/superseded remote branch codex/stage1-live-verification in both repos.
+Teammate files, archive/, the Talabetak workbook, .env, ledger and logs untouched.
+
 ## Stage 3 pickup coordination scope discussion — intention, 2026-11-01
 
 Owner request: begin Stage 3 (WhatsApp Pickup Coordinator) with a scope discussion
