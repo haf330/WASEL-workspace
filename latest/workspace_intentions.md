@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Stage 3 S3-2 language rule revision — intention, 2026-11-01
+
+Owner revision of `ef89be7`: a correct reply in another language or script (e.g.
+Arabic letters to an Arabizi writer) must not be rejected; same language stays a
+preference in the instructions. Remove the code rejections for reply script and
+language label. Keep fixed confirm/cancel templates in Arabic when the merchant
+wrote only in Arabic letters by correcting the label in code instead of rejecting.
+Tests, live rerun, records. Base application `ef89be7`, workspace `8e4e335`.
+
 ## Stage 3 S3-2 reply fixes — intention, 2026-11-01
 
 Owner chose to fix the three reply weaknesses from the S3-2 live check before S3-3:
