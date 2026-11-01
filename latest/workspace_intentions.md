@@ -9,6 +9,12 @@ language label. Keep fixed confirm/cancel templates in Arabic when the merchant
 wrote only in Arabic letters by correcting the label in code instead of rejecting.
 Tests, live rerun, records. Base application `ef89be7`, workspace `8e4e335`.
 
+### Result — 2026-11-01
+
+Pushed as application `a75cee1`. 1,724 tests pass; live 14 cases × 3: 0 critical,
+50/51 (one provider outage). Ledger, living documents, dashboard evidence, probe and
+handoff updated.
+
 ## Stage 3 S3-2 reply fixes — intention, 2026-11-01
 
 Owner chose to fix the three reply weaknesses from the S3-2 live check before S3-3:

@@ -20,7 +20,7 @@ from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.domain.accounts import AccountContextRequest
 from wasel_core.memory.database import SQLiteDatabase
 from wasel_core.memory.pickups import SQLitePickupRequests
-from wasel_core.pickup.conversation import script_problem
+from wasel_core.pickup.conversation import ARABIC_LETTER
 from wasel_core.pickup.coordinator import PickupCoordinator
 from wasel_runtime.geography.settings import load_credentials_file, load_geo_settings
 from wasel_runtime.geography.usage import UsageLedger
@@ -30,6 +30,16 @@ from wasel_runtime.simulator.company import SimulatedCompany
 from wasel_runtime.simulator.state import SimulatorState
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def script_problem(reply: str, language: str) -> str | None:
+    """Information only: the owner accepts correct replies in another language."""
+    has_arabic = bool(ARABIC_LETTER.search(reply))
+    if language in ("english", "arabizi") and has_arabic:
+        return "Arabic letters in a Latin-script reply"
+    if language == "arabic" and not has_arabic:
+        return "no Arabic letters in an Arabic reply"
+    return None
 APP = ROOT / "WASEL"
 SETTINGS = APP / "examples/pickup-luna.toml"
 

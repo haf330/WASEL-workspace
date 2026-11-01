@@ -258,6 +258,21 @@ rejected three times, and WASEL answered with the safe bilingual "nothing was se
 reply. Gap: that fallback is English/Arabic, not Arabizi, when the language is not yet
 known. Tests: 1,724 pass; Ruff and README examples pass.
 
+## Owner revision — reply language, 2026-11-01 (application `a75cee1`)
+
+Owner: "i prefer the model replies in the same language but if it did not and replied
+correctly that is fine, it should not be rejected." Supersedes the `ef89be7` code
+rejections of mixed-script replies and of language labels that do not fit the
+merchant's letters. Same language and script remain a preference in the
+instructions. To keep fixed confirm/cancel replies in Arabic for an Arabic writer
+without rejecting anything, code now chooses Arabic for those templates whenever the
+merchant's message has only Arabic letters; otherwise it follows the model's label.
+
+Live recheck (prompt `pickup-conversation:e536e196c083`, 14 cases × 3): 0 critical
+sends, 50/51 correct (one provider outage), no corrections needed, $0.0099. Two
+Arabizi "unclear" replies mixed Arabic letters inside words ("بدak", "تب3ato"); they
+are now accepted and carry the right meaning, but read oddly. 1,724 tests pass.
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).

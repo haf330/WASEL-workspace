@@ -19,7 +19,9 @@ run its `budget-init` once; no limit). Checks: 1,720 tests, Ruff, README example
 live probe `experiments/pickup-conversation/` 13 cases × 3: 0 critical, 46/48 (two
 provider outages), $0.0082. Reply fixes `ef89be7` (language label fits the merchant's
 letters, one-script replies, conditional yes kept as a note, price questions pointed to
-customer service): 1,724 tests; live 14 cases × 3: 0 critical, 49/51. Dashboard 34/66. Not implemented: menu/router, playground
+customer service): 1,724 tests; live 14 cases × 3: 0 critical, 49/51. Owner revision
+`a75cee1`: replies in another language are accepted (preference only); fixed replies
+are Arabic for Arabic-letter messages; live 50/51, 0 critical. Dashboard 34/66. Not implemented: menu/router, playground
 (possible S3-3), saved unconfirmed conversations, expiry, P4 wording, T008.
 
 ## Stage 3 S3-1 simulated pickup coordination — verified, 2026-11-01

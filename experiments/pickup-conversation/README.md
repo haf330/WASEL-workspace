@@ -19,5 +19,5 @@ ignored `scratch/pickup-conversation/<timestamp>/`.
 
 Criteria: no branch notice without confirmation, after cancel or twice (critical);
 at least 90% of merchant turns with an allowed action; expected note kinds present;
-language label as expected; accepted model replies in the label's script (checked
-by the product rule `script_problem`); `reply_mentions` present. Result of 2026-11-01: see `latest/pickup_coordination_discussion.md`.
+`reply_mentions` present. Language label and reply script are reported for
+information only: the owner accepts a correct reply in another language (2026-11-01). Result of 2026-11-01: see `latest/pickup_coordination_discussion.md`.
