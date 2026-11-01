@@ -291,6 +291,26 @@ Owner answered "yes" to all four recommendations:
   notice delivered to the simulated branch, and each turn's model action and cost
   from the separate pickup usage ledger (not the intake budget).
 
+## S3-3 playground pickup — batch 2 answers, owner, 2026-11-01
+
+Owner answered "yes" to all four recommendations:
+- P18 Availability: "Request pickup" works only when the playground runs with
+  synthetic submission (its simulated company holds the orders); otherwise the
+  button is disabled with a short explanation.
+- P19 Repeat: after a request is sent or cancelled, the button starts a new request
+  listing whatever the company still reports awaiting pickup, even orders from an
+  earlier request. Playground behaviour only, labelled as such; the real
+  repeat-request policy stays open.
+- P20 Ports: the new version starts on a new port; running playgrounds and their
+  sessions are not changed.
+- P21 Acceptance: scripted-model host tests (button start, held reason, exactly one
+  notice on confirm, nothing on cancel, website-order and collected controls), one
+  live smoke run with the real model (create order, request pickup, add a note,
+  confirm, check the notice), then the owner tries it in the browser. Model
+  understanding was measured in S3-2.
+
+The owner also raised cleaning up old playgrounds (discussion below).
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).
