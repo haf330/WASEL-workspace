@@ -47,7 +47,7 @@ or committing. Remove this section once Moustafa confirms he has resynced.
 - Stage 1 geographic acceptance is deferred (see the top of
   `latest/implementation_plan.md`). haf330 is working on Stage 3 pickup scope;
   check the handoff's active entry before starting pickup work.
-- Gap: the progress dashboard was not updated for these changes.
+- The progress dashboard was updated for these changes (item statuses unchanged, 32 of 64).
 
 **How to resync without undoing this:**
 1. In both repos, `git status` first; commit your own unfinished work (or keep it

@@ -19,7 +19,8 @@ Done: local `codex/stage1-live-verification`, `codex/intake-reservation` and
 intention entries to 2026-10-30 moved unchanged to `latest/history/` (`16c46a4`);
 application README history moved to `docs/history.md` (`becbaf1`; 11 README
 examples pass); four superseded geography docs bannered; teammate notice added at
-the top of `AGENTS.md` and the handoff. Progress dashboard not updated (gap).
+the top of `AGENTS.md` and the handoff. Progress dashboard then updated for the
+2026-11-01 changes (geography items' text; no status change, 32 of 64).
 
 ## Repository cleanup — intention, 2026-11-01
 
