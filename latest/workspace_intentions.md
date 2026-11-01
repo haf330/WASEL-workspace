@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Log reorganisation and teammate notice — intention, 2026-11-01
+
+Owner approved (group 5): move handoff and intention entries dated 2026-10-30 or
+earlier, plus the closed historical ownership tables, unchanged into
+`latest/history/`; move the application README's increment-history sections
+unchanged into `WASEL/docs/history.md`, leaving a short index of current features;
+mark superseded documents in `latest/`. Content is moved, not rewritten or deleted.
+Add a dated notice to `AGENTS.md` and the top of the handoff so Moustafa's agent
+knows exactly what changed on 2026-11-01 and how to resync without restoring removed
+files. Also delete the local merged branch pointers and the unpublished local copy
+of `codex/stage1-live-verification` (owner approved).
+
 ## Repository cleanup — intention, 2026-11-01
 
 Owner approved: (1) delete ignored local clutter (caches, .DS_Store, WASEL/dist,
