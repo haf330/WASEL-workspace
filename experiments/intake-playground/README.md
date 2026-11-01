@@ -293,16 +293,9 @@ Two initial probe assertions were corrected; product routes were correct. See
 `latest/geographic_intake_integration.md` for exact evidence and limits. This does
 not establish broad language/geographic accuracy or production data authority.
 
-Explicit **paid** reproduction, only under the original allowance:
-
-```bash
-uv run --project WASEL python experiments/intake-playground/live_routing_probe.py --live
-```
-
-The probe uses preserved dev-01/dev-19 addresses and existing invented structured
-fixtures/owner wording. The revised probe is pending live acceptance and writes no
-transcript. `--classification-only` (legacy alias `--weight-only`) or
-`--remaining-only` can select unfinished checks without repeating completed ones.
+That probe (`live_routing_probe.py`) tested the previous resolver and was removed
+on 2026-11-01; it remains in git history. Resolver accuracy is now measured in
+`experiments/agentic-resolver/`.
 Latest checkpoints: intake US$0.639898700 reserved / US$1.360101300 remains;
 geography US$5.41946733 reserved / US$4.58053267 remains. Later owner activity can
 change these. No budget reset or new allowance occurred.

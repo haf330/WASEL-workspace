@@ -11,6 +11,16 @@ evaluation reports from the application and trim README references; (4) delete t
 merged/superseded remote branch codex/stage1-live-verification in both repos.
 Teammate files, archive/, the Talabetak workbook, .env, ledger and logs untouched.
 
+### Cleanup result — 2026-11-01
+
+Done: local caches/.DS_Store, WASEL/dist and WASEL/output, and one-off scratch files
+deleted (scratch keeps routing-data, agentic-resolver, intake-playground). Workspace
+removes candidate-first, company-first, spelling-candidates and live_routing_probe.py
+(playground README points to git history). Application `5c70940` removes
+examples/geography/, geography.toml, geography-live.toml and the two old evaluation
+docs, and trims README. 1,679 application and 78 playground tests pass; Ruff and README
+examples pass. Remote branch codex/stage1-live-verification deleted in both repos.
+
 ## Stage 3 pickup coordination scope discussion — intention, 2026-11-01
 
 Owner request: begin Stage 3 (WhatsApp Pickup Coordinator) with a scope discussion
