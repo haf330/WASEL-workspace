@@ -8,11 +8,17 @@ spending cap, cleaned obsolete experiments and examples, moved older log entries
 list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
 
-## Stage 3 S3-2 merchant pickup conversation — in progress, 2026-11-01
+## Stage 3 S3-2 merchant pickup conversation — verified, 2026-11-01
 
-haf330 is building S3-2 (merchant confirmation conversation for pickup, real LLM
-calls) on `main`. Avoid competing edits under `wasel_core/pickup/` and
-`wasel_runtime/pickup*` until this entry is marked verified.
+Application `5f962f2` on `main`. Owner decisions P7–P13 and the result are in
+`latest/pickup_coordination_discussion.md`. `PickupCoordinator.prepare`/`send`; a
+request is claimed only with the merchant's confirmation (older synthetic claimed
+records without one no longer load). `PickupConversation` + live runtime
+`wasel_runtime/pickup_conversation.py` with `examples/pickup-luna.toml` (own ledger,
+run its `budget-init` once; no limit). Checks: 1,720 tests, Ruff, README examples;
+live probe `experiments/pickup-conversation/` 13 cases × 3: 0 critical, 46/48 (two
+provider outages), $0.0082. Dashboard 34/66. Not implemented: menu/router, playground
+(possible S3-3), saved unconfirmed conversations, expiry, P4 wording, T008.
 
 ## Stage 3 S3-1 simulated pickup coordination — verified, 2026-11-01
 
@@ -24,7 +30,7 @@ by the simulator (schema 2: synthetic pickup status, portal orders, `sim-portal-
 `PickupCoordinator` saving held or claimed `PickupRequest` records (application schema
 6, run `db-upgrade`) and sending one fixed English notice through recording messaging,
 never resent automatically. Checks: 1,704 tests, Ruff, README examples. Dashboard
-18/45. Not implemented: pickup intent detection and merchant conversation (next, S3-2,
+33/65 (corrected; earlier written as 18/45). Not implemented: pickup intent detection and merchant conversation (next, S3-2,
 needs real LLM calls), wording/timing (P4), extra packages, repeat-request policy,
 real adapters (T008). Owner haf330 holds Stage 3; coordinate before competing work.
 

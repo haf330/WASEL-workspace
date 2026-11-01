@@ -12,6 +12,13 @@ settings and usage ledger, no spending limit; scripted-model tests; and a live p
 Synthetic data, simulated company and recording messaging only; no geography calls.
 Directly on `main`; base application `0aae772`, workspace `fd72f86`.
 
+### S3-2 result — 2026-11-01
+
+Implemented and pushed as application `5f962f2`. 16 new tests; 1,720 total, Ruff and
+README examples pass. Live probe 13 invented conversations × 3 runs: 0 critical sends,
+46/48 correct actions (both misses provider outages), $0.0082 reported. Ledger, living
+documents, dashboard (34/66), probe and handoff updated.
+
 ## Stage 3 S3-2 merchant pickup conversation — discussion intention, 2026-11-01
 
 Owner asked to start the S3-2 discussion: the LLM-driven merchant side of pickup on

@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 3 S3-2 merchant pickup conversation implemented — 2026-11-01
+
+Owner decisions P7–P13 (ledger: `pickup_coordination_discussion.md`). Application
+`5f962f2`: `PickupCoordinator` split into `prepare` and `send`; a pickup request is
+claimed only with the merchant's confirmation. `PickupConversation` lets a real model
+(`openai/gpt-6-luna`, `examples/pickup-luna.toml`, own ledger, no spending limit)
+propose confirm, cancel, add notes, unclear or off-topic; code accepts a proposal only
+when it cites the latest merchant message, quotes the deciding words and takes notes as
+exact excerpts. Labelled merchant notes reach the branch notice. Live check: 13
+invented conversations × 3 runs, 0 critical sends, 46/48 correct (both misses provider
+outages). Not implemented: the menu/router, playground, saved unconfirmed
+conversations, expiry, P4 wording, real adapters (T008).
+
 ## Stage 3 pickup decisions P1–P6; S3-1 implemented — 2026-11-01
 
 Owner decisions (ledger: `pickup_coordination_discussion.md`): pickup orders come only

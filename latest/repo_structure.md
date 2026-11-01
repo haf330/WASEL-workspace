@@ -7,8 +7,12 @@ list and pickup request records), `src/wasel_core/ports/pickup.py` (company pick
 reads), `src/wasel_core/pickup/coordinator.py`, `src/wasel_core/memory/pickups.py`
 (SQLite schema 6), `src/wasel_runtime/simulator/pickup.py`, `docs/pickup-coordination.md`,
 `tests/unit/test_pickup_records.py` and `tests/integration/test_pickup_coordination.py`.
-This replaces the older `pickup_tools.py`/`pickup_graph.py` sketch below for the first
-increment; an LLM pickup graph is later work. See `pickup_coordination_discussion.md`.
+S3-2 (application `5f962f2`) adds `src/wasel_core/pickup/conversation.py` and its runtime
+instructions `conversation_instructions.md`, `src/wasel_runtime/pickup_conversation.py`,
+`examples/pickup-luna.toml` and `tests/integration/test_pickup_conversation.py`; the
+workspace live probe is `experiments/pickup-conversation/` (results in ignored
+`scratch/pickup-conversation/`). This replaces the older `pickup_tools.py`/
+`pickup_graph.py` sketch below. See `pickup_coordination_discussion.md`.
 
 ## Explicit parcel service; optional exact weight — 2026-10-31
 

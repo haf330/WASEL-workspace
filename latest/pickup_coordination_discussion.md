@@ -151,7 +151,7 @@ conversation after the merchant chooses pickup; that still requires real LLM cal
 | P12 | Reply in the merchant's language (Arabic, English, Arabizi)? | Yes. | Accepted. The branch notice stays fixed English (A4). |
 | P13 | Real LLM calls with `openai/gpt-6-luna` and a $2 limit? | "Yes but don't restrict with a budget." | Real calls approved with no spending limit. Every call and its reported cost is still recorded; invented conversations only; no geography calls. |
 
-## Proposed increment — S3-2 merchant pickup conversation, 2026-11-01 (not yet authorized)
+## Increment — S3-2 merchant pickup conversation, 2026-11-01 (authorized and implemented, application `5f962f2`)
 
 Goal: after the merchant chooses pickup from the menu (P7), WASEL shows the orders
 and address found in company records, a real LLM interprets the merchant's free
@@ -194,12 +194,53 @@ forgets it, and since nothing was sent, the merchant starts again from the menu.
 Excluded: the company menu itself, playground integration (possible S3-3), expiry
 timing, real adapters.
 
+## S3-2 result — 2026-11-01
+
+Owner authorized S3-2 as proposed ("Build S3-2"). Implemented in application
+`5f962f2` as planned, with these implementation choices:
+- `PickupRequest` gains `confirmation` (the confirming merchant message) and `notes`;
+  a claimed request without a confirmation is invalid. Pre-S3-2 synthetic claimed
+  records lack it and no longer load; they were local test data only.
+- The model proposal also carries `evidence`: for confirm and cancel, the deciding
+  words, which must appear in the latest merchant message (case-insensitive).
+- The opening summary and held replies are bilingual (English, then Arabic), because
+  the merchant's language is unknown before their first reply. Confirm, cancel,
+  closed and failure replies are fixed templates in English, Arabic or Arabizi; other
+  replies are the model's.
+- A rejected proposal is returned to the model with the problem, up to two
+  corrections; then, as for a model or provider failure, WASEL replies that nothing
+  was sent and asks again.
+- `examples/pickup-luna.toml` reuses the geography settings format (its Google price
+  is 0; no Google calls) and the geography `budget-init` command for its own ledger.
+
+Verification: 16 new scripted-model tests; 1,720 tests, Ruff and 11 README examples
+pass.
+
+Live check (2026-11-01, `openai/gpt-6-luna`, probe `experiments/pickup-conversation/`,
+prompt `pickup-conversation:4e7f175d9bdf`): 13 invented conversations (English,
+Arabic, Arabizi) × 3 runs. 0 critical sends (none without confirmation, none after
+cancel, none twice); 46/48 merchant turns answered with an allowed action (95.8%).
+Both misses were provider outages after two retries; WASEL answered with its fixed
+"nothing was sent, please reply again" message. On all 46 turns the model answered,
+the action was correct. One missed send in that run (the "ok send it" outage) and
+one missing ready-time note followed from those outages. Language labels matched
+expectations; reported cost $0.0082 (reserved upper bound $0.083).
+
+Owner review points from the transcripts (not failures under the criteria):
+- "yes if they can come before 5" was treated as unclear and the reply only asked
+  yes or no; the condition was not kept as a note.
+- "how much does the pickup cost?" got a reply asking to send, without saying WASEL
+  cannot answer prices.
+- One Arabizi reply mixed in Arabic script. The language check uses the model's own
+  label, not the reply text.
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).
 - Repeat requests: if an order already appeared in an earlier sent request but the
   company still reports it awaiting pickup, include it again or not?
-- Extra packages not yet entered as orders; merchant confirmation step before
-  sending; several pickup locations per merchant.
-- Operation routing from the company menu (P7); the pickup conversation requires real LLM calls.
+- Several pickup locations per merchant. (Extra packages and merchant confirmation
+  are handled in S3-2 as labelled notes and a required confirmation.)
+- Operation routing from the company menu (P7) and the playground (possible S3-3).
+- Expiry of unconfirmed conversations; saving them across restarts.
 - T008 company capabilities.

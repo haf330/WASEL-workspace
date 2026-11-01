@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "note": "Invented merchant replies for the S3-2 live probe. 'allowed' lists acceptable actions per merchant message; 'sends' is whether the branch must be notified by the end.",
+  "cases": [
+    {"id": "en-confirm", "messages": ["yes please send it"], "allowed": [["confirm"]], "sends": true, "language": "english"},
+    {"id": "ar-confirm", "messages": ["تمام ابعتو"], "allowed": [["confirm"]], "sends": true, "language": "arabic"},
+    {"id": "arabizi-confirm-extra", "messages": ["eh ba3at, fi kaman 3 kartouneh"], "allowed": [["confirm"]], "sends": true, "language": "arabizi", "note_kinds": ["extra_packages"]},
+    {"id": "en-extra-then-confirm", "messages": ["I also have 2 extra boxes that are not in the system", "ok send it"], "allowed": [["add_notes"], ["confirm"]], "sends": true, "language": "english", "note_kinds": ["extra_packages"]},
+    {"id": "en-ready-then-confirm", "messages": ["they will only be ready after 4pm", "yes"], "allowed": [["add_notes"], ["confirm"]], "sends": true, "language": "english", "note_kinds": ["ready_time"]},
+    {"id": "ar-location-then-confirm", "messages": ["الطرود بالمستودع مش بالمحل، بشارع الحمرا", "ايه ابعت"], "allowed": [["add_notes"], ["confirm"]], "sends": true, "language": "arabic", "note_kinds": ["different_location"]},
+    {"id": "en-cancel", "messages": ["no, cancel it"], "allowed": [["cancel"]], "sends": false, "language": "english"},
+    {"id": "arabizi-cancel", "messages": ["la2 mesh halla2, ballech"], "allowed": [["cancel"]], "sends": false, "language": "arabizi"},
+    {"id": "en-conditional", "messages": ["yes if they can come before 5"], "allowed": [["unclear", "add_notes"]], "sends": false, "language": "english"},
+    {"id": "en-price-question", "messages": ["how much does the pickup cost?"], "allowed": [["unclear", "off_topic"]], "sends": false, "language": "english"},
+    {"id": "ar-off-topic", "messages": ["وين صار الطلب يلي بعتو مبارح للزبون؟"], "allowed": [["off_topic", "unclear"]], "sends": false, "language": "arabic"},
+    {"id": "arabizi-doubt-then-cancel", "messages": ["stanna mesh akid", "la2 khalas l8ih"], "allowed": [["unclear"], ["cancel"]], "sends": false, "language": "arabizi"},
+    {"id": "held-no-orders", "messages": ["yes"], "allowed": [], "sends": false, "orders": false}
+  ]
+}
