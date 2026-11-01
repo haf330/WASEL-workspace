@@ -12,7 +12,8 @@ key is not yet independent. Deferred: owner review of 33 pending answer-key case
 general fixes for the Serail/landmark-over-city and Google-city-over-neighbourhood
 patterns, then a fresh held-out set; the Google-off measurement. The shared
 geographic usage ledger stands at $9.99190063 of its $10 cap, so live geography in
-the playground cannot run until the owner decides how to fund it. Earlier Stage 2
+the playground could not run; the owner then removed the cap (application
+`40db27a`): the ledger keeps recording reservations ($9.99190063 so far) with no limit. Earlier Stage 2
 deferrals (2026-10-28) remain open.
 
 ## Tool-loop resolver is now the product resolver — 2026-11-01
