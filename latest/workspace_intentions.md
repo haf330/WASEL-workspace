@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Stage 3 S3-2 merchant pickup conversation — intention, 2026-11-01
+
+Owner authorized building S3-2 as proposed in `pickup_coordination_discussion.md`
+(workspace `fd72f86`): split `PickupCoordinator` into prepare and send; deterministic
+conversation rules validating model proposals (confirm, cancel, add notes, unclear,
+off-topic; citation of the latest merchant message; notes as exact excerpts);
+labelled merchant notes in the branch notice; an OpenRouter runtime with its own
+settings and usage ledger, no spending limit; scripted-model tests; and a live probe
+(about 12 invented conversations × 3 runs) under `experiments/pickup-conversation/`.
+Synthetic data, simulated company and recording messaging only; no geography calls.
+Directly on `main`; base application `0aae772`, workspace `fd72f86`.
+
 ## Stage 3 S3-2 merchant pickup conversation — discussion intention, 2026-11-01
 
 Owner asked to start the S3-2 discussion: the LLM-driven merchant side of pickup on

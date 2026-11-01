@@ -8,6 +8,12 @@ spending cap, cleaned obsolete experiments and examples, moved older log entries
 list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
 
+## Stage 3 S3-2 merchant pickup conversation — in progress, 2026-11-01
+
+haf330 is building S3-2 (merchant confirmation conversation for pickup, real LLM
+calls) on `main`. Avoid competing edits under `wasel_core/pickup/` and
+`wasel_runtime/pickup*` until this entry is marked verified.
+
 ## Stage 3 S3-1 simulated pickup coordination — verified, 2026-11-01
 
 Application `0aae772` on `main` (base `becbaf1`). Owner decisions P1–P6 and
