@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage 3 S3-2 reply fixes — intention, 2026-11-01
+
+Owner chose to fix the three reply weaknesses from the S3-2 live check before S3-3:
+(1) a conditional confirmation ("yes if before 5") must keep its condition as a
+merchant note and ask again, not drop it; (2) a question WASEL cannot answer (price)
+must say so and point to customer service before asking again; (3) model replies
+must be in one script matching the merchant's language (code rejects Arabic script
+in English/Arabizi replies and Arabic replies without it). Prompt change, a
+deterministic reply check, tests, probe cases and a live rerun. Base application
+`5f962f2`, workspace `0d5560e`.
+
 ## Stage 3 S3-2 merchant pickup conversation — intention, 2026-11-01
 
 Owner authorized building S3-2 as proposed in `pickup_coordination_discussion.md`
