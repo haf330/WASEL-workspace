@@ -142,6 +142,58 @@ conversation after the merchant chooses pickup; that still requires real LLM cal
 | P8 | Show the found orders and pickup address and wait for merchant confirmation before notifying the branch? | Yes. | Accepted. Nothing is sent to the branch without the merchant's confirmation. The confirmation message promises no timing (P4 still deferred). |
 | P9 | Add merchant statements not in company records (extra packages, readiness time) to the branch notice as labelled notes? | "Fine with me." | Accepted. Notes are labelled as merchant statements not in company records; the order list still comes only from company records (P1). WASEL suggests entering extra packages as orders and promises nothing back. |
 
+## S3-2 merchant conversation — batch 2 answers, owner, 2026-11-01
+
+| # | Question | Owner answer | Recorded decision |
+|---|---|---|---|
+| P10 | Merchant says the pickup address is wrong: send with a labelled note and suggest updating the company record? | "Although this remains up to the company to decide how to handle, let's assume yes." | Working assumption, not a company rule: send with a note quoting the merchant's location next to the company-record address, and suggest the merchant update the company record. WASEL never replaces the record address. Company handling is asked under T008. |
+| P11 | Cancel or no reply before confirmation: nothing sent, no automatic timeout for now? | Yes. | Accepted. An unconfirmed request never reaches the branch. Expiry timing is deferred. |
+| P12 | Reply in the merchant's language (Arabic, English, Arabizi)? | Yes. | Accepted. The branch notice stays fixed English (A4). |
+| P13 | Real LLM calls with `openai/gpt-6-luna` and a $2 limit? | "Yes but don't restrict with a budget." | Real calls approved with no spending limit. Every call and its reported cost is still recorded; invented conversations only; no geography calls. |
+
+## Proposed increment — S3-2 merchant pickup conversation, 2026-11-01 (not yet authorized)
+
+Goal: after the merchant chooses pickup from the menu (P7), WASEL shows the orders
+and address found in company records, a real LLM interprets the merchant's free
+replies, code validates every proposed action, and the S3-1 coordinator sends the
+branch notice only after merchant confirmation (P8).
+
+Planned parts:
+1. Coordinator split (`wasel_core/pickup/coordinator.py`): `prepare` (S3-1 reads,
+   routing, held outcomes) and `send` (claim and one notice), so confirmation sits
+   between them. `PickupRequest` gains merchant notes and the confirming message.
+2. Conversation state (`wasel_core/pickup/conversation.py`), deterministic: stages
+   awaiting confirmation, sent/held, cancelled. Applies a validated model proposal:
+   `confirm`, `cancel`, `add_notes` (extra packages, ready time, different location,
+   other) or `unclear`/`off_topic`, each citing the merchant message it relies on.
+   Code accepts confirmation only from the latest merchant message after the found
+   summary was shown; note text must be an exact excerpt of a cited message; no
+   send before confirmation; cancel or silence sends nothing (P11). Confirming and
+   adding notes in one message is allowed, because notes never change the company
+   order list.
+3. Notice: a "Merchant notes (merchant statements, not in company records)"
+   section (P9, P10), still fixed English (A4).
+4. Model host (`wasel_runtime/pickup_conversation.py`): runtime instructions file,
+   strict JSON schema, existing `OpenRouterModel` with `openai/gpt-6-luna`; replies
+   in the merchant's language (P12). New `examples/pickup-luna.toml` with its own
+   usage ledger, no spending limit, every call recorded (P13).
+5. Live probe (workspace `experiments/pickup-conversation/`): about 12 invented
+   conversations (English, Arabic, Arabizi; confirm, extra boxes, ready time,
+   different location, cancel, unclear, off-topic, held cases) × 3 runs with real
+   calls, transcripts and costs saved to ignored `scratch/`.
+
+Completion criteria:
+- Deterministic tests with a scripted model: every validation rule above, notes in
+  the notice, held results never ask for confirmation, exactly one send.
+- Live: zero branch sends without confirmation and zero after cancel (critical);
+  at least 90% correct actions across runs; replies in the merchant's language,
+  with transcripts for owner review. Cost reported.
+
+Known gap: unconfirmed conversation state is held in process memory; a restart
+forgets it, and since nothing was sent, the merchant starts again from the menu.
+Excluded: the company menu itself, playground integration (possible S3-3), expiry
+timing, real adapters.
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).

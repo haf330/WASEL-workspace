@@ -163,3 +163,9 @@ can WASEL read them? Are there pickup cutoffs, time windows or minimum order
 counts? Provide request/response examples, permissions and the official field
 names. No search operation, status meaning, merchant profile field or pickup rule
 is assumed.
+
+Working assumption, 2026-11-01 (owner): when a merchant says the pickup location
+differs from the company record, WASEL sends the request with the merchant's
+statement as a labelled note beside the record address. How should the company
+handle a merchant-reported different pickup location, and how should merchants
+update their pickup address? Not a company rule until answered.

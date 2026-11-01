@@ -10,6 +10,12 @@ disagreement, cancellation, language and real LLM call spending, in small batche
 record answers in `pickup_coordination_discussion.md`. Real LLM calls will be
 required when implemented.
 
+### Discussion result — 2026-11-01
+
+P7–P13 recorded (menu entry, merchant confirmation, labelled notes, location note as
+working assumption, cancel/silence sends nothing, merchant-language replies, real
+calls without spending limit). S3-2 increment proposed in the ledger; not authorized.
+
 ## Stage 3 S3-1 simulated pickup coordination — intention, 2026-11-01
 
 Owner authorized implementing S3-1 as proposed in `pickup_coordination_discussion.md`
