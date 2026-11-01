@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Stage 3 S3-2 merchant pickup conversation — discussion intention, 2026-11-01
+
+Owner asked to start the S3-2 discussion: the LLM-driven merchant side of pickup on
+top of S3-1 (application `0aae772`, workspace `456a2ec`). Planning only, no product
+code: settle entry (prior accepted rule: the company menu selects the operation),
+merchant confirmation, merchant notes (extra packages, readiness), address
+disagreement, cancellation, language and real LLM call spending, in small batches;
+record answers in `pickup_coordination_discussion.md`. Real LLM calls will be
+required when implemented.
+
 ## Stage 3 S3-1 simulated pickup coordination — intention, 2026-11-01
 
 Owner authorized implementing S3-1 as proposed in `pickup_coordination_discussion.md`
