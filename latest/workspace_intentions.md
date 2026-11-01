@@ -11,6 +11,12 @@ Scripted host tests, one live smoke run, browser check, records and dashboard.
 Synthetic data and simulated company/recording messaging only. Base application
 `a75cee1`, workspace `3457397`.
 
+### Result — 2026-11-01
+
+Built as intended in the workspace; application code unchanged (doc line `0c5c3c8`). 85 playground tests pass;
+live smoke run passed (one notice with two notes, $0.0004). Records and dashboard
+(35/67) updated. Owner browser try-out pending.
+
 ## Intake playground cleanup — intention, 2026-11-01
 
 Owner approved cleaning old playgrounds ahead of S3-3. (1) Move the dated preview

@@ -320,6 +320,26 @@ Owner answered "yes" to all four recommendations:
   playground tests still expected database schema 5, but S3-1 (`0aae772`) moved it
   to 6; they now use the application's `SCHEMA_VERSION` (78 pass again).
 
+## S3-3 result — 2026-11-01
+
+Built in the workspace playground only; application code unchanged (`0c5c3c8` only
+drops the playground from the pickup doc's gap list).
+`experiments/intake-playground/pickup.py` wires the button, test controls and
+inspector to the S3-2 `PickupConversation`, the playground's simulated company and
+recording messaging; the playground merchant has the invented pickup profile (P15).
+Interpretation of P18: the button also needs `--live`, since the conversation needs the
+model; without either option it is disabled with the reason. Pressing the button while
+a request awaits confirmation starts a fresh one and drops the unconfirmed one unsent.
+Checks: 7 new scripted host tests (held with no orders and no model call; intake order
+sent once with labelled note; cancel sends nothing; website order, mark collected and
+repeat requests; unavailable modes; cost tally; HTTP routes and token), 85 playground
+tests and 54 offline checks pass. Live smoke run on port 8800: invented intake order
+created (`SIM-…-000001`), pickup requested, "I also have 2 more boxes, they will be
+ready after 4pm" became extra_packages and ready_time notes, "yes send it" confirmed;
+exactly one notice reached `synthetic:fixture-branch-manager` with the order and both
+notes; two model calls, $0.00039518 reported. The controls and the back button were
+checked in the browser. Owner browser try-out (P21) is pending.
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).
@@ -327,6 +347,6 @@ Owner answered "yes" to all four recommendations:
   company still reports it awaiting pickup, include it again or not?
 - Several pickup locations per merchant. (Extra packages and merchant confirmation
   are handled in S3-2 as labelled notes and a required confirmation.)
-- Operation routing from the company menu (P7) and the playground (possible S3-3).
+- Operation routing from the company menu (P7); the playground button (S3-3) only stands in for it.
 - Expiry of unconfirmed conversations; saving them across restarts.
 - T008 company capabilities.

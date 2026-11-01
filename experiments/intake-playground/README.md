@@ -38,6 +38,8 @@ no scripted fallback conversation.
 | `--model`, `--provider`, `--backup-model`, `--backup-provider` | Replace the default `openai/gpt-6-luna` on `azure` (main and backup). Price and data-policy checks still apply. |
 | `--port` | Loopback port (default 8766). |
 
+`--synthetic-submission` with `--live` also enables **Request pickup** (below).
+
 Review-only (no submission) is the default. A typical full local run:
 
 ```bash
@@ -55,6 +57,25 @@ uv run --project WASEL python experiments/intake-playground/server.py --live --i
 
 Code checks sources, field types and transition gates. It cannot prove that the
 model understood a correction or asked the right question; read the replies.
+
+## Pickup request (Stage 3)
+
+With `--live --synthetic-submission`, **Request pickup** (beside New conversation)
+stands in for the company menu choice; typed text never starts pickup. The chat
+switches to the pickup conversation: WASEL lists the orders the simulated company
+reports awaiting pickup and the invented pickup address, the model reads each reply,
+and code sends one notice to the invented branch manager only after the merchant
+confirms. **Back to order chat** returns to intake. Without those options the button
+is disabled and its tooltip says why.
+
+The **Pickup request (simulated)** panel shows the request state, merchant notes, the
+exact notice delivered and each turn's model action and reported cost. **Add website
+order** and **Mark collected** change only the simulated company. Each new request
+lists every order still awaiting pickup, even ones in an earlier request; that is
+playground behaviour, not the real rule (open). Pickup uses
+`WASEL/examples/pickup-luna.toml` and its own ledger `WASEL/data/pickup-usage.sqlite3`
+(run its `budget-init` once; see `WASEL/docs/pickup-coordination.md`), not the intake
+allowance. Unconfirmed pickup conversations live only in server memory.
 
 ## Limits and data
 

@@ -45,7 +45,15 @@ def synthetic_submission(directory, *, scenario=None, resume=False):
         AccountCatalog.model_validate(
             {
                 "merchants": [
-                    {"merchant_id": account.merchant_id, "display_name": account.merchant_name}
+                    {
+                        "merchant_id": account.merchant_id,
+                        "display_name": account.merchant_name,
+                        # Invented like the fixture merchant (owner P15); not a company rule.
+                        "pickup": {
+                            "pickup_address": "Invented pickup street 1, Fixture Area Alpha",
+                            "pickup_branch_id": "fixture-branch",
+                        },
+                    }
                 ],
                 "accounts": [
                     {

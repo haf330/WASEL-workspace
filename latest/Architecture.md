@@ -1,5 +1,22 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 3 S3-3 pickup in the playground implemented — 2026-11-01
+
+Owner decisions P14–P21. Workspace only; application code unchanged (doc line `0c5c3c8`).
+With `--synthetic-submission` and `--live`, the intake playground has a "Request
+pickup" button standing in for the company menu. It runs the S3-2 `PickupConversation`
+against the playground's simulated company (the playground merchant now has an invented
+pickup address and `fixture-branch`) with recording messaging and the separate pickup
+settings and ledger (`pickup-luna.toml`). The inspector shows the request state, merchant
+notes, the exact notice delivered to the simulated branch and each turn's action and
+reported cost; test controls add a website-entered order and mark an order collected.
+Each new request lists every order still awaiting pickup (playground behaviour only,
+P19). Checks: 7 new scripted host tests (85 playground tests pass), and one live smoke run
+in the browser (intake order created, pickup requested, two notes added, confirmed;
+exactly one notice to `synthetic:fixture-branch-manager`, about $0.0004). Not
+implemented: the real menu/router, saved unconfirmed conversations, expiry, P4 wording,
+the real repeat-request policy, real adapters (T008).
+
 ## Stage 3 S3-2 merchant pickup conversation implemented — 2026-11-01
 
 Owner decisions P7–P13 (ledger: `pickup_coordination_discussion.md`). Application

@@ -8,6 +8,17 @@ spending cap, cleaned obsolete experiments and examples, moved older log entries
 list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
 
+## Stage 3 S3-3 pickup in the playground — verified, 2026-11-01
+
+Workspace only; application code unchanged (doc line `0c5c3c8`). Run the playground with
+`--live --synthetic-submission` and press **Request pickup** (see its README). New
+`experiments/intake-playground/pickup.py` and `test_pickup_host.py`; server routes
+`/api/pickup/*`; page button, pickup chat mode and panel. Decisions and result:
+`pickup_coordination_discussion.md` (P14–P21, S3-3 result). Checks: 85 playground
+tests, 54 offline checks, live smoke run (one notice, two notes, $0.0004). Dashboard
+35/67. Open: owner try-out, real menu/router, repeat-request policy, saved unconfirmed
+conversations, expiry, P4, T008.
+
 ## Intake playground cleanup — done, 2026-11-01
 
 `experiments/intake-playground/README.md` is now a short current guide; the old dated
@@ -15,8 +26,8 @@ preview notes are unchanged in `HISTORY.md` next to it. Old local preview folder
 ignored `scratch/intake-playground/` were deleted (ledger `usage.sqlite3` and `debug/`
 kept). Two playground tests expected schema 5 after S3-1 moved it to 6; fixed, 78 pass.
 Known, not changed: Ruff's import-order check disagrees with itself depending on the
-folder it runs from (six or nine playground files flagged). S3-3 (pickup in the
-playground, P14–P21) is decided and awaits the owner's go-ahead.
+folder it runs from (six or nine playground files flagged). S3-3 was built
+afterwards (entry above).
 
 ## Stage 3 S3-2 merchant pickup conversation — verified, 2026-11-01
 

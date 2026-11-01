@@ -30,6 +30,7 @@ from wasel_core.intake.tools import LOOKUP_TOOL, AddressLookup, decode_proposal
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
 
+from pickup import PlaygroundPickup, live_factory, unavailable_view
 from workflow import conversation, synthetic_submission
 
 
@@ -481,9 +482,17 @@ class Endpoint:
 
 class App:
     def __init__(
-        self, endpoint, routing_runtime=None, *, synthetic=None, intake_only=False, background=None
+        self,
+        endpoint,
+        routing_runtime=None,
+        *,
+        synthetic=None,
+        intake_only=False,
+        background=None,
+        pickup=None,
     ):
         self.endpoint = endpoint
+        self.pickup = pickup
         self.routing_runtime = routing_runtime
         self.synthetic = synthetic
         self.intake_only = intake_only
@@ -524,6 +533,11 @@ class App:
                 },
             ]
         state["synthetic_submission"] = self.synthetic is not None
+        state["pickup"] = (
+            self.pickup.view(session)
+            if self.pickup
+            else unavailable_view("Pickup needs synthetic submission (--synthetic-submission).")
+        )
         state["submission"] = self.submission_view(session)
         if self.background and flow.confirmed_saved:
             submission = state["submission"]
@@ -1317,6 +1331,28 @@ class Handler(BaseHTTPRequestHandler):
                 result["prompt_version"] = visible["prompt_version"]
                 result["review_prompt_version"] = "semantic-review-v1"
                 return self.send(200, result)
+            if self.path.startswith("/api/pickup/"):
+                if not self.app.pickup:
+                    raise ValueError("Pickup is unavailable in this mode.")
+                pickup, action = self.app.pickup, self.path.removeprefix("/api/pickup/")
+                if action == "start":
+                    pickup.start(session)
+                elif action == "message":
+                    text = body.get("text")
+                    if not isinstance(text, str) or not text.strip():
+                        raise ValueError("Enter a merchant message.")
+                    if body.get("synthetic") is not True:
+                        raise ValueError("Use invented data only.")
+                    pickup.receive(session, text.strip())
+                elif action == "leave":
+                    pickup.leave(session)
+                elif action == "website-order":
+                    pickup.add_website_order()
+                elif action == "collect":
+                    pickup.mark_collected(body.get("number"))
+                else:
+                    return self.send(404, {"error": "Not found."})
+                return self.send(200, self.app.view(session))
             if self.path == "/api/check":
                 mode = body.get("mode", "normal")
                 if mode not in ("normal", "blocking"):
@@ -1420,12 +1456,27 @@ def main():
         from workflow import background_orders
 
         background = background_orders(args.background_directory, synthetic, routing_runtime)
+    pickup = None
+    if synthetic:
+        factory, unavailable = None, None
+        if args.live:
+            if args.credentials_file.is_file():
+                load_credentials_file(args.credentials_file)
+            factory = live_factory()
+            try:
+                # Fail at startup, not on the first click, if settings or ledger are unusable.
+                factory(None, None)
+            except (OSError, ValueError) as error:
+                factory, unavailable = None, f"Pickup model unavailable: {error}"
+                print(unavailable, flush=True)
+        pickup = PlaygroundPickup(synthetic, factory, unavailable=unavailable)
     server.app = App(
         endpoint,
         routing_runtime,
         synthetic=synthetic,
         intake_only=args.intake_only,
         background=background,
+        pickup=pickup,
     )
     if background:
 

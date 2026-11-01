@@ -5,7 +5,9 @@
 `experiments/intake-playground/README.md` is the current run guide;
 `HISTORY.md` beside it holds the dated preview notes (old ports and evidence) moved
 unchanged. Ignored `scratch/intake-playground/` keeps only `usage.sqlite3` (intake
-ledger) and `debug/`; new runs create their own folders there.
+ledger) and `debug/`; new runs create their own folders there. S3-3 adds
+`pickup.py` (playground pickup wiring: button, test controls, inspector view) and
+`test_pickup_host.py`; the page and server gained `/api/pickup/*` routes.
 
 ## Stage 3 pickup layout — 2026-11-01
 
