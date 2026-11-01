@@ -8,6 +8,16 @@ spending cap, cleaned obsolete experiments and examples, moved older log entries
 list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
 
+## Intake playground cleanup — done, 2026-11-01
+
+`experiments/intake-playground/README.md` is now a short current guide; the old dated
+preview notes are unchanged in `HISTORY.md` next to it. Old local preview folders in
+ignored `scratch/intake-playground/` were deleted (ledger `usage.sqlite3` and `debug/`
+kept). Two playground tests expected schema 5 after S3-1 moved it to 6; fixed, 78 pass.
+Known, not changed: Ruff's import-order check disagrees with itself depending on the
+folder it runs from (six or nine playground files flagged). S3-3 (pickup in the
+playground, P14–P21) is decided and awaits the owner's go-ahead.
+
 ## Stage 3 S3-2 merchant pickup conversation — verified, 2026-11-01
 
 Application `5f962f2` on `main`. Owner decisions P7–P13 and the result are in

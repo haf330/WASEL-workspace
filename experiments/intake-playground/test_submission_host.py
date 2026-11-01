@@ -9,7 +9,12 @@ import httpx
 import pytest
 from wasel_core.checking import ReviewRefused
 from wasel_core.intake.replies import submission_reply
-from wasel_core.memory.database import MemoryUnavailable, SQLiteDatabase, UnknownCommit
+from wasel_core.memory.database import (
+    SCHEMA_VERSION,
+    MemoryUnavailable,
+    SQLiteDatabase,
+    UnknownCommit,
+)
 from wasel_core.memory.order_reviews import SQLiteOrderReviews
 from wasel_core.memory.submissions import SQLiteSubmissions
 
@@ -209,7 +214,7 @@ def test_messages_through_confirmation_official_number_and_no_duplicate(tmp_path
     assert SQLiteOrderReviews(reopened).load(flow.key).confirmation_usable
     assert SQLiteSubmissions(reopened).load(flow.key).result == outcome.result
     with reopened.transaction() as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert db.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
         assert db.execute("SELECT count(*) FROM messages").fetchone()[0] == 0
     fresh = app.new_session()
     assert not fresh.transcript and not conversation(fresh).submission_started

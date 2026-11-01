@@ -1,5 +1,12 @@
 # WASEL — Scalable Repository Structure
 
+## Intake playground guide — 2026-11-01
+
+`experiments/intake-playground/README.md` is the current run guide;
+`HISTORY.md` beside it holds the dated preview notes (old ports and evidence) moved
+unchanged. Ignored `scratch/intake-playground/` keeps only `usage.sqlite3` (intake
+ledger) and `debug/`; new runs create their own folders there.
+
 ## Stage 3 pickup layout — 2026-11-01
 
 Implemented in application `0aae772`: `src/wasel_core/domain/pickup.py` (profile, order

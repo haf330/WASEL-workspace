@@ -309,7 +309,16 @@ Owner answered "yes" to all four recommendations:
   confirm, check the notice), then the owner tries it in the browser. Model
   understanding was measured in S3-2.
 
-The owner also raised cleaning up old playgrounds (discussion below).
+## Playground cleanup — owner, 2026-11-01
+
+- P22 Cleanup before S3-3 (owner: "do your suggestion"). Done in workspace: the
+  playground README's dated preview sections moved unchanged to
+  `experiments/intake-playground/HISTORY.md`; the README is now a short current
+  guide. Finished preview/probe folders and screenshots in ignored
+  `scratch/intake-playground/` were deleted; `usage.sqlite3` (intake ledger) and
+  `debug/` kept. No playground was running. Found and fixed during the check: two
+  playground tests still expected database schema 5, but S3-1 (`0aae772`) moved it
+  to 6; they now use the application's `SCHEMA_VERSION` (78 pass again).
 
 ## Open
 

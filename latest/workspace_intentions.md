@@ -10,6 +10,12 @@ and probe folders and screenshots in ignored `scratch/intake-playground/`; keep
 `usage.sqlite3` (intake usage ledger) and `debug/`. No code or behaviour change.
 Base application `a75cee1`, workspace `5070996`.
 
+### Result — 2026-11-01
+
+Done as described (P22 in `pickup_coordination_discussion.md`). Also fixed two
+playground tests that still expected schema 5 after S3-1. 78 playground tests and 54
+offline checks pass; the server starts with the documented command (offline mode).
+
 ## Stage 3 S3-3 pickup in the playground — discussion intention, 2026-11-01
 
 Owner asked to discuss S3-3: trying the S3-2 merchant pickup conversation in the
