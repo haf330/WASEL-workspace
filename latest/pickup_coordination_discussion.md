@@ -273,6 +273,24 @@ sends, 50/51 correct (one provider outage), no corrections needed, $0.0099. Two
 Arabizi "unclear" replies mixed Arabic letters inside words ("بدak", "تب3ato"); they
 are now accepted and carry the right meaning, but read oddly. 1,724 tests pass.
 
+## S3-3 playground pickup — batch 1 answers, owner, 2026-11-01
+
+Context (code facts): the playground (`experiments/intake-playground/`) hosts only
+order intake; with synthetic submission it creates orders in a simulated company,
+but its simulated merchant has no pickup profile, so pickup would always be held.
+Owner answered "yes" to all four recommendations:
+- P14 Entry: a "Request pickup" button beside "New conversation" stands in for the
+  company menu (consistent with P7); typed text never starts pickup.
+- P15 Profile: the playground merchant gets an invented pickup address and branch
+  like the fixture merchant ("Invented pickup street 1", `fixture-branch`), so the
+  notice goes to the invented branch manager. Simulator data, not a company rule.
+- P16 Orders: pickup reads the playground's simulated company, so confirmed test
+  orders appear; test controls add a "website-entered" order and mark an order
+  collected.
+- P17 Inspector: shows the pickup request state, recorded merchant notes, the exact
+  notice delivered to the simulated branch, and each turn's model action and cost
+  from the separate pickup usage ledger (not the intake budget).
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).
