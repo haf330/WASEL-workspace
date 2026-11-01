@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Stage 3 S3-1 simulated pickup coordination — intention, 2026-11-01
+
+Owner authorized implementing S3-1 as proposed in `pickup_coordination_discussion.md`
+(workspace `3e6c4ef`): pickup records, a simulated company pickup read port
+(merchant pickup profile; orders awaiting pickup), simulator fixtures/status/portal
+orders/endpoints/client, branch-to-recipient settings with fallback, SQLite
+migration 6 pickup request store, and a deterministic coordinator sending one
+notification through recording messaging. No LLM, merchant reply, live WhatsApp,
+company or geography calls. Owner asked to be consulted on assumptions. Directly on
+`main`; base application `0653235`, workspace `3e6c4ef`. Uncommitted application
+geography edits (6 files) are preserved and excluded.
+
 ## Log reorganisation and teammate notice — intention, 2026-11-01
 
 Owner approved (group 5): move handoff and intention entries dated 2026-10-30 or

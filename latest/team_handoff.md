@@ -15,7 +15,7 @@ design. Decisions P1–P6 recorded in `latest/pickup_coordination_discussion.md`
 pickup orders and merchant pickup address/branch come from company records only;
 branch-to-recipient settings with fallback; WASEL records each pickup request;
 merchant wording deferred. First increment S3-1 (simulated reads, routing, records,
-recorded notification) is proposed, not authorized or implemented. Company questions:
+recorded notification) is authorized and in progress on application `main`. Company questions:
 T008. Base application `0653235`. Please coordinate before starting competing pickup
 work.
 
