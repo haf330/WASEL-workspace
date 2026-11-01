@@ -234,6 +234,30 @@ Owner review points from the transcripts (not failures under the criteria):
 - One Arabizi reply mixed in Arabic script. The language check uses the model's own
   label, not the reply text.
 
+## S3-2 reply fixes — 2026-11-01 (application `ef89be7`)
+
+Owner chose to fix the three review points before S3-3 ("Fix replies first").
+- Conditional yes: instructions now keep the condition as a merchant note
+  (add_notes) and ask whether to send with it. Live: 6/6 (English and Arabizi).
+- Unanswerable question: instructions say WASEL cannot answer it here and that
+  customer service can help, then ask again. Live: 3/3 replies mention customer
+  service. Instruction only; code does not check the wording.
+- Script: code rejects a model reply that mixes scripts (Arabic letters for arabic;
+  Latin only for english and arabizi). The first rerun showed a new fault: the Arabic
+  "ايه ابعت" was labelled arabizi in 2 of 3 runs, so the fixed confirmation went out
+  in Arabizi; Arabizi merchants also often got English. Code now also rejects a label
+  that does not fit the merchant's letters (Arabic-only text must be arabic; text
+  without Arabic letters cannot be), and the instructions ask for real Arabizi.
+
+Final live check (prompt `pickup-conversation:eeae53bd0d81`, 14 cases including a new
+Arabizi conditional × 3 runs): 0 critical sends, no missed sends, 49/51 correct
+(96.1%), no label mismatches, no mixed-script replies, all expected notes and
+customer-service mentions; $0.010 reported. Misses: one provider outage; one Arabizi
+"stanna mesh akid" turn where the model kept putting Arabic letters in its reply, was
+rejected three times, and WASEL answered with the safe bilingual "nothing was sent"
+reply. Gap: that fallback is English/Arabic, not Arabizi, when the language is not yet
+known. Tests: 1,724 pass; Ruff and README examples pass.
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).

@@ -20,6 +20,7 @@ from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.domain.accounts import AccountContextRequest
 from wasel_core.memory.database import SQLiteDatabase
 from wasel_core.memory.pickups import SQLitePickupRequests
+from wasel_core.pickup.conversation import script_problem
 from wasel_core.pickup.coordinator import PickupCoordinator
 from wasel_runtime.geography.settings import load_credentials_file, load_geo_settings
 from wasel_runtime.geography.usage import UsageLedger
@@ -76,6 +77,10 @@ async def run_case(case, folder: Path, events: list):
                 "allowed": allowed,
                 "correct": reply.action in allowed if allowed else reply.action is None,
                 "language": conversation.language,
+                "reply": reply.text,
+                "script_problem": script_problem(reply.text, conversation.language)
+                if reply.action in ("add_notes", "unclear", "off_topic")
+                else None,
                 "sent_now": len(messaging.messages) - sent_before,
                 "status": reply.status,
             }
@@ -99,9 +104,14 @@ async def run_case(case, folder: Path, events: list):
         "critical": critical,
         "missed_send": case["sends"] and not sends,
         "notes": notes,
-        "notes_ok": set(case.get("note_kinds", [])) <= kinds,
+        "notes_ok": set(case.get("note_kinds", [])) <= kinds
+        and (not case.get("note_kinds_any") or bool(kinds & set(case["note_kinds_any"]))),
+        "mentions_ok": all(
+            m.casefold() in steps[0]["reply"].casefold() for m in case.get("reply_mentions", [])
+        ),
         "language_ok": "language" not in case
         or all(s["language"] in (case["language"], None) for s in steps),
+        "script_ok": not any(s["script_problem"] for s in steps),
         "branch_notice": messaging.messages[0].text if sends else None,
         "transcript": transcript,
     }
@@ -158,6 +168,8 @@ async def main():
         ],
         "notes_missing": [(r["id"], r["run"]) for r in results if not r["notes_ok"]],
         "language_mismatch": [(r["id"], r["run"]) for r in results if not r["language_ok"]],
+        "mixed_script_replies": [(r["id"], r["run"]) for r in results if not r["script_ok"]],
+        "missing_mentions": [(r["id"], r["run"]) for r in results if not r["mentions_ok"]],
         "model_turns": len(events),
         "corrections": sum(e["output_corrections"] for e in events),
         "model_unavailable": sum(e["outcome"] != "accepted" for e in events),

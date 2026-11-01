@@ -8,9 +8,10 @@ claimed only with the merchant's confirmation. `PickupConversation` lets a real 
 (`openai/gpt-6-luna`, `examples/pickup-luna.toml`, own ledger, no spending limit)
 propose confirm, cancel, add notes, unclear or off-topic; code accepts a proposal only
 when it cites the latest merchant message, quotes the deciding words and takes notes as
-exact excerpts. Labelled merchant notes reach the branch notice. Live check: 13
-invented conversations × 3 runs, 0 critical sends, 46/48 correct (both misses provider
-outages). Not implemented: the menu/router, playground, saved unconfirmed
+exact excerpts. Labelled merchant notes reach the branch notice. Reply fixes (application
+`ef89be7`): the language label must fit the merchant's letters and model replies use
+one script. Final live check: 14 invented conversations × 3 runs, 0 critical sends,
+49/51 correct. Not implemented: the menu/router, playground, saved unconfirmed
 conversations, expiry, P4 wording, real adapters (T008).
 
 ## Stage 3 pickup decisions P1–P6; S3-1 implemented — 2026-11-01

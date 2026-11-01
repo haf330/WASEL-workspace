@@ -11,6 +11,13 @@ in English/Arabizi replies and Arabic replies without it). Prompt change, a
 deterministic reply check, tests, probe cases and a live rerun. Base application
 `5f962f2`, workspace `0d5560e`.
 
+### Result — 2026-11-01
+
+Pushed as application `ef89be7`. All three fixed; a rerun exposed Arabic text
+labelled arabizi, so code now also checks the label against the merchant's letters.
+1,724 tests pass. Final live probe 14 cases × 3: 0 critical, 49/51, $0.010. Ledger,
+living documents, dashboard evidence, probe and handoff updated.
+
 ## Stage 3 S3-2 merchant pickup conversation — intention, 2026-11-01
 
 Owner authorized building S3-2 as proposed in `pickup_coordination_discussion.md`
