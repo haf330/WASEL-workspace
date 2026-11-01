@@ -1,6 +1,6 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
-## Stage 3 pickup decisions P1–P6; first increment proposed — 2026-11-01
+## Stage 3 pickup decisions P1–P6; S3-1 implemented — 2026-11-01
 
 Owner decisions (ledger: `pickup_coordination_discussion.md`): pickup orders come only
 from company records, never from WASEL cases (P1); the merchant's pickup address and
@@ -8,10 +8,11 @@ branch come from the merchant's company record (P2); settings map pickup branch 
 one recipient with an optional fallback, holding without a recipient (P3); merchant
 wording, timing and promises are deferred (P4); the simulator gains a labelled
 synthetic order status and portal-entered orders (P5); WASEL records each pickup
-request it sends (P6). Proposed, not yet authorized: S3-1, deterministic simulated
-pickup reads, recipient routing, pickup request records (migration 6) and one
-recorded notification; no LLM, merchant reply or live integration. Company questions
-are T008. Not implemented.
+request it sends (P6). S3-1 is implemented in application `0aae772`: simulated company
+pickup reads, branch recipient routing with fallback, held/claimed pickup request
+records (schema 6) and one recorded notice without automatic resend; 1,704 tests pass.
+No LLM, merchant conversation, real company or WhatsApp adapter. Company questions
+are T008.
 
 ## Explicit parcel service; optional exact weight — 2026-10-31
 

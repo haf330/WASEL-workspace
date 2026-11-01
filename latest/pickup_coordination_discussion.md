@@ -52,7 +52,7 @@ Consequences:
 | P5 | Add a simulated order status (one value meaning created, not yet collected) and some portal-entered simulated orders? | Yes. | Accepted. Labelled simulator data only; not a company status or rule. |
 | P6 | Should WASEL keep its own record of each pickup request it sends (orders included, recipient, send outcome)? | Yes. | Accepted. The record prevents duplicate sends of the same request and gives an audit trail. It does not decide which orders count; company records do (P1). |
 
-## Proposed first increment — S3-1, 2026-11-01 (not yet authorized)
+## First increment — S3-1, 2026-11-01 (implemented, application `0aae772`)
 
 Goal: given a recognized merchant, read the merchant's pickup profile and orders
 awaiting pickup from the simulated company, choose the recipient for the pickup
@@ -101,6 +101,33 @@ Completion criteria (tests):
 Excluded from S3-1: pickup intent detection (needs real LLM calls), merchant
 conversation and wording (P4), extra packages, repeat-request policy, multiple
 pickup locations, real company or WhatsApp adapters.
+
+## Implementation assumptions — owner, 2026-11-01
+
+Asked before coding; the owner accepted each recommendation.
+
+| # | Choice | Decision |
+|---|---|---|
+| A1 | Who may request a pickup | Any recognized account with current company access to the merchant: the merchant's own account and data-entry staff. |
+| A2 | Requests that cannot go out | Saved as held with a reason; nothing sent; no automatic retry. A later merchant request is a new request. |
+| A3 | Older simulator databases | Upgraded in place; existing simulated orders become `awaiting_pickup`, entered through WASEL. |
+| A4 | Notice text | Fixed English template with reference, merchant, branch, address and order numbers, marked SIMULATED. |
+
+## S3-1 result — 2026-11-01
+
+Application `0aae772` implements the parts listed above: `wasel_core/domain/pickup.py`,
+`wasel_core/ports/pickup.py` (`CompanyPickupPort`), `wasel_core/pickup/coordinator.py`,
+`wasel_core/memory/pickups.py` with application schema 6, simulator schema 2 with
+`sim-portal-order` and `sim-pickup-status`, `/v1/pickup/profile` and
+`/v1/pickup/orders`, and `pickup_recipients`/`pickup_fallback_recipient` settings.
+Product documentation: WASEL `docs/pickup-coordination.md`.
+
+Verification: 25 new tests (records, simulator filtering, every read failure, order
+read failure, no awaiting orders, branch/fallback/no recipient, sent/failed/unknown/
+raised/mismatched sends without resend, claim left by a crash, restart, schema 5→6
+and simulator 1→2 upgrades, HTTP client and transport failure, settings duplicates,
+admin commands). Full suite 1,704 passed; Ruff check/format and the 11 README
+examples pass. All behavior is simulated; no LLM, WhatsApp or company call.
 
 ## Open
 

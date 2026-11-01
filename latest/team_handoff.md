@@ -8,16 +8,19 @@ spending cap, cleaned obsolete experiments and examples, moved older log entries
 list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
 
-## Active: Stage 3 pickup scope discussion — haf330, 2026-11-01
+## Stage 3 S3-1 simulated pickup coordination — verified, 2026-11-01
 
-Owner haf330 (with coding agent) holds Stage 3 pickup-coordination scope and contract
-design. Decisions P1–P6 recorded in `latest/pickup_coordination_discussion.md`:
-pickup orders and merchant pickup address/branch come from company records only;
-branch-to-recipient settings with fallback; WASEL records each pickup request;
-merchant wording deferred. First increment S3-1 (simulated reads, routing, records,
-recorded notification) is authorized and in progress on application `main`. Company questions:
-T008. Base application `0653235`. Please coordinate before starting competing pickup
-work.
+Application `0aae772` on `main` (base `becbaf1`). Owner decisions P1–P6 and
+assumptions A1–A4 are in `latest/pickup_coordination_discussion.md`. Implemented:
+`CompanyPickupPort` (merchant pickup profile; orders awaiting pickup) implemented only
+by the simulator (schema 2: synthetic pickup status, portal orders, `sim-portal-order`,
+`sim-pickup-status`); `pickup_recipients` plus optional fallback in settings;
+`PickupCoordinator` saving held or claimed `PickupRequest` records (application schema
+6, run `db-upgrade`) and sending one fixed English notice through recording messaging,
+never resent automatically. Checks: 1,704 tests, Ruff, README examples. Dashboard
+18/45. Not implemented: pickup intent detection and merchant conversation (next, S3-2,
+needs real LLM calls), wording/timing (P4), extra packages, repeat-request policy,
+real adapters (T008). Owner haf330 holds Stage 3; coordinate before competing work.
 
 ## Next: Stage 3 (pickup coordination); Stage 3 with geographic acceptance deferred — 2026-11-01
 
