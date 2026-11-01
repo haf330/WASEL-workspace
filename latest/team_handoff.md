@@ -1,5 +1,13 @@
 # Team handoff
 
+## Active: Stage 3 pickup scope discussion — haf330, 2026-11-01
+
+Owner haf330 (with coding agent) holds Stage 3 pickup-coordination scope and contract
+design. Planning only so far: no product code. Base application `0653235`, workspace
+`75af24f`, both on `main`. Decisions will be recorded in
+`latest/pickup_coordination_discussion.md`. Please coordinate before starting
+competing pickup work.
+
 ## Next: Stage 3 (pickup coordination); Stage 3 with geographic acceptance deferred — 2026-11-01
 
 Owner decision: the tool-loop resolver (application `0653235`) is a working demo

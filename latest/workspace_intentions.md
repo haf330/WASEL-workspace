@@ -1,5 +1,23 @@
 # Workspace intentions
 
+## Stage 3 pickup coordination scope discussion — intention, 2026-11-01
+
+Owner request: begin Stage 3 (WhatsApp Pickup Coordinator) with a scope discussion
+before any product code. Planned: summarize the end-to-end pickup flow, the reusable
+contracts/storage (`OrderCaseFile`, SQLite memory, `LogisticsSystemPort`,
+`CompanyOrderLookupPort`, `operations_recipients`, `RecordingMessagingAdapter`,
+confirmed-order jobs, company simulator), the missing pieces and the open owner and
+Talabetak questions; ask the owner in small batches; record agreed answers in a new
+`latest/pickup_coordination_discussion.md` (company questions in
+`questions_for_talabetak.md`); then propose the first implementable increment with
+tests. Constraints: synthetic data, simulated company and recording messaging only;
+no live WhatsApp/company integration; no live geography calls (shared ledger at
+$9.99 of $10) without owner approval; no inferred company rules. Commits directly on
+`main`; fetch and check for teammate (Moustafa Jarjour) commits before starting and
+before each push. Base commits: application `0653235`, workspace `75af24f`. The
+application checkout has uncommitted geography usage/settings edits (6 files) that
+predate this task; they are preserved and not part of this work.
+
 ## Stage 3 sequencing and teammate check — 2026-11-01
 
 Owner moves to Stage 3 (pickup coordination) with geographic acceptance deferred
