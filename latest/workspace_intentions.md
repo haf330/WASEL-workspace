@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage 3 S3-3 pickup in the playground — intention, 2026-11-01
+
+Owner said "Yes, build S3-3" (decisions P14–P21). Workspace playground only unless an
+application gap appears: invented pickup profile for the playground merchant, a
+"Request pickup" button (synthetic submission only) driving `PickupConversation` with
+its own settings and ledger, test controls (website order, mark collected), inspector
+(state, notes, branch notice, per-turn action and cost), repeat requests, new port.
+Scripted host tests, one live smoke run, browser check, records and dashboard.
+Synthetic data and simulated company/recording messaging only. Base application
+`a75cee1`, workspace `3457397`.
+
 ## Intake playground cleanup — intention, 2026-11-01
 
 Owner approved cleaning old playgrounds ahead of S3-3. (1) Move the dated preview
