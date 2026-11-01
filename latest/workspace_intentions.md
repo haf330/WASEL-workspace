@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Stage 3 S3-3 pickup in the playground — discussion intention, 2026-11-01
+
+Owner asked to discuss S3-3: trying the S3-2 merchant pickup conversation in the
+workspace intake playground (`experiments/intake-playground/`). Planning only, no
+code: settle how pickup is started (simulated menu), which simulated orders and
+pickup profile it reads, what the inspector shows, budgets, and acceptance, in small
+batches; record answers in `pickup_coordination_discussion.md`. Base application
+`a75cee1`, workspace `1f59a7d`.
+
 ## Stage 3 S3-2 language rule revision — intention, 2026-11-01
 
 Owner revision of `ef89be7`: a correct reply in another language or script (e.g.
