@@ -12,6 +12,15 @@ knows exactly what changed on 2026-11-01 and how to resync without restoring rem
 files. Also delete the local merged branch pointers and the unpublished local copy
 of `codex/stage1-live-verification` (owner approved).
 
+### Reorganisation result — 2026-11-01
+
+Done: local `codex/stage1-live-verification`, `codex/intake-reservation` and
+`codex/reserve-semantic-reviewer` deleted (the latter two fully merged). Handoff and
+intention entries to 2026-10-30 moved unchanged to `latest/history/` (`16c46a4`);
+application README history moved to `docs/history.md` (`becbaf1`; 11 README
+examples pass); four superseded geography docs bannered; teammate notice added at
+the top of `AGENTS.md` and the handoff. Progress dashboard not updated (gap).
+
 ## Repository cleanup — intention, 2026-11-01
 
 Owner approved: (1) delete ignored local clutter (caches, .DS_Store, WASEL/dist,

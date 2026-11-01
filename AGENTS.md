@@ -1,5 +1,70 @@
 # WASEL workspace instructions
 
+## Read first: changes on 2026-11-01 (for Moustafa's agent and any returning session)
+
+haf330 changed both repositories on 2026-11-01. Read this before pulling, editing
+or committing. Remove this section once Moustafa confirms he has resynced.
+
+**What changed in the application (`haf330/WASEL`, main):**
+- `25ccb09` The geographic resolver is replaced. `IntakeGeography.resolve` and
+  `resolve_with_context` run `wasel_core.geography.tool_loop.ToolLoopResolver`
+  (company search tool, Lebanon-only Google Places tool, finish accepted only on a
+  searched area; route from the reference). `OrderChecker` now calls
+  `resolve_with_context` when the geography port has it and checks against the
+  returned snapshot; reviews store `checks.request`; new
+  `OrderCheckResult.matches_current_inputs`; `ConfirmedOrders` no longer
+  special-cases geography. OpenRouter retries pause 2 s then 6 s.
+  `examples/geography-luna.toml` limits raised (180 s, 12 model attempts,
+  3 Google searches) and shared with address assessment.
+- `0653235` The old `GeographicResolver` is deleted with `geography/resolver.py`,
+  `geography/reasoning.py`, `wasel_runtime/geography/evaluation.py`, the
+  resolve/screen/pilot/evaluate commands and their tests.
+  `configuration_fingerprint` moved to `geography/execution.py`;
+  `GeographicReasoningModel` is in `geography/tool_loop.py`; `OpenRouterModel`
+  now requires `schema=`. `python -m wasel_runtime.geography` keeps only
+  config-check, doctor, budget-init, budget-status and budget-set-limit.
+- `40db27a` The geographic usage ledger has no spending limit (owner decision); it
+  still records every reservation. A settings `total_usage_usd` must match the
+  ledger; change it only with the owner and `budget-set-limit`.
+- `5c70940` Removed `examples/geography/`, `examples/geography.toml`,
+  `examples/geography-live.toml`, `docs/geography-evaluation.md`,
+  `docs/geography-development.md`.
+- `becbaf1` README increment-history sections moved unchanged to
+  `docs/history.md`; the README keeps current features, contracts and examples.
+
+**What changed in the workspace (`haf330/WASEL-workspace`, main):**
+- New `experiments/agentic-resolver/` (the resolver experiment and live scoring)
+  and `experiments/geography-answer-key/` (50-address key, 33 cases await owner
+  review). Removed `experiments/candidate-first/`, `company-first/`,
+  `spelling-candidates/` and `intake-playground/live_routing_probe.py`.
+- Playground: geography has its own 12 model calls per turn (separate from the
+  merchant turn's six); `LiveGeography` offers `resolve_with_context`.
+- `latest/team_handoff.md` and `latest/workspace_intentions.md` now keep entries
+  from 2026-10-31 on. Older entries were moved unchanged to `latest/history/`.
+  Four geography documents in `latest/` carry a "Superseded 2026-11-01" banner.
+- Remote and local branch `codex/stage1-live-verification` deleted in both repos
+  (it held only haf330's superseded planning commits).
+- Stage 1 geographic acceptance is deferred (see the top of
+  `latest/implementation_plan.md`). haf330 is working on Stage 3 pickup scope;
+  check the handoff's active entry before starting pickup work.
+- Gap: the progress dashboard was not updated for these changes.
+
+**How to resync without undoing this:**
+1. In both repos, `git status` first; commit your own unfinished work (or keep it
+   on a branch) before pulling. Then `git pull --ff-only` in both.
+2. If your local edits to `team_handoff.md` or `workspace_intentions.md` conflict,
+   keep the new short files and put your new entry at the top. Do not restore the
+   moved entries into them; they are in `latest/history/`.
+3. Do not recreate deleted files, commands or branches. If you need old content,
+   read it from history, e.g. `git -C WASEL show 25ccb09:src/wasel_core/geography/resolver.py`.
+4. Local code that used `GeographicResolver`, `resolve_with_search`,
+   `geography.reasoning`, the removed CLI commands, `examples/geography*`, or
+   `OpenRouterModel` without `schema=` must move to `ToolLoopResolver` and the
+   current modules. Local edits to old README history sections go in
+   `WASEL/docs/history.md`.
+5. Verify: `uv run pytest -q` in `WASEL/` (1,679 pass at `becbaf1`) and the
+   playground tests in `experiments/intake-playground/` (78 pass).
+
 ## Scope and source of truth
 
 This directory is the collaboration workspace. `WASEL/` is the independent production application repository. Keep planning documents, coding-agent instructions, prompts, and work logs in this parent workspace. Keep application code, tests, runtime configuration, and product documentation in `WASEL/`.

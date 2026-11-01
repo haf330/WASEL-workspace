@@ -1,5 +1,7 @@
 # Company-first resolver: current behavior and open work
 
+> **Superseded 2026-11-01.** This describes the previous geographic resolver, replaced by the tool-loop resolver (application `25ccb09`) and deleted (`0653235`). Kept as history; current behavior is in `WASEL/docs/routing-intake.md` and `WASEL/docs/geography.md`.
+
 ## Company-first resolver integration — 2026-10-31
 
 Implemented: company retrieval compares area names, legacy city context and route

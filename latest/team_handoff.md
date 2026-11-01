@@ -1,5 +1,13 @@
 # Team handoff
 
+## For Moustafa: 2026-11-01 changes and resync steps
+
+haf330 replaced and deleted the old geographic resolver, removed the geographic
+spending cap, cleaned obsolete experiments and examples, moved older log entries to
+`latest/history/` and the app README history to `WASEL/docs/history.md`. The exact
+list of changes, commits and safe resync steps is at the top of `AGENTS.md`
+("Read first: changes on 2026-11-01"). Please read it before pulling or editing.
+
 ## Active: Stage 3 pickup scope discussion — haf330, 2026-11-01
 
 Owner haf330 (with coding agent) holds Stage 3 pickup-coordination scope and contract
