@@ -129,6 +129,19 @@ and simulator 1→2 upgrades, HTTP client and transport failure, settings duplic
 admin commands). Full suite 1,704 passed; Ruff check/format and the 11 README
 examples pass. All behavior is simulated; no LLM, WhatsApp or company call.
 
+## S3-2 merchant conversation — batch 1 answers, owner, 2026-11-01
+
+Correction recorded: the earlier agent statement that pickup intent must be detected
+from free text conflicts with the accepted intake rule that the company menu selects
+the operation (`core_order_intake_discussion.md`). The model's S3-2 role is the
+conversation after the merchant chooses pickup; that still requires real LLM calls.
+
+| # | Question | Owner answer | Recorded decision |
+|---|---|---|---|
+| P7 | Start a pickup only when the merchant chooses it from the company menu? | Yes. | Accepted. No free-text pickup detection; a pickup request mid-conversation is not started automatically. |
+| P8 | Show the found orders and pickup address and wait for merchant confirmation before notifying the branch? | Yes. | Accepted. Nothing is sent to the branch without the merchant's confirmation. The confirmation message promises no timing (P4 still deferred). |
+| P9 | Add merchant statements not in company records (extra packages, readiness time) to the branch notice as labelled notes? | "Fine with me." | Accepted. Notes are labelled as merchant statements not in company records; the order list still comes only from company records (P1). WASEL suggests entering extra packages as orders and promises nothing back. |
+
 ## Open
 
 - P4 merchant-facing wording, timing and promises (deferred by owner).
@@ -136,5 +149,5 @@ examples pass. All behavior is simulated; no LLM, WhatsApp or company call.
   company still reports it awaiting pickup, include it again or not?
 - Extra packages not yet entered as orders; merchant confirmation step before
   sending; several pickup locations per merchant.
-- Pickup intent detection and operation routing; requires real LLM calls.
+- Operation routing from the company menu (P7); the pickup conversation requires real LLM calls.
 - T008 company capabilities.
