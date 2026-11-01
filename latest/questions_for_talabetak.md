@@ -145,3 +145,21 @@ Lookup-contract investigation — 2026-10-24 (WASEL records/interface implemente
 What company evidence definitively establishes noncreation? An empty search alone is insufficient: explain completeness, visibility delays and whether the original dispatched request can still complete later. Identify finality guarantees and which response establishes them. WASEL's not_created result requires a safe explanation of that evidence; otherwise the result stays inconclusive. The contract does not itself verify these guarantees or authorize retry.
 
 Provide examples distinguishing inconclusive evidence from denied lookup access, temporary lookup unavailability and malformed/incomplete company data. WASEL's later workflow owns repeated lookup attempts and waits; adapters may perform calls needed for one lookup without hiding repeated-lookup retry/polling or any create call. Supply lookup request limits, timeout/wait guidance and client retry defaults. Actual request retention, interrupted-submission recovery, attempt limits, timing and fallback remain unimplemented/open. These WASEL choices do not establish Talabetak capability.
+
+## T008 — Pickup coordination
+
+Status: Open. Raised during the Stage 3 scope discussion on 2026-11-01. Owner
+decisions: pickup orders come only from company records, and the merchant's pickup
+address and branch come from the merchant's company record
+([discussion](pickup_coordination_discussion.md)).
+
+How do merchants request pickups today, and who receives the request (branch
+manager, customer service, someone else)? What supported operation lists one
+merchant's orders that are awaiting pickup, including orders entered on the
+company portal? Which order statuses mean "created but not yet collected", and is
+there a pickup or collection status? Where is the merchant's pickup address and
+home or pickup branch stored, can a merchant have several pickup locations, and
+can WASEL read them? Are there pickup cutoffs, time windows or minimum order
+counts? Provide request/response examples, permissions and the official field
+names. No search operation, status meaning, merchant profile field or pickup rule
+is assumed.
