@@ -1,5 +1,20 @@
 # Team handoff
 
+## Next: Stage 3 (pickup coordination); Stage 3 with geographic acceptance deferred — 2026-11-01
+
+Owner decision: the tool-loop resolver (application `0653235`) is a working demo
+with decent accuracy; move to Stage 3 and return to geographic acceptance later.
+This is sequencing, not Stage 1 acceptance. Against the Stage 1 bar on the 30
+held-out answer-key addresses × 3 runs: 4 critical wrong routes (final-14 ×3,
+final-15 ×1; bar is zero), 75/84 = 89.3% correct on resolvable runs (bar 90%),
+6/6 expected unresolved; only 11 of 30 held-out answers are owner-reviewed, so the
+key is not yet independent. Deferred: owner review of 33 pending answer-key cases;
+general fixes for the Serail/landmark-over-city and Google-city-over-neighbourhood
+patterns, then a fresh held-out set; the Google-off measurement. The shared
+geographic usage ledger stands at $9.99190063 of its $10 cap, so live geography in
+the playground cannot run until the owner decides how to fund it. Earlier Stage 2
+deferrals (2026-10-28) remain open.
+
 ## Tool-loop resolver is now the product resolver — 2026-11-01
 
 `IntakeGeography.resolve`/`resolve_with_context` run

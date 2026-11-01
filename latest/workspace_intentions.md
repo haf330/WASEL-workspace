@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage 3 sequencing and teammate check — 2026-11-01
+
+Owner moves to Stage 3 (pickup coordination) with geographic acceptance deferred
+(see implementation plan). Pre-start check of GitHub: teammate Moustafa Jarjour's
+latest application (`1642f4e`) and workspace (`128e013`) work is contained in both
+mains; no open pull requests, forks or pickup work exist. The only other remote
+branch, `codex/stage1-live-verification` (11 workspace commits by haf330,
+2026-10-27/28; application branch fully merged), predates the current resolver and
+is not a teammate conflict. Stage 3 work starts in a separate session with its own
+intention entry.
+
 ## Remove the previous geographic resolver — intention, 2026-11-01
 
 Owner approved deleting the unwired `GeographicResolver` after the tool loop replaced
