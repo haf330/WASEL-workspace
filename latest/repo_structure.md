@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## Proposed Stage 3 pickup layout — 2026-11-01
+
+Proposed for S3-1, not created: `src/wasel_core/domain/pickup.py` (profile, order
+list and pickup request records), `src/wasel_core/ports/pickup.py` (simulated company
+pickup reads), `src/wasel_core/pickup/coordinator.py`, a pickup memory store with
+SQLite migration 6, simulator pickup fixtures and endpoints, and tests. This replaces
+the older `pickup_tools.py`/`pickup_graph.py` sketch below for the first increment;
+an LLM pickup graph is later work. See `pickup_coordination_discussion.md`.
+
 ## Explicit parcel service; optional exact weight — 2026-10-31
 
 The owner's explicit revision supersedes mandatory weight and the provisional 10 kg

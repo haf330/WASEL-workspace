@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 3 pickup decisions P1–P6; first increment proposed — 2026-11-01
+
+Owner decisions (ledger: `pickup_coordination_discussion.md`): pickup orders come only
+from company records, never from WASEL cases (P1); the merchant's pickup address and
+branch come from the merchant's company record (P2); settings map pickup branch to
+one recipient with an optional fallback, holding without a recipient (P3); merchant
+wording, timing and promises are deferred (P4); the simulator gains a labelled
+synthetic order status and portal-entered orders (P5); WASEL records each pickup
+request it sends (P6). Proposed, not yet authorized: S3-1, deterministic simulated
+pickup reads, recipient routing, pickup request records (migration 6) and one
+recorded notification; no LLM, merchant reply or live integration. Company questions
+are T008. Not implemented.
+
 ## Accepted sequencing: Stage 3 with geographic acceptance deferred — 2026-11-01
 
 Owner decision: the tool-loop resolver (application `0653235`) is a working demo

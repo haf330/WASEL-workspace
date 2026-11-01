@@ -11,10 +11,13 @@ list of changes, commits and safe resync steps is at the top of `AGENTS.md`
 ## Active: Stage 3 pickup scope discussion — haf330, 2026-11-01
 
 Owner haf330 (with coding agent) holds Stage 3 pickup-coordination scope and contract
-design. Planning only so far: no product code. Base application `0653235`, workspace
-`75af24f`, both on `main`. Decisions will be recorded in
-`latest/pickup_coordination_discussion.md`. Please coordinate before starting
-competing pickup work.
+design. Decisions P1–P6 recorded in `latest/pickup_coordination_discussion.md`:
+pickup orders and merchant pickup address/branch come from company records only;
+branch-to-recipient settings with fallback; WASEL records each pickup request;
+merchant wording deferred. First increment S3-1 (simulated reads, routing, records,
+recorded notification) is proposed, not authorized or implemented. Company questions:
+T008. Base application `0653235`. Please coordinate before starting competing pickup
+work.
 
 ## Next: Stage 3 (pickup coordination); Stage 3 with geographic acceptance deferred — 2026-11-01
 

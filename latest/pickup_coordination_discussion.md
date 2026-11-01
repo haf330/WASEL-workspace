@@ -44,10 +44,70 @@ Consequences:
   known (T008).
 - With P1, an empty or failed company read must not be filled from WASEL cases.
 
+## Batch 2 answers — owner, 2026-11-01
+
+| # | Question | Owner answer | Recorded decision |
+|---|---|---|---|
+| P3 | Should settings name, per branch, who receives pickup requests (branch manager or customer service), with one fallback? | "Oh yes makes sense, I think the merchant information would have that too." | Accepted. Deployment settings map a pickup branch to one recipient, plus one optional fallback. The branch comes from the merchant's company record (P2). With no mapped or fallback recipient, WASEL sends nothing and records why. Agent reading of "would have that too": the merchant record carries the branch. Whether the company record also names a pickup contact is asked under T008 and is not used until answered. |
+| P5 | Add a simulated order status (one value meaning created, not yet collected) and some portal-entered simulated orders? | Yes. | Accepted. Labelled simulator data only; not a company status or rule. |
+| P6 | Should WASEL keep its own record of each pickup request it sends (orders included, recipient, send outcome)? | Yes. | Accepted. The record prevents duplicate sends of the same request and gives an audit trail. It does not decide which orders count; company records do (P1). |
+
+## Proposed first increment — S3-1, 2026-11-01 (not yet authorized)
+
+Goal: given a recognized merchant, read the merchant's pickup profile and orders
+awaiting pickup from the simulated company, choose the recipient for the pickup
+branch, record a pickup request and send one structured notification through the
+recording messaging adapter. Deterministic code only: no LLM, no merchant-facing
+reply, no WhatsApp, no live geography.
+
+Planned parts:
+1. Records (`wasel_core/domain/pickup.py`): merchant pickup profile (address text,
+   pickup branch), orders-awaiting-pickup result (company order number, original
+   status, observed time), and a pickup request record (reference, merchant, profile
+   snapshot, order numbers, recipient, notification state and reason). Read results
+   reuse the logistics outcome set: found, no_information, access_denied,
+   temporarily_unavailable, invalid_company_data.
+2. Port (`wasel_core/ports/pickup.py`): `read_pickup_profile` and
+   `list_orders_awaiting_pickup`. Docstring states that no real company operation
+   is known (T008).
+3. Simulator: synthetic pickup address and branch per merchant in the account
+   fixtures; a synthetic order status (for example `awaiting_pickup`, `collected`);
+   seeded portal-entered orders; a command to mark simulated orders collected; HTTP
+   endpoints and client methods for both reads.
+4. Settings: `pickup_recipients` (branch to recipient) and an optional
+   `pickup_fallback_recipient` in the strict TOML settings and `CompanyPolicy`.
+5. Memory: migration 6 adds a `pickup_requests` table; create, claim-before-send
+   and outcome recording, scoped by merchant.
+6. Coordinator (`wasel_core/pickup/coordinator.py`): profile read, order read,
+   recipient choice, record, claim, send. Any read failure, zero orders or missing
+   recipient produces a held result with a reason and no message. An unknown or
+   failed send is never resent automatically.
+
+Completion criteria (tests):
+- The simulator returns only the requesting merchant's orders whose simulated
+  status is awaiting pickup, including portal-entered orders; collected and other
+  merchants' orders are excluded.
+- Each read failure outcome stops the flow with no message and a saved reason.
+  WASEL cases are never used to fill a failed or empty company read.
+- Branch mapping, fallback and no-recipient cases choose the expected recipient or
+  hold.
+- Exactly one recorded message per pickup request, sent to the chosen recipient,
+  listing the profile address, branch and order numbers.
+- Claim before send: rerunning after a claimed, unknown or failed send does not
+  resend. Records survive a restart; migration from schema 5 to 6 works.
+- Strict settings reject duplicate branch mappings.
+- Full application suite and Ruff pass.
+
+Excluded from S3-1: pickup intent detection (needs real LLM calls), merchant
+conversation and wording (P4), extra packages, repeat-request policy, multiple
+pickup locations, real company or WhatsApp adapters.
+
 ## Open
 
-- P3 recipient routing (batch 2).
 - P4 merchant-facing wording, timing and promises (deferred by owner).
-- Which simulated status counts as awaiting pickup; whether WASEL keeps its own
-  pickup request record; extra packages; repeat requests on the same day.
-- Pickup intent detection requires real LLM calls when implemented.
+- Repeat requests: if an order already appeared in an earlier sent request but the
+  company still reports it awaiting pickup, include it again or not?
+- Extra packages not yet entered as orders; merchant confirmation step before
+  sending; several pickup locations per merchant.
+- Pickup intent detection and operation routing; requires real LLM calls.
+- T008 company capabilities.
