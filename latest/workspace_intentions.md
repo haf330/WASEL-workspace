@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Intake playground cleanup — intention, 2026-11-01
+
+Owner approved cleaning old playgrounds ahead of S3-3. (1) Move the dated preview
+sections of `experiments/intake-playground/README.md` unchanged into a new
+`HISTORY.md` and rewrite the README as a short current guide (purpose, start
+command, options, live probes, tests, limits). (2) Delete the finished local preview
+and probe folders and screenshots in ignored `scratch/intake-playground/`; keep
+`usage.sqlite3` (intake usage ledger) and `debug/`. No code or behaviour change.
+Base application `a75cee1`, workspace `5070996`.
+
 ## Stage 3 S3-3 pickup in the playground — discussion intention, 2026-11-01
 
 Owner asked to discuss S3-3: trying the S3-2 merchant pickup conversation in the
