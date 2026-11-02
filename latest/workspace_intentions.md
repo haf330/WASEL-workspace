@@ -1,5 +1,19 @@
 # Workspace intentions
 
+## Stage 4 increment 3, multi-case reply attribution — intention, 2026-11-02
+
+Owner said to proceed with Increment 3 from the critical assessment. Scope: one
+person thread across cases; exact reply spans attributed to eligible order/case(s);
+one bounded M17 routing model call when needed; hold-and-clarify on ambiguity or
+failure; case-scoped views and claim validation; tests and live invented scenarios.
+Preserve M1–M34, simulated integrations, the Python/Pydantic/SQLite architecture,
+and the separate delay/follow-through scope. Settle three case-routing decisions
+with the owner before product code. A published holder-label fix intention currently
+touches the coordination role and prompt; do not overlap its product edits until it
+lands or ownership is coordinated. Inspect code and prepare independent cases now.
+Base application `5fe909ef30f26d29c06d50c74b859d5162af672f` and workspace
+`3997ee8` on synchronized local `main` (2026-11-02).
+
 ## Stage 4 holder label fix — intention, 2026-11-02
 
 Owner asked to fix warehouse staff showing as `driver` in the record and proposal. Rename the

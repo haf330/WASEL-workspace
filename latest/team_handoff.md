@@ -9,6 +9,21 @@ checks; live 17 × 1 and 5 × 2, 0 critical, $0.0649. Dashboard 37/69. Moustafa'
 `stage4_critical_assessment.md` was merged and still lists five open owner decisions; its
 "driver" notes predate this. haf330 holds Stage 4; increment 3 waits for the owner's go-ahead.
 
+## Active task: Stage 4 Increment 3 reply attribution — reserved 2026-11-02
+
+Owner: Moustafa's Codex session, sequential `main` in both private repositories.
+Bases before reservation: application `5fe909e`, workspace `e8b814b`.
+Authorized scope: M16–M17 multi-case reply routing with exact evidence spans,
+durable hold and clarification, case-scoped reads and claim integrity, tests,
+invented-data live probe, and affected documentation. Delay triggers and later
+follow-through changes are excluded. The holder-label fix has a published intention
+against the same application base and owns role/prompt edits; Increment 3 will
+begin with storage isolation only, and will not edit overlapping agent/prompt
+sections until that fix is published or ownership is coordinated. Three material
+routing choices have been sent to the owner; product routing behavior waits for
+their answers. An ambiguous reply remains saved on its thread without assignment,
+and other order work continues (owner clarification, 2026-11-02).
+
 ## Stage 4 critical assessment — planning only, 2026-11-02
 
 The requested application baseline `77b63d6` (schema 8) was inspected without changing product code.
