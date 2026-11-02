@@ -1,8 +1,8 @@
 # Stage 4 coordination discussion
 
 Decision ledger for the Stage 4 coordination agent (rejected cancellations and delays),
-settled by the owner on 2026-11-02. Planning only: no Stage 4 product code exists yet.
-Build with invented data, the company simulator and recording messaging. Company
+settled by the owner on 2026-11-02. Increment 1 is built (application `4978c0e`; see "Increment
+results"); the agent is not. Build with invented data, the company simulator and recording messaging. Company
 capability questions are in `questions_for_talabetak.md` under T009.
 
 This file replaces the fixed interview flow and the triggers in the `STAGE 4` section of
@@ -128,6 +128,13 @@ keeps its messages, claims, tool calls, model decisions and closure reason.
   before any such step; T009 asks about this.
 - When the holder is virtual, the agent contacts the responsible branch's manager.
 - Starting limits and reminder timings are the values in M8 and M12.
+- Added in increment 1, 2026-11-02 (implementation choices, not owner or company decisions):
+  - The simulator uses a fixed status list drawn from the patterns above, and works out
+    `Delay Count` and `Request Cancel Count` from its steps.
+  - A rejection needs the order's latest step to be `Request Cancel`, and each cancel request
+    can be rejected once.
+  - Rejection events are read per merchant by sequence. Whether real events are pushed or
+    polled is T009.
 
 ## Framework comparison
 
@@ -204,6 +211,44 @@ before the next increment.
 **Live model calls:** Stage 4 uses its own settings file, usage ledger and diagnostics, with
 no spending limit and every call recorded, like pickup. Invented data only. Live geography
 calls still need the owner's approval.
+
+## Increment results
+
+### Increment 1: simulated company and records — 2026-11-02
+
+Application `4978c0e`, base `0c5c3c8`. No model calls, so no live runs or cost. See
+`WASEL/docs/coordination.md`.
+
+**Now exists:** order step history through `CompanyCoordinationPort`, simulator only; virtual
+holders; delay and cancellation steps and a CRM rejection event that adds no step; per-branch
+limits defaulting to 72 hours, read by nothing yet; durable cases, threads, participants, claims,
+messages and deadlines in application schema 7; `CaseMessenger`, which claims before sending.
+
+**Evidence:** 58 new tests in `tests/integration/test_coordination_records.py`; 1,782 application
+tests, Ruff and 11 README examples pass; 85 playground tests and 54 offline checks pass. Against
+the completion criteria:
+
+- Restart survival: every record reloads through a new connection, and a repeated trigger
+  reference returns the same case.
+- No duplicate sends: repeated key, restart, six concurrent callers, an interrupted send and a
+  really killed process each result in at most one send call. Failed and uncertain sends are
+  recorded and not repeated.
+- Scoping: another merchant's order reads like a missing one; a wrong merchant cannot read or
+  change a case; a person cannot be messaged about a case they are not in; a case view leaves out
+  other cases on the same thread.
+- Invalid data: malformed company steps read as `invalid_company_data`; corrupt or mismatched
+  stored records raise `InvalidMemory`; bad settings and records are refused.
+
+**Choices to revisit in later increments:**
+
+- A closed case refuses new messages. M10 says the agent tells people what the manager approved,
+  so increment 2 must send that before closing, or allow a closing notice.
+- M9 lets one order have several open cases, for example a rejection and a delay. M17 returns
+  orders, not cases, so increment 3 or 4 must say which case a reply joins. Not decided here.
+- A reply refused for a closed case stays on the thread, unattached. What the agent does with late
+  replies is increment 2.
+- M12's reminder and proposal timings, the manager's recipient and how drivers are reached are not
+  in settings yet. They are increment 2.
 
 ## Excluded
 

@@ -13,6 +13,12 @@ Invented data only; the private files in `scratch/stage4-company-data/` and
 `Talabetak_Route_Plan_v7.xlsx` are not opened. Base application `0c5c3c8`, workspace
 `b941ec5`.
 
+### Result — 2026-11-02
+
+Built as intended in application `4978c0e`; the private files were not opened. 1,782 application
+tests, Ruff and README examples pass; 85 playground tests and 54 offline checks pass. No model
+calls. Dashboard 36/68. Stopped before increment 2, as asked.
+
 ## Stage 4 coordination decisions — intention, 2026-11-02
 
 Owner discussed Stage 4 and will build in a separate session. Planning only, no

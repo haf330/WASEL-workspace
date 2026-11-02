@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 increment 1, simulated company and records implemented — 2026-11-02
+
+Application `4978c0e`. Records and simulated reads only: **no agent, model call or trigger exists
+yet**. `CompanyCoordinationPort` reads order step history and CRM cancellation rejections,
+implemented only by the simulator (schema 3, invented statuses; our assumptions). `ParcelHolder`
+allows `virtual`. `coordination_limits` sets per-branch late and no-action limits, default 72
+hours, not read by anything yet. `SQLiteCoordinationStore` (application schema 7, run
+`db-upgrade`) saves cases, one thread per person, attributed claims, messages and deadlines;
+`CaseMessenger` claims each message before sending, so an interrupted or uncertain send is never
+repeated. Decisions M1–M21 and the increment result: `stage4_coordination_discussion.md`. Checks:
+1,782 tests including a killed process. Next, on the owner's go-ahead: increment 2, the agent on
+rejected cancellations.
+
 ## Stage 4 coordination decisions settled — 2026-11-02
 
 Planning only; no Stage 4 product code exists. Owner decisions M1–M21 are in

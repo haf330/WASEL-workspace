@@ -1,5 +1,16 @@
 # Team handoff
 
+## Stage 4 increment 1, simulated company and records — verified, 2026-11-02
+
+Application `4978c0e` on `main`. Records and simulated reads only; no agent, model call or trigger.
+New: `CompanyCoordinationPort` (order step history, CRM cancellation rejections; simulator schema
+3), virtual `ParcelHolder`, `coordination_limits` (default 72 hours), `SQLiteCoordinationStore`
+(application schema 7; run `db-upgrade`), `CaseMessenger` (claim before send) and
+`docs/coordination.md`. Checks: 1,782 tests, Ruff, README examples, 85 playground tests, 54
+offline checks. Dashboard 36/68. Result and choices to revisit:
+`stage4_coordination_discussion.md`, "Increment results". haf330 holds Stage 4; increment 2 waits
+for the owner's go-ahead. Moustafa: a `WASEL/data/` database made before this needs `db-upgrade`.
+
 ## Stage 4 decisions settled, build next — 2026-11-02
 
 Planning only; no product code. Owner decisions M1–M21, build brief and framework comparison:

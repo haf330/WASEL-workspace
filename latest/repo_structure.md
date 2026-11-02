@@ -1,5 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 increment 1 layout — 2026-11-02
+
+Implemented in application `4978c0e`: `src/wasel_core/domain/coordination.py` (case, thread,
+claim, message, deadline and rejection-event records), `OrderStep` and `CompanyOrderHistory` in
+`domain/logistics.py`, `src/wasel_core/ports/coordination.py`,
+`src/wasel_core/memory/coordination.py` (schema 7), `src/wasel_core/coordination/messages.py`
+(`CaseMessenger`), `src/wasel_runtime/simulator/coordination.py`, `docs/coordination.md` and
+`tests/integration/test_coordination_records.py`. No agent loop, tools or Stage 4 settings file
+yet. The `exception_mediator_graph.py` sketch below stays superseded.
+
 ## Stage 4 decisions file — 2026-11-02
 
 `latest/stage4_coordination_discussion.md` holds the Stage 4 decisions and build brief. It
