@@ -1,5 +1,28 @@
 # Team handoff
 
+## Stage 4 critical assessment — planning only, 2026-11-02
+
+The requested application baseline `77b63d6` (schema 8) was inspected without changing product code.
+After the initial assessment commit, a successful remote fetch showed application
+`5fe909e` (schema 9) and workspace `331f314`. Their follow-through changes were
+read and incorporated into the assessment; the application checkout remains at
+`77b63d6` because auto-review rejected a fast-forward as an application change.
+Workspace intention was committed as `cd5a002`; assessment:
+`stage4_critical_assessment.md`; experimental design:
+`experiments/stage4-evaluation/PLAN.md`. The highest-risk code path is M17 reply
+attribution: multi-order messages are not split, a stored excerpt is not projected
+to case reads, and M9 permits multiple cases for one order. M33 already authorizes
+2-hour and 24-hour silence follow-up; no "violation" state was approved. Ranked
+recommendation: exact-span case boundary, deterministic delay replay, extend the
+new durable commitment record to execution/supersession, interactive evaluation;
+defer full research frameworks/planning.
+Owner decisions remain for same-order multi-case routing, contradictory single-case
+references, shared/implicit spans, action-specific execution proof, and escalation
+after acknowledgement without ERP execution. Previous 1,827 tests/36 live runs and
+the newer 1,842 tests/51 live runs plus affected reruns are historical evidence.
+A focused rerun could not complete in this sandbox (temp/cache denial, then stall);
+no new test pass is claimed. Existing untracked brief and playground lockfile were preserved.
+
 ## Stage 4 increment 2 revision, holders and follow-through — verified, 2026-11-02
 
 Application `5fe909e` on `main`, owner decisions M30–M34 and result in

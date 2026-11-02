@@ -6,6 +6,38 @@ Owner asked to fix warehouse staff showing as `driver` in the record and proposa
 coordination role so it describes anyone who held the parcel, with old saved records still loading.
 Tests and a small live check, because the prompt changes. Invented data only; private files not
 opened. Increment 3 does not start. Base application `5fe909e`, workspace `331f314`.
+## Stage 4 critical empirical assessment — intention, 2026-11-02
+
+Owner requests a planning-only assessment of Increment 3 case attribution and isolation,
+Increment 4 deterministic delay triggers, multi-holder follow-through, question triage,
+and a falsifiable three-arm interactive evaluation. Inspect current application code,
+tests, decisions, and prior live probe evidence; compare simple deterministic changes
+with research-inspired alternatives; record a ranked recommendation, unresolved owner
+decisions, and a minimal experiment design under `experiments/`. No application code,
+migration, production behavior, private company data, or live provider call is in scope.
+Base application `77b63d6e1b1a0df6b7ce619fcd7701e447043206`; workspace
+`bc3f1e8c559784f0823921ee161acda707babdc9`. Remote fetch failed in this
+environment, so local history is the available baseline until synchronization succeeds.
+
+### Result — 2026-11-02
+
+Read the requested files, decision ledger, living documents, product guide, current
+coordination code/tests and prior 36-run probe record. Wrote the evidence-based assessment
+in `latest/stage4_critical_assessment.md` and a three-arm falsifiable plan in
+`experiments/stage4-evaluation/PLAN.md`. Found that excerpt links do not project spans
+on case reads; order-only routing cannot select among several cases for one order;
+follow-through obligations and delay triggers were absent at the requested `77b63d6`
+baseline. A later read-only remote fetch showed `5fe909e`, which adds holder reach and
+durable acknowledgement/refusal/no-answer records; ERP execution and supersession
+remain separate gaps. Reconciled M33's approved
+2-hour/24-hour silence policy with the unapproved concept of a 24-hour violation.
+No application file, migration, production behavior, live provider or private company
+data changed. Two focused test attempts could not complete in this sandbox because
+the default temp/cache paths were denied and the workspace-temp rerun stalled; no
+new test pass is claimed. Fetch succeeded later with elevated network access; the
+application checkout was not fast-forwarded because automatic review rejected that
+change under the user's assessment-only restriction. The workspace remote update was
+integrated without discarding the existing untracked files.
 
 ## Stage 4 increment 2 revision, holders and follow-through — intention, 2026-11-02
 
