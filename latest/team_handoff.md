@@ -1,5 +1,14 @@
 # Team handoff
 
+## Stage 4 holder label fix — verified, 2026-11-02
+
+Application `4439ff5` on `main`. Role `driver` is now `parcel_holder`, labelled "person who held the
+parcel"; the old value still loads. The agent is asked once before sleeping if nobody was asked to act
+on an approved decision. Checks: 1,845 tests, Ruff, README examples, 85 playground tests, 54 offline
+checks; live 17 × 1 and 5 × 2, 0 critical, $0.0649. Dashboard 37/69. Moustafa's assessment
+`stage4_critical_assessment.md` was merged and still lists five open owner decisions; its
+"driver" notes predate this. haf330 holds Stage 4; increment 3 waits for the owner's go-ahead.
+
 ## Stage 4 critical assessment — planning only, 2026-11-02
 
 The requested application baseline `77b63d6` (schema 8) was inspected without changing product code.

@@ -1,5 +1,12 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 holder label fix — 2026-11-02
+
+Application `4439ff5`. The coordination role `driver` is now `parcel_holder`; proposals and notices
+show "person who held the parcel" with their reference. Old saved records still load. The agent is also
+asked once before sleeping if nobody was asked to act on an approved decision. Checks: 1,845 tests; live
+17 scenarios × 1 and 5 × 2, 0 critical, $0.0649 reported.
+
 ## Stage 4 increment 2 revision, holders and follow-through — 2026-11-02
 
 Application `5fe909e`, owner decisions M30–M34. The holder can be anyone in the flow, a branch or

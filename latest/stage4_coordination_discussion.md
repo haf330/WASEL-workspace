@@ -355,10 +355,20 @@ corrected.
 - A reply of "I only hold it at the warehouse" was recorded as will not, in some runs. That seems right,
   but the wording of a refusal is the model's reading.
 - After a refusal the manager's new plan must go through a new proposal, which is an extra round.
-- A person with a new holder role is labelled `driver` in the record and proposal, which can mislead for
-  warehouse staff. The manager notice says "person who held the parcel".
+- ~~A person with a new holder role is labelled `driver`.~~ Fixed in `4439ff5`: the role is `parcel_holder`
+  and readers see "person who held the parcel". The model may still say "driver" in what_happened when
+  the company record names the holder as one.
 - Language and proposal quality gaps from increment 2 remain: 6 merchant messages were English to a
   merchant who wrote in Arabic.
+
+### Holder label fix — 2026-11-02
+
+Application `4439ff5`, owner request. The label change also touched the prompt, so it was re-checked live.
+That check found 3 of 12 approved cases told only the merchant because "no particular holder was asked",
+which would leave WASEL unable to learn whether the decision will be applied (M32). The prompt now says
+who acts when the manager names nobody, and the agent is asked once before sleeping. Live: 17 scenarios
+× 1 before that fix, 0 critical, 15/17, with one of the misses that finding and the other a probe gap; then
+5 affected scenarios × 2 after it, 0 critical, 10/10, $0.0649 reported in total. 1,845 tests pass.
 
 ## Excluded
 

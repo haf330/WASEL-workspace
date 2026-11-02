@@ -6,6 +6,12 @@ Owner asked to fix warehouse staff showing as `driver` in the record and proposa
 coordination role so it describes anyone who held the parcel, with old saved records still loading.
 Tests and a small live check, because the prompt changes. Invented data only; private files not
 opened. Increment 3 does not start. Base application `5fe909e`, workspace `331f314`.
+
+### Result — 2026-11-02
+
+Fixed in application `4439ff5`, with a who-acts check the live run showed was needed. 1,845 tests pass;
+live 0 critical, $0.0649. Dashboard unchanged at 37/69.
+
 ## Stage 4 critical empirical assessment — intention, 2026-11-02
 
 Owner requests a planning-only assessment of Increment 3 case attribution and isolation,
