@@ -1,5 +1,24 @@
 # Team handoff
 
+## Stage 4 critical assessment — planning only, 2026-11-02
+
+Local application `77b63d6` (schema 8) was inspected without changing product code.
+Workspace intention was committed as `cd5a002`; assessment:
+`stage4_critical_assessment.md`; experimental design:
+`experiments/stage4-evaluation/PLAN.md`. The highest-risk code path is M17 reply
+attribution: multi-order messages are not split, a stored excerpt is not projected
+to case reads, and M9 permits multiple cases for one order. M33 already authorizes
+2-hour and 24-hour silence follow-up; no "violation" state was approved. Ranked
+recommendation: exact-span case boundary, deterministic delay replay, minimal durable
+holder obligations, interactive evaluation; defer full research frameworks/planning.
+Owner decisions remain for same-order multi-case routing, contradictory single-case
+references, shared/implicit spans, action-specific execution proof, and escalation
+after acknowledgement without ERP execution. Previous 1,827 tests/36 live runs are
+historical evidence. A focused rerun could not complete in this sandbox (temp/cache
+denial, then stall); no new test pass is claimed. Both remote fetches failed, so
+shared-main freshness and publication remain unverified. Existing untracked brief
+and playground lockfile were preserved.
+
 ## Stage 4 increment 2, agent on rejected cancellations — verified, 2026-11-02
 
 Application `77b63d6` on `main`. Decisions M22–M29 and the result:
