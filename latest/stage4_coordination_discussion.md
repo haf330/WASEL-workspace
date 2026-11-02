@@ -123,6 +123,10 @@ history. This is why M9 exists.
 | M32 | After relaying a decision, WASEL must know whether those asked to act will apply it. Only people asked to act must confirm; someone only informed gets no follow-up. The agent marks which, and code cannot check that judgment. | Owner, 2026-11-02 |
 | M33 | Someone saying they will not or cannot apply it goes to the manager at once, with their exact words, and the case is flagged. Silence gets one reminder at 2 hours; at 24 hours the manager is told and the case is flagged and stays open. Silence is never agreement, and WASEL never finds a replacement person itself. | Owner, 2026-11-02 |
 | M34 | "Yes, I'll do it" is saved as that person's attributed claim. It does not close the case; M11 still decides closure. | Owner, 2026-11-02 |
+| M35 | When one order has two open cases, naming only the order does not choose a case. Hold the assignment and ask which issue unless the exact reply clearly identifies one. Keep the original reply saved on the person's thread; other work on that order continues. | Owner clarification, 2026-11-02 |
+| M36 | Narrow revision to M17's one-case shortcut: if the sole open case is order A but the reply explicitly names another order, save it unassigned and ask. Do not attach it to A. | Owner, 2026-11-02 |
+| M37 | A shared phrase may be attributed to two cases only when the message explicitly names both orders and the same exact words apply to both. Unclear references remain held. | Owner, 2026-11-02 |
+| M38 | A later clarification naming one eligible case can resolve a saved ambiguous reply. Keep the original words and the clarification as separate routing evidence. If the clarification still leaves several cases, keep the original unassigned and ask which issue. | Owner, 2026-11-02 |
 
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;

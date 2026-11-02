@@ -13,6 +13,9 @@ touches the coordination role and prompt; do not overlap its product edits until
 lands or ownership is coordinated. Inspect code and prepare independent cases now.
 Base application `5fe909ef30f26d29c06d50c74b859d5162af672f` and workspace
 `3997ee8` on synchronized local `main` (2026-11-02).
+Update: holder-label fix `4439ff5` has landed, and the owner settled routing
+choices M35–M38. The saved-reply storage boundary has focused checks; routing,
+live probe and final documentation remain in progress.
 
 ## Stage 4 holder label fix — intention, 2026-11-02
 

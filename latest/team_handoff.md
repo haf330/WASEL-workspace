@@ -25,6 +25,12 @@ sections until that fix is published or ownership is coordinated. Three material
 routing choices have been sent to the owner; product routing behavior waits for
 their answers. An ambiguous reply remains saved on its thread without assignment,
 and other order work continues (owner clarification, 2026-11-02).
+The holder-label fix is now published as application `4439ff5`; this task has
+fast-forwarded to it without touching that fix. Owner routing decisions M35–M38
+are recorded in `stage4_coordination_discussion.md`: same-order cases need an
+issue-specific span, an explicit sole-case order mismatch is held, explicit
+shared spans may serve two orders, and a later clarification can resolve a
+saved reply. Routing implementation may proceed on this baseline.
 
 ## Stage 4 critical assessment — planning only, 2026-11-02
 
