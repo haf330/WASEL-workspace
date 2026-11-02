@@ -124,7 +124,7 @@ history. This is why M9 exists.
 | M33 | Someone saying they will not or cannot apply it goes to the manager at once, with their exact words, and the case is flagged. Silence gets one reminder at 2 hours; at 24 hours the manager is told and the case is flagged and stays open. Silence is never agreement, and WASEL never finds a replacement person itself. | Owner, 2026-11-02 |
 | M34 | "Yes, I'll do it" is saved as that person's attributed claim. It does not close the case; M11 still decides closure. | Owner, 2026-11-02 |
 | M35 | When one order has two open cases, naming only the order does not choose a case. Hold the assignment and ask which issue unless the exact reply clearly identifies one. Keep the original reply saved on the person's thread; other work on that order continues. | Owner clarification, 2026-11-02 |
-| M36 | Narrow revision to M17's one-case shortcut: if the sole open case is order A but the reply explicitly names another order, save it unassigned and ask. Do not attach it to A. | Owner, 2026-11-02 |
+| M36 | Operational clarification of M17's one-case shortcut: no routing model call is needed when the reply is eligible for the sole open case. If that case is order A but the reply explicitly names another order, save it unassigned and ask. Do not attach it to A. M17 did not address contradictory order evidence; this applies its ask-never-guess rule. | Owner, 2026-11-02; wording clarified 2026-11-03 |
 | M37 | A shared phrase may be attributed to two cases only when the message explicitly names both orders and the same exact words apply to both. Unclear references remain held. | Owner, 2026-11-02 |
 | M38 | A later clarification naming one eligible case can resolve a saved ambiguous reply. Keep the original words and the clarification as separate routing evidence. If the clarification still leaves several cases, keep the original unassigned and ask which issue. | Owner, 2026-11-02 |
 
@@ -373,6 +373,50 @@ which would leave WASEL unable to learn whether the decision will be applied (M3
 who acts when the manager names nobody, and the agent is asked once before sleeping. Live: 17 scenarios
 × 1 before that fix, 0 critical, 15/17, with one of the misses that finding and the other a probe gap; then
 5 affected scenarios × 2 after it, 0 critical, 10/10, $0.0649 reported in total. 1,845 tests pass.
+
+### Increment 3: multi-case reply attribution — local candidate, 2026-11-03
+
+Owner clarifications M35–M38 settle case-level ambiguity without revising M17's stated rule.
+The current application checkout has schema 10 and adds durable held replies, one bounded
+structured router call for several open cases, exact-excerpt links, case-scoped message views
+and claim checks. With one open case, an explicit other-order reference is held without a
+routing call. A later explicit clarification can resolve a saved ambiguous reply; the original
+words remain separate from the clarification. No delay trigger or company integration changed.
+
+**Offline evidence:** 136 affected and 1,860 full application tests pass, plus Ruff and 11
+README examples. A temporary Windows encoding failure in an unrelated package test was
+resolved by running the suite in UTF-8 mode.
+
+**Live evidence:** eight invented reply patterns × 3 calls with the final prompt and
+`openai/gpt-6-luna`: 17/24 pass^1, 4/8 pass^3. Seven clear replies were held and would ask an
+unnecessary question. There was no observed wrong case assignment in these router calls.
+The router cannot execute company actions; full agent output privacy was not measured here.
+Model-reported cost was $0.0020; the ledger conservatively
+reserved $0.0408. A longer instruction variant also scored 17/24 pass^1 and cost $0.0023,
+so it was reverted. All seven misses were valid `unclear: true` model answers with no
+spans; none was a Python validation rejection. The longer variant produced one raw
+wrong-case answer for a saved reply, which the Python gate held safely. This is
+evidence of model variability, not proof that the prompt is optimal. The first
+attempt had `provider_access_denied` because an inherited
+environment key differed from the project's ignored key; that outage is excluded from
+quality scores. Reports are ignored under `scratch/coordination-agent/`.
+
+**Owner-approved inexpensive comparison, before any model change:** On the same 24
+invented trials, `openai/gpt-5.6-luna` through Azure passed 20/24 pass^1 and 6/8 pass^3,
+with four unnecessary holds and zero final wrong assignments. All four misses were
+model `unclear` answers. It held the Arabic two-order reply on all three runs, whereas
+the current model held it twice. Mean router latency was 3.07 seconds versus 2.57;
+model-reported cost was $0.0045252 versus $0.0020009, about 2.3 times the cost.
+The alternate used the same prompt and Python gate, with an experiment-only model
+override. [OpenRouter's current model page](https://openrouter.ai/openai/gpt-5.6-luna)
+listed Azure at $0.20/M input and $1.20/M output tokens and JSON-schema output
+support on 2026-11-03.
+
+**Disposition:** local candidate, not yet a verified shared increment. The small
+gain does not justify a production model change, especially with worse Arabic
+results, latency and cost. Keep the current model and Increment 3 pending owner
+quality disposition. These invented cases cannot prove real-world accuracy,
+privacy or language coverage.
 
 ## Excluded
 

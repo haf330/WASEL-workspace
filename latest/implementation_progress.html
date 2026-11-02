@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Implementation Progress Source</title>
 <style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
 
@@ -16,7 +16,7 @@
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
-&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
 &lt;title&gt;Implementation Progress Source&lt;/title&gt;
 &lt;style&gt;:root {
   color-scheme: light dark;
@@ -585,7 +585,6 @@ small,
 
 .btn,
 .nav-link {
-  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
   appearance: button;
   display: inline-flex;
   inline-size: fit-content;
@@ -606,7 +605,7 @@ small,
   -webkit-font-smoothing: inherit;
   font-family: var(--font-sans);
   height: fit-content;
-  min-height: var(--btn-size);
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
   padding-inline: var(--control-spacing, 12px);
   border-color: transparent;
   border-radius: var(--radius-full);
@@ -622,15 +621,6 @@ small,
   border-color: var(--border);
   color: var(--secondary-foreground);
   background: var(--secondary);
-}
-
-/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
-.btn-sm {
-  --btn-size: 24px;
-  padding-inline: 8px;
-  font-size: calc(var(--font-size-base) * 12 / 16);
-  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
-  line-height: 16px;
 }
 
 .btn:is(.btn-block, .viz-tile) {
@@ -1065,13 +1055,9 @@ textarea.form-control {
   line-height: 18px;
 }
 
-.form-select :is(option, optgroup) {
+.form-select option {
   color: var(--popover-foreground);
   background-color: var(--popover);
-}
-
-.form-select :is(option, optgroup):disabled {
-  color: var(--muted-foreground);
 }
 
 .form-select:not(:disabled):hover {
@@ -1366,17 +1352,6 @@ textarea.form-control {
     );
   }
 
-  .btn-sm {
-    font-size: if(
-      style(--corner-shape: round): round(
-          nearest,
-          calc(var(--font-size-base) * 12 / 16),
-          1px
-        );
-        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
-    );
-  }
-
   .btn,
   .nav-link,
   .form-select {
@@ -1411,7 +1386,6 @@ textarea.form-control {
   .viz-carousel-picker &gt; summary,
   .form-control,
   .form-select {
-    --btn-size: 44px;
     min-width: 44px;
     min-height: 44px;
   }
@@ -1867,10 +1841,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/style&gt;
   &lt;div class=&quot;map-header&quot;&gt;
     &lt;h2&gt;WASEL implementation map&lt;/h2&gt;
-    &lt;span class=&quot;text-small text-muted&quot;&gt;2 Nov 2026 · maintained progress snapshot&lt;/span&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;3 Nov 2026 · maintained progress snapshot&lt;/span&gt;
   &lt;/div&gt;
   &lt;p class=&quot;map-browser-link text-small&quot;&gt;For the full browser view, &lt;a href=&quot;./implementation_progress.html&quot;&gt;open the progress overview&lt;/a&gt;.&lt;/p&gt;
-  &lt;p class=&quot;text-small&quot;&gt;2 Nov: Stage 4 increment 2 added the coordination agent for rejected cancellations, live-checked on invented scenarios: 0 critical failures in 51 runs; it also tracks whether people will apply a decision. Increment 1 added simulated order history and durable records. Delay triggers are not built yet.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;3 Nov: Stage 4 increment 3 has local case-scoped reply attribution and durable ambiguity holds. All 1,860 application tests pass. The current model routed 17/24 invented replies as expected; one inexpensive alternate routed 20/24 but missed every Arabic split reply and cost more. Acceptance is pending. Increment 2 handles rejected cancellations and follow-through; delay triggers are not built yet.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;1 Nov: a tool-loop resolver replaced and removed the previous geographic resolver: 138/150 correct on the 50-address answer key, held-out 81/90 with 4 wrong routes, so Stage 1 acceptance is deferred; the geographic spending cap was removed; Stage 3 S3-1 adds simulated pickup reads, branch routing, saved pickup requests and one recorded notice; S3-2 adds the model-read merchant confirmation conversation (live-checked: 0 critical sends, 46/48 actions). 31 Oct company-first retrieval is superseded. 30 Oct: explicit synthetic intake now confirms before WASEL saving, background geography and combined company handoff. Two verified local items are tracked separately from incomplete real integrations and broad model acceptance. Unresolved results retain partial fields; Talabetak owns review. Legacy shared checking remains available for other compositions.&lt;/p&gt;
   &lt;div class=&quot;map-legend text-small&quot;&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch done&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Implemented&lt;/span&gt;
@@ -1969,9 +1943,10 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;pickup-playground&#x27;, label:&#x27;Try pickup in the playground&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;S3-3: a Request pickup button in the intake playground stands in for the company menu and runs the S3-2 pickup conversation against the playground\&#x27;s simulated company, with test controls (website order, mark collected) and an inspector for the request, notes, branch notice and per-turn cost.&#x27;, evidence:&#x27;Workspace only (application code unchanged; doc line 0c5c3c8). 7 new scripted host tests; 85 playground tests and 54 offline checks pass. Live smoke run in the browser: intake order created, pickup requested, two merchant notes, confirmed; exactly one notice to the invented branch manager, about $0.0004 reported. Simulated company and recording messaging only; the real menu/router and repeat-request policy remain open.&#x27;},
       {id:&#x27;coordination-records&#x27;, label:&#x27;Simulated coordination reads + durable records&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 1: order step history and CRM cancellation rejections through a company port, implemented only by the simulator with invented statuses; virtual holders; per-branch late and no-action limits, default 72 hours; SQLite schema 7 with cases, one thread per person, attributed claims, messages and deadlines; messages claimed before sending and never repeated. No agent, model call or trigger.&#x27;, evidence:&#x27;Application 4978c0e: 58 new tests and 1,782 total pass, covering restart, repeated keys, concurrent callers, an interrupted send and a killed process, merchant and thread scoping, and invalid data; Ruff and README examples pass. Simulated company and recording messaging only (T009 open).&#x27;},
       {id:&#x27;coordination-agent&#x27;, label:&#x27;Coordination agent on rejected cancellations (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 2: a model-driven tool loop behind one interface, woken by a rejection, a reply or a deadline, re-reading the order each time. The model names roles, never addresses. Code requires exact attributed quotes, a cited claim to propose, the manager\&#x27;s own words to decide, and a newer company step or the manager\&#x27;s words to close. Reaches anyone named as a holder and tracks whether those asked to act will apply a decision (refusal or silence goes to the manager). Fixed-section English proposal, fixed reminders, manager silence flags the case, and outages and crashes resume without repeating a message.&#x27;, evidence:&#x27;Application 4439ff5: 1,845 total tests pass; Ruff and README examples pass. Live (openai/gpt-6-luna) on 17 invented scenarios modelled on patterns C and D x 3 runs: 0 critical failures, 49/51 expected outcomes then 9/9 on the affected scenarios after a fix, $0.1608 reported, on scenarios written by the builder and not an accuracy measure. Reply language is a preference and can be English. Simulated company and recording messaging only (T009 open).&#x27;},
+      {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 local candidate: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Schema 10 and bounded router in the current checkout. Affected 136 and full 1,860 application tests, Ruff and 11 README examples pass. Current Luna: 17/24 pass^1, 4/8 pass^3, seven unnecessary holds, zero final wrong assignments, $0.0020009 reported. One inexpensive GPT-5.6 Luna comparison: 20/24, 6/8 pass^3, four unnecessary holds, zero final wrong assignments, $0.0045252 reported; all three Arabic split replies held. No production model change. Not published as a verified increment; owner quality decision pending.&#x27;},
       {id:&#x27;exception-entry&#x27;, label:&#x27;Rejected cancellation / delay event&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;Open a case on a rejected cancellation, any Delay, or a per-branch late or no-action limit (default 72 hours, owner M6-M8). The 72-hour rule is not a confirmed company policy.&#x27;, evidence:&#x27;Simulated rejected cancellations open cases (separate green item). Delay and limit triggers and their clocks are unimplemented. Real event schemas, statuses and clock rules unverified (T009).&#x27;},
       {&quot;id&quot;: &quot;exception-case&quot;, &quot;label&quot;: &quot;Load case + current parcel holder&quot;, &quot;kind&quot;: &quot;Future workflow&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;Retrieve the case, relevant conversations, step history and current holder, then re-read before each action. A holder can be virtual and is not proof of physical location.&quot;, &quot;evidence&quot;: &quot;The agent re-reads simulated step history and saved cases on each wake (separate green item). No real company read exists (T009).&quot;},
-      {id:&#x27;interviews&#x27;, label:&#x27;Gather merchant + holder facts&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;The evidence decides who to contact next (merchant, driver, Branch Manager) on one thread per person; replies are saved as attributed claims (owner M2, M14-M17).&#x27;, evidence:&#x27;Works against simulated company and recording messaging (separate green item). Real messaging integration unimplemented (T009).&#x27;},
+      {id:&#x27;interviews&#x27;, label:&#x27;Gather merchant + holder facts&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;The evidence decides who to contact next (merchant, person who held the parcel, Branch Manager) on one thread per person; replies are saved as attributed claims (owner M2, M14-M17).&#x27;, evidence:&#x27;Works against simulated company and recording messaging (separate green item). Case-level reply routing is a separate pending item. Real messaging integration unimplemented (T009).&#x27;},
       {id:&#x27;decision-report&#x27;, label:&#x27;Recommend action to branch manager&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;Send the Branch Manager a proposed solution and how it was reached; the manager decides and applies it. Self-resolved cases close with a trace and no proposal (owner M1, M9-M11).&#x27;, evidence:&#x27;Proposal, decision and closure work with recording messaging (separate green item). Self-closing delay cases and a real delivery mechanism unimplemented.&#x27;},
       {&quot;id&quot;: &quot;batch-input-contract&quot;, &quot;label&quot;: &quot;Complete single / batch inputs&quot;, &quot;kind&quot;: &quot;Data + interface&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Transient complete drafts: 1–10, unique draft IDs, one actor/merchant/channel/entry mode, preserve order. No parsing or persisted batch.&quot;, &quot;evidence&quot;: &quot;domain/intake.py; batch boundary and cross-scope tests.&quot;},
       {&quot;id&quot;: &quot;logistics-contract&quot;, &quot;label&quot;: &quot;Status + parcel custody contracts&quot;, &quot;kind&quot;: &quot;Data + interface&quot;, &quot;done&quot;: true, &quot;detail&quot;: &quot;Independent scoped reads retain original status, unknown interpretation, attributed custody and optional company parcel references. No read execution.&quot;, &quot;evidence&quot;: &quot;domain/logistics.py + ports/logistics.py; result, scope and timestamp checks.&quot;},
@@ -1989,7 +1964,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         [&#x27;wa-entry&#x27;,&#x27;wa-context&#x27;],[&#x27;web-entry&#x27;,&#x27;web-context&#x27;],[&#x27;wa-context&#x27;,&#x27;account&#x27;],[&#x27;web-context&#x27;,&#x27;account&#x27;],[&#x27;account&#x27;,&#x27;wa-intake&#x27;],[&#x27;account&#x27;,&#x27;web-input&#x27;],[&#x27;wa-intake&#x27;,&#x27;order&#x27;],[&#x27;web-input&#x27;,&#x27;order&#x27;],[&#x27;order&#x27;,&#x27;collection-checks&#x27;],[&#x27;web-input&#x27;,&#x27;shared-checking&#x27;],[&#x27;collection-checks&#x27;,&#x27;checks&#x27;],[&#x27;validation-contract&#x27;,&#x27;shared-checking&#x27;],[&#x27;shared-checking&#x27;,&#x27;checks&#x27;],[&#x27;checks&#x27;,&#x27;company-checks&#x27;],[&#x27;confirmed-background&#x27;,&#x27;geo-operation-contract&#x27;],[&#x27;geo-operation-contract&#x27;,&#x27;geo-engine&#x27;],[&#x27;geo-engine&#x27;,&#x27;geo-result&#x27;],[&#x27;company-checks&#x27;,&#x27;wa-summary&#x27;],[&#x27;company-checks&#x27;,&#x27;web-confirm&#x27;],[&#x27;geo-result&#x27;,&#x27;creation-contract&#x27;],[&#x27;geo-result&#x27;,&#x27;web-confirm&#x27;],[&#x27;wa-summary&#x27;,&#x27;review-confirmation&#x27;],[&#x27;review-confirmation&#x27;,&#x27;confirmed-background&#x27;],[&#x27;creation-contract&#x27;,&#x27;initial-submission&#x27;],[&#x27;initial-submission&#x27;,&#x27;wa-submit&#x27;],[&#x27;web-confirm&#x27;,&#x27;web-create&#x27;],[&#x27;wa-submit&#x27;,&#x27;outcome&#x27;],[&#x27;web-create&#x27;,&#x27;outcome&#x27;],[&#x27;lookup-contract&#x27;,&#x27;bounded-reconciliation&#x27;],[&#x27;bounded-reconciliation&#x27;,&#x27;outcome&#x27;],[&#x27;outcome&#x27;,&#x27;case&#x27;],[&#x27;case&#x27;,&#x27;case-storage-contract&#x27;],[&#x27;case-storage-contract&#x27;,&#x27;persist&#x27;],[&#x27;persist&#x27;,&#x27;merchant-outcome&#x27;],[&#x27;merchant-outcome&#x27;,&#x27;report&#x27;]
       ], loops:[[&#x27;wa-summary&#x27;,&#x27;checks&#x27;]]},
       {id:&#x27;support&#x27;, rows:[[&#x27;batch-input-contract&#x27;,&#x27;exception-contract&#x27;],[&#x27;logistics-contract&#x27;,&#x27;messaging-contract&#x27;],[&#x27;memory-contract&#x27;],[&#x27;operation-memory-store&#x27;,&#x27;audit-store&#x27;],[&#x27;submission-journal-store&#x27;],[&#x27;package&#x27;,&#x27;interfaces&#x27;],[&#x27;configuration&#x27;,&#x27;company-client&#x27;],[&#x27;geo-evidence-contract&#x27;],[&#x27;geo-data&#x27;,&#x27;geo-providers&#x27;],[&#x27;transient-intake&#x27;],[&#x27;router&#x27;,&#x27;conversation-store&#x27;],[&#x27;audit&#x27;,&#x27;batch&#x27;],[&#x27;amend&#x27;,&#x27;review&#x27;],[&#x27;receipt&#x27;,&#x27;simulator&#x27;],[&#x27;stage0-ci&#x27;],[&#x27;live-tests&#x27;,&#x27;deployment&#x27;]], edges:[], loops:[]},
-      {id:&#x27;later&#x27;, rows:[[&#x27;pickup-entry&#x27;,&#x27;exception-entry&#x27;],[&#x27;pickup-orders&#x27;,&#x27;exception-case&#x27;],[&#x27;pickup-dispatch&#x27;,&#x27;interviews&#x27;],[&#x27;pickup-local&#x27;,&#x27;decision-report&#x27;],[&#x27;pickup-conversation&#x27;,&#x27;coordination-records&#x27;],[&#x27;pickup-playground&#x27;,&#x27;coordination-agent&#x27;]], edges:[[&#x27;pickup-entry&#x27;,&#x27;pickup-orders&#x27;],[&#x27;pickup-orders&#x27;,&#x27;pickup-dispatch&#x27;],[&#x27;exception-entry&#x27;,&#x27;exception-case&#x27;],[&#x27;exception-case&#x27;,&#x27;interviews&#x27;],[&#x27;interviews&#x27;,&#x27;decision-report&#x27;]], loops:[]}
+      {id:&#x27;later&#x27;, rows:[[&#x27;pickup-entry&#x27;,&#x27;exception-entry&#x27;],[&#x27;pickup-orders&#x27;,&#x27;exception-case&#x27;],[&#x27;pickup-dispatch&#x27;,&#x27;interviews&#x27;],[&#x27;pickup-local&#x27;,&#x27;decision-report&#x27;],[&#x27;pickup-conversation&#x27;,&#x27;coordination-records&#x27;],[&#x27;pickup-playground&#x27;,&#x27;coordination-agent&#x27;],[&#x27;coordination-reply-attribution&#x27;]], edges:[[&#x27;pickup-entry&#x27;,&#x27;pickup-orders&#x27;],[&#x27;pickup-orders&#x27;,&#x27;pickup-dispatch&#x27;],[&#x27;exception-entry&#x27;,&#x27;exception-case&#x27;],[&#x27;exception-case&#x27;,&#x27;interviews&#x27;],[&#x27;interviews&#x27;,&#x27;decision-report&#x27;],[&#x27;coordination-agent&#x27;,&#x27;coordination-reply-attribution&#x27;]], loops:[]}
     ];
     const tracked = items.filter(item =&gt; item.tracked !== false);
     const complete = tracked.filter(item =&gt; item.done).length;

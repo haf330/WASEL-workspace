@@ -1,5 +1,29 @@
 # Team handoff
 
+## Stage 4 Increment 3 — local candidate, model comparison complete, 2026-11-03
+
+Moustafa's session owns this active reservation on both `main` checkouts. Local application
+changes add schema 10 reply holds, exact multi-case excerpts, bounded M17 routing, clarification,
+case-scoped reads, claim integrity, and shared-span redaction. M36 is recorded as an operational
+clarification of M17, not a revision: explicit other-order evidence defeats the one-case shortcut.
+The affected coordination suite passes 136 tests, the full suite 1,860, plus Ruff and 11
+README examples. The final lean routing prompt scored 17/24 pass^1 and 4/8 pass^3 on
+eight invented patterns × 3 real model calls; seven
+clear replies were held, with no observed wrong assignment. $0.0020 model-reported cost,
+$0.0408 conservatively reserved. A longer prompt left pass^1 at 17/24 and cost more, so it
+was reverted. All seven baseline misses were model `unclear` answers, not Python gate
+rejections. The owner authorized one inexpensive model comparison before any production
+model change. GPT-5.6 Luna on the same Azure route scored 20/24 pass^1 and 6/8 pass^3:
+four unnecessary holds, zero final wrong assignments, $0.0045252 reported cost, and
+3.07 seconds mean latency versus 2.57 seconds for GPT-6 Luna. It held the Arabic
+two-order reply in all three runs; the baseline held that reply twice. No production
+model change is justified by this small sample. Initial provider denials were caused by
+an inherited environment key differing from the ignored project key and are excluded
+from quality scoring. Increment 3 remains pending owner quality disposition. The
+application candidate is not yet committed or published; this workspace record covers
+the pending candidate and comparison, not a completed increment. Preserve the unrelated untracked playground
+lockfile and Stage 4 brief.
+
 ## Stage 4 holder label fix — verified, 2026-11-02
 
 Application `4439ff5` on `main`. Role `driver` is now `parcel_holder`, labelled "person who held the

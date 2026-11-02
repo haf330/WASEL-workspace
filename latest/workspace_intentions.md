@@ -16,6 +16,18 @@ Base application `5fe909ef30f26d29c06d50c74b859d5162af672f` and workspace
 Update: holder-label fix `4439ff5` has landed, and the owner settled routing
 choices M35–M38. The saved-reply storage boundary has focused checks; routing,
 live probe and final documentation remain in progress.
+Update 2026-11-03: routing and documentation are in the local checkouts. The final
+lean prompt scored 17/24 pass^1 and 4/8 pass^3 on invented live replies, with seven
+unnecessary holds and no observed wrong assignment. A longer prompt cost more without
+improving pass^1 and was reverted. The affected 136 and full 1,860 tests, Ruff and
+11 README examples pass. Owner quality disposition is pending. No
+completed application increment or two-repository publication is claimed.
+Update: the owner authorized one low-cost comparison before any current-model change.
+All seven baseline misses were model `unclear` answers, not code rejections. GPT-5.6
+Luna on the same 24 invented trials passed 20/24 with four unnecessary holds and
+zero final wrong assignments, but held all three Arabic split replies, cost about
+2.3 times as much and averaged 3.07 versus 2.57 seconds. No production model change;
+Increment 3 remains pending owner quality disposition.
 
 ## Stage 4 holder label fix — intention, 2026-11-02
 

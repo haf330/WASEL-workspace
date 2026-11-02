@@ -1,5 +1,28 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 4 increment 3 — local implementation, quality decision pending — 2026-11-03
+
+The current application checkout adds M16–M17 case attribution to the existing simulated
+coordination agent. A reply stays on its person's thread. One eligible case needs no routing model
+call unless the reply explicitly names another order (M36). Several cases use one bounded structured
+call to propose exact words for eligible cases; code validates the case, order and excerpt before
+attaching. Ambiguity or failure leaves the reply durably unassigned and asks for clarification,
+without blocking other work. A later explicit clarification can resolve the saved reply (M35–M38).
+An identical order number across different merchants is held because the number cannot
+establish merchant scope.
+Case reads project assigned inbound excerpts, mask another order in a shared excerpt and redact
+combined outbound text; cited claims cannot use words outside the assigned excerpt. SQLite schema
+10 adds durable reply holds; run `db-upgrade`
+on older synthetic databases. The affected 136 and full 1,860 tests pass, with Ruff and README
+examples. On eight invented reply patterns × 3 live calls, 17/24 passed and 4/8 met pass^3;
+seven clear replies were held, with no wrong case assignment observed. Model-reported cost was
+$0.0020. The router remains pending an owner quality decision; these cases do not prove privacy.
+One owner-approved low-cost comparison on the same 24 invented trials used GPT-5.6 Luna
+without changing production settings: 20/24 correct, four unnecessary holds, zero final
+wrong assignments, $0.0045252 reported. It missed all three Arabic split replies and
+was slower, so the small sample does not justify a model switch.
+Delay triggers, a background runner and real company/messaging adapters remain future work.
+
 ## Stage 4 holder label fix — 2026-11-02
 
 Application `4439ff5`. The coordination role `driver` is now `parcel_holder`; proposals and notices
