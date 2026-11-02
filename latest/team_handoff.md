@@ -5,8 +5,8 @@
 Planning only; no product code. Owner decisions M1–M21, build brief and framework comparison:
 `stage4_coordination_discussion.md`. Company questions: T009. Build starts in a separate
 session with increment 1 of the brief. haf330 holds Stage 4; coordinate before competing work.
-The company order export and timeline files stay local and untracked because they hold real
-customer data; the record keeps totals and anonymized patterns only. Moustafa: nothing in the
+The company order export and timeline files are on the owner's machine in ignored
+`scratch/stage4-company-data/` because they hold real customer data; the record keeps totals and anonymized patterns only. Moustafa: nothing in the
 brief needs those files.
 
 ## For Moustafa: 2026-11-01 changes and resync steps

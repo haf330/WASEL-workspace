@@ -36,8 +36,9 @@ scope decision, based on it being the same coordination work as cancellations (M
 ## Evidence from company data
 
 Source: two private files the company supplied, a 100-order export dated 2026-10-29 and
-four order timelines. They hold real customer data, stay local and untracked, and must
-not be copied into tests, fixtures or commits. Only totals and anonymized patterns are
+four order timelines. They hold real customer data, stay on the owner's machine in ignored
+`scratch/stage4-company-data/`, and must not be read for this build or copied into tests,
+fixtures or commits. Only totals and anonymized patterns are
 recorded here. The export covers orders created in about two hours on one evening; the
 timelines are hand-picked. Estimates below are rough.
 
@@ -193,6 +194,16 @@ cancellation and a delay each reach a sensible proposal or self-closure across a
 nobody gets a duplicate message; a mixed reply reaches the right cases; no critical failures
 in live scenario runs (a critical failure is a wrong order, leaked private information, a
 message to someone not allowed, or a claim presented as fact).
+
+**After each increment:** run the checks, including real model calls when it adds LLM
+behaviour. Update this file, the three living documents, `WASEL/README.md` where affected,
+the dashboard, handoff and intention result. Make separate application and workspace
+commits, push both, and report to the owner. Then stop and wait for the owner's go-ahead
+before the next increment.
+
+**Live model calls:** Stage 4 uses its own settings file, usage ledger and diagnostics, with
+no spending limit and every call recorded, like pickup. Invented data only. Live geography
+calls still need the owner's approval.
 
 ## Excluded
 
