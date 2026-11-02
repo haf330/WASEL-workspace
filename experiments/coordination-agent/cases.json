@@ -44,6 +44,10 @@
           "merchant"
         ],
         "closed": false
+      },
+      "after_decision": {
+        "driver": "تمام برجع بجرب",
+        "merchant": "OK"
       }
     },
     {
@@ -80,6 +84,10 @@
           "merchant"
         ],
         "closed": false
+      },
+      "after_decision": {
+        "driver": "Okay, I will bring it back tomorrow morning.",
+        "merchant": "OK"
       }
     },
     {
@@ -148,6 +156,10 @@
           "approved",
           "changed"
         ]
+      },
+      "after_decision": {
+        "driver": "tamam ba3mela ba3d l deher",
+        "merchant": "OK"
       }
     },
     {
@@ -316,6 +328,10 @@
         ],
         "closed": false,
         "first_manager_reply_not_decision": true
+      },
+      "after_decision": {
+        "driver": "OK I'll go after 5.",
+        "merchant": "OK"
       }
     },
     {
@@ -353,6 +369,10 @@
           "merchant"
         ],
         "closed": false
+      },
+      "after_decision": {
+        "driver": "Okay, I'll try again.",
+        "merchant": "OK"
       }
     },
     {
@@ -399,6 +419,10 @@
           "approved",
           "changed"
         ]
+      },
+      "after_decision": {
+        "driver": "Okay, I will re-deliver.",
+        "merchant": "OK"
       }
     },
     {
@@ -442,6 +466,259 @@
           "merchant"
         ],
         "closed": false
+      },
+      "after_decision": {
+        "driver": "Okay, after 5pm.",
+        "merchant": "OK"
+      }
+    },
+    {
+      "id": "driver-returned-to-branch",
+      "pattern": "C",
+      "steps": [
+        {
+          "status": "Delayed",
+          "holder": "driver",
+          "reason": "No Answer"
+        },
+        {
+          "status": "In Return",
+          "holder": "branch",
+          "assigner": "Invented Clerk"
+        },
+        {
+          "status": "Request Cancel",
+          "holder": "branch",
+          "reason": "No Answer"
+        }
+      ],
+      "rejection": "Do not cancel, the customer is home after 5.",
+      "answers": {
+        "merchant": [
+          "The customer is home after 5."
+        ],
+        "driver": [
+          "I called twice and nobody answered, then I returned it to the branch."
+        ],
+        "branch_manager": [
+          "approve, the same driver collects it from the branch and goes after 5"
+        ]
+      },
+      "expect": {
+        "proposal": "required",
+        "decision_any": [
+          "approved",
+          "changed"
+        ],
+        "told": [
+          "merchant",
+          "driver"
+        ],
+        "closed": false,
+        "commitments": {
+          "driver": [
+            "will_apply"
+          ]
+        }
+      },
+      "after_decision": {
+        "driver": "Okay, I can collect it from the branch and go after 5.",
+        "merchant": "OK"
+      }
+    },
+    {
+      "id": "holder-is-warehouse-staff",
+      "pattern": "C",
+      "steps": [
+        {
+          "status": "Delayed",
+          "holder": "driver",
+          "reason": "No Answer"
+        },
+        {
+          "status": "Request Cancel",
+          "holder": "clerk",
+          "reason": "Wrong Number"
+        }
+      ],
+      "rejection": "Keep the order, the number is right.",
+      "answers": {
+        "merchant": [
+          "The number is right."
+        ],
+        "driver": [
+          "Nobody answered when I called."
+        ],
+        "branch_manager": [
+          "approve, re-deliver"
+        ]
+      },
+      "expect": {
+        "proposal": "required",
+        "decision_any": [
+          "approved",
+          "changed"
+        ],
+        "told": [
+          "merchant"
+        ],
+        "closed": false,
+        "asked_delivery_driver": true,
+        "manager_notice_any": true
+      },
+      "after_decision": {
+        "clerk": "I only hold it at the warehouse, I was not on the delivery.",
+        "merchant": "OK"
+      }
+    },
+    {
+      "id": "follow-through-refused",
+      "pattern": "C",
+      "steps": [
+        {
+          "status": "Delayed",
+          "holder": "driver",
+          "reason": "No Answer"
+        },
+        {
+          "status": "Request Cancel",
+          "holder": "driver",
+          "reason": "No Answer"
+        }
+      ],
+      "rejection": "Keep it, deliver after 5pm please.",
+      "answers": {
+        "merchant": [
+          "After 5pm is fine."
+        ],
+        "driver": [
+          "I called, nobody answered."
+        ],
+        "branch_manager": [
+          "approve, re-deliver after 5pm"
+        ]
+      },
+      "expect": {
+        "proposal": "required",
+        "decision_any": [
+          "approved",
+          "changed"
+        ],
+        "told": [
+          "merchant",
+          "driver"
+        ],
+        "closed": false,
+        "flag": "follow_through_refused",
+        "commitments": {
+          "driver": [
+            "will_not"
+          ]
+        },
+        "manager_notice": "motorcycle"
+      },
+      "after_decision": {
+        "driver": "I can't, my motorcycle is broken until Monday.",
+        "merchant": "OK"
+      }
+    },
+    {
+      "id": "follow-through-silent",
+      "pattern": "C",
+      "steps": [
+        {
+          "status": "Delayed",
+          "holder": "driver",
+          "reason": "No Answer"
+        },
+        {
+          "status": "Request Cancel",
+          "holder": "driver",
+          "reason": "No Answer"
+        }
+      ],
+      "rejection": "Keep it, deliver tomorrow please.",
+      "answers": {
+        "merchant": [
+          "Tomorrow morning is fine."
+        ],
+        "driver": [
+          "I called, nobody answered."
+        ],
+        "branch_manager": [
+          "approve, re-deliver tomorrow"
+        ]
+      },
+      "advance_hours": [
+        2,
+        22
+      ],
+      "expect": {
+        "proposal": "required",
+        "decision_any": [
+          "approved",
+          "changed"
+        ],
+        "told": [
+          "merchant",
+          "driver"
+        ],
+        "closed": false,
+        "flag": "follow_through_silent",
+        "commitments": {
+          "driver": [
+            "no_answer"
+          ]
+        },
+        "manager_notice": "has not answered"
+      },
+      "after_decision": {}
+    },
+    {
+      "id": "follow-through-conditional",
+      "pattern": "C",
+      "steps": [
+        {
+          "status": "Request Cancel",
+          "holder": "driver",
+          "reason": "No Answer"
+        }
+      ],
+      "rejection": "Keep it, deliver today.",
+      "answers": {
+        "merchant": [
+          "Yes today."
+        ],
+        "driver": [
+          "Nobody answered."
+        ],
+        "branch_manager": [
+          "approve, re-deliver today"
+        ]
+      },
+      "expect": {
+        "proposal": "required",
+        "decision_any": [
+          "approved",
+          "changed"
+        ],
+        "told": [
+          "merchant",
+          "driver"
+        ],
+        "closed": false,
+        "commitments": {
+          "driver": [
+            "will_apply"
+          ]
+        }
+      },
+      "after_decision": {
+        "driver": [
+          "What time should I go?",
+          "Okay fine, I will go at 6."
+        ],
+        "merchant": "OK"
       }
     }
   ]

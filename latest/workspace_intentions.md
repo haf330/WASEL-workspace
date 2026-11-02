@@ -10,6 +10,12 @@ scenarios, including branch holders and refusals. Invented data, simulator and r
 only; private files not opened. Increment 3 does not start. Base application `77b63d6`, workspace
 `435ecb7`.
 
+### Result — 2026-11-02
+
+Built as intended in application `5fe909e`; the private files were not opened. 1,842 application tests,
+Ruff, README examples, 85 playground tests and 54 offline checks pass. Live 17 scenarios × 3: 0 critical,
+49/51, then 9/9 after a fix, $0.1608 reported. Dashboard unchanged at 37/69. Stopped before increment 3.
+
 ## Stage 4 increment 2, agent on rejected cancellations — intention, 2026-11-02
 
 Owner said to start increment 2 and to ask rather than assume; answers are M22–M29. Application:

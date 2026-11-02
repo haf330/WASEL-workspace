@@ -1,5 +1,13 @@
 # Team handoff
 
+## Stage 4 increment 2 revision, holders and follow-through — verified, 2026-11-02
+
+Application `5fe909e` on `main`, owner decisions M30–M34 and result in
+`stage4_coordination_discussion.md`. Application schema 9, run `db-upgrade`. Checks: 1,842 tests, Ruff,
+README examples, 85 playground tests, 54 offline checks. Live 17 scenarios × 3: 0 critical, $0.1608
+reported. Dashboard 37/69. Open: after a refusal, the manager's new plan needs a new proposal; language
+and proposal quality gaps as before. Increment 3 waits for the owner's go-ahead.
+
 ## Stage 4 increment 2, agent on rejected cancellations — verified, 2026-11-02
 
 Application `77b63d6` on `main`. Decisions M22–M29 and the result:

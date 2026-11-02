@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 increment 2 revision, holders and follow-through — 2026-11-02
+
+Application `5fe909e`, owner decisions M30–M34. The holder can be anyone in the flow, a branch or
+virtual. The agent sees every person who held the parcel and picks by step; code reaches only people the
+timeline names. After a decision, those asked to act must say whether they will: a yes is a claim that
+does not close the case, and a refusal or silence after a reminder goes to the manager and flags the case.
+Application schema 9. Checks: 1,842 tests; live 17 scenarios × 3, 0 critical, 49/51 expected outcomes,
+then 9/9 on the affected scenarios after a fix; $0.1608 reported. Result:
+`stage4_coordination_discussion.md`.
+
 ## Stage 4 increment 2, agent on rejected cancellations implemented — 2026-11-02
 
 Application `77b63d6`. A model-driven agent now handles rejected cancellations: it asks the merchant,

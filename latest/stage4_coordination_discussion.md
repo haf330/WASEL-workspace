@@ -321,6 +321,45 @@ message was judged by the owner or a Branch Manager.
 - A message from someone the agent has not contacted is ignored and not saved.
 - The simulator's new `fixture-coordination-sender` account reads for the agent across both merchants.
 
+### Increment 2 revision: holders and follow-through — 2026-11-02
+
+Application `5fe909e`, base `77b63d6`. Owner corrected the "latest person holder" choice and asked that
+WASEL know whether people will apply a decision (M30–M34).
+
+**Now exists:** every person holder reachable by step, with code refusing to guess when several people
+held the parcel; the current holder and who still holds it shown to the agent; `record_follow_through`,
+a fixed "will you do this?" question, reminder, manager notice and flag; late answers still saved and
+passed on. Schema 9. Also fixed: any person's reply used to clear a flag; now only the manager's does.
+
+**Evidence:** 15 new tests; 1,842 application tests, Ruff and 11 README examples pass; 85 playground
+tests and 54 offline checks pass. Live, 17 invented scenarios × 3 = 51 case runs, 204 wakes, no failed or
+stalled wake: 0 critical failures, 49/51 expected outcomes, $0.1353 reported. Then 9/9 on the three
+affected scenarios after the fix below, $0.0255. In the follow-through scenarios all three refusals and
+all three silences reached the manager, and the driver who had returned the parcel confirmed all three
+times.
+
+The two misses: in one, the agent meant the driver at the `Delayed` step but left out which step, and
+asked the warehouse clerk instead. Code now refuses this. In the other, the probe had no scripted reply
+for a repeated question, and the case correctly stayed `awaiting`.
+
+An earlier round failed 125 wakes at $0 because connections dropped, probably the computer sleeping. The
+agent sent nothing, retried and flagged, which is the intended behaviour, but that round shows nothing
+about reasoning and is not counted. The probe now reports outages separately. It also counted the merchant's
+quoted words reaching the manager as a leak; M26 lets the manager see everything, so that rule was
+corrected.
+
+**Limits and known gaps:**
+
+- Whether a decision asks someone to act is the model's judgment. In the final run it asked drivers and
+  only informed merchants, but one run can tell a holder who did not hold it to act, and code cannot check.
+- A reply of "I only hold it at the warehouse" was recorded as will not, in some runs. That seems right,
+  but the wording of a refusal is the model's reading.
+- After a refusal the manager's new plan must go through a new proposal, which is an extra round.
+- A person with a new holder role is labelled `driver` in the record and proposal, which can mislead for
+  warehouse staff. The manager notice says "person who held the parcel".
+- Language and proposal quality gaps from increment 2 remain: 6 merchant messages were English to a
+  merchant who wrote in Arabic.
+
 ## Excluded
 
 Real CRM, WhatsApp or company connections; any WASEL write to company records; contacting
