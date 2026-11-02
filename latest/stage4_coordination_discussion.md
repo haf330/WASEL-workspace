@@ -118,6 +118,12 @@ history. This is why M9 exists.
 | M28 | Staff change seen on re-read: the model decides whether to close with no proposal or carry on. Code allows that close only if a new company step exists since the case opened. Closing messages nobody and cancels deadlines; the reason and step stay in the trace. | Owner, 2026-11-02 |
 | M29 | The first message to a person whose language is unknown is in English then Arabic; after they reply the agent uses their language. The agent runs on `openai/gpt-6-luna` with its own settings and ledger; a poor live result is reported to the owner before any model change. | Owner, 2026-11-02 |
 
+| M30 | Whoever last held the parcel can be anyone in the flow, or a branch or virtual holder. A person who held it earlier can still be asked what happened, and the agent is told they no longer hold it. They are told a decision if it asks them to do something. | Owner, 2026-11-02 |
+| M31 | Every person holder in the order's steps can be reached, not only the latest. The model picks by step; code finds the contact, so it can reach only people the company timeline names. A branch or virtual holder goes to the manager under M25, using the delivery branch. | Owner, 2026-11-02 |
+| M32 | After relaying a decision, WASEL must know whether those asked to act will apply it. Only people asked to act must confirm; someone only informed gets no follow-up. The agent marks which, and code cannot check that judgment. | Owner, 2026-11-02 |
+| M33 | Someone saying they will not or cannot apply it goes to the manager at once, with their exact words, and the case is flagged. Silence gets one reminder at 2 hours; at 24 hours the manager is told and the case is flagged and stays open. Silence is never agreement, and WASEL never finds a replacement person itself. | Owner, 2026-11-02 |
+| M34 | "Yes, I'll do it" is saved as that person's attributed claim. It does not close the case; M11 still decides closure. | Owner, 2026-11-02 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
@@ -306,7 +312,7 @@ message was judged by the owner or a Branch Manager.
 
 **Implementation choices within the decisions, for the owner to overrule:**
 
-- The latest person holder counts as "the driver", even if the current holder is virtual.
+- ~~The latest person holder counts as "the driver".~~ Superseded by M30 and M31, owner, 2026-11-02.
 - Up to ten tool steps per wake; running out flags the case. Three failed wakes in a row flag it.
 - With two or more open cases, a message naming one order joins it, otherwise a fixed line asks which.
   This is interim until increment 3.

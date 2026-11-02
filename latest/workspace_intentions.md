@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Stage 4 increment 2 revision, holders and follow-through — intention, 2026-11-02
+
+Owner reviewed the increment 2 choices: the last holder can be anyone in the flow, a former holder
+is told a decision that asks them to act, and WASEL must know whether those asked will apply it
+(M30–M34). Application: the agent reaches any person holder by step and sees who holds the parcel
+now; tracks confirmations with a claim, reminder, manager notice and flag. Scripted tests and live
+scenarios, including branch holders and refusals. Invented data, simulator and recording messaging
+only; private files not opened. Increment 3 does not start. Base application `77b63d6`, workspace
+`435ecb7`.
+
 ## Stage 4 increment 2, agent on rejected cancellations — intention, 2026-11-02
 
 Owner said to start increment 2 and to ask rather than assume; answers are M22–M29. Application:
