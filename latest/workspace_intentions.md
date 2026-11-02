@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Stage 4 coordination decisions — intention, 2026-11-02
+
+Owner discussed Stage 4 and will build in a separate session. Planning only, no
+product code: record the owner's decisions, the company flow as reported, findings
+from the private company order export and timeline samples (totals and anonymized
+patterns only; the files stay local and untracked), T009 company questions, a build
+brief, the living documents and the dashboard wording. Base application `0c5c3c8`,
+workspace `799a947`.
+
 ## Stage 3 S3-3 pickup in the playground — intention, 2026-11-01
 
 Owner said "Yes, build S3-3" (decisions P14–P21). Workspace playground only unless an
