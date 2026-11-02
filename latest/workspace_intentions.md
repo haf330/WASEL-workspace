@@ -11,6 +11,13 @@ and D, including staff changing the order mid-case. Probe in `experiments/`, out
 Invented data, simulator and recording messaging only; private files not opened. Base application
 `4978c0e`, workspace `6fe15b0`.
 
+### Result — 2026-11-02
+
+Built as intended in application `77b63d6`; the private files were not opened. 1,827 application tests,
+Ruff, README examples, 85 playground tests and 54 offline checks pass. Live: 12 scenarios × 3 runs, 0
+critical failures, $0.0791 reported, after three earlier live rounds found and fixed real problems.
+Dashboard 37/69. Stopped before increment 3, as asked.
+
 ## Stage 4 increment 1, simulated company and records — intention, 2026-11-02
 
 Owner asked to build Stage 4 from `stage4_coordination_discussion.md`, increment 1 only,

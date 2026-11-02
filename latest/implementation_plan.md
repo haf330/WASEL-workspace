@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 increment 2, agent on rejected cancellations implemented — 2026-11-02
+
+Application `77b63d6`. A model-driven agent now handles rejected cancellations: it asks the merchant,
+driver and Branch Manager by role, saves exact attributed claims, proposes to the manager in fixed
+English sections, records the manager's decision only from their own words, tells people, and closes
+on a newer company step or the manager's words. It sleeps between events and re-reads the order on
+each wake. Silence, restarts, outages and staff changes are handled. Owner decisions M22–M29 settle
+the open choices. Application schema 8; simulated company and recording messaging only. Checks: 1,827
+tests; live 12 invented scenarios × 3 runs with `openai/gpt-6-luna`: 0 critical failures, all expected
+outcomes reached, $0.0791 reported. Not implemented: delay triggers, reply splitting, playground, a
+background runner, real adapters. Result: `stage4_coordination_discussion.md`.
+
 ## Stage 4 increment 1, simulated company and records implemented — 2026-11-02
 
 Application `4978c0e`. Records and simulated reads only: **no agent, model call or trigger exists

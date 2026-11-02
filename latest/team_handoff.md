@@ -1,5 +1,18 @@
 # Team handoff
 
+## Stage 4 increment 2, agent on rejected cancellations — verified, 2026-11-02
+
+Application `77b63d6` on `main`. Decisions M22–M29 and the result:
+`stage4_coordination_discussion.md`. New: `coordination/agent.py`, `coordination/tools.py`,
+`agent_instructions.md`, `wasel_runtime/coordination_agent.py`, `examples/coordination-luna.toml`
+(own ledger, created by the probe or `budget-init`; no limit), application schema 8 (run `db-upgrade`),
+`branch_managers` and `coordination_timings` settings, simulator account
+`fixture-coordination-sender`. Checks: 1,827 tests, Ruff, README examples, 85 playground tests, 54
+offline checks. Live `experiments/coordination-agent/`: 12 scenarios × 3, 0 critical, $0.0791. Dashboard
+37/69. Open: Arabic and Arabizi merchants sometimes get English; driver sometimes told a fact as an
+instruction before a decision; delay triggers, reply splitting, playground. haf330 holds Stage 4;
+increment 3 waits for the owner's go-ahead.
+
 ## Stage 4 increment 1, simulated company and records — verified, 2026-11-02
 
 Application `4978c0e` on `main`. Records and simulated reads only; no agent, model call or trigger.

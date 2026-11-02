@@ -207,5 +207,8 @@ history, delay and cancel counts and reasons, plus a few confirmed rejected-canc
 cases and anonymized CS and merchant conversations. How many orders does CS follow up on a
 day, and which cases take the most effort?
 
+**Reaching people.** Is one manager responsible per branch, and for an order in transfer, is that the
+delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable?
+
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?

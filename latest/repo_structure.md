@@ -1,5 +1,13 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 increment 2 layout — 2026-11-02
+
+Implemented in application `77b63d6`: `src/wasel_core/coordination/agent.py` (`CaseCoordinator`,
+`ToolLoopAgent`, the `CaseAgent` interface), `coordination/tools.py` (validated tools),
+`coordination/agent_instructions.md`, `src/wasel_runtime/coordination_agent.py`,
+`examples/coordination-luna.toml` and `tests/integration/test_coordination_agent.py`. Workspace live
+probe: `experiments/coordination-agent/` (results in ignored `scratch/coordination-agent/`).
+
 ## Stage 4 increment 1 layout — 2026-11-02
 
 Implemented in application `4978c0e`: `src/wasel_core/domain/coordination.py` (case, thread,

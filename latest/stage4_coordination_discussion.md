@@ -1,8 +1,8 @@
 # Stage 4 coordination discussion
 
 Decision ledger for the Stage 4 coordination agent (rejected cancellations and delays),
-settled by the owner on 2026-11-02. Increment 1 is built (application `4978c0e`; see "Increment
-results"); the agent is not. Build with invented data, the company simulator and recording messaging. Company
+settled by the owner on 2026-11-02. Increments 1 and 2 are built (application `77b63d6`; see "Increment
+results"). Build with invented data, the company simulator and recording messaging. Company
 capability questions are in `questions_for_talabetak.md` under T009.
 
 This file replaces the fixed interview flow and the triggers in the `STAGE 4` section of
@@ -257,6 +257,64 @@ the completion criteria:
 - M12's reminder and proposal timings, the manager's recipient and how drivers are reached are not
   in settings yet. They are increment 2.
 
+### Increment 2: agent on rejected cancellations — 2026-11-02
+
+Application `77b63d6`, base `4978c0e`. Owner answered the open choices first (M22–M29). See
+`WASEL/docs/coordination.md`.
+
+**Now exists:** the tool loop behind `CaseAgent`; validated tools; proposal, manager decision and
+closure; silence; wake with re-read; trace with cost; own settings, ledger and diagnostics.
+
+**Scripted evidence:** 45 new tests; 1,827 application tests, Ruff and 11 README examples pass; 85
+playground tests and 54 offline checks pass. They cover the rules M1, M3, M4, M10–M15 and M22–M29, a
+crash mid-wake, an interrupted proposal, provider outage, invalid model output and company read failure.
+
+**Live evidence:** `experiments/coordination-agent/`, 12 invented scenarios modelled on patterns C and
+D × 3 runs = 36 case runs, `openai/gpt-6-luna`, on the final code and prompt. 125 wakes, none failed or
+stalled. 0 critical failures and all expected outcomes reached. $0.0791 reported; $0.8845 reserved in
+the conservative ledger. I read the proposals of one full run and the decision messages of another:
+they attribute statements and keep conflicts visible, and I found no claim stated as fact.
+
+Three live runs before that exposed problems, now fixed:
+
+- The agent kept asking instead of proposing (prompt).
+- A manager's "decline" was left unrecorded (prompt, and code now checks once before sleeping).
+- The merchant was not told an approved decision in 2 of 19 such runs (code now refuses to sleep first).
+- An identical question was sent twice to a merchant, counted as a critical failure then (code now
+  refuses identical words).
+- Vague "please decide" proposals (prompt).
+
+The probe's own bugs were also fixed. It stopped when scripted replies ran out instead of letting
+silence take over, and it never let a manager return unprompted.
+
+**Limits of this evidence.** 36 runs on scenarios I wrote is not an accuracy measure. A leak check
+looks only for listed words. Live tests used a scripted cast, so nobody pushed back. No proposal or
+message was judged by the owner or a Branch Manager.
+
+**Known weak spots, not fixed:**
+
+- Language: 4 merchant messages in this run were English to a merchant who wrote in Arabic, and
+  Arabizi merchants often get English. The check does not detect Arabizi. Reply language is a
+  preference, as in pickup.
+- Earlier runs had the agent telling a driver a new phone and retry time before any decision. The
+  prompt now forbids it; no code rule stops it, and it is a delivery fact under M26.
+- Proposal quality varies. Some recommendations only say to gather more.
+- A wording of a decision can add detail the manager did not state, such as "using the existing
+  customer number". Code cannot check this (M23).
+- A proposal left pending when staff close the case stays pending on a closed case; the manager gets no
+  notice (M28).
+
+**Implementation choices within the decisions, for the owner to overrule:**
+
+- The latest person holder counts as "the driver", even if the current holder is virtual.
+- Up to ten tool steps per wake; running out flags the case. Three failed wakes in a row flag it.
+- With two or more open cases, a message naming one order joins it, otherwise a fixed line asks which.
+  This is interim until increment 3.
+- Coordinator handles one event at a time. A case's approved decision re-reads the timeline daily with
+  no model call.
+- A message from someone the agent has not contacted is ignored and not saved.
+- The simulator's new `fixture-coordination-sender` account reads for the agent across both merchants.
+
 ## Excluded
 
 Real CRM, WhatsApp or company connections; any WASEL write to company records; contacting
@@ -269,5 +327,5 @@ data in any test or fixture.
 - Whether trigger volume overwhelms staff. A larger export with step history would measure it.
 - Limits and timings need tuning (M8, M12).
 - Whether pattern D was a rejected cancellation.
-- Reminder and closure wording, and the exact wording of the manager proposal.
+- Exact wording of the manager proposal, which the owner has not yet reviewed in use.
 - Stage 3's owner try-out and open items remain open; geographic acceptance remains deferred.
