@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage 4 increment 2, agent on rejected cancellations — intention, 2026-11-02
+
+Owner said to start increment 2 and to ask rather than assume; answers are M22–M29. Application:
+the agent loop with validated tools (read case, read order, message a person, save a claim,
+propose to the manager, wait, plus recording the manager's decision and closing), manager
+decision and closure, silence handling, wake with re-read, trace with cost, own settings and
+ledger. Tests with a scripted model, then live runs on invented scenarios modelled on patterns C
+and D, including staff changing the order mid-case. Probe in `experiments/`, outputs in `scratch/`.
+Invented data, simulator and recording messaging only; private files not opened. Base application
+`4978c0e`, workspace `6fe15b0`.
+
 ## Stage 4 increment 1, simulated company and records — intention, 2026-11-02
 
 Owner asked to build Stage 4 from `stage4_coordination_discussion.md`, increment 1 only,

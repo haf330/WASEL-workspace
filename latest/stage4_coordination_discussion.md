@@ -109,6 +109,14 @@ history. This is why M9 exists.
 | M19 | Build rejected cancellations first, then add the delay triggers on the same core. | Owner |
 | M20 | Testing: the owner types as each person in the playground; scripted invented scenarios modelled on patterns B, C and D use real model calls; model-played people come later, for larger runs. | Owner |
 | M21 | Company records are vague, so we choose sensible simulator behaviour and label it as ours (see "Working assumptions"). | Owner |
+| M22 | The proposal to the Branch Manager is in English with fixed sections: order, what happened, who said what with sources, conflicts, unknowns, proposed solution. Quotes stay in their original language; the manager can reply in any language. | Owner, 2026-11-02 |
+| M23 | The manager approves the solution; the model then writes the messages to the merchant and driver. Code cannot verify that the wording matches what was approved, so live runs check it. The owner chose this over approving exact drafts. | Owner, 2026-11-02 |
+| M24 | Approved messages go out at once, worded as the manager's decision, not as done. The case stays open until the timeline shows the change or the manager closes it (M11). A decline sends nothing; the case waits for new evidence or the manager closing it. | Owner, 2026-11-02 |
+| M25 | Contacts: manager per branch in settings, using the delivery branch, or the current step's branch if unknown; no manager set means the case is flagged and nothing is sent. The simulator reports a driver's contact for a person holder (our assumption, T009). The merchant is the CRM event's contact. A virtual holder goes to the manager. | Owner, 2026-11-02 |
+| M26 | Sharing: the merchant may hear what the driver reported, labelled as the driver's report. The driver hears delivery facts only, not the dispute. Nobody sees manager messages. Code blocks other orders' numbers and verbatim copies of manager text; live runs check the rest. | Owner, 2026-11-02 |
+| M27 | Silence timing: merchants and drivers get one reminder at 2 hours, then the agent proposes at 24 hours; the manager gets one reminder at 2 hours, then the case is flagged at 24 hours and stays open. A reminder is a fixed line plus the original question, with no model call. All timings are settings. This settles M12's wording for reminders. | Owner, 2026-11-02 |
+| M28 | Staff change seen on re-read: the model decides whether to close with no proposal or carry on. Code allows that close only if a new company step exists since the case opened. Closing messages nobody and cancels deadlines; the reason and step stay in the trace. | Owner, 2026-11-02 |
+| M29 | The first message to a person whose language is unknown is in English then Arabic; after they reply the agent uses their language. The agent runs on `openai/gpt-6-luna` with its own settings and ledger; a poor live result is reported to the owner before any model change. | Owner, 2026-11-02 |
 
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
@@ -241,8 +249,7 @@ the completion criteria:
 
 **Choices to revisit in later increments:**
 
-- A closed case refuses new messages. M10 says the agent tells people what the manager approved,
-  so increment 2 must send that before closing, or allow a closing notice.
+- A closed case refuses new messages. Settled by M24: the decision is told before the case closes.
 - M9 lets one order have several open cases, for example a rejection and a delay. M17 returns
   orders, not cases, so increment 3 or 4 must say which case a reply joins. Not decided here.
 - A reply refused for a closed case stays on the thread, unattached. What the agent does with late
