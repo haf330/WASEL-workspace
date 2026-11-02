@@ -1,5 +1,18 @@
 # Workspace intentions
 
+## Stage 4 increment 1, simulated company and records — intention, 2026-11-02
+
+Owner asked to build Stage 4 from `stage4_coordination_discussion.md`, increment 1 only,
+then stop. No model calls. Application: order step history read through a new port
+(simulator only), virtual `ParcelHolder`, simulator delay/cancellation steps and a simulated
+CRM rejection event, per-branch late and no-action limits in settings (default 72 hours),
+SQLite schema 7 with cases, one thread per person, attributed claims, messages and
+deadlines, and protection against duplicate sends. Tests for restart survival, no duplicate
+sends, scoping and invalid data. Then living documents, README, handoff and dashboard.
+Invented data only; the private files in `scratch/stage4-company-data/` and
+`Talabetak_Route_Plan_v7.xlsx` are not opened. Base application `0c5c3c8`, workspace
+`b941ec5`.
+
 ## Stage 4 coordination decisions — intention, 2026-11-02
 
 Owner discussed Stage 4 and will build in a separate session. Planning only, no
