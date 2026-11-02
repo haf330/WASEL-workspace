@@ -7,7 +7,9 @@ parcel"; the old value still loads. The agent is asked once before sleeping if n
 on an approved decision. Checks: 1,845 tests, Ruff, README examples, 85 playground tests, 54 offline
 checks; live 17 × 1 and 5 × 2, 0 critical, $0.0649. Dashboard 37/69. Moustafa's assessment
 `stage4_critical_assessment.md` was merged and still lists five open owner decisions; its
-"driver" notes predate this. haf330 holds Stage 4; increment 3 waits for the owner's go-ahead.
+"driver" notes predate this. This fix is published, so the overlap named in the Increment 3
+reservation below has ended: role and prompt edits are free for that work. Increment 3 is reserved by
+Moustafa's session; haf330's session is not building it.
 
 ## Active task: Stage 4 Increment 3 reply attribution — reserved 2026-11-02
 
