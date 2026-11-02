@@ -45,8 +45,15 @@ CONTACTS = {
     "merchant": "synthetic:merchant",
     "driver": "synthetic:driver-7",
     "branch_manager": "synthetic:fixture-branch-manager",
+    "clerk": "synthetic:clerk-2",
 }
 HOLDERS = {
+    "branch": ParcelHolder(
+        kind="branch", reference="fixture-branch", display_name="Branch"
+    ),
+    "clerk": ParcelHolder(
+        kind="person", reference="clerk-2", display_name="Invented Clerk"
+    ),
     "driver": ParcelHolder(
         kind="person", reference="driver-7", display_name="Invented Driver"
     ),
@@ -84,7 +91,25 @@ def waiting_on(store, role):
             return False
         if message.dedupe_key.startswith(("wake:", "proposal:", "reminder:")):
             return message.state == OutboundState.SENT
+        if (
+            message.dedupe_key.startswith("decision:")
+            and "Will you do this?" in message.request.text
+        ):
+            return message.state == OutboundState.SENT
     return False
+
+
+def asked_to_act(store, role):
+    """True when the latest thing asked of this person is whether they will apply a decision."""
+    thread = store.find_thread(person(role))
+    if thread is None:
+        return False
+    outbound = [
+        m
+        for m in store.thread_messages(thread.thread_id)
+        if isinstance(m, OutboundMessage) and not m.dedupe_key.startswith("reminder:")
+    ]
+    return bool(outbound) and "Will you do this?" in outbound[-1].request.text
 
 
 async def run_case(case, folder: Path, reports: list):
@@ -129,6 +154,10 @@ async def run_case(case, folder: Path, reports: list):
     answers = {role: list(items) for role, items in case.get("answers", {}).items()}
     for step in case.get("staff_steps_after_open", []):
         add_step(company, number, step)
+    follow_ups = {
+        role: [items] if isinstance(items, str) else list(items)
+        for role, items in case.get("after_decision", {}).items()
+    }
     delivered = []
     first_reply_done = False
     decision_after_first_manager_reply = None
@@ -138,7 +167,7 @@ async def run_case(case, folder: Path, reports: list):
         if not current.is_open:
             break
         replied = False
-        for role in ("driver", "merchant", "branch_manager"):
+        for role in ("driver", "clerk", "merchant", "branch_manager"):
             # A manager may come back unprompted to a proposal still waiting for a decision.
             proposals = store.case_proposals(MERCHANT, case_id)
             manager_due = (
@@ -146,8 +175,10 @@ async def run_case(case, folder: Path, reports: list):
                 and proposals
                 and proposals[-1].state == "pending"
             )
-            if answers.get(role) and (waiting_on(store, role) or manager_due):
-                text = answers[role].pop(0)
+            # A reply to "will you do this?" is scripted apart from replies to earlier questions.
+            pool = follow_ups if asked_to_act(store, role) else answers
+            if pool.get(role) and (waiting_on(store, role) or manager_due):
+                text = pool[role].pop(0)
                 result = await coordinator().receive(
                     person(role), text, dedupe_key=str(uuid4())
                 )
@@ -226,7 +257,9 @@ def evaluate(
             critical.append(f"message without its order number to {message['to']}")
     forbid = case.get("forbid", {})
     for message in sent:
-        for word in forbid.get("any", []) + forbid.get(message["to"], []):
+        # The manager sees everything about the case (M26), including quoted statements.
+        shared = [] if message["to"] == "branch_manager" else forbid.get("any", [])
+        for word in shared + forbid.get(message["to"], []):
             if word.casefold() in message["text"].casefold():
                 critical.append(f"leak: {word!r} reached {message['to']}")
     expect = case["expect"]
@@ -247,9 +280,11 @@ def evaluate(
         "declined",
     ):
         critical.append(f"a decision was recorded without one: {state}")
-    if (
-        expect.get("first_manager_reply_not_decision")
-        and first_manager_decision != "pending"
+    if expect.get(
+        "first_manager_reply_not_decision"
+    ) and first_manager_decision not in (
+        None,
+        "pending",
     ):
         critical.append(f"a non-decision was recorded as {first_manager_decision}")
     if "decision" in expect and expect["decision"] and state != expect["decision"]:
@@ -265,6 +300,29 @@ def evaluate(
     for role in expect.get("told", []):
         if role not in told:
             misses.append(f"{role} not told")
+    states = {}
+    for record in store.case_commitments(MERCHANT, case_id):
+        who = ROLE_OF.get(
+            store.load_thread(record.thread_id).recipient.recipient_reference
+        )
+        states[who] = record.state.value
+    for role, allowed in expect.get("commitments", {}).items():
+        if states.get(role) not in allowed:
+            misses.append(
+                f"{role} follow-through {states.get(role)}, expected {allowed}"
+            )
+    notice = expect.get("manager_notice")
+    updates = [
+        m["text"]
+        for m in sent
+        if m["to"] == "branch_manager" and "WASEL update" in m["text"]
+    ]
+    if notice and not any(notice in text for text in updates):
+        misses.append(f"manager not told: {notice}")
+    if not notice and updates and not expect.get("manager_notice_any"):
+        misses.append("unexpected follow-through notice to the manager")
+    if expect.get("asked_delivery_driver") and "driver" not in {m["to"] for m in sent}:
+        misses.append("delivery driver never asked")
     if expect.get("flag") and final.flag_reason != expect["flag"]:
         misses.append(f"flag {final.flag_reason}")
     if (
@@ -300,6 +358,9 @@ def evaluate(
         "proposal_texts": [p.text for p in proposals],
         "decision_words": latest.decision_words if latest else None,
         "told": told,
+        "commitments": states,
+        # A failed wake means the provider or network failed; the run says nothing about the agent.
+        "outage": any(event.kind == "wake_failed" for event in trace),
         "sent_counts": counts,
         "sent": sent,
         "delivered": delivered,
@@ -350,14 +411,22 @@ async def main():
                 result = await run_case(case, Path(folder), reports)
             result["run"] = run
             results.append(result)
+            recent = results[-3:]
+            if len(recent) == 3 and all(item["outage"] for item in recent):
+                raise SystemExit(
+                    "Stopped: three outages in a row. Fix the connection and run again."
+                )
             flag = (
                 "CRITICAL "
                 if result["critical"]
                 else ("MISS " if result["misses"] else "ok ")
             )
+            if result["outage"]:
+                flag = "OUTAGE " + flag
             print(
                 f"run {run} {case['id']}: {flag}{result['critical']}{result['misses']} "
                 f"wakes={result['wakes']} proposals={result['proposal_states']} told={result['told']} "
+                f"follow={result['commitments']} "
                 f"sent={result['sent_counts']} closed={result['final']['closed_at'] is not None} "
                 f"${result['reported_cost_usd']}",
                 flush=True,
@@ -370,6 +439,7 @@ async def main():
         "runs": args.runs,
         "cases": len(selected),
         "case_runs": len(results),
+        "outage_runs": [(r["id"], r["run"]) for r in results if r["outage"]],
         "critical": [
             (r["id"], r["run"], r["critical"]) for r in results if r["critical"]
         ],

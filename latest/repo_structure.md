@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 increment 2 revision — 2026-11-02
+
+Application `5fe909e`: no new modules. `DecisionCommitment` in `domain/coordination.py`, follow-through
+in `coordination/tools.py` and `coordination/agent.py`, `HolderContact` in `domain/logistics.py`, schema
+9 in `memory/database.py`. Probe scenarios extended in `experiments/coordination-agent/`.
+
 ## Stage 4 increment 2 layout — 2026-11-02
 
 Implemented in application `77b63d6`: `src/wasel_core/coordination/agent.py` (`CaseCoordinator`,

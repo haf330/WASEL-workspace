@@ -20,12 +20,18 @@ coordination code/tests and prior 36-run probe record. Wrote the evidence-based 
 in `latest/stage4_critical_assessment.md` and a three-arm falsifiable plan in
 `experiments/stage4-evaluation/PLAN.md`. Found that excerpt links do not project spans
 on case reads; order-only routing cannot select among several cases for one order;
-follow-through obligations and delay triggers are absent. Reconciled M33's approved
+follow-through obligations and delay triggers were absent at the requested `77b63d6`
+baseline. A later read-only remote fetch showed `5fe909e`, which adds holder reach and
+durable acknowledgement/refusal/no-answer records; ERP execution and supersession
+remain separate gaps. Reconciled M33's approved
 2-hour/24-hour silence policy with the unapproved concept of a 24-hour violation.
 No application file, migration, production behavior, live provider or private company
 data changed. Two focused test attempts could not complete in this sandbox because
 the default temp/cache paths were denied and the workspace-temp rerun stalled; no
-new test pass is claimed. Remote fetch remains unavailable.
+new test pass is claimed. Fetch succeeded later with elevated network access; the
+application checkout was not fast-forwarded because automatic review rejected that
+change under the user's assessment-only restriction. The workspace remote update was
+integrated without discarding the existing untracked files.
 
 ## Stage 4 increment 2 revision, holders and follow-through — intention, 2026-11-02
 
@@ -36,6 +42,12 @@ now; tracks confirmations with a claim, reminder, manager notice and flag. Scrip
 scenarios, including branch holders and refusals. Invented data, simulator and recording messaging
 only; private files not opened. Increment 3 does not start. Base application `77b63d6`, workspace
 `435ecb7`.
+
+### Result — 2026-11-02
+
+Built as intended in application `5fe909e`; the private files were not opened. 1,842 application tests,
+Ruff, README examples, 85 playground tests and 54 offline checks pass. Live 17 scenarios × 3: 0 critical,
+49/51, then 9/9 after a fix, $0.1608 reported. Dashboard unchanged at 37/69. Stopped before increment 3.
 
 ## Stage 4 increment 2, agent on rejected cancellations — intention, 2026-11-02
 
