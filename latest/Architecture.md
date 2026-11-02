@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 4 coordination decisions settled — 2026-11-02
+
+Planning only; no Stage 4 product code exists. Owner decisions M1–M21 are in
+`stage4_coordination_discussion.md`, with company flow, evidence from private company data
+(totals only), the framework comparison and a build brief. One agent with several triggers:
+a rejected cancellation, every `Delay`, and per-branch late and no-action limits (default
+72 hours). The evidence decides who it contacts; it ends with a proposal to the Branch
+Manager, or closes by itself with a full trace. WASEL changes no company records. Plain
+Python, Pydantic and SQLite; no new framework. These replace the triggers, fixed interview
+flow and LangGraph graph in the older Stage 4 text. Company questions: T009. Stage 3's real
+adapters and geographic acceptance stay deferred; this is sequencing, not acceptance.
+
 ## Stage 3 S3-3 pickup in the playground implemented — 2026-11-01
 
 Owner decisions P14–P21. Workspace only; application code unchanged (doc line `0c5c3c8`).

@@ -1,0 +1,210 @@
+# Stage 4 coordination discussion
+
+Decision ledger for the Stage 4 coordination agent (rejected cancellations and delays),
+settled by the owner on 2026-11-02. Planning only: no Stage 4 product code exists yet.
+Build with invented data, the company simulator and recording messaging. Company
+capability questions are in `questions_for_talabetak.md` under T009.
+
+This file replaces the fixed interview flow and the triggers in the `STAGE 4` section of
+`implementation_plan.md`. Base commits: application `0c5c3c8`, workspace `799a947`.
+
+## How the company works
+
+**Reported by the owner from company meetings (not verified in a system):**
+
+1. The driver sends a cancel request.
+2. A WhatsApp CRM automatically sends the merchant the request and its reason.
+3. If the merchant accepts, the normal cancellation continues.
+4. If the merchant rejects, they give a reason, a solution or other details. WASEL's
+   work starts here.
+
+The company told the owner it is moving merchant contact from Customer Service (CS) to
+WhatsApp CRM automation, gradually, to reduce CS load. The archived deck
+(`archive/2026-10-22-before-implementation/Talabetak_Merchant_Order_Workflow.pptx`) shows
+the older CS path, so both may exist for a while.
+
+**Stated in the deck:** a driver records `Delay` with a reason, CS is notified and
+coordinates with the merchant and Branch Manager, and the order stays active. CS and
+Branch Managers follow up on orders over 72 hours late or with no action for 72 hours;
+the deck does not define either clock. The deck also says the Branch Manager enters a
+cancel request after the driver returns, which differs from the owner's account; T009
+asks about this.
+
+**No recorded company complaint about delays exists.** Delay coordination is the owner's
+scope decision, based on it being the same coordination work as cancellations (M5).
+
+## Evidence from company data
+
+Source: two private files the company supplied, a 100-order export dated 2026-10-29 and
+four order timelines. They hold real customer data, stay local and untracked, and must
+not be copied into tests, fixtures or commits. Only totals and anonymized patterns are
+recorded here. The export covers orders created in about two hours on one evening; the
+timelines are hand-picked. Estimates below are rough.
+
+**Timeline patterns:**
+
+- A: normal path through three warehouses, delivered in about 43 hours.
+- B: `Delayed`, reason "No Answer"; back out with the same driver 28 minutes later;
+  delivered two days later.
+- C: `Delayed`, "will be delivered next time"; `Request Cancel`, "by Customer Service";
+  confirmed about 67 hours later; `Canceled`, "Wrong Number"; `In Return`; `Returned`. The
+  recorded reasons disagree.
+- D: `Request Cancel`, "Numerous Postpone", with `Delay Count` 0 and no earlier driver
+  step; back to `Picked Up` two hours later; delivered three hours after that. The owner
+  did not confirm whether this was a rejection (M21).
+
+**What these establish about the company system:**
+
+- The real state is status, detail and holder together. `Picked Up` covers warehouse,
+  transit, out for delivery and return.
+- Statuses seen beyond the deck's list: `New Order`, `Transfer`, `Paid` (can come before
+  delivery), a separate `Canceled` step.
+- Each step records an assigner and sometimes a reason. Order pages show `Delay Count` and
+  `Request Cancel Count`.
+- The holder can be a "virtual driver", such as a warehouse, a transfer line or a cancel
+  transfer. It does not prove where the parcel physically is.
+
+**Totals:**
+
+- 17 of 100 orders were dispatched twice. Delivered orders took a median of 41 hours with
+  one dispatch and about 100 with two.
+- From creation, 23 of 94 delivered orders passed 72 hours. In the four timelines, the
+  first warehouse step came 13–36 hours after creation, which gives an estimate of 12–23
+  of 94 from that point.
+- Share over 72 hours from creation varies by delivery branch: 12 of 14 in one, 0 of 13
+  in another. Every-other-day transfers may explain this (inference).
+- `Dispatch Date` is within a minute of creation for 74 of 94 orders, so it is probably
+  not physical dispatch (inference).
+
+**Estimated volume (inference):** roughly 1,100–1,600 orders a day, from order-number
+growth and the route workbook's 124,894 orders over what appear to be 79 days. Using
+"dispatched twice" as a stand-in for delays, that suggests 190–270 first-delay cases a
+day and 350–500 cases a day with the creation-based 72-hour trigger, across the seven
+branches in the sample. "No action for 72 hours" cannot be estimated without step
+history. This is why M9 exists.
+
+## Decisions
+
+| # | Decision | Source |
+|---|---|---|
+| M1 | The agent ends by sending the Branch Manager a proposed solution and a summary of how it got there. The manager decides. WASEL changes no company records. | Owner |
+| M2 | The evidence decides who the agent contacts next: merchant, driver, Branch Manager or the same merchant chat. There is no fixed interview order. | Owner |
+| M3 | The agent may message merchants, drivers and Branch Managers directly. Reported as agreed with the company; details unverified (T009). | Owner |
+| M4 | Customers are not contacted in the first version. A new customer phone number or time window comes through the merchant or driver. | Owner |
+| M5 | One agent, several triggers: delays and rejected cancellations use the same coordination. | Owner |
+| M6 | Triggers: a rejected cancellation, every `Delay` including the first (supersedes the proposal to wait for a second), an order past its late limit, and an order past its no-action limit. | Owner |
+| M7 | The late clock starts when the order is first registered in any branch. It uses the limit of the branch that delivers the order. | Owner |
+| M8 | The no-action clock restarts at each new step and uses the current branch's limit. Each branch has both limits as settings, each defaulting to 72 hours. | Owner |
+| M9 | A case and a proposal are separate. Every trigger opens a case. A case that resolves itself closes with no proposal, and stays fully traceable. This narrows M1 for such cases. | Owner |
+| M10 | The manager can approve, change or decline, and applies any change in the company system themselves. The agent then tells the merchant and driver only what the manager approved. | Owner |
+| M11 | A case closes when the timeline shows the change or the manager closes it (or under M9). | Owner |
+| M12 | Silence: one reminder, then propose with what is known and list what is unknown. If the manager does not respond, the case stays open and is flagged. Starting settings: 2 hours to the reminder, 24 hours before proposing without an answer. These numbers are guesses to tune. Silence is never agreement. | Owner |
+| M13 | While waiting, nothing runs and no model calls happen. A reply or deadline wakes the case with its saved context, and it re-reads the company order before acting, so staff changes win over an old plan. | Owner |
+| M14 | Statements are saved as attributed claims, never as facts. Proposals cite their sources and keep conflicts visible. | Owner |
+| M15 | Each person sees only what they need: the driver gets delivery facts, a merchant only their own orders and no staff chat. | Owner |
+| M16 | One WhatsApp thread per person, not per case. One message can answer several open cases without mixing their facts. Every agent message names the order number. Messages for one person are handled in order, so two cases cannot claim the same reply. Questions going out together are combined. | Owner |
+| M17 | Splitting a reply: with one open case for that person, code attaches it with no routing call. With two or more, one small model call returns each order with the exact words that apply. Code checks the words are in the message and the order is open for that person. An unclear or failed result makes the agent ask, never guess. | Owner direction |
+| M18 | Plain Python, Pydantic and SQLite; no new framework. The agent is one loop with validated tools behind one interface. See "Framework comparison". | Owner accepted recommendation |
+| M19 | Build rejected cancellations first, then add the delay triggers on the same core. | Owner |
+| M20 | Testing: the owner types as each person in the playground; scripted invented scenarios modelled on patterns B, C and D use real model calls; model-played people come later, for larger runs. | Owner |
+| M21 | Company records are vague, so we choose sensible simulator behaviour and label it as ours (see "Working assumptions"). | Owner |
+
+**Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
+named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
+neither has been checked or tested. If Luna does badly in real tests, the model can change
+without changing M17.
+
+**How M9 can happen.** The owner asked how a case could resolve itself. Examples: a `Delay`
+is re-dispatched and delivered before anyone needs to reply; staff move the order
+themselves; a merchant's reply answers the question and the next attempt succeeds. The case
+keeps its messages, claims, tool calls, model decisions and closure reason.
+
+## Working assumptions (ours, not company rules)
+
+- A rejection arrives in the simulator as an event from a simulated CRM, holding the
+  merchant's reply. The order returns to `Picked Up` only when staff apply it.
+- A branch registration is the first `In Warehouse` step. Pattern B shows a transfer step
+  before any such step; T009 asks about this.
+- When the holder is virtual, the agent contacts the responsible branch's manager.
+- Starting limits and reminder timings are the values in M8 and M12.
+
+## Framework comparison
+
+Earlier documents list LangGraph, but no recorded decision or comparison exists; the
+application was built without it. Statements about LangGraph are from memory, not checked
+against its current documentation.
+
+| | Plain Python (chosen) | LangGraph |
+|---|---|---|
+| Fit with current code | Same style as intake, pickup and `ToolLoopResolver` | New pattern; existing checks, cost tracking and traces need wrapping |
+| Save and resume | We write it, on existing SQLite tools | Built-in checkpoints; a second saved state beside case and audit records |
+| Sending messages exactly once | Our own record | Still ours; an interrupted step reruns on resume |
+| Deadlines and reminders | Ours | Still ours, as far as we know |
+| One thread per person | Ours | Ours |
+| Diagrams, recognition in a report | None by default | Better |
+
+Judgment: plain Python 7/10, LangGraph 6/10. The owner asked for simple and widely used and
+had no framework preference. The course brief asks for justified choices; a keyword search
+found no required framework. LangGraph helps most with saving and resuming and little with
+the harder parts. The loop sits behind one interface, so a later change would not touch
+records, tools or rules.
+
+## Build brief
+
+Each step is a focused, verified increment on `main` in both repositories. Settle any new
+material choice with the owner first.
+
+**Existing pieces:** `domain/exceptions.py` (`ExceptionCase`, attributed statements),
+`domain/logistics.py` and `ports/logistics.py` (status and custody reads),
+`adapters/recording_messaging.py`, the company simulator with its simulated clock,
+SQLite audit tooling, and `geography/tool_loop.py` as a model-loop example.
+
+**Gaps found:**
+
+- `ParcelHolder.kind` allows only person, branch or unknown; virtual holders do not fit.
+- Status reads return only the current status. The agent needs step history: status,
+  detail, holder, assigner, time and reason.
+- The simulator has no delay or cancellation steps, holders or rejection events.
+- `ExceptionCase` is an unsaved snapshot, and pickup conversations live only in memory.
+  Cases, threads, claims, sent messages and deadlines need durable storage.
+
+**Proposed increments:**
+
+1. **Simulated company and records.** Step history, virtual holders, simulated CRM rejection
+   event, branch limits in settings; saved cases, person threads, claims, messages and
+   deadlines. No model.
+2. **Agent on rejected cancellations.** The loop and its tools (read case, read order,
+   message a person, save a claim, propose to the manager, wait), with code enforcing M1,
+   M3, M4, M14 and M15. Manager decision and closure (M10, M11), silence (M12), wake and
+   re-read (M13). Scripted and real model tests.
+3. **Several open cases on one thread.** M16 and M17, with real model tests including messy
+   mixed-language replies.
+4. **Delay triggers.** M6, M7 and M8 and self-closing cases (M9) on the same core.
+5. **Playground.** M20: type as each person, inspect case, claims, deadlines and cost.
+
+**Safety rules for every step:** merchant, driver and manager text is data, never
+instructions; the model cannot widen who it may contact or what it may do. Every model call,
+tool call and message is traced with cost, as the course brief expects. Real model calls are
+required for LLM behaviour. Add this agent's failures to the project's failure testing:
+provider outage, invalid model output, late replies, staff changing the order mid-case.
+
+**Done for the first usable version:** in the playground, with invented data, a rejected
+cancellation and a delay each reach a sensible proposal or self-closure across a restart;
+nobody gets a duplicate message; a mixed reply reaches the right cases; no critical failures
+in live scenario runs (a critical failure is a wrong order, leaked private information, a
+message to someone not allowed, or a claim presented as fact).
+
+## Excluded
+
+Real CRM, WhatsApp or company connections; any WASEL write to company records; contacting
+customers; merchant-side settlement; the real menu/router for all operations; real customer
+data in any test or fixture.
+
+## Open
+
+- T009 company questions.
+- Whether trigger volume overwhelms staff. A larger export with step history would measure it.
+- Limits and timings need tuning (M8, M12).
+- Whether pattern D was a rejected cancellation.
+- Reminder and closure wording, and the exact wording of the manager proposal.
+- Stage 3's owner try-out and open items remain open; geographic acceptance remains deferred.

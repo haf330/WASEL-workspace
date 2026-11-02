@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 decisions file — 2026-11-02
+
+`latest/stage4_coordination_discussion.md` holds the Stage 4 decisions and build brief. It
+supersedes the `exception_mediator_graph.py` and `exception_tools.py` sketch below. No
+Stage 4 application files exist yet; the brief lists existing pieces and gaps.
+
 ## Intake playground guide — 2026-11-01
 
 `experiments/intake-playground/README.md` is the current run guide;

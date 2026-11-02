@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 coordination decisions settled — 2026-11-02
+
+Planning only; no Stage 4 product code exists. Owner decisions M1–M21 are in
+`stage4_coordination_discussion.md`, with company flow, evidence from private company data
+(totals only), the framework comparison and a build brief. One agent with several triggers:
+a rejected cancellation, every `Delay`, and per-branch late and no-action limits (default
+72 hours). The evidence decides who it contacts; it ends with a proposal to the Branch
+Manager, or closes by itself with a full trace. WASEL changes no company records. Plain
+Python, Pydantic and SQLite; no new framework. These replace the triggers, fixed interview
+flow and LangGraph graph in the older Stage 4 text. Company questions: T009. Stage 3's real
+adapters and geographic acceptance stay deferred; this is sequencing, not acceptance.
+
 ## Stage 3 S3-3 pickup in the playground implemented — 2026-11-01
 
 Owner decisions P14–P21. Workspace only; application code unchanged (doc line `0c5c3c8`).
@@ -937,6 +949,8 @@ Implemented subset: `wasel_core.checking.OrderChecker.check_order` executes the 
 ---
 
 ## STAGE 4: The Rejected-Cancellation & Delay Mediator Agent
+*Partly superseded 2026-11-02: triggers, interview order and the graph below are replaced by `stage4_coordination_discussion.md` (M1–M21).*
+
 **Goal:** Coordinate between the Merchant and the `last_holder` whenever a merchant **rejects** a cancellation request (or when an order stalls in `Delay` / breaches the 72-hour SLA), gather facts from both sides, synthesize a solution, and deliver an actionable report to the Branch Manager.
 
 ### Deliverables:

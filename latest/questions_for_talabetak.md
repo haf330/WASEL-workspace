@@ -169,3 +169,43 @@ differs from the company record, WASEL sends the request with the merchant's
 statement as a labelled note beside the record address. How should the company
 handle a merchant-reported different pickup location, and how should merchants
 update their pickup address? Not a company rule until answered.
+
+## T009 — Rejected cancellations, delays and coordination
+
+Status: Open. Raised during the Stage 4 discussion on 2026-11-02
+([discussion](stage4_coordination_discussion.md)). Simulated behaviour there is the
+team's working assumption, not a company rule.
+
+**Cancellation flow.** The owner reports that the driver sends a cancel request and a
+WhatsApp CRM automatically asks the merchant; the deck says the Branch Manager enters the
+request after the driver returns and the merchant approves through CS. Which is current,
+per branch? When a merchant rejects, who changes the order back, and where is the
+merchant's reason stored? Can a request come before any delivery attempt?
+
+**WhatsApp CRM.** Which product is it? Can WASEL read merchant replies and send through it,
+or does it need its own number? What is the plan for moving work from CS, and who owns a
+conversation during the move?
+
+**Contacting people.** The owner reports the agent may message merchants, drivers and
+Branch Managers. Through which channels and numbers, and with what limits? Is there a
+record of each driver's WhatsApp number? Who receives work when the holder is a virtual
+driver such as a warehouse or transfer line?
+
+**Order history.** Can WASEL read each order's full step history (status, detail, holder,
+assigner, time, reason), `Delay Count` and `Request Cancel Count`? Are events pushed, or
+must WASEL check regularly, and how often is allowed? What is the full status and reason
+list? Does the system's holder reflect where the parcel physically is? What does
+`Dispatch Date` mean? Does a transfer step before the first warehouse step mean the parcel
+was already at a branch?
+
+**The 72-hour rules.** What starts each clock? What counts as an action? Do weekends and
+branch transfer schedules count? Do limits differ per branch? Who owns a flagged order
+today, and does the system already flag them?
+
+**Volume and workload.** Please supply an anonymized export of about a month, with step
+history, delay and cancel counts and reasons, plus a few confirmed rejected-cancellation
+cases and anonymized CS and merchant conversations. How many orders does CS follow up on a
+day, and which cases take the most effort?
+
+**Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
+read that a change happened, and is any WASEL write acceptable later?
