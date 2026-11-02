@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 holder label fix — intention, 2026-11-02
+
+Owner asked to fix warehouse staff showing as `driver` in the record and proposal. Rename the
+coordination role so it describes anyone who held the parcel, with old saved records still loading.
+Tests and a small live check, because the prompt changes. Invented data only; private files not
+opened. Increment 3 does not start. Base application `5fe909e`, workspace `331f314`.
+
 ## Stage 4 increment 2 revision, holders and follow-through — intention, 2026-11-02
 
 Owner reviewed the increment 2 choices: the last holder can be anyone in the flow, a former holder
