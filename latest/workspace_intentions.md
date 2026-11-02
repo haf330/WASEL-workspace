@@ -1,5 +1,18 @@
 # Workspace intentions
 
+## Stage 4 critical empirical assessment — intention, 2026-11-02
+
+Owner requests a planning-only assessment of Increment 3 case attribution and isolation,
+Increment 4 deterministic delay triggers, multi-holder follow-through, question triage,
+and a falsifiable three-arm interactive evaluation. Inspect current application code,
+tests, decisions, and prior live probe evidence; compare simple deterministic changes
+with research-inspired alternatives; record a ranked recommendation, unresolved owner
+decisions, and a minimal experiment design under `experiments/`. No application code,
+migration, production behavior, private company data, or live provider call is in scope.
+Base application `77b63d6e1b1a0df6b7ce619fcd7701e447043206`; workspace
+`bc3f1e8c559784f0823921ee161acda707babdc9`. Remote fetch failed in this
+environment, so local history is the available baseline until synchronization succeeds.
+
 ## Stage 4 increment 2 revision, holders and follow-through — intention, 2026-11-02
 
 Owner reviewed the increment 2 choices: the last holder can be anyone in the flow, a former holder
