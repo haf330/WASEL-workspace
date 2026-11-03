@@ -7,6 +7,11 @@ behaviour together. Design discussion only, recorded in `stage4_coordination_dis
 settled. No application code until Increment 3 is published and the design is agreed. Base application
 `4439ff5`, workspace `ae1bf79`.
 
+### Result — 2026-11-03
+
+Design agreed and recorded (M42–M50, `stage4_investigating_agent_design.md`). Wide cause list drafted for owner
+review. Nothing built.
+
 ## Stage 4 owner decisions M39–M41 — intention and result, 2026-11-03
 
 Owner answered follow-through and case questions while Increment 3 is with Moustafa. Record M39–M41 and

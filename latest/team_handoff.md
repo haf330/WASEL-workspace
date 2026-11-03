@@ -1,5 +1,13 @@
 # Team handoff
 
+## Stage 4 investigating agent design — agreed, not built, 2026-11-03
+
+Owner found the agent acts almost as a messenger and agreed a redesign: `stage4_investigating_agent_design.md`,
+M42–M50. Moustafa: it adds read tools, a saved working theory and a compare tool, and replaces the
+"propose as soon as you can" prompt rules, all on the loop your Increment 3 routes into. Nothing is built, and
+haf330's session stays out of the coordination code until Increment 3 is published. Its cause list is an
+unreviewed draft, not company knowledge.
+
 ## Stage 4 owner decisions M39–M41 — recorded, 2026-11-03
 
 Planning only; no application change. haf330's session is staying out of the coordination code until
