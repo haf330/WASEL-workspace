@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 agent, two fixes and a diagram for the owner's debugging — intention, 2026-11-03
+
+Owner direction: make the two code fixes (no proposing while waiting on replies, no questioning the manager mid-investigation)
+and skip the v2 comparison. From here the owner debugs the agent and tests by playing the people in the loop. Diagram of the
+loop and full operating detail for the owner. Base application `48749e7` plus uncommitted changes, workspace `849dc9f`.
+
 ## Stage 4 agent experiment 5, ask everyone first, with the softened check — intention, 2026-11-03
 
 Owner said build. Before the agent sleeps on the first wake, code asks once whether everyone who might know has been
