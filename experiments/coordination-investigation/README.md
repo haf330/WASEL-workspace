@@ -6,7 +6,7 @@ cause. People are played by a model from private fact sheets and reveal facts on
 wrong or evasive. A separate model call judges each first proposal against the true cause.
 
 ```bash
-uv run --project WASEL python experiments/coordination-investigation/live_probe.py --live --runs 3 --label baseline
+uv run --project WASEL python experiments/coordination-investigation/live_probe.py --live --runs 3 --label baseline --change "What changed since the last run, and why."
 ```
 
 Without `--live` no call is made. Calls use the coordination ledger. Results go to ignored

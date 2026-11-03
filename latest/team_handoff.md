@@ -1,5 +1,11 @@
 # Team handoff
 
+## Coordination test runs are versioned — 2026-11-03
+
+Owner decision M53. Both coordination probes now need `--change` for a live run and record it in
+`experiments/coordination-runs/`. Write the result explanation after reading the results, and run `check` before
+committing. Fixes for the agent's weak cases are under discussion with the owner; none is built.
+
 ## Stage 4 redesign step 2 — verified, 2026-11-03
 
 Application `48749e7` on `main`: the rejected-cancellation agent now investigates (schema 11). Hidden-cause probe: 26 of 36 true causes found,

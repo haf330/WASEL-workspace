@@ -148,6 +148,8 @@ history. This is why M9 exists.
 
 | M52 | The investigating agent redesign comes before delay triggers. Increment 4 and the playground move back. | Owner, 2026-11-03 |
 
+| M53 | Live agent test runs are versioned: prompts, settings, models and configuration, with what changed. Each version must include a brief explanation of its result. See `experiments/coordination-runs/`. | Owner, 2026-11-03 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

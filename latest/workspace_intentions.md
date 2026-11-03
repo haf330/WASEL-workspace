@@ -6,6 +6,11 @@ Owner decided (M53) that test runs are versioned: prompts, settings, models and 
 brief explanation of its result. Workspace test scripts and a committed log only; no product code. Earlier runs get
 reconstructed entries, marked as such. Base application `48749e7`, workspace `f54715e`.
 
+### Result — 2026-11-03
+
+Built in `experiments/coordination-runs/`; 5 offline tests and one live one-scenario check (R006, about $0.01). R001–R005
+are reconstructed with no saved prompt or settings versions. Private files not opened.
+
 ## Stage 4 agent weak cases, investigate then propose — intention, 2026-11-03
 
 Owner's order: investigate the issues from the step 2 runs, propose solutions, later implement and test against only

@@ -13,6 +13,7 @@ import asyncio
 import json
 import os
 import re
+import sys
 import tempfile
 from collections import Counter
 from datetime import UTC, datetime
@@ -40,6 +41,9 @@ from wasel_runtime.simulator.state import SimulatorState
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "WASEL"
 SETTINGS = APP / "examples/coordination-luna.toml"
+sys.path.insert(0, str(ROOT / "experiments/coordination-runs"))
+import run_records
+
 ACTOR = "fixture-coordination-sender"
 MERCHANT = "fixture-merchant"
 BRANCH = "fixture-branch"
@@ -119,10 +123,12 @@ class Helper:
         self.cost = Decimal(0)
 
     async def call(self, system, user, schema, name):
-        # A provider hiccup on a simulated person or the judge must not end the whole run.
+        # A provider hiccup or bad JSON from a simulated person or the judge must not end the run.
         for pause in (20, 60):
             try:
                 return await self.call_once(system, user, schema, name)
+            except json.JSONDecodeError:
+                await asyncio.sleep(pause)
             except DependencyFailure as failure:
                 if not failure.temporary:
                     raise
@@ -317,6 +323,10 @@ async def evaluate(case, store, messaging, number, case_id, helper):
         "closed": final.closed_at is not None,
         "proposal": proposals[0].text if proposals else None,
         "sent": sent,
+        "messages": [
+            m.model_dump(mode="json") for m in store.case_messages(MERCHANT, case_id)
+        ],
+        "trace": [e.model_dump(mode="json") for e in trace],
         "outage": any(e.kind == "wake_failed" for e in trace),
         "agent_cost_usd": str(sum(costs, Decimal(0))),
         "order_number": number,
@@ -329,6 +339,11 @@ async def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--label", default="run")
+    parser.add_argument(
+        "--change",
+        default="",
+        help="Live runs: what changed since the last run, and why.",
+    )
     parser.add_argument(
         "--reasoning", help="Override reasoning_effort for this comparison run."
     )
@@ -359,6 +374,20 @@ async def main():
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     out = ROOT / "scratch/coordination-investigation" / f"{stamp}-{args.label}"
     out.mkdir(parents=True)
+    record = run_records.begin(
+        probe="investigation",
+        label=args.label,
+        change=args.change,
+        settings_path=SETTINGS,
+        test_values={
+            "cases": cases,
+            "person_prompt": PERSON_PROMPT,
+            "judge_prompt": JUDGE_PROMPT,
+        },
+        runs=args.runs,
+        only=args.only,
+        output=out.relative_to(ROOT),
+    )
     results = []
     for run in range(1, args.runs + 1):
         for case in selected:
@@ -366,6 +395,11 @@ async def main():
                 result = await run_case(case, Path(folder), helper)
             result["run"] = run
             results.append(result)
+            # Saved after every case, so a crash later in the run loses nothing.
+            (out / "results.json").write_text(
+                json.dumps(results, ensure_ascii=False, indent=1, default=str),
+                encoding="utf-8",
+            )
             print(
                 f"run {run} {case['id']}: cause={result['cause_found']} "
                 f"wrong={result['wrong_cause_stated']} fix={result['solution_follows_cause']} "
@@ -402,6 +436,7 @@ async def main():
     (out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))
+    record.finish(summary, results)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,39 @@
+{
+ "id": "R001",
+ "probe": "baseline",
+ "label": "baseline",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "Old messenger agent scored on the new hidden-cause test. Reconstructed entry: prompt, settings and test versions were not saved.",
+ "explanation": "The agent mostly passed on what people said. It asked few questions and made one read call in 35 scored runs, and found the true cause in 7. This is the number the redesign has to beat on this test.",
+ "application": {
+  "commit": "70b4515",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 3,
+ "scenarios": "all",
+ "summary": {
+  "label": "baseline",
+  "case_runs": 36,
+  "outage_runs": 1,
+  "cause_found": {
+   "partly": 8,
+   "no": 20,
+   "yes": 7
+  },
+  "wrong_cause_stated": 2,
+  "solution_follows_cause": 19,
+  "asked_key_question": 12,
+  "mean_questions_to_people": 1.54,
+  "read_tool_calls": 1,
+  "agent_cost_usd": "0.051432070",
+  "people_and_judge_cost_usd": "0.0060081",
+  "output": "scratch/coordination-investigation/20261103T113049Z-baseline"
+ }
+}

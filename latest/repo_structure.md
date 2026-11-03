@@ -1,5 +1,10 @@
 # WASEL — Scalable Repository Structure
 
+## Coordination run versions — 2026-11-03
+
+Workspace `experiments/coordination-runs/`: `run_records.py`, `log.md`, `runs/` and `prompts/`, committed. Both coordination
+probes write to it. Full transcripts stay in ignored `scratch/`.
+
 ## Stage 4 redesign step 2 layout — 2026-11-03
 
 Application `48749e7`. New file `src/wasel_core/coordination/cause_hints.md` (draft, unreviewed by the owner). Tables

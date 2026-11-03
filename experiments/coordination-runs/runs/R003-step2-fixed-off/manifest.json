@@ -1,0 +1,41 @@
+{
+ "id": "R003",
+ "probe": "step2-fixed-off",
+ "label": "step2-fixed-off",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "Stopped repeated reads and causes, added a timing prompt and an ask-why rule, capped causes at six. Uncommitted code; prompt not saved. Reconstructed entry.",
+ "explanation": "Best score so far at 26 of 36, with fewer repeated reads. Wrong causes stayed at 3. Later reading showed the misses follow one unasked question, and part of the noise comes from simulated people denying ordinary facts.",
+ "application": {
+  "commit": "70b4515 + uncommitted",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 3,
+ "scenarios": "all",
+ "summary": {
+  "label": "step2b-none",
+  "case_runs": 36,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 26,
+   "partly": 6,
+   "no": 4
+  },
+  "wrong_cause_stated": 3,
+  "solution_follows_cause": 30,
+  "asked_key_question": 33,
+  "mean_questions_to_people": 4.08,
+  "read_tool_calls": 67,
+  "comparisons": 32,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.251723300",
+  "people_and_judge_cost_usd": "0.012894575",
+  "output": "scratch/coordination-investigation/20261103T134519Z-step2b-none"
+ }
+}

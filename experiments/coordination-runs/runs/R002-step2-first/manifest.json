@@ -1,0 +1,42 @@
+{
+ "id": "R002",
+ "probe": "step2-first",
+ "label": "step2-first",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "First investigating agent: tools, theory, new instructions. Uncommitted code; prompt not saved. Reconstructed entry.",
+ "explanation": "Investigation works: true causes found rose from 7 to 21. Transcripts showed re-reading and re-saving on every wake and reworded questions, and calls at a bad hour got worse. Provider failures hit one case.",
+ "application": {
+  "commit": "70b4515 + uncommitted",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 3,
+ "scenarios": "all",
+ "summary": {
+  "label": "step2-none",
+  "case_runs": 36,
+  "outage_runs": 1,
+  "cause_found": {
+   "yes": 21,
+   "no": 5,
+   "partly": 8,
+   "no_proposal": 1
+  },
+  "wrong_cause_stated": 3,
+  "solution_follows_cause": 26,
+  "asked_key_question": 32,
+  "mean_questions_to_people": 3.63,
+  "read_tool_calls": 96,
+  "comparisons": 39,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.226807995",
+  "people_and_judge_cost_usd": "0.011319300",
+  "output": "scratch/coordination-investigation/20261103T121353Z-step2-none"
+ }
+}

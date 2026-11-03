@@ -12,6 +12,7 @@ import argparse
 import asyncio
 import json
 import re
+import sys
 import tempfile
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -38,6 +39,9 @@ from wasel_runtime.simulator.state import SimulatorState
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "WASEL"
 SETTINGS = APP / "examples/coordination-luna.toml"
+sys.path.insert(0, str(ROOT / "experiments/coordination-runs"))
+import run_records
+
 ACTOR = "fixture-coordination-sender"
 MERCHANT = "fixture-merchant"
 BRANCH = "fixture-branch"
@@ -382,6 +386,12 @@ async def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*")
+    parser.add_argument("--label", default="regression")
+    parser.add_argument(
+        "--change",
+        default="",
+        help="Live runs: what changed since the last run, and why.",
+    )
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
@@ -404,6 +414,16 @@ async def main():
         / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     )
     out.mkdir(parents=True)
+    record = run_records.begin(
+        probe="regression",
+        label=args.label,
+        change=args.change,
+        settings_path=SETTINGS,
+        test_values={"cases": cases},
+        runs=args.runs,
+        only=args.only,
+        output=out.relative_to(ROOT),
+    )
     reports, results = [], []
     for run in range(1, args.runs + 1):
         for case in selected:
@@ -444,6 +464,7 @@ async def main():
             (r["id"], r["run"], r["critical"]) for r in results if r["critical"]
         ],
         "misses": [(r["id"], r["run"], r["misses"]) for r in results if r["misses"]],
+        "miss_count": sum(1 for r in results if r["misses"]),
         "wake_statuses": statuses,
         "merchant_script_mismatches": sum(
             len(r["merchant_script_mismatch"]) for r in results
@@ -456,6 +477,7 @@ async def main():
     (out / "reports.json").write_text(json.dumps(reports, ensure_ascii=False, indent=1))
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False, indent=1))
+    record.finish(summary, results)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+{
+ "id": "R005",
+ "probe": "step2-final-regression",
+ "label": "step2-final-regression",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "Older rejected-cancellation scenarios on the final step 2 code, after fixing the question limit and the blocked reply. Reconstructed entry.",
+ "explanation": "All 17 passed with no critical failure. Earlier runs on this code path found two real bugs after a decision, both now fixed. One run each is thin evidence; the warehouse scenario missed in 3 of its 5 runs overall.",
+ "application": {
+  "commit": "48749e7 (before commit)",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "summary": {
+  "runs": 1,
+  "cases": 17,
+  "case_runs": 17,
+  "outage_runs": [],
+  "critical": [],
+  "wake_statuses": {
+   "waiting": 90,
+   "closed": 2
+  },
+  "merchant_script_mismatches": 5,
+  "reported_cost_usd": "0.108493175",
+  "reserved_usd": "1.9341052",
+  "output": "scratch/coordination-agent/20261103T164413Z",
+  "miss_count": 0
+ }
+}

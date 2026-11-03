@@ -1,0 +1,41 @@
+{
+ "id": "R004",
+ "probe": "step2-fixed-low",
+ "label": "step2-fixed-low",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "Same code as R003 with reasoning low, to compare settings. Reconstructed entry.",
+ "explanation": "No clear difference from R003. Low found fewer full causes (22 against 26) but missed fewer (2 against 4) and had more workable solutions. The gap could be chance, so reasoning stays off.",
+ "application": {
+  "commit": "70b4515 + uncommitted",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "low"
+ ],
+ "runs": 3,
+ "scenarios": "all",
+ "summary": {
+  "label": "step2b-low",
+  "case_runs": 36,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 22,
+   "partly": 12,
+   "no": 2
+  },
+  "wrong_cause_stated": 4,
+  "solution_follows_cause": 32,
+  "asked_key_question": 33,
+  "mean_questions_to_people": 3.94,
+  "read_tool_calls": 53,
+  "comparisons": 38,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.196410340",
+  "people_and_judge_cost_usd": "0.015988625",
+  "output": "scratch/coordination-investigation/20261103T144637Z-step2b-low"
+ }
+}
