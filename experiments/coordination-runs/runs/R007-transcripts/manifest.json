@@ -1,0 +1,46 @@
+{
+ "id": "R007",
+ "probe": "investigation",
+ "label": "transcripts",
+ "status": "reconstructed",
+ "started_at": "2026-11-03",
+ "change": "No agent change. Saved full transcripts of four scenarios so the owner can read them. Started before recording was connected; prompt equals prompt-v1 per unchanged application commit, not captured by the run. Reconstructed entry.",
+ "explanation": "Same code as prompt-v1, so 6 of 12 full finds is no change in quality. It showed why: causes visible in the data, like the price difference, get found at once; causes outside the recorded label do not. No run in the parcel scenario imagined the parcel was missing. Simulated people also gave implausible 'I don't know' replies, which affected the result.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": []
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 3,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-driver-used-old-number",
+  "refused-price-disagreement"
+ ],
+ "summary": {
+  "label": "transcripts",
+  "case_runs": 12,
+  "outage_runs": 0,
+  "cause_found": {
+   "partly": 3,
+   "yes": 6,
+   "no": 3
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 8,
+  "asked_key_question": 10,
+  "mean_questions_to_people": 4.17,
+  "read_tool_calls": 23,
+  "comparisons": 8,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.085518220",
+  "people_and_judge_cost_usd": "0.004318700",
+  "output": "scratch/coordination-investigation/20261103T173952Z-transcripts"
+ }
+}
