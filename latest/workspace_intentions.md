@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 investigating agent design — intention, 2026-11-03
+
+Owner wants the coordination agent to investigate rather than relay (M45) and to design the new
+behaviour together. Design discussion only, recorded in `stage4_coordination_discussion.md` as it is
+settled. No application code until Increment 3 is published and the design is agreed. Base application
+`4439ff5`, workspace `ae1bf79`.
+
 ## Stage 4 owner decisions M39–M41 — intention and result, 2026-11-03
 
 Owner answered follow-through and case questions while Increment 3 is with Moustafa. Record M39–M41 and

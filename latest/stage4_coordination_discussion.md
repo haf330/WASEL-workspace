@@ -134,6 +134,10 @@ history. This is why M9 exists.
 
 | M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. What counts as late at night is not settled. Not built yet. | Owner, 2026-11-03 |
 
+| M43 | When the manager's decision names nobody, the agent looks for the person to contact. If it cannot identify a reliable person, it asks the manager instead of inferring one. Replaces the "current person holder" prompt rule from the holder label fix. Not built yet. | Owner, 2026-11-03 |
+| M44 | If the company record lacks the first registration time or the delivery branch, the late clock is skipped for that order and logged. The no-action clock still runs. Not built yet. | Owner, 2026-11-03 |
+| M45 | The agent must investigate, not just relay: on a dispute it finds out where the problem lies, for example whether a wrong phone number is with the driver, the merchant or the company. The new behaviour is being designed with the owner. Not built yet. | Owner, 2026-11-03 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
@@ -432,10 +436,9 @@ data in any test or fixture.
 
 ## Open
 
-- Night hours for M42, and whether unknown clock data is skipped and logged in increment 4.
+- Night hours for M42.
 - Owner, 2026-11-03: the live cases show the agent acting almost as a messenger, which is not the
-  intended complexity. The agent loop, tools and instructions are under review. Who acts when the
-  manager names nobody waits for that review.
+  intended complexity. The agent loop, tools and instructions are under review.
 - T009 company questions.
 - Whether trigger volume overwhelms staff. A larger export with step history would measure it.
 - Limits and timings need tuning (M8, M12).
