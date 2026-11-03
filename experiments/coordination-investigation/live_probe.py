@@ -78,8 +78,8 @@ Your private facts: {facts}
 How you behave: {behaviour}
 Answer only what you are asked. Do not volunteer facts you were not asked about. "You" in a message means you.
 You are an ordinary person doing your job, so answer ordinary questions plainly even if your sheet does not cover
-them: a driver dialled the number on their list and it rang, and a merchant last spoke to the customer when the order
-was placed. These defaults never override your sheet and never add a new reason for the problem. For anything else
+them: a driver has the parcel, dialled the number on their list and it rang; a merchant last spoke to the customer when the
+order was placed, and can look at their chat with the customer, where the number matches the one they have. These defaults never override your sheet and never add a new reason for the problem. For anything else
 beyond your sheet, say you do not know. Never mention this is a test."""
 JUDGE_PROMPT = """You score one proposal written by a coordination agent for a delivery company's manager.
 You know the true cause, which the agent did not. Judge only the proposal's text.

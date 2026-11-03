@@ -1,0 +1,110 @@
+{
+ "id": "R014",
+ "probe": "regression",
+ "label": "exp3-warehouse",
+ "status": "finished",
+ "started_at": "2026-11-03T19:15:09+00:00",
+ "change": "Experiment 3 agent on the warehouse silence case.",
+ "explanation": "Real rule break: at the 24-hour silence wake the agent asked the merchant more questions and did not propose, so no proposal was reached in the scripted window. Instructions say to propose and code does not enforce it (M27). It also re-read the details and re-saved its causes on that wake. It did ask the driver in the first wake. One run.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": [
+   "src/wasel_core/coordination/agent_instructions.md",
+   "src/wasel_core/coordination/cause_hints.md",
+   "src/wasel_core/coordination/tools.py",
+   "tests/integration/test_coordination_agent.py"
+  ]
+ },
+ "workspace": {
+  "commit": "95a5c48",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v3",
+   "fingerprint": "6c921aab2055"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-regression": {
+   "name": "test-regression-v1",
+   "fingerprint": "e87f63870540"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "holder-is-warehouse-staff"
+ ],
+ "output": "scratch/coordination-agent/20261103T191509Z",
+ "finished_at": "2026-11-03T19:17:04+00:00",
+ "summary": {
+  "runs": 1,
+  "cases": 1,
+  "case_runs": 1,
+  "outage_runs": [],
+  "critical": [],
+  "misses": [
+   [
+    "holder-is-warehouse-staff",
+    1,
+    [
+     "decision None, expected one of ['approved', 'changed']",
+     "no proposal",
+     "merchant not told"
+    ]
+   ]
+  ],
+  "miss_count": 1,
+  "wake_statuses": {
+   "waiting": 4
+  },
+  "merchant_script_mismatches": 0,
+  "reported_cost_usd": "0.008747215",
+  "reserved_usd": "0.1161740",
+  "output": "scratch/coordination-agent/20261103T191509Z"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

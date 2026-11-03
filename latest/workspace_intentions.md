@@ -7,6 +7,12 @@ cause, what does not fit. Causes get rewritten as evidence narrows them, and "ke
 simulated drivers know whether they have the parcel. Same 5 weak scenarios, once each. Base application `48749e7` plus
 prompt-v2 uncommitted, workspace `cd3da2d`.
 
+### Result — 2026-11-03
+
+prompt-v3, runs R013 and R014. Mixed: headlines improved, but saved causes collapsed, and the agent skipped the 24-hour
+proposal in one run. Phone comparison label fixed. Application changes stay uncommitted while iterating. Next step waits
+for the owner. Private files not opened.
+
 ## Stage 4 agent experiment 2, first guesses and questions — intention, 2026-11-03
 
 Owner said go. Change only the agent's instructions and cause hints: walk the chain of events, remove stock examples,
