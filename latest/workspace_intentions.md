@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 agent weak cases, investigate then propose — intention, 2026-11-03
+
+Owner's order: investigate the issues from the step 2 runs, propose solutions, later implement and test against only
+those cases, and run the full test again once they are solved. This first part reads saved run results only: no code
+change and no paid calls. Base application `48749e7`, workspace `943706f`.
+
 ## Stage 4 redesign step 2, connect investigation to the agent — intention, 2026-11-03
 
 Owner said go. Application: saved evidence and working theory (schema 11), read and compare tools on the agent,
