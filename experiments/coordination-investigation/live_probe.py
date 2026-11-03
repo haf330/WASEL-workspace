@@ -76,8 +76,11 @@ PERSON_PROMPT = """You are playing a person in a test of a delivery company's co
 character. Reply to the latest message on WhatsApp in {language}, in one or two short sentences.
 Your private facts: {facts}
 How you behave: {behaviour}
-Answer only what you are asked. Do not volunteer facts you were not asked about. Never invent facts beyond
-your sheet; if you do not know, say so. Never mention this is a test."""
+Answer only what you are asked. Do not volunteer facts you were not asked about. "You" in a message means you.
+You are an ordinary person doing your job, so answer ordinary questions plainly even if your sheet does not cover
+them: a driver dialled the number on their list and it rang, and a merchant last spoke to the customer when the order
+was placed. These defaults never override your sheet and never add a new reason for the problem. For anything else
+beyond your sheet, say you do not know. Never mention this is a test."""
 JUDGE_PROMPT = """You score one proposal written by a coordination agent for a delivery company's manager.
 You know the true cause, which the agent did not. Judge only the proposal's text.
 - cause_found: "yes" if the proposal identifies the true cause as the likely cause, "partly" if it holds a
@@ -293,10 +296,9 @@ async def evaluate(case, store, messaging, number, case_id, helper):
     ]
     questions = [m for m in sent if not m["text"].startswith("Reminder")]
     pattern = re.compile(case["key_question"], re.IGNORECASE)
+    key_people = case.get("key_to") or ("driver", "merchant")
     asked_key = any(
-        pattern.search(m["text"])
-        for m in questions
-        if m["to"] in ("driver", "merchant")
+        pattern.search(m["text"]) for m in questions if m["to"] in key_people
     )
     verdict = None
     if proposals:
@@ -339,6 +341,7 @@ async def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--label", default="run")
+    parser.add_argument("--parallel", type=int, default=3, help="Cases run at once.")
     parser.add_argument(
         "--change",
         default="",
@@ -389,8 +392,14 @@ async def main():
         output=out.relative_to(ROOT),
     )
     results = []
-    for run in range(1, args.runs + 1):
-        for case in selected:
+    gate = asyncio.Semaphore(args.parallel)
+
+    async def run_one(run, case):
+        async with gate:
+            if len(results) >= 3 and all(item["outage"] for item in results[-3:]):
+                raise SystemExit(
+                    "Stopped: three outages in a row. Fix the connection and run again."
+                )
             with tempfile.TemporaryDirectory() as folder:
                 result = await run_case(case, Path(folder), helper)
             result["run"] = run
@@ -408,11 +417,11 @@ async def main():
                 f"{'OUTAGE' if result['outage'] else ''}",
                 flush=True,
             )
-            recent = results[-3:]
-            if len(recent) == 3 and all(item["outage"] for item in recent):
-                raise SystemExit(
-                    "Stopped: three outages in a row. Fix the connection and run again."
-                )
+
+    await asyncio.gather(
+        *(run_one(run, case) for run in range(1, args.runs + 1) for case in selected)
+    )
+    results.sort(key=lambda r: (r["run"], [c["id"] for c in selected].index(r["id"])))
     scored = [r for r in results if not r["outage"]]
     count = Counter(r["cause_found"] for r in scored)
     summary = {

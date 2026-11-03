@@ -1,0 +1,75 @@
+{
+ "id": "R008",
+ "probe": "investigation",
+ "label": "exp1-realistic-people",
+ "status": "started",
+ "started_at": "2026-11-03T18:40:40+00:00",
+ "change": "Experiment 1: simulated people now know ordinary facts and key-question checks target the deciding fact, because implausible 'I don't know' replies were distorting results. No agent change. New baseline for the weak cases; runs 3 cases at once.",
+ "explanation": "Stopped by the owner before any case finished, in favour of one run per scenario. No result to read.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "25277cd",
+  "changed_files": [
+   "experiments/coordination-investigation/cases.json",
+   "experiments/coordination-investigation/live_probe.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v1",
+   "fingerprint": "9d4792165b62"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v2",
+   "fingerprint": "0241474ad379"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 5,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261103T184040Z-exp1-realistic-people"
+}

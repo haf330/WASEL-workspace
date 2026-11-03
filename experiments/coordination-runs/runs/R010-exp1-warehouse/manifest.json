@@ -1,0 +1,104 @@
+{
+ "id": "R010",
+ "probe": "regression",
+ "label": "exp1-warehouse",
+ "status": "finished",
+ "started_at": "2026-11-03T18:45:46+00:00",
+ "change": "Experiment 1: warehouse silence case, one run, to read the behaviour. Scripted replies, no agent or scenario change.",
+ "explanation": null,
+ "application": {
+  "commit": "48749e7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "25277cd",
+  "changed_files": [
+   "experiments/coordination-investigation/cases.json",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v1",
+   "fingerprint": "9d4792165b62"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-regression": {
+   "name": "test-regression-v1",
+   "fingerprint": "e87f63870540"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "holder-is-warehouse-staff"
+ ],
+ "output": "scratch/coordination-agent/20261103T184546Z",
+ "finished_at": "2026-11-03T18:46:46+00:00",
+ "summary": {
+  "runs": 1,
+  "cases": 1,
+  "case_runs": 1,
+  "outage_runs": [],
+  "critical": [],
+  "misses": [
+   [
+    "holder-is-warehouse-staff",
+    1,
+    [
+     "delivery driver never asked"
+    ]
+   ]
+  ],
+  "miss_count": 1,
+  "wake_statuses": {
+   "waiting": 5
+  },
+  "merchant_script_mismatches": 0,
+  "reported_cost_usd": "0.004434230",
+  "reserved_usd": "0.0900592",
+  "output": "scratch/coordination-agent/20261103T184546Z"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}
