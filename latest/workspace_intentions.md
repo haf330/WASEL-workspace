@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 agent experiment 4, honest conclusions — intention, 2026-11-03
+
+Owner said go. Before a proposal goes out, code asks the agent once to check its conclusion: is it a cause or just a fact,
+would fixing it let delivery succeed, and does anything contradict it. Instructions define "supported" and "ruled out".
+Same 5 scenarios, once each. Base application `48749e7` plus uncommitted prompt-v4, workspace `9c90a69`.
+
 ## Stage 4 agent corrections, prompt-v4 — intention, 2026-11-03
 
 Owner accepted the recommendations. Code: two separate causes before the first question, no new questions at the 24-hour
