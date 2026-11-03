@@ -1,0 +1,17 @@
+# Coordination agent investigation probe (Stage 4 redesign)
+
+Paid check of whether the agent finds where a problem lies, or only relays statements. Design:
+`latest/stage4_investigating_agent_design.md`. The 12 invented scenarios in `cases.json` each have a hidden true
+cause. People are played by a model from private fact sheets and reveal facts only when asked; some are vague,
+wrong or evasive. A separate model call judges each first proposal against the true cause.
+
+```bash
+uv run --project WASEL python experiments/coordination-investigation/live_probe.py --live --runs 3 --label baseline
+```
+
+Without `--live` no call is made. Calls use the coordination ledger. Results go to ignored
+`scratch/coordination-investigation/<timestamp>-<label>/`.
+
+Limits: the scenarios and judge rubric were written by the coding agent, so read the proposals as well as the
+scores. Model-played people differ from real ones. `asked_key_question` is a rough word match. The driver or
+merchant may also phrase a fact differently across runs.

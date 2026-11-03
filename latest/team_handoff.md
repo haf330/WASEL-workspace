@@ -1,5 +1,11 @@
 # Team handoff
 
+## Stage 4 redesign step 1 — verified, 2026-11-03
+
+Application `70b4515` on `main`, simulator schema 4. Order details, phone comparison, earlier-cases read; not connected
+to the agent. Baseline of today's agent on the hidden-cause probe: 7 of 35 scored runs found the true cause. haf330's
+session still holds `coordination/` and schema 11 for step 2, which waits for the owner's go-ahead.
+
 ## Increment 3 routing quality accepted for now — 2026-11-03
 
 Owner accepted it for now (M51). Application `6deda8a` and workspace `2b57dae` are on GitHub, and haf330's

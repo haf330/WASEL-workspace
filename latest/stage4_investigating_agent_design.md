@@ -4,6 +4,24 @@ Agreed with the owner on 2026-11-03 (M45–M50 in `stage4_coordination_discussio
 of this is built. Application work waits for Increment 3 to be published, because it touches the same
 files. Replaces the "ask as little as you can, propose as soon as you can" behaviour of Increment 2.
 
+## Progress
+
+**Step 1, 2026-11-03, application `70b4515`:** simulated order details and original order, phone comparison,
+earlier-cases read, the hidden-cause probe and a baseline. Not connected to the agent.
+
+**Baseline of today's agent:** `experiments/coordination-investigation/`, 12 scenarios × 3 runs, one run lost to a
+provider failure, so 35 scored. The judge found the true cause in 7, part of it in 8, and not in 20. Two proposals
+stated a wrong cause as likely. 19 had a solution that would address the true cause. The agent averaged 1.54
+questions to people and made 1 read call in 35 runs. Agent cost $0.0514, people and judge $0.0060.
+
+**How far to trust it.** The scenarios, rubric and fact sheets were written by the coding agent. The judge can be
+generous: one proposal scored "yes" recommended cancelling "because the merchant requested cancellation", which
+the merchant never did. It also cannot see the order details it is being scored against, so a fair target for the
+redesign is improvement on this same set, not a pass mark. Read the proposals as well as the numbers.
+
+**Step 2, not started:** connect the read tools and comparison, saved working theory (schema 11), question and stop
+rules, new proposal format, reasoning on with models compared, then the same probe again.
+
 ## The problem
 
 In Increment 2 the agent relayed statements. Across a 17-case live run it never called a read tool. It could

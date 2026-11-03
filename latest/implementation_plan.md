@@ -1,5 +1,12 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 redesign step 1 implemented — 2026-11-03
+
+Application `70b4515`. Simulated order details and original order through `CompanyCoordinationPort` (simulator schema
+4), `compare_phones`, `cases_for_order`. **Not connected to the agent.** New `experiments/coordination-investigation/`
+scores whether the agent finds a hidden true cause: today's agent found it in 7 of 35 scored runs. Step 2 is next, on
+the owner's go-ahead. Design: `stage4_investigating_agent_design.md`.
+
 ## Stage 4 increment 3 — local commit, publication and quality acceptance pending — 2026-11-03
 
 Owner clarifications M35–M38 settle same-order cases, explicit mismatched orders, shared exact

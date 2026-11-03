@@ -438,6 +438,12 @@ worse Arabic results, latency and cost. Keep the current model; Increment 3's
 model-quality acceptance remains pending an owner decision. These invented cases cannot prove real-world accuracy,
 privacy or language coverage.
 
+### Redesign step 1 — 2026-11-03
+
+Application `70b4515`: see `stage4_investigating_agent_design.md`, Progress. Baseline: true cause found in 7 of 35
+scored runs. Choices within the decisions: people in this probe are played by a model (M20 had placed this later),
+and a model judges proposals.
+
 ## Excluded
 
 Real CRM, WhatsApp or company connections; any WASEL write to company records; contacting

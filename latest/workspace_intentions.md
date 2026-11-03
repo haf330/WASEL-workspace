@@ -8,6 +8,11 @@ model-played people, and a score for today's agent as the baseline. Not connecte
 theory, new tools and prompt are step 2. Invented data, simulator and recording messaging only; private files not
 opened. Base application `6deda8a`, workspace `05a77f5`.
 
+### Result — 2026-11-03
+
+Built in application `70b4515`; private files not opened. Baseline 7 of 35 found the true cause, about $0.057. Stopped
+before step 2.
+
 ## Stage 4 investigating agent design — intention, 2026-11-03
 
 Owner wants the coordination agent to investigate rather than relay (M45) and to design the new

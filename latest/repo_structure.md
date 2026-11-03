@@ -1,5 +1,12 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 redesign step 1 layout — 2026-11-03
+
+Application `70b4515`: `src/wasel_core/coordination/compare.py`, order details in `domain/logistics.py`,
+`ports/coordination.py` and `simulator/coordination.py`, `tests/integration/test_coordination_order_details.py`.
+Workspace: `experiments/coordination-investigation/`, results in ignored `scratch/coordination-investigation/`;
+design in `latest/stage4_investigating_agent_design.md`.
+
 ## Stage 4 increment 3 layout — local commit, publication pending — 2026-11-03
 
 Local application commit `6deda8a` adds `coordination/routing.py` and its runtime

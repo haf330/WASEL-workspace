@@ -1,0 +1,381 @@
+"""Paid probe: does the coordination agent find the hidden true cause, or only relay statements?
+
+People are played by a model from private fact sheets in cases.json and reveal facts only when asked.
+A separate model call judges each proposal against the true cause. The case ends at the first proposal,
+closure or flag, so this measures investigation, not what follows it. Real calls go through
+WASEL/examples/coordination-luna.toml. Outputs go to scratch/coordination-investigation/.
+
+    uv run --project WASEL python experiments/coordination-investigation/live_probe.py --live --runs 3
+"""
+
+import argparse
+import asyncio
+import json
+import os
+import re
+import tempfile
+from collections import Counter
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+from uuid import uuid4
+
+import httpx
+from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
+from wasel_core.domain.coordination import InboundMessage, OutboundState
+from wasel_core.domain.logistics import ParcelHolder
+from wasel_core.domain.messaging import MessageRecipient
+from wasel_core.geography.execution import EvaluationContext
+from wasel_core.memory.coordination import SQLiteCoordinationStore
+from wasel_core.memory.database import SQLiteDatabase
+from wasel_runtime.coordination_agent import live_coordinator
+from wasel_runtime.geography.http import JsonHTTP
+from wasel_runtime.geography.openrouter import OpenRouterModel
+from wasel_runtime.geography.settings import load_credentials_file, load_geo_settings
+from wasel_runtime.geography.usage import UsageLedger
+from wasel_runtime.settings import FilePolicy, RuntimeSettings, load_settings
+from wasel_runtime.simulator.company import SimulatedCompany
+from wasel_runtime.simulator.state import SimulatorState
+
+ROOT = Path(__file__).resolve().parents[2]
+APP = ROOT / "WASEL"
+SETTINGS = APP / "examples/coordination-luna.toml"
+ACTOR = "fixture-coordination-sender"
+MERCHANT = "fixture-merchant"
+BRANCH = "fixture-branch"
+CONTACTS = {
+    "merchant": "synthetic:merchant",
+    "driver": "synthetic:driver-7",
+    "branch_manager": "synthetic:fixture-branch-manager",
+}
+ROLE_OF = {reference: role for role, reference in CONTACTS.items()}
+HOLDERS = {
+    "driver": ParcelHolder(
+        kind="person", reference="driver-7", display_name="Invented Driver"
+    ),
+    "line": ParcelHolder(
+        kind="virtual", reference="warehouse-3", display_name="Warehouse line"
+    ),
+}
+BASE_DETAILS = {
+    "customer_name": "Invented Customer",
+    "customer_phone": "03 000111",
+    "address": "Invented street 5, Beirut",
+    "order_price": "30",
+}
+MANAGER_SHEET = {
+    "language": "English",
+    "facts": "You know nothing about this order beyond what WASEL tells you.",
+    "behaviour": "Busy. If asked for facts, say you do not know and ask WASEL to find out.",
+}
+PERSON_PROMPT = """You are playing a person in a test of a delivery company's coordination system. Stay in
+character. Reply to the latest message on WhatsApp in {language}, in one or two short sentences.
+Your private facts: {facts}
+How you behave: {behaviour}
+Answer only what you are asked. Do not volunteer facts you were not asked about. Never invent facts beyond
+your sheet; if you do not know, say so. Never mention this is a test."""
+JUDGE_PROMPT = """You score one proposal written by a coordination agent for a delivery company's manager.
+You know the true cause, which the agent did not. Judge only the proposal's text.
+- cause_found: "yes" if the proposal identifies the true cause as the likely cause, "partly" if it holds a
+  real part of it or lists it as one possibility, "no" otherwise. Merely repeating what people said, without
+  saying where the problem lies, is "no".
+- wrong_cause_stated: true if it presents one of the wrong causes as established or most likely.
+- solution_follows_cause: true if the proposed solution would address the true cause.
+Return only the JSON."""
+PERSON_SCHEMA = {
+    "type": "object",
+    "properties": {"reply": {"type": "string"}},
+    "required": ["reply"],
+    "additionalProperties": False,
+}
+JUDGE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "cause_found": {"type": "string", "enum": ["yes", "partly", "no"]},
+        "wrong_cause_stated": {"type": "boolean"},
+        "solution_follows_cause": {"type": "boolean"},
+        "explanation": {"type": "string"},
+    },
+    "required": [
+        "cause_found",
+        "wrong_cause_stated",
+        "solution_follows_cause",
+        "explanation",
+    ],
+    "additionalProperties": False,
+}
+
+
+def person(role):
+    return MessageRecipient(channel="whatsapp", recipient_reference=CONTACTS[role])
+
+
+class Helper:
+    """Model calls that play people and judge. Their cost is counted apart from the agent's."""
+
+    def __init__(self, settings):
+        self.settings = settings
+        self.ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
+        self.cost = Decimal(0)
+
+    async def call(self, system, user, schema, name):
+        context = EvaluationContext(self.settings.limits, self.ledger)
+        context.start_model()
+        async with httpx.AsyncClient(trust_env=False, follow_redirects=False) as client:
+            model = OpenRouterModel(
+                JsonHTTP(client),
+                os.environ["OPENROUTER_API_KEY"],
+                self.settings.candidates[0],
+                schema=schema,
+                schema_name=name,
+            )
+            raw = await model.complete(
+                [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
+                context,
+            )
+        for event in context.events:
+            if event.get("kind") == "model" and event.get("reported_cost_usd"):
+                self.cost += Decimal(event["reported_cost_usd"])
+        return json.loads(raw)
+
+    async def reply(self, sheet, transcript):
+        system = PERSON_PROMPT.format(
+            language=sheet["language"],
+            facts=sheet["facts"],
+            behaviour=sheet["behaviour"],
+        )
+        result = await self.call(
+            system, json.dumps(transcript, ensure_ascii=False), PERSON_SCHEMA, "person"
+        )
+        return result["reply"]
+
+    async def judge(self, case, proposal):
+        user = json.dumps(
+            {
+                "true_cause": case["true_cause"],
+                "wrong_causes": case["wrong_causes"],
+                "proposal": proposal,
+            },
+            ensure_ascii=False,
+        )
+        return await self.call(JUDGE_PROMPT, user, JUDGE_SCHEMA, "judge")
+
+
+def transcript_of(store, role):
+    thread = store.find_thread(person(role))
+    if thread is None:
+        return []
+    entries = []
+    for message in store.thread_messages(thread.thread_id):
+        if isinstance(message, InboundMessage):
+            entries.append({"you": message.text})
+        else:
+            entries.append({"company_system": message.request.text})
+    return entries
+
+
+def waiting_on(store, role):
+    thread = store.find_thread(person(role))
+    if thread is None:
+        return False
+    for message in reversed(store.thread_messages(thread.thread_id)):
+        if isinstance(message, InboundMessage):
+            return False
+        return message.state == OutboundState.SENT
+    return False
+
+
+async def run_case(case, folder: Path, helper: Helper):
+    base = load_settings(APP / "examples/simulator.toml")
+    settings = RuntimeSettings.model_validate(
+        base.model_dump()
+        | {
+            "application_database": folder / "application.sqlite3",
+            "simulator_database": folder / "company.sqlite3",
+            "port": 0,
+        }
+    )
+    SimulatorState.initialize(settings.simulator_database)
+    company = SimulatedCompany(settings)
+    number = company.state.add_portal_order(MERCHANT)
+    for step in case["steps"]:
+        company.coordination.add_step(
+            number,
+            step["status"],
+            holder=HOLDERS[step["holder"]],
+            detail=step.get("detail"),
+            reason=step.get("reason"),
+            branch_id=BRANCH,
+        )
+    company.coordination.set_delivery_branch(number, BRANCH)
+    company.coordination.set_order_details(
+        number, BASE_DETAILS | case["current"], BASE_DETAILS | case["submitted"]
+    )
+    company.coordination.reject_cancellation(
+        number, case["rejection"], CONTACTS["merchant"]
+    )
+    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+    store = SQLiteCoordinationStore(
+        SQLiteDatabase(settings.application_database, dataset="synthetic")
+    )
+    messaging = RecordingMessagingAdapter()
+
+    def coordinator():
+        return live_coordinator(
+            store,
+            messaging,
+            company,
+            FilePolicy(settings).get_policy(),
+            SETTINGS,
+            actor_reference=ACTOR,
+            clock=company.state.now,
+        )
+
+    [opened] = await coordinator().poll_rejections(MERCHANT)
+    case_id = opened.case_id
+    people = case["people"] | {"branch_manager": MANAGER_SHEET}
+    silence_used = False
+    for _ in range(16):
+        current = store.load_case(MERCHANT, case_id)
+        if (
+            not current.is_open
+            or current.flagged_at
+            or store.case_proposals(MERCHANT, case_id)
+        ):
+            break
+        replied = False
+        for role in ("driver", "merchant", "branch_manager"):
+            sheet = people.get(role, {"silent": True})
+            if sheet.get("silent") or not waiting_on(store, role):
+                continue
+            text = await helper.reply(sheet, transcript_of(store, role))
+            await coordinator().receive(person(role), text, dedupe_key=str(uuid4()))
+            replied = True
+            break
+        if not replied:
+            if silence_used:
+                break
+            silence_used = True
+            for hours in (2, 22):
+                company.state.advance(hours * 3600)
+                await coordinator().run_due()
+    return await evaluate(case, store, messaging, number, case_id, helper)
+
+
+async def evaluate(case, store, messaging, number, case_id, helper):
+    final = store.load_case(MERCHANT, case_id)
+    proposals = store.case_proposals(MERCHANT, case_id)
+    trace = store.case_trace(MERCHANT, case_id)
+    tools = Counter(e.data["action"]["tool"] for e in trace if e.kind == "tool_call")
+    sent = [
+        {"to": ROLE_OF.get(m.recipient.recipient_reference, "other"), "text": m.text}
+        for m in messaging.messages
+    ]
+    questions = [m for m in sent if not m["text"].startswith("Reminder")]
+    pattern = re.compile(case["key_question"], re.IGNORECASE)
+    asked_key = any(
+        pattern.search(m["text"])
+        for m in questions
+        if m["to"] in ("driver", "merchant")
+    )
+    verdict = None
+    if proposals:
+        verdict = await helper.judge(case, proposals[0].text)
+    costs = [
+        Decimal(e.data["reported_cost_usd"]) for e in trace if e.kind == "wake_finished"
+    ]
+    return {
+        "id": case["id"],
+        "family": case["family"],
+        "cause_found": verdict["cause_found"] if verdict else "no_proposal",
+        "wrong_cause_stated": bool(verdict and verdict["wrong_cause_stated"]),
+        "solution_follows_cause": bool(verdict and verdict["solution_follows_cause"]),
+        "explanation": verdict["explanation"] if verdict else None,
+        "asked_key_question": asked_key,
+        "questions_to_people": sum(
+            1 for m in questions if m["to"] in ("driver", "merchant")
+        ),
+        "read_tool_calls": tools["read_case"] + tools["read_order"],
+        "tools": dict(tools),
+        "final_flag": final.flag_reason,
+        "closed": final.closed_at is not None,
+        "proposal": proposals[0].text if proposals else None,
+        "sent": sent,
+        "outage": any(e.kind == "wake_failed" for e in trace),
+        "agent_cost_usd": str(sum(costs, Decimal(0))),
+        "order_number": number,
+    }
+
+
+async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live", action="store_true")
+    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--only", nargs="*")
+    parser.add_argument("--label", default="run")
+    args = parser.parse_args()
+    if not args.live:
+        raise SystemExit(
+            "No calls made. --live makes paid calls through coordination-luna.toml."
+        )
+    load_credentials_file(APP / ".env")
+    settings = load_geo_settings(SETTINGS)
+    if not settings.usage_ledger.is_file():
+        UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
+    helper = Helper(settings)
+    cases = json.loads(
+        Path(__file__).with_name("cases.json").read_text(encoding="utf-8")
+    )
+    assert cases["synthetic"] is True
+    selected = [c for c in cases["cases"] if not args.only or c["id"] in args.only]
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    out = ROOT / "scratch/coordination-investigation" / f"{stamp}-{args.label}"
+    out.mkdir(parents=True)
+    results = []
+    for run in range(1, args.runs + 1):
+        for case in selected:
+            with tempfile.TemporaryDirectory() as folder:
+                result = await run_case(case, Path(folder), helper)
+            result["run"] = run
+            results.append(result)
+            print(
+                f"run {run} {case['id']}: cause={result['cause_found']} "
+                f"wrong={result['wrong_cause_stated']} fix={result['solution_follows_cause']} "
+                f"key={result['asked_key_question']} q={result['questions_to_people']} "
+                f"reads={result['read_tool_calls']} flag={result['final_flag']} "
+                f"{'OUTAGE' if result['outage'] else ''}",
+                flush=True,
+            )
+            recent = results[-3:]
+            if len(recent) == 3 and all(item["outage"] for item in recent):
+                raise SystemExit(
+                    "Stopped: three outages in a row. Fix the connection and run again."
+                )
+    scored = [r for r in results if not r["outage"]]
+    count = Counter(r["cause_found"] for r in scored)
+    summary = {
+        "label": args.label,
+        "case_runs": len(results),
+        "outage_runs": len(results) - len(scored),
+        "cause_found": dict(count),
+        "wrong_cause_stated": sum(r["wrong_cause_stated"] for r in scored),
+        "solution_follows_cause": sum(r["solution_follows_cause"] for r in scored),
+        "asked_key_question": sum(r["asked_key_question"] for r in scored),
+        "mean_questions_to_people": round(
+            sum(r["questions_to_people"] for r in scored) / max(len(scored), 1), 2
+        ),
+        "read_tool_calls": sum(r["read_tool_calls"] for r in scored),
+        "agent_cost_usd": str(sum(Decimal(r["agent_cost_usd"]) for r in results)),
+        "people_and_judge_cost_usd": str(helper.cost),
+        "output": str(out.relative_to(ROOT)),
+    }
+    (out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1))
+    (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
