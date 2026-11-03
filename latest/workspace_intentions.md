@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 agent experiment 2, first guesses and questions — intention, 2026-11-03
+
+Owner said go. Change only the agent's instructions and cause hints: walk the chain of events, remove stock examples,
+hints that say which fact separates causes and who knows it. Test the same 5 weak scenarios once each and read the
+transcripts. Hints stay an unreviewed draft. Base application `48749e7`, workspace `33b1508`.
+
 ## Stage 4 agent experiments, realistic test people first — intention, 2026-11-03
 
 Owner agreed five experiments, one step at a time: realistic simulated people (baseline), better first guesses and
