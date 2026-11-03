@@ -144,6 +144,8 @@ history. This is why M9 exists.
 | M49 | A wide written list of possible causes per reason guides the agent as hints, not a fixed flow. The list needs owner review; the current draft is unreviewed and is not company knowledge. Not built yet. | Owner, 2026-11-03 |
 | M50 | Investigation stops when one cause is clearly supported, when no remaining question could change the solution, at 3 questions per person per case, or under the 24-hour silence rule. The limit is a guess to tune. Not built yet. | Owner, 2026-11-03 |
 
+| M51 | Increment 3's routing quality is accepted for now: safe but not good enough yet. No wrong assignments were observed, but 7 of 24 clear replies were held for an unnecessary question, and the Arabic two-order reply is the weak spot. To be improved separately. This does not change the router model. | Owner, 2026-11-03 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

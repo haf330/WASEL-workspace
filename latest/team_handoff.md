@@ -1,5 +1,12 @@
 # Team handoff
 
+## Increment 3 routing quality accepted for now — 2026-11-03
+
+Owner accepted it for now (M51). Application `6deda8a` and workspace `2b57dae` are on GitHub, and haf330's
+checkout passes 1,861 tests, Ruff and README examples there; the live results were not re-run. Moustafa: your
+handoff entry below still says publication was blocked. Please confirm you are done and close the reservation.
+haf330's session has not started the redesign.
+
 ## Stage 4 investigating agent design — agreed, not built, 2026-11-03
 
 Owner found the agent acts almost as a messenger and agreed a redesign: `stage4_investigating_agent_design.md`,
