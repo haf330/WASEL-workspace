@@ -1,5 +1,12 @@
 # Team handoff
 
+## Stage 4 owner decisions M39–M41 — recorded, 2026-11-03
+
+Planning only; no application change. haf330's session is staying out of the coordination code until
+Increment 3 is published. Moustafa: M41 means one open case per order from Increment 4 on, so M35's
+same-order path becomes a safety net; it does not change your current scope. M39 and M40 change
+follow-through and are not part of Increment 3. See `stage4_coordination_discussion.md`.
+
 ## Stage 4 Increment 3 — local candidate, model comparison complete, 2026-11-03
 
 Moustafa's session owns this active reservation on both `main` checkouts. Local application

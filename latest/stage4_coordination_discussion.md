@@ -128,6 +128,10 @@ history. This is why M9 exists.
 | M37 | A shared phrase may be attributed to two cases only when the message explicitly names both orders and the same exact words apply to both. Unclear references remain held. | Owner, 2026-11-02 |
 | M38 | A later clarification naming one eligible case can resolve a saved ambiguous reply. Keep the original words and the clarification as separate routing evidence. If the clarification still leaves several cases, keep the original unassigned and ask which issue. | Owner, 2026-11-02 |
 
+| M39 | A manager's reply to a refusal notice, giving a new plan, is recorded as a changed decision with their exact words. No second approval. Supersedes the extra round recorded in the increment 2 revision. Not built yet. | Owner, 2026-11-03 |
+| M40 | If someone said they will act and no company change appears, the agent follows up with that person. Timing, number of follow-ups and what happens after them are not settled. Not built yet. | Owner, 2026-11-03 |
+| M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Not built yet. | Owner, 2026-11-03 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
@@ -426,6 +430,8 @@ data in any test or fixture.
 
 ## Open
 
+- Follow-up details for M40. Whether unknown clock data needs handling in increment 4, and whether a
+  first `Delay` waits before the agent acts: both raised with the owner 2026-11-03, not settled.
 - T009 company questions.
 - Whether trigger volume overwhelms staff. A larger export with step history would measure it.
 - Limits and timings need tuning (M8, M12).

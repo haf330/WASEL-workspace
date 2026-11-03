@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 owner decisions M39–M41 — intention and result, 2026-11-03
+
+Owner answered follow-through and case questions while Increment 3 is with Moustafa. Record M39–M41 and
+the remaining questions; review real agent output with the owner. No application code. Base application
+`4439ff5`, workspace `ccd9abe`. Result: recorded as intended; nothing built.
+
 ## Stage 4 increment 3, multi-case reply attribution — intention, 2026-11-02
 
 Owner said to proceed with Increment 3 from the critical assessment. Scope: one
