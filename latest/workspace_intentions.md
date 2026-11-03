@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 test run versioning — intention, 2026-11-03
+
+Owner decided (M53) that test runs are versioned: prompts, settings, models and configuration, and each version carries a
+brief explanation of its result. Workspace test scripts and a committed log only; no product code. Earlier runs get
+reconstructed entries, marked as such. Base application `48749e7`, workspace `f54715e`.
+
 ## Stage 4 agent weak cases, investigate then propose — intention, 2026-11-03
 
 Owner's order: investigate the issues from the step 2 runs, propose solutions, later implement and test against only
