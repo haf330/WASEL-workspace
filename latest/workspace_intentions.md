@@ -1,10 +1,5 @@
 # Workspace intentions
 
-## Stage 4 prompt review handover — 2026-11-03
-
-Owner asked for a detailed prompt so another session can review the agent's prompt with them. Written to
-`latest/stage4_prompt_review_prompt.md`. No agent change and no paid calls.
-
 ## Stage 4 agent, two fixes and a diagram for the owner's debugging — intention, 2026-11-03
 
 Owner direction: make the two code fixes (no proposing while waiting on replies, no questioning the manager mid-investigation)
