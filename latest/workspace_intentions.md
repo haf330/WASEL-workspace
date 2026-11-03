@@ -6,6 +6,12 @@ Owner said go. Change only the agent's instructions and cause hints: walk the ch
 hints that say which fact separates causes and who knows it. Test the same 5 weak scenarios once each and read the
 transcripts. Hints stay an unreviewed draft. Base application `48749e7`, workspace `33b1508`.
 
+### Result — 2026-11-03
+
+prompt-v2, runs R011 and R012. Deciding questions now come out in most cases; stated causes lag behind them. Application
+prompt changes stay uncommitted while iterating, with an exact copy in `experiments/coordination-runs/prompts/`. The full
+regression set has not run on prompt-v2. Private files not opened.
+
 ## Stage 4 agent experiments, realistic test people first — intention, 2026-11-03
 
 Owner agreed five experiments, one step at a time: realistic simulated people (baseline), better first guesses and
