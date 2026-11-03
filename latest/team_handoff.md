@@ -15,13 +15,13 @@ Increment 3 is published. Moustafa: M41 means one open case per order from Incre
 same-order path becomes a safety net; it does not change your current scope. M39 and M40 change
 follow-through and are not part of Increment 3. See `stage4_coordination_discussion.md`.
 
-## Stage 4 Increment 3 — local candidate, model comparison complete, 2026-11-03
+## Stage 4 Increment 3 — local app commit, publication blocked, 2026-11-03
 
-Moustafa's session owns this active reservation on both `main` checkouts. Local application
-changes add schema 10 reply holds, exact multi-case excerpts, bounded M17 routing, clarification,
+Local application commit `6deda8a` on `main` adds schema 10 reply holds, exact multi-case excerpts,
+bounded M17 routing, clarification,
 case-scoped reads, claim integrity, and shared-span redaction. M36 is recorded as an operational
 clarification of M17, not a revision: explicit other-order evidence defeats the one-case shortcut.
-The affected coordination suite passes 136 tests, the full suite 1,860, plus Ruff and 11
+The full suite passes 1,861 tests, plus Ruff and 11
 README examples. The final lean routing prompt scored 17/24 pass^1 and 4/8 pass^3 on
 eight invented patterns × 3 real model calls; seven
 clear replies were held, with no observed wrong assignment. $0.0020 model-reported cost,
@@ -34,10 +34,14 @@ four unnecessary holds, zero final wrong assignments, $0.0045252 reported cost, 
 two-order reply in all three runs; the baseline held that reply twice. No production
 model change is justified by this small sample. Initial provider denials were caused by
 an inherited environment key differing from the ignored project key and are excluded
-from quality scoring. Increment 3 remains pending owner quality disposition. The
-application candidate is not yet committed or published; this workspace record covers
-the pending candidate and comparison, not a completed increment. Preserve the unrelated untracked playground
-lockfile and Stage 4 brief.
+from quality scoring. The full 1,861-test suite and Ruff passed after a deterministic
+guard for bare known other-order numbers was added. The application commit is local:
+automatic approval review timed out, then repeatedly reported reviewer capacity when
+the required application fetch was attempted. No application or matching workspace
+push is claimed. Keep Moustafa's Increment 3 coordination-file reservation until both
+repositories are published and verified; haf330 should then fetch both before editing
+M39–M50. Model-quality acceptance remains pending. Preserve the unrelated untracked
+playground lockfile and Stage 4 brief.
 
 ## Stage 4 holder label fix — verified, 2026-11-02
 
@@ -50,7 +54,7 @@ checks; live 17 × 1 and 5 × 2, 0 critical, $0.0649. Dashboard 37/69. Moustafa'
 reservation below has ended: role and prompt edits are free for that work. Increment 3 is reserved by
 Moustafa's session; haf330's session is not building it.
 
-## Active task: Stage 4 Increment 3 reply attribution — reserved 2026-11-02
+## Increment 3 reservation history — opened 2026-11-02, publication pending
 
 Owner: Moustafa's Codex session, sequential `main` in both private repositories.
 Bases before reservation: application `5fe909e`, workspace `e8b814b`.

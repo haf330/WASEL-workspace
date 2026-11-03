@@ -1,15 +1,15 @@
 # WASEL — Scalable Repository Structure
 
-## Stage 4 increment 3 layout — local, quality decision pending — 2026-11-03
+## Stage 4 increment 3 layout — local commit, publication pending — 2026-11-03
 
-The application checkout adds `coordination/routing.py` and its runtime
+Local application commit `6deda8a` adds `coordination/routing.py` and its runtime
 `routing_instructions.md`; `CaseCoordinator.receive` calls this bounded router for several open
 cases. `memory/coordination.py` stores exact case excerpts and held replies; `memory/database.py`
 adds schema 10. `wasel_runtime/coordination_agent.py` gives the router the coordination model's
 settings and shared usage ledger. Routing unit tests and coordination storage/agent integration
 tests cover assignment, isolation, ambiguity and later clarification. The workspace's
 `experiments/coordination-agent/reply_attribution_probe.py` uses invented replies for a paid live
-check, with generated reports under ignored `scratch/`. The affected 136 and full 1,860
+check, with generated reports under ignored `scratch/`. The full 1,861
 application tests pass. The final prompt's live check scored 17/24 pass^1 and 4/8 pass^3;
 all seven misses were unnecessary holds. The router remains pending an owner quality decision.
 An experiment-only GPT-5.6 Luna override passed 20/24 on the same 24 invented calls,

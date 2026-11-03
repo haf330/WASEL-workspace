@@ -1,12 +1,12 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## Stage 4 increment 3 — local implementation, quality decision pending — 2026-11-03
+## Stage 4 increment 3 — local commit, publication and quality acceptance pending — 2026-11-03
 
 Owner clarifications M35–M38 settle same-order cases, explicit mismatched orders, shared exact
-phrases and later clarification. The current application checkout implements case-scoped reply
+phrases and later clarification. Local application commit `6deda8a` implements case-scoped reply
 attribution with one bounded M17 call for several open cases, a deterministic single-case guard,
 durable holds, atomic exact-excerpt links, case-scoped reads and claim integrity. Schema 10 needs
-`db-upgrade` on older synthetic databases. The affected 136 and full 1,860 tests pass; Ruff and
+`db-upgrade` on older synthetic databases. The full 1,861 tests pass; Ruff and
 11 README examples pass. The final prompt's invented-data live probe scored 17/24 pass^1,
 4/8 pass^3, seven unnecessary holds and no observed wrong assignment; $0.0020 model-reported
 cost. A second, longer prompt did not improve pass^1 and cost more, so it was reverted. The
@@ -16,7 +16,8 @@ trials passed 20/24 and 6/8 pass^3, with four unnecessary holds, zero final wron
 assignments, $0.0045252 reported cost and 3.07 seconds mean latency. The current model
 cost $0.0020009 and averaged 2.57 seconds; the alternate failed all three Arabic split
 replies, so it is not a clear replacement. The seven original misses came from model
-`unclear` answers, not code rejection. Keep Increment 3 pending an owner quality decision.
+`unclear` answers, not code rejection. The implementation is locally committed but
+remote publication is pending; quality acceptance remains pending an owner decision.
 Delay triggers and follow-through state extensions remain
 separate increments.
 
@@ -798,7 +799,7 @@ Dashboard: 18 of 52 whole-project items are complete, splitting five new contrac
 
 Implement small increments together. The stages below are proposals; revise their scope and order when evidence supports a better approach. Define acceptance criteria for each selected increment before implementing it.
 
-The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 37 of 70 mapped WASEL work items; the new Increment 3 item stays pending until live verification. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
+The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 37 of 70 mapped WASEL work items; the Increment 3 item stays pending until model-quality acceptance. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
 
 ## Current progress — 2026-10-27
 

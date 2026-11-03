@@ -390,16 +390,16 @@ who acts when the manager names nobody, and the agent is asked once before sleep
 × 1 before that fix, 0 critical, 15/17, with one of the misses that finding and the other a probe gap; then
 5 affected scenarios × 2 after it, 0 critical, 10/10, $0.0649 reported in total. 1,845 tests pass.
 
-### Increment 3: multi-case reply attribution — local candidate, 2026-11-03
+### Increment 3: multi-case reply attribution — local commit, publication pending, 2026-11-03
 
 Owner clarifications M35–M38 settle case-level ambiguity without revising M17's stated rule.
-The current application checkout has schema 10 and adds durable held replies, one bounded
+Local application commit `6deda8a` has schema 10 and adds durable held replies, one bounded
 structured router call for several open cases, exact-excerpt links, case-scoped message views
 and claim checks. With one open case, an explicit other-order reference is held without a
 routing call. A later explicit clarification can resolve a saved ambiguous reply; the original
 words remain separate from the clarification. No delay trigger or company integration changed.
 
-**Offline evidence:** 136 affected and 1,860 full application tests pass, plus Ruff and 11
+**Offline evidence:** 1,861 full application tests pass, plus Ruff and 11
 README examples. A temporary Windows encoding failure in an unrelated package test was
 resolved by running the suite in UTF-8 mode.
 
@@ -428,10 +428,10 @@ override. [OpenRouter's current model page](https://openrouter.ai/openai/gpt-5.6
 listed Azure at $0.20/M input and $1.20/M output tokens and JSON-schema output
 support on 2026-11-03.
 
-**Disposition:** local candidate, not yet a verified shared increment. The small
-gain does not justify a production model change, especially with worse Arabic
-results, latency and cost. Keep the current model and Increment 3 pending owner
-quality disposition. These invented cases cannot prove real-world accuracy,
+**Disposition:** the conservative implementation is locally committed; remote publication
+must complete before the teammate edits the same files. The small gain does not justify a model change, especially with
+worse Arabic results, latency and cost. Keep the current model; Increment 3's
+model-quality acceptance remains pending an owner decision. These invented cases cannot prove real-world accuracy,
 privacy or language coverage.
 
 ## Excluded

@@ -1,8 +1,8 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
-## Stage 4 increment 3 — local implementation, quality decision pending — 2026-11-03
+## Stage 4 increment 3 — local commit, publication and quality acceptance pending — 2026-11-03
 
-The current application checkout adds M16–M17 case attribution to the existing simulated
+Local application commit `6deda8a` adds M16–M17 case attribution to the existing simulated
 coordination agent. A reply stays on its person's thread. One eligible case needs no routing model
 call unless the reply explicitly names another order (M36). Several cases use one bounded structured
 call to propose exact words for eligible cases; code validates the case, order and excerpt before
@@ -13,7 +13,7 @@ establish merchant scope.
 Case reads project assigned inbound excerpts, mask another order in a shared excerpt and redact
 combined outbound text; cited claims cannot use words outside the assigned excerpt. SQLite schema
 10 adds durable reply holds; run `db-upgrade`
-on older synthetic databases. The affected 136 and full 1,860 tests pass, with Ruff and README
+on older synthetic databases. The full 1,861 tests pass, with Ruff and README
 examples. On eight invented reply patterns × 3 live calls, 17/24 passed and 4/8 met pass^3;
 seven clear replies were held, with no wrong case assignment observed. Model-reported cost was
 $0.0020. The router remains pending an owner quality decision; these cases do not prove privacy.
