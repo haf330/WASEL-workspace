@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 agent experiments, realistic test people first — intention, 2026-11-03
+
+Owner agreed five experiments, one step at a time: realistic simulated people (baseline), better first guesses and
+questions, structured thinking, honest conclusions, asking everyone who might know. This entry starts with experiment 1
+and parallel test running: workspace test scripts and scenarios only, no agent change. Each run is versioned with an
+explanation (M53). Invented data; private files not opened. Base application `48749e7`, workspace `121b75f`.
+
 ## Stage 4 test run versioning — intention, 2026-11-03
 
 Owner decided (M53) that test runs are versioned: prompts, settings, models and configuration, and each version carries a
