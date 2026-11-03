@@ -7,6 +7,11 @@ silence wake. Instructions: what does not fit must become a cause or question, a
 message is stronger than memory but stays their claim, and M54 on asking merchants to ask the customer. Same 5 weak
 scenarios, once each. Base application `48749e7` plus uncommitted prompt-v3, workspace `6dc6169`.
 
+### Result — 2026-11-03
+
+prompt-v4, runs R015 and R016. Theories and the silence rule improved; bad-hour went backwards and cost rose. Application
+changes stay uncommitted while iterating. Next step waits for the owner. Private files not opened.
+
 ## Stage 4 agent experiment 3, structured thinking — intention, 2026-11-03
 
 Owner said start. Structured thinking before a question or proposal: facts established, what would prove or disprove each

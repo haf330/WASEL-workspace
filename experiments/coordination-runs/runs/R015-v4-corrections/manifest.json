@@ -1,0 +1,104 @@
+{
+ "id": "R015",
+ "probe": "investigation",
+ "label": "v4-corrections",
+ "status": "finished",
+ "started_at": "2026-11-03T19:31:00+00:00",
+ "change": "Corrections after experiment 3: two separate causes before the first question, no new questions at the silence wake, what does not fit must become a cause or question, merchant's report of the customer's message is enough, M54 asking merchants to ask customers.",
+ "explanation": "Best parcel run so far: separate causes, the parcel cause saved with evidence, and a false cause ruled out. The typo case also found the right number and solution, and things now get ruled out. But bad-hour went backwards: it asked about availability at 10am, the simulated merchant deflected, and it never asked when the customer can be reached, then gave a plain fact as its 'most likely cause'. The label run explained the label and stopped, without asking why nobody answered. Cost rose to about 0.046, up from 0.034 at prompt-v2. Single runs.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": [
+   "src/wasel_core/coordination/agent_instructions.md",
+   "src/wasel_core/coordination/cause_hints.md",
+   "src/wasel_core/coordination/tools.py",
+   "tests/integration/test_coordination_agent.py"
+  ]
+ },
+ "workspace": {
+  "commit": "3529260",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v4",
+   "fingerprint": "eeb57603d670"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261103T193100Z-v4-corrections",
+ "finished_at": "2026-11-03T19:37:26+00:00",
+ "summary": {
+  "label": "v4-corrections",
+  "case_runs": 4,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 2,
+   "partly": 1,
+   "no": 1
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 3,
+  "asked_key_question": 3,
+  "mean_questions_to_people": 4.75,
+  "read_tool_calls": 6,
+  "comparisons": 7,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.045701035",
+  "people_and_judge_cost_usd": "0.001932675",
+  "output": "scratch/coordination-investigation/20261103T193100Z-v4-corrections"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}
