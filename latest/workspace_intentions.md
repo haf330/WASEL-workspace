@@ -8,6 +8,11 @@ question limit and phone-sharing rule (M47, M50), who acts (M43), new instructio
 probe, with the 7 of 35 baseline to compare, and the rejected-cancellation probe for regressions. M39–M41 and delays
 stay out. Invented data only; private files not opened. Base application `70b4515`, workspace `427c352`.
 
+### Result — 2026-11-03
+
+Built in application `48749e7` and verified; private files not opened. 26 of 36 true causes found against 7 of 35; off and low showed no clear
+difference, so reasoning stays off. Regression 17 of 17. Stopped before the next step.
+
 ## Stage 4 redesign step 1, company data, compare tool and baseline — intention, 2026-11-03
 
 Owner closed Moustafa's reservation and put the redesign first (M52). This step: simulated order details and

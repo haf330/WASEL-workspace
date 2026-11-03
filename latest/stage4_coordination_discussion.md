@@ -444,6 +444,13 @@ Application `70b4515`: see `stage4_investigating_agent_design.md`, Progress. Bas
 scored runs. Choices within the decisions: people in this probe are played by a model (M20 had placed this later),
 and a model judges proposals.
 
+### Redesign step 2: the agent investigates — 2026-11-03
+
+Results and limits are in `stage4_investigating_agent_design.md`, Progress. Rejected-cancellation probe 17 of 17 with no
+critical failure on the final code. Our reading, for the owner to overrule: M50's question limit covers the
+investigation and ends at the manager's decision. Six causes per case is our limit. Draft cause hints (M49) still await
+owner review. M29's reasoning comparison gave no clear difference; the setting stays off.
+
 ## Excluded
 
 Real CRM, WhatsApp or company connections; any WASEL write to company records; contacting

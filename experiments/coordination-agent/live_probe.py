@@ -100,7 +100,7 @@ def waiting_on(store, role):
 
 
 def asked_to_act(store, role):
-    """True when the latest thing asked of this person is whether they will apply a decision."""
+    """True once this person has been asked whether they will apply a decision."""
     thread = store.find_thread(person(role))
     if thread is None:
         return False
@@ -109,7 +109,7 @@ def asked_to_act(store, role):
         for m in store.thread_messages(thread.thread_id)
         if isinstance(m, OutboundMessage) and not m.dedupe_key.startswith("reminder:")
     ]
-    return bool(outbound) and "Will you do this?" in outbound[-1].request.text
+    return any("Will you do this?" in m.request.text for m in outbound)
 
 
 async def run_case(case, folder: Path, reports: list):

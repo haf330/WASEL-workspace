@@ -25,7 +25,7 @@ from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.domain.coordination import InboundMessage, OutboundState
 from wasel_core.domain.logistics import ParcelHolder
 from wasel_core.domain.messaging import MessageRecipient
-from wasel_core.geography.execution import EvaluationContext
+from wasel_core.geography.execution import DependencyFailure, EvaluationContext
 from wasel_core.memory.coordination import SQLiteCoordinationStore
 from wasel_core.memory.database import SQLiteDatabase
 from wasel_runtime.coordination_agent import live_coordinator
@@ -119,6 +119,17 @@ class Helper:
         self.cost = Decimal(0)
 
     async def call(self, system, user, schema, name):
+        # A provider hiccup on a simulated person or the judge must not end the whole run.
+        for pause in (20, 60):
+            try:
+                return await self.call_once(system, user, schema, name)
+            except DependencyFailure as failure:
+                if not failure.temporary:
+                    raise
+                await asyncio.sleep(pause)
+        return await self.call_once(system, user, schema, name)
+
+    async def call_once(self, system, user, schema, name):
         context = EvaluationContext(self.settings.limits, self.ledger)
         context.start_model()
         async with httpx.AsyncClient(trust_env=False, follow_redirects=False) as client:
@@ -298,7 +309,9 @@ async def evaluate(case, store, messaging, number, case_id, helper):
         "questions_to_people": sum(
             1 for m in questions if m["to"] in ("driver", "merchant")
         ),
-        "read_tool_calls": tools["read_case"] + tools["read_order"],
+        "read_tool_calls": tools["read_order_details"] + tools["read_earlier_cases"],
+        "comparisons": tools["compare_phones"],
+        "theory_updates": tools["update_theory"],
         "tools": dict(tools),
         "final_flag": final.flag_reason,
         "closed": final.closed_at is not None,
@@ -316,12 +329,24 @@ async def main():
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--label", default="run")
+    parser.add_argument(
+        "--reasoning", help="Override reasoning_effort for this comparison run."
+    )
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
             "No calls made. --live makes paid calls through coordination-luna.toml."
         )
     load_credentials_file(APP / ".env")
+    global SETTINGS
+    if args.reasoning:
+        # A copy beside the original, so its relative ledger and log paths stay the same.
+        text = SETTINGS.read_text(encoding="utf-8")
+        override = re.sub(
+            r'reasoning_effort = "\w+"', f'reasoning_effort = "{args.reasoning}"', text
+        )
+        SETTINGS = SETTINGS.with_name(f".probe-reasoning-{args.reasoning}.toml")
+        SETTINGS.write_text(override, encoding="utf-8")
     settings = load_geo_settings(SETTINGS)
     if not settings.usage_ledger.is_file():
         UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
@@ -368,6 +393,8 @@ async def main():
             sum(r["questions_to_people"] for r in scored) / max(len(scored), 1), 2
         ),
         "read_tool_calls": sum(r["read_tool_calls"] for r in scored),
+        "comparisons": sum(r.get("comparisons", 0) for r in scored),
+        "failed_or_flagged": sum(1 for r in scored if r["final_flag"]),
         "agent_cost_usd": str(sum(Decimal(r["agent_cost_usd"]) for r in results)),
         "people_and_judge_cost_usd": str(helper.cost),
         "output": str(out.relative_to(ROOT)),

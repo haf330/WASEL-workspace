@@ -640,10 +640,14 @@
       "rejection": "Keep it, deliver tomorrow please.",
       "answers": {
         "merchant": [
-          "Tomorrow morning is fine."
+          "Tomorrow morning is fine.",
+          "I don't remember exactly.",
+          "I can't check that now."
         ],
         "driver": [
-          "I called, nobody answered."
+          "I called, nobody answered.",
+          "I don't have the call record.",
+          "I can't check that now."
         ],
         "branch_manager": [
           "approve, re-deliver tomorrow"
@@ -687,13 +691,18 @@
       "rejection": "Keep it, deliver today.",
       "answers": {
         "merchant": [
-          "Yes today."
+          "Yes today.",
+          "I don't remember exactly.",
+          "I can't check that now."
         ],
         "driver": [
-          "Nobody answered."
+          "Nobody answered.",
+          "I don't have the call record.",
+          "I can't check that now."
         ],
         "branch_manager": [
-          "approve, re-deliver today"
+          "approve, re-deliver today",
+          "Any time this evening."
         ]
       },
       "expect": {

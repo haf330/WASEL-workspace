@@ -1,5 +1,12 @@
 # Team handoff
 
+## Stage 4 redesign step 2 — verified, 2026-11-03
+
+Application `48749e7` on `main`: the rejected-cancellation agent now investigates (schema 11). Hidden-cause probe: 26 of 36 true causes found,
+old agent 7 of 35. Regression 17 of 17. Settings now accept reasoning `low`; the example keeps `none`. Simulated data
+only. haf330's session still holds `coordination/` until the owner chooses the next step. Moustafa: the agent's tool
+limits and proposal text changed, so read `WASEL/docs/coordination.md` before building on them.
+
 ## Stage 4 redesign step 1 — verified, 2026-11-03
 
 Application `70b4515` on `main`, simulator schema 4. Order details, phone comparison, earlier-cases read; not connected

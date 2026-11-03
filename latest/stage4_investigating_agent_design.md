@@ -19,8 +19,33 @@ generous: one proposal scored "yes" recommended cancelling "because the merchant
 the merchant never did. It also cannot see the order details it is being scored against, so a fair target for the
 redesign is improvement on this same set, not a pass mark. Read the proposals as well as the numbers.
 
-**Step 2, not started:** connect the read tools and comparison, saved working theory (schema 11), question and stop
-rules, new proposal format, reasoning on with models compared, then the same probe again.
+**Step 2, 2026-11-03, application `48749e7`:** read tools and comparison connected, saved evidence and working theory (schema 11), question
+and stop rules, conclusion-first proposal, draft cause hints. Same 12 scenarios × 3:
+
+| | Old agent (35 scored) | Reasoning off (36) | Reasoning low (36) |
+|---|---|---|---|
+| True cause found | 7 | 26 | 22 |
+| Part of it | 8 | 6 | 12 |
+| Missed | 20 | 4 | 2 |
+| Wrong cause stated | 2 | 3 | 4 |
+| Solution would address it | 19 | 30 | 32 |
+| Mean questions to people | 1.54 | 4.08 | 3.94 |
+| Agent cost | $0.0514 | $0.2517 | $0.1964 |
+
+**No clear difference between off and low.** The 26 against 22 could be chance, and low was ahead on misses and
+solutions. Off stays because it is the existing setting and low showed no clear gain. Only `low` was tried, not a
+higher setting, and no other model. Each step already has a short `thought` field, so "off" is not thinkless.
+
+**Still weak:** parcel never loaded (off: none fully found), bad-hour calls and the wrong "Wrong Number" label
+(inconsistent, and the source of off's wrong causes with the parcel scenario). In three of the four earlier
+warehouse-staff runs the agent asked only the silent clerk and never tried the driver, then proposed at 24 hours; the
+final run did ask. Wrong causes did not fall. The same trust limits apply: invented scenarios, generous judge.
+
+**Found by the regression probe and fixed:** the three-question limit also applied after a decision, and a pending
+follow-through deadline blocked answering someone who had asked something back. A driver's "What time should I go?" was
+recorded as a refusal. The limit now ends at the manager's decision, as the coding agent's reading of M50, and the
+follow-up probe reached will_apply in 3 of 3 runs. After the 36-run scoring only post-decision wording and code changed,
+so those scores were not rerun.
 
 ## The problem
 

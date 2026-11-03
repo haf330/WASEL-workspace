@@ -1,5 +1,12 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 redesign step 2 layout — 2026-11-03
+
+Application `48749e7`. New file `src/wasel_core/coordination/cause_hints.md` (draft, unreviewed by the owner). Tables
+`coordination_evidence` and `coordination_causes` in schema 11. Agent changes are in `coordination/tools.py`,
+`agent.py` and `agent_instructions.md`. Workspace probes are unchanged in place: `experiments/coordination-investigation/`
+and `experiments/coordination-agent/`.
+
 ## Stage 4 redesign step 1 layout — 2026-11-03
 
 Application `70b4515`: `src/wasel_core/coordination/compare.py`, order details in `domain/logistics.py`,

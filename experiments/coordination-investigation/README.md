@@ -12,6 +12,9 @@ uv run --project WASEL python experiments/coordination-investigation/live_probe.
 Without `--live` no call is made. Calls use the coordination ledger. Results go to ignored
 `scratch/coordination-investigation/<timestamp>-<label>/`.
 
+`--reasoning low` runs the same set with that setting, through a temporary settings file in `WASEL/examples/`; delete it
+afterwards.
+
 Limits: the scenarios and judge rubric were written by the coding agent, so read the proposals as well as the
 scores. Model-played people differ from real ones. `asked_key_question` is a rough word match. The driver or
 merchant may also phrase a fact differently across runs.

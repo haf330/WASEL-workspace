@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 4 redesign step 2 implemented — 2026-11-03
+
+Application `48749e7`. The rejected-cancellation agent now investigates, on invented data through the simulator. It reads order details and
+earlier cases, compares phones in code, keeps a saved evidence list and working theory (application schema 11), must say
+what each answer would change, and leads its proposal with a labelled conclusion. Same probe, 36 runs: true cause found in
+26 against the old agent's 7 of 35. Reasoning stays off: low showed no clear gain. Rejected-cancellation regression 17 of
+17, no critical failure. Weak spots: parcel never loaded, bad-hour calls, one person's silence ending the questions.
+Delay triggers, M39–M42, M44 and real integrations remain unbuilt. Design: `stage4_investigating_agent_design.md`.
+
 ## Stage 4 redesign step 1 implemented — 2026-11-03
 
 Application `70b4515`. Simulated order details and original order through `CompanyCoordinationPort` (simulator schema
