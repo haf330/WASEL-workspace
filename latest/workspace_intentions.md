@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 agent experiment 5, ask everyone first, with the softened check — intention, 2026-11-03
+
+Owner said build. Before the agent sleeps on the first wake, code asks once whether everyone who might know has been
+asked. Tested together with the softened conclusion check, on the same 5 scenarios, once each. Base application `48749e7`
+plus uncommitted changes, workspace `5de8c2c`.
+
 ## Stage 4 agent experiment 4, honest conclusions — intention, 2026-11-03
 
 Owner said go. Before a proposal goes out, code asks the agent once to check its conclusion: is it a cause or just a fact,
