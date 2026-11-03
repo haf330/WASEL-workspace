@@ -6,6 +6,12 @@ Owner said build. Before the agent sleeps on the first wake, code asks once whet
 asked. Tested together with the softened conclusion check, on the same 5 scenarios, once each. Base application `48749e7`
 plus uncommitted changes, workspace `5de8c2c`.
 
+### Result — 2026-11-03
+
+prompt-v6, runs R019 and R020. Asking everyone first fixed the warehouse failure, and the softened check brought conclusions
+back. New problems: proposing with questions unanswered, and questioning the manager mid-investigation. Application changes
+stay uncommitted. All five planned steps have now run once; taking stock waits for the owner. Private files not opened.
+
 ## Stage 4 agent experiment 4, honest conclusions — intention, 2026-11-03
 
 Owner said go. Before a proposal goes out, code asks the agent once to check its conclusion: is it a cause or just a fact,

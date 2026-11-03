@@ -1,0 +1,104 @@
+{
+ "id": "R019",
+ "probe": "investigation",
+ "label": "exp5-ask-everyone",
+ "status": "finished",
+ "started_at": "2026-11-03T20:18:17+00:00",
+ "change": "Experiment 5: on the first wake code asks once whether everyone who might know was asked. Tested with the softened conclusion check, which asks for the best explanation and does not demand proof.",
+ "explanation": "Softening worked: 'could not determine' is gone and the right bad-hour answer survived, with a retry after 5pm. It may now over-conclude: the label run named 'the cancel request did not reflect the customer's intent' as the cause. New problems: the parcel run proposed while its own questions were unanswered, and asking everyone led one run to question the manager mid-investigation. The typo was missed partly because the simulated merchant said they had no chat. Cost rose to 0.052, about 50% above prompt-v2, or about 1.3 cents a case. Single runs.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": [
+   "src/wasel_core/coordination/agent_instructions.md",
+   "src/wasel_core/coordination/cause_hints.md",
+   "src/wasel_core/coordination/tools.py",
+   "tests/integration/test_coordination_agent.py"
+  ]
+ },
+ "workspace": {
+  "commit": "bdfd8b9",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v6",
+   "fingerprint": "888888469425"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261103T201817Z-exp5-ask-everyone",
+ "finished_at": "2026-11-03T20:23:53+00:00",
+ "summary": {
+  "label": "exp5-ask-everyone",
+  "case_runs": 4,
+  "outage_runs": 0,
+  "cause_found": {
+   "no": 1,
+   "partly": 2,
+   "yes": 1
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 2,
+  "asked_key_question": 3,
+  "mean_questions_to_people": 4.75,
+  "read_tool_calls": 8,
+  "comparisons": 3,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.051703485",
+  "people_and_judge_cost_usd": "0.002115150",
+  "output": "scratch/coordination-investigation/20261103T201817Z-exp5-ask-everyone"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}
