@@ -129,8 +129,10 @@ history. This is why M9 exists.
 | M38 | A later clarification naming one eligible case can resolve a saved ambiguous reply. Keep the original words and the clarification as separate routing evidence. If the clarification still leaves several cases, keep the original unassigned and ask which issue. | Owner, 2026-11-02 |
 
 | M39 | A manager's reply to a refusal notice, giving a new plan, is recorded as a changed decision with their exact words. No second approval. Supersedes the extra round recorded in the increment 2 revision. Not built yet. | Owner, 2026-11-03 |
-| M40 | If someone said they will act and no company change appears, the agent follows up with that person. Timing, number of follow-ups and what happens after them are not settled. Not built yet. | Owner, 2026-11-03 |
+| M40 | If someone said they will act and no company change appears, the agent follows up with that person. One fixed follow-up 24 hours after their yes; if there is still no company change 24 hours later, the manager is told and the case is flagged. Not built yet. | Owner, 2026-11-03 |
 | M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Not built yet. | Owner, 2026-11-03 |
+
+| M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. What counts as late at night is not settled. Not built yet. | Owner, 2026-11-03 |
 
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
@@ -430,8 +432,10 @@ data in any test or fixture.
 
 ## Open
 
-- Follow-up details for M40. Whether unknown clock data needs handling in increment 4, and whether a
-  first `Delay` waits before the agent acts: both raised with the owner 2026-11-03, not settled.
+- Night hours for M42, and whether unknown clock data is skipped and logged in increment 4.
+- Owner, 2026-11-03: the live cases show the agent acting almost as a messenger, which is not the
+  intended complexity. The agent loop, tools and instructions are under review. Who acts when the
+  manager names nobody waits for that review.
 - T009 company questions.
 - Whether trigger volume overwhelms staff. A larger export with step history would measure it.
 - Limits and timings need tuning (M8, M12).
