@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Stage 4 redesign step 1, company data, compare tool and baseline — intention, 2026-11-03
+
+Owner closed Moustafa's reservation and put the redesign first (M52). This step: simulated order details and
+the original order behind a port, an exact phone compare tool, hard scenarios with hidden causes and
+model-played people, and a score for today's agent as the baseline. Not connected to the agent yet; the working
+theory, new tools and prompt are step 2. Invented data, simulator and recording messaging only; private files not
+opened. Base application `6deda8a`, workspace `05a77f5`.
+
 ## Stage 4 investigating agent design — intention, 2026-11-03
 
 Owner wants the coordination agent to investigate rather than relay (M45) and to design the new

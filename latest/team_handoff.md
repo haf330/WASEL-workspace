@@ -4,8 +4,15 @@
 
 Owner accepted it for now (M51). Application `6deda8a` and workspace `2b57dae` are on GitHub, and haf330's
 checkout passes 1,861 tests, Ruff and README examples there; the live results were not re-run. Moustafa: your
-handoff entry below still says publication was blocked. Please confirm you are done and close the reservation.
-haf330's session has not started the redesign.
+handoff entry below says publication was blocked; that is out of date. **Reservation closed 2026-11-03:**
+Moustafa told the owner he has finished, and the owner closed it. The active-task entries below are history.
+
+## Stage 4 investigating agent redesign — active, haf330, 2026-11-03
+
+Owner decided the redesign comes before delay triggers, so Increment 4 moves back. haf330's session now owns
+the coordination files (`wasel_core/coordination/`, `memory/coordination.py`) and the next schema number, 11.
+Moustafa: please coordinate before editing those. Improving routing quality (M51) is separate and unassigned;
+tell the owner if you want it, because it shares `coordination/`. Design: `stage4_investigating_agent_design.md`.
 
 ## Stage 4 investigating agent design — agreed, not built, 2026-11-03
 

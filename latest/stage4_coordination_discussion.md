@@ -146,6 +146,8 @@ history. This is why M9 exists.
 
 | M51 | Increment 3's routing quality is accepted for now: safe but not good enough yet. No wrong assignments were observed, but 7 of 24 clear replies were held for an unnecessary question, and the Arabic two-order reply is the weak spot. To be improved separately. This does not change the router model. | Owner, 2026-11-03 |
 
+| M52 | The investigating agent redesign comes before delay triggers. Increment 4 and the playground move back. | Owner, 2026-11-03 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
