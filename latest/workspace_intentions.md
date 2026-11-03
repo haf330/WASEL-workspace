@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Stage 4 redesign step 2, connect investigation to the agent — intention, 2026-11-03
+
+Owner said go. Application: saved evidence and working theory (schema 11), read and compare tools on the agent,
+question limit and phone-sharing rule (M47, M50), who acts (M43), new instructions with the draft cause hints
+(M49, unreviewed), conclusion-first proposal, reasoning settings compared live. Then the same hidden-cause
+probe, with the 7 of 35 baseline to compare, and the rejected-cancellation probe for regressions. M39–M41 and delays
+stay out. Invented data only; private files not opened. Base application `70b4515`, workspace `427c352`.
+
 ## Stage 4 redesign step 1, company data, compare tool and baseline — intention, 2026-11-03
 
 Owner closed Moustafa's reservation and put the redesign first (M52). This step: simulated order details and
