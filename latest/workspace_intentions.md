@@ -6,6 +6,12 @@ Owner direction: make the two code fixes (no proposing while waiting on replies,
 and skip the v2 comparison. From here the owner debugs the agent and tests by playing the people in the loop. Diagram of the
 loop and full operating detail for the owner. Base application `48749e7` plus uncommitted changes, workspace `849dc9f`.
 
+### Result — 2026-11-03
+
+Both fixes made; 1,906 application tests, lint and README examples pass. Not run with a real model. Guide in
+`latest/stage4_agent_debug_guide.md`. Application changes stay uncommitted. A tool for the owner to play the people is not
+built. Private files not opened.
+
 ## Stage 4 agent experiment 5, ask everyone first, with the softened check — intention, 2026-11-03
 
 Owner said build. Before the agent sleeps on the first wake, code asks once whether everyone who might know has been
