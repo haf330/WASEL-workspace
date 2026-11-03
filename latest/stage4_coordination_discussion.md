@@ -148,6 +148,8 @@ history. This is why M9 exists.
 
 | M52 | The investigating agent redesign comes before delay triggers. Increment 4 and the playground move back. | Owner, 2026-11-03 |
 
+| M54 | The agent never contacts customers. It may ask a merchant what the customer said, ask them to look at the customer's message, and ask them to ask the customer something. That last one is only a request: no scripted wording, no promises, no waiting beyond the normal silence rules. What comes back is the merchant's claim. | Owner, 2026-11-03 |
+
 | M53 | Live agent test runs are versioned: prompts, settings, models and configuration, with what changed. Each version must include a brief explanation of its result. See `experiments/coordination-runs/`. | Owner, 2026-11-03 |
 
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner

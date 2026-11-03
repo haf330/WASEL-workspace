@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 agent corrections, prompt-v4 — intention, 2026-11-03
+
+Owner accepted the recommendations. Code: two separate causes before the first question, no new questions at the 24-hour
+silence wake. Instructions: what does not fit must become a cause or question, a merchant's report of the customer's
+message is stronger than memory but stays their claim, and M54 on asking merchants to ask the customer. Same 5 weak
+scenarios, once each. Base application `48749e7` plus uncommitted prompt-v3, workspace `6dc6169`.
+
 ## Stage 4 agent experiment 3, structured thinking — intention, 2026-11-03
 
 Owner said start. Structured thinking before a question or proposal: facts established, what would prove or disprove each
