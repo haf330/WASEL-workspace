@@ -1,0 +1,103 @@
+{
+ "id": "R017",
+ "probe": "investigation",
+ "label": "exp4-honest-conclusions",
+ "status": "finished",
+ "started_at": "2026-11-03T19:56:21+00:00",
+ "change": "Experiment 4: code asks once before proposing whether the conclusion is a cause, would fixing it let delivery succeed, and whether anything contradicts it. Instructions define supported and ruled out.",
+ "explanation": "The check backfired. All four proposals said 'could not determine', throwing away right answers: the bad-hour timing cause and the typo were found, then ruled out because they did not prove delivery would succeed. The agent read the check as a demand for proof, and misused 'ruled out' for 'not proven'. Solutions became 'manager decides'. Do not keep this check as written. Single runs, but all four went the same way.",
+ "application": {
+  "commit": "48749e7",
+  "changed_files": [
+   "src/wasel_core/coordination/agent_instructions.md",
+   "src/wasel_core/coordination/cause_hints.md",
+   "src/wasel_core/coordination/tools.py",
+   "tests/integration/test_coordination_agent.py"
+  ]
+ },
+ "workspace": {
+  "commit": "38901fc",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v5",
+   "fingerprint": "161c61eb2db2"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261103T195621Z-exp4-honest-conclusions",
+ "finished_at": "2026-11-03T20:03:29+00:00",
+ "summary": {
+  "label": "exp4-honest-conclusions",
+  "case_runs": 4,
+  "outage_runs": 0,
+  "cause_found": {
+   "no": 2,
+   "partly": 2
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 1,
+  "asked_key_question": 2,
+  "mean_questions_to_people": 4.25,
+  "read_tool_calls": 8,
+  "comparisons": 1,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.046560625",
+  "people_and_judge_cost_usd": "0.00170265",
+  "output": "scratch/coordination-investigation/20261103T195621Z-exp4-honest-conclusions"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

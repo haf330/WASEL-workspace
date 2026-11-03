@@ -6,6 +6,12 @@ Owner said go. Before a proposal goes out, code asks the agent once to check its
 would fixing it let delivery succeed, and does anything contradict it. Instructions define "supported" and "ruled out".
 Same 5 scenarios, once each. Base application `48749e7` plus uncommitted prompt-v4, workspace `9c90a69`.
 
+### Result — 2026-11-03
+
+prompt-v5, runs R017 and R018. The check backfired: every proposal said "could not determine", discarding right answers.
+The change is still in the uncommitted application; the owner decides whether to soften or remove it. Private files not
+opened.
+
 ## Stage 4 agent corrections, prompt-v4 — intention, 2026-11-03
 
 Owner accepted the recommendations. Code: two separate causes before the first question, no new questions at the 24-hour
