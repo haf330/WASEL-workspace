@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 agent experiment 3, structured thinking — intention, 2026-11-03
+
+Owner said start. Structured thinking before a question or proposal: facts established, what would prove or disprove each
+cause, what does not fit. Causes get rewritten as evidence narrows them, and "keep thought short" goes. Small test fix:
+simulated drivers know whether they have the parcel. Same 5 weak scenarios, once each. Base application `48749e7` plus
+prompt-v2 uncommitted, workspace `cd3da2d`.
+
 ## Stage 4 agent experiment 2, first guesses and questions — intention, 2026-11-03
 
 Owner said go. Change only the agent's instructions and cause hints: walk the chain of events, remove stock examples,
