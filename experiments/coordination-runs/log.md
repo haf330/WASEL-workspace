@@ -12,7 +12,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['holder-is-warehouse-staff'] × 1
 - **Changed:** Experiment 1: warehouse silence case, one run, to read the behaviour. Scripted replies, no agent or scenario change.
 - **Scores:** case_runs 1, outage_runs [], cases 1, critical [], miss_count 1, reported_cost_usd 0.004434230
-- **Result:** **MISSING: write the explanation**
+- **Result:** Same failure as before: the agent asked the merchant twice, never asked the driver who made the delivery attempts, and proposed at 24 hours. It then told the warehouse person to deliver, and asked the manager who would act only after they refused. One run: behaviour, not a score.
 
 ## R009 — exp1-realistic-people — 2026-11-03 — finished
 
@@ -22,7 +22,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['parcel-never-with-driver', 'no-answer-bad-hour', 'phone-label-wrong-nobody-answers', 'phone-merchant-gave-wrong'] × 1
 - **Changed:** Experiment 1: simulated people now know ordinary facts and key-question checks target the deciding fact, because implausible 'I don't know' replies were distorting results. No agent change. One run each, to read the behaviour; runs 3 cases at once.
 - **Scores:** case_runs 4, outage_runs 0, cause_found {'no': 2, 'partly': 2}, wrong_cause_stated 0, solution_follows_cause 2, mean_questions_to_people 4.75, agent_cost_usd 0.036657730, people_and_judge_cost_usd 0.00185035
-- **Result:** **MISSING: write the explanation**
+- **Result:** With realistic people, none of the four found the full cause, so the earlier failures were mainly the agent's. The deciding question went unasked: availability was never put to the merchant, once it went to the driver instead, and the parcel was never questioned. Evasive answers used up the driver's three questions. One person still contradicted their sheet (one call, not two). Single runs: behaviour, not a score.
 
 ## R008 — exp1-realistic-people — 2026-11-03 — started
 

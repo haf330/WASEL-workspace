@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-03T18:41:56+00:00",
  "change": "Experiment 1: simulated people now know ordinary facts and key-question checks target the deciding fact, because implausible 'I don't know' replies were distorting results. No agent change. One run each, to read the behaviour; runs 3 cases at once.",
- "explanation": null,
+ "explanation": "With realistic people, none of the four found the full cause, so the earlier failures were mainly the agent's. The deciding question went unasked: availability was never put to the merchant, once it went to the driver instead, and the parcel was never questioned. Evasive answers used up the driver's three questions. One person still contradicted their sheet (one call, not two). Single runs: behaviour, not a score.",
  "application": {
   "commit": "48749e7",
   "changed_files": []

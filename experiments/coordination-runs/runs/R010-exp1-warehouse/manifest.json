@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-03T18:45:46+00:00",
  "change": "Experiment 1: warehouse silence case, one run, to read the behaviour. Scripted replies, no agent or scenario change.",
- "explanation": null,
+ "explanation": "Same failure as before: the agent asked the merchant twice, never asked the driver who made the delivery attempts, and proposed at 24 hours. It then told the warehouse person to deliver, and asked the manager who would act only after they refused. One run: behaviour, not a score.",
  "application": {
   "commit": "48749e7",
   "changed_files": []
