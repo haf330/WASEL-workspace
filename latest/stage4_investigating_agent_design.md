@@ -47,6 +47,23 @@ recorded as a refusal. The limit now ends at the manager's decision, as the codi
 follow-up probe reached will_apply in 3 of 3 runs. After the 36-run scoring only post-decision wording and code changed,
 so those scores were not rerun.
 
+**Weak-case investigation, 2026-11-03 (saved results only, no fix built yet).** Off and low runs read together:
+
+- **The deciding question decides the result.** Bad-hour calls: the merchant was asked about the customer's availability
+  in 3 of 6 runs, and exactly those 3 found the cause. Wrong "Wrong Number" label: asked in 0 of 6, never fully found.
+  Parcel never loaded: nobody asked whether the driver physically had it in 0 of 6, never fully found.
+- **A stock question replaces thinking.** 56 of 64 first questions to the merchant were about last speaking to the
+  customer or confirming the number, close to the example in the instructions.
+- **The theory is not tested.** 64 of 72 proposals ruled out nothing, and about 38 of 72 had an "or" inside the most
+  likely cause. Some kept "dialled a different number" after the numbers matched.
+- **One person's silence.** The warehouse scenario missed in 3 of 5 runs: the agent did not ask the driver before the
+  24-hour proposal. It often asks one person at a time.
+- **The probe adds noise.** About a quarter of saved claims (74 of 301) contain "I don't know" or similar. Simulated
+  people deny ordinary facts missing from their sheet, such as which number they dialled, and that fed some wrong causes.
+  `asked_key_question` (33 of 36) overstates: "when" matches almost any question.
+
+Proposed fixes await the owner. Counts come from text matching over saved proposals, so treat them as approximate.
+
 ## The problem
 
 In Increment 2 the agent relayed statements. Across a 17-case live run it never called a read tool. It could

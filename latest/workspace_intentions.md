@@ -6,6 +6,11 @@ Owner's order: investigate the issues from the step 2 runs, propose solutions, l
 those cases, and run the full test again once they are solved. This first part reads saved run results only: no code
 change and no paid calls. Base application `48749e7`, workspace `943706f`.
 
+### Result — 2026-11-03
+
+Investigation done from saved results; findings in `stage4_investigating_agent_design.md`, Progress. Fixes proposed to the
+owner and not built. Private files not opened.
+
 ## Stage 4 redesign step 2, connect investigation to the agent — intention, 2026-11-03
 
 Owner said go. Application: saved evidence and working theory (schema 11), read and compare tools on the agent,
