@@ -1,0 +1,93 @@
+{
+ "id": "R034",
+ "probe": "investigation",
+ "label": "decision-fixes-all12",
+ "status": "finished",
+ "started_at": "2026-11-04T07:58:56+00:00",
+ "change": "Two fixes on the one-decision agent at medium reasoning: could-not-determine is a real answer and the prompt stops pushing a conclusion; questions must come from what the case leaves in doubt and the hints stop naming questions. All 12 scenarios once. Compare with R032 and R033.",
+ "explanation": "The two fixes did not work as intended. Judge 9 full, 3 partial, none wrong, 9.6 cents, against 12 full and 8.2 cents before. Over-concluding remains: cannot-be-determined still chose best_explanation and hinted the entry was false, and the judge's yes is mistaken again. The only could_not_determine went to the silent-driver case, where the evidence was enough for a likely answer, so a right answer was lost. Facts still appear as causes in the label case. Stock questions barely changed, and there were more near repeats. The typo and label cases got worse. Single runs, so the drop may be partly chance, but the targets did not move.",
+ "application": {
+  "commit": "7741879",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "755ea5c",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v9",
+   "fingerprint": "c1d6f0268724"
+  },
+  "settings": {
+   "name": "settings-v4",
+   "fingerprint": "3e1092d2b35d"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-investigation/20261104T075856Z-decision-fixes-all12",
+ "finished_at": "2026-11-04T08:05:00+00:00",
+ "summary": {
+  "label": "decision-fixes-all12",
+  "case_runs": 12,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 9,
+   "partly": 3
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 11,
+  "asked_key_question": 9,
+  "mean_questions_to_people": 4.92,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.095642730",
+  "people_and_judge_cost_usd": "0.010195775",
+  "output": "scratch/coordination-investigation/20261104T075856Z-decision-fixes-all12"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

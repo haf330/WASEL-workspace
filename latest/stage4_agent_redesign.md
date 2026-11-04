@@ -48,6 +48,25 @@ the proposals against the true causes gives a less clean picture:
 So 7 of 8 causes hold up on my reading, with 2 weak details, and all 12 scenarios have now run once. Do not compare this with the
 earlier 26 of 36: those were three runs each on an older test version.
 
+**Fix attempt (R034), all 12 once, medium.** "Could not determine" became a real answer, and the prompt and hints stopped pushing a
+conclusion and naming questions. It did not work as intended: see the numbers below. The structure is sound and the reviewer needs
+it, but more prompt rewording is the patching this redesign was meant to end.
+
+| All 12 scenarios, one run each | Before (R032, R033) | After (R034) |
+|---|---|---|
+| Judge: full / part | 12 / 0 | 9 / 3 |
+| First message to merchant mentions the phone number | 12 | 11 |
+| First message to holder mentions the parcel | 12 | 12 |
+| Mean questions to people | 4.25 | 4.92 |
+| Agent cost | $0.082 | $0.096 |
+
+The two message rows are a rough word match.
+
+- Over-concluding stayed: the cannot-be-determined case still named a cause, and the judge's yes was mistaken again.
+- The only "could not determine" went to the silent-driver case, where the evidence supported a likely answer.
+- The merchant still gets asked for the phone number first in nearly every case, so my reading that the hint wording drove it was at
+  best incomplete. The prompt's "ask which number they have" and asking everyone before any evidence may also drive it. Untested.
+
 **Still weak:**
 
 - **Over-concluding:** facts can appear as "Most likely cause", sometimes twice, and it struggles to say "could not determine".
@@ -95,6 +114,43 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Separate message writer:** left out for now, so one change can be judged at a time.
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
+
+## Reviewer design: proposal for the owner, not built
+
+**Idea (owner, 2026-11-04):** a reviewer gets the agent's entire path, makes the conclusion and evaluates it. This fits the evidence:
+prompt changes have not fixed over-concluding, and the agent that gathered the evidence also judges it.
+
+**Where it sits.** The agent decides to propose. Code holds the draft unsent. The reviewer runs. Then the proposal goes out or, once, the
+case goes back to the agent. Before and after that, nothing else in the case changes.
+
+**Two calls, in this order, so it does not simply agree with the agent:**
+
+1. **Blind conclusion.** It sees the company steps, order details, code's comparisons, everything anyone said, and who stayed silent. It
+   does not see the agent's causes, thinking or draft. It returns best explanation or could not determine, separating causes from
+   facts, and says what would settle it.
+2. **Compare.** It now sees the whole path: every decision, thinking, cause, question and the draft. It returns agree, disagree, or go
+   back with one specific question to one named person that was never properly asked.
+
+**What the manager sees.** The reviewer's conclusion leads. If the agent disagreed, both appear, labelled. The manager still decides.
+
+**Limits.** The reviewer sends nothing and changes nothing. A go-back happens at most once a case, and goes through the same checks as any
+question. Case text stays data, not instructions.
+
+**How it is tested, cheaply.** First replay the saved runs (R032–R034) through the reviewer, without rerunning the agent or the simulated
+people. Each scenario gets an expected conclusion kind that code checks, so this does not rely on the generous judge. Add a few more
+undeterminable scenarios, since there is only one now. Score both: right answers kept, and over-conclusions caught. One run each.
+
+**Models to compare.** One call has roughly 6,000 tokens in and 2,000 out. By OpenRouter's listed prices on 2026-11-04 that is about $0.002
+on `gpt-6-luna` or `claude-haiku-5.5`, $0.032 on `claude-sonnet-5.5`, and $0.064 on `claude-opus-5.5`, per call. Token counts are my
+estimate. A whole case now costs under a cent, so a stronger model would dominate the cost. Data terms need checking for each model.
+
+**Choices for the owner, with my recommendation:**
+
+1. Does the reviewer write the conclusion, not only critique it? Recommend yes.
+2. May it send the case back once? Recommend yes.
+3. Does the manager see both views when they disagree? Recommend yes.
+4. If the reviewer fails after retries, does the proposal go out labelled "not reviewed"? Recommend yes, so a provider failure does
+   not stall a case. The alternative is to hold it and flag a person.
 
 ## Reviewer options to compare (M57)
 

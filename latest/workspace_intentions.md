@@ -7,6 +7,12 @@ the prompt and hints stop pushing a conclusion and stock questions. Then all 12 
 against the true causes. Then a reviewer design for the owner to settle; the reviewer is not built. Decisions API stays aside.
 Invented data; private files not opened. Base application `5b6b768` on `stage4-agent-redesign`, workspace `80adc4d`.
 
+### Result — 2026-11-04
+
+Application `7741879` on the branch. R034, all 12 once: the fixes did not work as intended. Over-concluding and stock questions stayed,
+and the judge's score fell from 12 full to 9 full and 3 partial, possibly partly by chance. Reviewer design written in
+`stage4_agent_redesign.md`, with four choices for the owner. Reviewer not built. Private files not opened.
+
 ## Stage 4 redesign, the other 8 scenarios — intention, 2026-11-04
 
 Owner said run them, and leave the reviewer for later. The one-decision agent at medium reasoning, on the 8 investigation scenarios

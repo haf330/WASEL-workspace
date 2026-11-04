@@ -6,7 +6,8 @@ Application branch `stage4-agent-redesign`, pushed. `main` stays at verified `48
 uncommitted prompt work is now commit `bb41af9` on that branch. haf330's session still holds `coordination/`. Moustafa: please
 coordinate before editing those files, and read `stage4_agent_redesign.md`. Workspace probes still work against application `main`.
 Offline: 1,918 tests and Ruff pass on the branch. Live: single runs only, on invented data; see the design file, which now includes
-all 12 investigation scenarios. Open: over-concluding, stock questions, regression set, later stages, reviewer (M57, left for later). The dashboard browser export was not regenerated in this session.
+all 12 investigation scenarios, the failed fix attempt (R034) and a reviewer design awaiting the owner's choices. Application branch tip
+`7741879` plus docs. Open: over-concluding, stock questions, regression set, later stages, reviewer (M57, not built). The dashboard browser export was not regenerated in this session.
 
 ## Coordination test runs are versioned — 2026-11-03
 

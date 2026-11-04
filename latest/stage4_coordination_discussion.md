@@ -156,7 +156,7 @@ history. This is why M9 exists.
 
 | M56 | Prompts must not tell the model to think less, and reasoning settings are retested on the new design. The earlier "reasoning stays off" no longer stands as a conclusion. | Owner, 2026-11-04 |
 
-| M57 | A reviewer of proposals is wanted, with its form compared and not assumed: plain model call, different model, stronger model, and and the OpenAI "decisions API" the owner named (owner, 2026-11-04). Left for later by the owner. Not built. | Owner, 2026-11-04 |
+| M57 | A reviewer of proposals is wanted, with its form compared and not assumed: plain model call, different model, stronger model, and and the OpenAI "decisions API" the owner named, which stays aside for now. The owner proposes a reviewer that gets the agent's entire path and makes and evaluates the conclusion. Design in `stage4_agent_redesign.md`, with choices open. Not built. | Owner, 2026-11-04 |
 
 | M58 | Testing should get cheaper, with single saved decisions checked by code so the owner reads fewer transcripts. Not built. Run counts still follow the owner's direction: one run per scenario while iterating. | Owner, 2026-11-04 |
 
