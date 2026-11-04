@@ -6,8 +6,9 @@ Application branch `stage4-agent-redesign` (M55–M58), not on `main`, which sta
 per wake, with code doing the routine reads, claims and comparisons. Once a proposal exists the old step loop still runs. On 4 weak
 scenarios, one run each at medium reasoning, it found the full cause in 4 of 4 for 2.5 cents, against 1 of 4 for 5 cents for the
 step loop at reasoning off. The other 8 scenarios, one run each: judge 8 of 8, my reading 7 of 8. A prompt fix for over-concluding and stock
-questions did not work (R034). A reviewer is built (M59, M61). On Luna it matched the agent on all 15 live scenarios. On Claude Haiku 5.5 it disagreed
-twice, both wrongly: the kind of conclusion was as expected in 13 of 15 before review and 11 after. Not run yet: the regression set. Later stages and single-decision tests are not built. Design and results: `stage4_agent_redesign.md`.
+questions did not work (R034). A reviewer is built (M59, M61). On Luna it matched the agent on all 15 live scenarios. On Claude Haiku 5.5, after one correction, the kind of conclusion
+was as expected in 13 of 15 before review and 13 after, with one rescue and one wrong overrule. The owner has set it a new job (M62, not built):
+auditing the agent's calls through the run and sending it back to work. Not run yet: the regression set. Later stages and single-decision tests are not built. Design and results: `stage4_agent_redesign.md`.
 
 ## Stage 4 redesign step 2 implemented — 2026-11-03
 

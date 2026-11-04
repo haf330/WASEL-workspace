@@ -224,6 +224,8 @@ async def run_case(case, folder: Path, helper: Helper):
     company = SimulatedCompany(settings)
     number = company.state.add_portal_order(MERCHANT)
     for step in case["steps"]:
+        # Hours apart, so simulator timestamps do not look like evidence of a bulk entry.
+        company.state.advance(6 * 3600)
         company.coordination.add_step(
             number,
             step["status"],

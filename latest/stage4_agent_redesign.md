@@ -114,6 +114,29 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
+## Reviewer's new job: owner's direction, not built
+
+**Owner, 2026-11-04 (M62):** the reviewer's main work is to check whether the agent made the right call at any given point in the run. Was each
+call appropriate? How did the agent interpret the result? Was the next action right? Does the conclusion match the evidence gathered? If not,
+how can the problem be fixed? And it can send the agent back to work.
+
+**Why this fits the evidence.** So far the reviewer only compares final conclusions, and it can only ask one question back, which it has never
+done. It cannot see or fix the problems that shape the evidence: stock questions, near repeats, a misread answer, a deciding fact never asked.
+
+**Proposed shape, for the owner to confirm:**
+
+1. **Input:** the agent's whole path, step by step: why it woke, what was new, its thinking, causes and questions, and the answers that came back.
+2. **Audit:** for each step, was the call appropriate, was the result interpreted correctly, and was the next action right, with the reason for
+   any "no". Then, does the conclusion match the evidence? The blind read stays, as the reviewer's own view to check against.
+3. **Output:** accept, or send back with specific findings and a specific fix.
+4. **Sent back:** the agent receives the findings and keeps working: it may ask more, correct causes or change its conclusion, and then proposes
+   again for another review.
+5. **Unchanged:** the reviewer contacts nobody and changes no records. Every question still passes the same code checks, including the three
+   questions per person (M50). At the silence deadline it can still send back a wrong conclusion, but no new questions go out.
+
+**Open choices:** when the review runs, who writes the final conclusion, and how many send-backs are allowed. What replaces M59's "the reviewer
+writes the conclusion" depends on the second.
+
 ## Reviewer: built, value not yet shown
 
 Owner accepted all four choices below on 2026-11-04 (M59), chose Luna (M60), then revised that to Claude Haiku 5.5 (M61). Built in
@@ -127,6 +150,8 @@ Owner accepted all four choices below on 2026-11-04 (M59), chose Luna (M60), the
 
 | R041: Haiku, same 24 proposals (one lost to a provider failure) | Kind as expected 20 of 23, undeterminable 1 of 2 | $0.092 |
 | R042: Haiku, live, same 15 scenarios | Agent alone 13 of 15, **final 11 of 15**, undeterminable 3 of 4. Disagreed twice, both wrong, and rescued nothing | $0.165 |
+
+| R043: Haiku, live, same 15, after "an uncontradicted account is evidence" | Agent alone 13 of 15, **final 13 of 15**, undeterminable 3 of 4. One real rescue (silent-driver), one wrong overrule (bad-hour, caused by simulated step times) | $0.193 |
 
 R039 and R040 are not quality tests: Haiku's route does not enforce schema length limits, and our validation threw away long reviews. Fixed.
 

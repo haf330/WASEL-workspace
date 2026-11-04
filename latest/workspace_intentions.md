@@ -16,6 +16,11 @@ main job (M62): check the agent's calls through the run, and send it back to wor
 its open choices confirmed before product code changes. Invented data; private files not opened. Base application `a1ce6c9` on
 `stage4-agent-redesign`, workspace `12705b6`.
 
+### Result so far — 2026-11-04
+
+Application `058b55a`. R043: final 13 of 15, up from 11, with one real rescue and one wrong overrule caused by simulated step times. New job written
+up in `stage4_agent_redesign.md`; three choices await the owner. Not built. Private files not opened.
+
 ## Stage 4 reviewer on Claude Haiku 5.5 — intention, 2026-11-04
 
 Owner asked to use Claude Haiku 5.5 for the reviewer, revising M60 (M61). Agent stays on Luna. Same OpenRouter client, on Vertex's global
