@@ -1,7 +1,7 @@
 """Paid but cheap: run the reviewer over saved investigation runs, without rerunning the agent or people.
 
 The saved run's evidence is rebuilt in the shape the reviewer sees, so this tests its judgement on
-fixed evidence. Evidence numbers are approximate, and a go-back cannot happen here: it is only counted.
+fixed evidence. Evidence numbers are approximate, and a send-back cannot happen here: it is only counted.
 Code checks the kind of conclusion against each scenario's expected kind; read the causes as well.
 
     uv run --project WASEL python experiments/coordination-investigation/replay_review.py --live \
@@ -90,18 +90,21 @@ def rebuild(result: dict, case: dict) -> tuple[dict, list[dict]]:
         "order_details": details,
         "earlier_cases": [],
     }
-    path = [
-        {
-            "thinking": event["data"]["decision"]["thinking"],
-            "causes": event["data"]["decision"]["causes"],
-            "next": event["data"]["decision"]["next"],
-            "questions": event["data"]["decision"]["questions"],
-            "proposal": event["data"]["decision"]["proposal"],
-            "refused": event["data"]["problems"],
-        }
-        for event in result["trace"]
-        if event["kind"] == "decision"
-    ]
+    path = []
+    for event in result["trace"]:
+        if event["kind"] == "decision":
+            saved = event["data"]["decision"]
+            path.append(
+                {
+                    "step": len(path) + 1,
+                    "thinking": saved["thinking"],
+                    "causes": saved["causes"],
+                    "next": saved["next"],
+                    "questions": saved["questions"],
+                    "proposal": saved["proposal"],
+                    "refused": event["data"]["problems"],
+                }
+            )
     return case_file, path
 
 
@@ -123,7 +126,7 @@ async def review_one(result, case, reviewer, settings, ledger, gate):
     }
     async with gate:
         try:
-            review = await reviewer.review(case_file, path, go_back_allowed=True, context=context)
+            review = await reviewer.review(case_file, path, send_backs_left=2, context=context)
         except DependencyFailure as failure:
             return out | {"failed": failure.code, "kind": None, "cost": "0"}
     costs = [
@@ -137,10 +140,12 @@ async def review_one(result, case, reviewer, settings, ledger, gate):
         "blind_kind": review.blind.conclusion,
         "blind_cause": review.blind.cause,
         "verdict": review.verdict.verdict,
+        "matches": review.verdict.conclusion_matches_evidence,
         "cause": review.verdict.cause,
         "why_undetermined": review.verdict.why_undetermined,
-        "solution": review.verdict.proposed_solution,
-        "question": review.verdict.question.text if review.verdict.question else None,
+        "findings": list(review.verdict.findings),
+        "how_to_fix": review.verdict.how_to_fix,
+        "steps": [step.model_dump(mode="json") for step in review.verdict.steps],
         "cost": str(sum(costs, Decimal(0))),
     }
 

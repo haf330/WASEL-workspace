@@ -114,7 +114,25 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
-## Reviewer's new job: owner's direction, being built
+## Reviewer's new job: built on the branch, not yet helping
+
+Built in `coordination/review.py` as the owner set out below. **First live run (R045), 15 scenarios once, 24 cents:** expected kind 13 of 15 on the first
+proposal and 12 at the end, with one case having no proposal because the test ended early. Undeterminable 2 of 4. It accepted most right answers,
+and its step-by-step findings are specific. But none of its 3 send-backs helped:
+
+| Case | What it did | Result |
+|---|---|---|
+| Refused, both firm | Told the agent to change a right "could not determine" to a best explanation, reading "no proof" as evidence one way | Agent obeyed; right answer lost |
+| Label wrong | Pushed questions to the Branch Manager | 10 questions, 5.9 cents, facts listed as causes |
+| Silent driver | Pointed at the manager; the agent asked the merchant things they could not know | More questions, nothing learned |
+
+Two more points: 2 of 15 reviews failed on provider outages on Haiku's route and went out labelled "not reviewed", as designed; and a proposal the
+reviewer reversed still said it "found no problem". The replay R044 sent back 6 of 15, partly for fixes the agent cannot do, which led to limiting fixes to
+people it can reach.
+
+**Proposed corrections, not made:** a send-back that changes the kind of conclusion must cite evidence pointing one way; no send-backs for questions to
+the manager, since those go in the proposal's unknowns; no send-back to re-ask people who said they do not know; and the "found no problem" line
+should mention any send-backs.
 
 **Owner, 2026-11-04 (M62):** the reviewer's main work is to check whether the agent made the right call at any given point in the run. Was each
 call appropriate? How did the agent interpret the result? Was the next action right? Does the conclusion match the evidence gathered? If not,

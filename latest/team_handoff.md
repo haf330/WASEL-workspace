@@ -10,8 +10,8 @@ Application branch `stage4-agent-redesign`, pushed. `main` stays at verified `48
 uncommitted prompt work is now commit `bb41af9` on that branch. haf330's session still holds `coordination/`. Moustafa: please
 coordinate before editing those files, and read `stage4_agent_redesign.md`. Workspace probes still work against application `main`.
 Offline: 1,918 tests and Ruff pass on the branch. Live: single runs only, on invented data; see the design file, which now includes
-the failed fix attempt (R034) and the reviewer (M59, M61, now Claude Haiku 5.5), whose value is not yet shown live: R043 left the conclusion kind level at 13 of 15. The owner has set it a new main job, auditing the agent's calls
-and sending it back to work (M62). Not built; choices open. Open: stock questions,
+the failed fix attempt (R034) and the reviewer (M59, M61, now Claude Haiku 5.5), whose value is not yet shown live: R043 left the conclusion kind level at 13 of 15. The owner then set its main job: auditing the agent's calls and sending it back to work (M62, M63). Built; in its first live run (R045) its 3 send-backs
+did not help. Corrections await the owner. Open: stock questions,
 regression set, later stages. See the branch tip for the application commit. The dashboard browser export was not regenerated in this session.
 
 ## Coordination test runs are versioned — 2026-11-03

@@ -6,6 +6,11 @@ Owner settled M63. Build the audit reviewer: it checks each step and the conclus
 twice, and the agent writes the conclusion. Limits grow after a send-back. Test by replay, then live on the same 15 scenarios once. Invented data;
 private files not opened. Base application `058b55a` on `stage4-agent-redesign`, workspace after rebase on Moustafa's `dccecd7`.
 
+### Result — 2026-11-04
+
+Built, application `fd8ede6`. Replay R044, live R045. It accepts most right answers with specific findings, but its 3 live send-backs did not help, and one
+reversed a right answer. Corrections proposed to the owner, not made. Private files not opened.
+
 ## Stage 4 delay-trigger offline specification — intention, 2026-11-04
 
 Owner request: create a deterministic, invented-data experiment for M6–M9 and M41–M44, including clocks, replay, case routing, missing data, and Lebanon quiet hours. Work only in a new `experiments/` folder; do not change application code, schemas, prompts, existing probes, or production behavior. Record accepted rules separately from simulator assumptions and unresolved choices. Review the current application boundary, run offline checks, and publish only reviewed workspace files. Bases after fetch: application `48749e7` on `main` (`stage4-agent-redesign` remote at `a1ce6c9`, owned by haf330); workspace `9f5a81d` on `main`. No application commit is planned.

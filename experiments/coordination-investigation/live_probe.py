@@ -264,8 +264,9 @@ async def run_case(case, folder: Path, helper: Helper):
     [opened] = await coordinator().poll_rejections(MERCHANT)
     case_id = opened.case_id
     people = case["people"] | {"branch_manager": MANAGER_SHEET}
-    silence_used = False
-    for _ in range(16):
+    # A send-back can open a further silence period, so more than one is simulated.
+    silences_left = 3
+    for _ in range(24):
         current = store.load_case(MERCHANT, case_id)
         if (
             not current.is_open
@@ -283,9 +284,9 @@ async def run_case(case, folder: Path, helper: Helper):
             replied = True
             break
         if not replied:
-            if silence_used:
+            if not silences_left:
                 break
-            silence_used = True
+            silences_left -= 1
             for hours in (2, 22):
                 company.state.advance(hours * 3600)
                 await coordinator().run_due()
@@ -337,7 +338,15 @@ async def evaluate(case, store, messaging, number, case_id, helper):
         "expected_conclusion": case["expected_conclusion"],
         "reviews": reviews,
         "review_failed": any(e.kind == "review_failed" for e in trace),
-        "went_back": any(e.kind == "review_go_back" for e in trace),
+        "went_back": any(e.kind == "review_send_back" for e in trace),
+        "send_backs": sum(1 for e in trace if e.kind == "review_send_back"),
+        "step_problems": sum(
+            1
+            for e in trace
+            if e.kind == "review"
+            for step in e.data["verdict"]["steps"]
+            if step["problem"]
+        ),
         "questions_to_people": sum(
             1 for m in questions if m["to"] in ("driver", "merchant")
         ),
@@ -451,7 +460,7 @@ async def main():
                 f"wrong={result['wrong_cause_stated']} fix={result['solution_follows_cause']} "
                 f"key={result['asked_key_question']} q={result['questions_to_people']} "
                 f"kind={result['conclusion_kind']} reviews={result['reviews']} "
-                f"back={result['went_back']} flag={result['final_flag']} "
+                f"backs={result['send_backs']} flag={result['final_flag']} "
                 f"{'OUTAGE' if result['outage'] else ''}",
                 flush=True,
             )
@@ -479,6 +488,7 @@ async def main():
             if r["expected_conclusion"] == "could_not_determine"
         ),
         "went_back": sum(r["went_back"] for r in scored),
+        "send_backs": sum(r["send_backs"] for r in scored),
         "reviews_failed": sum(r["review_failed"] for r in scored),
         "mean_questions_to_people": round(
             sum(r["questions_to_people"] for r in scored) / max(len(scored), 1), 2

@@ -1,0 +1,89 @@
+{
+ "id": "R044",
+ "probe": "review-replay",
+ "label": "audit-replay",
+ "status": "finished",
+ "started_at": "2026-11-04T10:32:22+00:00",
+ "change": "First test of the audit reviewer (M62, M63) on the 15 proposals of R043, on fixed evidence. Reading the findings before any live run.",
+ "explanation": "Audit reviewer replayed on the 15 proposals of R043, 7 cents. Findings are specific and name steps. It corrected the agent's wrong could not determine on bad-hour, accepted the 3 undeterminable cases the agent got right, and caught a truncated explanation and an assumed gender. It still accepted the price conflict. Problems: 6 of 15 sent back, some with fixes the agent cannot do, such as asking Customer Service or the warehouse line; and findings that a merchant had already replied are a replay artifact, because replay gives no per-step timeline.",
+ "application": {
+  "commit": "e32e022",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "3133c9a",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-investigation/replay_review.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v14",
+   "fingerprint": "ad01a73701ef"
+  },
+  "settings": {
+   "name": "settings-v8",
+   "fingerprint": "7a950618662c"
+  },
+  "test-review-replay": {
+   "name": "test-review-replay-v4",
+   "fingerprint": "1bf22d05a707"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-review/20261104T103222Z-audit-replay",
+ "finished_at": "2026-11-04T10:34:31+00:00",
+ "summary": {
+  "case_runs": 15,
+  "outage_runs": 0,
+  "conclusion_as_expected": 13,
+  "undeterminable_said_so": 3,
+  "undeterminable_cases": 4,
+  "best_explanation_kept": 10,
+  "best_explanation_cases": 11,
+  "agent_as_expected": 13,
+  "verdicts": {
+   "accept": 9,
+   "send_back": 6
+  },
+  "agent_cost_usd": "0.0698243",
+  "output": "scratch/coordination-review/20261104T103222Z-audit-replay"
+ },
+ "providers_seen": []
+}
