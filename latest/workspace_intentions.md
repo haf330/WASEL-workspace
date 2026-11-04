@@ -4,6 +4,10 @@
 
 The owner was not convinced by the rethink and set a simpler direction: imagine how support staff handle a rejected cancellation, simulate that, and improve the loop. Their steps: start from one message each from the issuer and the merchant, read the order, analyze, contact whoever is needed, analyze the answer, act, and repeat until there is a solution. The agent reports to the Branch Manager, who decides, and it passes on the decision. Silence: ask again, then assess other useful options. Tools are also evidence, so say what each can return. Build a rough test copy under `experiments/coordination-chain/` and let the owner play it. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `d26298a`.
 
+### Progress — 2026-11-04
+
+Built, 11 offline checks with a scripted model, and the play tool gained `--agent chain`. Live play starts next as its own run record.
+
 ## Rethink the Stage 4 agent with a Codex session — intention, 2026-11-04
 
 Owner, after playing R048: contact one person at a time so each question builds on the newest information; the agent repeats itself and takes generic paths, so narrow its possibilities and make it

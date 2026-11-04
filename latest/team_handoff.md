@@ -6,6 +6,10 @@
 at least, because the two are similar in essence and delay triggers would build on the same agent. Keep any unfinished work on a branch or in the workspace, push nothing that changes
 coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stays as an offline specification. The owner will say when to resume. M64.
 
+## Chain loop test copy — 2026-11-04
+
+The owner was not convinced by the rethink below and set a simpler direction: the agent works like support staff and chains its reasoning. A rough test copy is in `experiments/coordination-chain/`, played with `play.py start --agent chain`. Offline checks only so far. Application unchanged.
+
 ## Agent rethink proposed, nothing built — 2026-11-04
 
 The owner played R048 and found the agent's contact, paths, reasoning and conclusions weak. With a Codex session, a new design is proposed in `stage4_agent_rethink.md`: one person and one fact at a time, a fact ledger, thin branches,

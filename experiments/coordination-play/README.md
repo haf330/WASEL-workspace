@@ -5,7 +5,7 @@ rejected-cancellation agent. Scenarios come from `experiments/coordination-inves
 
 Needs application branch `stage4-agent-redesign`. Runs `live_coordinator` with `agent_kind="reviewed"`: agent on
 `WASEL/examples/coordination-decision.toml` (Luna), reviewer on `WASEL/examples/coordination-reviewer-haiku.toml` (M65).
-`start`, `reply` and `wait` can make paid calls. A wake can take minutes.
+`start`, `reply` and `wait` can make paid calls. A wake can take minutes. `start --agent chain` plays the rough loop in `experiments/coordination-chain/` instead.
 
 The owner replies in chat and the coding agent runs these commands. From the workspace root:
 

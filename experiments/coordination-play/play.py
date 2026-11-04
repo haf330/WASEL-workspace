@@ -24,6 +24,8 @@ from uuid import UUID, uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
+sys.path.insert(0, str(ROOT / "experiments/coordination-chain"))
+import chain
 import live_probe as probe
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
@@ -78,6 +80,16 @@ def live_factory(store, messaging, company, policy, clock):
     )
 
 
+def chain_factory(store, messaging, company, policy, clock):
+    """The rough chain loop: agent on Luna, no reviewer."""
+    return chain.chain_coordinator(
+        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
+    )
+
+
+FACTORIES = {"reviewed": live_factory, "chain": chain_factory}
+
+
 def prepare_live() -> None:
     load_credentials_file(probe.APP / ".env")
     settings = load_geo_settings(AGENT_SETTINGS)
@@ -102,7 +114,9 @@ class Play:
         self._hold_clock()
 
     @classmethod
-    def create(cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS):
+    def create(
+        cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS, agent="reviewed"
+    ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet."""
         folder.mkdir(parents=True)
         _, company, number = probe.prepare_order(case, folder)
@@ -112,13 +126,15 @@ class Play:
             output = folder
         record = run_records.begin(
             probe="play",
-            label=f"play-{case['id']}",
+            label=f"play-{agent}-{case['id']}",
             change=change,
             settings_path=AGENT_SETTINGS,
             test_values={
                 "case": case,
                 "manager_sheet": probe.MANAGER_SHEET,
+                "agent": agent,
                 "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8"),
+                "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
             },
             runs=1,
             only=[case["id"]],
@@ -130,6 +146,7 @@ class Play:
         )
         meta = {
             "scenario": case["id"],
+            "agent": agent,
             "order_number": number,
             "merchant": probe.MERCHANT,
             "case_id": None,
@@ -316,6 +333,26 @@ class Play:
 
     def _trace_line(self, event) -> str:
         at, data = self._hours(event.recorded_at), event.data
+        if event.kind == "chain_step":
+            step = data["step"]
+            lines = [
+                f"STEP {at}: {step['next']}",
+                f"Learned: {step['learned']}",
+                f"Means: {step['means']}",
+                f"Still need: {step['still_need']}",
+                f"Why: {step['why']}",
+            ]
+            if step["check"]:
+                lines.append("Check: " + json.dumps(step["check"], ensure_ascii=False))
+            if step["ask"]:
+                lines.append(f"Asks {step['ask']['role']}: {step['ask']['text']}")
+            if step["report"]:
+                lines.append("Report: " + json.dumps(step["report"], ensure_ascii=False))
+            return "\n".join(lines)
+        if event.kind == "chain_result":
+            result = json.dumps(data["result"], ensure_ascii=False, default=str)[:600]
+            refused = f" Refused: {data['refused']}" if data["refused"] else ""
+            return f"RESULT {at}: {result}{refused}"
         if event.kind == "decision":
             decision = data["decision"]
             lines = [f"AGENT DECISION {at}: {decision['next']}", f"Thinking: {decision['thinking']}"]
@@ -475,6 +512,7 @@ def main() -> None:
     starting = commands.add_parser("start", help="Start a scenario. The first wake is paid.")
     starting.add_argument("scenario")
     starting.add_argument("--change", required=True, help="What changed since the last run, and why.")
+    starting.add_argument("--agent", choices=sorted(FACTORIES), default="reviewed")
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
     every.add_argument("--all", action="store_true", help="The whole conversation.")
@@ -500,7 +538,9 @@ def main() -> None:
         prepare_live()
         stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
         name = f"{stamp}-{case['id']}"
-        play = Play.create(case, STATE / name, args.change)
+        play = Play.create(
+            case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent
+        )
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
         try:
@@ -509,7 +549,9 @@ def main() -> None:
         finally:
             play.save()
         return
-    play = Play(current_folder())
+    folder = current_folder()
+    agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get("agent", "reviewed")
+    play = Play(folder, FACTORIES[agent])
     try:
         if args.command == "show":
             print(play.briefing())
