@@ -185,6 +185,7 @@ def test_the_report_reaches_the_manager_with_the_chain(folder, models, tmp_path)
     assert "How WASEL got here:" in text and "Meaning before ask." in text
     assert "They work nights." in text and "When the holder called." in text
     assert "Most likely cause" not in text and "found no problem" not in text
+    assert "not verified" not in text and "not a verified fact" not in text
 
 
 def test_an_unclear_problem_says_so(folder, models, tmp_path):
@@ -211,6 +212,12 @@ def test_the_prompt_says_what_each_tool_can_return_and_the_schema_covers_them():
         assert f"`{name}`" in chain.CHAIN_INSTRUCTIONS
     assert "Tools cannot tell you" in chain.CHAIN_INSTRUCTIONS
     assert chain.ChainStep.model_json_schema()["properties"]["next"]
+
+
+def test_the_prompt_trusts_people_unless_something_conflicts():
+    assert "take it as fact" in chain.CHAIN_INSTRUCTIONS
+    assert "That is a conflict" in chain.CHAIN_INSTRUCTIONS
+    assert "stays their statement" not in chain.CHAIN_INSTRUCTIONS
 
 
 def test_live_setup_is_on_luna_with_no_reviewer():

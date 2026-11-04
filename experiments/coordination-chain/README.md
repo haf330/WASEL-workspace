@@ -17,6 +17,8 @@ No tool can show whether a call was made, where a driver went, what a customer s
 
 **How it differs from the application's agent.** One person at a time, no reviewer, no cause lists, no hints, a cap of 6 questions per person as a safety net only, and the agent may still ask someone after silence. Everything else goes through the same checked tools.
 
+**Trust (owner, 2026-11-04).** What someone says they did, saw or know is taken as fact. It is doubted only if the record or another person says otherwise, which is then a conflict. This differs from the application, where statements stay unverified claims, so adopting it there would revise that rule.
+
 **Silence.** A reminder repeats the question at 2 hours. At 24 hours the agent assesses its other useful options. Those timers are the existing settings.
 
 **Limits.**

@@ -108,7 +108,7 @@ class ChainTools(CaseTools):
             f"WASEL report for order {self.case.company_order_number}",
             f"Case: {self.case.case_id}",
             "",
-            "The problem (not a verified fact):" if report.problem_clear else
+            "The problem:" if report.problem_clear else
             "Could not determine the cause:",
             report.problem,
         ]
@@ -122,7 +122,7 @@ class ChainTools(CaseTools):
             f"{number}. {step['step']['means']}"
             for number, step in enumerate(self.chain(), start=1)
         ]
-        lines += ["", "What happened:", what, "", "Who said what (statements, not verified):"]
+        lines += ["", "What happened:", what, "", "Who said what:"]
         lines += [
             f'- {claim.role.label} ({self._display(claim.statement.actor_reference)}): '
             f'"{claim.statement.text}"'

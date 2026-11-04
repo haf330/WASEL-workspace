@@ -6,7 +6,7 @@ The owner was not convinced by the rethink and set a simpler direction: imagine 
 
 ### Progress — 2026-11-04
 
-Built, 11 offline checks with a scripted model, and the play tool gained `--agent chain`. Live play starts next as its own run record.
+Built, offline checks with a scripted model, and the play tool gained `--agent chain`. R049 played live. The owner accepted the unreachable finding and the suggestion, since how to reach the customer is for the manager and company. Their change: what people say they did is fact, not a possibility; the agent should not ask them to confirm it. The test copy now does this, doubting only on a conflict with the record or another person (conflict exception proposed by Claude, to confirm). Replayed as R050.
 
 ## Rethink the Stage 4 agent with a Codex session — intention, 2026-11-04
 
