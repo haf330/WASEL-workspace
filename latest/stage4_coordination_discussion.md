@@ -168,6 +168,8 @@ history. This is why M9 exists.
 
 | M62 | Revises M59's reviewer role. The reviewer's main work is to check whether the agent made the right call at any given point in the run: whether each call was appropriate, how the agent interpreted the result, its next action, and whether the conclusion matches the evidence gathered. If not, it says how to fix the problem, and it can send the agent back to work. Open choices are in `stage4_agent_redesign.md`. Not built. | Owner, 2026-11-04 |
 
+| M63 | The reviewer runs before each proposal and audits the whole path so far. The agent writes the conclusion after fixing; the reviewer no longer writes it, and if they still disagree at the end the manager sees both. It can send the agent back twice. After a send-back the agent may act further on new evidence to reach a new conclusion, and its limits change to allow that. | Owner, 2026-11-04 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

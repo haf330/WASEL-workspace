@@ -114,7 +114,7 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
-## Reviewer's new job: owner's direction, not built
+## Reviewer's new job: owner's direction, being built
 
 **Owner, 2026-11-04 (M62):** the reviewer's main work is to check whether the agent made the right call at any given point in the run. Was each
 call appropriate? How did the agent interpret the result? Was the next action right? Does the conclusion match the evidence gathered? If not,
@@ -131,11 +131,14 @@ done. It cannot see or fix the problems that shape the evidence: stock questions
 3. **Output:** accept, or send back with specific findings and a specific fix.
 4. **Sent back:** the agent receives the findings and keeps working: it may ask more, correct causes or change its conclusion, and then proposes
    again for another review.
-5. **Unchanged:** the reviewer contacts nobody and changes no records. Every question still passes the same code checks, including the three
-   questions per person (M50). At the silence deadline it can still send back a wrong conclusion, but no new questions go out.
+5. **Unchanged:** the reviewer contacts nobody and changes no records. Every question still passes the same code checks.
 
-**Open choices:** when the review runs, who writes the final conclusion, and how many send-backs are allowed. What replaces M59's "the reviewer
-writes the conclusion" depends on the second.
+**Owner's choices (M63, 2026-11-04):** it runs before each proposal and audits the whole path so far. The agent writes the conclusion after fixing,
+replacing M59's "the reviewer writes the conclusion", and if they still disagree the manager sees both. It can send the agent back twice. After a
+send-back the agent may act further on new evidence, and its limits change to allow that.
+
+**Limit amounts, my reading for the owner to overrule:** each send-back gives 2 more questions per person (replacing point 5's fixed three) and 3 more
+decisions in that wake, and lifts the rule against new questions at the silence deadline for that wake. A wake may run up to 10 minutes.
 
 ## Reviewer: built, value not yet shown
 

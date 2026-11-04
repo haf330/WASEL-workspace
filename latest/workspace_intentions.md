@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 reviewer, build the new job — intention, 2026-11-04
+
+Owner settled M63. Build the audit reviewer: it checks each step and the conclusion, accepts or sends the agent back with findings and a fix, at most
+twice, and the agent writes the conclusion. Limits grow after a send-back. Test by replay, then live on the same 15 scenarios once. Invented data;
+private files not opened. Base application `058b55a` on `stage4-agent-redesign`, workspace after rebase on Moustafa's `dccecd7`.
+
 ## Stage 4 delay-trigger offline specification — intention, 2026-11-04
 
 Owner request: create a deterministic, invented-data experiment for M6–M9 and M41–M44, including clocks, replay, case routing, missing data, and Lebanon quiet hours. Work only in a new `experiments/` folder; do not change application code, schemas, prompts, existing probes, or production behavior. Record accepted rules separately from simulator assumptions and unresolved choices. Review the current application boundary, run offline checks, and publish only reviewed workspace files. Bases after fetch: application `48749e7` on `main` (`stage4-agent-redesign` remote at `a1ce6c9`, owned by haf330); workspace `9f5a81d` on `main`. No application commit is planned.
