@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Stage 4 delay-trigger offline specification — intention, 2026-11-04
+
+Owner request: create a deterministic, invented-data experiment for M6–M9 and M41–M44, including clocks, replay, case routing, missing data, and Lebanon quiet hours. Work only in a new `experiments/` folder; do not change application code, schemas, prompts, existing probes, or production behavior. Record accepted rules separately from simulator assumptions and unresolved choices. Review the current application boundary, run offline checks, and publish only reviewed workspace files. Bases after fetch: application `48749e7` on `main` (`stage4-agent-redesign` remote at `a1ce6c9`, owned by haf330); workspace `9f5a81d` on `main`. No application commit is planned.
+
 ## Stage 4 reviewer, small fix and new job — intention, 2026-11-04
 
 Owner: do the small fix (an uncontradicted account counts as evidence; could not determine needs evidence pointing different ways). Also
