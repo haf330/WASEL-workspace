@@ -25,8 +25,8 @@ from wasel_runtime.geography.usage import UsageLedger
 
 CHAIN_INSTRUCTIONS = Path(__file__).with_name("chain_instructions.md").read_text(encoding="utf-8")
 MAX_STEPS_PER_WAKE = 8
-# A safety net only. Asking stops when the chain says so, not at a count.
-MAX_QUESTIONS_PER_PERSON = 6
+# No limit for now (owner, 2026-11-04): this only stops a runaway test.
+MAX_QUESTIONS_PER_PERSON = 50
 CHECK_TOOLS = {
     "order_steps": "read_order",
     "order_details": "read_order_details",
@@ -56,6 +56,7 @@ class Report(Record):
     why: str = Field(max_length=800)
     if_no_response: str | None = Field(default=None, max_length=500)
     what_happened: str = Field(max_length=1500)
+    key_steps: tuple[str, ...] = ()
     unknowns: tuple[str, ...] = ()
 
 
@@ -129,10 +130,8 @@ class ChainTools(CaseTools):
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
         lines += ["", "How WASEL got here:"]
-        lines += [
-            f"{number}. {step['step']['means']}"
-            for number, step in enumerate(self.chain(), start=1)
-        ]
+        steps = report.key_steps or tuple(step["step"]["means"] for step in self.chain())
+        lines += [f"{number}. {text}" for number, text in enumerate(steps, start=1)]
         lines += ["", "What happened:", what, "", "Who said what:"]
         lines += [
             f'- {claim.role.label} ({self._display(claim.statement.actor_reference)}): '

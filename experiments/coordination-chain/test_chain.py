@@ -202,6 +202,14 @@ def test_telling_the_merchant_expects_no_reply_and_the_report_can_follow(
     assert "Merchant" not in waiting and "Branch Manager" in waiting
 
 
+def test_the_report_shows_only_the_key_steps_when_given(folder, models, tmp_path):
+    play = started(folder, models, tmp_path, ask("merchant", "When can the customer be reached?"))
+    models.model.replies.append(report(key_steps=["The customer works nights."]))
+    asyncio.run(play.reply("merchant", "They work nights."))
+    text = play.all_messages()
+    assert "1. The customer works nights." in text and "Meaning before ask." not in text
+
+
 def test_an_unclear_problem_says_so(folder, models, tmp_path):
     play = started(folder, models, tmp_path, ask("merchant", "When can the customer be reached?"))
     models.model.replies.append(report(problem_clear=False, problem="The accounts conflict."))
@@ -240,6 +248,7 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "If the issue was solved, say so first" in chain.CHAIN_INSTRUCTIONS
     assert "a number nobody has tried" in chain.CHAIN_INSTRUCTIONS
     assert "Hear each person's own account first" in chain.CHAIN_INSTRUCTIONS
+    assert "talking about the same people" in chain.CHAIN_INSTRUCTIONS
     assert "put the other account to them and wait" in chain.CHAIN_INSTRUCTIONS
     assert "do not pick a side or guess" in chain.CHAIN_INSTRUCTIONS
     assert "Do not tell anyone to deliver, cancel or return" in chain.CHAIN_INSTRUCTIONS

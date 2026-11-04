@@ -15,7 +15,7 @@ A rough test of the owner's idea, 2026-11-04: the agent works like support staff
 
 No tool can show whether a call was made, where a driver went, what a customer said, or company rules. These tools run on the simulator; what the real company can return is unverified (T009).
 
-**How it differs from the application's agent.** One person at a time, no reviewer, no cause lists, no hints, a cap of 6 questions per person as a safety net only, and the agent may still ask someone after silence. Everything else goes through the same checked tools.
+**How it differs from the application's agent.** One person at a time, no reviewer, no cause lists, no hints, no practical limit on questions for now (owner), and the agent may still ask someone after silence. Everything else goes through the same checked tools.
 
 **Trust (owner, 2026-11-04).** What someone says they did, saw or know is taken as fact. It is doubted only if the record or another person says otherwise, which is then a conflict. This differs from the application, where statements stay unverified claims, so adopting it there would revise that rule.
 
@@ -23,7 +23,7 @@ No tool can show whether a call was made, where a driver went, what a customer s
 
 **Trying to solve it (owner, 2026-11-04).** It may ask someone for a small try, like another call, and tell the merchant what happened, before the manager decides. The application allows only questions at that stage, so adopting this would revise that rule. A `tell` message expects no reply.
 
-**Disagreements (owner, 2026-11-04).** Someone may be lying and the model cannot tell. It hears each person's own account first, then puts the other account to them, waits, and reports the conflict rather than guessing. A further try by someone involved does not settle it.
+**Disagreements (owner, 2026-11-04).** Someone may be lying and the model cannot tell. It first checks everyone means the same people, by comparing the numbers they used. It hears each person's own account first, then puts the other account to them, waits, and reports the conflict rather than guessing. A further try by someone involved does not settle it.
 
 **Silence.** A reminder repeats the question at 2 hours. At 24 hours the agent assesses its other useful options. Those timers are the existing settings.
 
