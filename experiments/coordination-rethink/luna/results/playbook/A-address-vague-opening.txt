@@ -1,0 +1,27 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The holder could not locate the delivery address.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The holder could not reach the customer by phone.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "F1",
+    "person": "parcel_holder",
+    "question": "What could you not find, and where did you get to?",
+    "answer_a_changes": "If you could not locate the address, this supports E1 and the manager can weigh the address evidence when deciding the request. If you reached the address, E1 weakens.",
+    "answer_b_changes": "If you reached the address but could not reach the customer, this supports E2 and the manager can weigh the contact evidence. If something else prevented delivery, it may support a different explanation."
+  },
+  "proposal": null
+}

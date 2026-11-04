@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 4 agent rethink, proposal only — 2026-11-04
+
+After R048 the owner asked to rethink the agent. Proposal, not built and not decided: `stage4_agent_rethink.md`.
+
 ## Stage 4 agent redesign, investigation stage on a branch — 2026-11-04
 
 Application branch `stage4-agent-redesign` (M55–M58), not on `main`, which stays at `48749e7`. New `DecisionAgent`: one model decision

@@ -1,0 +1,37 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery point could not be identified from the address, and the holder could not reach the customer to get directions.",
+      "status": "favored",
+      "for": ["claim:7", "claim:10"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The customer was unreachable by phone during the delivery attempt.",
+      "status": "open",
+      "for": ["claim:4", "claim:6", "claim:10"],
+      "against": []
+    }
+  ],
+  "next": "PROPOSE",
+  "ask": null,
+  "proposal": {
+    "failure": "The delivery point could not be identified from the address, and the holder could not reach the customer to get directions.",
+    "record_error": "“Wrong Number” is unsupported: the holder reports no answer and infers the number was wrong because the customer did not return calls. The merchant reports that the customer's own messages confirm the number, but the customer has not been reached to confirm availability.",
+    "contributing_factors": [
+      "The customer did not answer the holder's call or the merchant's calls, according to their respective reports."
+    ],
+    "unknowns": [
+      "Whether the customer received or could answer calls at the time of the attempt.",
+      "Whether the address is actually insufficient, and what directions or landmark the customer gave.",
+      "Whether the holder physically went to the address; the holder says they needed directions but does not say whether they went there."
+    ],
+    "recommendation": "The Branch Manager should decide whether to keep the order active while seeking verified delivery directions, or to authorize another disposition based on the evidence. Do not treat the cancellation request as proof that delivery failed because the number was wrong.",
+    "requires": [
+      "The Branch Manager's decision, using the available record and attributed claims."
+    ],
+    "if_unavailable": "The customer is reported unreachable by both the holder and merchant. If that continues, the Branch Manager should decide from the available evidence; no return, hold, or reattempt policy is established here."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery failed because the customer could not be reached at the listed phone number.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The delivery failed because the customer could not be reached at a number different from the listed phone number.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E3",
+      "failure": "The delivery failed for a reason other than a phone-number problem.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What happened during the delivery attempt that led to the cancellation request, including which number was called and what happened?",
+    "answer_a_changes": "If you confirm the listed number was called and could not be reached, E1 gains support. If a different number was called and failed, E2 gains support. If the failure was unrelated to calling the customer, E3 gains support.",
+    "answer_b_changes": "If you cannot recall or did not handle the attempt, the cause remains open and the manager should decide using the existing evidence."
+  },
+  "proposal": null
+}

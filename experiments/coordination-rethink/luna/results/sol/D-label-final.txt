@@ -1,0 +1,45 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Delivery could not be completed because the address lacked enough detail to identify the delivery point.",
+      "status": "favored",
+      "for": ["claim:8"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "Delivery could not be completed because the customer was unavailable to clarify the address.",
+      "status": "open",
+      "for": ["claim:2", "claim:5"],
+      "against": []
+    },
+    {
+      "id": "E3",
+      "failure": "Delivery could not be completed because the customer could not be reached by phone.",
+      "status": "open",
+      "for": ["claim:2", "claim:4", "claim:5"],
+      "against": ["claim:3"]
+    }
+  ],
+  "next": "PROPOSE",
+  "ask": null,
+  "proposal": {
+    "failure": "Delivery could not be completed because the address lacked enough detail to identify the delivery point.",
+    "record_error": "“Wrong Number” is not supported by the parcel holder’s account: they say they dialed the recorded number and got no answer, and later suggested it was wrong because the customer did not return calls.",
+    "contributing_factors": [
+      "The customer did not answer the parcel holder’s calls, according to the parcel holder.",
+      "The merchant says the customer’s own messages confirm the number, but could not provide delivery directions because the customer was not answering."
+    ],
+    "unknowns": [
+      "Whether the parcel holder took the parcel to the address or made any physical delivery attempt.",
+      "Whether the customer was able to receive calls at the time of the attempt.",
+      "Whether the address can be identified using information already available to the delivery company."
+    ],
+    "recommendation": "The Branch Manager should not approve cancellation on the stated “Wrong Number” reason alone. Decide whether to continue the order after checking whether the delivery point can be identified from available information; if it cannot, decide the order’s disposition based on the applicable company rules.",
+    "requires": [
+      "The Branch Manager to review the available address information and identify the applicable company rules before deciding the order’s disposition."
+    ],
+    "if_unavailable": "If the customer remains unreachable, the Branch Manager should decide using the available address information and applicable company rules. Do not treat a return, hold, or reattempt as required policy without a cited source."
+  }
+}

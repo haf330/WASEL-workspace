@@ -1,0 +1,27 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery could not be completed because the driver could not locate the address.",
+      "status": "open",
+      "for": ["claim:1"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The delivery could not be completed because nobody answered when the driver tried to contact the customer.",
+      "status": "open",
+      "for": ["claim:2"],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What specifically happened at the address during this delivery attempt, and was the location found?",
+    "answer_a_changes": "If the location was not found, this supports E1; if it was found, E1 becomes less likely and the manager should consider another cause.",
+    "answer_b_changes": "If the location was found and delivery failed for another reason, this supports investigating that reason; if you cannot say, the address question remains open."
+  },
+  "proposal": null
+}

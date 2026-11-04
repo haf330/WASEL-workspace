@@ -1,0 +1,29 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The customer could not be reached by phone.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The customer was reached, but the phone number was wrong or belonged to someone else.",
+      "status": "open",
+      "for": [],
+      "against": [
+        "claim:1"
+      ]
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What happened when you called the customer number: did it ring unanswered, was the phone off, or did someone else answer?",
+    "answer_a_changes": "If it rang unanswered or the phone was off, favor E1; the number may still be correct. If someone else answered, favor E2 and investigate which number each person has.",
+    "answer_b_changes": "The answer distinguishes an unreachable customer from a wrong-number or other-person outcome and changes which failure the manager should consider."
+  },
+  "proposal": null
+}

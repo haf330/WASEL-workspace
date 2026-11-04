@@ -1,0 +1,36 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Customer could not be reached by phone during the delivery attempt.",
+      "status": "favored",
+      "for": ["claim:1", "claim:2"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The customer’s phone number was invalid or incorrect.",
+      "status": "open",
+      "for": [],
+      "against": ["claim:1", "claim:3"]
+    }
+  ],
+  "next": "PROPOSE",
+  "ask": null,
+  "proposal": {
+    "failure": "Customer could not be reached by phone during the delivery attempt.",
+    "record_error": "“Wrong Number” is not supported by the holder’s account: they dialed the listed number and got no answer, then inferred it was wrong because the customer did not return calls.",
+    "contributing_factors": [],
+    "unknowns": [
+      "Whether the customer received or could answer calls around the delivery attempt.",
+      "Whether the holder physically attempted delivery at the address; they confirmed having the parcel but did not answer whether they attempted delivery."
+    ],
+    "recommendation": "The Branch Manager should reject the cancellation request and keep the order active pending a decision on whether to arrange another delivery attempt.",
+    "requires": [
+      "Merchant confirmation that the customer’s own messages show this number and that the merchant could not reach the customer: claim:3.",
+      "Holder account that they dialed the listed number, got no answer, and inferred it was wrong because the customer did not return calls: claim:1.",
+      "Branch Manager review; the case states the Branch Manager decides."
+    ],
+    "if_unavailable": "If the customer remains unreachable, the Branch Manager should decide whether to keep the order active or cancel it using the available evidence; no return, hold, or reattempt is assumed to be company policy."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery attempt failed because nobody answered the call to the listed customer number.",
+      "status": "favored",
+      "for": ["claim:1"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The listed number was incorrect or could not receive calls around the delivery attempt.",
+      "status": "open",
+      "for": [],
+      "against": ["claim:1"]
+    },
+    {
+      "id": "E3",
+      "failure": "The parcel holder did not physically have the parcel or did not attempt delivery.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "F1",
+    "person": "merchant",
+    "question": "Did you check the customer's own message or order details to confirm they gave number 03765432, or ask them whether it was theirs and they could receive calls around the delivery attempt?",
+    "answer_a_changes": "If confirmed from the customer's own message and the customer could receive calls then, the listed number is less likely to explain the failure; keep the no-answer explanation favored. If the customer says the number was not theirs or they could not receive calls then, favor a number or reachability problem.",
+    "answer_b_changes": "If you could not verify either point, keep the number and reachability explanations open; the no-answer report remains the best current explanation, but the manager should treat the contact issue as unresolved."
+  },
+  "proposal": null
+}

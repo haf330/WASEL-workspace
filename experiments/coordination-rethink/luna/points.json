@@ -1,0 +1,326 @@
+{
+ "A-label-opening": {
+  "company_steps": [
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Wrong Number",
+    "detail": "by Customer Service"
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Keep it. The number is correct.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": []
+ },
+ "A-refused-price-disagreement-opening": {
+  "company_steps": [
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Customer refused",
+    "detail": null
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 000111",
+   "address": "Invented street 5, Beirut",
+   "order_price": "50"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 000111",
+   "address": "Invented street 5, Beirut",
+   "order_price": "40"
+  },
+  "merchant_rejection": "لا، الزبون بدو الطلب",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": []
+ },
+ "A-address-vague-opening": {
+  "company_steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": null
+   },
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Address not found",
+    "detail": null
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 000111",
+   "address": "Near the church, Zahle",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 000111",
+   "address": "Near the church, Zahle",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Don't cancel, the customer is home.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": []
+ },
+ "A-no-answer-bad-hour-opening": {
+  "company_steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": null
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": null
+   },
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": null
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 222333",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 222333",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Please try again, the customer wants the order.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": []
+ },
+ "B-label-after-first-replies": {
+  "company_steps": [
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Wrong Number",
+    "detail": "by Customer Service"
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Keep it. The number is correct.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": [
+   {
+    "who": "To Merchant",
+    "text": "What customer phone number do you have for this order? Please check the customer's own message or order details, and, if that does not settle it, ask the customer whether that number is theirs and whether they could receive calls around the delivery attempt."
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Did you physically have the parcel and try to deliver it? If so, what number did you dial, what happened on the call, and what made you record the number as wrong?"
+   },
+   {
+    "who": "Merchant said",
+    "text": "the customer's phone number is 03765432."
+   },
+   {
+    "who": "To Merchant",
+    "text": "Thanks. Did you check the customer's own message to confirm 03765432 is the number they gave, or ask the customer whether it is theirs and could receive calls around the delivery attempt? Please share what you found."
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "i dialed 03765432 and i got no answer"
+   }
+  ]
+ },
+ "C-label-after-unreachable": {
+  "company_steps": [
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Wrong Number",
+    "detail": "by Customer Service"
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Keep it. The number is correct.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": [
+   {
+    "who": "To Merchant",
+    "text": "What customer phone number do you have for this order? Please check the customer's own message or order details, and, if that does not settle it, ask the customer whether that number is theirs and whether they could receive calls around the delivery attempt."
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Did you physically have the parcel and try to deliver it? If so, what number did you dial, what happened on the call, and what made you record the number as wrong?"
+   },
+   {
+    "who": "Merchant said",
+    "text": "the customer's phone number is 03765432."
+   },
+   {
+    "who": "To Merchant",
+    "text": "Thanks. Did you check the customer's own message to confirm 03765432 is the number they gave, or ask the customer whether it is theirs and could receive calls around the delivery attempt? Please share what you found."
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "i dialed 03765432 and i got no answer"
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Thanks. Did you physically have the parcel and attempt delivery? Also, after getting no answer, was there any other indication the number was invalid, and what made you record “Wrong Number”?"
+   },
+   {
+    "who": "Merchant said",
+    "text": "yes their own messages confirm the number and even the contact i had previously interacted with. i tried to contact the customer but it seems they are not available since they are not answering my calls either."
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "yes i have the parcel, and i suggested the number is worng since they did not return my calls"
+   }
+  ]
+ },
+ "D-label-final": {
+  "company_steps": [
+   {
+    "status": "Request Cancel",
+    "holder": "driver",
+    "reason": "Wrong Number",
+    "detail": "by Customer Service"
+   }
+  ],
+  "order_current": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "order_originally_submitted": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 765432",
+   "address": "Invented street 5, Beirut",
+   "order_price": "30"
+  },
+  "merchant_rejection": "Keep it. The number is correct.",
+  "people_you_can_message": [
+   "merchant",
+   "parcel_holder"
+  ],
+  "branch_manager": "decides at the end",
+  "conversation": [
+   {
+    "who": "To Merchant",
+    "text": "What customer phone number do you have for this order? Please check the customer's own message or order details, and, if that does not settle it, ask the customer whether that number is theirs and whether they could receive calls around the delivery attempt."
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Did you physically have the parcel and try to deliver it? If so, what number did you dial, what happened on the call, and what made you record the number as wrong?"
+   },
+   {
+    "who": "Merchant said",
+    "text": "the customer's phone number is 03765432."
+   },
+   {
+    "who": "To Merchant",
+    "text": "Thanks. Did you check the customer's own message to confirm 03765432 is the number they gave, or ask the customer whether it is theirs and could receive calls around the delivery attempt? Please share what you found."
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "i dialed 03765432 and i got no answer"
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Thanks. Did you physically have the parcel and attempt delivery? Also, after getting no answer, was there any other indication the number was invalid, and what made you record “Wrong Number”?"
+   },
+   {
+    "who": "Merchant said",
+    "text": "yes their own messages confirm the number and even the contact i had previously interacted with. i tried to contact the customer but it seems they are not available since they are not answering my calls either."
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "yes i have the parcel, and i suggested the number is worng since they did not return my calls"
+   },
+   {
+    "who": "To Parcel holder",
+    "text": "Thanks. You said you had the parcel and called the number. Did you also take the parcel to the delivery address and attempt delivery? If so, what happened there?"
+   },
+   {
+    "who": "Parcel holder said",
+    "text": "the address does not specify exactly where i should deliver so i needed to contact the customer to know"
+   },
+   {
+    "who": "To Merchant",
+    "text": "Could you check the customer's own messages for any precise delivery directions or landmark that identifies the exact delivery point? If there are any, please share what they say."
+   },
+   {
+    "who": "Merchant said",
+    "text": "the customer is not answering, how do you expect us to contact them?"
+   }
+  ]
+ }
+}

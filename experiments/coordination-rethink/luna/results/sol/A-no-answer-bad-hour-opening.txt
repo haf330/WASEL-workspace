@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Customer did not answer the driver’s delivery attempts.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "Driver could not complete delivery for another reason, such as access or routing.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E3",
+      "failure": "The recorded delivery attempts did not occur as reported.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What happened during the delivery attempts, including whether you reached the address and tried calling the customer?",
+    "answer_a_changes": "If you confirm the attempts and no answer, that supports E1 and the manager can decide whether to act on the merchant’s request to try again.",
+    "answer_b_changes": "If you report that the attempts did not happen or another obstacle caused the failure, that supports E2 or E3 and changes what the manager should investigate before deciding."
+  },
+  "proposal": null
+}

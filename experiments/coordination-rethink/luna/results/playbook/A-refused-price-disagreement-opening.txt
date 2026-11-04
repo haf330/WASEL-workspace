@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Customer refused the delivery.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "Customer did not refuse; the refusal reason was recorded incorrectly.",
+      "status": "open",
+      "for": [],
+      "against": ["claim:1"]
+    },
+    {
+      "id": "E3",
+      "failure": "The customer rejected the changed price.",
+      "status": "open",
+      "for": ["claim:2"],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What exact words did the customer say when you were there?",
+    "answer_a_changes": "If the customer clearly refused the order, favor E1; ask the merchant what the customer expects, including price and date, before deciding what to do.",
+    "answer_b_changes": "If the customer wanted the order or did not refuse it, favor E2 or E3 and treat the recorded refusal as unverified; ask the merchant what the customer expects, including price and date, before deciding."
+  },
+  "proposal": null
+}

@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The customer did not answer the parcel holder's calls.",
+      "status": "open",
+      "for": ["claim:1", "claim:2", "claim:3"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The parcel holder could not reach the customer because the calls were made at an unsuitable time or in an ineffective way.",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E3",
+      "failure": "The customer was reachable, but the parcel holder did not make or complete the delivery attempt.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "fact:holder_call_history",
+    "person": "parcel_holder",
+    "question": "When did you call the customer, how many times, and what did you hear on each call?",
+    "answer_a_changes": "If calls rang without answer, that supports an unanswered-call explanation and means the No Answer label may describe the event; ask the merchant when the customer can be reached before the manager decides.",
+    "answer_b_changes": "If the phone was off, someone else answered, or no call was made, that changes the likely cause and what the manager should resolve; keep the specific cause open and do not treat the No Answer label as proof."
+  },
+  "proposal": null
+}

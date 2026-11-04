@@ -1,0 +1,36 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Customer was unavailable by phone during the delivery attempt, so delivery could not be completed.",
+      "status": "favored",
+      "for": ["claim:5", "claim:7"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The number was invalid or could not receive calls.",
+      "status": "open",
+      "for": [],
+      "against": ["claim:4", "claim:6"]
+    },
+    {
+      "id": "E3",
+      "failure": "Delivery failed for a reason unrelated to phone contact.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "PROPOSE",
+  "ask": null,
+  "proposal": {
+    "failure": "Customer was unavailable by phone during the delivery attempt, so delivery could not be completed.",
+    "record_error": "“Wrong Number” is unsupported by the reported evidence: the parcel holder says they dialed the listed number and got no answer, and later says non-returned calls led to that label.",
+    "contributing_factors": ["The customer did not answer the parcel holder’s call, according to the parcel holder.", "The merchant reports that the customer also did not answer the merchant’s calls."],
+    "unknowns": ["Whether the customer could receive calls around the delivery attempt.", "Whether the parcel holder physically attempted delivery at the address.", "Whether another delivery barrier existed."],
+    "recommendation": "The Branch Manager should reject cancellation based on “Wrong Number” alone and decide the order’s next disposition after reviewing the unresolved delivery facts.",
+    "requires": ["Confirming whether the parcel holder attempted delivery at the address and whether any other barrier prevented delivery; the parcel holder has not answered that part of the question.", "Applying the Branch Manager’s judgment because no company rule for return, hold, or reattempt is provided."],
+    "if_unavailable": "If the parcel holder remains unreachable, the Branch Manager can decide based on the available evidence, record that the physical delivery attempt and any other barrier are unconfirmed, and choose a next disposition using their judgment."
+  }
+}

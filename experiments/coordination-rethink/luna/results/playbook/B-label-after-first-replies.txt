@@ -1,0 +1,36 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery attempt failed because no one answered the call to 03765432.",
+      "status": "favored",
+      "for": ["claim:1"],
+      "against": []
+    },
+    {
+      "id": "E2",
+      "failure": "The number was wrong or could not receive calls at the time of the attempt.",
+      "status": "open",
+      "for": [],
+      "against": ["claim:1"]
+    }
+  ],
+  "next": "PROPOSE",
+  "ask": null,
+  "proposal": {
+    "failure": "The call to 03765432 went unanswered; the evidence does not establish why the delivery could not be completed.",
+    "record_error": "The recorded reason “Wrong Number” is not supported by the holder’s report that the call got no answer.",
+    "contributing_factors": [],
+    "unknowns": [
+      "Whether 03765432 is the number the customer gave or owns.",
+      "Whether the customer could receive calls around the delivery attempt.",
+      "Whether the parcel holder physically had the parcel and attempted delivery."
+    ],
+    "recommendation": "The Branch Manager should decide whether to keep the order active or approve cancellation after reviewing the unanswered questions and the merchant’s rejection.",
+    "requires": [
+      "The Branch Manager’s decision.",
+      "If the manager considers another delivery attempt, confirmation of the customer’s reachable number and availability."
+    ],
+    "if_unavailable": "The merchant has not yet confirmed checking the customer’s own message or asking the customer. If the customer cannot be reached, leave number ownership and availability unresolved and ask the Branch Manager to decide using the available evidence."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery could not be completed because the building was closed.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What happened at the delivery location, and was the building actually closed when you attempted delivery?",
+    "answer_a_changes": "If the building was closed, this supports E1 and the manager can decide with the closure as the reported delivery obstacle.",
+    "answer_b_changes": "If it was open or you did not attempt delivery, E1 loses support and the manager should treat the delivery failure as undetermined pending other evidence."
+  },
+  "proposal": null
+}

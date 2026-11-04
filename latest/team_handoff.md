@@ -6,6 +6,11 @@
 at least, because the two are similar in essence and delay triggers would build on the same agent. Keep any unfinished work on a branch or in the workspace, push nothing that changes
 coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stays as an offline specification. The owner will say when to resume. M64.
 
+## Agent rethink proposed, nothing built — 2026-11-04
+
+The owner played R048 and found the agent's contact, paths, reasoning and conclusions weak. With a Codex session, a new design is proposed in `stage4_agent_rethink.md`: one person and one fact at a time, a fact ledger, thin branches,
+and a separate conclusion on what happens to the parcel. It awaits owner decisions and would revise M12, M27, M49, M55 and M59–M63. Application unchanged at `47c47d7` on `stage4-agent-redesign`; `main` at `48749e7`. Increment 4 stays on hold.
+
 ## Agent back on Luna and Haiku; owner plays the people — 2026-11-04
 
 M65: stronger models may not be the solution, so the agent uses Luna and the reviewer uses Claude Haiku 5.5. Opus and Terra settings stay as test records only. M66: the live tests are in

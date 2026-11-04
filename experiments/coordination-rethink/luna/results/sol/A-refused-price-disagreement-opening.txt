@@ -1,0 +1,34 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "Customer refused the delivery",
+      "status": "open",
+      "for": ["claim:1"],
+      "against": ["claim:2"]
+    },
+    {
+      "id": "E2",
+      "failure": "Customer did not receive the delivery for another reason, such as an address or contact problem",
+      "status": "open",
+      "for": [],
+      "against": []
+    },
+    {
+      "id": "E3",
+      "failure": "Delivery failed because the order price changed from 40 to 50",
+      "status": "open",
+      "for": ["claim:3"],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "fact:delivery_outcome",
+    "person": "parcel_holder",
+    "question": "What happened when you attempted delivery: did the customer refuse the order, was there another delivery problem, or was delivery not attempted? Please report what you observed.",
+    "answer_a_changes": "If you observed a refusal, E1 becomes favored. The manager can consider the cancellation request on that evidence.",
+    "answer_b_changes": "If there was another problem or no attempt, E1 is weakened and the manager should assess that reported cause before deciding."
+  },
+  "proposal": null
+}

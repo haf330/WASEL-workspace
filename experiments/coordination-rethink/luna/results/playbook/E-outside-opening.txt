@@ -1,0 +1,20 @@
+{
+  "explanations": [
+    {
+      "id": "E1",
+      "failure": "The delivery failed because the building was closed when the driver arrived.",
+      "status": "open",
+      "for": [],
+      "against": []
+    }
+  ],
+  "next": "ASK",
+  "ask": {
+    "fact_id": "claim:1",
+    "person": "parcel_holder",
+    "question": "What did you observe at the building, and where did you get to?",
+    "answer_a_changes": "If you reached the stated address and found the building closed, that supports E1. If you could not find the building or did not reach it, E1 is weakened and the manager should consider the reported location problem.",
+    "answer_b_changes": "If the building was open or you did not observe it closed, E1 is weakened; the manager should not treat the recorded reason as the established delivery failure."
+  },
+  "proposal": null
+}
