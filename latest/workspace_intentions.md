@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 redesign, over-concluding and stock questions, then reviewer design — intention, 2026-11-04
+
+Owner said fix these, then design the reviewer. Fixes: "could not determine" becomes a real answer in the decision and the proposal;
+the prompt and hints stop pushing a conclusion and stock questions. Then all 12 investigation scenarios once each at medium, read
+against the true causes. Then a reviewer design for the owner to settle; the reviewer is not built. Decisions API stays aside.
+Invented data; private files not opened. Base application `5b6b768` on `stage4-agent-redesign`, workspace `80adc4d`.
+
 ## Stage 4 redesign, the other 8 scenarios — intention, 2026-11-04
 
 Owner said run them, and leave the reviewer for later. The one-decision agent at medium reasoning, on the 8 investigation scenarios
