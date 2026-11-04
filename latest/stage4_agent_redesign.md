@@ -114,13 +114,21 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
+## Terra as the agent: no clear gain
+
+Owner asked to try GPT-6.1 Terra ($1 in, $5 out, 10 times Luna) on the 5 hardest scenarios (R047, no reviewer, 25 cents). Expected kind 3 of 5, the same as Luna in 3 of 4 earlier runs, with
+the same two misses. Its questions fit the case somewhat better, but its conclusions were no better. Single runs on 5 cases cannot settle this, and Terra is not the strongest model on offer.
+
+Every model has missed silent-driver and price conflict, so those expected answers need the owner's review. In the price case, the refusal over 20 is uncontradicted, and only who told the
+customer 20 is unknown, so naming that mismatch as the cause may be right. In silent-driver, the answer depends on evidence that varies between runs.
+
 ## Opus as the agent: blocked, nothing learned yet
 
 Owner asked to try Claude Opus 5.5 as the agent on the 5 hardest scenarios (2026-11-04). R046: all 5 failed at no cost, because Anthropic's filter refused every
 call as seeming to violate terms on reverse engineering or duplicating model outputs. Our use is an ordinary agent on invented data, but the design asks the model to
 write its reasoning into a `thinking` field, and my untested inference is that this trips the filter. A smaller test with our schema alone passed; our prompt without its
-"How to think" section did not. I stopped there, and did not reword around the filter. A real option, for the owner to decide: a version that no longer asks for written
-reasoning at all, relying on the model's own reasoning setting. That is a design change, not a disguise, and if it is still refused the test ends.
+"How to think" section did not. I stopped there, and did not reword around the filter. A later attempt at a version without written reasoning was stopped by a safety classifier while
+being built. Nothing from it was saved or run, and that line is closed.
 
 ## Reviewer's new job: built on the branch, not yet helping
 

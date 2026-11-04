@@ -1,0 +1,105 @@
+{
+ "id": "R047",
+ "probe": "investigation",
+ "label": "terra-hardest5",
+ "status": "finished",
+ "started_at": "2026-11-04T11:19:13+00:00",
+ "change": "GPT-6.1 Terra as the agent at medium reasoning on the 5 hardest scenarios, no reviewer, same prompts. People and judge stay on Luna. To see whether a stronger model handles what Luna misses.",
+ "explanation": "GPT-6.1 Terra as agent on the 5 hardest, one run each, no reviewer, 25 cents, no refusals or output waste. Expected kind 3 of 5, the same as Luna in 3 of 4 earlier runs, with the same two misses: silent-driver and price conflict. So no clear gain at 10 times the price per token. Questions fit the case somewhat better: it asked about price in the price case, and caught a merchant answering as if they were the customer. Still some near repeats and two refused manager questions, and the label headline stops at unanswered calls. All models miss the same two, so those expected answers may be debatable: in the price case the refusal over 20 is uncontradicted, and only who told the customer 20 is unknown. Single runs.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "8066723",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v10",
+   "fingerprint": "1dc85491e84b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v6",
+   "fingerprint": "5d96c2550813"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6.1-terra",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "1",
+    "output_usd_per_million": "5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6.1-terra"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "phone-label-wrong-nobody-answers",
+  "phone-record-wrong-silent-driver",
+  "price-accounts-conflict",
+  "cannot-be-determined",
+  "refused-both-firm"
+ ],
+ "output": "scratch/coordination-investigation/20261104T111913Z-terra-hardest5",
+ "finished_at": "2026-11-04T11:20:53+00:00",
+ "summary": {
+  "label": "terra-hardest5",
+  "case_runs": 5,
+  "outage_runs": 0,
+  "cause_found": {
+   "partly": 3,
+   "yes": 2
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 5,
+  "asked_key_question": 5,
+  "conclusion_as_expected": 3,
+  "undeterminable_said_so": 2,
+  "went_back": 0,
+  "send_backs": 0,
+  "reviews_failed": 0,
+  "mean_questions_to_people": 4.8,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.24882375",
+  "people_and_judge_cost_usd": "0.003862200",
+  "output": "scratch/coordination-investigation/20261104T111913Z-terra-hardest5"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6.1-terra",
+   "Azure"
+  ]
+ ]
+}

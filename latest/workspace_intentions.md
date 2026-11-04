@@ -11,6 +11,11 @@ current prompts, medium reasoning. People and judge stay on Luna. A test only; n
 version without written reasoning for Opus was started and stopped by a safety classifier; nothing from it was saved or run, and that line is closed. Invented data; private files not
 opened. Base application `a7c1e68` on `stage4-agent-redesign`, workspace `be5d489`.
 
+### Result — 2026-11-04
+
+R047, 25 cents: expected kind 3 of 5, same as Luna in 3 of 4 earlier runs, same two misses. Better-fitted questions, no better conclusions. Application only gained test settings. Private
+files not opened.
+
 ## Stage 4 agent on Claude Opus 5.5, hardest scenarios — intention, 2026-11-04
 
 Owner asked to try Opus as the agent on the 5 hardest scenarios, to see what happens: label wrong, silent driver, price conflict, cannot be determined
