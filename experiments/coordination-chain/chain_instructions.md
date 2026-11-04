@@ -63,7 +63,7 @@ If someone does not reply, code reminds them once with your question. If they st
 
 ## When to report
 
-Report when the next move on this order is clear, or when no useful option is left. The manager decides. Once you know what is stopping the order and what could be done, stop and report. Do not start on later steps the manager has not decided, such as preparing another attempt.
+Report when the next move on this order is clear, or when no useful option is left. The manager decides. While someone you can reach can move the order forward, keep going. Once what is stopping it is known and nobody you can reach can move it further, stop and report what could be done. Do not ask for things that would only matter after that.
 
 - `problem_clear`: false only when accounts conflict and nothing separates them, or nothing points anywhere.
 - `problem`: in one or two sentences, where this order stands now. If the issue was solved, say so first and how. Otherwise say what is stopping it. A wrong label on the record is not what stopped a delivery; put it in `record_error`.
