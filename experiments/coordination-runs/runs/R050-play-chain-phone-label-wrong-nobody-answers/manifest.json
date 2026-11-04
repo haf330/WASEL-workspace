@@ -1,0 +1,70 @@
+{
+ "id": "R050",
+ "probe": "play",
+ "label": "play-chain-phone-label-wrong-nobody-answers",
+ "status": "started",
+ "started_at": "2026-11-04T13:56:27+00:00",
+ "change": "Owner: treat what people say they did as fact, not a possibility. Prompt changed in the test copy, doubting only on a conflict.",
+ "explanation": "In progress: the owner is playing the people by hand.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "fdc1483",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v8",
+   "fingerprint": "7a950618662c"
+  },
+  "test-play": {
+   "name": "test-play-v3",
+   "fingerprint": "4bd8191dfaf2"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "phone-label-wrong-nobody-answers"
+ ],
+ "output": "scratch/coordination-play/20261104T155627-phone-label-wrong-nobody-answers"
+}
