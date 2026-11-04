@@ -160,6 +160,10 @@ history. This is why M9 exists.
 
 | M58 | Testing should get cheaper, with single saved decisions checked by code so the owner reads fewer transcripts. Not built. Run counts still follow the owner's direction: one run per scenario while iterating. | Owner, 2026-11-04 |
 
+| M59 | The proposal reviewer writes the conclusion rather than only critiquing it. It may send a case back to the agent once. The manager sees both views when they disagree. If it fails after retries, the proposal goes out labelled "not reviewed". | Owner, 2026-11-04 |
+
+| M60 | The reviewer uses Luna (`openai/gpt-6-luna`), the agent's own model. Other models and the Decisions API stay aside. | Owner, 2026-11-04 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

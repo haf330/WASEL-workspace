@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 reviewer, build and test — intention, 2026-11-04
+
+Owner accepted the four reviewer choices (M59) and chose Luna for it (M60). Build the two-step reviewer behind the one-decision agent:
+blind conclusion, then compare with the agent's whole path. Add expected conclusions and more undeterminable scenarios. Replay saved
+runs first, then run the reviewed agent live, one run each. Decisions API stays aside. Invented data; private files not opened. Base
+application `9ed5777` on `stage4-agent-redesign`, workspace `ba95eef`.
+
 ## Stage 4 redesign, over-concluding and stock questions, then reviewer design — intention, 2026-11-04
 
 Owner said fix these, then design the reviewer. Fixes: "could not determine" becomes a real answer in the decision and the proposal;
