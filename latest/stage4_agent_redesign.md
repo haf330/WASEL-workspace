@@ -110,12 +110,30 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 ## Not built yet
 
 - **Separate prompts per later stage:** proposed, decided, following through.
-- **A reviewer of proposals (M57).** See below.
 - **Separate message writer:** left out for now, so one change can be judged at a time.
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
-## Reviewer design: proposal for the owner, not built
+## Reviewer: built, value not yet shown
+
+Owner accepted all four choices below on 2026-11-04 (M59) and chose Luna (M60). Built in `coordination/review.py`, on by
+`agent_kind="reviewed"`. Not on `main`.
+
+| Test | Result | Cost |
+|---|---|---|
+| R035: replay of 24 saved proposals, first wording | Undeterminable 2 of 2, where the agent got 0 of 2. Best explanation kept 18 of 22: too cautious | $0.052 |
+| R036: same 24, after "missing details alone do not make a case undeterminable" | Kind as expected 24 of 24, but tuned on these same proposals | $0.050 |
+| R037: live, 15 scenarios once, including 3 new undeterminable ones | Kind as expected 12 of 15, undeterminable 3 of 4. **Reviewer changed nothing:** agent, blind and final kinds matched in all 15, with no go-backs | $0.146 |
+
+- **In replay it corrected real mistakes.** In the live run the agent reached the same kind of conclusion itself, including its 3 misses:
+  label and silent-driver said could not determine, and the price conflict named a cause.
+- **Why they might match (unproven):** both read evidence shaped by the agent's questions, the blind call also sees those questions,
+  and they share a model. The agent also varies a lot between single runs, having missed cannot-be-determined in R033 and R034.
+- **The kind check is narrow:** it does not check the cause or solution. The label run's solution, an audit, would not fix the cause.
+  I also wrote the 3 new scenarios knowing the reviewer's prompt.
+- **Regression set:** not run. The proposal format changed, so that matters before relying on this.
+
+## Reviewer design
 
 **Idea (owner, 2026-11-04):** a reviewer gets the agent's entire path, makes the conclusion and evaluates it. This fits the evidence:
 prompt changes have not fixed over-concluding, and the agent that gathered the evidence also judges it.
@@ -140,17 +158,16 @@ question. Case text stays data, not instructions.
 people. Each scenario gets an expected conclusion kind that code checks, so this does not rely on the generous judge. Add a few more
 undeterminable scenarios, since there is only one now. Score both: right answers kept, and over-conclusions caught. One run each.
 
-**Models to compare.** One call has roughly 6,000 tokens in and 2,000 out. By OpenRouter's listed prices on 2026-11-04 that is about $0.002
+**Models.** The owner chose Luna (M60); others stay aside. Estimated before building: one call has roughly 6,000 tokens in and 2,000 out. By OpenRouter's listed prices on 2026-11-04 that is about $0.002
 on `gpt-6-luna` or `claude-haiku-5.5`, $0.032 on `claude-sonnet-5.5`, and $0.064 on `claude-opus-5.5`, per call. Token counts are my
 estimate. A whole case now costs under a cent, so a stronger model would dominate the cost. Data terms need checking for each model.
 
-**Choices for the owner, with my recommendation:**
+**Owner's choices, all accepted 2026-11-04:**
 
-1. Does the reviewer write the conclusion, not only critique it? Recommend yes.
-2. May it send the case back once? Recommend yes.
-3. Does the manager see both views when they disagree? Recommend yes.
-4. If the reviewer fails after retries, does the proposal go out labelled "not reviewed"? Recommend yes, so a provider failure does
-   not stall a case. The alternative is to hold it and flag a person.
+1. The reviewer writes the conclusion, not only critiques it.
+2. It may send the case back once.
+3. The manager sees both views when they disagree.
+4. If the reviewer fails after retries, the proposal goes out labelled "not reviewed", so a provider failure does not stall a case.
 
 ## Reviewer options to compare (M57)
 

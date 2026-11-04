@@ -1,0 +1,91 @@
+{
+ "id": "R035",
+ "probe": "review-replay",
+ "label": "review-replay-first",
+ "status": "finished",
+ "started_at": "2026-11-04T08:21:20+00:00",
+ "change": "First test of the reviewer: replay the saved runs R032, R033 and R034 on fixed evidence, to see whether it says could not determine when it should and keeps right answers.",
+ "explanation": "First reviewer replay on fixed evidence, 24 saved proposals, 5.2 cents. It said could not determine on 2 of 2 undeterminable proposals, where the agent got 0 of 2. It kept 18 of 22 best explanations: it wrongly overrode the agent on silent-driver (R033) and company-record-wrong (R034), arguably fairly on the typo case in R034 where the evidence was thin, and agreed with the agent's own wrong undetermined on silent-driver in R034. It demanded proof of side details, as v5 did. No go-backs proposed. It did not catch the address solution asking for what the merchant already gave.",
+ "application": {
+  "commit": "8786be2",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "4c00bac",
+  "changed_files": [
+   "experiments/coordination-agent/live_probe.py",
+   "experiments/coordination-investigation/cases.json",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v10",
+   "fingerprint": "69d8e84921c1"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-review-replay": {
+   "name": "test-review-replay-v1",
+   "fingerprint": "dfca3c0948d7"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-review/20261104T082120Z-review-replay-first",
+ "finished_at": "2026-11-04T08:23:18+00:00",
+ "summary": {
+  "case_runs": 24,
+  "outage_runs": 0,
+  "conclusion_as_expected": 20,
+  "undeterminable_said_so": 2,
+  "undeterminable_cases": 2,
+  "best_explanation_kept": 18,
+  "best_explanation_cases": 22,
+  "agent_as_expected": 21,
+  "verdicts": {
+   "agree": 19,
+   "disagree": 5
+  },
+  "agent_cost_usd": "0.051738150",
+  "output": "scratch/coordination-review/20261104T082120Z-review-replay-first"
+ },
+ "providers_seen": []
+}

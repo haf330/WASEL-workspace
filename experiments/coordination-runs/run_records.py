@@ -22,6 +22,8 @@ APP = ROOT / "WASEL"
 PROMPT_FILES = (
     "src/wasel_core/coordination/agent_instructions.md",
     "src/wasel_core/coordination/decision_instructions.md",
+    "src/wasel_core/coordination/review_blind_instructions.md",
+    "src/wasel_core/coordination/review_compare_instructions.md",
     "src/wasel_core/coordination/cause_hints.md",
     "src/wasel_core/coordination/routing_instructions.md",
 )
@@ -29,6 +31,9 @@ SCORE_KEYS = (
     "case_runs",
     "outage_runs",
     "cause_found",
+    "conclusion_as_expected",
+    "undeterminable_said_so",
+    "went_back",
     "wrong_cause_stated",
     "solution_follows_cause",
     "mean_questions_to_people",
@@ -136,7 +141,7 @@ def begin(
     prompts = {
         name: (application / name).read_text(encoding="utf-8")
         for name in PROMPT_FILES
-        # decision_instructions.md exists only on the redesign branch for now.
+        # The decision and review prompts exist only on the redesign branch for now.
         if (application / name).is_file()
     }
     settings = tomllib.loads(settings_path.read_text(encoding="utf-8"))

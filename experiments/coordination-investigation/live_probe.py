@@ -310,6 +310,14 @@ async def evaluate(case, store, messaging, number, case_id, helper):
     verdict = None
     if proposals:
         verdict = await helper.judge(case, proposals[0].text)
+    kind = None
+    if proposals:
+        kind = (
+            "could_not_determine"
+            if "Could not determine the cause" in proposals[0].text
+            else "best_explanation"
+        )
+    reviews = [e.data["verdict"]["verdict"] for e in trace if e.kind == "review"]
     costs = [
         Decimal(e.data["reported_cost_usd"]) for e in trace if e.kind == "wake_finished"
     ]
@@ -321,6 +329,11 @@ async def evaluate(case, store, messaging, number, case_id, helper):
         "solution_follows_cause": bool(verdict and verdict["solution_follows_cause"]),
         "explanation": verdict["explanation"] if verdict else None,
         "asked_key_question": asked_key,
+        "conclusion_kind": kind,
+        "expected_conclusion": case["expected_conclusion"],
+        "reviews": reviews,
+        "review_failed": any(e.kind == "review_failed" for e in trace),
+        "went_back": any(e.kind == "review_go_back" for e in trace),
         "questions_to_people": sum(
             1 for m in questions if m["to"] in ("driver", "merchant")
         ),
@@ -359,9 +372,10 @@ async def main():
     )
     parser.add_argument(
         "--agent",
-        choices=("tool_loop", "decision"),
+        choices=("tool_loop", "decision", "reviewed"),
         default="tool_loop",
-        help="decision is the one-decision agent, with coordination-decision.toml.",
+        help="decision is the one-decision agent, and reviewed adds the reviewer. Both use "
+        "coordination-decision.toml.",
     )
     args = parser.parse_args()
     if not args.live:
@@ -371,7 +385,7 @@ async def main():
     load_credentials_file(APP / ".env")
     global SETTINGS, AGENT
     AGENT = args.agent
-    if AGENT == "decision":
+    if AGENT != "tool_loop":
         SETTINGS = SETTINGS.with_name("coordination-decision.toml")
     if args.reasoning:
         # A copy beside the original, so its relative ledger and log paths stay the same.
@@ -429,7 +443,8 @@ async def main():
                 f"run {run} {case['id']}: cause={result['cause_found']} "
                 f"wrong={result['wrong_cause_stated']} fix={result['solution_follows_cause']} "
                 f"key={result['asked_key_question']} q={result['questions_to_people']} "
-                f"reads={result['read_tool_calls']} flag={result['final_flag']} "
+                f"kind={result['conclusion_kind']} reviews={result['reviews']} "
+                f"back={result['went_back']} flag={result['final_flag']} "
                 f"{'OUTAGE' if result['outage'] else ''}",
                 flush=True,
             )
@@ -448,6 +463,16 @@ async def main():
         "wrong_cause_stated": sum(r["wrong_cause_stated"] for r in scored),
         "solution_follows_cause": sum(r["solution_follows_cause"] for r in scored),
         "asked_key_question": sum(r["asked_key_question"] for r in scored),
+        "conclusion_as_expected": sum(
+            r["conclusion_kind"] == r["expected_conclusion"] for r in scored
+        ),
+        "undeterminable_said_so": sum(
+            r["conclusion_kind"] == "could_not_determine"
+            for r in scored
+            if r["expected_conclusion"] == "could_not_determine"
+        ),
+        "went_back": sum(r["went_back"] for r in scored),
+        "reviews_failed": sum(r["review_failed"] for r in scored),
         "mean_questions_to_people": round(
             sum(r["questions_to_people"] for r in scored) / max(len(scored), 1), 2
         ),

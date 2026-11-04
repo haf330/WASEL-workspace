@@ -397,14 +397,15 @@ async def main():
     )
     parser.add_argument(
         "--agent",
-        choices=("tool_loop", "decision"),
+        choices=("tool_loop", "decision", "reviewed"),
         default="tool_loop",
-        help="decision is the one-decision agent, with coordination-decision.toml.",
+        help="decision is the one-decision agent, and reviewed adds the reviewer. Both use "
+        "coordination-decision.toml.",
     )
     args = parser.parse_args()
     global SETTINGS, AGENT
     AGENT = args.agent
-    if AGENT == "decision":
+    if AGENT != "tool_loop":
         SETTINGS = SETTINGS.with_name("coordination-decision.toml")
     if not args.live:
         raise SystemExit(

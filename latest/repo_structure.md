@@ -3,8 +3,9 @@
 ## Stage 4 agent redesign layout — 2026-11-04
 
 On application branch `stage4-agent-redesign` only: `src/wasel_core/coordination/decision.py`, `decision_instructions.md`,
-`examples/coordination-decision.toml` and `tests/integration/test_coordination_decision_agent.py`. Workspace probes take
-`--agent decision`, and work unchanged against application `main`. Design: `latest/stage4_agent_redesign.md`.
+`review.py`, `review_blind_instructions.md`, `review_compare_instructions.md`, `examples/coordination-decision.toml` and
+`tests/integration/test_coordination_decision_agent.py`. Workspace probes take `--agent decision` or `--agent reviewed`, and work unchanged
+against application `main`. `experiments/coordination-investigation/replay_review.py` replays saved runs through the reviewer. Design: `latest/stage4_agent_redesign.md`.
 
 ## Coordination run versions — 2026-11-03
 

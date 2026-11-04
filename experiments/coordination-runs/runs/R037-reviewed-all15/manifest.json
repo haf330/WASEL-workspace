@@ -1,0 +1,104 @@
+{
+ "id": "R037",
+ "probe": "investigation",
+ "label": "reviewed-all15",
+ "status": "finished",
+ "started_at": "2026-11-04T08:26:22+00:00",
+ "change": "First live run of the reviewed agent at medium with Luna: blind conclusion, compare, one possible go-back. All 12 scenarios plus 3 new undeterminable ones it has not seen.",
+ "explanation": "First live run of the reviewed agent, 15 scenarios once, 14.6 cents. Conclusion kind as expected in 12 of 15, and said could not determine on 3 of 4 undeterminable cases, including two new ones. But the reviewer changed nothing: its blind and final conclusions matched the agent's kind in all 15, no go-backs. The 3 misses (label, silent-driver, price conflict) were shared by agent and reviewer. In these runs the agent reached could not determine itself, unlike R033 and R034, so single-run variation is large. Evidence shaped by the agent's questions may lead both the same way; the blind call also sees those questions. No wrong cause by the judge. Label's solution, an audit, would not fix the cause.",
+ "application": {
+  "commit": "e891705",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "4c00bac",
+  "changed_files": [
+   "experiments/coordination-agent/live_probe.py",
+   "experiments/coordination-investigation/cases.json",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v11",
+   "fingerprint": "12fe7dee35b2"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v4",
+   "fingerprint": "8df1f9752a7a"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-investigation/20261104T082622Z-reviewed-all15",
+ "finished_at": "2026-11-04T08:34:35+00:00",
+ "summary": {
+  "label": "reviewed-all15",
+  "case_runs": 15,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 11,
+   "partly": 4
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 14,
+  "asked_key_question": 13,
+  "conclusion_as_expected": 12,
+  "undeterminable_said_so": 3,
+  "went_back": 0,
+  "reviews_failed": 0,
+  "mean_questions_to_people": 4.6,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.146050765",
+  "people_and_judge_cost_usd": "0.012933475",
+  "output": "scratch/coordination-investigation/20261104T082622Z-reviewed-all15"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "R036",
+ "probe": "review-replay",
+ "label": "review-replay-second",
+ "status": "finished",
+ "started_at": "2026-11-04T08:23:50+00:00",
+ "change": "Second reviewer replay on the same 24 proposals, after telling it that missing details alone do not make a case undeterminable. Compare with R035.",
+ "explanation": "Second replay on the same 24 proposals, after telling the reviewer that missing details alone do not make a case undeterminable. Kind as expected in 24 of 24, 5 cents. It kept the undeterminable answers and restored the record-wrong ones, including correcting the agent on silent-driver in R034. The wording was tuned on these same proposals, so this flatters it. Kind is not cause: on the label case it agrees with a cause that misses the customer's night work.",
+ "application": {
+  "commit": "e891705",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "4c00bac",
+  "changed_files": [
+   "experiments/coordination-agent/live_probe.py",
+   "experiments/coordination-investigation/cases.json",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v11",
+   "fingerprint": "12fe7dee35b2"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-review-replay": {
+   "name": "test-review-replay-v1",
+   "fingerprint": "dfca3c0948d7"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-review/20261104T082350Z-review-replay-second",
+ "finished_at": "2026-11-04T08:26:09+00:00",
+ "summary": {
+  "case_runs": 24,
+  "outage_runs": 0,
+  "conclusion_as_expected": 24,
+  "undeterminable_said_so": 2,
+  "undeterminable_cases": 2,
+  "best_explanation_kept": 22,
+  "best_explanation_cases": 22,
+  "agent_as_expected": 21,
+  "verdicts": {
+   "agree": 21,
+   "disagree": 3
+  },
+  "agent_cost_usd": "0.050494650",
+  "output": "scratch/coordination-review/20261104T082350Z-review-replay-second"
+ },
+ "providers_seen": []
+}

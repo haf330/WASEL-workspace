@@ -7,6 +7,12 @@ blind conclusion, then compare with the agent's whole path. Add expected conclus
 runs first, then run the reviewed agent live, one run each. Decisions API stays aside. Invented data; private files not opened. Base
 application `9ed5777` on `stage4-agent-redesign`, workspace `ba95eef`.
 
+### Result — 2026-11-04
+
+Reviewer built on the branch, application `e891705`. Replays R035 and R036, live R037 on 15 scenarios. In replay it corrected real mistakes;
+live, it changed nothing, matching the agent's conclusion kind in all 15 with no go-backs. 12 of 15 as expected. Regression set not run.
+Private files not opened.
+
 ## Stage 4 redesign, over-concluding and stock questions, then reviewer design — intention, 2026-11-04
 
 Owner said fix these, then design the reviewer. Fixes: "could not determine" becomes a real answer in the decision and the proposal;
