@@ -170,6 +170,12 @@ history. This is why M9 exists.
 
 | M63 | The reviewer runs before each proposal and audits the whole path so far. The agent writes the conclusion after fixing; the reviewer no longer writes it, and if they still disagree at the end the manager sees both. It can send the agent back twice. After a send-back the agent may act further on new evidence to reach a new conclusion, and its limits change to allow that. | Owner, 2026-11-04 |
 
+| M64 | Increment 4, delay triggers, is on hold until something works for rejected cancellations at least, because the two are similar in essence. Moustafa's agent stops implementing. | Owner, 2026-11-04 |
+
+| M65 | Stronger models may not be the solution, so the agent uses Luna and the reviewer uses Claude Haiku 5.5. | Owner, 2026-11-04 |
+
+| M66 | The automated tests are in doubt. Next, the owner plays the people in the loop by hand: given each person's information and the scenario, the owner replies when the agent asks. | Owner, 2026-11-04 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

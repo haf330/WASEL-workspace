@@ -1,5 +1,16 @@
 # Team handoff
 
+## STOP: Increment 4 delay triggers on hold — owner direction, 2026-11-04
+
+**Moustafa's agent: do not implement delay triggers. Stop now and do not start application work on Increment 4.** The owner wants this held until something works for rejected cancellations
+at least, because the two are similar in essence and delay triggers would build on the same agent. Keep any unfinished work on a branch or in the workspace, push nothing that changes
+coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stays as an offline specification. The owner will say when to resume. M64.
+
+## Agent back on Luna and Haiku; owner plays the people — 2026-11-04
+
+M65: stronger models may not be the solution, so the agent uses Luna and the reviewer uses Claude Haiku 5.5. Opus and Terra settings stay as test records only. M66: the live tests are in
+doubt, so the owner now plays the people by hand in `experiments/coordination-play/`, on application branch `stage4-agent-redesign`.
+
 ## Stage 4 delay trigger offline experiment — 2026-11-04
 
 Moustafa's isolated `experiments/stage4-delay-spec/` specifies M6–M9 and M41–M44 with invented timelines and a pure-Python evaluator. Eleven offline checks pass; no model, application, schema, prompt, or existing-probe change. Application `main` remains `48749e7`; haf330 still owns the active `stage4-agent-redesign` branch and coordination code. The experiment explicitly holds no-action re-arm and the exact next-day quiet-window wake time for owner decisions, and lists company-data questions under T009. It is a specification for later Increment 4, not a runtime implementation. Workspace publication commit is reported separately; the application has no matching commit.
