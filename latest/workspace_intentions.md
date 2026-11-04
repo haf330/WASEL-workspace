@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Rethink the Stage 4 agent with a Codex session — intention, 2026-11-04
+
+Owner, after playing R048: contact one person at a time so each question builds on the newest information; the agent repeats itself and takes generic paths, so narrow its possibilities and make it
+think strategically; its reasoning is off (told the customer is unreachable, it still relied on contacting them for the address; it concluded the address was the problem, not the unanswered customer,
+where the order could return and wait). Conclusions are weak. Owner asks for a discussion with a Codex session on GPT-6.1 Sol, medium effort: analyze the loop, code, tools, memory and architecture, challenge them with research-backed methods and similar cases, and come up with a new
+solution. No live tests. A new GPT-6.1 Luna CLI session may be used to experiment. Analysis and proposal only; no application change. Private files not opened or shared. Base application `47c47d7` on
+`stage4-agent-redesign`, workspace `42ad0d5`.
+
 ## Owner plays the people in the loop — intention, 2026-11-04
 
 Owner direction (M64–M66). Hold Increment 4. Agent on Luna, reviewer on Haiku. Build a workspace tool that runs one scenario on the reviewed agent with saved state, shows the owner each
