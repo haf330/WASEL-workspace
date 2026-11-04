@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 agent on Claude Opus 5.5, hardest scenarios — intention, 2026-11-04
+
+Owner asked to try Opus as the agent on the 5 hardest scenarios, to see what happens: label wrong, silent driver, price conflict, cannot be determined
+and refused both firm, chosen because agent and reviewer missed them most. One run each, no reviewer, same prompts, medium effort. People and judge stay
+on Luna. This is a test only; no model decision changes. Invented data; private files not opened. Base application `b4b1e42` on `stage4-agent-redesign`,
+workspace `ef83c08`.
+
 ## Stage 4 reviewer, build the new job — intention, 2026-11-04
 
 Owner settled M63. Build the audit reviewer: it checks each step and the conclusion, accepts or sends the agent back with findings and a fix, at most
