@@ -1,0 +1,101 @@
+{
+ "id": "R033",
+ "probe": "investigation",
+ "label": "decision-medium-other8",
+ "status": "finished",
+ "started_at": "2026-11-04T07:30:31+00:00",
+ "change": "One-decision agent at medium reasoning on the 8 investigation scenarios it has not faced. No agent change since R032.",
+ "explanation": "Judge: 8 of 8 full causes, none wrong, 5.7 cents. My reading is less clean. The cannot-be-determined case should say so plainly, but it names an unconfirmed doorstep attempt and a fact about the entries as most likely causes, so that yes is wrong. The address run got the full address from the merchant, then proposed asking the merchant for a precise location. The merchant-not-spoken run found the refusal but does not lead with the merchant's claim having no basis. First questions are stock: the phone number to the merchant and the parcel to the holder, even in price and address cases. Some questions are near repeats. Simulated people often say they do not know their own actions, which adds noise. Single runs.",
+ "application": {
+  "commit": "5b6b768",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "0365dba",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v8",
+   "fingerprint": "08e3cf6bfac3"
+  },
+  "settings": {
+   "name": "settings-v4",
+   "fingerprint": "3e1092d2b35d"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "phone-company-record-wrong",
+  "phone-driver-used-old-number",
+  "refused-price-disagreement",
+  "refused-really-postponed",
+  "address-vague",
+  "merchant-has-not-spoken-to-customer",
+  "cannot-be-determined",
+  "phone-record-wrong-silent-driver"
+ ],
+ "output": "scratch/coordination-investigation/20261104T073031Z-decision-medium-other8",
+ "finished_at": "2026-11-04T07:35:36+00:00",
+ "summary": {
+  "label": "decision-medium-other8",
+  "case_runs": 8,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 8
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 8,
+  "asked_key_question": 7,
+  "mean_questions_to_people": 4.12,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.057352725",
+  "people_and_judge_cost_usd": "0.006342850",
+  "output": "scratch/coordination-investigation/20261104T073031Z-decision-medium-other8"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

@@ -6,6 +6,11 @@ Owner said run them, and leave the reviewer for later. The one-decision agent at
 it has not faced, once each. No agent change. Then read the proposals and report what goes wrong. Invented data; private files not
 opened. Base application `5b6b768` on `stage4-agent-redesign`, workspace `7442fac`.
 
+### Result — 2026-11-04
+
+R033, 5.7 cents. Judge 8 of 8; my reading 7 of 8, with the cannot-be-determined case wrong and 2 weak details. Stock first questions,
+near repeats and over-concluding remain. No agent change. Details in `stage4_agent_redesign.md`. Private files not opened.
+
 ## Stage 4 agent redesign, one decision per wake — intention, 2026-11-04
 
 Owner agreed to redesign the inside of a wake: one model decision per wake instead of the step loop, code does the routine

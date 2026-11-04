@@ -31,9 +31,32 @@ failed wake, so its saved summary counts 3 scored runs; the table counts all 4.
 - **Warehouse case (R031):** no miss. It asked everyone in the first wake, and asked the manager who should act. The old step
   loop then still told the clerk to act.
 
-**Still weak:** the same parcel question goes to the holder in every case; causes that are really facts can still appear as
-"Most likely cause", sometimes twice; and the later stages still use the old loop and prompt. The other 8 investigation
-scenarios and the regression set have not run on the new agent.
+**The other 8 scenarios (R033), medium, one run each.** The judge gave 8 of 8 full causes with none wrong, for 5.7 cents. Reading
+the proposals against the true causes gives a less clean picture:
+
+| Scenario | My reading |
+|---|---|
+| Company record wrong | Right cause and number. Says the origin is unknown, though the record differs from what was submitted |
+| Driver used an old number | Right |
+| Price disagreement | Right |
+| Really postponed | Right |
+| Silent driver, record wrong | Right, and honest about what stayed unconfirmed |
+| Vague address | Right cause, weak solution: the merchant gave the full address, and it still proposes asking the merchant for one |
+| Merchant has not spoken to customer | Right refusal, but does not lead with the merchant's claim having no basis |
+| Cannot be determined | **Wrong.** It should say so plainly. It names two facts as most likely causes, and hints at the driver. The judge's yes is mistaken |
+
+So 7 of 8 causes hold up on my reading, with 2 weak details, and all 12 scenarios have now run once. Do not compare this with the
+earlier 26 of 36: those were three runs each on an older test version.
+
+**Still weak:**
+
+- **Over-concluding:** facts can appear as "Most likely cause", sometimes twice, and it struggles to say "could not determine".
+- **Stock questions:** the merchant is asked for the phone number and the holder about the parcel in nearly every case, even price
+  and address cases. This uses up questions and looks like the hints shaping the first move.
+- **Near repeats:** some people are asked much the same thing two or three times, despite the prompt.
+- **The test:** the judge is too generous to catch all of this. Simulated people often say they do not know their own actions, because
+  of the "say you do not know" rule, which adds noise.
+- **Not done:** later stages still use the old loop and prompt, and the regression set has not run on the new agent.
 
 ## Why
 
@@ -83,7 +106,11 @@ to find what is weak. It never sends anything itself and never decides for the m
 - a stronger model, which costs more per proposal
 - what a critique does: go back to the agent once, or travel with the proposal for the manager to read
 
-The owner also named the OpenAI "decisions API". The owner left the reviewer for later on 2026-11-04.
+The owner also named the OpenAI Decisions API, and left the reviewer for later on 2026-11-04. From third-party pages only, not
+checked against OpenAI's own reference: `POST /v1/decisions` answers developer-set questions about an input with structured answers
+and probabilities, reportedly on `gpt-6-luna`, with availability described as either limited preview or public beta. If so, it suits
+narrow yes/no checks more than open critique, and it would mean calling OpenAI directly instead of the current OpenRouter route.
+Access and data terms need checking first.
 
 Prompt v5 is the warning: asking the agent to doubt itself turned every proposal into "could not determine". So the reviewer
 must be scored on whether right answers survive, as well as on whether wrong ones get caught.
