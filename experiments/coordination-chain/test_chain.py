@@ -239,6 +239,7 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "does not establish" in chain.CHAIN_INSTRUCTIONS
     assert "If the issue was solved, say so first" in chain.CHAIN_INSTRUCTIONS
     assert "a number nobody has tried" in chain.CHAIN_INSTRUCTIONS
+    assert "Hear each person's own account first" in chain.CHAIN_INSTRUCTIONS
     assert "put the other account to them and wait" in chain.CHAIN_INSTRUCTIONS
     assert "do not pick a side or guess" in chain.CHAIN_INSTRUCTIONS
     assert "Do not tell anyone to deliver, cancel or return" in chain.CHAIN_INSTRUCTIONS
