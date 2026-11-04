@@ -249,6 +249,8 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "something small could fill a gap" in chain.CHAIN_INSTRUCTIONS
     assert "Hear each person's own account first" in chain.CHAIN_INSTRUCTIONS
     assert "same order, person and place" in chain.CHAIN_INSTRUCTIONS
+    assert "what would get the order moving anyway" in chain.CHAIN_INSTRUCTIONS
+    assert "do not put the answer in the question" in chain.CHAIN_INSTRUCTIONS
     assert "Ask the holder to write the number" not in chain.CHAIN_INSTRUCTIONS
     assert "put the other account to them and wait" in chain.CHAIN_INSTRUCTIONS
     assert "do not pick a side or guess" in chain.CHAIN_INSTRUCTIONS
