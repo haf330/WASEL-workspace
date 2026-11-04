@@ -46,6 +46,7 @@ import run_records
 
 AGENT = "tool_loop"
 REVIEWER = None
+AGENT_SETTINGS = None
 ACTOR = "fixture-coordination-sender"
 MERCHANT = "fixture-merchant"
 BRANCH = "fixture-branch"
@@ -253,7 +254,7 @@ async def run_case(case, folder: Path, helper: Helper):
             messaging,
             company,
             FilePolicy(settings).get_policy(),
-            SETTINGS,
+            AGENT_SETTINGS or SETTINGS,
             actor_reference=ACTOR,
             clock=company.state.now,
             # Only the redesign branch has this argument.
@@ -391,13 +392,18 @@ async def main():
         "coordination-decision.toml.",
     )
     parser.add_argument("--reviewer-settings", help="Settings file for the reviewer's model.")
+    parser.add_argument(
+        "--agent-settings",
+        help="Settings file for the agent's model only. People and judge keep their model.",
+    )
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
             "No calls made. --live makes paid calls through coordination-luna.toml."
         )
     load_credentials_file(APP / ".env")
-    global SETTINGS, AGENT, REVIEWER
+    global SETTINGS, AGENT, REVIEWER, AGENT_SETTINGS
+    AGENT_SETTINGS = Path(args.agent_settings).resolve() if args.agent_settings else None
     AGENT = args.agent
     REVIEWER = Path(args.reviewer_settings).resolve() if args.reviewer_settings else None
     if AGENT != "tool_loop":
@@ -426,7 +432,7 @@ async def main():
         probe="investigation",
         label=args.label,
         change=args.change,
-        settings_path=SETTINGS,
+        settings_path=AGENT_SETTINGS or SETTINGS,
         test_values={
             "cases": cases,
             "person_prompt": PERSON_PROMPT,

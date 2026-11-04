@@ -114,6 +114,14 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 - **Tests of single decisions (M58):** a saved case file checked by code, with no people or judge calls.
 - **A proper store for deciding facts:** needs a schema change if the idea holds.
 
+## Opus as the agent: blocked, nothing learned yet
+
+Owner asked to try Claude Opus 5.5 as the agent on the 5 hardest scenarios (2026-11-04). R046: all 5 failed at no cost, because Anthropic's filter refused every
+call as seeming to violate terms on reverse engineering or duplicating model outputs. Our use is an ordinary agent on invented data, but the design asks the model to
+write its reasoning into a `thinking` field, and my untested inference is that this trips the filter. A smaller test with our schema alone passed; our prompt without its
+"How to think" section did not. I stopped there, and did not reword around the filter. A real option, for the owner to decide: a version that no longer asks for written
+reasoning at all, relying on the model's own reasoning setting. That is a design change, not a disguise, and if it is still refused the test ends.
+
 ## Reviewer's new job: built on the branch, not yet helping
 
 Built in `coordination/review.py` as the owner set out below. **First live run (R045), 15 scenarios once, 24 cents:** expected kind 13 of 15 on the first

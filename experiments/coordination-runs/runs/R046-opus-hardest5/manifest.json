@@ -1,0 +1,99 @@
+{
+ "id": "R046",
+ "probe": "investigation",
+ "label": "opus-hardest5",
+ "status": "finished",
+ "started_at": "2026-11-04T11:01:53+00:00",
+ "change": "Claude Opus 5.5 as the agent at medium effort on the 5 hardest scenarios, no reviewer, same prompts. People and judge stay on Luna. To see whether a stronger model handles what Luna misses.",
+ "explanation": "Shows nothing about Opus's reasoning: every call was refused before any answer, at no cost, so 0 of 5 ran. Anthropic's filter blocked the request as seeming to violate terms on reverse engineering or duplicating model outputs. The small schema and the decision schema alone pass; our real prompt does not, even without its How to think section. My inference, untested: asking for written reasoning in the thinking field trips it. Retried 3 times per case by the normal wake retry, 15 refused calls in all.",
+ "application": {
+  "commit": "a7c1e68",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "9843fd9",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v9",
+   "fingerprint": "c22dce5d45bd"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v6",
+   "fingerprint": "5d96c2550813"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "anthropic/claude-opus-5.5",
+    "provider": "google-vertex/global",
+    "response_provider": "Google",
+    "input_usd_per_million": "4",
+    "output_usd_per_million": "20",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "anthropic/claude-opus-5.5"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "phone-label-wrong-nobody-answers",
+  "phone-record-wrong-silent-driver",
+  "price-accounts-conflict",
+  "cannot-be-determined",
+  "refused-both-firm"
+ ],
+ "output": "scratch/coordination-investigation/20261104T110153Z-opus-hardest5",
+ "finished_at": "2026-11-04T11:02:01+00:00",
+ "summary": {
+  "label": "opus-hardest5",
+  "case_runs": 5,
+  "outage_runs": 5,
+  "cause_found": {},
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 0,
+  "asked_key_question": 0,
+  "conclusion_as_expected": 0,
+  "undeterminable_said_so": 0,
+  "went_back": 0,
+  "send_backs": 0,
+  "reviews_failed": 0,
+  "mean_questions_to_people": 0.0,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0",
+  "people_and_judge_cost_usd": "0",
+  "output": "scratch/coordination-investigation/20261104T110153Z-opus-hardest5"
+ },
+ "providers_seen": []
+}

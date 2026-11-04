@@ -7,6 +7,11 @@ and refused both firm, chosen because agent and reviewer missed them most. One r
 on Luna. This is a test only; no model decision changes. Invented data; private files not opened. Base application `b4b1e42` on `stage4-agent-redesign`,
 workspace `ef83c08`.
 
+### Result — 2026-11-04
+
+R046: nothing learned about Opus. All calls were refused by Anthropic's filter on reverse engineering or duplicating model outputs, at no cost. Stopped; next step is the
+owner's. The application only gained test settings. Private files not opened.
+
 ## Stage 4 reviewer, build the new job — intention, 2026-11-04
 
 Owner settled M63. Build the audit reviewer: it checks each step and the conclusion, accepts or sends the agent back with findings and a fix, at most
