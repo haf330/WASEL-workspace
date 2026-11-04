@@ -164,6 +164,8 @@ history. This is why M9 exists.
 
 | M60 | The reviewer uses Luna (`openai/gpt-6-luna`), the agent's own model. Other models and the Decisions API stay aside. | Owner, 2026-11-04 |
 
+| M61 | Revises M60: the reviewer uses Claude Haiku 5.5, through OpenRouter on a zero-data-retention route. The agent stays on Luna. | Owner, 2026-11-04 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Stage 4 reviewer on Claude Haiku 5.5 — intention, 2026-11-04
+
+Owner asked to use Claude Haiku 5.5 for the reviewer, revising M60 (M61). Agent stays on Luna. Same OpenRouter client, on Vertex's global
+zero-data-retention endpoint. Same reviewer prompts. Replay the same 24 proposals as R036, then the reviewed agent live on 15 scenarios, one
+run each, to see whether a different model reads the evidence differently. Invented data; private files not opened. Base application
+`76e5da7` on `stage4-agent-redesign`, workspace `c4d8889`.
+
 ## Stage 4 reviewer, build and test — intention, 2026-11-04
 
 Owner accepted the four reviewer choices (M59) and chose Luna for it (M60). Build the two-step reviewer behind the one-decision agent:
