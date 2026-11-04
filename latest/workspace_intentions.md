@@ -1409,7 +1409,20 @@ and full offline checks. Bases: application `48749e7cb42b905f207ff6d67c8ef3ed0d1
 workspace `32683c1b8d2707c9a6f23070fffbc59d6530d9e9`. Preserve exact-first/area-first
 ranking, short-word fuzzy floor, explicit parcel-service policy, frozen fixture
 history and zero-socket baseline. No Stage 4/coordination changes, private files,
-network/DNS/provider calls or delegation. User's offline requirement supersedes
-fetch/push reservation protocol; local commits only, synchronization unverified.
+network/DNS/provider calls or delegation. The original offline requirement took
+precedence over fetch/push at the start; the owner's subsequent correction restored
+normal Git synchronization/publication. Application main was unchanged after fetch;
+incoming workspace `26399de` was merged without conflict. Reservation/merge `0caa6d3`
+was pushed. Runtime verification remains offline and zero-spend.
 Update baseline/plan and affected evidence without advancing dashboard counts.
+
+Result: application `3660ed6a0224097705c3e80379610f975476b498` implements the
+bounded fold. Red-first 9 fail / 7 pass; green 171 routing/baseline checks and
+1,915 full application tests, Ruff lint/format (192 files), 11 README examples.
+All 13 historical gaps resolved; R2 4/4; no unexpected differences. Frozen fixture
+comparison and zero-socket runner preservation pass. Reviewed architecture/structure,
+updated README/baseline/plan/handoff and dashboard evidence/export without status
+changes. No private files, provider calls or Stage 4 task edits. Partial retrieval,
+T006 and Stage 1 live acceptance remain open. Normal paired main publication follows
+the owner's correction; unrelated untracked workspace files are preserved.
 

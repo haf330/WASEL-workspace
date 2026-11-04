@@ -1,5 +1,52 @@
 # Talabetak offline contract baseline — 2026-10-30
 
+## R2 Dora closure — 2026-11-05
+
+Bounded Latin-token vowel folding (`aou` / `ou` → `o`) now retrieves Daoura from
+Dora Highway alongside the exact Hasbaiya el Metn candidate, which ranks first.
+Whole folded area variants match within the existing bounded phrase search;
+the general fuzzy length floor remains five. Area identity still precedes broad
+context. Under `explicit_parcel_service:v2`, SYN-ORD-089 retains Daoura with no
+eligible assignment: historical weight 1 kg does not choose normal or bulky.
+
+One hand-reviewed literal `current_baseline` was added to SYN-ORD-089. Original
+inputs, desired outcomes, historical/full-reference observations, policy/retrieval
+revisions and every earlier current expectation remain unchanged. R2 advances
+**3/4 → 4/4**, with both-side conflict recall sum **4**; **13/13 historical gaps**
+are resolved in the sanitized 96-case, 11-area/14-assignment slice. No remaining
+measured gaps or unexpected differences. Earlier open-Dora statements below are
+historical checkpoints.
+
+Red-first focused regressions: **9 failed / 7 passed** before the runtime fix;
+all 16 pass afterward. The combined routing/baseline tests pass **171** checks,
+including bilingual/Latin variants, both explicit services, unknown service,
+symmetric folding, short address words and R3/R4 controls. The baseline runner
+and its zero-socket `offline_boundary()` remain unchanged. No private catalog,
+workbook, provider, model or geographic lookup is used.
+
+This remains partial local name search, not geographic resolution, verified
+production mapping authority (T006), or Stage 1 live geographic acceptance.
+Dashboard completion counts/statuses do not advance from this offline refinement.
+Git synchronization/publication follows the owner's subsequent correction;
+runtime verification remains offline and zero-spend.
+
+Windows verification uses the existing installed environment with `UV_OFFLINE=1`,
+`UV_NO_SYNC=1`, `PYTHONUTF8=1` and a fresh pytest temporary directory. A temporary
+Python startup guard blocks external sockets/DNS (including child processes),
+supplies a fixed loopback server hostname and permits synthetic loopback HTTP.
+The baseline itself still blocks every socket. Earlier attempts exposed sandbox
+cache access, pytest cleanup, the guard's blocked local reverse lookup and an
+existing cp1252 source-read failure (1,914 passed / 1 failed); these were addressed
+only in verification setup. No protected source file or test was changed to pass.
+Ruff lint, formatting (192 files), all 11 README examples and frozen-fixture
+comparison pass. Architecture/repository structure were reviewed; their scope and
+layout remain accurate. Dashboard source/export match with the existing wrapper
+styles retained; completion states/counts are unchanged. No new visual QA claimed.
+
+Final full run: **1,915 tests pass** in UTF-8 mode. Verified application main:
+`3660ed6a0224097705c3e80379610f975476b498`. See the closing handoff for the paired
+workspace record and publication context.
+
 ## Classification policy revision — 2026-10-31
 
 The original fixture inputs, numeric evidence, desired outcomes and historical/full

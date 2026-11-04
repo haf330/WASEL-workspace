@@ -1,5 +1,37 @@
 # Team handoff
 
+## Stage 2 R2 Dora retrieval — verified, reservation closed, 2026-11-05
+
+Scope is only RoutingReference Latin vowel folding, focused tests, one literal
+SYN-ORD-089 baseline expectation and corresponding documentation/evidence on main.
+No ownership of coordination, Stage 4 agent/delay work or its branch is taken.
+Original bases: application `48749e7`, workspace `32683c1`; intention `deb567a`
+preceded implementation under the original offline/no-network instruction.
+Owner then explicitly requested normal Git synchronization and publication.
+Application fetch/pull confirmed main current; workspace incoming `26399de` was
+merged without conflict, preserving the teammate's Stage 4 experiment changes.
+Reservation/merge `0caa6d3` was pushed. No forced update or unrelated staging.
+Verified application main: `3660ed6a0224097705c3e80379610f975476b498`.
+Whole Latin aou/ou vowel folding closes SYN-ORD-089: R2 3/4 to 4/4,
+13/13 historical gaps resolved in the sanitized 96-case slice, no remaining gaps
+or unexpected differences. Daoura retains no eligible assignment when service is
+unknown; weight is never a category. Exact/area identity ranking and fuzzy floor
+remain. Only one literal current baseline was added; all frozen fields/revisions
+and earlier expectations, plus the zero-socket runner, are unchanged.
+
+Verification: **1,915 full application tests**, **171 routing/baseline tests**,
+Ruff lint/format (**192 files**) and **11 README examples** pass. Focused red-first
+tests: 9 fail / 7 pass before, all 16 pass after. Full Windows run uses UTF-8 mode,
+a fresh temporary directory and a temporary external-network/DNS guard inherited
+by child Python processes, with deterministic loopback hostname and local HTTP.
+Earlier setup/encoding failures and remedies are recorded in the baseline note.
+No private files, model/provider calls or Stage 4 task edits. Architecture/structure
+reviewed, README/plan/baseline updated; dashboard evidence/source/export refreshed,
+states/counts unchanged, no new visual QA. Partial local name search is not
+geographic resolution, T006 production authority or Stage 1 live acceptance.
+Final paired commits are published under the normal Git workflow; verify actual
+remote main refs. The enclosing workspace commit is the paired closing record.
+
 ## STOP: Increment 4 delay triggers on hold — owner direction, 2026-11-04
 
 **Moustafa's agent: do not implement delay triggers. Stop now and do not start application work on Increment 4.** The owner wants this held until something works for rejected cancellations

@@ -1,5 +1,29 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Stage 2 bounded R2 baseline closure — 2026-11-05
+
+RoutingReference now folds Latin `aou` / `ou` to `o` for whole area-variant
+retrieval within the existing bounded phrase search. SYN-ORD-089 retrieves
+Hasbaiya el Metn first, then Daoura from Dora Highway. The five-character fuzzy
+floor and exact-area/area-identity precedence remain; unclassified dual service
+keeps Daoura without branch/route despite its historical 1 kg input.
+
+R2 **3/4 → 4/4**, both-side conflict recall sum **4**; **13/13 historical baseline
+gaps resolved**, zero remaining measured gaps and unexpected differences in the
+sanitized 96-case slice. One literal reviewed current expectation was added;
+historical observations and previous revisions are preserved. Red-first **9 fail /
+7 pass**, then **171 routing/baseline tests pass**. See
+[baseline evidence and limits](talabetak_candidate_baseline.md).
+
+Verified application `3660ed6a0224097705c3e80379610f975476b498`: **1,915 full
+application tests**, Ruff lint/format (**192 files**) and **11 README examples**
+pass offline, using UTF-8 mode and isolated temporary test files on Windows.
+
+Partial local name search does not establish geographic resolution, verified
+production mapping authority (T006), or Stage 1 live geographic acceptance.
+Dashboard completion counts/statuses stay unchanged. Stage 4 ownership and held
+work remain untouched. Earlier remaining-Dora notes below describe past checkpoints.
+
 ## Stage 4 agent rethink, proposal only — 2026-11-04
 
 After R048 the owner asked to rethink the agent. Proposal, not built and not decided: `stage4_agent_rethink.md`.
