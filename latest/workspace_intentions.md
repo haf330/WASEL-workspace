@@ -4,6 +4,13 @@
 
 Owner requests application integration of M6–M9 and M41–M44 using `experiments/stage4-delay-spec/`. First settle no-action re-arm, exact next-day quiet-window wake time, corrected delivery-branch behavior, and coordination-code ownership with the owner. Until then inspect the application and prepare only non-overlapping work. If settled, add the smallest deterministic scanner, durable replay and one-open-case-per-order routing on the agreed application branch, test with invented timelines, update affected product/workspace docs and dashboard, review and publish both repositories. Preserve T009 company-data gaps and haf330's active redesign. Bases after fetch: application `main` `48749e7`, redesign remote `a7c1e68`; workspace `main` `be5d489`.
 
+## Stage 4 agent on GPT-6.1 Terra, hardest scenarios — intention, 2026-11-04
+
+Owner asked to try Terra as the agent on the 5 hardest scenarios: label wrong, silent driver, price conflict, cannot be determined and refused both firm. One run each, no reviewer,
+current prompts, medium reasoning. People and judge stay on Luna. A test only; no model decision changes. One test call first; if a filter refuses it, the test ends. Earlier today a
+version without written reasoning for Opus was started and stopped by a safety classifier; nothing from it was saved or run, and that line is closed. Invented data; private files not
+opened. Base application `a7c1e68` on `stage4-agent-redesign`, workspace `be5d489`.
+
 ## Stage 4 agent on Claude Opus 5.5, hardest scenarios — intention, 2026-11-04
 
 Owner asked to try Opus as the agent on the 5 hardest scenarios, to see what happens: label wrong, silent driver, price conflict, cannot be determined
