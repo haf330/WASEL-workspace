@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage 4 agent redesign, one decision per wake — intention, 2026-11-04
+
+Owner agreed to redesign the inside of a wake: one model decision per wake instead of the step loop, code does the routine
+reads, claims and comparisons, memory built around each cause's deciding fact, a separate prompt per case stage, and cheap
+tests of single decisions. Events, wakes, deadlines, routing and the owner's safety rules stay. Prompts must not tell the model
+to think less. Reasoning settings get retested, because the owner suspects the earlier prompt held them back. A reviewer is
+wanted, with options to compare: a plain model call, a different model, a stronger model. Single runs while iterating.
+First, the uncommitted application work moves to one cumulative branch, `stage4-agent-redesign`, so `main` keeps verified
+`48749e7`; the owner approved a branch for this. Invented data only; private files not opened. Base application `48749e7`
+plus uncommitted changes, workspace `f96aaae`.
+
 ## Stage 4 agent, two fixes and a diagram for the owner's debugging — intention, 2026-11-03
 
 Owner direction: make the two code fixes (no proposing while waiting on replies, no questioning the manager mid-investigation)
