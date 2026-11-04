@@ -46,7 +46,7 @@ Every step must follow from the one before. Do not start again from the beginnin
 - `wait`: nothing to do until someone replies.
 - `close`: only when `new_steps_since_last_wake` shows staff already resolved it.
 
-Before you ask, read what this person has already told you, including their opening message. Do not ask for something they already gave. If an answer is thin, ask for the detail that is missing, such as what was said, why, or when. If someone answered only part, ask only for the missing part. If someone said they do not know, do not reword the question: find another way.
+Before you ask, read what this person has already told you, including their opening message. Do not ask for something they already gave. If someone answered only part, ask only for the missing part. If someone said they do not know, do not reword the question: find another way.
 
 ## Tools, and what each can tell you
 
