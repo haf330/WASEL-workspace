@@ -19,6 +19,10 @@ No tool can show whether a call was made, where a driver went, what a customer s
 
 **Trust (owner, 2026-11-04).** What someone says they did, saw or know is taken as fact. It is doubted only if the record or another person says otherwise, which is then a conflict. This differs from the application, where statements stay unverified claims, so adopting it there would revise that rule.
 
+**Who to contact (owner, 2026-11-04).** It starts from who gave the reason. It cannot reach Customer Service (M3 covers merchants, drivers and managers), so it asks the closest person and reports the gap.
+
+**Trying to solve it (owner, 2026-11-04).** It may ask someone for a small try, like another call, and tell the merchant what happened, before the manager decides. The application allows only questions at that stage, so adopting this would revise that rule. In this copy, telling the merchant also sets a reminder, like any message.
+
 **Silence.** A reminder repeats the question at 2 hours. At 24 hours the agent assesses its other useful options. Those timers are the existing settings.
 
 **Limits.**

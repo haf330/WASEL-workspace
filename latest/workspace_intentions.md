@@ -6,7 +6,7 @@ The owner was not convinced by the rethink and set a simpler direction: imagine 
 
 ### Progress — 2026-11-04
 
-Built, offline checks with a scripted model, and the play tool gained `--agent chain`. R049 played live. The owner accepted the unreachable finding and the suggestion, since how to reach the customer is for the manager and company. Their change: what people say they did is fact, not a possibility; the agent should not ask them to confirm it. The test copy now does this, doubting only on a conflict with the record or another person (conflict exception proposed by Claude, to confirm). Replayed as R050.
+Built, offline checks with a scripted model, and the play tool gained `--agent chain`. R049 played live. The owner accepted the unreachable finding and the suggestion, since how to reach the customer is for the manager and company. Their change: what people say they did is fact, not a possibility; the agent should not ask them to confirm it. The test copy now does this, doubting only on a conflict with the record or another person (conflict exception proposed by Claude). Replayed as R050, whose first question the owner called nonsense. The owner also asked on what basis it contacts the driver when Customer Service gave the reason, and said that on a conflict it could ask the driver to call the customer again, tell the merchant, and report the result. The test copy now starts from who gave the reason and allows small tries. Replayed as R051.
 
 ## Rethink the Stage 4 agent with a Codex session — intention, 2026-11-04
 

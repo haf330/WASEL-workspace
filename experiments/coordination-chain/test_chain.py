@@ -220,6 +220,12 @@ def test_the_prompt_trusts_people_unless_something_conflicts():
     assert "stays their statement" not in chain.CHAIN_INSTRUCTIONS
 
 
+def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
+    assert "Start from who gave the reason" in chain.CHAIN_INSTRUCTIONS
+    assert "call the customer again" in chain.CHAIN_INSTRUCTIONS
+    assert "Do not tell anyone to deliver, cancel or return" in chain.CHAIN_INSTRUCTIONS
+
+
 def test_live_setup_is_on_luna_with_no_reviewer():
     text = tool.AGENT_SETTINGS.read_text(encoding="utf-8")
     assert "gpt-6-luna" in text and tool.FACTORIES["chain"] is tool.chain_factory
