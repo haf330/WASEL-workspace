@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Stage 4 reviewer, small fix and new job — intention, 2026-11-04
+
+Owner: do the small fix (an uncontradicted account counts as evidence; could not determine needs evidence pointing different ways). Also
+assume no one's gender, and stop simulator timestamps looking like evidence. Rerun the same 15 scenarios once. Owner also set the reviewer's
+main job (M62): check the agent's calls through the run, and send it back to work when something is wrong. That design gets written up and
+its open choices confirmed before product code changes. Invented data; private files not opened. Base application `a1ce6c9` on
+`stage4-agent-redesign`, workspace `12705b6`.
+
 ## Stage 4 reviewer on Claude Haiku 5.5 — intention, 2026-11-04
 
 Owner asked to use Claude Haiku 5.5 for the reviewer, revising M60 (M61). Agent stays on Luna. Same OpenRouter client, on Vertex's global
