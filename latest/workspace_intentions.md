@@ -1401,3 +1401,15 @@ credentials; distinguish observed cause from hypotheses. Record results and limi
 ## Older entries
 
 Entries dated 2026-10-30 or earlier, and closed historical ownership tables, were moved unchanged to [history/workspace_intentions-to-2026-10-30.md](history/workspace_intentions-to-2026-10-30.md) on 2026-11-01.
+## R2 Dora retrieval closure — intention, 2026-11-05
+
+Owner requests one deterministic Stage 2 increment on main: Latin aou/ou vowel
+folding for SYN-ORD-089, explicit reviewed baseline, red-first routing regressions
+and full offline checks. Bases: application `48749e7cb42b905f207ff6d67c8ef3ed0d1947cb`,
+workspace `32683c1b8d2707c9a6f23070fffbc59d6530d9e9`. Preserve exact-first/area-first
+ranking, short-word fuzzy floor, explicit parcel-service policy, frozen fixture
+history and zero-socket baseline. No Stage 4/coordination changes, private files,
+network/DNS/provider calls or delegation. User's offline requirement supersedes
+fetch/push reservation protocol; local commits only, synchronization unverified.
+Update baseline/plan and affected evidence without advancing dashboard counts.
+
