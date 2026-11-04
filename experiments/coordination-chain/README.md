@@ -21,11 +21,13 @@ No tool can show whether a call was made, where a driver went, what a customer s
 
 **Who to contact (owner, 2026-11-04).** It starts from who gave the reason. It cannot reach Customer Service (M3 covers merchants, drivers and managers), so it asks the closest person and reports the gap.
 
-**Trying to solve it (owner, 2026-11-04).** It may ask someone for a small try, like another call, and tell the merchant what happened, before the manager decides. The application allows only questions at that stage, so adopting this would revise that rule. A `tell` message expects no reply.
+**Trying to solve it (owner, 2026-11-04).** It may ask someone for a small try that could fill a gap, and tell whoever needs to know, before the manager decides. The application allows only questions at that stage, so adopting this would revise that rule. A `tell` message expects no reply.
 
-**Disagreements (owner, 2026-11-04).** Someone may be lying and the model cannot tell. It first checks everyone means the same people, by comparing the numbers they used. It hears each person's own account first, then puts the other account to them, waits, and reports the conflict rather than guessing. A further try by someone involved does not settle it.
+**Disagreements (owner, 2026-11-04).** Someone may be lying and the model cannot tell. It first checks everyone means the same order, person and place, using whatever fits the case. It hears each person's own account first, then puts the other account to them, waits, and reports the conflict rather than guessing. A further try by someone involved does not settle it.
 
 **Silence.** A reminder repeats the question at 2 hours. At 24 hours the agent assesses its other useful options. Those timers are the existing settings.
+
+**Fixes stay general (owner, 2026-11-04).** Prompt changes are general rules, not rules or examples from the case just played.
 
 **Limits.**
 - The opening message from whoever asked to cancel is only the recorded reason and detail, because the scenarios hold no fuller sentence.

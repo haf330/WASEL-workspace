@@ -2,10 +2,10 @@
  "id": "R055",
  "probe": "play",
  "label": "play-chain-refused-both-firm",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-04T14:59:30+00:00",
  "change": "Owner on R054: no question limit yet, confirm identity by phone number before going back and forth, both sides and key steps in the report. Owner stays firm.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Stopped at the first message. It asked which phone number the driver called in a refusal-at-the-door case, because a literal rule was written from the owner's example. The owner saw this as overfitting and asked that fixes be general. One step only.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,28 @@
  "scenarios": [
   "refused-both-firm"
  ],
- "output": "scratch/coordination-play/20261104T165930-refused-both-firm"
+ "output": "scratch/coordination-play/20261104T165930-refused-both-firm",
+ "transcript": [
+  {
+   "at": "2026-11-05T02:59:36.416781+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-eb09c9362856442bb1713a57316ce6c2-000001: Please tell me what happened when you tried to deliver this order, including what the customer said, and which phone number you called.\n\nيرجى إخباري بما حدث عندما حاولت تسليم هذا الطلب، بما في ذلك ما قاله العميل، ورقم الهاتف الذي اتصلت به."
+  }
+ ],
+ "finished_at": "2026-11-04T15:11:19+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "could_not_determine",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.0005543"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }
