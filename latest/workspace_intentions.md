@@ -11,6 +11,12 @@ First, the uncommitted application work moves to one cumulative branch, `stage4-
 `48749e7`; the owner approved a branch for this. Invented data only; private files not opened. Base application `48749e7`
 plus uncommitted changes, workspace `f96aaae`.
 
+### Result so far — 2026-11-04
+
+Uncommitted work saved as `bb41af9` on `stage4-agent-redesign` and pushed. One-decision agent built for the investigation stage.
+Runs R021–R032, one run per scenario; R024–R026 were empty because of a shell mistake. Medium reasoning looks best: 4 of 4 full
+causes twice, at 2.5 and 3.4 cents. Reviewer, later stages and single-decision tests not built. Private files not opened.
+
 ## Stage 4 agent, two fixes and a diagram for the owner's debugging — intention, 2026-11-03
 
 Owner direction: make the two code fixes (no proposing while waiting on replies, no questioning the manager mid-investigation)

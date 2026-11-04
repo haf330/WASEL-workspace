@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Stage 4 agent redesign layout — 2026-11-04
+
+On application branch `stage4-agent-redesign` only: `src/wasel_core/coordination/decision.py`, `decision_instructions.md`,
+`examples/coordination-decision.toml` and `tests/integration/test_coordination_decision_agent.py`. Workspace probes take
+`--agent decision`, and work unchanged against application `main`. Design: `latest/stage4_agent_redesign.md`.
+
 ## Coordination run versions — 2026-11-03
 
 Workspace `experiments/coordination-runs/`: `run_records.py`, `log.md`, `runs/` and `prompts/`, committed. Both coordination

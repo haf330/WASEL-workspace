@@ -1,5 +1,13 @@
 # Team handoff
 
+## Stage 4 agent redesign on a branch — active, haf330, 2026-11-04
+
+Application branch `stage4-agent-redesign`, pushed. `main` stays at verified `48749e7`, so nothing on `main` changed. The earlier
+uncommitted prompt work is now commit `bb41af9` on that branch. haf330's session still holds `coordination/`. Moustafa: please
+coordinate before editing those files, and read `stage4_agent_redesign.md`. Workspace probes still work against application `main`.
+Offline: 1,918 tests and Ruff pass on the branch. Live: single runs only, on invented data; see the design file. Open: other 8
+scenarios, regression set, later stages, reviewer (M57). The dashboard browser export was not regenerated in this session.
+
 ## Coordination test runs are versioned — 2026-11-03
 
 Owner decision M53. Both coordination probes now need `--change` for a live run and record it in

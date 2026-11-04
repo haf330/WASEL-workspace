@@ -39,6 +39,7 @@ from wasel_runtime.simulator.state import SimulatorState
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "WASEL"
 SETTINGS = APP / "examples/coordination-luna.toml"
+AGENT = "tool_loop"
 sys.path.insert(0, str(ROOT / "experiments/coordination-runs"))
 import run_records
 
@@ -151,6 +152,8 @@ async def run_case(case, folder: Path, reports: list):
             actor_reference=ACTOR,
             clock=company.state.now,
             diagnostics=reports.append,
+            # Only the redesign branch has this argument.
+            **({} if AGENT == "tool_loop" else {"agent_kind": AGENT}),
         )
 
     [opened] = await coordinator().poll_rejections(MERCHANT)
@@ -392,7 +395,17 @@ async def main():
         default="",
         help="Live runs: what changed since the last run, and why.",
     )
+    parser.add_argument(
+        "--agent",
+        choices=("tool_loop", "decision"),
+        default="tool_loop",
+        help="decision is the one-decision agent, with coordination-decision.toml.",
+    )
     args = parser.parse_args()
+    global SETTINGS, AGENT
+    AGENT = args.agent
+    if AGENT == "decision":
+        SETTINGS = SETTINGS.with_name("coordination-decision.toml")
     if not args.live:
         raise SystemExit(
             "No calls made. --live makes paid calls through coordination-luna.toml."

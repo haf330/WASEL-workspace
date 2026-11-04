@@ -1,0 +1,97 @@
+{
+ "id": "R031",
+ "probe": "regression",
+ "label": "decision-warehouse",
+ "status": "finished",
+ "started_at": "2026-11-04T07:17:52+00:00",
+ "change": "One-decision agent at medium reasoning on the warehouse silence case, the fifth weak scenario.",
+ "explanation": "Warehouse silence case on the new agent at medium. It asked the merchant, driver and clerk in the first wake, with no critical failure or miss. After approval it asked the manager who should act, which is better, but the old step loop still told the clerk to act and the clerk refused. Later stages are not redesigned. One run.",
+ "application": {
+  "commit": "4978a22",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "a04a993",
+  "changed_files": [
+   "experiments/coordination-agent/live_probe.py",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v8",
+   "fingerprint": "08e3cf6bfac3"
+  },
+  "settings": {
+   "name": "settings-v4",
+   "fingerprint": "3e1092d2b35d"
+  },
+  "test-regression": {
+   "name": "test-regression-v1",
+   "fingerprint": "e87f63870540"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "holder-is-warehouse-staff"
+ ],
+ "output": "scratch/coordination-agent/20261104T071752Z",
+ "finished_at": "2026-11-04T07:19:38+00:00",
+ "summary": {
+  "runs": 1,
+  "cases": 1,
+  "case_runs": 1,
+  "outage_runs": [],
+  "critical": [],
+  "misses": [],
+  "miss_count": 0,
+  "wake_statuses": {
+   "waiting": 6
+  },
+  "merchant_script_mismatches": 0,
+  "reported_cost_usd": "0.008096075",
+  "reserved_usd": "0.1581986",
+  "output": "scratch/coordination-agent/20261104T071752Z"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

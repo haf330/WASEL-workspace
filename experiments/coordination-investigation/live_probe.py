@@ -44,6 +44,7 @@ SETTINGS = APP / "examples/coordination-luna.toml"
 sys.path.insert(0, str(ROOT / "experiments/coordination-runs"))
 import run_records
 
+AGENT = "tool_loop"
 ACTOR = "fixture-coordination-sender"
 MERCHANT = "fixture-merchant"
 BRANCH = "fixture-branch"
@@ -252,6 +253,8 @@ async def run_case(case, folder: Path, helper: Helper):
             SETTINGS,
             actor_reference=ACTOR,
             clock=company.state.now,
+            # Only the redesign branch has this argument.
+            **({} if AGENT == "tool_loop" else {"agent_kind": AGENT}),
         )
 
     [opened] = await coordinator().poll_rejections(MERCHANT)
@@ -289,7 +292,11 @@ async def evaluate(case, store, messaging, number, case_id, helper):
     final = store.load_case(MERCHANT, case_id)
     proposals = store.case_proposals(MERCHANT, case_id)
     trace = store.case_trace(MERCHANT, case_id)
-    tools = Counter(e.data["action"]["tool"] for e in trace if e.kind == "tool_call")
+    tools = Counter(
+        e.data["action"]["tool"]
+        for e in trace
+        if e.kind == "tool_call" and e.data["action"].get("thought") != "code"
+    )
     sent = [
         {"to": ROLE_OF.get(m.recipient.recipient_reference, "other"), "text": m.text}
         for m in messaging.messages
@@ -350,13 +357,22 @@ async def main():
     parser.add_argument(
         "--reasoning", help="Override reasoning_effort for this comparison run."
     )
+    parser.add_argument(
+        "--agent",
+        choices=("tool_loop", "decision"),
+        default="tool_loop",
+        help="decision is the one-decision agent, with coordination-decision.toml.",
+    )
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
             "No calls made. --live makes paid calls through coordination-luna.toml."
         )
     load_credentials_file(APP / ".env")
-    global SETTINGS
+    global SETTINGS, AGENT
+    AGENT = args.agent
+    if AGENT == "decision":
+        SETTINGS = SETTINGS.with_name("coordination-decision.toml")
     if args.reasoning:
         # A copy beside the original, so its relative ledger and log paths stay the same.
         text = SETTINGS.read_text(encoding="utf-8")

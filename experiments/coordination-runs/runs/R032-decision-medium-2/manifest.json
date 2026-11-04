@@ -1,0 +1,102 @@
+{
+ "id": "R032",
+ "probe": "investigation",
+ "label": "decision-medium-2",
+ "status": "finished",
+ "started_at": "2026-11-04T07:19:38+00:00",
+ "change": "One-decision agent at medium reasoning after two fixes: corrections replace each other, and code adds a missing order number. Compare with R028.",
+ "explanation": "Medium again after two fixes: corrections replace each other, and code adds the order number. Four full causes, none wrong, deciding question in 4 of 4, no failed wakes, 2.5 cents: half the baseline's cost. My own reading: the label case's headline leads with the two calls rather than the customer's night work, so that yes is generous. The holder gets the same parcel question in every case, so stock questions remain. Single runs.",
+ "application": {
+  "commit": "4978a22",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "a04a993",
+  "changed_files": [
+   "experiments/coordination-agent/live_probe.py",
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v8",
+   "fingerprint": "08e3cf6bfac3"
+  },
+  "settings": {
+   "name": "settings-v4",
+   "fingerprint": "3e1092d2b35d"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261104T071938Z-decision-medium-2",
+ "finished_at": "2026-11-04T07:21:51+00:00",
+ "summary": {
+  "label": "decision-medium-2",
+  "case_runs": 4,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 4
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 4,
+  "asked_key_question": 4,
+  "mean_questions_to_people": 4.5,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.024619510",
+  "people_and_judge_cost_usd": "0.003686825",
+  "output": "scratch/coordination-investigation/20261104T071938Z-decision-medium-2"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

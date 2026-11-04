@@ -1,0 +1,101 @@
+{
+ "id": "R021",
+ "probe": "investigation",
+ "label": "v6-final-baseline",
+ "status": "finished",
+ "started_at": "2026-11-04T06:48:16+00:00",
+ "change": "Baseline before the redesign: the step-loop agent at prompt-v6 plus the two later fixes (no proposing while replies are awaited, no questioning the manager mid-investigation), which had not run with a real model.",
+ "explanation": "Baseline for the redesign: the step loop at prompt-v6 plus the two later fixes, on their first real-model run. One full cause, three partial, none wrong, and every solution would address the true cause. Deciding question asked in 2 of 4. Three of 107 calls hit the 4,096 output limit. Single runs.",
+ "application": {
+  "commit": "f12d577",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "a04a993",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v7",
+   "fingerprint": "969dff36d35a"
+  },
+  "settings": {
+   "name": "settings-v1",
+   "fingerprint": "3a73c180b43b"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 4096,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 45,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver",
+  "no-answer-bad-hour",
+  "phone-label-wrong-nobody-answers",
+  "phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261104T064816Z-v6-final-baseline",
+ "finished_at": "2026-11-04T06:51:01+00:00",
+ "summary": {
+  "label": "v6-final-baseline",
+  "case_runs": 4,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 1,
+   "partly": 3
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 4,
+  "asked_key_question": 2,
+  "mean_questions_to_people": 4.75,
+  "read_tool_calls": 9,
+  "comparisons": 5,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.049524440",
+  "people_and_judge_cost_usd": "0.001929075",
+  "output": "scratch/coordination-investigation/20261104T064816Z-v6-final-baseline"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

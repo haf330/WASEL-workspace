@@ -1,0 +1,100 @@
+{
+ "id": "R023",
+ "probe": "investigation",
+ "label": "decision-output-check",
+ "status": "finished",
+ "started_at": "2026-11-04T06:56:10+00:00",
+ "change": "Same agent, one scenario, now recording any text the model returns after its decision, to explain calls hitting the 16,000 output limit.",
+ "explanation": "Explains R022's cost. With reasoning off, the model writes further drafts of its decision after finishing it: 3,000 to 5,500 extra characters in 4 of 5 calls, ignored but paid for. It may be thinking in the output because it has nowhere else to; that is an inference. One scenario, one run.",
+ "application": {
+  "commit": "f12d577",
+  "changed_files": [
+   "src/wasel_core/coordination/decision.py"
+  ]
+ },
+ "workspace": {
+  "commit": "a04a993",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v7",
+   "fingerprint": "969dff36d35a"
+  },
+  "settings": {
+   "name": "settings-v2",
+   "fingerprint": "5b0eaac87e39"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "none"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "none"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "no-answer-bad-hour"
+ ],
+ "output": "scratch/coordination-investigation/20261104T065610Z-decision-output-check",
+ "finished_at": "2026-11-04T06:57:17+00:00",
+ "summary": {
+  "label": "decision-output-check",
+  "case_runs": 1,
+  "outage_runs": 0,
+  "cause_found": {
+   "partly": 1
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 1,
+  "asked_key_question": 0,
+  "mean_questions_to_people": 4.0,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.005700050",
+  "people_and_judge_cost_usd": "0.000496725",
+  "output": "scratch/coordination-investigation/20261104T065610Z-decision-output-check"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

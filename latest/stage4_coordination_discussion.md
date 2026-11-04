@@ -152,6 +152,14 @@ history. This is why M9 exists.
 
 | M53 | Live agent test runs are versioned: prompts, settings, models and configuration, with what changed. Each version must include a brief explanation of its result. See `experiments/coordination-runs/`. | Owner, 2026-11-03 |
 
+| M55 | The inside of a wake is redesigned instead of patched: one model decision per wake, code does the routine reads, claims and comparisons, memory is built on each cause's deciding fact, and each stage gets its own prompt. Events, deadlines, routing and the owner's safety rules stay. Built for the investigation on branch `stage4-agent-redesign`; later stages not yet. | Owner, 2026-11-04 |
+
+| M56 | Prompts must not tell the model to think less, and reasoning settings are retested on the new design. The earlier "reasoning stays off" no longer stands as a conclusion. | Owner, 2026-11-04 |
+
+| M57 | A reviewer of proposals is wanted, with its form compared and not assumed: plain model call, different model, stronger model, and a "decisions API" call whose meaning is to be confirmed. Not built. | Owner, 2026-11-04 |
+
+| M58 | Testing should get cheaper, with single saved decisions checked by code so the owner reads fewer transcripts. Not built. Run counts still follow the owner's direction: one run per scenario while iterating. | Owner, 2026-11-04 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

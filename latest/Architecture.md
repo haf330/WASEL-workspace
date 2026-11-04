@@ -1,5 +1,13 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stage 4 agent redesign, investigation stage on a branch, proposal stage unchanged — 2026-11-04
+
+Application branch `stage4-agent-redesign` (M55–M58), not on `main`, which stays at `48749e7`. New `DecisionAgent`: one model decision
+per wake, with code doing the routine reads, claims and comparisons. Once a proposal exists the old step loop still runs. On 4 weak
+scenarios, one run each at medium reasoning, it found the full cause in 4 of 4 for 2.5 cents, against 1 of 4 for 5 cents for the
+step loop at reasoning off. Not run yet: the other 8 investigation scenarios and the regression set. Later stages, reviewer and
+single-decision tests are not built. Design and results: `stage4_agent_redesign.md`.
+
 ## Stage 4 redesign step 2 implemented — 2026-11-03
 
 Application `48749e7`. The rejected-cancellation agent now investigates, on invented data through the simulator. It reads order details and

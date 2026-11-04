@@ -21,6 +21,7 @@ ROOT = HERE.parents[1]
 APP = ROOT / "WASEL"
 PROMPT_FILES = (
     "src/wasel_core/coordination/agent_instructions.md",
+    "src/wasel_core/coordination/decision_instructions.md",
     "src/wasel_core/coordination/cause_hints.md",
     "src/wasel_core/coordination/routing_instructions.md",
 )
@@ -133,7 +134,10 @@ def begin(
         raise ValueError("Say what changed since the last run, and why.")
     manifests = _manifests(base)
     prompts = {
-        name: (application / name).read_text(encoding="utf-8") for name in PROMPT_FILES
+        name: (application / name).read_text(encoding="utf-8")
+        for name in PROMPT_FILES
+        # decision_instructions.md exists only on the redesign branch for now.
+        if (application / name).is_file()
     }
     settings = tomllib.loads(settings_path.read_text(encoding="utf-8"))
     versions = {}

@@ -1,0 +1,91 @@
+{
+ "id": "R026",
+ "probe": "investigation",
+ "label": "decision-high",
+ "status": "finished",
+ "started_at": "2026-11-04T06:57:34+00:00",
+ "change": "Reasoning retest on the one-decision agent, which has no limit on thinking and no instruction to think less. Effort high; compare with R022 at none.",
+ "explanation": "Empty run: a shell quoting mistake selected no scenarios, so no model calls were made and it shows nothing. Rerun as a later record.",
+ "application": {
+  "commit": "ccc06e8",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "a04a993",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/run_records.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v7",
+   "fingerprint": "969dff36d35a"
+  },
+  "settings": {
+   "name": "settings-v5",
+   "fingerprint": "3768134f8585"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v3",
+   "fingerprint": "8d848a6e238e"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "high"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "high"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver no-answer-bad-hour phone-label-wrong-nobody-answers phone-merchant-gave-wrong"
+ ],
+ "output": "scratch/coordination-investigation/20261104T065734Z-decision-high",
+ "finished_at": "2026-11-04T06:57:35+00:00",
+ "summary": {
+  "label": "decision-high",
+  "case_runs": 0,
+  "outage_runs": 0,
+  "cause_found": {},
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 0,
+  "asked_key_question": 0,
+  "mean_questions_to_people": 0.0,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0",
+  "people_and_judge_cost_usd": "0",
+  "output": "scratch/coordination-investigation/20261104T065734Z-decision-high"
+ },
+ "providers_seen": []
+}
