@@ -292,7 +292,13 @@ class Play:
             f"Case: {self._case_state()}",
             f"Clock: {self._hours(now)} since the start",
         ]
-        waiting = [LABELS[r] for r in PEOPLE.values() if probe.waiting_on(self.store, r)]
+        # A pending deadline means a reply is expected; a message that needs none sets no deadline.
+        threads = {deadline.thread_id for deadline in self._pending()}
+        waiting = [
+            LABELS[role]
+            for role in PEOPLE.values()
+            if (thread := self.store.find_thread(probe.person(role))) and thread.thread_id in threads
+        ]
         lines.append(f"Agent is waiting on: {', '.join(waiting) or 'nobody'}")
         for deadline in self._pending():
             hours = (deadline.due_at - now).total_seconds() / 3600
