@@ -1,5 +1,9 @@
 # Team handoff
 
+## Stage 4 delay trigger offline experiment — 2026-11-04
+
+Moustafa's isolated `experiments/stage4-delay-spec/` specifies M6–M9 and M41–M44 with invented timelines and a pure-Python evaluator. Eleven offline checks pass; no model, application, schema, prompt, or existing-probe change. Application `main` remains `48749e7`; haf330 still owns the active `stage4-agent-redesign` branch and coordination code. The experiment explicitly holds no-action re-arm and the exact next-day quiet-window wake time for owner decisions, and lists company-data questions under T009. It is a specification for later Increment 4, not a runtime implementation. Workspace publication commit is reported separately; the application has no matching commit.
+
 ## Stage 4 agent redesign on a branch — active, haf330, 2026-11-04
 
 Application branch `stage4-agent-redesign`, pushed. `main` stays at verified `48749e7`, so nothing on `main` changed. The earlier
