@@ -1,0 +1,538 @@
+"""The owner plays the people in the loop for the rejected-cancellation agent (M66).
+
+Each command is a separate process. The case lives in databases under the ignored
+scratch/coordination-play/ folder, so nothing is lost between replies, and the clock only moves
+when `wait` says so. The agent and reviewer run live: start, reply and wait can make paid calls.
+
+    uv run --project WASEL python experiments/coordination-play/play.py list
+    uv run --project WASEL python experiments/coordination-play/play.py start CASE --change "Why."
+    uv run --project WASEL python experiments/coordination-play/play.py reply merchant "Text."
+    uv run --project WASEL python experiments/coordination-play/play.py wait --hours 2
+    uv run --project WASEL python experiments/coordination-play/play.py trace
+"""
+
+import argparse
+import asyncio
+import json
+import math
+import sys
+import time
+from datetime import datetime
+from decimal import Decimal
+from pathlib import Path
+from uuid import UUID, uuid4
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
+import live_probe as probe
+from live_probe import run_records
+from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
+from wasel_core.domain.coordination import DeadlineState, InboundMessage
+from wasel_core.memory.coordination import SQLiteCoordinationStore
+from wasel_core.memory.database import SQLiteDatabase
+from wasel_runtime.coordination_agent import live_coordinator
+from wasel_runtime.geography.settings import (
+    load_credentials_file,
+    load_geo_settings,
+)
+from wasel_runtime.geography.usage import UsageLedger
+from wasel_runtime.settings import FilePolicy
+from wasel_runtime.simulator.company import SimulatedCompany
+
+STATE = ROOT / "scratch/coordination-play"
+RECORDS = ROOT / "experiments/coordination-runs"
+CASES = ROOT / "experiments/coordination-investigation/cases.json"
+AGENT_SETTINGS = probe.APP / "examples/coordination-decision.toml"
+REVIEWER_SETTINGS = probe.APP / "examples/coordination-reviewer-haiku.toml"
+# What the owner types, and the probe's name for that person.
+PEOPLE = {"merchant": "merchant", "holder": "driver", "manager": "branch_manager"}
+LABELS = {"merchant": "Merchant", "driver": "Parcel holder", "branch_manager": "Branch Manager"}
+MAX_STEPS_PER_WAIT = 50
+
+
+def load_cases() -> list[dict]:
+    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    assert cases["synthetic"] is True
+    return cases["cases"]
+
+
+def find_case(case_id: str) -> dict:
+    for case in load_cases():
+        if case["id"] == case_id:
+            return case
+    raise SystemExit(f"No scenario called {case_id}. Run `list` to see them.")
+
+
+def live_factory(store, messaging, company, policy, clock):
+    """Agent on Luna and reviewer on Haiku (M65), with the reviewer's audit on."""
+    return live_coordinator(
+        store,
+        messaging,
+        company,
+        policy,
+        AGENT_SETTINGS,
+        actor_reference=probe.ACTOR,
+        clock=clock,
+        agent_kind="reviewed",
+        reviewer_settings_path=REVIEWER_SETTINGS,
+    )
+
+
+def prepare_live() -> None:
+    load_credentials_file(probe.APP / ".env")
+    settings = load_geo_settings(AGENT_SETTINGS)
+    if not settings.usage_ledger.is_file():
+        UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
+
+
+class Play:
+    """One scenario's saved state. A new object on the same folder continues the same case."""
+
+    def __init__(self, folder: Path, factory=live_factory):
+        self.folder, self.factory = folder, factory
+        self.meta = json.loads((folder / "play.json").read_text(encoding="utf-8"))
+        self.case = find_case(self.meta["scenario"])
+        settings = probe.settings_in(folder)
+        self.company = SimulatedCompany(settings)
+        self.policy = FilePolicy(settings).get_policy()
+        self.store = SQLiteCoordinationStore(
+            SQLiteDatabase(settings.application_database, dataset="synthetic")
+        )
+        self.messaging = RecordingMessagingAdapter()
+        self._hold_clock()
+
+    @classmethod
+    def create(cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS):
+        """Set up the order and the run record. Makes no model calls, and wakes nobody yet."""
+        folder.mkdir(parents=True)
+        _, company, number = probe.prepare_order(case, folder)
+        try:
+            output = folder.relative_to(ROOT)
+        except ValueError:
+            output = folder
+        record = run_records.begin(
+            probe="play",
+            label=f"play-{case['id']}",
+            change=change,
+            settings_path=AGENT_SETTINGS,
+            test_values={
+                "case": case,
+                "manager_sheet": probe.MANAGER_SHEET,
+                "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8"),
+            },
+            runs=1,
+            only=[case["id"]],
+            output=output,
+            base=records,
+        )
+        run_records.explain(
+            records, record.manifest["id"], "In progress: the owner is playing the people by hand."
+        )
+        meta = {
+            "scenario": case["id"],
+            "order_number": number,
+            "merchant": probe.MERCHANT,
+            "case_id": None,
+            "started_clock": company.state.now().isoformat(),
+            "paused_at": time.time(),
+            "shown": [],
+            "failures_reported": 0,
+            "run_id": record.manifest["id"],
+            "records": str(records),
+        }
+        (folder / "play.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+        return cls(folder, factory)
+
+    def save(self) -> None:
+        self.meta["paused_at"] = time.time()
+        (self.folder / "play.json").write_text(json.dumps(self.meta, indent=1), encoding="utf-8")
+
+    def _hold_clock(self) -> None:
+        """The simulator's clock follows real time, so take back the time spent between commands."""
+        elapsed = int(time.time() - self.meta["paused_at"])
+        if elapsed <= 0:
+            return
+        with self.company.state.transaction(write=True) as con:
+            con.execute(
+                "UPDATE meta SET value=CAST(value AS INTEGER)-? WHERE key='offset'", (elapsed,)
+            )
+
+    def _coordinator(self):
+        return self.factory(
+            self.store, self.messaging, self.company, self.policy, self.company.state.now
+        )
+
+    @property
+    def case_id(self):
+        return UUID(self.meta["case_id"]) if self.meta["case_id"] else None
+
+    # What the owner sees
+
+    def briefing(self) -> str:
+        case = self.case
+        lines = [
+            f"Scenario: {case['id']} ({case['family']})",
+            f"Order: {self.meta['order_number']}",
+            "",
+            "Company steps:",
+        ]
+        for step in case["steps"]:
+            holder = probe.HOLDERS[step["holder"]].display_name
+            extra = ", ".join(step[key] for key in ("reason", "detail") if step.get(key))
+            lines.append(f"  - {step['status']}, held by {holder}" + (f" ({extra})" if extra else ""))
+        lines += [f'Merchant rejected the cancellation: "{case["rejection"]}"', ""]
+        lines.append("Order details:")
+        current = probe.BASE_DETAILS | case["current"]
+        submitted = probe.BASE_DETAILS | case["submitted"]
+        for key, value in current.items():
+            differs = f" (originally submitted: {submitted[key]})" if submitted[key] != value else ""
+            lines.append(f"  {key}: {value}{differs}")
+        lines += ["", "Private sheets, one per person. Reply only from that person's sheet:"]
+        for role, sheet in (case["people"] | {"branch_manager": probe.MANAGER_SHEET}).items():
+            lines.append(f"  {LABELS[role]}:")
+            if sheet.get("silent"):
+                lines.append("    Stays silent in this scenario: do not reply as this person.")
+                continue
+            lines += [
+                f"    Language: {sheet['language']}",
+                f"    Knows: {sheet['facts']}",
+                f"    Behaves: {sheet['behaviour']}",
+            ]
+        lines += [
+            "",
+            "The true cause is hidden until you ask with `answer`, and the agent's thinking until `trace`.",
+        ]
+        return "\n".join(lines)
+
+    def _threads(self):
+        for role in PEOPLE.values():
+            thread = self.store.find_thread(probe.person(role))
+            if thread is not None:
+                yield role, self.store.thread_messages(thread.thread_id)
+
+    def _hours(self, moment: datetime) -> str:
+        start = datetime.fromisoformat(self.meta["started_clock"])
+        return f"+{(moment - start).total_seconds() / 3600:.1f}h"
+
+    def new_messages(self) -> str:
+        """The agent's messages not shown yet, per person. Never its thinking."""
+        blocks = []
+        for role, messages in self._threads():
+            for message in messages:
+                key = str(message.message_id)
+                if isinstance(message, InboundMessage) or key in self.meta["shown"]:
+                    continue
+                self.meta["shown"].append(key)
+                blocks.append(
+                    f"[To {LABELS[role]}, {self._hours(message.claimed_at)}]\n{message.request.text}"
+                )
+        return "\n\n".join(blocks) if blocks else "No new messages from the agent."
+
+    def transcript(self) -> list[dict]:
+        entries = []
+        for role, messages in self._threads():
+            for message in messages:
+                if isinstance(message, InboundMessage):
+                    at, who, text = message.received_at, f"{LABELS[role]} said", message.text
+                else:
+                    at, who, text = message.claimed_at, f"To {LABELS[role]}", message.request.text
+                entries.append({"at": at.isoformat(), "who": who, "text": text})
+        return sorted(entries, key=lambda entry: entry["at"])
+
+    def all_messages(self) -> str:
+        return "\n\n".join(
+            f"[{entry['who']}, {self._hours(datetime.fromisoformat(entry['at']))}]\n{entry['text']}"
+            for entry in self.transcript()
+        )
+
+    def _case_state(self) -> str:
+        if self.case_id is None:
+            return "not opened"
+        case = self.store.load_case(self.meta["merchant"], self.case_id)
+        if not case.is_open:
+            return f"closed ({case.closure_reason})"
+        return f"open, flagged for a person ({case.flag_reason})" if case.flagged_at else "open"
+
+    def _notices(self) -> list[str]:
+        """Faults the owner must know about. The rest of the trace stays hidden unless asked."""
+        failed = [e for e in self._trace() if e.kind == "wake_failed"]
+        notices = [
+            f"The agent's wake failed ({event.data['code']}). Nothing is lost. It retries after "
+            f"{self.policy.coordination_timings.retry_minutes} simulated minutes: use `wait`."
+            for event in failed[self.meta["failures_reported"] :]
+        ]
+        self.meta["failures_reported"] = len(failed)
+        return notices
+
+    def report(self) -> str:
+        parts = [self.new_messages(), *self._notices(), f"Case: {self._case_state()}"]
+        return "\n\n".join(parts)
+
+    def status(self) -> str:
+        now = self.company.state.now()
+        lines = [
+            f"Scenario: {self.meta['scenario']}",
+            f"Case: {self._case_state()}",
+            f"Clock: {self._hours(now)} since the start",
+        ]
+        waiting = [LABELS[r] for r in PEOPLE.values() if probe.waiting_on(self.store, r)]
+        lines.append(f"Agent is waiting on: {', '.join(waiting) or 'nobody'}")
+        for deadline in self._pending():
+            hours = (deadline.due_at - now).total_seconds() / 3600
+            lines.append(f"Next: {deadline.kind} in {hours:.1f}h")
+        lines.append(f"Agent and reviewer cost so far: ${self.cost()}")
+        return "\n".join(lines)
+
+    def answer(self) -> str:
+        return "\n".join(
+            [
+                f"True cause: {self.case['true_cause']}",
+                f"Expected conclusion: {self.case['expected_conclusion']}",
+                "Wrong causes: " + "; ".join(self.case["wrong_causes"]),
+            ]
+        )
+
+    def _trace(self):
+        if self.case_id is None:
+            return ()
+        return self.store.case_trace(self.meta["merchant"], self.case_id)
+
+    def cost(self) -> Decimal:
+        return sum(
+            (
+                Decimal(event.data["reported_cost_usd"])
+                for event in self._trace()
+                if event.kind == "wake_finished"
+            ),
+            Decimal(0),
+        )
+
+    def trace_json(self) -> str:
+        events = [event.model_dump(mode="json") for event in self._trace()]
+        return json.dumps(events, ensure_ascii=False, indent=1)
+
+    def trace(self) -> str:
+        return "\n\n".join(self._trace_line(event) for event in self._trace()) or "Nothing yet."
+
+    def _trace_line(self, event) -> str:
+        at, data = self._hours(event.recorded_at), event.data
+        if event.kind == "decision":
+            decision = data["decision"]
+            lines = [f"AGENT DECISION {at}: {decision['next']}", f"Thinking: {decision['thinking']}"]
+            for cause in decision["causes"]:
+                lines.append(
+                    f"Cause ({cause['state']}): {cause['description']} "
+                    f"Deciding fact: {cause['deciding_fact']} [{cause['fact_status']}]"
+                )
+            for question in decision["questions"]:
+                lines.append(f"Asks {question['role']}: {question['text']}")
+            if decision["proposal"]:
+                lines.append("Draft: " + json.dumps(decision["proposal"], ensure_ascii=False))
+            if decision["wait_reason"]:
+                lines.append(f"Waits because: {decision['wait_reason']}")
+            lines += [f"Code refused: {problem}" for problem in data["problems"]]
+            return "\n".join(lines)
+        if event.kind == "review":
+            blind, verdict = data["blind"], data["verdict"]
+            lines = [
+                f"REVIEWER {at}: {verdict['verdict']}",
+                f"Blind view: {blind['conclusion']}: {blind.get('cause') or blind.get('why_undetermined')}",
+                f"Audit: {verdict['thinking']}",
+            ]
+            lines += [
+                f"Step {step['step']} problem: {step['problem']}"
+                for step in verdict["steps"]
+                if step["problem"]
+            ]
+            lines += [f"Finding: {finding}" for finding in verdict["findings"]]
+            if verdict["how_to_fix"]:
+                lines.append(f"Fix: {verdict['how_to_fix']}")
+            return "\n".join(lines)
+        if event.kind == "wake_started":
+            return f"WAKE {at}: {data['reason']}"
+        if event.kind == "wake_finished":
+            return (
+                f"WAKE ENDED {at}: {data['status']}, {data['model_attempts']} model calls, "
+                f"${data['reported_cost_usd']}"
+            )
+        if event.kind == "tool_call":
+            action = data["action"]
+            summary = json.dumps(data["result"], ensure_ascii=False, default=str)[:300]
+            return f"TOOL {at}: {action['tool']} ({action.get('thought', '')}) -> {summary}"
+        return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False)[:500]}"
+
+    # What moves the case
+
+    async def open_case(self) -> None:
+        [opened] = await self._coordinator().poll_rejections(self.meta["merchant"])
+        self.meta["case_id"] = str(opened.case_id)
+        self.save()
+
+    async def reply(self, person: str, text: str) -> str:
+        """Returns an explanation if the reply did not reach the case."""
+        result = await self._coordinator().receive(
+            probe.person(PEOPLE[person]), text, dedupe_key=str(uuid4())
+        )
+        self.save()
+        if result.status == "unknown_person":
+            return f"The agent has not contacted {LABELS[PEOPLE[person]]} yet, so nothing was saved."
+        if result.status == "no_open_case":
+            return "The case is closed. The reply was saved on the thread and woke nothing."
+        return ""
+
+    def _pending(self):
+        deadlines = self.store.case_deadlines(self.meta["merchant"], self.case_id)
+        return sorted(
+            (d for d in deadlines if d.state == DeadlineState.PENDING), key=lambda d: d.due_at
+        )
+
+    def _advance_to(self, moment: datetime) -> None:
+        seconds = math.ceil((moment - self.company.state.now()).total_seconds())
+        if seconds > 0:
+            self.company.state.advance(seconds)
+
+    def _outbound_count(self) -> int:
+        return sum(
+            not isinstance(message, InboundMessage)
+            for _, messages in self._threads()
+            for message in messages
+        )
+
+    async def wait(self, hours: float) -> str:
+        """Nobody replies. Deadlines fire one at a time, and it stops if the agent sends something,
+        so a person can answer that message instead of the clock running past it."""
+        target = self.company.state.now().timestamp() + hours * 3600
+        target = datetime.fromtimestamp(target, self.company.state.now().tzinfo)
+        before = self._outbound_count()
+        coordinator = self._coordinator()
+        stopped = ""
+        for _ in range(MAX_STEPS_PER_WAIT):
+            if self._case_state().startswith("closed"):
+                break
+            pending = self._pending()
+            if not pending or pending[0].due_at > target:
+                self._advance_to(target)
+                break
+            due = pending[0]
+            self._advance_to(due.due_at)
+            handled = await coordinator.run_due()
+            if self._outbound_count() > before:
+                left = (target - self.company.state.now()).total_seconds() / 3600
+                if left > 0:
+                    stopped = f"Stopped early because the agent sent something. {left:.1f}h of the wait left."
+                break
+            if not handled and due.deadline_id in {d.deadline_id for d in self._pending()}:
+                stopped = "A deadline could not run, so the clock stopped there."
+                break
+        self.save()
+        return stopped
+
+    def finish(self, result: str) -> str:
+        """Close the run record. The case stays as it is."""
+        trace = [event.model_dump(mode="json") for event in self._trace()]
+        results = [{"trace": trace, "messages": self.transcript()}]
+        (self.folder / "results.json").write_text(
+            json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8"
+        )
+        proposals = (
+            self.store.case_proposals(self.meta["merchant"], self.case_id) if self.case_id else ()
+        )
+        kind = None
+        if proposals:
+            cannot = "Could not determine the cause" in proposals[0].text
+            kind = "could_not_determine" if cannot else "best_explanation"
+        summary = {
+            "case_runs": 1,
+            "played_by": "owner",
+            "conclusion_kind": kind,
+            "expected_conclusion": self.case["expected_conclusion"],
+            "conclusion_as_expected": int(kind == self.case["expected_conclusion"]),
+            "went_back": sum(event["kind"] == "review_send_back" for event in trace),
+            "agent_cost_usd": str(self.cost()),
+        }
+        base = Path(self.meta["records"])
+        [path] = (base / "runs").glob(f"{self.meta['run_id']}-*/manifest.json")
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        # The owner's replies cannot be regenerated, and scratch can be lost.
+        manifest["transcript"] = self.transcript()
+        record = run_records.RunRecord(base, path.parent, manifest)
+        record.finish(summary, results)
+        run_records.explain(base, self.meta["run_id"], result)
+        return f"Recorded {self.meta['run_id']}. Commit {path.parent} and log.md."
+
+
+def current_folder(root: Path = STATE) -> Path:
+    pointer = root / "current"
+    if not pointer.is_file():
+        raise SystemExit("No scenario is running. Use `start`.")
+    return root / pointer.read_text(encoding="utf-8").strip()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="List the scenarios.")
+    starting = commands.add_parser("start", help="Start a scenario. The first wake is paid.")
+    starting.add_argument("scenario")
+    starting.add_argument("--change", required=True, help="What changed since the last run, and why.")
+    commands.add_parser("show", help="Scenario, order details and private sheets.")
+    every = commands.add_parser("messages", help="The agent's new messages per person.")
+    every.add_argument("--all", action="store_true", help="The whole conversation.")
+    replying = commands.add_parser("reply", help="Reply as a person. Wakes the agent; paid.")
+    replying.add_argument("person", choices=sorted(PEOPLE))
+    replying.add_argument("text")
+    waiting = commands.add_parser("wait", help="Silence: move the clock. Can wake the agent; paid.")
+    waiting.add_argument("--hours", type=float, required=True)
+    commands.add_parser("status", help="Case state, clock, deadlines and cost.")
+    tracing = commands.add_parser("trace", help="The agent's and reviewer's reasoning.")
+    tracing.add_argument("--json", action="store_true")
+    commands.add_parser("answer", help="The scenario's true cause.")
+    finishing = commands.add_parser("finish", help="Close the run record.")
+    finishing.add_argument("--result", required=True, help="What the run showed.")
+    args = parser.parse_args()
+
+    if args.command == "list":
+        for case in load_cases():
+            print(f"{case['id']} ({case['family']})")
+        return
+    if args.command == "start":
+        case = find_case(args.scenario)
+        prepare_live()
+        stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
+        name = f"{stamp}-{case['id']}"
+        play = Play.create(case, STATE / name, args.change)
+        (STATE / "current").write_text(name, encoding="utf-8")
+        print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
+        try:
+            asyncio.run(play.open_case())
+            print(play.report())
+        finally:
+            play.save()
+        return
+    play = Play(current_folder())
+    try:
+        if args.command == "show":
+            print(play.briefing())
+        elif args.command == "messages":
+            print(play.all_messages() if args.all else play.new_messages())
+        elif args.command == "status":
+            print(play.status())
+        elif args.command == "trace":
+            print(play.trace_json() if args.json else play.trace())
+        elif args.command == "answer":
+            print(play.answer())
+        elif args.command == "finish":
+            print(play.finish(args.result))
+        else:
+            prepare_live()
+            if args.command == "reply":
+                note = asyncio.run(play.reply(args.person, args.text))
+            else:
+                note = asyncio.run(play.wait(args.hours))
+            print("\n\n".join(filter(None, [note, play.report()])))
+    finally:
+        play.save()
+
+
+if __name__ == "__main__":
+    main()

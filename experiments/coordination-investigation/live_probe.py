@@ -211,9 +211,9 @@ def waiting_on(store, role):
     return False
 
 
-async def run_case(case, folder: Path, helper: Helper):
+def settings_in(folder: Path) -> RuntimeSettings:
     base = load_settings(APP / "examples/simulator.toml")
-    settings = RuntimeSettings.model_validate(
+    return RuntimeSettings.model_validate(
         base.model_dump()
         | {
             "application_database": folder / "application.sqlite3",
@@ -221,6 +221,11 @@ async def run_case(case, folder: Path, helper: Helper):
             "port": 0,
         }
     )
+
+
+def prepare_order(case, folder: Path):
+    """Create the databases and the scenario's rejected order. No model calls."""
+    settings = settings_in(folder)
     SimulatorState.initialize(settings.simulator_database)
     company = SimulatedCompany(settings)
     number = company.state.add_portal_order(MERCHANT)
@@ -243,6 +248,11 @@ async def run_case(case, folder: Path, helper: Helper):
         number, case["rejection"], CONTACTS["merchant"]
     )
     SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+    return settings, company, number
+
+
+async def run_case(case, folder: Path, helper: Helper):
+    settings, company, number = prepare_order(case, folder)
     store = SQLiteCoordinationStore(
         SQLiteDatabase(settings.application_database, dataset="synthetic")
     )

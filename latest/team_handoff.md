@@ -10,6 +10,7 @@ coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stay
 
 M65: stronger models may not be the solution, so the agent uses Luna and the reviewer uses Claude Haiku 5.5. Opus and Terra settings stay as test records only. M66: the live tests are in
 doubt, so the owner now plays the people by hand in `experiments/coordination-play/`, on application branch `stage4-agent-redesign`.
+The tool is built, with offline checks only so far; see its README. Saved plays stay in ignored `scratch/coordination-play/`.
 
 ## Stage 4 delay trigger offline experiment — 2026-11-04
 

@@ -6,6 +6,11 @@ Owner direction (M64–M66). Hold Increment 4. Agent on Luna, reviewer on Haiku.
 person's information and the agent's messages, and takes the owner's replies. No agent change. Invented data; private files not opened. Base application `47c47d7` on
 `stage4-agent-redesign`, workspace `5a88724`.
 
+### Progress — 2026-11-04
+
+Tool built: `experiments/coordination-play/`, 12 offline checks with a scripted model. Live play starts next; each play gets a run record. `live_probe.py` only had its order setup moved
+into a function. No agent or prompt change. Private files not opened.
+
 ## Stage 4 Increment 4 deterministic delay triggers — intention, 2026-11-04
 
 Owner requests application integration of M6–M9 and M41–M44 using `experiments/stage4-delay-spec/`. First settle no-action re-arm, exact next-day quiet-window wake time, corrected delivery-branch behavior, and coordination-code ownership with the owner. Until then inspect the application and prepare only non-overlapping work. If settled, add the smallest deterministic scanner, durable replay and one-open-case-per-order routing on the agreed application branch, test with invented timelines, update affected product/workspace docs and dashboard, review and publish both repositories. Preserve T009 company-data gaps and haf330's active redesign. Bases after fetch: application `main` `48749e7`, redesign remote `a7c1e68`; workspace `main` `be5d489`.
