@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Stage 4 redesign, the other 8 scenarios — intention, 2026-11-04
+
+Owner said run them, and leave the reviewer for later. The one-decision agent at medium reasoning, on the 8 investigation scenarios
+it has not faced, once each. No agent change. Then read the proposals and report what goes wrong. Invented data; private files not
+opened. Base application `5b6b768` on `stage4-agent-redesign`, workspace `7442fac`.
+
 ## Stage 4 agent redesign, one decision per wake — intention, 2026-11-04
 
 Owner agreed to redesign the inside of a wake: one model decision per wake instead of the step loop, code does the routine

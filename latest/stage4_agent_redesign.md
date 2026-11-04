@@ -83,7 +83,7 @@ to find what is weak. It never sends anything itself and never decides for the m
 - a stronger model, which costs more per proposal
 - what a critique does: go back to the agent once, or travel with the proposal for the manager to read
 
-The owner also named a "decisions API" call. Its meaning is still to be confirmed with the owner.
+The owner also named the OpenAI "decisions API". The owner left the reviewer for later on 2026-11-04.
 
 Prompt v5 is the warning: asking the agent to doubt itself turned every proposal into "could not determine". So the reviewer
 must be scored on whether right answers survive, as well as on whether wrong ones get caught.
