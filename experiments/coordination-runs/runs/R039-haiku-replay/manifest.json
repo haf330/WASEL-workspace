@@ -1,0 +1,89 @@
+{
+ "id": "R039",
+ "probe": "review-replay",
+ "label": "haiku-replay",
+ "status": "finished",
+ "started_at": "2026-11-04T09:32:21+00:00",
+ "change": "Claude Haiku 5.5 as reviewer on the same 24 proposals and prompts as R036, which used Luna. Only the reviewer's model changed.",
+ "explanation": "Invalid as a quality test: 9 of 24 reviews were rejected because Haiku's route does not enforce our text length limits, and our validation threw them away. Both undeterminable cases were among them. A pipeline fault, since fixed, and not a judgement about Haiku.",
+ "application": {
+  "commit": "a1ef4c6",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "edfb125",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-investigation/replay_review.py",
+   "experiments/coordination-runs/log.md"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v11",
+   "fingerprint": "12fe7dee35b2"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-review-replay": {
+   "name": "test-review-replay-v3",
+   "fingerprint": "051bc9953e0b"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-review/20261104T093221Z-haiku-replay",
+ "finished_at": "2026-11-04T09:34:55+00:00",
+ "summary": {
+  "case_runs": 24,
+  "outage_runs": 9,
+  "conclusion_as_expected": 15,
+  "undeterminable_said_so": 0,
+  "undeterminable_cases": 0,
+  "best_explanation_kept": 15,
+  "best_explanation_cases": 15,
+  "agent_as_expected": 15,
+  "verdicts": {
+   "agree": 15
+  },
+  "agent_cost_usd": "0.0558512",
+  "output": "scratch/coordination-review/20261104T093221Z-haiku-replay"
+ },
+ "providers_seen": []
+}

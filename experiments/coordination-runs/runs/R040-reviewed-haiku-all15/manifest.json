@@ -1,0 +1,102 @@
+{
+ "id": "R040",
+ "probe": "investigation",
+ "label": "reviewed-haiku-all15",
+ "status": "finished",
+ "started_at": "2026-11-04T09:34:55+00:00",
+ "change": "Reviewed agent live with Claude Haiku 5.5 as reviewer and Luna as agent, same 15 scenarios as R037. Only the reviewer's model changed.",
+ "explanation": "Invalid as a quality test: same length-limit fault as R039, so rejected reviews went out labelled not reviewed. The label did work as designed. Rerun after the fix.",
+ "application": {
+  "commit": "a1ef4c6",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "edfb125",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-investigation/replay_review.py",
+   "experiments/coordination-runs/log.md"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v11",
+   "fingerprint": "12fe7dee35b2"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-investigation": {
+   "name": "test-investigation-v5",
+   "fingerprint": "bf528cf17ef5"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-investigation/20261104T093455Z-reviewed-haiku-all15",
+ "finished_at": "2026-11-04T09:44:00+00:00",
+ "summary": {
+  "label": "reviewed-haiku-all15",
+  "case_runs": 15,
+  "outage_runs": 0,
+  "cause_found": {
+   "yes": 11,
+   "partly": 4
+  },
+  "wrong_cause_stated": 0,
+  "solution_follows_cause": 15,
+  "asked_key_question": 13,
+  "conclusion_as_expected": 12,
+  "undeterminable_said_so": 2,
+  "went_back": 0,
+  "reviews_failed": 6,
+  "mean_questions_to_people": 4.73,
+  "read_tool_calls": 0,
+  "comparisons": 0,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.176230040",
+  "people_and_judge_cost_usd": "0.013057950",
+  "output": "scratch/coordination-investigation/20261104T093455Z-reviewed-haiku-all15"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "id": "R041",
+ "probe": "review-replay",
+ "label": "haiku-replay-fixed",
+ "status": "finished",
+ "started_at": "2026-11-04T09:44:29+00:00",
+ "change": "Claude Haiku 5.5 as reviewer on the same 24 proposals as R036, after the length-limit fix. Compare with R036 on Luna.",
+ "explanation": "Haiku replay on the same 24 proposals after the length fix; one lost to a provider failure, 9.2 cents. Kind as expected 20 of 23, against Luna's 24 of 24, which was tuned on these proposals. Undeterminable 1 of 2: on one, its blind call was right, then it gave way to the agent. It overruled a thin typo case. No go-backs. Its causes read more specifically than Luna's.",
+ "application": {
+  "commit": "045d0c5",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "edfb125",
+  "changed_files": [
+   "experiments/coordination-investigation/live_probe.py",
+   "experiments/coordination-investigation/replay_review.py",
+   "experiments/coordination-runs/log.md"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v12",
+   "fingerprint": "36c780d001b4"
+  },
+  "settings": {
+   "name": "settings-v7",
+   "fingerprint": "1074eca755e1"
+  },
+  "test-review-replay": {
+   "name": "test-review-replay-v3",
+   "fingerprint": "051bc9953e0b"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-review/20261104T094429Z-haiku-replay-fixed",
+ "finished_at": "2026-11-04T09:47:02+00:00",
+ "summary": {
+  "case_runs": 24,
+  "outage_runs": 1,
+  "conclusion_as_expected": 20,
+  "undeterminable_said_so": 1,
+  "undeterminable_cases": 2,
+  "best_explanation_kept": 19,
+  "best_explanation_cases": 21,
+  "agent_as_expected": 20,
+  "verdicts": {
+   "agree": 20,
+   "disagree": 3
+  },
+  "agent_cost_usd": "0.0915711",
+  "output": "scratch/coordination-review/20261104T094429Z-haiku-replay-fixed"
+ },
+ "providers_seen": []
+}

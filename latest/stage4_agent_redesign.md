@@ -116,14 +116,31 @@ Once a proposal exists, the step loop and its old prompt still run the case. Tho
 
 ## Reviewer: built, value not yet shown
 
-Owner accepted all four choices below on 2026-11-04 (M59) and chose Luna (M60). Built in `coordination/review.py`, on by
-`agent_kind="reviewed"`. Not on `main`.
+Owner accepted all four choices below on 2026-11-04 (M59), chose Luna (M60), then revised that to Claude Haiku 5.5 (M61). Built in
+`coordination/review.py`, on by `agent_kind="reviewed"`, with Haiku in `examples/coordination-reviewer-haiku.toml`. Not on `main`.
 
 | Test | Result | Cost |
 |---|---|---|
 | R035: replay of 24 saved proposals, first wording | Undeterminable 2 of 2, where the agent got 0 of 2. Best explanation kept 18 of 22: too cautious | $0.052 |
 | R036: same 24, after "missing details alone do not make a case undeterminable" | Kind as expected 24 of 24, but tuned on these same proposals | $0.050 |
 | R037: live, 15 scenarios once, including 3 new undeterminable ones | Kind as expected 12 of 15, undeterminable 3 of 4. **Reviewer changed nothing:** agent, blind and final kinds matched in all 15, with no go-backs | $0.146 |
+
+| R041: Haiku, same 24 proposals (one lost to a provider failure) | Kind as expected 20 of 23, undeterminable 1 of 2 | $0.092 |
+| R042: Haiku, live, same 15 scenarios | Agent alone 13 of 15, **final 11 of 15**, undeterminable 3 of 4. Disagreed twice, both wrong, and rescued nothing | $0.165 |
+
+R039 and R040 are not quality tests: Haiku's route does not enforce schema length limits, and our validation threw away long reviews. Fixed.
+
+**Haiku against Luna, reading R042 (single runs, on different agent conversations):**
+
+- **It does read differently,** which supports the idea that a shared model made them match. Its blind call differed from the agent in 4 cases.
+- **Its two disagreements both overruled right answers** on bad-hour and merchant-not-spoken. In both, the evidence was an uncontradicted account
+  that nobody had verified. It demands proof, as v5 did.
+- **Its writing is better where it concludes:** the address solution used the address the merchant gave, and the label case led with the
+  wrong label and the customer's night work.
+- **Problems:** it treated simulator timestamps as evidence, which is a test artifact, and called the holder "he" without knowing.
+- **Go-backs:** none in any run so far, on either model.
+
+**On Luna, earlier:**
 
 - **In replay it corrected real mistakes.** In the live run the agent reached the same kind of conclusion itself, including its 3 misses:
   label and silent-driver said could not determine, and the price conflict named a cause.
@@ -158,7 +175,8 @@ question. Case text stays data, not instructions.
 people. Each scenario gets an expected conclusion kind that code checks, so this does not rely on the generous judge. Add a few more
 undeterminable scenarios, since there is only one now. Score both: right answers kept, and over-conclusions caught. One run each.
 
-**Models.** The owner chose Luna (M60); others stay aside. Estimated before building: one call has roughly 6,000 tokens in and 2,000 out. By OpenRouter's listed prices on 2026-11-04 that is about $0.002
+**Models.** Claude Haiku 5.5 (M61), through OpenRouter on Vertex's global zero-retention route, which also costs $0.10 in and $0.50 out.
+Estimated before building: one call has roughly 6,000 tokens in and 2,000 out. By OpenRouter's listed prices on 2026-11-04 that is about $0.002
 on `gpt-6-luna` or `claude-haiku-5.5`, $0.032 on `claude-sonnet-5.5`, and $0.064 on `claude-opus-5.5`, per call. Token counts are my
 estimate. A whole case now costs under a cent, so a stronger model would dominate the cost. Data terms need checking for each model.
 

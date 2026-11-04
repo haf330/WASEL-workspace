@@ -152,11 +152,13 @@ async def main():
     parser.add_argument("--label", default="review-replay")
     parser.add_argument("--change", default="")
     parser.add_argument("--parallel", type=int, default=5)
+    parser.add_argument("--reviewer-settings", help="Settings file for the reviewer's model.")
     args = parser.parse_args()
     if not args.live:
         raise SystemExit("No calls made. --live makes paid calls through the decision settings.")
     load_credentials_file(APP / ".env")
     settings = load_geo_settings(SETTINGS)
+    reviewer_path = Path(args.reviewer_settings).resolve() if args.reviewer_settings else SETTINGS
     ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     by_id = {case["id"]: case for case in cases["cases"]}
@@ -172,12 +174,16 @@ async def main():
         label=args.label,
         change=args.change,
         settings_path=SETTINGS,
-        test_values={"cases": cases, "sources": sorted(args.source)},
+        test_values={
+            "cases": cases,
+            "sources": sorted(args.source),
+            "reviewer_settings": reviewer_path.read_text(encoding="utf-8"),
+        },
         runs=1,
         only=None,
         output=out.relative_to(ROOT),
     )
-    reviewer = live_reviewer(settings)
+    reviewer = live_reviewer(load_geo_settings(reviewer_path))
     gate = asyncio.Semaphore(args.parallel)
     results = await asyncio.gather(
         *(

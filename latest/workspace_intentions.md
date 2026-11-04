@@ -7,6 +7,12 @@ zero-data-retention endpoint. Same reviewer prompts. Replay the same 24 proposal
 run each, to see whether a different model reads the evidence differently. Invented data; private files not opened. Base application
 `76e5da7` on `stage4-agent-redesign`, workspace `c4d8889`.
 
+### Result — 2026-11-04
+
+Application `045d0c5` on the branch. R039 and R040 were invalid because of a length-limit fault, since fixed. R041 replay: 20 of 23 as expected.
+R042 live: agent alone 13 of 15, final 11 of 15; Haiku disagreed twice, both wrong, with better wording where it concluded. No go-backs.
+Private files not opened.
+
 ## Stage 4 reviewer, build and test — intention, 2026-11-04
 
 Owner accepted the four reviewer choices (M59) and chose Luna for it (M60). Build the two-step reviewer behind the one-decision agent:

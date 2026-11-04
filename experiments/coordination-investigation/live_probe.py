@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "experiments/coordination-runs"))
 import run_records
 
 AGENT = "tool_loop"
+REVIEWER = None
 ACTOR = "fixture-coordination-sender"
 MERCHANT = "fixture-merchant"
 BRANCH = "fixture-branch"
@@ -255,6 +256,7 @@ async def run_case(case, folder: Path, helper: Helper):
             clock=company.state.now,
             # Only the redesign branch has this argument.
             **({} if AGENT == "tool_loop" else {"agent_kind": AGENT}),
+            **({"reviewer_settings_path": REVIEWER} if REVIEWER else {}),
         )
 
     [opened] = await coordinator().poll_rejections(MERCHANT)
@@ -377,14 +379,16 @@ async def main():
         help="decision is the one-decision agent, and reviewed adds the reviewer. Both use "
         "coordination-decision.toml.",
     )
+    parser.add_argument("--reviewer-settings", help="Settings file for the reviewer's model.")
     args = parser.parse_args()
     if not args.live:
         raise SystemExit(
             "No calls made. --live makes paid calls through coordination-luna.toml."
         )
     load_credentials_file(APP / ".env")
-    global SETTINGS, AGENT
+    global SETTINGS, AGENT, REVIEWER
     AGENT = args.agent
+    REVIEWER = Path(args.reviewer_settings).resolve() if args.reviewer_settings else None
     if AGENT != "tool_loop":
         SETTINGS = SETTINGS.with_name("coordination-decision.toml")
     if args.reasoning:
@@ -416,6 +420,7 @@ async def main():
             "cases": cases,
             "person_prompt": PERSON_PROMPT,
             "judge_prompt": JUDGE_PROMPT,
+            "reviewer_settings": REVIEWER.read_text(encoding="utf-8") if REVIEWER else None,
         },
         runs=args.runs,
         only=args.only,

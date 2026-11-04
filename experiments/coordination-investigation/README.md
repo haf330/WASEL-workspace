@@ -17,7 +17,8 @@ afterwards.
 
 `--agent decision` runs the one-decision agent and `--agent reviewed` adds the reviewer, both on application branch
 `stage4-agent-redesign`. Each scenario has an `expected_conclusion` that code checks. `replay_review.py` runs the reviewer over a saved
-`results.json` on fixed evidence, without rerunning the agent or people.
+`results.json` on fixed evidence, without rerunning the agent or people. Both take `--reviewer-settings` for the reviewer's model, such as
+`WASEL/examples/coordination-reviewer-haiku.toml`.
 
 Limits: the scenarios and judge rubric were written by the coding agent, so read the proposals as well as the
 scores. Model-played people differ from real ones. `asked_key_question` is a rough word match. The driver or
