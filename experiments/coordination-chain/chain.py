@@ -68,7 +68,7 @@ class ChainStep(Record):
     learned: str
     means: str
     still_need: str | None = None
-    next: Literal["check", "ask", "report", "wait", "close"]
+    next: Literal["check", "ask", "tell", "report", "wait", "close"]
     why: str
     check: Check | None = None
     ask: Ask | None = None
@@ -89,9 +89,21 @@ def chain_rules():
 
 class ChainTools(CaseTools):
     report: Report | None = None
+    telling = False
+    told: frozenset = frozenset()
 
     def question_limit(self) -> int:
         return MAX_QUESTIONS_PER_PERSON
+
+    def _schedule_silence(self, role, thread) -> None:
+        # A message that expects no reply must not wait for one.
+        if self.telling:
+            self.told = self.told | {thread.recipient.recipient_reference}
+            return
+        super()._schedule_silence(role, thread)
+
+    def _unanswered(self):
+        return [item for item in super()._unanswered() if item[1] not in self.told]
 
     def chain(self) -> list[dict]:
         return [
@@ -108,8 +120,7 @@ class ChainTools(CaseTools):
             f"WASEL report for order {self.case.company_order_number}",
             f"Case: {self.case.case_id}",
             "",
-            "The problem:" if report.problem_clear else
-            "Could not determine the cause:",
+            "Where it stands:" if report.problem_clear else "Could not determine the cause:",
             report.problem,
         ]
         if report.record_error:
@@ -231,6 +242,8 @@ class ChainAgent(ToolLoopAgent):
             )
         if step.next == "ask":
             return await self._ask(case, tools, step)
+        if step.next == "tell":
+            return await self._tell(case, tools, step)
         if step.next == "report":
             return await self._report(tools, step)
         if step.next == "close":
@@ -256,27 +269,35 @@ class ChainAgent(ToolLoopAgent):
         except (ToolRefused, MemoryConflict) as refusal:
             return None, [str(refusal)]
 
-    async def _ask(self, case, tools, step) -> tuple[dict | None, list[str]]:
+    def _message(self, case, step) -> AgentAction:
         ask = step.ask
-        if ask is None:
-            return None, ["next is ask, but ask is empty."]
         number = case.company_order_number
-        text = ask.text if number in ask.text else f"Order {number}: {ask.text}"
-        result, refused = await self._run_action(
-            tools,
-            AgentAction(
-                thought="chain",
-                tool="message_person",
-                role=ask.role,
-                holder_step=ask.holder_step,
-                text=text,
-                arabic_text=ask.arabic_text,
-                what_answer_changes=step.why[:400],
-                established=(),
-                cause_tests=(),
-                does_not_fit=(),
-            ),
+        return AgentAction(
+            thought="chain",
+            tool="message_person",
+            role=ask.role,
+            holder_step=ask.holder_step,
+            text=ask.text if number in ask.text else f"Order {number}: {ask.text}",
+            arabic_text=ask.arabic_text,
+            what_answer_changes=step.why[:400],
+            established=(),
+            cause_tests=(),
+            does_not_fit=(),
         )
+
+    async def _tell(self, case, tools, step) -> tuple[dict | None, list[str]]:
+        if step.ask is None:
+            return None, ["next is tell, but ask is empty."]
+        tools.telling = True
+        try:
+            return await self._run_action(tools, self._message(case, step))
+        finally:
+            tools.telling = False
+
+    async def _ask(self, case, tools, step) -> tuple[dict | None, list[str]]:
+        if step.ask is None:
+            return None, ["next is ask, but ask is empty."]
+        result, refused = await self._run_action(tools, self._message(case, step))
         if refused:
             return None, refused
         _, refused = await self._run_action(

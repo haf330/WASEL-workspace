@@ -188,6 +188,20 @@ def test_the_report_reaches_the_manager_with_the_chain(folder, models, tmp_path)
     assert "not verified" not in text and "not a verified fact" not in text
 
 
+def test_telling_the_merchant_expects_no_reply_and_the_report_can_follow(
+    folder, models, tmp_path
+):
+    play = started(folder, models, tmp_path, ask("parcel_holder", "What happened on the call?"))
+    tell = step("tell", ask={"role": "merchant", "text": "The holder reached the customer."})
+    models.model.replies.extend([tell, report()])
+    asyncio.run(play.reply("holder", "They answered."))
+    text = play.all_messages()
+    assert "The holder reached the customer." in text and "[To Branch Manager" in text
+    assert "No answer from the merchant" not in text and "Where it stands:" in text
+    waiting = next(line for line in play.status().splitlines() if "waiting on" in line)
+    assert "Merchant" not in waiting and "Branch Manager" in waiting
+
+
 def test_an_unclear_problem_says_so(folder, models, tmp_path):
     play = started(folder, models, tmp_path, ask("merchant", "When can the customer be reached?"))
     models.model.replies.append(report(problem_clear=False, problem="The accounts conflict."))
@@ -222,6 +236,8 @@ def test_the_prompt_trusts_people_unless_something_conflicts():
 
 def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "Start from who gave the reason" in chain.CHAIN_INSTRUCTIONS
+    assert "does not establish" in chain.CHAIN_INSTRUCTIONS
+    assert "If the issue was solved, say so first" in chain.CHAIN_INSTRUCTIONS
     assert "call the customer again" in chain.CHAIN_INSTRUCTIONS
     assert "Do not tell anyone to deliver, cancel or return" in chain.CHAIN_INSTRUCTIONS
 
