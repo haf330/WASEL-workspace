@@ -2,10 +2,10 @@
  "id": "R061",
  "probe": "play",
  "label": "play-chain-visit-time-disputed",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-05T21:58:18+00:00",
  "change": "Owner on R060: identity checked only on a reason and once, no rewording, give people what bears on a request, other account only if needed. A new case, first play on this scenario.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Stopped after the second message at the owner's request. Accounts that cannot both be true got no place check, and the merchant's account was put to the driver with a vague 'what do you recall'. One run.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,38 @@
  "scenarios": [
   "visit-time-disputed"
  ],
- "output": "scratch/coordination-play/20261105T235818-visit-time-disputed"
+ "output": "scratch/coordination-play/20261105T235818-visit-time-disputed",
+ "transcript": [
+  {
+   "at": "2026-11-06T09:58:23.560807+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-3c8c5d9e117d4f11873faa7ddba1f23c-000001: What happened when you attempted this delivery, and why did you record “Customer not at address”?\n\nماذا حدث عندما حاولت تسليم هذا الطلب، ولماذا سجلت «الزبون غير موجود في العنوان»؟"
+  },
+  {
+   "at": "2026-11-06T09:58:24.097058+00:00",
+   "who": "Parcel holder said",
+   "text": "i went to the address, rang the bell around noon and nobody opened for me"
+  },
+  {
+   "at": "2026-11-06T09:58:29.147435+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-3c8c5d9e117d4f11873faa7ddba1f23c-000001: The merchant says the customer was home all day and reports that nobody came. What do you recall about the visit?"
+  }
+ ],
+ "finished_at": "2026-11-05T22:01:21+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "could_not_determine",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.000888550"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }
