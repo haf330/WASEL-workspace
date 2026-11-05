@@ -250,6 +250,7 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "Hear each person's own account first" in chain.CHAIN_INSTRUCTIONS
     assert "two accounts cannot both be true, first check" in chain.CHAIN_INSTRUCTIONS
     assert "do not arrange another time with them" in chain.CHAIN_INSTRUCTIONS
+    assert "If no answer to the question could change that suggestion" in chain.CHAIN_INSTRUCTIONS
     assert "never by an internal reference" in chain.CHAIN_INSTRUCTIONS
     assert "one specific point that could separate the two accounts" in chain.CHAIN_INSTRUCTIONS
     assert "Do not question how someone knew" in chain.CHAIN_INSTRUCTIONS
