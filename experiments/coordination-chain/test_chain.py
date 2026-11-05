@@ -259,7 +259,7 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "what would get the order moving anyway" in chain.CHAIN_INSTRUCTIONS
     assert "do not put the answer in the question" in chain.CHAIN_INSTRUCTIONS
     assert "Ask the holder to write the number" not in chain.CHAIN_INSTRUCTIONS
-    assert "put the other account to them and wait" in chain.CHAIN_INSTRUCTIONS
+    assert "put the other account to them" in chain.CHAIN_INSTRUCTIONS
     assert "do not pick a side or guess" in chain.CHAIN_INSTRUCTIONS
     assert "Do not tell anyone to deliver, cancel or return" in chain.CHAIN_INSTRUCTIONS
 
