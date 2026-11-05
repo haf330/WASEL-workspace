@@ -248,7 +248,10 @@ def test_the_prompt_starts_from_who_gave_the_reason_and_allows_small_tries():
     assert "If the issue was solved, say so first" in chain.CHAIN_INSTRUCTIONS
     assert "something small could fill a gap" in chain.CHAIN_INSTRUCTIONS
     assert "Hear each person's own account first" in chain.CHAIN_INSTRUCTIONS
-    assert "same order, person and place" in chain.CHAIN_INSTRUCTIONS
+    assert "same order, person or place" in chain.CHAIN_INSTRUCTIONS
+    assert "Do not question how someone knew" in chain.CHAIN_INSTRUCTIONS
+    assert "do not ask the same thing again in other words" in chain.CHAIN_INSTRUCTIONS
+    assert "if their own account does not already answer it" in chain.CHAIN_INSTRUCTIONS
     assert "While someone you can reach can move the order forward" in chain.CHAIN_INSTRUCTIONS
     assert "something the company record already holds" in chain.CHAIN_INSTRUCTIONS
     assert "made a mistake or changed their story" in chain.CHAIN_INSTRUCTIONS
