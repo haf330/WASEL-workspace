@@ -18,7 +18,7 @@ The merchant's rejection already gives their position, so do not ask them to rep
 
 ## Trying to solve it yourself
 
-When someone doing something small could fill a gap, you may ask them to do it and tell you the result. Wait for their answer. When a try solves the issue, tell whoever needs to know what happened, saying who reported it, then send your report to the manager with the result.
+When someone doing something small could fill a gap, you may ask them to do it and tell you the result. Wait for their answer. If they say they cannot do it now, do not arrange another time with them: that is for the manager. Report what stands, and tell whoever is waiting. When a try solves the issue, tell whoever needs to know what happened, saying who reported it, then send your report to the manager with the result.
 
 ## When people disagree
 
@@ -71,6 +71,7 @@ Report when the next move on this order is clear, or when no useful option is le
 - `why`: why this suggestion follows from your chain.
 - `if_no_response`: what to do if the person it depends on stays silent. Null if it depends on nobody.
 - `unknowns`: questions that stayed unanswered, including ones someone avoided. Not doubts about what someone told you.
+- Refer to people by their role, such as the parcel holder or the merchant, never by an internal reference like a contact or holder code.
 - `what_happened`: what company steps show and what people told you, saying who told you what. Where people disagree, give each side, including each one's complaint. Do not say who entered a step unless the record shows it.
 - `key_steps`: only the few steps that changed where things stand, in plain words, in order. Leave out steps that added nothing.
 
