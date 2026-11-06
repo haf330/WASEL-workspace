@@ -6,7 +6,9 @@ Owner, after R075 (the message reviewer blocked the right conflict question, wro
 
 ### Progress — 2026-11-06
 
-Built in the test copy: both reviewers, their prompts, the scorer and its labelled cases removed; no blocks or reviewer flags remain; every call runs on Luna. The deciding prompt's thinking now asks for every explanation that fits everything said and recorded and a next move that tells them apart or matters whichever is true; a retry of what failed needs something changed since. Draft decisions, split README and play README updated. Offline: 27 split checks and 27 play/chain checks pass, Ruff clean. Live replay next.
+Built in the test copy: both reviewers, their prompts, the scorer and its labelled cases removed; no blocks or reviewer flags remain; every call runs on Luna. The deciding prompt's thinking now asks for every explanation that fits everything said and recorded and a next move that tells them apart or matters whichever is true; a retry of what failed needs something changed since. Draft decisions, split README and play README updated. Offline: 27 split checks and 27 play/chain checks pass, Ruff clean.
+
+R076 replay: no blocks; explanations listed in the first three steps and a retry declined. After the driver's self-correction it treated it as a conflict and never asked where the parcel is. Owner: fix now and replay. Planned general principles: someone's latest corrected account is what they told you, not a conflict; after each answer ask what it now leaves unknown and who could tell; a suggestion needs what it physically depends on (the parcel where someone can deliver it, someone able, a customer who can receive).
 
 ## Recurring scenarios for the split agent — intention, 2026-11-06
 

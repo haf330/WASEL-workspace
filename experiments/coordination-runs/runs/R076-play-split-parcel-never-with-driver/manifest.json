@@ -2,10 +2,10 @@
  "id": "R076",
  "probe": "play",
  "label": "play-split-parcel-never-with-driver",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-06T21:37:38+00:00",
  "change": "Replay of R075. Reviewers removed (owner); the deciding step's thinking lists explanations that fit everything said and recorded and picks a move that separates them; a retry needs something changed since.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Explanation-listing worked until a self-correction; the agent then treated the correction as a conflict and missed the parcel's location. Led to two principles: build on someone's latest corrected account, and ask what each new fact leaves unknown, with suggestions needing what they physically depend on.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,58 @@
  "scenarios": [
   "parcel-never-with-driver"
  ],
- "output": "scratch/coordination-play/20261106T233738-parcel-never-with-driver"
+ "output": "scratch/coordination-play/20261106T233738-parcel-never-with-driver",
+ "transcript": [
+  {
+   "at": "2026-11-07T15:38:01.576231+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-2ead4cfced794fda92a77d99822f399f-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-2ead4cfced794fda92a77d99822f399f-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nSIM-2ead4cfced794fda92a77d99822f399f-000001 — What happened when you tried to deliver or contact the customer, and what led you to record “No Answer”?\n\nSIM-2ead4cfced794fda92a77d99822f399f-000001 — ماذا حدث عندما حاولت توصيل الطرد أو التواصل مع العميل، وما الذي دفعك إلى تسجيل «لا يوجد رد»؟"
+  },
+  {
+   "at": "2026-11-07T15:38:01.591124+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-2ead4cfced794fda92a77d99822f399f-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-2ead4cfced794fda92a77d99822f399f-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+  },
+  {
+   "at": "2026-11-07T15:38:01.691961+00:00",
+   "who": "Merchant said",
+   "text": "order details are confirmed"
+  },
+  {
+   "at": "2026-11-07T15:38:16.178464+00:00",
+   "who": "Parcel holder said",
+   "text": "order details are correct. i called the customer to deliver the order but they did not answer so i couldn't reach them"
+  },
+  {
+   "at": "2026-11-07T15:38:36.302603+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-2ead4cfced794fda92a77d99822f399f-000001 — The merchant says the customer had been waiting and nobody called them. What happened with your call to the customer before you recorded “No Answer”?"
+  },
+  {
+   "at": "2026-11-07T15:38:36.811659+00:00",
+   "who": "Parcel holder said",
+   "text": "i actually couldn't call the customer, i didn't have the parcel with me"
+  },
+  {
+   "at": "2026-11-07T15:39:10.027791+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nThanks for confirming the details. For order SIM-2ead4cfced794fda92a77d99822f399f-000001, does the customer still want it, when can they be reached or receive it, and did they tell you that nobody called?"
+  }
+ ],
+ "finished_at": "2026-11-06T21:54:38+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.005374185"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }
