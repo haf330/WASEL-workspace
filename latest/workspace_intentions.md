@@ -4,6 +4,10 @@
 
 Owner idea: the agent works in an open space and only knows the options it happens to think of, so give it a general picture of the outcomes rejected-cancellation cases usually reach. Agreed: describe possible outcomes (what ends the case and what each needs to be true or known), not investigation paths; a draft until T009 confirms which outcomes exist. First settle with the owner the list, where it lives, how it avoids narrowing the agent, and whether reviewers see it; then build it in `experiments/coordination-chain/split/` only, update `draft_split_prompts.md` and the README, run the offline checks, run `first_messages.py --live` once, and play one scenario with the owner. Agent on Luna, reviewers on Haiku; no Opus. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `0c03205`.
 
+### Progress — 2026-11-06
+
+Draft outcome list and recommendations put to the owner; web research on real delivery outcomes saved in `experiments/coordination-chain/recurring_outcomes_research.md` (other couriers' practice, not Talabetak rules). Owner then put the idea on hold: test without recurring outcomes for now. Nothing was ever added to the split prompts or code, so there was nothing to remove.
+
 ## Build the split chain design in the test copy — intention, 2026-11-05
 
 Owner: build what `experiments/coordination-chain/draft_split_prompts.md` records, in the test copy only: deciding, message-writing and report-writing prompts; Haiku message and report reviewers that only block, with two blocks flagging; the code-sent confirmation; held questions; answering people; model-written reminders; the after-decision stage with its gate; case-file times and holder meaning; send-check changes; and a play option for two cases on one merchant. Offline checks with scripted models, then the owner plays. Ask the owner instead of assuming. Decisions API later. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `7e48150`.
