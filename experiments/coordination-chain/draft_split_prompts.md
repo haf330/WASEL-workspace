@@ -13,6 +13,11 @@ kept only as history. Also from R075: the deciding step's thinking now reasons a
 every explanation that fits everything said and recorded, and its next move tells the likely ones apart or matters whichever is true. A
 retry of what already failed is asked for only if something has changed since.
 
+**Revision, owner, 2026-11-06 (after R076).** Fix now and replay. Someone's latest corrected account is what they told you, not a conflict
+with themselves; each new answer can open a new question, so the deciding step asks what it now leaves unknown and who could tell; a
+suggestion must have what it physically depends on: the parcel where someone can deliver it, someone able to act, and a customer who can
+receive.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

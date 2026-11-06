@@ -388,3 +388,10 @@ def test_the_deciding_step_reasons_about_explanations_and_retries_only_on_a_chan
     assert "list every explanation that fits everything said and recorded" in prompt
     assert "tell the likely explanations apart" in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt
+
+
+def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leaves_unknown():
+    prompt = split.PROMPT["decide"]
+    assert "their latest account is what they told you" in prompt
+    assert "ask what it now leaves unknown, and who could tell" in prompt
+    assert "the parcel where someone can deliver it, someone able to act, and a customer who can receive" in prompt
