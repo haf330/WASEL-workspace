@@ -383,11 +383,31 @@ def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
     assert all("luna" in model.endpoint.model for model in models.values())
 
 
-def test_the_deciding_step_reasons_about_explanations_and_retries_only_on_a_change():
+def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change():
     prompt = split.PROMPT["decide"]
-    assert "list every explanation that fits everything said and recorded" in prompt
-    assert "tell the likely explanations apart" in prompt
+    assert "several different stories of what really happened, each covering the whole situation" in prompt
+    assert "whether the record itself could be wrong" in prompt
+    assert "tests the most plausible story against its strongest rival" in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt
+    assert "Once someone has answered a point" in prompt
+    fields = list(split.DecideStep.model_json_schema()["properties"])
+    assert fields[:3] == ["thinking", "scenarios", "most_plausible"]
+
+
+SCENARIO_A = {"story": "The parcel never left.", "fits": "No call.", "does_not_fit": "The record.",
+              "would_show": "Asking where the parcel is.", "plausibility": "high"}
+
+
+def test_the_next_step_sees_the_last_scenarios(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", step("wait", scenarios=[SCENARIO_A], most_plausible="The parcel never left."))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", ask("merchant", "When can the customer be reached?"))
+    models.queue("write_message", text("When can the customer be reached?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    last = models.m["decide"].seen[-1]["your_last_scenarios"]
+    assert last["scenarios"][0]["story"] == "The parcel never left."
+    assert last["most_plausible"] == "The parcel never left."
 
 
 def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leaves_unknown():

@@ -12,7 +12,7 @@ R076 replay: no blocks; explanations listed in the first three steps and a retry
  Built in `prompts/decide.md`; 28 split and 12 play checks pass offline.
 
 
-R077 replay: the driver's state held their call as known and also as unknown; the agent put the merchant's account twice and its explanations stayed on the disputed call. Owner: fix and replay; an answered point is not asked again, and the deciding step thinks of different scenarios of the whole situation, reflects on them and chooses the most plausible, mimicking Tree of Thoughts. Planned: structured `scenarios` and `most_plausible` fields after `thinking`, carried to the next step.
+R077 replay: the driver's state held their call as known and also as unknown; the agent put the merchant's account twice and its explanations stayed on the disputed call. Owner: fix and replay; an answered point is not asked again, and the deciding step thinks of different scenarios of the whole situation, reflects on them and chooses the most plausible, mimicking Tree of Thoughts. Planned: structured `scenarios` and `most_plausible` fields after `thinking`, carried to the next step. Built: `Scenario` records and `most_plausible` in the deciding output, `your_last_scenarios` in its case file, the answered-point rule and the scenario guidance in `prompts/decide.md`; 29 split and 12 play checks pass offline, Ruff clean.
 
 ## Recurring scenarios for the split agent — intention, 2026-11-06
 

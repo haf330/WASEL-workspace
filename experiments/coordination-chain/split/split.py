@@ -88,9 +88,21 @@ class PersonState(Record):
     dont_know: tuple[Unknown, ...] = ()
 
 
+class Scenario(Record):
+    """One possible story of the whole situation (owner, 2026-11-06: Tree of Thoughts style)."""
+
+    story: str = Field(max_length=400)
+    fits: str = Field(max_length=400)
+    does_not_fit: str = Field(max_length=400)
+    would_show: str = Field(max_length=300)
+    plausibility: Literal["high", "medium", "low"]
+
+
 class DecideStep(Record):
     # First and unlimited, so the model reasons before it commits (M56).
     thinking: str
+    scenarios: tuple[Scenario, ...] = ()
+    most_plausible: str | None = Field(default=None, max_length=600)
     states: tuple[PersonState, ...] = ()
     learned: str
     means: str
@@ -426,6 +438,7 @@ class SplitAgent(ToolLoopAgent):
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
         view["people_states"] = self._states(tools)
+        view["your_last_scenarios"] = self._scenarios(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
         if task:
@@ -441,6 +454,14 @@ class SplitAgent(ToolLoopAgent):
             if states:
                 return states
         return []
+
+    def _scenarios(self, tools) -> dict:
+        """The scenarios and choice from the latest step that weighed them, to revise rather than restart."""
+        for event in reversed(self._events(tools, "chain_step")):
+            step = event.data["step"]
+            if step.get("scenarios"):
+                return {"scenarios": step["scenarios"], "most_plausible": step.get("most_plausible")}
+        return {}
 
     def _report_case(self, tools) -> dict:
         """The full case file for the report writer, opening messages included."""

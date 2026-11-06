@@ -18,6 +18,13 @@ with themselves; each new answer can open a new question, so the deciding step a
 suggestion must have what it physically depends on: the parcel where someone can deliver it, someone able to act, and a customer who can
 receive.
 
+**Revision, owner, 2026-11-06 (after R077).** An answered point, including after another account is put to that person, is answered: it
+leaves their unknowns and is not asked again in other words; if accounts still differ, the conflict stands. The deciding step weighs
+scenarios, in the manner of Tree of Thoughts within one call: after `thinking` it writes several truly different stories of the whole
+situation (including that the record may be wrong), each with what it fits, what it does not fit, what would show it true, and a
+plausibility; it drops stories something known rules out, names the most plausible and why, and its next move tests that story against
+its strongest rival or works whichever is true. The last step's scenarios come back as `your_last_scenarios`, to revise rather than restart.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
