@@ -330,6 +330,8 @@ class SplitAgent(ToolLoopAgent):
                 return None, ["ask is for question or request; tell is for answer, result or manager_update."]
             if message.kind == "manager_update" and message.role != CoordinationRole.BRANCH_MANAGER:
                 return None, ["A manager_update goes to the branch_manager."]
+            if message.kind == "answer" and not self._has_written(tools, message):
+                return None, [f"{message.role.value} has not written anything to answer. Tell them nothing."]
             if expects and stage == "investigating":
                 waiting = self._open_question_elsewhere(tools, message)
                 if waiting:
@@ -364,6 +366,16 @@ class SplitAgent(ToolLoopAgent):
             )
         await self._send_confirmations(case, tools)
         return await self._run(tools, AgentAction(thought="split", tool="wait", reason=step.why[:500]))
+
+    def _has_written(self, tools, message) -> bool:
+        """An answer needs something they wrote; the merchant's rejection counts."""
+        if message.role == CoordinationRole.MERCHANT:
+            return True
+        contact = tools._contact(message.role, message.holder_step)
+        thread = tools.store.find_thread(contact) if contact else None
+        return thread is not None and any(
+            isinstance(m, InboundMessage) for m in tools.store.thread_messages(thread.thread_id)
+        )
 
     def _open_question_elsewhere(self, tools, message) -> str | None:
         """Someone else who has the agent's own question, not just a confirmation, unanswered."""

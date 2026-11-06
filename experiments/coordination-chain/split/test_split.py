@@ -367,6 +367,17 @@ def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof(
     assert "9. It asks someone to prove or back up what they said." in split.PROMPT["review_message"]
 
 
+def test_an_answer_needs_something_they_wrote(folder, models, tmp_path):
+    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory,
+                            tmp_path / "records", agent="split")
+    models.queue("decide", tell("parcel_holder", "The reason is only a label."), ask("parcel_holder"))
+    models.queue("write_message", text("What happened on the call?", "ماذا حدث؟"))
+    asyncio.run(play.open_case())
+    assert models.m["decide"].seen[-1]["not_done"] == [
+        "parcel_holder has not written anything to answer. Tell them nothing."
+    ]
+
+
 def test_each_unknown_names_who_could_tell():
     assert "who_could_tell" in split.PROMPT["decide"]
     assert split.Unknown.model_json_schema()["properties"]["who_could_tell"]

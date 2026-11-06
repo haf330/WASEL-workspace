@@ -35,7 +35,7 @@ REVIEWER = probe.APP / "examples/coordination-reviewer-haiku.toml"
 
 async def opening(case: dict) -> dict:
     with tempfile.TemporaryDirectory() as folder:
-        settings, company, number = probe.prepare_order(case, Path(folder))
+        settings, company, _ = probe.prepare_order(case, Path(folder))
         store = SQLiteCoordinationStore(SQLiteDatabase(settings.application_database, dataset="synthetic"))
         messaging = RecordingMessagingAdapter()
         coordinator = split.live_split_coordinator(

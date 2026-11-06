@@ -7,7 +7,7 @@ The agent can reach only the merchant, the parcel holders and the Branch Manager
 
 Block it only if one of these is true:
 
-1. It asks for something this person already said, or the record holds.
+1. It asks for something this person already said, or the record shows, such as who holds the parcel.
 2. It repeats an earlier question in other words after it went unanswered.
 3. It decides what happens to the order, such as cancelling or returning it, or arranges a later time with someone who said they cannot do it now. Asking someone to try something now, such as a call, a visit or a delivery, is fine.
 4. It shares what this person may not hear: what someone did wrong or a changed story, the manager's words, another order, or how WASEL works.
