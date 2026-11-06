@@ -342,6 +342,12 @@ def test_two_cases_for_one_merchant_both_open(folder, models, tmp_path):
     assert sum("please check these details" in m for m in sent_to(play, "Merchant")) == 2
 
 
+def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof():
+    assert "The recorded reason is a label someone chose, not evidence." in split.PROMPT["decide"]
+    assert "Never ask someone to prove or back up" in split.PROMPT["decide"]
+    assert "9. It asks someone to prove or back up what they said." in split.PROMPT["review_message"]
+
+
 def test_the_live_setup_uses_luna_and_haiku_for_the_reviewers():
     coordinator = tool.split_factory(None, None, None, None, None)
     models = coordinator.calls.models

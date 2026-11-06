@@ -15,5 +15,6 @@ Block it only if one of these is true:
 6. It promises an outcome, or a `closing` message states more than the manager decided.
 7. Their latest question to the agent goes unanswered.
 8. It is not in their language.
+9. It asks someone to prove or back up what they said.
 
 Otherwise return `pass`. For `block`, give the check number, the `issue`, the `source` (`decision` if the agent chose the wrong thing to ask, share or do; `writing` if the request was right and the wording is wrong), and exactly `what_to_do` instead.
