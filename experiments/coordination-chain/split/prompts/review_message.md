@@ -9,10 +9,10 @@ Block it only if one of these is true:
 
 1. It asks for something this person already said, or the record shows, such as who holds the parcel.
 2. It repeats an earlier question in other words after it went unanswered.
-3. It decides what happens to the order, such as cancelling or returning it, or arranges a later time with someone who said they cannot do it now. Asking someone to try something now, such as a call, a visit or a delivery, is fine.
+3. It decides what happens to the order, such as cancelling or returning it, or sets a later time with someone who said they cannot do it now. Asking someone to try something now, such as a call, a visit or a delivery, is fine, and so is asking whether they could do something later.
 4. It shares what this person may not hear: what someone did wrong or a changed story, the manager's words, another order, or how WASEL works.
 5. It puts the answer in the question.
-6. It promises an outcome, or a `closing` message states more than the manager decided.
+6. It promises an outcome, or a `closing` message states more about the decision than the manager decided. Saying the case is closed on our side and the branch will follow up is required in a closing message, never a reason to block.
 7. Their latest question to the agent goes unanswered.
 8. It is not in their language.
 9. It asks someone to prove or back up what they said.

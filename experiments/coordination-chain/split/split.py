@@ -277,7 +277,8 @@ class SplitAgent(ToolLoopAgent):
         tools.people_states = None
         tools.checked_conclusion = True
         tools.model_context = context
-        tools.blocks = 0
+        # Owner: two blocks on one message flag the case, so blocks count per message.
+        tools.blocks = {}
         tools.confirm_values = None
         tools.save_replies_as_claims()
         try:
@@ -368,6 +369,17 @@ class SplitAgent(ToolLoopAgent):
             )
         await self._send_confirmations(case, tools)
         return await self._run(tools, AgentAction(thought="split", tool="wait", reason=step.why[:500]))
+
+    def _unconfirmed(self, tools, thread) -> bool:
+        """They were sent the details to confirm and have not confirmed or corrected them."""
+        if thread is None:
+            return False
+        key = str(thread.thread_id)
+        if key not in {e.data["thread_id"] for e in self._events(tools, "confirmation_sent")}:
+            return False
+        reads = [e.data["read"]["status"] for e in self._events(tools, "confirmation_read")
+                 if e.data["thread_id"] == key]
+        return not any(status in ("confirmed", "corrected") for status in reads)
 
     def _has_written(self, tools, message) -> bool:
         """An answer needs something they wrote; the merchant's rejection counts."""
@@ -511,6 +523,7 @@ class SplitAgent(ToolLoopAgent):
             "why": why,
             "share": message.share,
             "must_act_on_decision": asks_to_act,
+            "also_ask_to_confirm": self._unconfirmed(tools, thread),
             "language_known": known,
             "conversation_with_them": conversation,
         }
@@ -520,9 +533,10 @@ class SplitAgent(ToolLoopAgent):
             verdict = await self._review_message(tools, brief, written)
             if verdict is None or verdict.verdict == "pass":
                 break
-            tools.blocks += 1
+            key = (message.role.value, message.holder_step, kind)
+            tools.blocks[key] = tools.blocks.get(key, 0) + 1
             self._trace(case, "blocked", target="message", verdict=verdict.model_dump(mode="json"))
-            if tools.blocks >= MAX_BLOCKS:
+            if tools.blocks[key] >= MAX_BLOCKS:
                 tools.store.flag_case(case.merchant_id, case.case_id, reason="reviewer_blocked", at=tools.clock())
                 tools.finished = "flagged"
                 raise Blocked()
@@ -731,10 +745,10 @@ class SplitAgent(ToolLoopAgent):
                 break
             if verdict.verdict == "pass":
                 break
-            tools.blocks += 1
+            tools.blocks["report"] = tools.blocks.get("report", 0) + 1
             self._trace(case, "blocked", target="report", verdict=verdict.model_dump(mode="json"))
             fix = f"Reviewer blocked check {verdict.check}: {verdict.issue} Do instead: {verdict.what_to_do}"
-            if tools.blocks >= MAX_BLOCKS:
+            if tools.blocks["report"] >= MAX_BLOCKS:
                 # Owner: a report blocked twice still goes, labelled, and the case is flagged.
                 tools.review_concern = fix
                 tools.store.flag_case(case.merchant_id, case.case_id, reason="report_blocked", at=tools.clock())

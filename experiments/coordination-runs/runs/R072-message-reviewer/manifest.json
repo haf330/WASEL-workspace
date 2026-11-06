@@ -1,0 +1,88 @@
+{
+ "id": "R072",
+ "probe": "reviewer-score",
+ "label": "message-reviewer",
+ "status": "finished",
+ "started_at": "2026-11-06T13:00:42+00:00",
+ "change": "Owner: keep the reviewers and understand where they help. First score of the message reviewer on 10 bad and 10 good messages from our runs, after the check 3 and check 6 fixes.",
+ "explanation": "First score of the message reviewer on 20 labelled messages from our runs: 8 of 10 bad blocked and 8 of 10 good passed, 0.9 cents. But two results came from a flaw in the test set, not the reviewer: openings to a holder whose language was unknown had no Arabic text, so the reviewer blocked G3 and blocked B6 for language. Rerun as R073 with that fixed.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "a2fc5fb",
+  "changed_files": [
+   "experiments/coordination-chain/split/prompts/decide.md",
+   "experiments/coordination-chain/split/prompts/review_message.md",
+   "experiments/coordination-chain/split/prompts/write_message.md",
+   "experiments/coordination-chain/split/split.py",
+   "experiments/coordination-chain/split/test_split.py",
+   "experiments/coordination-runs/log.md",
+   "experiments/coordination-runs/runs/R071-play-split-no-answer-bad-hour/manifest.json"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v11",
+   "fingerprint": "e150dc2a8870"
+  },
+  "test-reviewer-score": {
+   "name": "test-reviewer-score-v1",
+   "fingerprint": "eba3e38f7ffc"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "anthropic/claude-haiku-5.5",
+    "provider": "google-vertex/global",
+    "response_provider": "Google",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 300,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "anthropic/claude-haiku-5.5"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-reviewer-score/20261106T130042Z",
+ "finished_at": "2026-11-06T13:00:51+00:00",
+ "summary": {
+  "case_runs": 20,
+  "bad_caught": 8,
+  "bad_total": 10,
+  "good_passed": 8,
+  "good_total": 10,
+  "caught_for_the_right_check": 7,
+  "reported_cost_usd": "0.0094667",
+  "output": "scratch/coordination-reviewer-score/20261106T130042Z"
+ },
+ "providers_seen": []
+}

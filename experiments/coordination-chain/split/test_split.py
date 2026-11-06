@@ -384,6 +384,29 @@ def test_thinking_comes_first_and_has_no_limit():
     assert "maxLength" not in schema["properties"]["thinking"]
 
 
+def test_blocks_count_per_message_not_per_wake(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    block = {"verdict": "block", "check": 6, "issue": "Too much.", "source": "writing", "what_to_do": "Trim."}
+    models.queue("read_decision", {"kind": "decline", "quote": "Decline, I will handle it",
+                                   "what_happens": "The branch handles it.", "who_must_act": []})
+    models.queue("write_message", text("Closed A."), text("Closed B."), text("Closed C.", "مغلق."), text("Closed D.", "مغلق."))
+    models.queue("review_message", block, PASS, block, PASS)
+    asyncio.run(play.reply("manager", "Decline, I will handle it"))
+    assert "flagged" not in play.status() and "closed" in play.status().splitlines()[1]
+    assert sent_to(play, "Merchant")[-1].endswith("Closed B.")
+
+
+def test_someone_who_has_not_confirmed_is_asked_again(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("read_confirmation", {"status": "not_addressed", "corrections": []})
+    confirmed(play, models)
+    models.queue("read_confirmation", {"status": "not_addressed", "corrections": []})
+    models.queue("decide", ask("parcel_holder", "When did you call?"))
+    models.queue("write_message", text("When did you call? Please also confirm the details we sent.", "متى اتصلت؟"))
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    assert models.m["write_message"].seen[-1]["also_ask_to_confirm"] is True
+
+
 def test_each_unknown_names_who_could_tell():
     assert "who_could_tell" in split.PROMPT["decide"]
     assert split.Unknown.model_json_schema()["properties"]["who_could_tell"]
