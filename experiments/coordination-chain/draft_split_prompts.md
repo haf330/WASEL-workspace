@@ -19,6 +19,17 @@ unclear cases. The report ends "Reply with what should happen." instead of appro
 decision as before. If the manager declines or takes it over, the agent sends the closing messages and the case closes: the manager
 handles it from there.
 
+After the decision, owner 2026-11-05 (replaces the old step loop): a small Luna call reads the manager's reply and records the decision
+with their exact words, asking the manager one short question if it is unclear. Closing messages (prompt 2, checked by prompt 4) tell each
+person what concerns them. Gate: if the decision needs someone to act, their closing message also asks whether they will do it, and the
+case stays open only for that answer, overriding "closed after the closing message"; silence follows today's follow-through rules
+(M32, M33). Then the case closes.
+
+Other decisions, owner 2026-11-05: test reply routing (a Luna call through OpenRouter, the agent's settings; not the OpenAI Decisions API)
+by letting the play tool open two cases for one merchant. Reminders are written by prompt 2 as a new `reminder` kind, in the person's
+language, answering anything they asked. Send checks: M47 stays for the agent's own messages, and the confirmation may show the order's
+details; the confirmation plus the first question count as one message. New look-up tools and more case-file facts are left for later.
+
 Code routes: every step uses prompt 1. A message is written with prompt 2 and checked by prompt 4. A report is written with prompt 3 and
 checked by prompt 5.
 
