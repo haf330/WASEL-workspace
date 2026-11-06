@@ -329,10 +329,11 @@ class SplitAgent(ToolLoopAgent):
                 waiting = self._open_question_elsewhere(tools, message)
                 if waiting:
                     # Owner: one by one as evidence arrives. Silence past the deadline frees it.
-                    return None, [
+                    refusal = (
                         f"Your question to {waiting} is still unanswered, and their answer may change "
                         "what to ask next. Wait for it."
-                    ]
+                    )
+                    return None, [refusal]
             problems = await self._deliver(case, tools, message, step.why)
             if problems:
                 return None, problems
