@@ -40,7 +40,7 @@ coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stay
 
 ## Split design test copy — built, 2026-11-05
 
-The chain loop is now split into deciding, message-writing and report-writing calls with Haiku reviewers, a code-sent confirmation, held questions and an after-decision stage, in `experiments/coordination-chain/split/` (`play.py start --agent split`). Offline checks only so far. Decisions: `experiments/coordination-chain/draft_split_prompts.md`; they would revise M10, M47, M55 and M59–M63 if adopted. Application unchanged.
+The chain loop is now split into deciding, message-writing and report-writing calls with Haiku reviewers, a code-sent confirmation, held questions and an after-decision stage, in `experiments/coordination-chain/split/` (`play.py start --agent split`). Offline checks only so far. Decisions: `experiments/coordination-chain/draft_split_prompts.md`; they would revise M10, M47, M55 and M59–M63 if adopted. Application unchanged. Next, 2026-11-06: recurring scenarios (general outcomes the agent can reach), to be discussed with the owner before building; the prompt for that session is `experiments/coordination-chain/recurring_scenarios_handoff.md`.
 
 ## Chain loop test copy — 2026-11-04
 
