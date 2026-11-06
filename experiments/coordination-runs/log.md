@@ -12,7 +12,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['parcel-never-with-driver'] × 1
 - **Changed:** First split play of this scenario. Since R074: routine work is not acting on a decision, nobody asked to act is told the case is closed, and code asks for unconfirmed details. Recurring outcomes held by the owner, not added.
 - **Scores:** case_runs 1, conclusion_as_expected 0, went_back 0, agent_cost_usd 0.015795875
-- **Result:** Stopped after the first replies, flagged. The agent saw the conflict (driver says they called, merchant says nobody called) and planned the right question, but the message reviewer blocked it (check 1), then twice blocked putting the merchant's account to the driver (check 4, read as 'what someone did wrong'). Its what_to_do wrote a new message asking the driver to call the customer again, and the agent copied that plan word for word. Code refused showing the record's phone to the driver. Owner: the reviewers made the mess; remove them. The agent's thinking also follows rules rather than weighing explanations; guide it to list what could explain everyone's accounts and ask what separates them.
+- **Result:** The reviewer, not the agent, caused the failure: it blocked the right conflict question, wrote a retry-call plan the agent copied, and flagged the case. The agent's thinking named rules instead of weighing explanations. Led to removing the reviewers and guiding the thinking.
 
 ## R074 — play-split-no-answer-bad-hour — 2026-11-06 — finished
 
