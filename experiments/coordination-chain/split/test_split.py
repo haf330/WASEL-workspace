@@ -407,6 +407,13 @@ def test_someone_who_has_not_confirmed_is_asked_again(folder, models, tmp_path):
     assert models.m["write_message"].seen[-1]["also_ask_to_confirm"] is True
 
 
+def test_someone_asked_to_act_is_not_told_the_case_is_closed():
+    assert split._without_closed("The branch decided you deliver at 7pm. The case is closed on our side.") == (
+        "The branch decided you deliver at 7pm."
+    )
+    assert "Routine work that follows anyway" in split.PROMPT["read_decision"]
+
+
 def test_each_unknown_names_who_could_tell():
     assert "who_could_tell" in split.PROMPT["decide"]
     assert split.Unknown.model_json_schema()["properties"]["who_could_tell"]

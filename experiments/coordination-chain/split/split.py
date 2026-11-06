@@ -6,6 +6,7 @@ offline checks can script each one.
 """
 
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -557,6 +558,12 @@ class SplitAgent(ToolLoopAgent):
 
     async def _send(self, case, tools, role, holder_step, written, kind, asks_to_act=None) -> list[str]:
         number = case.company_order_number
+        if kind == "closing" and asks_to_act:
+            # Someone still asked to act is not told the case is closed (owner, R074).
+            written = Written(
+                text=_without_closed(written.text),
+                arabic_text=written.arabic_text and _without_closed(written.arabic_text),
+            )
         text = written.text if number in written.text else f"Order {number}: {written.text}"
         if kind == "closing" and tools._proposal() and tools._proposal().state in (
             ProposalState.APPROVED,
@@ -880,6 +887,13 @@ class SplitAgent(ToolLoopAgent):
                                 message_number=number, quote=message.text),
                 )
         return handled
+
+
+def _without_closed(text: str) -> str:
+    """Drop any sentence saying the case is closed."""
+    sentences = re.split(r"(?<=[.!?؟])\s+", text)
+    kept = [s for s in sentences if not re.search(r"\bclosed\b|مغلق|أُغلق|أغلق", s, re.IGNORECASE)]
+    return " ".join(kept) or text
 
 
 class SplitCoordinator(CaseCoordinator):
