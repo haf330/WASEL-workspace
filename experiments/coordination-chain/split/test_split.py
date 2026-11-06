@@ -17,7 +17,6 @@ import split
 from wasel_core.geography.execution import DependencyFailure, GeographicLimits
 
 SCENARIO = "phone-label-wrong-nobody-answers"
-PASS = {"verdict": "pass"}
 
 
 class Script:
@@ -40,8 +39,6 @@ class Script:
 class Models:
     def __init__(self):
         self.m = {name: Script() for name in split.SCHEMAS}
-        self.m["review_message"].default = PASS
-        self.m["review_report"].default = PASS
         self.m["read_confirmation"].default = {"status": "confirmed", "corrections": []}
 
     def factory(self, store, messaging, company, policy, clock):
@@ -148,31 +145,6 @@ def test_a_question_to_someone_who_has_not_answered_is_held(folder, models, tmp_
     assert "When can the customer be reached?" in sent_to(last, "Merchant")[-1]
 
 
-def test_a_writing_block_is_rewritten_and_a_decision_block_goes_back(folder, models, tmp_path):
-    play = started(folder, models, tmp_path)
-    confirmed(play, models)
-    models.queue("decide", ask("merchant", "Was it 03 765432?"), ask("merchant", "Which number do you have?"))
-    models.queue("write_message", text("Was it 03 765432?"), text("Which number do you have?"))
-    models.queue("review_message",
-                 {"verdict": "block", "check": 5, "issue": "Answer in the question.", "source": "writing",
-                  "what_to_do": "Ask openly."})
-    asyncio.run(play.reply("holder", "It rang, nobody answered."))
-    assert models.m["write_message"].seen[-1]["fix"].startswith("Reviewer blocked check 5")
-    assert "Which number do you have?" in sent_to(play, "Merchant")[-1]
-
-
-def test_two_blocks_on_one_message_flag_the_case(folder, models, tmp_path):
-    play = started(folder, models, tmp_path)
-    confirmed(play, models)
-    block = {"verdict": "block", "check": 1, "issue": "Already said.", "source": "decision", "what_to_do": "Report."}
-    models.queue("decide", ask("merchant", "Repeat?"), ask("merchant", "Repeat again?"))
-    models.queue("write_message", text("Repeat?"), text("Repeat again?"))
-    models.queue("review_message", block, block)
-    asyncio.run(play.reply("holder", "It rang, nobody answered."))
-    assert "flagged for a person (reviewer_blocked)" in play.status()
-    assert models.m["decide"].seen[-1]["not_done"][0].startswith("Reviewer blocked check 1")
-
-
 def confirmed(play, models):
     """Code refuses a report while anyone still owes a reply, so the merchant confirms first."""
     models.queue("decide", step("wait"))
@@ -224,19 +196,6 @@ def test_the_next_step_sees_the_last_states(folder, models, tmp_path):
     models.queue("write_message", text("When can the customer be reached?"))
     asyncio.run(play.reply("holder", "It rang."))
     assert models.m["decide"].seen[-1]["people_states"][0]["stands"] == "Unreachable so far."
-
-
-def test_a_report_blocked_twice_still_goes_labelled_and_is_flagged(folder, models, tmp_path):
-    play = started(folder, models, tmp_path)
-    confirmed(play, models)
-    block = {"verdict": "block", "check": 7, "issue": "Missing unknown.", "source": "writing", "what_to_do": "Add it."}
-    models.queue("decide", step("report"))
-    models.queue("write_report", REPORT, REPORT)
-    models.queue("review_report", block, block)
-    asyncio.run(play.reply("holder", "It rang, nobody answered."))
-    [report] = sent_to(play, "Branch Manager")
-    assert "The reviewer's unresolved concern:" in report
-    assert "report_blocked" in play.status()
 
 
 def reported(folder, models, tmp_path):
@@ -364,7 +323,6 @@ def test_a_confirmation_alone_does_not_hold_a_question(folder, models, tmp_path)
 def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof():
     assert "The recorded reason is a label someone chose, not evidence." in split.PROMPT["decide"]
     assert "Never ask someone to prove or back up" in split.PROMPT["decide"]
-    assert "9. It asks someone to prove or back up what they said." in split.PROMPT["review_message"]
 
 
 def test_an_answer_needs_something_they_wrote(folder, models, tmp_path):
@@ -384,16 +342,14 @@ def test_thinking_comes_first_and_has_no_limit():
     assert "maxLength" not in schema["properties"]["thinking"]
 
 
-def test_blocks_count_per_message_not_per_wake(folder, models, tmp_path):
+def test_closing_messages_go_out_as_written_and_the_case_closes(folder, models, tmp_path):
     play = reported(folder, models, tmp_path)
-    block = {"verdict": "block", "check": 6, "issue": "Too much.", "source": "writing", "what_to_do": "Trim."}
     models.queue("read_decision", {"kind": "decline", "quote": "Decline, I will handle it",
                                    "what_happens": "The branch handles it.", "who_must_act": []})
-    models.queue("write_message", text("Closed A."), text("Closed B."), text("Closed C.", "مغلق."), text("Closed D.", "مغلق."))
-    models.queue("review_message", block, PASS, block, PASS)
+    models.queue("write_message", text("Closed A."), text("Closed B.", "مغلق."))
     asyncio.run(play.reply("manager", "Decline, I will handle it"))
     assert "flagged" not in play.status() and "closed" in play.status().splitlines()[1]
-    assert sent_to(play, "Merchant")[-1].endswith("Closed B.")
+    assert sent_to(play, "Merchant")[-1].endswith("Closed A.")
 
 
 def test_someone_who_has_not_confirmed_is_asked_again(folder, models, tmp_path):
@@ -419,8 +375,16 @@ def test_each_unknown_names_who_could_tell():
     assert split.Unknown.model_json_schema()["properties"]["who_could_tell"]
 
 
-def test_the_live_setup_uses_luna_and_haiku_for_the_reviewers():
+def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
     coordinator = tool.split_factory(None, None, None, None, None)
     models = coordinator.calls.models
-    assert "haiku" in models["review_message"].endpoint.model and "haiku" in models["review_report"].endpoint.model
-    assert "luna" in models["decide"].endpoint.model and "luna" in models["read_decision"].endpoint.model
+    assert not any(name.startswith("review") for name in models)
+    assert not any(name.startswith("review") for name in split.PROMPT)
+    assert all("luna" in model.endpoint.model for model in models.values())
+
+
+def test_the_deciding_step_reasons_about_explanations_and_retries_only_on_a_change():
+    prompt = split.PROMPT["decide"]
+    assert "list every explanation that fits everything said and recorded" in prompt
+    assert "tell the likely explanations apart" in prompt
+    assert "Trying again what already failed could work only if something has changed since" in prompt

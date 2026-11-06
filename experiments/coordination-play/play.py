@@ -90,9 +90,9 @@ def chain_factory(store, messaging, company, policy, clock):
 
 
 def split_factory(store, messaging, company, policy, clock):
-    """The split design: Luna decides, writes and reads; Haiku reviews (owner, 2026-11-05)."""
+    """The split design: Luna decides, writes and reads; no reviewers (owner, 2026-11-06)."""
     return split.live_split_coordinator(
-        AGENT_SETTINGS, REVIEWER_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
+        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
     )
 
 
@@ -149,7 +149,7 @@ class Play:
                 "case": case,
                 "manager_sheet": probe.MANAGER_SHEET,
                 "agent": agent,
-                "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8"),
+                "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8") if agent == "reviewed" else None,
                 "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
                 "split_prompts": split.PROMPT if agent == "split" else None,
                 "second_case": second,

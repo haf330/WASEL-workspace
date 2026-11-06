@@ -1,4 +1,4 @@
-"""The split design, as a test copy: decide, write, review and send, each with its own prompt.
+"""The split design, as a test copy: decide, write and send, each with its own prompt.
 
 Not product code. Owner decisions are in `../draft_split_prompts.md`. It reuses the application's
 checked tools and stores, so every code check on sending still applies. Model calls are named, so
@@ -36,7 +36,6 @@ PROMPTS = Path(__file__).with_name("prompts")
 PROMPT = {path.stem: path.read_text(encoding="utf-8") for path in PROMPTS.glob("*.md")}
 LOCAL = ZoneInfo("Asia/Beirut")
 MAX_STEPS_PER_WAKE = 8
-MAX_BLOCKS = 2
 # No limit for now (owner, 2026-11-04): this only stops a runaway test.
 MAX_QUESTIONS_PER_PERSON = 50
 CHECK_TOOLS = {
@@ -120,14 +119,6 @@ class Report(Record):
     unknowns: tuple[str, ...] = ()
 
 
-class Verdict(Record):
-    verdict: Literal["pass", "block"]
-    check: int | None = None
-    issue: str | None = None
-    source: Literal["decision", "writing"] | None = None
-    what_to_do: str | None = None
-
-
 class Correction(Record):
     field: Literal["customer_name", "customer_phone", "address", "order_price"]
     their_value: str | None = None
@@ -156,18 +147,15 @@ SCHEMAS = {
     "decide": DecideStep,
     "write_message": Written,
     "write_report": Report,
-    "review_message": Verdict,
-    "review_report": Verdict,
     "read_confirmation": ConfirmationRead,
     "read_decision": DecisionRead,
     "read_follow_through": FollowThroughRead,
 }
-REVIEWERS = ("review_message", "review_report")
 
 
 @dataclass
 class Calls:
-    """One model per named call. Live: Luna for all, Haiku for the reviewers."""
+    """One model per named call. Live: Luna for all (owner removed the reviewers, 2026-11-06)."""
 
     models: dict
 
@@ -194,13 +182,8 @@ class Calls:
         raise DependencyFailure("invalid_model_output")
 
 
-class Blocked(Exception):
-    """The reviewer blocked twice; the case is flagged."""
-
-
 class SplitTools(CaseTools):
     report: Report | None = None
-    review_concern: str | None = None
     people_states: list | None = None
     telling = False
     told: frozenset = frozenset()
@@ -248,8 +231,6 @@ class SplitTools(CaseTools):
             for _, claim in claims
         ]
         lines += ["", "Not known:", *([f"- {item}" for item in unknowns] or ["- Nothing recorded."])]
-        if self.review_concern:
-            lines += ["", "The reviewer's unresolved concern:", self.review_concern]
         lines += ["", "Reply with what should happen."]
         return "\n".join(lines)
 
@@ -274,29 +255,24 @@ class SplitAgent(ToolLoopAgent):
 
     async def _loop(self, case, tools, context) -> WakeOutcome:
         tools.__class__ = SplitTools
-        tools.report, tools.review_concern, tools.telling, tools.told = None, None, False, frozenset()
+        tools.report, tools.telling, tools.told = None, False, frozenset()
         tools.people_states = None
         tools.checked_conclusion = True
         tools.model_context = context
-        # Owner: two blocks on one message flag the case, so blocks count per message.
-        tools.blocks = {}
         tools.confirm_values = None
         tools.save_replies_as_claims()
-        try:
-            await self._load_confirm_values(tools)
-            await self._read_confirmations(tools)
-            proposal = tools._proposal()
-            if proposal is not None and proposal.state == ProposalState.PENDING:
-                if tools.wake.reason == f"reply_from_{CoordinationRole.BRANCH_MANAGER.value}":
-                    return await self._after_report(case, tools)
-                return await self._steps(case, tools, "report_with_manager")
-            if proposal is not None and not self._manager_task(tools):
-                if await self._follow_through(case, tools) and tools.finished is not None:
-                    return WakeOutcome(tools.finished)
-                return await self._steps(case, tools, "decided")
-            return await self._steps(case, tools, "investigating")
-        except Blocked:
-            return WakeOutcome("flagged")
+        await self._load_confirm_values(tools)
+        await self._read_confirmations(tools)
+        proposal = tools._proposal()
+        if proposal is not None and proposal.state == ProposalState.PENDING:
+            if tools.wake.reason == f"reply_from_{CoordinationRole.BRANCH_MANAGER.value}":
+                return await self._after_report(case, tools)
+            return await self._steps(case, tools, "report_with_manager")
+        if proposal is not None and not self._manager_task(tools):
+            if await self._follow_through(case, tools) and tools.finished is not None:
+                return WakeOutcome(tools.finished)
+            return await self._steps(case, tools, "decided")
+        return await self._steps(case, tools, "investigating")
 
     def _manager_task(self, tools) -> str | None:
         proposal = tools._proposal()
@@ -467,7 +443,7 @@ class SplitAgent(ToolLoopAgent):
         return []
 
     def _report_case(self, tools) -> dict:
-        """The full case file for the report writer and reviewer, opening messages included."""
+        """The full case file for the report writer, opening messages included."""
         view = self._case_file(tools, "investigating", [])
         for key in ("not_done", "held_for_you", "stage"):
             view.pop(key, None)
@@ -489,7 +465,7 @@ class SplitAgent(ToolLoopAgent):
                 chain[-1]["refused"] = event.data["refused"]
         return chain
 
-    # Writing, reviewing and sending a message
+    # Writing and sending a message
 
     def _thread_view(self, tools, role, holder_step=None) -> tuple:
         contact = tools._contact(role, holder_step)
@@ -507,7 +483,7 @@ class SplitAgent(ToolLoopAgent):
         return contact, thread, conversation, known
 
     async def _deliver(self, case, tools, message, why, *, kind=None, asks_to_act=None) -> list[str]:
-        """Write, review and send one message. Returns problems for the deciding step."""
+        """Write and send one message. Returns problems for the deciding step."""
         kind = kind or message.kind
         contact, thread, conversation, known = self._thread_view(tools, message.role, message.holder_step)
         if contact is None:
@@ -528,33 +504,8 @@ class SplitAgent(ToolLoopAgent):
             "language_known": known,
             "conversation_with_them": conversation,
         }
-        feedback = None
-        while True:
-            written = await self._call(tools, "write_message", brief | ({"fix": feedback} if feedback else {}))
-            verdict = await self._review_message(tools, brief, written)
-            if verdict is None or verdict.verdict == "pass":
-                break
-            key = (message.role.value, message.holder_step, kind)
-            tools.blocks[key] = tools.blocks.get(key, 0) + 1
-            self._trace(case, "blocked", target="message", verdict=verdict.model_dump(mode="json"))
-            if tools.blocks[key] >= MAX_BLOCKS:
-                tools.store.flag_case(case.merchant_id, case.case_id, reason="reviewer_blocked", at=tools.clock())
-                tools.finished = "flagged"
-                raise Blocked()
-            fix = f"Reviewer blocked check {verdict.check}: {verdict.issue} Do instead: {verdict.what_to_do}"
-            if verdict.source == "decision":
-                return [fix]
-            feedback = fix
+        written = await self._call(tools, "write_message", brief)
         return await self._send(case, tools, message.role, message.holder_step, written, kind, asks_to_act)
-
-    async def _review_message(self, tools, brief, written):
-        content = brief | {"message": written.model_dump(mode="json"), "case": self._report_case(tools)}
-        try:
-            return await self._call(tools, "review_message", content)
-        except DependencyFailure as failure:
-            # Owner to confirm: a reviewer outage lets the message go, and the trace says so.
-            self._trace(tools.case, "review_failed", code=failure.code)
-            return None
 
     async def _send(self, case, tools, role, holder_step, written, kind, asks_to_act=None) -> list[str]:
         number = case.company_order_number
@@ -741,28 +692,7 @@ class SplitAgent(ToolLoopAgent):
         except ToolRefused as refusal:
             return None, [str(refusal)]
         content = self._report_case(tools)
-        feedback = None
-        while True:
-            report = await self._call(tools, "write_report", content | ({"fix": feedback} if feedback else {}))
-            try:
-                verdict = await self._call(tools, "review_report", content | {"report": report.model_dump(mode="json")})
-            except DependencyFailure as failure:
-                self._trace(case, "review_failed", code=failure.code)
-                tools.review_concern = "Not reviewed: the reviewer failed."
-                break
-            if verdict.verdict == "pass":
-                break
-            tools.blocks["report"] = tools.blocks.get("report", 0) + 1
-            self._trace(case, "blocked", target="report", verdict=verdict.model_dump(mode="json"))
-            fix = f"Reviewer blocked check {verdict.check}: {verdict.issue} Do instead: {verdict.what_to_do}"
-            if tools.blocks["report"] >= MAX_BLOCKS:
-                # Owner: a report blocked twice still goes, labelled, and the case is flagged.
-                tools.review_concern = fix
-                tools.store.flag_case(case.merchant_id, case.case_id, reason="report_blocked", at=tools.clock())
-                break
-            if verdict.source == "decision":
-                return None, [fix]
-            feedback = fix
+        report = await self._call(tools, "write_report", content)
         tools.report = report
         tools.people_states = self._states(tools)
         causes = tools._causes()
@@ -924,11 +854,7 @@ class SplitCoordinator(CaseCoordinator):
                  "conversation_with_them": conversation}
         try:
             written = await self.calls.ask("write_message", brief, context, trace)
-            verdict = await self.calls.ask("review_message", brief | {"message": written.model_dump(mode="json")}, context, trace)
         except DependencyFailure:
-            return await super()._remind(case, deadline)
-        if verdict.verdict == "block":
-            trace("blocked", target="reminder", verdict=verdict.model_dump(mode="json"))
             return await super()._remind(case, deadline)
         number = case.company_order_number
         text = written.text if number in written.text else f"Order {number}: {written.text}"
@@ -958,17 +884,16 @@ def split_coordinator(store, messaging, company, policy, clock, *, actor_referen
     )
 
 
-def live_split_coordinator(agent_settings, reviewer_settings, store, messaging, company, policy,
-                           clock, actor_reference):
-    """Luna for deciding, writing and reading; Haiku for both reviewers (owner, M65)."""
+def live_split_coordinator(agent_settings, store, messaging, company, policy, clock, actor_reference):
+    """Luna for deciding, writing and reading (M65); no reviewers (owner, 2026-11-06)."""
     from wasel_runtime.coordination_agent import LiveCoordinationModel
     from wasel_runtime.geography.settings import load_geo_settings
     from wasel_runtime.geography.usage import UsageLedger
 
-    luna, haiku = load_geo_settings(agent_settings), load_geo_settings(reviewer_settings)
+    luna = load_geo_settings(agent_settings)
     ledger = UsageLedger(luna.usage_ledger, luna.total_usage_usd)
     calls = Calls({
-        name: LiveCoordinationModel(haiku if name in REVIEWERS else luna,
+        name: LiveCoordinationModel(luna,
                                     schema=schema.model_json_schema(), schema_name=f"split_{name}")
         for name, schema in SCHEMAS.items()
     })

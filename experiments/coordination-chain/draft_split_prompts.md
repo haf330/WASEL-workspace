@@ -6,6 +6,13 @@ given"); the agent never handles details itself; it may start with one person; c
 the case is flagged (a report blocked twice still goes to the manager, labelled with the concern); reviewer on Haiku; disputes stay in the
 deciding prompt. All five prompts were reviewed one by one with the owner on 2026-11-05.
 
+**Revision, owner, 2026-11-06 (after R075).** The reviewers are removed altogether: so far they have not proven reliable or useful.
+In R075 the message reviewer blocked the right conflict question, read the other person's account as "what someone did wrong", and wrote
+a replacement message that the deciding step copied. Sections 4 and 5 below, the two-block flag and the labelled report are superseded and
+kept only as history. Also from R075: the deciding step's thinking now reasons about explanations, not about which rule applies: it lists
+every explanation that fits everything said and recorded, and its next move tells the likely ones apart or matters whichever is true. A
+retry of what already failed is asked for only if something has changed since.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
@@ -36,8 +43,7 @@ any new fact to the manager. The agent does what the manager tells it, within it
 manager's decision. Reminders, the manager's included, are model-written. The confirmation is in English and Arabic. A small Luna call
 reads the answer to "will you do it", with the person's exact words; a refusal goes to the manager as today (M33).
 
-Code routes: every step uses prompt 1. A message is written with prompt 2 and checked by prompt 4. A report is written with prompt 3 and
-checked by prompt 5.
+Code routes: every step uses prompt 1. A message is written with prompt 2 and a report with prompt 3 (no reviewer check since 2026-11-06).
 
 ---
 
@@ -140,7 +146,7 @@ corrected details, and the agent's chain. Code adds everyone's exact words and t
 
 ---
 
-## 4. Reviewer: check a message
+## 4. Reviewer: check a message (removed 2026-11-06)
 
 You check one message before it goes out. You get the message and its kind, who it is to, what the agent wanted and why, what it chose to
 share, the conversation with this person, and the case. Block it only if one of these is true. Say which, where the problem started, and
@@ -163,7 +169,7 @@ one message, the case is flagged for a person. Nobody outside is told a message 
 
 ---
 
-## 5. Reviewer: check the report
+## 5. Reviewer: check the report (removed 2026-11-06)
 
 You check the report before it reaches the Branch Manager. You get the report, the order and its company steps, every message, the
 confirmations and the agent's chain. Block it only if one of these is true. Say which, where the problem started, and exactly what to do

@@ -1,6 +1,6 @@
 """Paid check of the split design's opening: the first wake of every scenario, with nobody replying.
 
-Runs the deciding step, the writer and the reviewer once per scenario and prints a table of the first
+Runs the deciding step and the writer once per scenario and prints a table of the first
 messages, so they can be read before anyone plays. One run each. Results go to ignored
 scratch/coordination-first-messages/, and each run is recorded in experiments/coordination-runs/.
 
@@ -30,7 +30,6 @@ from wasel_runtime.geography.usage import UsageLedger
 from wasel_runtime.settings import FilePolicy
 
 AGENT = probe.APP / "examples/coordination-decision.toml"
-REVIEWER = probe.APP / "examples/coordination-reviewer-haiku.toml"
 
 
 async def opening(case: dict) -> dict:
@@ -39,7 +38,7 @@ async def opening(case: dict) -> dict:
         store = SQLiteCoordinationStore(SQLiteDatabase(settings.application_database, dataset="synthetic"))
         messaging = RecordingMessagingAdapter()
         coordinator = split.live_split_coordinator(
-            AGENT, REVIEWER, store, messaging, company, FilePolicy(settings).get_policy(),
+            AGENT, store, messaging, company, FilePolicy(settings).get_policy(),
             company.state.now, probe.ACTOR,
         )
         [opened] = await coordinator.poll_rejections(probe.MERCHANT)
@@ -59,7 +58,6 @@ async def opening(case: dict) -> dict:
             ({"to": m["to"], "text": m["text"].split("\n\n")[-2] if m["text"].count("\n\n") >= 2 else m["text"]}
              for m in questions if m["to"] != "branch_manager"), None),
         "steps": steps,
-        "blocked": [e.data for e in trace if e.kind == "blocked"],
         "decide_output_tokens": [
             m.get("completion_tokens") or 0
             for e in trace if e.kind == "call" and e.data["name"] == "decide"
@@ -75,11 +73,11 @@ async def opening(case: dict) -> dict:
 
 
 def table(results: list[dict]) -> str:
-    lines = ["| Scenario | Reason | First question | Blocks |", "|---|---|---|---|"]
+    lines = ["| Scenario | Reason | First question |", "|---|---|---|"]
     for r in results:
         q = r["first_question"]
         words = f"to {q['to']}: {q['text']}" if q else "none sent"
-        lines.append(f"| {r['id']} | {r['reason']} | {words.replace(chr(10), ' ').replace('|', '/')} | {len(r['blocked'])} |")
+        lines.append(f"| {r['id']} | {r['reason']} | {words.replace(chr(10), ' ').replace('|', '/')} |")
     lines.append("")
     for r in results:
         lines.append(f"## {r['id']}")
@@ -88,8 +86,6 @@ def table(results: list[dict]) -> str:
             for state in step.get("states") or ():
                 unknown = "; ".join(f"{u['what']} ({u['who_could_tell']})" for u in state.get("dont_know") or ())
                 lines.append(f"  - {state['who']}: {state['stands']}" + (f" Unknown: {unknown}" if unknown else ""))
-        for block in r["blocked"]:
-            lines.append(f"- BLOCKED: {json.dumps(block['verdict'], ensure_ascii=False)}")
         lines.append("")
     return "\n".join(lines)
 
@@ -114,7 +110,7 @@ async def main() -> None:
     out.mkdir(parents=True)
     record = run_records.begin(
         probe="first-messages", label="split-openings", change=args.change, settings_path=AGENT,
-        test_values={"cases": cases, "prompts": split.PROMPT, "reviewer": REVIEWER.read_text(encoding="utf-8")},
+        test_values={"cases": cases, "prompts": split.PROMPT},
         runs=1, only=args.only, output=out.relative_to(ROOT),
     )
     gate = asyncio.Semaphore(args.parallel)
