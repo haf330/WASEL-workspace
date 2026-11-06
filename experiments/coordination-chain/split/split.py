@@ -1,0 +1,872 @@
+"""The split design, as a test copy: decide, write, review and send, each with its own prompt.
+
+Not product code. Owner decisions are in `../draft_split_prompts.md`. It reuses the application's
+checked tools and stores, so every code check on sending still applies. Model calls are named, so
+offline checks can script each one.
+"""
+
+import json
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Literal
+from zoneinfo import ZoneInfo
+
+from pydantic import Field, ValidationError
+from wasel_core.coordination.agent import CaseCoordinator, ToolLoopAgent, WakeOutcome
+from wasel_core.coordination.compare import phones_in
+from wasel_core.coordination.routing import ReplyRouter, RoutingDecision
+from wasel_core.coordination.tools import AgentAction, CaseTools, ToolRefused
+from wasel_core.domain.coordination import (
+    CaseTraceEvent,
+    CauseState,
+    CommitmentState,
+    CoordinationRole,
+    InboundMessage,
+    OutboundMessage,
+    OutboundState,
+    ProposalState,
+)
+from wasel_core.domain.records import Record
+from wasel_core.geography.execution import DependencyFailure, EvaluationContext
+from wasel_core.memory.database import MemoryConflict
+
+PROMPTS = Path(__file__).with_name("prompts")
+PROMPT = {path.stem: path.read_text(encoding="utf-8") for path in PROMPTS.glob("*.md")}
+LOCAL = ZoneInfo("Asia/Beirut")
+MAX_STEPS_PER_WAKE = 8
+MAX_BLOCKS = 2
+# No limit for now (owner, 2026-11-04): this only stops a runaway test.
+MAX_QUESTIONS_PER_PERSON = 50
+CHECK_TOOLS = {
+    "order_steps": "read_order",
+    "order_details": "read_order_details",
+    "earlier_cases": "read_earlier_cases",
+}
+PEOPLE_ROLES = (CoordinationRole.MERCHANT, CoordinationRole.PARCEL_HOLDER)
+EXPECTS_REPLY = ("question", "request", "confirmation")
+CONFIRMATION = (
+    "Order {number}: please check these details and tell us if anything is wrong. "
+    "Customer: {customer_name}. Phone: {customer_phone}. Address: {address}. "
+    "Price to collect: {order_price}.\n\n"
+    "الطلب {number}: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. "
+    "الزبون: {customer_name}. الهاتف: {customer_phone}. العنوان: {address}. "
+    "المبلغ المطلوب: {order_price}."
+)
+
+
+# What each model call returns
+
+
+class Message(Record):
+    role: CoordinationRole
+    holder_step: int | None = None
+    kind: Literal["question", "request", "answer", "result", "manager_update"]
+    need: str = Field(max_length=800)
+    share: str | None = Field(default=None, max_length=800)
+
+
+class Closing(Record):
+    reason: str = Field(max_length=500)
+    step_sequence: int
+
+
+class DecideStep(Record):
+    learned: str
+    means: str
+    still_need: str | None = None
+    next: Literal["check", "ask", "tell", "report", "wait", "close"]
+    why: str
+    check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
+    message: Message | None = None
+    closing: Closing | None = None
+
+
+class Written(Record):
+    text: str = Field(max_length=1500)
+    arabic_text: str | None = Field(default=None, max_length=1500)
+
+
+class Report(Record):
+    problem_clear: bool
+    where_it_stands: str = Field(max_length=500)
+    record_errors: tuple[str, ...] = ()
+    suggestion: str = Field(max_length=800)
+    why: str = Field(max_length=800)
+    if_no_response: str | None = Field(default=None, max_length=500)
+    what_happened: str = Field(max_length=1500)
+    key_steps: tuple[str, ...] = ()
+    unknowns: tuple[str, ...] = ()
+
+
+class Verdict(Record):
+    verdict: Literal["pass", "block"]
+    check: int | None = None
+    issue: str | None = None
+    source: Literal["decision", "writing"] | None = None
+    what_to_do: str | None = None
+
+
+class Correction(Record):
+    field: Literal["customer_name", "customer_phone", "address", "order_price"]
+    their_value: str | None = None
+
+
+class ConfirmationRead(Record):
+    status: Literal["confirmed", "corrected", "not_addressed"]
+    corrections: tuple[Correction, ...] = ()
+
+
+class DecisionRead(Record):
+    kind: Literal["approve", "change", "decline", "task", "unclear"]
+    quote: str | None = None
+    what_happens: str | None = None
+    who_must_act: tuple[Literal["merchant", "parcel_holder"], ...] = ()
+    task: str | None = None
+    question_to_manager: str | None = None
+
+
+class FollowThroughRead(Record):
+    answer: Literal["will_apply", "will_not", "unclear"]
+    quote: str | None = None
+
+
+SCHEMAS = {
+    "decide": DecideStep,
+    "write_message": Written,
+    "write_report": Report,
+    "review_message": Verdict,
+    "review_report": Verdict,
+    "read_confirmation": ConfirmationRead,
+    "read_decision": DecisionRead,
+    "read_follow_through": FollowThroughRead,
+}
+REVIEWERS = ("review_message", "review_report")
+
+
+@dataclass
+class Calls:
+    """One model per named call. Live: Luna for all, Haiku for the reviewers."""
+
+    models: dict
+
+    async def ask(self, name, content, context, trace):
+        seen = len(context.events)
+        messages = [
+            {"role": "system", "content": PROMPT[name]},
+            {"role": "user", "content": json.dumps(content, ensure_ascii=False, default=str)},
+        ]
+        for _ in range(3):
+            context.start_model()
+            raw = await self.models[name].complete(messages, context)
+            try:
+                result = SCHEMAS[name].model_validate(json.JSONDecoder().raw_decode(raw.strip())[0])
+            except (ValueError, ValidationError):
+                messages.append({"role": "assistant", "content": raw})
+                messages.append(
+                    {"role": "user", "content": "Return one JSON object matching the schema."}
+                )
+                continue
+            cost = [e for e in context.events[seen:] if e.get("kind") == "model"]
+            trace("call", name=name, result=result.model_dump(mode="json"), model=cost)
+            return result
+        raise DependencyFailure("invalid_model_output")
+
+
+class Blocked(Exception):
+    """The reviewer blocked twice; the case is flagged."""
+
+
+class SplitTools(CaseTools):
+    report: Report | None = None
+    review_concern: str | None = None
+    telling = False
+    told: frozenset = frozenset()
+
+    def question_limit(self) -> int:
+        return MAX_QUESTIONS_PER_PERSON
+
+    def _schedule_silence(self, role, thread) -> None:
+        if self.telling:
+            self.told = self.told | {thread.recipient.recipient_reference}
+            return
+        super()._schedule_silence(role, thread)
+
+    def _unanswered(self):
+        return [item for item in super()._unanswered() if item[1] not in self.told]
+
+    def _render(self, what, solution, claims, conflicts, unknowns, checked, undetermined=None):
+        report = self.report
+        lines = ["SIMULATED - no real delivery"] if self.policy.simulated else []
+        lines += [
+            f"WASEL report for order {self.case.company_order_number}",
+            f"Case: {self.case.case_id}",
+            "",
+            "Where it stands:" if report.problem_clear else "Could not determine the cause:",
+            report.where_it_stands,
+        ]
+        if report.record_errors:
+            lines += ["", "Errors on the record:", *[f"- {item}" for item in report.record_errors]]
+        lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
+        if report.if_no_response:
+            lines += ["", "If they stay silent:", report.if_no_response]
+        if report.key_steps:
+            lines += ["", "How WASEL got here:"]
+            lines += [f"{n}. {text}" for n, text in enumerate(report.key_steps, start=1)]
+        lines += ["", "What happened:", what, "", "Who said what:"]
+        lines += [
+            f'- {claim.role.label} ({self._display(claim.statement.actor_reference)}): '
+            f'"{claim.statement.text}"'
+            for _, claim in claims
+        ]
+        lines += ["", "Not known:", *([f"- {item}" for item in unknowns] or ["- Nothing recorded."])]
+        if self.review_concern:
+            lines += ["", "The reviewer's unresolved concern:", self.review_concern]
+        lines += ["", "Reply with what should happen."]
+        return "\n".join(lines)
+
+
+class SplitAgent(ToolLoopAgent):
+    prompt_version = "coordination-split-test"
+
+    def __init__(self, *args, calls: Calls, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.calls = calls
+
+    # Memory kept in the case trace
+
+    def _events(self, tools, kind):
+        return [e for e in tools.store.case_trace(tools.merchant_id, tools.case.case_id) if e.kind == kind]
+
+    async def _call(self, tools, name, content):
+        trace = lambda kind, **data: self._trace(tools.case, kind, **data)
+        return await self.calls.ask(name, content, tools.model_context, trace)
+
+    # The wake
+
+    async def _loop(self, case, tools, context) -> WakeOutcome:
+        tools.__class__ = SplitTools
+        tools.report, tools.review_concern, tools.telling, tools.told = None, None, False, frozenset()
+        tools.checked_conclusion = True
+        tools.model_context = context
+        tools.blocks = 0
+        tools.confirm_values = None
+        tools.save_replies_as_claims()
+        try:
+            await self._load_confirm_values(tools)
+            await self._read_confirmations(tools)
+            proposal = tools._proposal()
+            if proposal is not None and proposal.state == ProposalState.PENDING:
+                if tools.wake.reason == f"reply_from_{CoordinationRole.BRANCH_MANAGER.value}":
+                    return await self._after_report(case, tools)
+                return await self._steps(case, tools, "report_with_manager")
+            if proposal is not None and not self._manager_task(tools):
+                if await self._follow_through(case, tools) and tools.finished is not None:
+                    return WakeOutcome(tools.finished)
+                return await self._steps(case, tools, "decided")
+            return await self._steps(case, tools, "investigating")
+        except Blocked:
+            return WakeOutcome("flagged")
+
+    def _manager_task(self, tools) -> str | None:
+        proposal = tools._proposal()
+        for event in reversed(self._events(tools, "manager_task")):
+            if proposal is not None and event.data["proposal_id"] == str(proposal.proposal_id):
+                return event.data["task"]
+        return None
+
+    async def _steps(self, case, tools, stage) -> WakeOutcome:
+        not_done: list[str] = []
+        for _ in range(MAX_STEPS_PER_WAKE):
+            step = await self._call(tools, "decide", self._case_file(tools, stage, not_done))
+            self._trace(case, "chain_step", step=step.model_dump(mode="json"), stage=stage)
+            result, not_done = await self._carry_out(case, tools, step, stage)
+            if result is not None or not_done:
+                self._trace(case, "chain_result", result=result, refused=not_done)
+            if tools.finished is not None:
+                return WakeOutcome(tools.finished)
+        return WakeOutcome("stalled", "step_limit")
+
+    async def _carry_out(self, case, tools, step, stage):
+        allowed = ("tell", "wait") if stage != "investigating" else None
+        if allowed and step.next not in allowed:
+            return None, [f"At stage {stage} only tell and wait are allowed."]
+        if step.next == "check":
+            if step.check is None:
+                return None, ["next is check, but check is empty."]
+            return await self._run(tools, AgentAction(thought="split", tool=CHECK_TOOLS[step.check]))
+        if step.next in ("ask", "tell"):
+            message = step.message
+            if message is None:
+                return None, [f"next is {step.next}, but message is empty."]
+            expects = message.kind in ("question", "request")
+            if expects != (step.next == "ask"):
+                return None, ["ask is for question or request; tell is for answer, result or manager_update."]
+            if message.kind == "manager_update" and message.role != CoordinationRole.BRANCH_MANAGER:
+                return None, ["A manager_update goes to the branch_manager."]
+            problems = await self._deliver(case, tools, message, step.why)
+            if problems:
+                return None, problems
+            if step.next == "ask":
+                await self._send_confirmations(case, tools)
+                return await self._run(tools, AgentAction(thought="split", tool="wait", reason="question sent"))
+            return {"sent": True}, []
+        if step.next == "report":
+            await self._send_confirmations(case, tools)
+            return await self._report(case, tools)
+        if step.next == "close":
+            if step.closing is None:
+                return None, ["closing is required to close the case."]
+            return await self._run(
+                tools,
+                AgentAction(
+                    thought="split",
+                    tool="close_case",
+                    basis="company_step",
+                    reason=step.closing.reason,
+                    step_sequence=step.closing.step_sequence,
+                ),
+            )
+        await self._send_confirmations(case, tools)
+        return await self._run(tools, AgentAction(thought="split", tool="wait", reason=step.why[:500]))
+
+    async def _run(self, tools, action):
+        try:
+            return await tools.dispatch(action), []
+        except (ToolRefused, MemoryConflict) as refusal:
+            return None, [str(refusal)]
+
+    # What the deciding call sees
+
+    def _local(self, moment) -> str:
+        value = datetime.fromisoformat(str(moment)) if not isinstance(moment, datetime) else moment
+        return value.astimezone(LOCAL).strftime("%A %d %B, %H:%M")
+
+    def _case_file(self, tools, stage, not_done) -> dict:
+        view = tools.observation()
+        for key in ("your_latest_thinking", "working_theory", "claims", "latest_proposal", "evidence"):
+            view.pop(key, None)
+        view["now_local"] = self._local(tools.clock())
+        for message in view["messages"]:
+            message["at"] = self._local(message["at"])
+        steps = view["case"]["current_order"]["steps"]
+        for step in steps:
+            step["recorded_at_local"] = self._local(step.pop("occurred_at"))
+        last = steps[-1]
+        view["opening_messages"] = {
+            "from_whoever_asked_to_cancel": " ".join(
+                str(last[key]) for key in ("reason", "detail") if last.get(key)
+            ),
+            "from_the_merchant": tools._claims()[0].statement.text,
+        }
+        holder = tools.history.current_step.holder
+        view["holder_on_record"] = {
+            "kind": holder.kind,
+            "name": holder.display_name or holder.reference,
+            "usually_means": "still out with them"
+            if holder.kind == "person"
+            else "back at a warehouse or branch",
+        }
+        view["confirmations"] = self._confirmations_view(tools)
+        view["held_for_you"] = self._held_view(tools)
+        view["your_chain"] = self._chain_view(tools)
+        view["stage"] = stage
+        task = self._manager_task(tools)
+        if task:
+            view["manager_instruction"] = task
+        if not_done:
+            view["not_done"] = not_done
+        return view
+
+    def _chain_view(self, tools) -> list[dict]:
+        chain = []
+        for event in tools.store.case_trace(tools.merchant_id, tools.case.case_id):
+            if event.kind == "chain_step":
+                step = event.data["step"]
+                chain.append({key: step[key] for key in ("learned", "means", "next", "why")})
+                if step["message"]:
+                    chain[-1]["message"] = {k: step["message"][k] for k in ("role", "kind", "need")}
+            elif event.kind == "chain_result" and chain:
+                chain[-1]["result"] = event.data["result"]
+                chain[-1]["refused"] = event.data["refused"]
+        return chain
+
+    # Writing, reviewing and sending a message
+
+    def _thread_view(self, tools, role, holder_step=None) -> tuple:
+        contact = tools._contact(role, holder_step)
+        thread = tools.store.find_thread(contact) if contact else None
+        conversation = []
+        if thread is not None:
+            for message in tools.store.thread_messages(thread.thread_id):
+                if isinstance(message, InboundMessage):
+                    conversation.append({"they_said": message.text})
+                else:
+                    conversation.append({"we_said": message.request.text})
+        known = role == CoordinationRole.MERCHANT or (
+            thread is not None and tools._language_known(thread.thread_id)
+        )
+        return contact, thread, conversation, known
+
+    async def _deliver(self, case, tools, message, why, *, kind=None, asks_to_act=None) -> list[str]:
+        """Write, review and send one message. Returns problems for the deciding step."""
+        kind = kind or message.kind
+        contact, thread, conversation, known = self._thread_view(tools, message.role, message.holder_step)
+        if contact is None:
+            return [f"No contact for {message.role.value}. Choose another person or report."]
+        if kind in ("question", "request") and thread is not None and tools._awaiting_reply(thread.thread_id):
+            self._trace(case, "held", role=message.role, holder_step=message.holder_step,
+                        message=message.model_dump(mode="json"), why=why)
+            return [f"Held: {message.role.value} has not answered yet. Wait for their reply."]
+        brief = {
+            "kind": kind,
+            "to": message.role.value,
+            "order_number": case.company_order_number,
+            "need": message.need,
+            "why": why,
+            "share": message.share,
+            "must_act_on_decision": asks_to_act,
+            "language_known": known,
+            "conversation_with_them": conversation,
+        }
+        feedback = None
+        while True:
+            written = await self._call(tools, "write_message", brief | ({"fix": feedback} if feedback else {}))
+            verdict = await self._review_message(tools, brief, written)
+            if verdict is None or verdict.verdict == "pass":
+                break
+            tools.blocks += 1
+            self._trace(case, "blocked", target="message", verdict=verdict.model_dump(mode="json"))
+            if tools.blocks >= MAX_BLOCKS:
+                tools.store.flag_case(case.merchant_id, case.case_id, reason="reviewer_blocked", at=tools.clock())
+                tools.finished = "flagged"
+                raise Blocked()
+            fix = f"Reviewer blocked check {verdict.check}: {verdict.issue} Do instead: {verdict.what_to_do}"
+            if verdict.source == "decision":
+                return [fix]
+            feedback = fix
+        return await self._send(case, tools, message.role, message.holder_step, written, kind, asks_to_act)
+
+    async def _review_message(self, tools, brief, written):
+        content = brief | {
+            "message": written.model_dump(mode="json"),
+            "case": {"messages": tools.observation()["messages"], "order": tools.observation()["case"]},
+        }
+        try:
+            return await self._call(tools, "review_message", content)
+        except DependencyFailure as failure:
+            # Owner to confirm: a reviewer outage lets the message go, and the trace says so.
+            self._trace(tools.case, "review_failed", code=failure.code)
+            return None
+
+    async def _send(self, case, tools, role, holder_step, written, kind, asks_to_act=None) -> list[str]:
+        number = case.company_order_number
+        text = written.text if number in written.text else f"Order {number}: {written.text}"
+        if kind == "closing" and tools._proposal() and tools._proposal().state in (
+            ProposalState.APPROVED,
+            ProposalState.CHANGED,
+        ):
+            _, refused = await self._run(
+                tools,
+                AgentAction(
+                    thought="split",
+                    tool="tell_decision",
+                    role=role,
+                    holder_step=holder_step,
+                    text=text,
+                    arabic_text=written.arabic_text,
+                    asks_to_act=bool(asks_to_act),
+                ),
+            )
+            return refused
+        try:
+            tools._require_clear_holder(role, holder_step)
+            contact = tools._contact(role, holder_step)
+            thread = tools.store.thread_for(contact, at=tools.clock())
+            if thread.thread_id in tools.messaged:
+                return ["One message per person per wake."]
+            await tools._require_unchanged()
+            composed = tools._compose(
+                role, thread, AgentAction(thought="split", tool="message_person", text=text,
+                                          arabic_text=written.arabic_text)
+            )
+            tools._check_outgoing(role, composed)
+            await tools._require_answers_stay_independent(thread, composed)
+            if any(isinstance(m, OutboundMessage) and m.request.text == composed
+                   for m in tools.store.thread_messages(thread.thread_id)):
+                return ["These exact words were already sent to this person."]
+            prefix = "wake" if kind in EXPECTS_REPLY else kind
+            confirmation = self._pending_confirmation(tools, thread) if kind in EXPECTS_REPLY else None
+            if confirmation:
+                composed = f"{confirmation}\n\n{composed}"
+            await self._send_text(tools, role, thread, composed,
+                                  f"{prefix}:{tools.wake.reference}:{thread.thread_id}", kind,
+                                  confirmation=bool(confirmation))
+        except (ToolRefused, MemoryConflict) as refusal:
+            return [str(refusal)]
+        return []
+
+    async def _send_text(self, tools, role, thread, text, key, kind, *, confirmation=False):
+        tools.telling = kind not in EXPECTS_REPLY
+        try:
+            sent = await tools._send(role, thread, text, key)
+            tools.messaged.add(thread.thread_id)
+            if kind in EXPECTS_REPLY and sent.state == OutboundState.SENT:
+                tools._schedule_silence(role, thread)
+            if confirmation and sent.state == OutboundState.SENT:
+                self._trace(tools.case, "confirmation_sent", role=role, thread_id=str(thread.thread_id))
+            return sent
+        finally:
+            tools.telling = False
+
+    # The confirmation
+
+    async def _load_confirm_values(self, tools) -> None:
+        details = await tools._details()
+        if details is None:
+            return
+        current = details.current
+        tools.confirm_values = {
+            "customer_name": current.customer_name or "-",
+            "customer_phone": current.customer_phone or "-",
+            "address": current.address or "-",
+            "order_price": current.order_price or "-",
+        }
+
+    def _confirmation_text(self, tools) -> str:
+        return CONFIRMATION.format(number=tools.case.company_order_number, **tools.confirm_values)
+
+    def _pending_confirmation(self, tools, thread) -> str | None:
+        sent = {e.data["thread_id"] for e in self._events(tools, "confirmation_sent")}
+        if str(thread.thread_id) in sent or not getattr(tools, "confirm_values", None):
+            return None
+        return self._confirmation_text(tools)
+
+    async def _send_confirmations(self, case, tools) -> None:
+        """At the start, everyone not yet sent one gets the confirmation on its own."""
+        if not tools.confirm_values:
+            return
+        people = [(CoordinationRole.MERCHANT, None)]
+        people += [(CoordinationRole.PARCEL_HOLDER, step) for step in self._holder_steps(tools)]
+        for role, step in people:
+            contact = tools._contact(role, step)
+            if contact is None:
+                continue
+            thread = tools.store.thread_for(contact, at=tools.clock())
+            if self._pending_confirmation(tools, thread) is None:
+                continue
+            tools.store.add_participant(case.merchant_id, case.case_id, thread.thread_id, role, at=tools.clock())
+            await self._send_text(tools, role, thread, self._confirmation_text(tools),
+                                  f"wake:confirm:{case.case_id}:{thread.thread_id}", "confirmation",
+                                  confirmation=True)
+
+    def _holder_steps(self, tools) -> list[int]:
+        steps = {}
+        for step in tools.history.steps:
+            if step.holder.kind == "person":
+                steps[step.holder.reference] = step.sequence
+        return list(steps.values())
+
+    async def _read_confirmations(self, tools) -> None:
+        """Each reply from someone whose confirmation is still open is read once."""
+        sent = {e.data["thread_id"]: e.data["role"] for e in self._events(tools, "confirmation_sent")}
+        read = {e.data["message_id"] for e in self._events(tools, "confirmation_read")}
+        settled = {e.data["thread_id"] for e in self._events(tools, "confirmation_read")
+                   if e.data["read"]["status"] != "not_addressed"}
+        if not sent:
+            return
+        details = await tools._details()
+        for message in tools._messages():
+            if not isinstance(message, InboundMessage):
+                continue
+            thread = str(message.thread_id)
+            if thread not in sent or thread in settled or str(message.message_id) in read:
+                continue
+            current = details.current.model_dump(exclude_none=True) if details else {}
+            result = await self._call(tools, "read_confirmation",
+                                      {"details_sent": current, "reply": message.text})
+            phones = [
+                {"said": number, "record": tools._record_phones(details)}
+                for number in phones_in(message.text)
+            ] if details else []
+            matches = [p["said"] in p["record"] for p in phones]
+            self._trace(tools.case, "confirmation_read", thread_id=thread, role=sent[thread],
+                        message_id=str(message.message_id), read=result.model_dump(mode="json"),
+                        phones_match_record=matches)
+            if result.status != "not_addressed":
+                settled.add(thread)
+
+    def _confirmations_view(self, tools) -> list[dict]:
+        sent = {e.data["thread_id"]: e.data["role"] for e in self._events(tools, "confirmation_sent")}
+        latest = {}
+        for event in self._events(tools, "confirmation_read"):
+            latest[event.data["thread_id"]] = event.data
+        return [
+            {
+                "role": role,
+                "status": latest[thread]["read"]["status"] if thread in latest else "no reply yet",
+                "corrections": latest[thread]["read"]["corrections"] if thread in latest else [],
+                "phones_they_wrote_match_record": latest[thread]["phones_match_record"] if thread in latest else [],
+            }
+            for thread, role in sent.items()
+        ]
+
+    def _held_view(self, tools) -> list[dict]:
+        """Held messages whose person has since replied."""
+        held = []
+        for event in self._events(tools, "held"):
+            role = CoordinationRole(event.data["role"])
+            contact = tools._contact(role, event.data.get("holder_step"))
+            thread = tools.store.find_thread(contact) if contact else None
+            if thread is None or tools._awaiting_reply(thread.thread_id):
+                continue
+            later = [m for m in tools.store.thread_messages(thread.thread_id)
+                     if isinstance(m, OutboundMessage) and m.claimed_at > event.recorded_at]
+            if not later:
+                held.append({"to": role.value, "message": event.data["message"], "why": event.data["why"]})
+        return held
+
+    # The report
+
+    async def _report(self, case, tools):
+        try:
+            # Checked first, so no report is written while a reply is still owed.
+            tools._require_replies_in()
+        except ToolRefused as refusal:
+            return None, [str(refusal)]
+        content = {
+            "order": tools.observation()["case"],
+            "messages": tools.observation()["messages"],
+            "confirmations": self._confirmations_view(tools),
+            "chain": self._chain_view(tools),
+        }
+        feedback = None
+        while True:
+            report = await self._call(tools, "write_report", content | ({"fix": feedback} if feedback else {}))
+            try:
+                verdict = await self._call(tools, "review_report", content | {"report": report.model_dump(mode="json")})
+            except DependencyFailure as failure:
+                self._trace(case, "review_failed", code=failure.code)
+                tools.review_concern = "Not reviewed: the reviewer failed."
+                break
+            if verdict.verdict == "pass":
+                break
+            tools.blocks += 1
+            self._trace(case, "blocked", target="report", verdict=verdict.model_dump(mode="json"))
+            fix = f"Reviewer blocked check {verdict.check}: {verdict.issue} Do instead: {verdict.what_to_do}"
+            if tools.blocks >= MAX_BLOCKS:
+                # Owner: a report blocked twice still goes, labelled, and the case is flagged.
+                tools.review_concern = fix
+                tools.store.flag_case(case.merchant_id, case.case_id, reason="report_blocked", at=tools.clock())
+                break
+            if verdict.source == "decision":
+                return None, [fix]
+            feedback = fix
+        tools.report = report
+        causes = tools._causes()
+        _, refused = await self._run(
+            tools,
+            AgentAction(
+                thought="split",
+                tool="update_theory",
+                cause_number=causes[0].number if causes else None,
+                cause_description=report.where_it_stands[:400],
+                cause_state=CauseState.OPEN,
+                evidence_refs=(),
+            ),
+        )
+        if refused:
+            return None, refused
+        return await self._run(
+            tools,
+            AgentAction(
+                thought="split",
+                tool="propose_to_manager",
+                what_happened=report.what_happened,
+                proposed_solution=report.suggestion,
+                claim_numbers=tuple(range(1, len(tools._claims()) + 1)),
+                unknowns=report.unknowns,
+                established=(),
+                cause_tests=(),
+                does_not_fit=(),
+            ),
+        )
+
+    # After the report
+
+    def _latest_from(self, tools, role):
+        participants = tools._participants()
+        for number in range(len(tools._messages()), 0, -1):
+            message = tools._messages()[number - 1]
+            if isinstance(message, InboundMessage) and participants[message.thread_id].role == role:
+                return number, message
+        return None, None
+
+    async def _after_report(self, case, tools) -> WakeOutcome:
+        number, message = self._latest_from(tools, CoordinationRole.BRANCH_MANAGER)
+        proposal = tools._proposal()
+        read = await self._call(tools, "read_decision", {"report": proposal.text, "manager_reply": message.text})
+        if read.kind == "unclear":
+            ask = Message(role=CoordinationRole.BRANCH_MANAGER, kind="question",
+                          need=read.question_to_manager or "Ask what should happen.")
+            problems = await self._deliver(case, tools, ask, "The manager's reply did not settle what should happen.")
+            if problems:
+                self._trace(case, "chain_result", result=None, refused=problems)
+            return WakeOutcome("waiting")
+        quote = read.quote if read.quote and read.quote in message.text else message.text
+        # A task is not a decision on the order: the report is set aside, so a new one can follow,
+        # and nobody is told a decision. The manager_task event says why.
+        decision = {"approve": "approve", "change": "change", "task": "decline", "decline": "decline"}[read.kind]
+        _, refused = await self._run(
+            tools,
+            AgentAction(thought="split", tool="record_decision", decision=decision,
+                        message_number=number, quote=quote),
+        )
+        if refused:
+            self._trace(case, "chain_result", result=None, refused=refused)
+            return WakeOutcome("failed", "decision_not_recorded")
+        if read.kind == "task":
+            self._trace(case, "manager_task", proposal_id=str(proposal.proposal_id), task=read.task or quote)
+            return await self._steps(case, tools, "investigating")
+        people = [(CoordinationRole.MERCHANT, None)]
+        people += [(CoordinationRole.PARCEL_HOLDER, step) for step in self._holder_steps(tools)]
+        acting = False
+        for role, step in people:
+            if tools._contact(role, step) is None:
+                continue
+            asks = role.value in read.who_must_act
+            acting = acting or asks
+            closing = Message(role=role, holder_step=step, kind="result",
+                              need=read.what_happens or "The manager has decided.")
+            problems = await self._deliver(case, tools, closing, "The manager decided.",
+                                           kind="closing", asks_to_act=asks)
+            if problems:
+                self._trace(case, "chain_result", result=None, refused=problems)
+        if not acting:
+            await self._run(
+                tools,
+                AgentAction(thought="split", tool="close_case", basis="manager",
+                            reason="The manager decided and everyone was told.",
+                            message_number=number, quote=quote),
+            )
+        return WakeOutcome(tools.finished or "waiting")
+
+    async def _follow_through(self, case, tools) -> bool:
+        """An answer to "will you do it". Returns whether one was handled."""
+        awaiting = [r for r in tools.store.case_commitments(case.merchant_id, case.case_id)
+                    if r.state in (CommitmentState.AWAITING, CommitmentState.NO_ANSWER)]
+        handled = False
+        for record in awaiting:
+            replies = [m for m in tools.store.thread_messages(record.thread_id)
+                       if isinstance(m, InboundMessage) and m.received_at >= record.asked_at]
+            if not replies:
+                continue
+            reply = replies[-1]
+            proposal = tools._proposal()
+            read = await self._call(tools, "read_follow_through",
+                                    {"decision": proposal.decision_words, "reply": reply.text})
+            handled = True
+            if read.answer == "unclear":
+                continue
+            quote = read.quote if read.quote and read.quote in reply.text else reply.text
+            number = next(n for n, m in enumerate(tools._messages(), start=1)
+                          if getattr(m, "message_id", None) == reply.message_id)
+            await self._run(tools, AgentAction(thought="split", tool="record_follow_through",
+                                               answer=read.answer, message_number=number, quote=quote))
+        still = [r for r in tools.store.case_commitments(case.merchant_id, case.case_id)
+                 if r.state == CommitmentState.AWAITING]
+        if handled and not still:
+            number, message = self._latest_from(tools, CoordinationRole.BRANCH_MANAGER)
+            if message is not None:
+                await self._run(
+                    tools,
+                    AgentAction(thought="split", tool="close_case", basis="manager",
+                                reason="Everyone who had to act answered.",
+                                message_number=number, quote=message.text),
+                )
+        return handled
+
+
+class SplitCoordinator(CaseCoordinator):
+    """Reminders are written by a model (owner), falling back to the fixed text if that fails."""
+
+    def __init__(self, *args, calls: Calls, limits, allowance, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.calls, self.limits, self.allowance = calls, limits, allowance
+
+    async def _remind(self, case, deadline) -> None:
+        thread = self.store.load_thread(deadline.thread_id)
+        participants = {p.thread_id: p.role for p in self.store.participants(case.merchant_id, case.case_id)}
+        role = participants.get(deadline.thread_id)
+        conversation = [
+            {"they_said": m.text} if isinstance(m, InboundMessage) else {"we_said": m.request.text}
+            for m in self.store.thread_messages(thread.thread_id)
+        ]
+        context = EvaluationContext(self.limits, self.allowance)
+
+        def trace(kind, **data):
+            self.store.add_trace(case.merchant_id, CaseTraceEvent(
+                case_id=case.case_id, kind=kind,
+                data=json.loads(json.dumps(data, default=str, ensure_ascii=False)), recorded_at=self.clock()))
+
+        brief = {"kind": "reminder", "to": role.value if role else "person",
+                 "order_number": case.company_order_number,
+                 "language_known": any(isinstance(m, InboundMessage) for m in self.store.thread_messages(thread.thread_id)) or role == CoordinationRole.MERCHANT,
+                 "conversation_with_them": conversation}
+        try:
+            written = await self.calls.ask("write_message", brief, context, trace)
+            verdict = await self.calls.ask("review_message", brief | {"message": written.model_dump(mode="json")}, context, trace)
+        except DependencyFailure:
+            return await super()._remind(case, deadline)
+        if verdict.verdict == "block":
+            trace("blocked", target="reminder", verdict=verdict.model_dump(mode="json"))
+            return await super()._remind(case, deadline)
+        number = case.company_order_number
+        text = written.text if number in written.text else f"Order {number}: {written.text}"
+        if written.arabic_text and not brief["language_known"]:
+            text = f"{text}\n\n{written.arabic_text}"
+        if self.policy.simulated:
+            text = f"SIMULATED - no real delivery\n{text}"
+        await self.messenger.send(deadline.thread_id, ((case.merchant_id, case.case_id),), text,
+                                  dedupe_key=f"reminder:{deadline.deadline_id}")
+
+
+def split_coordinator(store, messaging, company, policy, clock, *, actor_reference, calls,
+                      limits, allowance, router=None):
+    return SplitCoordinator(
+        store,
+        messaging,
+        company,
+        policy,
+        lambda messenger: SplitAgent(store, messenger, company, policy, None, limits=limits,
+                                     allowance=allowance, clock=clock, calls=calls),
+        actor_reference=actor_reference,
+        router=router,
+        clock=clock,
+        calls=calls,
+        limits=limits,
+        allowance=allowance,
+    )
+
+
+def live_split_coordinator(agent_settings, reviewer_settings, store, messaging, company, policy,
+                           clock, actor_reference):
+    """Luna for deciding, writing and reading; Haiku for both reviewers (owner, M65)."""
+    from wasel_runtime.coordination_agent import LiveCoordinationModel
+    from wasel_runtime.geography.settings import load_geo_settings
+    from wasel_runtime.geography.usage import UsageLedger
+
+    luna, haiku = load_geo_settings(agent_settings), load_geo_settings(reviewer_settings)
+    ledger = UsageLedger(luna.usage_ledger, luna.total_usage_usd)
+    calls = Calls({
+        name: LiveCoordinationModel(haiku if name in REVIEWERS else luna,
+                                    schema=schema.model_json_schema(), schema_name=f"split_{name}")
+        for name, schema in SCHEMAS.items()
+    })
+    router = ReplyRouter(
+        LiveCoordinationModel(luna, schema=RoutingDecision.model_json_schema(),
+                              schema_name="coordination_reply_route"),
+        limits=luna.limits, allowance=ledger,
+    )
+    return split_coordinator(store, messaging, company, policy, clock, actor_reference=actor_reference,
+                             calls=calls, limits=luna.limits, allowance=ledger, router=router)

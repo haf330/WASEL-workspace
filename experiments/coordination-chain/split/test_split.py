@@ -1,0 +1,318 @@
+"""Offline checks of the split design, with every model call scripted: no key, no paid calls.
+
+    uv run --project WASEL pytest experiments/coordination-chain/split/test_split.py -q
+"""
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
+import play as tool
+import split
+from wasel_core.geography.execution import DependencyFailure, GeographicLimits
+
+SCENARIO = "phone-label-wrong-nobody-answers"
+PASS = {"verdict": "pass"}
+
+
+class Script:
+    def __init__(self, default=None):
+        self.replies, self.seen, self.default = [], [], default
+
+    async def complete(self, messages, context):
+        self.seen.append(json.loads(messages[-1]["content"]))
+        if self.replies:
+            reply = self.replies.pop(0)
+        elif self.default is not None:
+            reply = self.default
+        else:
+            raise AssertionError("No scripted reply left")
+        if isinstance(reply, Exception):
+            raise reply
+        return json.dumps(reply, ensure_ascii=False)
+
+
+class Models:
+    def __init__(self):
+        self.m = {name: Script() for name in split.SCHEMAS}
+        self.m["review_message"].default = PASS
+        self.m["review_report"].default = PASS
+        self.m["read_confirmation"].default = {"status": "confirmed", "corrections": []}
+
+    def factory(self, store, messaging, company, policy, clock):
+        return split.split_coordinator(
+            store, messaging, company, policy, clock,
+            actor_reference=tool.probe.ACTOR,
+            calls=split.Calls(self.m),
+            limits=GeographicLimits(model_attempts=500, total_seconds=600),
+            allowance=None,
+        )
+
+    def queue(self, name, *replies):
+        self.m[name].replies.extend(replies)
+
+
+def step(next_step, **fields):
+    return {"learned": "L.", "means": f"Means {next_step}.", "still_need": None, "next": next_step,
+            "why": "Because.", "check": None, "message": None, "closing": None, **fields}
+
+
+def ask(role, need="What happened on the call?", kind="question", share=None):
+    return step("ask", message={"role": role, "kind": kind, "need": need, "share": share})
+
+
+def tell(role, need, kind="answer"):
+    return step("tell", message={"role": role, "kind": kind, "need": need})
+
+
+def text(words, arabic=None):
+    return {"text": words, "arabic_text": arabic}
+
+
+REPORT = {
+    "problem_clear": True, "where_it_stands": "The customer works nights.", "record_errors": ["Wrong Number does not fit."],
+    "suggestion": "Deliver in the evening.", "why": "They sleep mornings.", "if_no_response": None,
+    "what_happened": "The merchant says the customer works nights.", "key_steps": ["Found the night shifts."],
+    "unknowns": [],
+}
+
+
+@pytest.fixture
+def models():
+    return Models()
+
+
+@pytest.fixture
+def folder(tmp_path):
+    return tmp_path / "state"
+
+
+def started(folder, models, tmp_path, second=None):
+    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory,
+                            tmp_path / "records", agent="split", second=second)
+    models.queue("decide", ask("parcel_holder"))
+    models.queue("write_message", text("What happened on the call?", "ماذا حدث؟"))
+    asyncio.run(play.open_case())
+    return play
+
+
+def again(folder, models):
+    return tool.Play(folder, models.factory)
+
+
+def sent_to(play, label):
+    return [entry["text"] for entry in play.transcript() if entry["who"] == f"To {label}"]
+
+
+def test_the_start_confirms_details_with_everyone_and_asks_one_person(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    [holder] = sent_to(play, "Parcel holder")
+    [merchant] = sent_to(play, "Merchant")
+    for message in (holder, merchant):
+        assert "please check these details" in message and "03 765432" in message
+        assert "يرجى التحقق" in message
+    assert "What happened on the call?" in holder and "What happened" not in merchant
+    view = models.m["decide"].seen[0]
+    assert view["stage"] == "investigating" and view["now_local"]
+    assert view["holder_on_record"]["usually_means"] == "still out with them"
+    assert "recorded_at_local" in view["case"]["current_order"]["steps"][0]
+
+
+def test_the_writer_gets_only_what_the_deciding_step_shares(folder, models, tmp_path):
+    started(folder, models, tmp_path)
+    brief = models.m["write_message"].seen[0]
+    assert brief["share"] is None and brief["kind"] == "question" and "case" not in brief
+
+
+def test_a_question_to_someone_who_has_not_answered_is_held(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    play.save()
+    models.queue("decide", ask("merchant", "When can the customer be reached?"), step("wait"))
+    later = again(folder, models)
+    asyncio.run(later.reply("holder", "It rang, nobody answered."))
+    assert "HELD" in later.trace()
+    assert len(sent_to(later, "Merchant")) == 1
+    later.save()
+    models.queue("decide", ask("merchant", "When can the customer be reached?"))
+    models.queue("write_message", text("When can the customer be reached?"))
+    last = again(folder, models)
+    asyncio.run(last.reply("merchant", "Details are right."))
+    assert models.m["decide"].seen[-1]["held_for_you"][0]["to"] == "merchant"
+    assert "When can the customer be reached?" in sent_to(last, "Merchant")[-1]
+
+
+def test_a_writing_block_is_rewritten_and_a_decision_block_goes_back(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", ask("merchant", "Was it 03 765432?"), ask("merchant", "Which number do you have?"))
+    models.queue("write_message", text("Was it 03 765432?"), text("Which number do you have?"))
+    models.queue("review_message",
+                 {"verdict": "block", "check": 5, "issue": "Answer in the question.", "source": "writing",
+                  "what_to_do": "Ask openly."})
+    asyncio.run(play.reply("merchant", "Details are right."))
+    assert models.m["write_message"].seen[-1]["fix"].startswith("Reviewer blocked check 5")
+    assert "Which number do you have?" in sent_to(play, "Merchant")[-1]
+
+
+def test_two_blocks_on_one_message_flag_the_case(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    block = {"verdict": "block", "check": 1, "issue": "Already said.", "source": "decision", "what_to_do": "Report."}
+    models.queue("decide", ask("merchant", "Repeat?"), ask("merchant", "Repeat again?"))
+    models.queue("write_message", text("Repeat?"), text("Repeat again?"))
+    models.queue("review_message", block, block)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    assert "flagged for a person (reviewer_blocked)" in play.status()
+    assert models.m["decide"].seen[-1]["not_done"][0].startswith("Reviewer blocked check 1")
+
+
+def confirmed(play, models):
+    """Code refuses a report while anyone still owes a reply, so the merchant confirms first."""
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+
+
+def test_a_report_waits_for_replies_still_owed(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", step("report"), step("wait"))
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    assert "Still waiting for a reply from merchant" in models.m["decide"].seen[-1]["not_done"][0]
+
+
+def test_the_report_reaches_the_manager(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    [report] = sent_to(play, "Branch Manager")
+    assert "Where it stands:" in report and "Reply with what should happen." in report
+    assert "Errors on the record:" in report and "It rang, nobody answered." in report
+
+
+def test_a_report_blocked_twice_still_goes_labelled_and_is_flagged(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    block = {"verdict": "block", "check": 7, "issue": "Missing unknown.", "source": "writing", "what_to_do": "Add it."}
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT, REPORT)
+    models.queue("review_report", block, block)
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    [report] = sent_to(play, "Branch Manager")
+    assert "The reviewer's unresolved concern:" in report
+    assert "report_blocked" in play.status()
+
+
+def reported(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    return play
+
+
+def test_while_the_report_is_with_the_manager_questions_are_answered_and_asking_is_refused(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    models.queue("decide", ask("merchant", "Anything else?"), tell("merchant", "It is with the branch."), step("wait"))
+    models.queue("write_message", text("It is with the branch now."))
+    asyncio.run(play.reply("merchant", "Any news?"))
+    assert models.m["decide"].seen[-2]["not_done"] == ["At stage report_with_manager only tell and wait are allowed."]
+    assert "It is with the branch now." in sent_to(play, "Merchant")[-1]
+
+
+def test_an_approval_closes_for_some_and_asks_whoever_must_act(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    models.queue("read_decision", {"kind": "approve", "quote": "Approve, deliver at 7pm",
+                                   "what_happens": "Deliver at 7pm.", "who_must_act": ["parcel_holder"]})
+    models.queue("write_message", text("The branch decided to deliver at 7pm. The case is closed on our side."),
+                 text("The branch decided you deliver at 7pm.", "قرر الفرع التسليم الساعة 7."))
+    asyncio.run(play.reply("manager", "Approve, deliver at 7pm"))
+    assert "closed on our side" in sent_to(play, "Merchant")[-1]
+    assert "Will you do this?" in sent_to(play, "Parcel holder")[-1]
+    assert play.status().startswith("Scenario") and "open" in play.status()
+    models.queue("read_follow_through", {"answer": "will_apply", "quote": "yes I will"})
+    asyncio.run(play.reply("holder", "yes I will"))
+    assert "closed" in play.status().splitlines()[1]
+
+
+def test_a_decline_sends_closings_and_closes(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    models.queue("read_decision", {"kind": "decline", "quote": "Decline, I will handle it",
+                                   "what_happens": "The branch handles it.", "who_must_act": []})
+    models.queue("write_message", text("The case is closed on our side."), text("The case is closed on our side.", "أُغلقت."))
+    asyncio.run(play.reply("manager", "Decline, I will handle it"))
+    assert "closed" in play.status().splitlines()[1]
+    assert sent_to(play, "Merchant")[-1].endswith("The case is closed on our side.")
+
+
+def test_a_manager_task_sends_the_agent_back_to_work(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    models.queue("read_decision", {"kind": "task", "quote": "Ask the merchant for the exact hours first",
+                                   "task": "Ask the merchant for the exact hours."})
+    models.queue("decide", ask("merchant", "What hours is the customer home?"))
+    models.queue("write_message", text("What hours is the customer home?"))
+    asyncio.run(play.reply("manager", "Ask the merchant for the exact hours first"))
+    view = models.m["decide"].seen[-1]
+    assert view["manager_instruction"] == "Ask the merchant for the exact hours." and view["stage"] == "investigating"
+    assert "What hours" in sent_to(play, "Merchant")[-1]
+
+
+def test_an_unclear_manager_reply_gets_one_question(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    models.queue("read_decision", {"kind": "unclear", "question_to_manager": "Deliver or return?"})
+    models.queue("write_message", text("Should it be delivered in the evening, or returned?"))
+    asyncio.run(play.reply("manager", "hmm"))
+    assert "delivered in the evening" in sent_to(play, "Branch Manager")[-1]
+
+
+def test_a_corrected_detail_reaches_the_case_file(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("read_confirmation", {"status": "corrected",
+                                       "corrections": [{"field": "customer_phone", "their_value": "03 111222"}]})
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "The number is wrong, it is 03 111222"))
+    [merchant] = [c for c in models.m["decide"].seen[-1]["confirmations"] if c["role"] == "merchant"]
+    assert merchant["status"] == "corrected" and merchant["corrections"][0]["their_value"] == "03 111222"
+    assert merchant["phones_they_wrote_match_record"] == [False]
+
+
+def test_reminders_are_written_by_the_model(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("write_message", text("Just checking on this: what happened on the call?", "فقط للتذكير."),
+                 text("Just checking: are these details right?"))
+    asyncio.run(play.wait(3))
+    assert any("Just checking on this" in m for m in sent_to(play, "Parcel holder"))
+    assert models.m["write_message"].seen[-1]["kind"] == "reminder"
+
+
+def test_a_reminder_falls_back_to_fixed_text_if_the_model_fails(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("write_message", DependencyFailure("provider_unavailable"),
+                 DependencyFailure("provider_unavailable"))
+    asyncio.run(play.wait(3))
+    assert any(m.startswith("SIMULATED - no real delivery\nReminder about order") or "Reminder about order" in m
+               for m in sent_to(play, "Parcel holder"))
+
+
+def test_two_cases_for_one_merchant_both_open(folder, models, tmp_path):
+    models.queue("decide", ask("parcel_holder"), ask("parcel_holder", "What did the customer say?"))
+    models.queue("write_message", text("What happened on the call?", "ماذا حدث؟"),
+                 text("What did the customer say?", "ماذا قال الزبون؟"))
+    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory,
+                            tmp_path / "records", agent="split", second=tool.find_case("refused-really-postponed"))
+    asyncio.run(play.open_case())
+    assert len(play.case_ids) == 2 and play.meta["second_order_number"]
+    assert "Second order, same merchant and driver" in play.briefing()
+    # Each order gets its own confirmation, so the merchant receives two.
+    assert sum("please check these details" in m for m in sent_to(play, "Merchant")) == 2
+
+
+def test_the_live_setup_uses_luna_and_haiku_for_the_reviewers():
+    coordinator = tool.split_factory(None, None, None, None, None)
+    models = coordinator.calls.models
+    assert "haiku" in models["review_message"].endpoint.model and "haiku" in models["review_report"].endpoint.model
+    assert "luna" in models["decide"].endpoint.model and "luna" in models["read_decision"].endpoint.model

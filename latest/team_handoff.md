@@ -38,6 +38,10 @@ remote main refs. The enclosing workspace commit is the paired closing record.
 at least, because the two are similar in essence and delay triggers would build on the same agent. Keep any unfinished work on a branch or in the workspace, push nothing that changes
 coordination behaviour, and tell Moustafa. `experiments/stage4-delay-spec/` stays as an offline specification. The owner will say when to resume. M64.
 
+## Split design test copy — built, 2026-11-05
+
+The chain loop is now split into deciding, message-writing and report-writing calls with Haiku reviewers, a code-sent confirmation, held questions and an after-decision stage, in `experiments/coordination-chain/split/` (`play.py start --agent split`). Offline checks only so far. Decisions: `experiments/coordination-chain/draft_split_prompts.md`; they would revise M10, M47, M55 and M59–M63 if adopted. Application unchanged.
+
 ## Chain loop test copy — 2026-11-04
 
 The owner was not convinced by the rethink below and set a simpler direction: the agent works like support staff and chains its reasoning. A rough test copy is in `experiments/coordination-chain/`, played with `play.py start --agent chain`. Offline checks only so far. Application unchanged.

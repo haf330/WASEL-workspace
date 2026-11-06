@@ -4,6 +4,10 @@
 
 Owner: build what `experiments/coordination-chain/draft_split_prompts.md` records, in the test copy only: deciding, message-writing and report-writing prompts; Haiku message and report reviewers that only block, with two blocks flagging; the code-sent confirmation; held questions; answering people; model-written reminders; the after-decision stage with its gate; case-file times and holder meaning; send-check changes; and a play option for two cases on one merchant. Offline checks with scripted models, then the owner plays. Ask the owner instead of assuming. Decisions API later. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `7e48150`.
 
+### Progress — 2026-11-05
+
+Built in `experiments/coordination-chain/split/`, 18 offline checks with every model call scripted; the play tool gained `--agent split` and `--second`. Owner answers recorded in the draft. Choices made while building are listed in the split README for the owner to confirm. Live play next.
+
 ## Chain loop test copy — intention, 2026-11-04
 
 The owner was not convinced by the rethink and set a simpler direction: imagine how support staff handle a rejected cancellation, simulate that, and improve the loop. Their steps: start from one message each from the issuer and the merchant, read the order, analyze, contact whoever is needed, analyze the answer, act, and repeat until there is a solution. The agent reports to the Branch Manager, who decides, and it passes on the decision. Silence: ask again, then assess other useful options. Tools are also evidence, so say what each can return. Build a rough test copy under `experiments/coordination-chain/` and let the owner play it. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `d26298a`.

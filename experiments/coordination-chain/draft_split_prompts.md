@@ -30,6 +30,12 @@ by letting the play tool open two cases for one merchant. Reminders are written 
 language, answering anything they asked. Send checks: M47 stays for the agent's own messages, and the confirmation may show the order's
 details; the confirmation plus the first question count as one message. New look-up tools and more case-file facts are left for later.
 
+Build answers, owner 2026-11-05: a small Luna call reads each confirmation reply and lists corrected details; code compares phones.
+While the case is open the agent always answers questions within its scope, including while the report is with the manager, and passes
+any new fact to the manager. The agent does what the manager tells it, within its limits, and reports again; nobody else can change the
+manager's decision. Reminders, the manager's included, are model-written. The confirmation is in English and Arabic. A small Luna call
+reads the answer to "will you do it", with the person's exact words; a refusal goes to the manager as today (M33).
+
 Code routes: every step uses prompt 1. A message is written with prompt 2 and checked by prompt 4. A report is written with prompt 3 and
 checked by prompt 5.
 

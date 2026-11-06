@@ -228,6 +228,13 @@ def prepare_order(case, folder: Path):
     settings = settings_in(folder)
     SimulatorState.initialize(settings.simulator_database)
     company = SimulatedCompany(settings)
+    number = add_order(company, case)
+    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+    return settings, company, number
+
+
+def add_order(company, case) -> str:
+    """Add the scenario's rejected order to an existing simulator. No model calls."""
     number = company.state.add_portal_order(MERCHANT)
     for step in case["steps"]:
         # Hours apart, so simulator timestamps do not look like evidence of a bulk entry.
@@ -247,8 +254,7 @@ def prepare_order(case, folder: Path):
     company.coordination.reject_cancellation(
         number, case["rejection"], CONTACTS["merchant"]
     )
-    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
-    return settings, company, number
+    return number
 
 
 async def run_case(case, folder: Path, helper: Helper):

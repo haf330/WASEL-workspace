@@ -25,8 +25,10 @@ from uuid import UUID, uuid4
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain"))
+sys.path.insert(0, str(ROOT / "experiments/coordination-chain/split"))
 import chain
 import live_probe as probe
+import split
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.domain.coordination import DeadlineState, InboundMessage
@@ -87,7 +89,14 @@ def chain_factory(store, messaging, company, policy, clock):
     )
 
 
-FACTORIES = {"reviewed": live_factory, "chain": chain_factory}
+def split_factory(store, messaging, company, policy, clock):
+    """The split design: Luna decides, writes and reads; Haiku reviews (owner, 2026-11-05)."""
+    return split.live_split_coordinator(
+        AGENT_SETTINGS, REVIEWER_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
+    )
+
+
+FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory}
 
 
 def prepare_live() -> None:
@@ -104,6 +113,8 @@ class Play:
         self.folder, self.factory = folder, factory
         self.meta = json.loads((folder / "play.json").read_text(encoding="utf-8"))
         self.case = find_case(self.meta["scenario"])
+        second = self.meta.get("second_scenario")
+        self.second = find_case(second) if second else None
         settings = probe.settings_in(folder)
         self.company = SimulatedCompany(settings)
         self.policy = FilePolicy(settings).get_policy()
@@ -115,18 +126,23 @@ class Play:
 
     @classmethod
     def create(
-        cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS, agent="reviewed"
+        cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS,
+        agent="reviewed", second: dict | None = None,
     ):
-        """Set up the order and the run record. Makes no model calls, and wakes nobody yet."""
+        """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
+
+        With `second`, the same merchant and driver also have that scenario's order open, to test
+        how replies are routed between two cases."""
         folder.mkdir(parents=True)
         _, company, number = probe.prepare_order(case, folder)
+        second_number = probe.add_order(company, second) if second else None
         try:
             output = folder.relative_to(ROOT)
         except ValueError:
             output = folder
         record = run_records.begin(
             probe="play",
-            label=f"play-{agent}-{case['id']}",
+            label=f"play-{agent}-{case['id']}" + (f"-and-{second['id']}" if second else ""),
             change=change,
             settings_path=AGENT_SETTINGS,
             test_values={
@@ -135,9 +151,11 @@ class Play:
                 "agent": agent,
                 "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8"),
                 "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
+                "split_prompts": split.PROMPT if agent == "split" else None,
+                "second_case": second,
             },
             runs=1,
-            only=[case["id"]],
+            only=[case["id"], *([second["id"]] if second else [])],
             output=output,
             base=records,
         )
@@ -148,8 +166,11 @@ class Play:
             "scenario": case["id"],
             "agent": agent,
             "order_number": number,
+            "second_scenario": second["id"] if second else None,
+            "second_order_number": second_number,
             "merchant": probe.MERCHANT,
             "case_id": None,
+            "case_ids": [],
             "started_clock": company.state.now().isoformat(),
             "paused_at": time.time(),
             "shown": [],
@@ -183,13 +204,24 @@ class Play:
     def case_id(self):
         return UUID(self.meta["case_id"]) if self.meta["case_id"] else None
 
+    @property
+    def case_ids(self):
+        values = self.meta.get("case_ids") or ([self.meta["case_id"]] if self.meta["case_id"] else [])
+        return [UUID(value) for value in values]
+
     # What the owner sees
 
     def briefing(self) -> str:
-        case = self.case
+        text = self._briefing(self.case, self.meta["order_number"])
+        if self.second:
+            text += "\n\n--- Second order, same merchant and driver ---\n\n"
+            text += self._briefing(self.second, self.meta["second_order_number"])
+        return text
+
+    def _briefing(self, case, order_number) -> str:
         lines = [
             f"Scenario: {case['id']} ({case['family']})",
-            f"Order: {self.meta['order_number']}",
+            f"Order: {order_number}",
             "",
             "Company steps:",
         ]
@@ -265,10 +297,17 @@ class Play:
     def _case_state(self) -> str:
         if self.case_id is None:
             return "not opened"
-        case = self.store.load_case(self.meta["merchant"], self.case_id)
-        if not case.is_open:
-            return f"closed ({case.closure_reason})"
-        return f"open, flagged for a person ({case.flag_reason})" if case.flagged_at else "open"
+        states = []
+        for case_id in self.case_ids:
+            case = self.store.load_case(self.meta["merchant"], case_id)
+            if not case.is_open:
+                state = f"closed ({case.closure_reason})"
+            elif case.flagged_at:
+                state = f"open, flagged for a person ({case.flag_reason})"
+            else:
+                state = "open"
+            states.append(state if len(self.case_ids) == 1 else f"{case.company_order_number}: {state}")
+        return "; ".join(states)
 
     def _notices(self) -> list[str]:
         """Faults the owner must know about. The rest of the trace stays hidden unless asked."""
@@ -316,9 +355,12 @@ class Play:
         )
 
     def _trace(self):
-        if self.case_id is None:
-            return ()
-        return self.store.case_trace(self.meta["merchant"], self.case_id)
+        events = [
+            event
+            for case_id in self.case_ids
+            for event in self.store.case_trace(self.meta["merchant"], case_id)
+        ]
+        return sorted(events, key=lambda event: event.recorded_at)
 
     def cost(self) -> Decimal:
         return sum(
@@ -339,6 +381,31 @@ class Play:
 
     def _trace_line(self, event) -> str:
         at, data = self._hours(event.recorded_at), event.data
+        if event.kind == "chain_step" and "stage" in data:
+            step = data["step"]
+            lines = [
+                f"STEP {at} ({data['stage']}): {step['next']}",
+                f"Learned: {step['learned']}",
+                f"Means: {step['means']}",
+                f"Still need: {step['still_need']}",
+                f"Why: {step['why']}",
+            ]
+            if step.get("check"):
+                lines.append(f"Check: {step['check']}")
+            if step.get("message"):
+                m = step["message"]
+                share = f" | Share: {m['share']}" if m.get("share") else ""
+                lines.append(f"Message to {m['role']} ({m['kind']}): {m['need']}{share}")
+            return "\n".join(lines)
+        if event.kind == "call":
+            if data["name"] == "decide":
+                return f"CALL {at}: decide"
+            result = json.dumps(data["result"], ensure_ascii=False)[:700]
+            return f"CALL {at}: {data['name']} -> {result}"
+        if event.kind in (
+            "blocked", "held", "confirmation_sent", "confirmation_read", "manager_task", "review_failed"
+        ):
+            return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False)[:600]}"
         if event.kind == "chain_step":
             step = data["step"]
             lines = [
@@ -407,8 +474,9 @@ class Play:
     # What moves the case
 
     async def open_case(self) -> None:
-        [opened] = await self._coordinator().poll_rejections(self.meta["merchant"])
-        self.meta["case_id"] = str(opened.case_id)
+        opened = await self._coordinator().poll_rejections(self.meta["merchant"])
+        self.meta["case_id"] = str(opened[0].case_id)
+        self.meta["case_ids"] = [str(case.case_id) for case in opened]
         self.save()
 
     async def reply(self, person: str, text: str) -> str:
@@ -424,7 +492,11 @@ class Play:
         return ""
 
     def _pending(self):
-        deadlines = self.store.case_deadlines(self.meta["merchant"], self.case_id)
+        deadlines = [
+            deadline
+            for case_id in self.case_ids
+            for deadline in self.store.case_deadlines(self.meta["merchant"], case_id)
+        ]
         return sorted(
             (d for d in deadlines if d.state == DeadlineState.PENDING), key=lambda d: d.due_at
         )
@@ -519,6 +591,7 @@ def main() -> None:
     starting.add_argument("scenario")
     starting.add_argument("--change", required=True, help="What changed since the last run, and why.")
     starting.add_argument("--agent", choices=sorted(FACTORIES), default="reviewed")
+    starting.add_argument("--second", help="Also open this scenario's order for the same merchant.")
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
     every.add_argument("--all", action="store_true", help="The whole conversation.")
@@ -544,8 +617,9 @@ def main() -> None:
         prepare_live()
         stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
         name = f"{stamp}-{case['id']}"
+        second = find_case(args.second) if args.second else None
         play = Play.create(
-            case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent
+            case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent, second=second
         )
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
