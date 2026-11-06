@@ -71,7 +71,20 @@ class Closing(Record):
     step_sequence: int
 
 
+class Known(Record):
+    fact: str = Field(max_length=300)
+    source: str = Field(max_length=80)
+
+
+class PersonState(Record):
+    who: str = Field(max_length=80)
+    stands: str = Field(max_length=300)
+    know: tuple[Known, ...] = ()
+    dont_know: tuple[str, ...] = ()
+
+
 class DecideStep(Record):
+    states: tuple[PersonState, ...] = ()
     learned: str
     means: str
     still_need: str | None = None
@@ -180,6 +193,7 @@ class Blocked(Exception):
 class SplitTools(CaseTools):
     report: Report | None = None
     review_concern: str | None = None
+    people_states: list | None = None
     telling = False
     told: frozenset = frozenset()
 
@@ -210,6 +224,12 @@ class SplitTools(CaseTools):
         lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
+        states = getattr(self, "people_states", None) or []
+        if states:
+            lines += ["", "Where each person stands:"]
+            for state in states:
+                unknown = "; ".join(state.get("dont_know") or ())
+                lines.append(f"- {state['who']}: {state['stands']}" + (f" Not known: {unknown}." if unknown else ""))
         if report.key_steps:
             lines += ["", "How WASEL got here:"]
             lines += [f"{n}. {text}" for n, text in enumerate(report.key_steps, start=1)]
@@ -247,6 +267,7 @@ class SplitAgent(ToolLoopAgent):
     async def _loop(self, case, tools, context) -> WakeOutcome:
         tools.__class__ = SplitTools
         tools.report, tools.review_concern, tools.telling, tools.told = None, None, False, frozenset()
+        tools.people_states = None
         tools.checked_conclusion = True
         tools.model_context = context
         tools.blocks = 0
@@ -370,12 +391,31 @@ class SplitAgent(ToolLoopAgent):
         view["confirmations"] = self._confirmations_view(tools)
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
+        view["people_states"] = self._states(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
         if task:
             view["manager_instruction"] = task
         if not_done:
             view["not_done"] = not_done
+        return view
+
+    def _states(self, tools) -> list[dict]:
+        """The latest states the deciding step wrote; each step builds on these."""
+        for event in reversed(self._events(tools, "chain_step")):
+            states = event.data["step"].get("states")
+            if states:
+                return states
+        return []
+
+    def _report_case(self, tools) -> dict:
+        """The full case file for the report writer and reviewer, opening messages included."""
+        view = self._case_file(tools, "investigating", [])
+        for key in ("not_done", "held_for_you", "stage"):
+            view.pop(key, None)
+        view["everything_said"] = [
+            {"role": claim.role.value, "words": claim.statement.text} for claim in tools._claims()
+        ]
         return view
 
     def _chain_view(self, tools) -> list[dict]:
@@ -448,10 +488,7 @@ class SplitAgent(ToolLoopAgent):
         return await self._send(case, tools, message.role, message.holder_step, written, kind, asks_to_act)
 
     async def _review_message(self, tools, brief, written):
-        content = brief | {
-            "message": written.model_dump(mode="json"),
-            "case": {"messages": tools.observation()["messages"], "order": tools.observation()["case"]},
-        }
+        content = brief | {"message": written.model_dump(mode="json"), "case": self._report_case(tools)}
         try:
             return await self._call(tools, "review_message", content)
         except DependencyFailure as failure:
@@ -637,12 +674,7 @@ class SplitAgent(ToolLoopAgent):
             tools._require_replies_in()
         except ToolRefused as refusal:
             return None, [str(refusal)]
-        content = {
-            "order": tools.observation()["case"],
-            "messages": tools.observation()["messages"],
-            "confirmations": self._confirmations_view(tools),
-            "chain": self._chain_view(tools),
-        }
+        content = self._report_case(tools)
         feedback = None
         while True:
             report = await self._call(tools, "write_report", content | ({"fix": feedback} if feedback else {}))
@@ -666,6 +698,7 @@ class SplitAgent(ToolLoopAgent):
                 return None, [fix]
             feedback = fix
         tools.report = report
+        tools.people_states = self._states(tools)
         causes = tools._causes()
         _, refused = await self._run(
             tools,

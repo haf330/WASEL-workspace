@@ -195,6 +195,35 @@ def test_the_report_reaches_the_manager(folder, models, tmp_path):
     assert "Errors on the record:" in report and "It rang, nobody answered." in report
 
 
+CUSTOMER = {"who": "customer", "stands": "Unreachable so far.",
+            "know": [{"fact": "The number is correct.", "source": "merchant"}],
+            "dont_know": ["When they can be reached."]}
+
+
+def test_states_carry_to_the_next_step_and_into_the_report(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    models.queue("decide", step("report", states=[CUSTOMER]))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
+    [report] = sent_to(play, "Branch Manager")
+    assert "Where each person stands:" in report
+    assert "- customer: Unreachable so far. Not known: When they can be reached." in report
+    said = [entry["words"] for entry in models.m["write_report"].seen[-1]["everything_said"]]
+    assert "Keep it. The number is correct." in said
+    assert models.m["write_report"].seen[-1]["people_states"][0]["who"] == "customer"
+
+
+def test_the_next_step_sees_the_last_states(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", step("wait", states=[CUSTOMER]))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", ask("merchant", "When can the customer be reached?"))
+    models.queue("write_message", text("When can the customer be reached?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert models.m["decide"].seen[-1]["people_states"][0]["stands"] == "Unreachable so far."
+
+
 def test_a_report_blocked_twice_still_goes_labelled_and_is_flagged(folder, models, tmp_path):
     play = started(folder, models, tmp_path)
     confirmed(play, models)

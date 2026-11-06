@@ -6,7 +6,7 @@ Owner: build what `experiments/coordination-chain/draft_split_prompts.md` record
 
 ### Progress — 2026-11-05
 
-Built in `experiments/coordination-chain/split/`, 18 offline checks with every model call scripted; the play tool gained `--agent split` and `--second`. Owner answers recorded in the draft. Choices made while building are listed in the split README for the owner to confirm. Live play next.
+Built in `experiments/coordination-chain/split/`, 18 offline checks with every model call scripted; the play tool gained `--agent split` and `--second`. Owner answers recorded in the draft. Choices made while building are listed in the split README for the owner to confirm. R065, the first live run: confirmations, review and the driver-first question worked, but it reported after one retry without asking why the customer does not answer, and the report was weak. Owner idea, built: the deciding step keeps a state for each person except the manager (merchant, each holder, the customer), and decides from all of them; this replaces the R063 check. The report shows the states. Fixes: the report writer and reviewers get the full case file and the trust rule; check 4 no longer counts agreeing with an uncontradicted account as taking sides; reviewers know who the agent can reach. Replayed as R066.
 
 ## Chain loop test copy — intention, 2026-11-04
 
