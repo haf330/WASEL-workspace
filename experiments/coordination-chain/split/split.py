@@ -89,6 +89,8 @@ class PersonState(Record):
 
 
 class DecideStep(Record):
+    # First and unlimited, so the model reasons before it commits (M56).
+    thinking: str
     states: tuple[PersonState, ...] = ()
     learned: str
     means: str

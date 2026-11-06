@@ -60,6 +60,12 @@ async def opening(case: dict) -> dict:
              for m in questions if m["to"] != "branch_manager"), None),
         "steps": steps,
         "blocked": [e.data for e in trace if e.kind == "blocked"],
+        "decide_output_tokens": [
+            m.get("completion_tokens") or 0
+            for e in trace if e.kind == "call" and e.data["name"] == "decide"
+            for m in e.data["model"]
+        ],
+        "thinking_chars": [len(step.get("thinking") or "") for step in steps],
         "outcome": next((e.data for e in reversed(trace) if e.kind == "wake_finished"), {}),
         "failed": any(e.kind == "wake_failed" for e in trace),
         "cost_usd": str(sum(
@@ -125,6 +131,14 @@ async def main() -> None:
     summary = {
         "case_runs": len(results),
         "blocks": sum(len(r["blocked"]) for r in results),
+        "decide_output_tokens_mean": round(
+            sum(sum(r["decide_output_tokens"]) for r in results)
+            / max(sum(len(r["decide_output_tokens"]) for r in results), 1)
+        ),
+        "thinking_chars_mean": round(
+            sum(sum(r["thinking_chars"]) for r in results)
+            / max(sum(len(r["thinking_chars"]) for r in results), 1)
+        ),
         "failed_or_flagged": sum(1 for r in results if r["failed"] or r["outcome"].get("status") == "flagged"),
         "agent_cost_usd": str(sum(Decimal(r["cost_usd"]) for r in results)),
         "output": str(out.relative_to(ROOT)),

@@ -1,0 +1,84 @@
+{
+ "id": "R070",
+ "probe": "first-messages",
+ "label": "split-openings",
+ "status": "finished",
+ "started_at": "2026-11-06T12:35:14+00:00",
+ "change": "Owner: free thinking field first in the deciding step (M56); answers only to people who wrote; only the merchant knows the customer's availability; do not ask what the record shows.",
+ "explanation": "First-message check after adding a free thinking field first, plus three general fixes. All 15 openings clean on Claude's reading: each asks the driver one open question about what happened, no parcel-possession or availability questions to the driver, and every merchant got only the confirmation. Deciding output rose from about 710 to 1,213 tokens, with about 830 characters of thinking per step; cost stayed 2.1 cents. The reviewer blocked nothing. One run each, first step only.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "d40579f",
+  "changed_files": [
+   "experiments/coordination-chain/split/first_messages.py",
+   "experiments/coordination-chain/split/prompts/decide.md",
+   "experiments/coordination-chain/split/split.py",
+   "experiments/coordination-chain/split/test_split.py"
+  ]
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v8",
+   "fingerprint": "7a950618662c"
+  },
+  "test-first-messages": {
+   "name": "test-first-messages-v2",
+   "fingerprint": "55a08ec04f6c"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": "all",
+ "output": "scratch/coordination-first-messages/20261106T123514Z",
+ "finished_at": "2026-11-06T12:36:37+00:00",
+ "summary": {
+  "case_runs": 15,
+  "blocks": 0,
+  "decide_output_tokens_mean": 1213,
+  "thinking_chars_mean": 827,
+  "failed_or_flagged": 0,
+  "agent_cost_usd": "0.020762420",
+  "output": "scratch/coordination-first-messages/20261106T123514Z"
+ },
+ "providers_seen": []
+}

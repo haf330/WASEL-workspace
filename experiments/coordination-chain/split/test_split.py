@@ -58,7 +58,7 @@ class Models:
 
 
 def step(next_step, **fields):
-    return {"learned": "L.", "means": f"Means {next_step}.", "still_need": None, "next": next_step,
+    return {"thinking": "Scripted thinking.", "learned": "L.", "means": f"Means {next_step}.", "still_need": None, "next": next_step,
             "why": "Because.", "check": None, "message": None, "closing": None, **fields}
 
 
@@ -376,6 +376,12 @@ def test_an_answer_needs_something_they_wrote(folder, models, tmp_path):
     assert models.m["decide"].seen[-1]["not_done"] == [
         "parcel_holder has not written anything to answer. Tell them nothing."
     ]
+
+
+def test_thinking_comes_first_and_has_no_limit():
+    schema = split.DecideStep.model_json_schema()
+    assert next(iter(schema["properties"])) == "thinking"
+    assert "maxLength" not in schema["properties"]["thinking"]
 
 
 def test_each_unknown_names_who_could_tell():
