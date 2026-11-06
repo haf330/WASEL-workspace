@@ -325,6 +325,14 @@ class SplitAgent(ToolLoopAgent):
                 return None, ["ask is for question or request; tell is for answer, result or manager_update."]
             if message.kind == "manager_update" and message.role != CoordinationRole.BRANCH_MANAGER:
                 return None, ["A manager_update goes to the branch_manager."]
+            if expects and stage == "investigating":
+                waiting = self._open_question_elsewhere(tools, message)
+                if waiting:
+                    # Owner: one by one as evidence arrives. Silence past the deadline frees it.
+                    return None, [
+                        f"Your question to {waiting} is still unanswered, and their answer may change "
+                        "what to ask next. Wait for it."
+                    ]
             problems = await self._deliver(case, tools, message, step.why)
             if problems:
                 return None, problems
@@ -350,6 +358,23 @@ class SplitAgent(ToolLoopAgent):
             )
         await self._send_confirmations(case, tools)
         return await self._run(tools, AgentAction(thought="split", tool="wait", reason=step.why[:500]))
+
+    def _open_question_elsewhere(self, tools, message) -> str | None:
+        """Someone else who has the agent's own question, not just a confirmation, unanswered."""
+        target = tools._contact(message.role, message.holder_step)
+        participants = tools._participants()
+        for thread_id, participant in participants.items():
+            thread = tools.store.load_thread(thread_id)
+            if target is not None and thread.recipient == target:
+                continue
+            if not tools._awaiting_reply(thread_id):
+                continue
+            last = [m for m in tools.store.thread_messages(thread_id) if isinstance(m, OutboundMessage)]
+            if last and last[-1].dedupe_key.startswith("wake:") and not last[-1].dedupe_key.startswith(
+                "wake:confirm:"
+            ):
+                return participant.role.value
+        return None
 
     async def _run(self, tools, action):
         try:

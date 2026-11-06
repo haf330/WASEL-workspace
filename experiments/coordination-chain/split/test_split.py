@@ -150,23 +150,25 @@ def test_a_question_to_someone_who_has_not_answered_is_held(folder, models, tmp_
 
 def test_a_writing_block_is_rewritten_and_a_decision_block_goes_back(folder, models, tmp_path):
     play = started(folder, models, tmp_path)
+    confirmed(play, models)
     models.queue("decide", ask("merchant", "Was it 03 765432?"), ask("merchant", "Which number do you have?"))
     models.queue("write_message", text("Was it 03 765432?"), text("Which number do you have?"))
     models.queue("review_message",
                  {"verdict": "block", "check": 5, "issue": "Answer in the question.", "source": "writing",
                   "what_to_do": "Ask openly."})
-    asyncio.run(play.reply("merchant", "Details are right."))
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
     assert models.m["write_message"].seen[-1]["fix"].startswith("Reviewer blocked check 5")
     assert "Which number do you have?" in sent_to(play, "Merchant")[-1]
 
 
 def test_two_blocks_on_one_message_flag_the_case(folder, models, tmp_path):
     play = started(folder, models, tmp_path)
+    confirmed(play, models)
     block = {"verdict": "block", "check": 1, "issue": "Already said.", "source": "decision", "what_to_do": "Report."}
     models.queue("decide", ask("merchant", "Repeat?"), ask("merchant", "Repeat again?"))
     models.queue("write_message", text("Repeat?"), text("Repeat again?"))
     models.queue("review_message", block, block)
-    asyncio.run(play.reply("merchant", "Details are right."))
+    asyncio.run(play.reply("holder", "It rang, nobody answered."))
     assert "flagged for a person (reviewer_blocked)" in play.status()
     assert models.m["decide"].seen[-1]["not_done"][0].startswith("Reviewer blocked check 1")
 
@@ -340,6 +342,23 @@ def test_two_cases_for_one_merchant_both_open(folder, models, tmp_path):
     assert "Second order, same merchant and driver" in play.briefing()
     # Each order gets its own confirmation, so the merchant receives two.
     assert sum("please check these details" in m for m in sent_to(play, "Merchant")) == 2
+
+
+def test_a_question_waits_while_another_question_is_unanswered(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", ask("merchant", "When can the customer be reached?"), step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    refusal = models.m["decide"].seen[-1]["not_done"][0]
+    assert refusal.startswith("Your question to parcel_holder is still unanswered")
+    assert len(sent_to(play, "Merchant")) == 1
+
+
+def test_a_confirmation_alone_does_not_hold_a_question(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", ask("parcel_holder", "Which number did you call?"))
+    models.queue("write_message", text("Which number did you call?", "أي رقم اتصلت؟"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "Which number did you call?" in sent_to(play, "Parcel holder")[-1]
 
 
 def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof():
