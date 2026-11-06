@@ -117,6 +117,8 @@ def test_the_start_confirms_details_with_everyone_and_asks_one_person(folder, mo
         assert "please check these details" in message and "03 765432" in message
         assert "يرجى التحقق" in message
     assert "What happened on the call?" in holder and "What happened" not in merchant
+    for message in (holder, merchant):
+        assert message.startswith("SIMULATED - no real delivery\nOrder ")
     view = models.m["decide"].seen[0]
     assert view["stage"] == "investigating" and view["now_local"]
     assert view["holder_on_record"]["usually_means"] == "still out with them"

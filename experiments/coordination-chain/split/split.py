@@ -498,7 +498,9 @@ class SplitAgent(ToolLoopAgent):
             prefix = "wake" if kind in EXPECTS_REPLY else kind
             confirmation = self._pending_confirmation(tools, thread) if kind in EXPECTS_REPLY else None
             if confirmation:
-                composed = f"{confirmation}\n\n{composed}"
+                label = "SIMULATED - no real delivery\n"
+                rest = composed.removeprefix(label)
+                composed = f"{label if rest != composed else ''}{confirmation}\n\n{rest}"
             await self._send_text(tools, role, thread, composed,
                                   f"{prefix}:{tools.wake.reference}:{thread.thread_id}", kind,
                                   confirmation=bool(confirmation))
@@ -556,7 +558,8 @@ class SplitAgent(ToolLoopAgent):
             if self._pending_confirmation(tools, thread) is None:
                 continue
             tools.store.add_participant(case.merchant_id, case.case_id, thread.thread_id, role, at=tools.clock())
-            await self._send_text(tools, role, thread, self._confirmation_text(tools),
+            label = "SIMULATED - no real delivery\n" if tools.policy.simulated else ""
+            await self._send_text(tools, role, thread, label + self._confirmation_text(tools),
                                   f"wake:confirm:{case.case_id}:{thread.thread_id}", "confirmation",
                                   confirmation=True)
 
