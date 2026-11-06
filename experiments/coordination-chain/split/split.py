@@ -76,11 +76,16 @@ class Known(Record):
     source: str = Field(max_length=80)
 
 
+class Unknown(Record):
+    what: str = Field(max_length=300)
+    who_could_tell: Literal["merchant", "parcel_holder", "nobody"]
+
+
 class PersonState(Record):
     who: str = Field(max_length=80)
     stands: str = Field(max_length=300)
     know: tuple[Known, ...] = ()
-    dont_know: tuple[str, ...] = ()
+    dont_know: tuple[Unknown, ...] = ()
 
 
 class DecideStep(Record):
@@ -228,7 +233,7 @@ class SplitTools(CaseTools):
         if states:
             lines += ["", "Where each person stands:"]
             for state in states:
-                unknown = "; ".join(state.get("dont_know") or ())
+                unknown = "; ".join(item["what"] for item in state.get("dont_know") or ())
                 lines.append(f"- {state['who']}: {state['stands']}" + (f" Not known: {unknown}." if unknown else ""))
         if report.key_steps:
             lines += ["", "How WASEL got here:"]

@@ -199,7 +199,7 @@ def test_the_report_reaches_the_manager(folder, models, tmp_path):
 
 CUSTOMER = {"who": "customer", "stands": "Unreachable so far.",
             "know": [{"fact": "The number is correct.", "source": "merchant"}],
-            "dont_know": ["When they can be reached."]}
+            "dont_know": [{"what": "When they can be reached.", "who_could_tell": "merchant"}]}
 
 
 def test_states_carry_to_the_next_step_and_into_the_report(folder, models, tmp_path):
@@ -365,6 +365,11 @@ def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof(
     assert "The recorded reason is a label someone chose, not evidence." in split.PROMPT["decide"]
     assert "Never ask someone to prove or back up" in split.PROMPT["decide"]
     assert "9. It asks someone to prove or back up what they said." in split.PROMPT["review_message"]
+
+
+def test_each_unknown_names_who_could_tell():
+    assert "who_could_tell" in split.PROMPT["decide"]
+    assert split.Unknown.model_json_schema()["properties"]["who_could_tell"]
 
 
 def test_the_live_setup_uses_luna_and_haiku_for_the_reviewers():
