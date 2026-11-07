@@ -6,7 +6,9 @@ Owner, after R082: stop and fix, keeping the fixes general. The message writer a
 
 ### Progress — 2026-11-07
 
-Built: one writer line (ask only what `need` asks) and one deciding line (conditions go with whoever arranges the way forward; the merchant acts only within their role). 38 split and 12 play checks pass offline. No replay yet.
+Built: one writer line (ask only what `need` asks) and one deciding line (conditions go with whoever arranges the way forward; the merchant acts only within their role). 38 split and 12 play checks pass offline.
+
+R083 replay, stopped by the owner at the report: three questions, then a fitting report, no rescheduling questions, plain accounts. Open for discussion with the owner, not built: the report suggested the manager ask WASEL to locate the parcel; an "if they stay silent" line with nobody to wait on; the parcel line repeats "the parcel holder says"; a state line ends with "..".
 
 ## Rescheduling stays with the manager; read plain meaning — intention, 2026-11-07
 
