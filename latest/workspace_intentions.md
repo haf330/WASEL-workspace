@@ -6,7 +6,9 @@ Owner, after R079 (the first replay to reach a fitting report): fix what R079 sh
 
 ### Progress — 2026-11-07
 
-Built in the split copy: `roles.json` given to deciding, writing, report writing and decision reading; the reframed goal; ask what decides between stories and ways forward first; the record rule's exception; no hedging in reports; no writer-added "will you do it"; details kept with what they belong to; `waiting_for` in the case file; the parcel line format. T009 gained a role-limits question. 35 split and 12 play checks pass offline, Ruff clean. Replay with the owner next.
+Built in the split copy: `roles.json` given to deciding, writing, report writing and decision reading; the reframed goal; ask what decides between stories and ways forward first; the record rule's exception; no hedging in reports; no writer-added "will you do it"; details kept with what they belong to; `waiting_for` in the case file; the parcel line format. T009 gained a role-limits question. 35 split and 12 play checks pass offline, Ruff clean.
+
+R080 replay, closed after approval: role limits held through the report and closings (no task for the driver, no double question), no doubt voiced, started with the driver. Left: the parcel question still came after the customer's details (the "matters whichever is true" wording let it skip the separating question, and the parcel claim was flipped only once, rated low); the report still hedged and its parcel source text was clumsy.
 
 ## Remove doubt, outcome-aimed states and different stories — intention, 2026-11-07
 
