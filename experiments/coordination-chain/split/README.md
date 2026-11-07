@@ -11,7 +11,7 @@ reviewer blocked the right question and its suggested message led the agent astr
 
 | Call | Model | Job |
 |---|---|---|
-| `decide` | Luna | One chain step: thinking, scenarios and the most plausible one, states, learned, means, still need, next, why; what to share |
+| `decide` | Luna | One chain step: thinking, scenarios and the most plausible one, person states (with wants, can do, blocks), the parcel, ways forward, learned, means, still need, next, why; what to share |
 | `write_message` | Luna | Question, request, answer, result, manager update, reminder or closing |
 | `write_report` | Luna | The report to the Branch Manager |
 | `read_confirmation` | Luna | Lists details someone corrected |
@@ -19,7 +19,7 @@ reviewer blocked the right question and its suggested message led the agent astr
 | `read_follow_through` | Luna | Reads the answer to "will you do it" |
 
 **What code does:** sends each person the order's details to confirm, in English and Arabic, with the agent's first question to one of
-them; holds a question for someone who has not answered; compares phone numbers people write with the record; adds the local time, times of
+them; holds a question for someone who has not answered; compares phone numbers people write with the record (it no longer hides the company's phone, owner 2026-11-07); adds the local time, times of
 steps and messages, and what the holder on record usually means; records the manager's decision, sends the closing messages, asks whoever must act whether they will, and closes the case.
 
 **Choices made while building, for the owner to confirm:**

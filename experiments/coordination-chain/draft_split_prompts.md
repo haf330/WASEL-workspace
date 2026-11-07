@@ -25,6 +25,15 @@ situation (including that the record may be wrong), each with what it fits, what
 plausibility; it drops stories something known rules out, names the most plausible and why, and its next move tests that story against
 its strongest rival or works whichever is true. The last step's scenarios come back as `your_last_scenarios`, to revise rather than restart.
 
+**Revision, owner, 2026-11-07 (after R078).** Remove what causes doubt: the trust rule no longer doubts on a conflict, and the conflict
+process of putting one account to another (from the chain plays R052–R062) is superseded; differences go into the states, scenarios and
+report, and questions ask what moves the order. No message says whether the record or anyone's account is reliable, and code no longer
+hides the company's phone to keep answers independent. States aim at outcomes: each person has wants, can_do and blocks; a parcel state
+(where it is, from whom, what does not fit) and ways forward (each outcome the case points to, what it needs, what is missing and from
+whom, who would act) are tracked and carried to the next step, built from the case, not a fixed list. Scenarios are private guesses that
+may suppose an account or the record is wrong, never voiced. Different stories: flip each claim in play, merge stories that predict the
+same, drop ones something known rules out. A separate scenario call is held for later.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

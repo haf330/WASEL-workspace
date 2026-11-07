@@ -322,7 +322,7 @@ def test_a_confirmation_alone_does_not_hold_a_question(folder, models, tmp_path)
 
 def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof():
     assert "The recorded reason is a label someone chose, not evidence." in split.PROMPT["decide"]
-    assert "Never ask someone to prove or back up" in split.PROMPT["decide"]
+    assert "Never ask someone to prove, back up or repeat" in split.PROMPT["decide"]
 
 
 def test_an_answer_needs_something_they_wrote(folder, models, tmp_path):
@@ -385,9 +385,11 @@ def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
 
 def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change():
     prompt = split.PROMPT["decide"]
-    assert "several different stories of what really happened, each covering the whole situation" in prompt
-    assert "whether the record itself could be wrong" in prompt
-    assert "tests the most plausible story against its strongest rival" in prompt
+    assert "several truly different stories of what really happened, each covering the whole situation" in prompt
+    assert "a story may suppose that someone's account, or the record, is wrong or incomplete" in prompt
+    assert "write a story in which that claim is false" in prompt
+    assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
+    assert "never doubt you voice" in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt
     assert "Once someone has answered a point" in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
@@ -415,3 +417,39 @@ def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leave
     assert "their latest account is what they told you" in prompt
     assert "ask what it now leaves unknown, and who could tell" in prompt
     assert "the parcel where someone can deliver it, someone able to act, and a customer who can receive" in prompt
+
+
+def test_no_rule_or_message_casts_doubt():
+    decide, writer = split.PROMPT["decide"], split.PROMPT["write_message"]
+    assert "Doubt only when" not in decide
+    assert "put the other account to them" not in decide
+    assert "Do not put one person's account to another to see who is right" in decide
+    assert "Never say in a message whether the record or its reason is reliable or verified" in decide
+    assert "never ask whether what someone said is true" in writer
+
+
+def test_states_aim_at_outcomes_and_track_the_parcel_and_ways_forward():
+    person = split.PersonState.model_json_schema()["properties"]
+    assert {"wants", "can_do", "blocks"} <= set(person)
+    fields = list(split.DecideStep.model_json_schema()["properties"])
+    assert fields.index("states") < fields.index("parcel") < fields.index("ways_forward") < fields.index("learned")
+    assert "**The parcel.**" in split.PROMPT["decide"] and "**Ways forward.**" in split.PROMPT["decide"]
+
+
+PARCEL = {"where": "Still at the warehouse.", "source": "parcel_holder", "said_otherwise": ["The record shows the driver."]}
+WAY = {"outcome": "Deliver tomorrow.", "needs": ["A driver with the parcel."],
+       "missing": [{"what": "When the customer can receive.", "who_could_tell": "merchant"}], "act": "branch"}
+
+
+def test_the_parcel_and_ways_forward_carry_to_the_next_step_and_the_report(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", step("wait", parcel=PARCEL, ways_forward=[WAY]))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It is still at the warehouse."))
+    seen = models.m["decide"].seen[-1]
+    assert seen["parcel_state"]["where"] == "Still at the warehouse."
+    assert seen["ways_forward"][0]["outcome"] == "Deliver tomorrow."
+    [report] = sent_to(play, "Branch Manager")
+    assert "Where the parcel is:\nStill at the warehouse. (from parcel_holder) Said otherwise: The record shows the driver." in report

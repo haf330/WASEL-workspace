@@ -84,8 +84,25 @@ class Unknown(Record):
 class PersonState(Record):
     who: str = Field(max_length=80)
     stands: str = Field(max_length=300)
+    # Aimed at outcomes (owner, 2026-11-07).
+    wants: str | None = Field(default=None, max_length=300)
+    can_do: str | None = Field(default=None, max_length=300)
+    blocks: str | None = Field(default=None, max_length=300)
     know: tuple[Known, ...] = ()
     dont_know: tuple[Unknown, ...] = ()
+
+
+class ParcelState(Record):
+    where: str = Field(max_length=300)
+    source: str = Field(max_length=120)
+    said_otherwise: tuple[str, ...] = ()
+
+
+class WayForward(Record):
+    outcome: str = Field(max_length=300)
+    needs: tuple[str, ...] = ()
+    missing: tuple[Unknown, ...] = ()
+    act: str | None = Field(default=None, max_length=200)
 
 
 class Scenario(Record):
@@ -104,6 +121,8 @@ class DecideStep(Record):
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     states: tuple[PersonState, ...] = ()
+    parcel: ParcelState | None = None
+    ways_forward: tuple[WayForward, ...] = ()
     learned: str
     means: str
     still_need: str | None = None
@@ -197,6 +216,7 @@ class Calls:
 class SplitTools(CaseTools):
     report: Report | None = None
     people_states: list | None = None
+    parcel_state: dict | None = None
     telling = False
     told: frozenset = frozenset()
 
@@ -227,6 +247,11 @@ class SplitTools(CaseTools):
         lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
+        parcel = getattr(self, "parcel_state", None)
+        if parcel:
+            other = "; ".join(parcel.get("said_otherwise") or ())
+            lines += ["", "Where the parcel is:", f"{parcel['where']} (from {parcel['source']})"
+                      + (f" Said otherwise: {other}." if other else "")]
         states = getattr(self, "people_states", None) or []
         if states:
             lines += ["", "Where each person stands:"]
@@ -269,6 +294,7 @@ class SplitAgent(ToolLoopAgent):
         tools.__class__ = SplitTools
         tools.report, tools.telling, tools.told = None, False, frozenset()
         tools.people_states = None
+        tools.parcel_state = None
         tools.checked_conclusion = True
         tools.model_context = context
         tools.confirm_values = None
@@ -438,6 +464,8 @@ class SplitAgent(ToolLoopAgent):
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
         view["people_states"] = self._states(tools)
+        view["parcel_state"] = self._latest(tools, "parcel")
+        view["ways_forward"] = self._latest(tools, "ways_forward")
         view["your_last_scenarios"] = self._scenarios(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
@@ -454,6 +482,14 @@ class SplitAgent(ToolLoopAgent):
             if states:
                 return states
         return []
+
+    def _latest(self, tools, key):
+        """The latest value the deciding step wrote for this key; each step builds on it."""
+        for event in reversed(self._events(tools, "chain_step")):
+            value = event.data["step"].get(key)
+            if value:
+                return value
+        return None
 
     def _scenarios(self, tools) -> dict:
         """The scenarios and choice from the latest step that weighed them, to revise rather than restart."""
@@ -566,7 +602,7 @@ class SplitAgent(ToolLoopAgent):
                                           arabic_text=written.arabic_text)
             )
             tools._check_outgoing(role, composed)
-            await tools._require_answers_stay_independent(thread, composed)
+            # Owner, 2026-11-07: no check that hides the company's phone to keep answers independent.
             if any(isinstance(m, OutboundMessage) and m.request.text == composed
                    for m in tools.store.thread_messages(thread.thread_id)):
                 return ["These exact words were already sent to this person."]
@@ -716,6 +752,7 @@ class SplitAgent(ToolLoopAgent):
         report = await self._call(tools, "write_report", content)
         tools.report = report
         tools.people_states = self._states(tools)
+        tools.parcel_state = self._latest(tools, "parcel")
         causes = tools._causes()
         _, refused = await self._run(
             tools,
