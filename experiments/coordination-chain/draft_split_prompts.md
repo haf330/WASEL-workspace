@@ -55,6 +55,10 @@ whether they could" for deliveries (it still applies to the merchant) and the pa
 time" in `roles.json`. Small tries now, such as a call, stay. Also: answers are read for their plain meaning, not split finer, and a
 correction replaces only what it changes.
 
+**Revision, owner, 2026-11-07 (after R082), kept general.** The message writer asks only what `need` asks and adds no question or request
+of its own. A condition someone sets for how a way forward happens belongs to that way forward and to whoever arranges it: it goes into
+`needs` and the report, not into a task for someone. The merchant is asked to do something only when their role covers it.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

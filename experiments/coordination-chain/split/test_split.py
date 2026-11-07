@@ -509,3 +509,10 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
     assert holder["cannot"][0].startswith("be asked whether or when they could deliver")
     assert "Rescheduling is the manager's too" in split.PROMPT["write_report"]
     assert "A new delivery or its time is arranged by the manager" in split.PROMPT["read_decision"]
+
+
+def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
+    assert "Ask only what `need` asks, and add no question or request of your own." in split.PROMPT["write_message"]
+    decide = split.PROMPT["decide"]
+    assert "A condition someone sets for how a way forward happens belongs to that way forward and to whoever arranges it" in decide
+    assert "Ask the merchant to do something only when their role covers it" in decide

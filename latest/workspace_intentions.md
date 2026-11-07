@@ -4,6 +4,10 @@
 
 Owner, after R082: stop and fix, keeping the fixes general. The message writer asks only what the deciding step gave it and adds no question of its own. Conditions someone sets for how a way forward happens belong to that way forward and to whoever arranges it, so they go into ways forward and the report rather than becoming a task for someone; the merchant is asked to do only what their role covers. Split copy only; offline checks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `9f41023` plus R082's closing.
 
+### Progress — 2026-11-07
+
+Built: one writer line (ask only what `need` asks) and one deciding line (conditions go with whoever arranges the way forward; the merchant acts only within their role). 38 split and 12 play checks pass offline. No replay yet.
+
 ## Rescheduling stays with the manager; read plain meaning — intention, 2026-11-07
 
 Owner, after R081 (holder first worked and the reasoning is improving): all rescheduling goes back to the manager for now; the agent does not ask the driver whether or when they could deliver unless the manager asks for that. Also build the two fixes from R081: read answers for what they plainly mean rather than splitting them finer, and when someone corrects part of their account keep the parts they did not change. Split copy only; offline checks; no replay until the owner asks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `faf949a` plus R081's closing.
