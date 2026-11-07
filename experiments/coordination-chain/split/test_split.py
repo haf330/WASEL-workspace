@@ -452,4 +452,38 @@ def test_the_parcel_and_ways_forward_carry_to_the_next_step_and_the_report(folde
     assert seen["parcel_state"]["where"] == "Still at the warehouse."
     assert seen["ways_forward"][0]["outcome"] == "Deliver tomorrow."
     [report] = sent_to(play, "Branch Manager")
-    assert "Where the parcel is:\nStill at the warehouse. (from parcel_holder) Said otherwise: The record shows the driver." in report
+    assert "Where the parcel is:\nStill at the warehouse (from parcel_holder). Said otherwise: The record shows the driver." in report
+
+
+def test_role_limits_reach_every_call_that_assigns_or_asks(folder, models, tmp_path):
+    play = reported(folder, models, tmp_path)
+    assert models.m["decide"].seen[-1]["role_limits"]["parcel_holder"]["cannot"]
+    assert models.m["write_message"].seen[-1]["role_limits"] == split.ROLES
+    assert models.m["write_report"].seen[-1]["role_limits"] == split.ROLES
+    models.queue("read_decision", {"kind": "decline", "quote": "Decline", "what_happens": "Branch handles it.",
+                                   "who_must_act": []})
+    models.queue("write_message", text("Closed A."), text("Closed B.", "مغلق."))
+    asyncio.run(play.reply("manager", "Decline"))
+    assert models.m["read_decision"].seen[-1]["role_limits"] == split.ROLES
+    assert "arrange, schedule or assign a delivery, a route, a driver or a return" in split.ROLES["parcel_holder"]["cannot"]
+
+
+def test_the_case_file_says_who_owes_only_the_confirmation(folder, models, tmp_path):
+    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory,
+                            tmp_path / "records", agent="split")
+    models.queue("decide", ask("merchant", "When can the customer receive?"))
+    models.queue("write_message", text("When can the customer receive?"))
+    asyncio.run(play.open_case())
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right. I do not know yet."))
+    waiting = {w["role"]: w["owes"] for w in models.m["decide"].seen[-1]["waiting_for"]}
+    assert waiting["parcel_holder"].startswith("only the order-details confirmation")
+
+
+def test_the_goal_and_order_of_questions_put_understanding_first():
+    decide = split.PROMPT["decide"]
+    assert "Your goal is to find out what happened and what each person can do" in decide
+    assert "First ask what decides between your stories and between the ways forward" in decide
+    assert "a story you are weighing depends on the record being wrong" in decide
+    assert "No hedging words" in split.PROMPT["write_report"]
+    assert "so do not ask it yourself" in split.PROMPT["write_message"]

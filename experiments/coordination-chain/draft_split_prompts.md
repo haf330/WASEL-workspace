@@ -34,6 +34,15 @@ whom, who would act) are tracked and carried to the next step, built from the ca
 may suppose an account or the record is wrong, never voiced. Different stories: flip each claim in play, merge stories that predict the
 same, drop ones something known rules out. A separate scenario call is held for later.
 
+**Revision, owner, 2026-11-07 (after R079).** A fixed store of role limits, `split/roles.json`, says what the merchant, parcel holder,
+Branch Manager, customer and WASEL can and cannot do; it is a draft, and what Talabetak really allows stays under T009. The deciding step,
+the writer, the report writer and the decision reader get it, so nobody is asked to arrange, schedule or coordinate what the manager
+arranges, and nobody but the manager acts on those. The goal is reframed from resolving the issue to finding out what happened and what
+each person can do, so the manager can decide how the order moves; the order-moving instruction stays for choosing questions. First ask
+what decides between stories and ways forward, then what a chosen way forward needs; the record may be asked about when a weighed story
+depends on it being wrong. Reports state accounts plainly with no hedging words; the writer does not add its own "will you do it"
+question; details stay with what they belong to; the case file's `waiting_for` says whether someone owes only the confirmation.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

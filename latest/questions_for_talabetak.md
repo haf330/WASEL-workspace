@@ -210,5 +210,11 @@ day, and which cases take the most effort?
 **Reaching people.** Is one manager responsible per branch, and for an order in transfer, is that the
 delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable?
 
+**What each role may do.** The test copy assumes a draft of role limits
+(`experiments/coordination-chain/split/roles.json`, 2026-11-07): merchants speak for and contact the customer and accept or refuse
+changes; parcel holders report what happened and where the parcel is and say whether they could deliver at a time, but do not arrange
+routes, drivers, warehouse handling or returns; Branch Managers decide and arrange. Is that right? May a driver arrange a redelivery or
+deal with the warehouse directly? May a merchant agree a new delivery time with the driver?
+
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?

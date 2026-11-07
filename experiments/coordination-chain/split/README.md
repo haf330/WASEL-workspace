@@ -7,6 +7,9 @@ unchanged, and its checked tools still run every send.
 reviewer blocked the right question and its suggested message led the agent astray. They are in history before this change
 (`prompts/review_*.md`, `score_reviewer.py`, `review_cases.json`).
 
+**Role limits.** `roles.json` says what each role can and cannot do (owner, 2026-11-07). It is a draft; company facts stay under T009.
+The deciding step, the writer, the report writer and the decision reader get it.
+
 **Calls, one prompt each, in `prompts/`:**
 
 | Call | Model | Job |

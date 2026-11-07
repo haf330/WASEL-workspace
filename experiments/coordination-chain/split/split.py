@@ -34,6 +34,8 @@ from wasel_core.memory.database import MemoryConflict
 
 PROMPTS = Path(__file__).with_name("prompts")
 PROMPT = {path.stem: path.read_text(encoding="utf-8") for path in PROMPTS.glob("*.md")}
+# What each role may do, a draft (owner, 2026-11-07); company facts stay under T009.
+ROLES = json.loads(Path(__file__).with_name("roles.json").read_text(encoding="utf-8"))["limits"]
 LOCAL = ZoneInfo("Asia/Beirut")
 MAX_STEPS_PER_WAKE = 8
 # No limit for now (owner, 2026-11-04): this only stops a runaway test.
@@ -250,8 +252,8 @@ class SplitTools(CaseTools):
         parcel = getattr(self, "parcel_state", None)
         if parcel:
             other = "; ".join(parcel.get("said_otherwise") or ())
-            lines += ["", "Where the parcel is:", f"{parcel['where']} (from {parcel['source']})"
-                      + (f" Said otherwise: {other}." if other else "")]
+            lines += ["", "Where the parcel is:", f"{parcel['where'].rstrip('.')} (from {parcel['source']})."
+                      + (f" Said otherwise: {other.rstrip('.')}." if other else "")]
         states = getattr(self, "people_states", None) or []
         if states:
             lines += ["", "Where each person stands:"]
@@ -460,7 +462,9 @@ class SplitAgent(ToolLoopAgent):
             if holder.kind == "person"
             else "back at a warehouse or branch",
         }
+        view["role_limits"] = ROLES
         view["confirmations"] = self._confirmations_view(tools)
+        view["waiting_for"] = self._waiting_view(tools)
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
         view["people_states"] = self._states(tools)
@@ -557,6 +561,7 @@ class SplitAgent(ToolLoopAgent):
             "why": why,
             "share": message.share,
             "must_act_on_decision": asks_to_act,
+            "role_limits": ROLES,
             "also_ask_to_confirm": self._unconfirmed(tools, thread),
             "language_known": known,
             "conversation_with_them": conversation,
@@ -725,6 +730,21 @@ class SplitAgent(ToolLoopAgent):
             for thread, role in sent.items()
         ]
 
+    def _waiting_view(self, tools) -> list[dict]:
+        """Who still owes a reply, and whether to the confirmation only or to the agent's own question."""
+        waiting = []
+        for thread_id, participant in tools._participants().items():
+            if not tools._awaiting_reply(thread_id):
+                continue
+            sent = [m for m in tools.store.thread_messages(thread_id) if isinstance(m, OutboundMessage)]
+            only_confirmation = bool(sent) and sent[-1].dedupe_key.startswith("wake:confirm:")
+            waiting.append({
+                "role": participant.role.value,
+                "owes": "only the order-details confirmation; you have not asked them anything yet"
+                if only_confirmation else "an answer to your question",
+            })
+        return waiting
+
     def _held_view(self, tools) -> list[dict]:
         """Held messages whose person has since replied."""
         held = []
@@ -795,7 +815,7 @@ class SplitAgent(ToolLoopAgent):
     async def _after_report(self, case, tools) -> WakeOutcome:
         number, message = self._latest_from(tools, CoordinationRole.BRANCH_MANAGER)
         proposal = tools._proposal()
-        read = await self._call(tools, "read_decision", {"report": proposal.text, "manager_reply": message.text})
+        read = await self._call(tools, "read_decision", {"report": proposal.text, "manager_reply": message.text, "role_limits": ROLES})
         if read.kind == "unclear":
             ask = Message(role=CoordinationRole.BRANCH_MANAGER, kind="question",
                           need=read.question_to_manager or "Ask what should happen.")
@@ -909,7 +929,7 @@ class SplitCoordinator(CaseCoordinator):
         brief = {"kind": "reminder", "to": role.value if role else "person",
                  "order_number": case.company_order_number,
                  "language_known": any(isinstance(m, InboundMessage) for m in self.store.thread_messages(thread.thread_id)) or role == CoordinationRole.MERCHANT,
-                 "conversation_with_them": conversation}
+                 "conversation_with_them": conversation, "role_limits": ROLES}
         try:
             written = await self.calls.ask("write_message", brief, context, trace)
         except DependencyFailure:

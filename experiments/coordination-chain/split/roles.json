@@ -1,0 +1,60 @@
+{
+  "status": "Draft agreed for the test copy on 2026-11-07. What Talabetak really allows each role is unverified and stays open under T009.",
+  "limits": {
+    "merchant": {
+      "can": [
+        "say what they know and what the customer told them",
+        "contact the customer, ask them something and pass on the answer",
+        "accept or refuse the cancellation",
+        "agree a change to the order, such as the price or a detail"
+      ],
+      "cannot": [
+        "arrange, schedule or assign a delivery",
+        "change company records"
+      ]
+    },
+    "parcel_holder": {
+      "can": [
+        "say what happened when they held the parcel or tried to deliver it",
+        "say where the parcel is, as far as they know",
+        "say whether they could deliver at a given time or on their route",
+        "try something small now if asked, such as a call or a visit, and say what happened"
+      ],
+      "cannot": [
+        "arrange, schedule or assign a delivery, a route, a driver or a return",
+        "coordinate with the warehouse or the branch on the case",
+        "change company records or cancel the order"
+      ]
+    },
+    "branch_manager": {
+      "can": [
+        "decide what happens to the order",
+        "arrange deliveries, routes, drivers, warehouse handling and returns",
+        "ask WASEL to find something out first"
+      ],
+      "cannot": [
+        "know facts of the case beyond what WASEL tells them"
+      ]
+    },
+    "customer": {
+      "can": [
+        "be reached only through the merchant"
+      ],
+      "cannot": [
+        "be contacted by WASEL"
+      ]
+    },
+    "wasel": {
+      "can": [
+        "ask the merchant, the parcel holders and the Branch Manager",
+        "tell them what they need to know",
+        "report to the Branch Manager"
+      ],
+      "cannot": [
+        "decide, arrange or promise anything",
+        "change company records",
+        "contact the customer"
+      ]
+    }
+  }
+}
