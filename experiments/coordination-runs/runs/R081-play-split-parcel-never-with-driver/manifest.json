@@ -2,10 +2,10 @@
  "id": "R081",
  "probe": "play",
  "label": "play-split-parcel-never-with-driver",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-07T15:31:04+00:00",
  "change": "Replay of R080. Stay with whoever gave the reason until their account covers what happened and where the parcel is; accounts written as '<role> says ...' with nothing that weakens them; fixed parcel source.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Holder-first ordering found the cause early. Slips: an over-fine reading of an answer, a lost earlier answer, and asking the driver about redelivery. Led to: rescheduling is the manager's, read plain meaning, keep unchanged parts after a correction.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,88 @@
  "scenarios": [
   "parcel-never-with-driver"
  ],
- "output": "scratch/coordination-play/20261107T173104-parcel-never-with-driver"
+ "output": "scratch/coordination-play/20261107T173104-parcel-never-with-driver",
+ "transcript": [
+  {
+   "at": "2026-11-08T09:31:26.641224+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-34132fffcec747c78566c4fb7acd15e3-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-34132fffcec747c78566c4fb7acd15e3-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — Could you describe what happened when you tried to deliver the order, including whether you tried to contact the customer, and where the parcel is now, as far as you know?\n\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — هل يمكنك وصف ما حدث عندما حاولت تسليم الطلب، بما في ذلك ما إذا كنت قد حاولت التواصل مع العميل، وأين توجد الطرد الآن حسب علمك؟"
+  },
+  {
+   "at": "2026-11-08T09:31:26.658308+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-34132fffcec747c78566c4fb7acd15e3-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-34132fffcec747c78566c4fb7acd15e3-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+  },
+  {
+   "at": "2026-11-08T09:31:27.307596+00:00",
+   "who": "Merchant said",
+   "text": "order details are correct"
+  },
+  {
+   "at": "2026-11-08T09:31:46.778597+00:00",
+   "who": "Parcel holder said",
+   "text": "order details are correct. as for the parcel, it is probably at the warehouse not with me"
+  },
+  {
+   "at": "2026-11-08T09:32:21.374100+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — Thanks. Could you tell me what happened during the delivery attempt, including whether you tried to deliver the parcel or contact the customer, and what happened?"
+  },
+  {
+   "at": "2026-11-08T09:32:21.937332+00:00",
+   "who": "Parcel holder said",
+   "text": "actually i did not call the customer since the parcel was left at the warehouse by mistake"
+  },
+  {
+   "at": "2026-11-08T09:33:01.173289+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — The parcel holder says the parcel was left at the warehouse by mistake, so they did not call the customer. Please contact the customer and ask what they would like to happen with the order now and when they can receive it, then let me know their answer."
+  },
+  {
+   "at": "2026-11-08T09:33:02.165987+00:00",
+   "who": "Merchant said",
+   "text": "the customer can receive anyday of the week at anytime"
+  },
+  {
+   "at": "2026-11-08T09:33:31.532804+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — Thanks. What would the customer like to happen with the order now?"
+  },
+  {
+   "at": "2026-11-08T09:33:31.984526+00:00",
+   "who": "Merchant said",
+   "text": "they still want it"
+  },
+  {
+   "at": "2026-11-08T09:33:53.346124+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — Thanks for clarifying. Where is the parcel now, as far as you know, and what do you know about whether it is still at the warehouse?"
+  },
+  {
+   "at": "2026-11-08T09:33:54.317760+00:00",
+   "who": "Parcel holder said",
+   "text": "the parcel was never loaded and is still at the warehouse."
+  },
+  {
+   "at": "2026-11-08T09:34:24.456722+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-34132fffcec747c78566c4fb7acd15e3-000001 — If the Branch Manager makes the parcel available to you, what would your availability be to deliver it to the customer today?"
+  }
+ ],
+ "finished_at": "2026-11-07T16:29:10+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.018534695"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }

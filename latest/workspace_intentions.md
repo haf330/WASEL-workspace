@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Rescheduling stays with the manager; read plain meaning — intention, 2026-11-07
+
+Owner, after R081 (holder first worked and the reasoning is improving): all rescheduling goes back to the manager for now; the agent does not ask the driver whether or when they could deliver unless the manager asks for that. Also build the two fixes from R081: read answers for what they plainly mean rather than splitting them finer, and when someone corrects part of their account keep the parts they did not change. Split copy only; offline checks; no replay until the owner asks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `faf949a` plus R081's closing.
+
 ## Hear whoever gave the reason first, and stop hedging — intention, 2026-11-07
 
 Owner, after R080: go back to addressing the parcel holder first, as before, and see how the new logic does; and fix the hedging in reports. Planned in the split copy: stay with whoever gave the reason until their account covers what happened and where the parcel is now, before asking others what a way forward needs; write accounts in a plain "<role> says ..." form in reports, states and the parcel state, adding nothing that weakens them; the parcel state's source becomes a fixed choice of who said it. The "matters whichever is true" wording is left as is to see the effect of the ordering alone. Offline checks, then a replay of `parcel-never-with-driver`. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `590fc5b`.
