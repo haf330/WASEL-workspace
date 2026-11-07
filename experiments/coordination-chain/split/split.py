@@ -94,9 +94,13 @@ class PersonState(Record):
     dont_know: tuple[Unknown, ...] = ()
 
 
+SOURCE_LABEL = {"merchant": "the merchant says", "parcel_holder": "the parcel holder says", "record": "the company record"}
+
+
 class ParcelState(Record):
     where: str = Field(max_length=300)
-    source: str = Field(max_length=120)
+    # A fixed choice, so the report names who said it and nothing else (owner, 2026-11-07).
+    source: Literal["merchant", "parcel_holder", "record"]
     said_otherwise: tuple[str, ...] = ()
 
 
@@ -252,7 +256,7 @@ class SplitTools(CaseTools):
         parcel = getattr(self, "parcel_state", None)
         if parcel:
             other = "; ".join(parcel.get("said_otherwise") or ())
-            lines += ["", "Where the parcel is:", f"{parcel['where'].rstrip('.')} (from {parcel['source']})."
+            lines += ["", "Where the parcel is:", f"{parcel['where'].rstrip('.')} ({SOURCE_LABEL.get(parcel['source'], parcel['source'])})."
                       + (f" Said otherwise: {other.rstrip('.')}." if other else "")]
         states = getattr(self, "people_states", None) or []
         if states:

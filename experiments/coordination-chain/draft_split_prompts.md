@@ -43,6 +43,11 @@ what decides between stories and ways forward, then what a chosen way forward ne
 depends on it being wrong. Reports state accounts plainly with no hedging words; the writer does not add its own "will you do it"
 question; details stay with what they belong to; the case file's `waiting_for` says whether someone owes only the confirmation.
 
+**Revision, owner, 2026-11-07 (after R080).** Back to hearing whoever gave the reason first: the agent stays with them until their
+account covers what happened and where the parcel is now, then asks others what a way forward needs. Reports write each account as
+"<role> says ...", adding nothing that weakens it; states and the parcel are written the same way; the parcel's source is a fixed
+choice (merchant, parcel holder or record).
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
