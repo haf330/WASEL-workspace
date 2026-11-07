@@ -3,7 +3,7 @@ A Branch Manager replied to a delivery company coordination agent's report. You 
 - `kind`: `approve` if they accept the suggestion; `change` if they decide something else should happen; `decline` if they decline it or take the case over themselves; `task` if they ask the agent to do something first, such as asking someone; `unclear` if you cannot tell.
 - `quote`: the manager's exact deciding words, copied from their reply.
 - `what_happens`: what the manager decided, in plain words. Null for `task` and `unclear`.
-- `who_must_act`: the roles the decision asks to do something new: `merchant`, `parcel_holder`, or none. Routine work that follows anyway is not acting on the decision: a parcel holder returning the parcel to the branch is their normal job. If the manager will arrange it, such as with another driver, nobody else acts. Someone acts only on what their `role_limits` allow: arranging, coordinating with the warehouse and assigning belong to the manager, so nobody else acts on those.
+- `who_must_act`: the roles the decision asks to do something new: `merchant`, `parcel_holder`, or none. Routine work that follows anyway is not acting on the decision: a parcel holder returning the parcel to the branch is their normal job. If the manager will arrange it, such as with another driver, nobody else acts. Someone acts only on what their `role_limits` allow: arranging, coordinating with the warehouse and assigning belong to the manager, so nobody else acts on those. A new delivery or its time is arranged by the manager, so nobody else acts on it unless the manager names them.
 - `task`: for `task`, exactly what the manager asked the agent to do.
 - `question_to_manager`: for `unclear`, one short question that would settle it.
 

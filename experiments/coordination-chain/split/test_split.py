@@ -414,7 +414,7 @@ def test_the_next_step_sees_the_last_scenarios(folder, models, tmp_path):
 
 def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leaves_unknown():
     prompt = split.PROMPT["decide"]
-    assert "their latest account is what they told you" in prompt
+    assert "the correction replaces only what it changes" in prompt
     assert "ask what it now leaves unknown, and who could tell" in prompt
     assert "the parcel where someone can deliver it, someone able to act, and a customer who can receive" in prompt
 
@@ -496,3 +496,16 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
     assert 'Write each account in the form "<role> says ..."' in report
     source = split.ParcelState.model_json_schema()["properties"]["source"]
     assert source["enum"] == ["merchant", "parcel_holder", "record"]
+
+
+def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():
+    decide = split.PROMPT["decide"]
+    assert "Rescheduling is the Branch Manager's" in decide
+    assert "Do not ask a parcel holder whether or when they could deliver, or to try a delivery, unless `manager_instruction` asks for it" in decide
+    assert "Read each answer for what it plainly means" in decide
+    assert "the correction replaces only what it changes: keep everything else they told you" in decide
+    holder = split.ROLES["parcel_holder"]
+    assert not any("could deliver at a given time" in item for item in holder["can"])
+    assert holder["cannot"][0].startswith("be asked whether or when they could deliver")
+    assert "Rescheduling is the manager's too" in split.PROMPT["write_report"]
+    assert "A new delivery or its time is arranged by the manager" in split.PROMPT["read_decision"]

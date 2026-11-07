@@ -48,6 +48,13 @@ account covers what happened and where the parcel is now, then asks others what 
 "<role> says ...", adding nothing that weakens it; states and the parcel are written the same way; the parcel's source is a fixed
 choice (merchant, parcel holder or record).
 
+**Revision, owner, 2026-11-07 (after R081).** All rescheduling goes back to the Branch Manager for now: the agent does not ask a parcel
+holder whether or when they could deliver, or to try a delivery, unless the manager asks for it; the report gives the customer's times as
+the merchant said them; nobody but the manager acts on a new delivery unless the manager names them. This supersedes "first ask them
+whether they could" for deliveries (it still applies to the merchant) and the parcel holder's "say whether they could deliver at a given
+time" in `roles.json`. Small tries now, such as a call, stay. Also: answers are read for their plain meaning, not split finer, and a
+correction replaces only what it changes.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
