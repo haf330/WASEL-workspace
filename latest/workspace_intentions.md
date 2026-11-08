@@ -6,7 +6,9 @@ Owner approved building Astra's merged plan (`experiments/coordination-chain/sta
 
 ### Progress — 2026-11-08
 
-Built as planned in the split copy (`split.py`, `prompts/decide.md`, `prompts/write_report.md`, `first_messages.py`, tests). 40 split and 12 play checks pass offline, Ruff clean. Replay next.
+Built as planned in the split copy (`split.py`, `prompts/decide.md`, `prompts/write_report.md`, `first_messages.py`, tests). 40 split and 12 play checks pass offline, Ruff clean.
+
+R085 replay, stopped by the owner after the first answers to try an idea: states read clearly (stories, two differences, one routed open question), no doubt voiced. Still missed: no question to the driver on how the parcel reached the warehouse while the record shows them holding it (the difference was listed, no question opened); parcel place copied in the first person; the merchant asked for the customer's times before asking the customer.
 
 ## State redesign debate: Claude vs Sol, judged by Astra — intention, 2026-11-08
 
