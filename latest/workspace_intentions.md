@@ -6,7 +6,7 @@ Owner, after R083: build the agreed batch and replay `parcel-never-with-driver` 
 
 ### Progress — 2026-11-08
 
-Built as planned in the split copy (`roles.json`, the deciding, writer and report prompts, `split.py`). 40 split and 12 play checks pass offline, Ruff clean. Replay of `parcel-never-with-driver` next.
+Built as planned in the split copy (`roles.json`, the deciding, writer and report prompts, `split.py`). 40 split and 12 play checks pass offline, Ruff clean. R084 replay, stopped by the owner at the report to rework the states: driver first, roles respected, no silent-line. The agent never asked the driver how an attempted delivery left the parcel at the warehouse (it marked the place as only the manager could tell); the report put doubt about the call in its unknowns and repeated the parcel label (the `where` wording was not changed in the prompt); `can_do` lists past actions and `stands` repeats facts. States next, with the owner.
 
 ## Writer asks only what it is given; conditions go with the arranger — intention, 2026-11-07
 
