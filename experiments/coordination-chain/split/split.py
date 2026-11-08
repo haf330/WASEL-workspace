@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from pydantic import Field, ValidationError
+from pydantic import Field, ValidationError, model_validator
 from wasel_core.coordination.agent import CaseCoordinator, ToolLoopAgent, WakeOutcome
 from wasel_core.coordination.compare import phones_in
 from wasel_core.coordination.routing import ReplyRouter, RoutingDecision
@@ -73,44 +73,75 @@ class Closing(Record):
     step_sequence: int
 
 
-class Known(Record):
-    fact: str = Field(max_length=300)
-    source: str = Field(max_length=80)
+# State redesign judged by GPT-6 Astra after a Claude/Sol debate, owner-approved 2026-11-08
+# (experiments/coordination-chain/state_redesign_plan.md).
 
 
-class Unknown(Record):
-    what: str = Field(max_length=300)
-    # branch_manager: for what only the manager can check or arrange (owner, 2026-11-08).
-    who_could_tell: Literal["merchant", "parcel_holder", "branch_manager", "nobody"]
+class PersonRef(Record):
+    role: Literal["merchant", "parcel_holder", "customer"]
+    holder_step: int | None = None
+
+
+class ContactRef(Record):
+    # Factual questions go only to people WASEL can reach; the manager is not a fact source.
+    role: Literal["merchant", "parcel_holder"]
+    holder_step: int | None = None
 
 
 class PersonState(Record):
-    who: str = Field(max_length=80)
-    stands: str = Field(max_length=300)
-    # Aimed at outcomes (owner, 2026-11-07).
-    wants: str | None = Field(default=None, max_length=300)
-    can_do: str | None = Field(default=None, max_length=300)
-    know: tuple[Known, ...] = ()
-    dont_know: tuple[Unknown, ...] = ()
+    who: PersonRef
+    story: str = Field(max_length=400)
+    wants: str | None = Field(default=None, max_length=160)
+    available: str | None = Field(default=None, max_length=160)
 
 
-SOURCE_LABEL = {"merchant": "The merchant says", "parcel_holder": "The parcel holder says", "record": "The company record shows"}
+class AccountSide(Record):
+    source: Literal["merchant", "parcel_holder", "customer", "record"]
+    holder_step: int | None = None
+    text: str = Field(max_length=200)
+
+
+class Difference(Record):
+    first: AccountSide
+    second: AccountSide
+
+
+class OpenQuestion(Record):
+    id: str = Field(max_length=12)
+    question: str = Field(max_length=240)
+    ask: ContactRef | None = None
+    why: str = Field(max_length=160)
+
+
+SOURCE_LABEL = {"merchant": "The merchant says", "parcel_holder": "The parcel holder says",
+                "customer": "The customer says, through the merchant", "record": "The company record shows"}
+ROLE_LABEL = {"merchant": "Merchant", "parcel_holder": "Parcel holder", "customer": "Customer", "record": "Record"}
+
+
+def _sentence(text: str) -> str:
+    text = text.strip()
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
+def _who(ref: dict) -> str:
+    role = ref.get("role") or ref.get("source")
+    label = ROLE_LABEL.get(role, role)
+    if role == "customer":
+        label += " (through the merchant)"
+    return label
 
 
 class ParcelState(Record):
-    where: str = Field(max_length=300)
-    # A fixed choice, so the report names who said it and nothing else (owner, 2026-11-07).
-    source: Literal["merchant", "parcel_holder", "record"]
-    said_otherwise: tuple[str, ...] = ()
+    where: str | None = Field(default=None, max_length=200)
+    source: Literal["merchant", "parcel_holder", "record"] | None = None
 
 
 class WayForward(Record):
-    outcome: str = Field(max_length=300)
+    outcome: str = Field(max_length=200)
+    has: tuple[str, ...] = ()
     needs: tuple[str, ...] = ()
-    missing: tuple[Unknown, ...] = ()
-    # What stops this way now; moved here from each person (owner, 2026-11-08).
+    missing: tuple[str, ...] = ()  # ids of open_questions in the same step
     blocked_by: str | None = Field(default=None, max_length=300)
-    act: str | None = Field(default=None, max_length=200)
 
 
 class Scenario(Record):
@@ -129,6 +160,8 @@ class DecideStep(Record):
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     states: tuple[PersonState, ...] = ()
+    differences: tuple[Difference, ...] = ()
+    open_questions: tuple[OpenQuestion, ...] = ()
     parcel: ParcelState | None = None
     ways_forward: tuple[WayForward, ...] = ()
     learned: str
@@ -139,6 +172,14 @@ class DecideStep(Record):
     check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
     message: Message | None = None
     closing: Closing | None = None
+
+    @model_validator(mode="after")
+    def _missing_names_open_questions(self):
+        ids = {question.id for question in self.open_questions}
+        unknown = sorted({ref for way in self.ways_forward for ref in way.missing} - ids)
+        if unknown:
+            raise ValueError(f"ways_forward.missing names ids not in open_questions: {', '.join(unknown)}")
+        return self
 
 
 class Written(Record):
@@ -153,9 +194,6 @@ class Report(Record):
     suggestion: str = Field(max_length=800)
     why: str = Field(max_length=800)
     if_no_response: str | None = Field(default=None, max_length=500)
-    what_happened: str = Field(max_length=1500)
-    key_steps: tuple[str, ...] = ()
-    unknowns: tuple[str, ...] = ()
 
 
 class Correction(Record):
@@ -209,10 +247,10 @@ class Calls:
             raw = await self.models[name].complete(messages, context)
             try:
                 result = SCHEMAS[name].model_validate(json.JSONDecoder().raw_decode(raw.strip())[0])
-            except (ValueError, ValidationError):
+            except (ValueError, ValidationError) as error:
                 messages.append({"role": "assistant", "content": raw})
                 messages.append(
-                    {"role": "user", "content": "Return one JSON object matching the schema."}
+                    {"role": "user", "content": f"Return one JSON object matching the schema. Problem: {str(error)[:400]}"}
                 )
                 continue
             cost = [e for e in context.events[seen:] if e.get("kind") == "model"]
@@ -223,8 +261,7 @@ class Calls:
 
 class SplitTools(CaseTools):
     report: Report | None = None
-    people_states: list | None = None
-    parcel_state: dict | None = None
+    state_bundle: dict | None = None
     telling = False
     told: frozenset = frozenset()
 
@@ -241,7 +278,10 @@ class SplitTools(CaseTools):
         return [item for item in super()._unanswered() if item[1] not in self.told]
 
     def _render(self, what, solution, claims, conflicts, unknowns, checked, undetermined=None):
+        # Shape from the judged state redesign (owner-approved 2026-11-08): the suggestion, the parcel once,
+        # one line per person, the differences and the open questions; exact words stay in the case record.
         report = self.report
+        bundle = getattr(self, "state_bundle", None) or {}
         lines = ["SIMULATED - no real delivery"] if self.policy.simulated else []
         lines += [
             f"WASEL report for order {self.case.company_order_number}",
@@ -255,28 +295,29 @@ class SplitTools(CaseTools):
         lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
-        parcel = getattr(self, "parcel_state", None)
-        if parcel:
-            other = "; ".join(parcel.get("said_otherwise") or ())
-            label = SOURCE_LABEL.get(parcel['source'], parcel['source'])
-            lines += ["", "Where the parcel is:", f"{label}: {parcel['where'].rstrip('.')}."
-                      + (f" Said otherwise: {other.rstrip('.')}." if other else "")]
-        states = getattr(self, "people_states", None) or []
+        parcel = bundle.get("parcel") or {}
+        if parcel.get("where"):
+            label = SOURCE_LABEL.get(parcel.get("source"), "Said")
+            lines += ["", "Where the parcel is:", f"{label}: {_sentence(parcel['where'])}"]
+        states = bundle.get("states") or []
         if states:
             lines += ["", "Where each person stands:"]
             for state in states:
-                unknown = "; ".join(item["what"].rstrip(".") for item in state.get("dont_know") or ())
-                lines.append(f"- {state['who']}: {state['stands']}" + (f" Not known: {unknown}." if unknown else ""))
-        if report.key_steps:
-            lines += ["", "How WASEL got here:"]
-            lines += [f"{n}. {text}" for n, text in enumerate(report.key_steps, start=1)]
-        lines += ["", "What happened:", what, "", "Who said what:"]
-        lines += [
-            f'- {claim.role.label} ({self._display(claim.statement.actor_reference)}): '
-            f'"{claim.statement.text}"'
-            for _, claim in claims
-        ]
-        lines += ["", "Not known:", *([f"- {item}" for item in unknowns] or ["- Nothing recorded."])]
+                parts = [_sentence(state["story"])]
+                if state.get("wants"):
+                    parts.append(f"Wants: {_sentence(state['wants'])}")
+                if state.get("available"):
+                    parts.append(f"Available: {_sentence(state['available'])}")
+                lines.append(f"- {_who(state['who'])}: " + " ".join(parts))
+        differences = bundle.get("differences") or []
+        if differences:
+            lines += ["", "Where accounts differ:"]
+            for item in differences:
+                first, second = item["first"], item["second"]
+                lines.append(f"- {_who(first)}: {_sentence(first['text'])} {_who(second)}: {_sentence(second['text'])}")
+        questions = bundle.get("open_questions") or []
+        if questions:
+            lines += ["", "Still open:", *[f"- {item['question']}" for item in questions]]
         lines += ["", "Reply with what should happen."]
         return "\n".join(lines)
 
@@ -302,8 +343,7 @@ class SplitAgent(ToolLoopAgent):
     async def _loop(self, case, tools, context) -> WakeOutcome:
         tools.__class__ = SplitTools
         tools.report, tools.telling, tools.told = None, False, frozenset()
-        tools.people_states = None
-        tools.parcel_state = None
+        tools.state_bundle = None
         tools.checked_conclusion = True
         tools.model_context = context
         tools.confirm_values = None
@@ -474,9 +514,12 @@ class SplitAgent(ToolLoopAgent):
         view["waiting_for"] = self._waiting_view(tools)
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
-        view["people_states"] = self._states(tools)
-        view["parcel_state"] = self._latest(tools, "parcel")
-        view["ways_forward"] = self._latest(tools, "ways_forward")
+        bundle = self._bundle(tools)
+        view["people_states"] = bundle.get("states", [])
+        view["differences"] = bundle.get("differences", [])
+        view["open_questions"] = bundle.get("open_questions", [])
+        view["parcel_state"] = bundle.get("parcel")
+        view["ways_forward"] = bundle.get("ways_forward", [])
         view["your_last_scenarios"] = self._scenarios(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
@@ -486,21 +529,15 @@ class SplitAgent(ToolLoopAgent):
             view["not_done"] = not_done
         return view
 
-    def _states(self, tools) -> list[dict]:
-        """The latest states the deciding step wrote; each step builds on these."""
-        for event in reversed(self._events(tools, "chain_step")):
-            states = event.data["step"].get("states")
-            if states:
-                return states
-        return []
+    STATE_KEYS = ("states", "differences", "open_questions", "parcel", "ways_forward")
 
-    def _latest(self, tools, key):
-        """The latest value the deciding step wrote for this key; each step builds on it."""
+    def _bundle(self, tools) -> dict:
+        """The state parts of the latest step that wrote states, taken together so ids and references match."""
         for event in reversed(self._events(tools, "chain_step")):
-            value = event.data["step"].get(key)
-            if value:
-                return value
-        return None
+            step = event.data["step"]
+            if step.get("states"):
+                return {key: step.get(key) for key in self.STATE_KEYS}
+        return {}
 
     def _scenarios(self, tools) -> dict:
         """The scenarios and choice from the latest step that weighed them, to revise rather than restart."""
@@ -778,8 +815,7 @@ class SplitAgent(ToolLoopAgent):
         content = self._report_case(tools)
         report = await self._call(tools, "write_report", content)
         tools.report = report
-        tools.people_states = self._states(tools)
-        tools.parcel_state = self._latest(tools, "parcel")
+        tools.state_bundle = self._bundle(tools)
         causes = tools._causes()
         _, refused = await self._run(
             tools,
@@ -799,10 +835,10 @@ class SplitAgent(ToolLoopAgent):
             AgentAction(
                 thought="split",
                 tool="propose_to_manager",
-                what_happened=report.what_happened,
+                what_happened=report.where_it_stands,
                 proposed_solution=report.suggestion,
                 claim_numbers=tuple(range(1, len(tools._claims()) + 1)),
-                unknowns=report.unknowns,
+                unknowns=tuple(item["question"] for item in (tools.state_bundle or {}).get("open_questions") or ()),
                 established=(),
                 cause_tests=(),
                 does_not_fit=(),

@@ -68,6 +68,15 @@ only, and the Branch Manager can be who could tell. "If they stay silent" appear
 parcel holder. The parcel line reads "The parcel holder says: <place>." The holder-first rule now ends when their account covers what
 happened and anything it changes in the record. Merchant and delivery times stay open under T009.
 
+**Revision, owner, 2026-11-08 (after R084): judged state redesign.** Built from `state_redesign_plan.md` (Claude and GPT-6.1 Sol
+debated, GPT-6 Astra judged). Each person state is `who` (role, holder step), `story` in time order, `wants` and `available`;
+`stands`, `can_do`, `know` and `dont_know` are gone. `differences` holds each material difference once, a person or the record on each
+side. `open_questions` is one shared list with a step-local id, whom to ask (merchant or a parcel holder only, chosen by access, not
+authority) and why. The parcel's `where` keeps qualifiers and no source wording; `said_otherwise` is gone. Ways forward have `has`,
+`needs`, `missing` (question ids, checked by code) and `blocked_by`. Scenarios are checked against each difference. The report shows the
+suggestion, the parcel once, one line per person, the differences and what is still open; "What happened", "How WASEL got here" and
+"Who said what" are dropped, and the writer no longer writes those parts or the unknowns. A schema retry now says what was wrong.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

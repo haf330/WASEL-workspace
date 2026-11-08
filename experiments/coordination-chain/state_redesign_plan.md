@@ -1,4 +1,6 @@
-# State redesign: judged plan (proposal, not built)
+# State redesign: judged plan
+
+Status: approved by the owner and built in the split copy on 2026-11-08, one live replay to follow. Deviations: one live run, not repeated runs (owner rule).
 
 2026-11-08. Owner asked Claude (Planner A) and GPT-6.1 Sol (Planner B, through the Codex CLI bundled with the ChatGPT app) to each plan a redesign of the split agent's person states, critique each other with evidence from R083/R084, and reply once; GPT-6 Astra then judged and merged. Everything below the line is Astra's verdict as written. It is a proposal awaiting the owner's approval. Note: its test section suggests repeated runs, which conflicts with the owner rule of one live run per scenario unless the owner asks. The full debate (brief, both plans, critiques, replies) is in ignored `scratch/coordination-play/state-debate/`.
 

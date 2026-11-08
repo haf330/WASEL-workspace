@@ -84,8 +84,10 @@ def table(results: list[dict]) -> str:
         for step in r["steps"]:
             lines.append(f"- {step['next']}: {step['why']}")
             for state in step.get("states") or ():
-                unknown = "; ".join(f"{u['what']} ({u['who_could_tell']})" for u in state.get("dont_know") or ())
-                lines.append(f"  - {state['who']}: {state['stands']}" + (f" Unknown: {unknown}" if unknown else ""))
+                lines.append(f"  - {state['who']['role']}: {state['story']}")
+            for question in step.get("open_questions") or ():
+                ask = (question.get("ask") or {}).get("role", "nobody")
+                lines.append(f"  - open: {question['question']} ({ask})")
         lines.append("")
     return "\n".join(lines)
 
