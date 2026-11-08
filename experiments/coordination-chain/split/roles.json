@@ -1,5 +1,5 @@
 {
-  "status": "Draft agreed for the test copy on 2026-11-07. What Talabetak really allows each role is unverified and stays open under T009.",
+  "status": "Draft agreed for the test copy on 2026-11-07, revised 2026-11-08. What Talabetak really allows each role is unverified and stays open under T009.",
   "limits": {
     "merchant": {
       "can": [
@@ -30,7 +30,7 @@
       "can": [
         "decide what happens to the order",
         "arrange deliveries and redeliveries, their times, routes, drivers, warehouse handling and returns",
-        "ask WASEL to find something out first"
+        "ask WASEL to ask the merchant or a parcel holder something first"
       ],
       "cannot": [
         "know facts of the case beyond what WASEL tells them"
@@ -53,7 +53,8 @@
       "cannot": [
         "decide, arrange or promise anything",
         "change company records",
-        "contact the customer"
+        "contact the customer",
+        "see or check the parcel, a warehouse or a branch: it learns only what people and its tools tell it"
       ]
     }
   }

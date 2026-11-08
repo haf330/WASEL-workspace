@@ -59,6 +59,15 @@ correction replaces only what it changes.
 of its own. A condition someone sets for how a way forward happens belongs to that way forward and to whoever arranges it: it goes into
 `needs` and the report, not into a task for someone. The merchant is asked to do something only when their role covers it.
 
+**Revision, owner, 2026-11-08 (after R083), kept general.** Role limits made consistent: WASEL cannot see the parcel, a warehouse or a
+branch and learns only what people and its tools tell it; the manager may ask WASEL to ask someone first, not to find things out itself; the
+writer's leftover delivery-time example is gone; what a parcel holder knows matches the store. States are written for this case: `stands`
+is one short line, `wants` is plain (whoever asked to cancel wants it unless they say otherwise), `can_do` is what this person showed they
+can do here, never a copy of the limits. Blockers moved from each person to each way forward (`blocked_by`); `missing` holds real gaps
+only, and the Branch Manager can be who could tell. "If they stay silent" appears only when the suggestion waits on the merchant or a
+parcel holder. The parcel line reads "The parcel holder says: <place>." The holder-first rule now ends when their account covers what
+happened and anything it changes in the record. Merchant and delivery times stay open under T009.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

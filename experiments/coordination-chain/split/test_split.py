@@ -430,7 +430,8 @@ def test_no_rule_or_message_casts_doubt():
 
 def test_states_aim_at_outcomes_and_track_the_parcel_and_ways_forward():
     person = split.PersonState.model_json_schema()["properties"]
-    assert {"wants", "can_do", "blocks"} <= set(person)
+    assert {"wants", "can_do"} <= set(person) and "blocks" not in person
+    assert "blocked_by" in split.WayForward.model_json_schema()["properties"]
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert fields.index("states") < fields.index("parcel") < fields.index("ways_forward") < fields.index("learned")
     assert "**The parcel.**" in split.PROMPT["decide"] and "**Ways forward.**" in split.PROMPT["decide"]
@@ -452,7 +453,7 @@ def test_the_parcel_and_ways_forward_carry_to_the_next_step_and_the_report(folde
     assert seen["parcel_state"]["where"] == "Still at the warehouse."
     assert seen["ways_forward"][0]["outcome"] == "Deliver tomorrow."
     [report] = sent_to(play, "Branch Manager")
-    assert "Where the parcel is:\nStill at the warehouse (the parcel holder says). Said otherwise: The record shows the driver." in report
+    assert "Where the parcel is:\nThe parcel holder says: Still at the warehouse. Said otherwise: The record shows the driver." in report
 
 
 def test_role_limits_reach_every_call_that_assigns_or_asks(folder, models, tmp_path):
@@ -491,7 +492,7 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
 
 def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly():
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
-    assert "Stay with them until their account covers what happened and where the parcel is now" in decide
+    assert "Stay with them until their account covers what happened and anything it changes in the record" in decide
     assert "Write states and the parcel plainly" in decide
     assert 'Write each account in the form "<role> says ..."' in report
     source = split.ParcelState.model_json_schema()["properties"]["source"]
@@ -516,3 +517,28 @@ def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
     decide = split.PROMPT["decide"]
     assert "A condition someone sets for how a way forward happens belongs to that way forward and to whoever arranges it" in decide
     assert "Ask the merchant to do something only when their role covers it" in decide
+
+
+def test_states_are_case_specific_and_limits_stay_consistent():
+    decide = split.PROMPT["decide"]
+    assert "never a copy of `role_limits`" in decide
+    assert "whoever asked to cancel wants the cancellation unless they say otherwise" in decide
+    assert "anything it changes in the record" in decide and "and where the parcel is now" not in decide
+    assert "such as deliver at a time" not in split.PROMPT["write_message"]
+    assert "Null unless the suggestion waits on a reply" in split.PROMPT["write_report"]
+    assert "branch_manager" in split.Unknown.model_json_schema()["properties"]["who_could_tell"]["enum"]
+    assert any("learns only what people and its tools tell it" in item for item in split.ROLES["wasel"]["cannot"])
+    assert split.ROLES["branch_manager"]["can"][2] == "ask WASEL to ask the merchant or a parcel holder something first"
+
+
+def test_state_unknowns_render_without_a_double_full_stop(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    state = {"who": "merchant", "stands": "Answered.", "know": [],
+             "dont_know": [{"what": "When the customer can receive.", "who_could_tell": "merchant"}]}
+    models.queue("decide", step("wait", states=[state]))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It is still at the warehouse."))
+    [report] = sent_to(play, "Branch Manager")
+    assert "Not known: When the customer can receive." in report and ".." not in report

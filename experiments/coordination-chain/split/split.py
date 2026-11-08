@@ -80,7 +80,8 @@ class Known(Record):
 
 class Unknown(Record):
     what: str = Field(max_length=300)
-    who_could_tell: Literal["merchant", "parcel_holder", "nobody"]
+    # branch_manager: for what only the manager can check or arrange (owner, 2026-11-08).
+    who_could_tell: Literal["merchant", "parcel_holder", "branch_manager", "nobody"]
 
 
 class PersonState(Record):
@@ -89,12 +90,11 @@ class PersonState(Record):
     # Aimed at outcomes (owner, 2026-11-07).
     wants: str | None = Field(default=None, max_length=300)
     can_do: str | None = Field(default=None, max_length=300)
-    blocks: str | None = Field(default=None, max_length=300)
     know: tuple[Known, ...] = ()
     dont_know: tuple[Unknown, ...] = ()
 
 
-SOURCE_LABEL = {"merchant": "the merchant says", "parcel_holder": "the parcel holder says", "record": "the company record"}
+SOURCE_LABEL = {"merchant": "The merchant says", "parcel_holder": "The parcel holder says", "record": "The company record shows"}
 
 
 class ParcelState(Record):
@@ -108,6 +108,8 @@ class WayForward(Record):
     outcome: str = Field(max_length=300)
     needs: tuple[str, ...] = ()
     missing: tuple[Unknown, ...] = ()
+    # What stops this way now; moved here from each person (owner, 2026-11-08).
+    blocked_by: str | None = Field(default=None, max_length=300)
     act: str | None = Field(default=None, max_length=200)
 
 
@@ -256,13 +258,14 @@ class SplitTools(CaseTools):
         parcel = getattr(self, "parcel_state", None)
         if parcel:
             other = "; ".join(parcel.get("said_otherwise") or ())
-            lines += ["", "Where the parcel is:", f"{parcel['where'].rstrip('.')} ({SOURCE_LABEL.get(parcel['source'], parcel['source'])})."
+            label = SOURCE_LABEL.get(parcel['source'], parcel['source'])
+            lines += ["", "Where the parcel is:", f"{label}: {parcel['where'].rstrip('.')}."
                       + (f" Said otherwise: {other.rstrip('.')}." if other else "")]
         states = getattr(self, "people_states", None) or []
         if states:
             lines += ["", "Where each person stands:"]
             for state in states:
-                unknown = "; ".join(item["what"] for item in state.get("dont_know") or ())
+                unknown = "; ".join(item["what"].rstrip(".") for item in state.get("dont_know") or ())
                 lines.append(f"- {state['who']}: {state['stands']}" + (f" Not known: {unknown}." if unknown else ""))
         if report.key_steps:
             lines += ["", "How WASEL got here:"]
