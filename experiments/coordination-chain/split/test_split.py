@@ -558,3 +558,11 @@ def test_person_lines_end_with_one_full_stop(folder, models, tmp_path):
     asyncio.run(play.reply("holder", "It is still at the warehouse."))
     [report] = sent_to(play, "Branch Manager")
     assert "- Parcel holder: Says they called; no answer. Wants: Cancellation." in report and ".." not in report
+
+
+def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
+    decide = split.PROMPT["decide"]
+    assert "**Link what you know.**" in decide
+    assert decide.index("**Link what you know.**") < decide.index("**Weigh scenarios.**")
+    assert "a guess does not answer it, and asking about it is not asking an answered point again" in decide
+    assert "An event that what they said implies, but that nobody has described, is not an answered point." in decide

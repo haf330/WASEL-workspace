@@ -77,6 +77,13 @@ authority) and why. The parcel's `where` keeps qualifiers and no source wording;
 suggestion, the parcel once, one line per person, the differences and what is still open; "What happened", "How WASEL got here" and
 "Who said what" are dropped, and the writer no longer writes those parts or the unknowns. A schema retry now says what was wrong.
 
+**Revision, owner, 2026-11-08 (after R085): link the parts.** The owner saw the agent treat the states and the case's parts as
+separate. Traces R079–R085 confirmed it links facts only when a person states the link. A "Link what you know" paragraph asks it to take
+every part together and work out what each fact implies for the others; an event the facts imply but nobody described stays open, a
+scenario's guess does not answer it, and asking about it is not re-asking an answered point (also added to Trust). Probe on R085's last
+input, one live call each: before, it asked the merchant for times; a nudge alone linked privately but assumed a return; with both lines
+it asked the driver what happened to the parcel between pickup and the warehouse.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
