@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Build the judged state redesign and replay — intention, 2026-11-08
+
+Owner approved building Astra's merged plan (`experiments/coordination-chain/state_redesign_plan.md`) and replaying `parcel-never-with-driver` once. Planned in the split copy: person states become who (role and holder step), story in time order, wants and available; one list of differences between accounts (a person or the record on each side); one shared list of open questions with a step-local id, whom to ask (merchant or a parcel holder only, by access) and why; the parcel's place without source wording; ways forward with has, needs, missing (question ids), blocked_by; scenarios checked against each difference. The report shows the suggestion, the parcel once, one line per person, the differences and the open questions, and drops the repeated narrative sections. One live run, not repeated runs (owner rule). Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `b3d12b2`.
+
 ## State redesign debate: Claude vs Sol, judged by Astra — intention, 2026-11-08
 
 Owner, after R084 (states too long to read): Claude and GPT-6.1 Sol (through the Codex CLI bundled with the ChatGPT app) each write their own plan for fixing and improving the split agent's states, including having the agent sketch a story for each state owner and relate it to the others, even if the state fields change. Each defends its plan against the other with evidence from R083/R084. Then GPT-6 Astra judges and writes one merged plan from both plans' strengths and weaknesses. Planning only: no prompt or code change until the owner approves. The brief holds only invented case data and the split copy's prompts; private files not opened. Transcripts in ignored `scratch/`; the judged plan kept in `experiments/coordination-chain/`. Base application `47c47d7` on `stage4-agent-redesign`, workspace `aff16e2`.
