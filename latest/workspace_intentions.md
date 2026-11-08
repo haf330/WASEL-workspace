@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Consistent role limits, case-specific states and R083's slips — intention, 2026-11-08
+
+Owner, after R083: build the agreed batch and replay `parcel-never-with-driver` once. Planned in the split copy: WASEL learns only what people and its tools tell it and cannot see the parcel or places; the manager may ask WASEL to ask someone first, not to find things out itself; remove the writer's leftover delivery-time example; align what a parcel holder knows with the store; states written for this case (`can_do`, plain `wants`, short `stands`); blockers move to each way forward; ways forward list real gaps and the manager can be who could tell; "if no response" only when the suggestion waits on a reply; the parcel line is the place in the speaker's words, labelled once; no double full stop; the holder-first rule ends at what their account changes in the record. Merchant and delivery times stay open under T009. Offline checks, then the replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `6956f7f`.
+
 ## Writer asks only what it is given; conditions go with the arranger — intention, 2026-11-07
 
 Owner, after R082: stop and fix, keeping the fixes general. The message writer asks only what the deciding step gave it and adds no question of its own. Conditions someone sets for how a way forward happens belong to that way forward and to whoever arranges it, so they go into ways forward and the report rather than becoming a task for someone; the merchant is asked to do only what their role covers. Split copy only; offline checks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `9f41023` plus R082's closing.
