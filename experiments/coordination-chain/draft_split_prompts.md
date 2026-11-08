@@ -92,6 +92,14 @@ only once the situation is understood what a way forward needs. The latest situa
 The "Link what you know" paragraph is folded into it. One probe call on R086's input asked the driver what happened to the parcel after
 pickup; `means` still did not draw that "the customer has been waiting" shows they want the order.
 
+**Revision, owner, 2026-11-09 (during R087): the writer phrases, not copies.** R087's question to the driver was the deciding step's
+note sent nearly word for word. The writer now treats `need` as what to find out, not the words to send: it writes as a person would
+ask in a chat, recalls briefly in their words what this person said before asking what is missing, may repeat a person's own words
+back to them, and uses `why` to see the gap; it still asks nothing beyond `need`. The deciding step writes `need` as the gap itself, in
+plain words, not a question tied to something already answered. Probes on R087's input, one call each: the writer alone kept the
+agent's framing ("After the customer didn't answer your call, what happened to the parcel?"); with the `need` line the question still
+hung on the call; on the third call the deciding step chose the merchant instead (Luna varies). Not yet shown to fix the wording.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

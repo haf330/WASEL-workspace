@@ -579,3 +579,13 @@ def test_the_last_situation_reaches_the_next_step(folder, models, tmp_path):
     models.queue("write_message", text("When can the customer receive it?"))
     asyncio.run(play.reply("holder", "It rang."))
     assert models.m["decide"].seen[-1]["your_last_situation"] == situation
+
+
+def test_the_writer_phrases_the_need_instead_of_copying_it():
+    writer = split.PROMPT["write_message"]
+    assert "`need` is what the agent wants to find out or tell, not the words to send" in writer
+    assert "When you ask about something they said, first recall it briefly in their words, then ask what is missing." in writer
+    assert "what this person told you themselves, which you may repeat back to them" in writer
+    assert "Ask only what `need` asks, and add no question or request of your own." in writer
+    assert "Use `why` to understand what is missing, and ask about that." in writer
+    assert "Write `need` as the gap itself, in plain words" in split.PROMPT["decide"]
