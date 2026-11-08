@@ -383,7 +383,7 @@ def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
 
 def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change():
     prompt = split.PROMPT["decide"]
-    assert "several truly different stories of what really happened, each covering the whole situation" in prompt
+    assert "several truly different stories of what really happened, each explaining what `means` leaves unexplained, each covering the whole situation" in prompt
     assert "a story may suppose that someone's account, or the record, is wrong or incomplete" in prompt
     assert "write a story in which that claim is false" in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
@@ -391,7 +391,7 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "Trying again what already failed could work only if something has changed since" in prompt
     assert "Once someone has answered a point" in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
-    assert fields[:3] == ["thinking", "scenarios", "most_plausible"]
+    assert fields[:4] == ["thinking", "situation", "scenarios", "most_plausible"]
 
 
 SCENARIO_A = {"story": "The parcel never left.", "fits": "No call.", "does_not_fit": "The record.",
@@ -562,7 +562,20 @@ def test_person_lines_end_with_one_full_stop(folder, models, tmp_path):
 
 def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
     decide = split.PROMPT["decide"]
-    assert "**Link what you know.**" in decide
-    assert decide.index("**Link what you know.**") < decide.index("**Weigh scenarios.**")
+    assert "**The situation.**" in decide and "**Link what you know.**" not in decide
+    assert decide.index("**The situation.**") < decide.index("**Weigh scenarios.**")
+    fields = list(split.DecideStep.model_json_schema()["properties"])
+    assert fields.index("thinking") < fields.index("situation") < fields.index("scenarios")
     assert "a guess does not answer it, and asking about it is not asking an answered point again" in decide
     assert "An event that what they said implies, but that nobody has described, is not an answered point." in decide
+
+
+def test_the_last_situation_reaches_the_next_step(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    situation = {"so_far": "Picked up, then a cancel request.", "means": "Nobody has said how it ended."}
+    models.queue("decide", step("wait", situation=situation))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", ask("merchant", "When can the customer receive it?"))
+    models.queue("write_message", text("When can the customer receive it?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert models.m["decide"].seen[-1]["your_last_situation"] == situation

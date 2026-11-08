@@ -84,6 +84,14 @@ scenario's guess does not answer it, and asking about it is not re-asking an ans
 input, one live call each: before, it asked the merchant for times; a nudge alone linked privately but assumed a return; with both lines
 it asked the driver what happened to the parcel between pickup and the warehouse.
 
+**Revision, owner, 2026-11-08 (during R086): a connected situation.** R086 showed the agent still planning one question per part. A
+`situation` field now comes right after `thinking`: `so_far` retells the case as one connected account in time order (record, each
+person's words, the parcel, where they fit and where not) and `means` says what the pieces show together, what they rule out and what
+they leave unexplained. Scenarios explain what `means` leaves unexplained; the next move first asks what would most change `means`, and
+only once the situation is understood what a way forward needs. The latest situation reaches the next step as `your_last_situation`.
+The "Link what you know" paragraph is folded into it. One probe call on R086's input asked the driver what happened to the parcel after
+pickup; `means` still did not draw that "the customer has been waiting" shows they want the order.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

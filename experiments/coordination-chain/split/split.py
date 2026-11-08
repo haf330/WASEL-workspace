@@ -144,6 +144,13 @@ class WayForward(Record):
     blocked_by: str | None = Field(default=None, max_length=300)
 
 
+class Situation(Record):
+    """The case retold as one connected account, and what it means together (owner, 2026-11-08)."""
+
+    so_far: str = Field(max_length=1500)
+    means: str = Field(max_length=1000)
+
+
 class Scenario(Record):
     """One possible story of the whole situation (owner, 2026-11-06: Tree of Thoughts style)."""
 
@@ -157,6 +164,7 @@ class Scenario(Record):
 class DecideStep(Record):
     # First and unlimited, so the model reasons before it commits (M56).
     thinking: str
+    situation: Situation | None = None
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     states: tuple[PersonState, ...] = ()
@@ -521,6 +529,7 @@ class SplitAgent(ToolLoopAgent):
         view["parcel_state"] = bundle.get("parcel")
         view["ways_forward"] = bundle.get("ways_forward", [])
         view["your_last_scenarios"] = self._scenarios(tools)
+        view["your_last_situation"] = self._last_situation(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
         if task:
@@ -538,6 +547,12 @@ class SplitAgent(ToolLoopAgent):
             if step.get("states"):
                 return {key: step.get(key) for key in self.STATE_KEYS}
         return {}
+
+    def _last_situation(self, tools) -> dict | None:
+        for event in reversed(self._events(tools, "chain_step")):
+            if event.data["step"].get("situation"):
+                return event.data["step"]["situation"]
+        return None
 
     def _scenarios(self, tools) -> dict:
         """The scenarios and choice from the latest step that weighed them, to revise rather than restart."""
