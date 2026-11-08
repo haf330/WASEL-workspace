@@ -2,10 +2,10 @@
  "id": "R087",
  "probe": "play",
  "label": "play-split-parcel-never-with-driver",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-08T21:56:29+00:00",
  "change": "Replay with the situation field: the case retold as one connected account and what it means, before scenarios; next move first asks what would most change it.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Stopped by the owner after the driver's first answer, to fix the message writer. The situation field worked: one connected timeline, the unexplained parcel path named as the key fact, the customer's wishes no longer asked (waiting shows them), the merchant's times deferred by the agent itself, and the next question kept to the driver. Not good: the message sent was the deciding step's internal note copied word for word ('What happened to the parcel after you tried calling the customer?'), with no link to what the driver said; the writer transcribes need since the R082 rule. Still no scenario where the parcel never left the warehouse.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,48 @@
  "scenarios": [
   "parcel-never-with-driver"
  ],
- "output": "scratch/coordination-play/20261108T235629-parcel-never-with-driver"
+ "output": "scratch/coordination-play/20261108T235629-parcel-never-with-driver",
+ "transcript": [
+  {
+   "at": "2026-11-09T15:56:49.965250+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-1c09a960fb7948a1b731ec6c23e73e4b-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-1c09a960fb7948a1b731ec6c23e73e4b-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nSIM-1c09a960fb7948a1b731ec6c23e73e4b-000001 — What happened while you had the parcel leading up to the cancellation request, and where is the parcel now?\n\nSIM-1c09a960fb7948a1b731ec6c23e73e4b-000001 — ماذا حدث بينما كانت الطرد بحوزتك قبل طلب الإلغاء، وأين يوجد الطرد الآن؟"
+  },
+  {
+   "at": "2026-11-09T15:56:49.974893+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-1c09a960fb7948a1b731ec6c23e73e4b-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-1c09a960fb7948a1b731ec6c23e73e4b-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+  },
+  {
+   "at": "2026-11-09T15:56:50.218565+00:00",
+   "who": "Merchant said",
+   "text": "order details are correct"
+  },
+  {
+   "at": "2026-11-09T15:57:10.426404+00:00",
+   "who": "Parcel holder said",
+   "text": "order details are correct. i think the parcel now is at the warehouse, and i tried to call the customer but there was no answer"
+  },
+  {
+   "at": "2026-11-09T15:57:50.286143+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-1c09a960fb7948a1b731ec6c23e73e4b-000001 — Thanks. What happened to the parcel after you tried calling the customer?"
+  }
+ ],
+ "finished_at": "2026-11-08T22:03:07+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.006348845"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }

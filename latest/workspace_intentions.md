@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## The writer phrases the need as a person would ask — intention, 2026-11-09
+
+Owner, during R087: the question sent to the driver read like the agent's thinking. The writer had copied the deciding step's `need` word for word ("Ask only what `need` asks" from R082 made it transcribe). Planned in the split copy's writer prompt only: `need` is what to find out, not the words to send; write it as a person would ask, tied to what this person already said in their own words when that makes it clearer, with a brief reason if it helps; still ask nothing beyond `need`. R087 stopped first. Offline checks, one live writer call on R087's brief, then a replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R087's opening.
+
 ## A connected situation account before scenarios — intention, 2026-11-08
 
 Owner, during R086: the linking nudge is not enough; the agent still plans one question per part (the merchant for the customer's times and wishes) instead of retelling the case as a whole and understanding it from the pieces together. Planned in the split copy: a `situation` field written right after `thinking` and before scenarios, with the case so far as one connected account in time order (record, each person's words, the parcel, where they fit and where not) and what it means together (what happened, what it rules out, what it leaves unexplained); scenarios, states, differences, open questions and the next move build on it; the latest situation is carried to the next step. The "Link what you know" paragraph folds into it. R086 stopped first. Offline checks, one live probe call on R086's input, then a replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R086's opening.
