@@ -505,14 +505,15 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
     assert "Your goal is to find out what happened and what each person can do" in decide
     assert "**Choosing your next action.** In this order:" in decide
     assert "or that matters whichever is true" not in decide and "**When accounts differ.**" not in decide
-    assert "a story you are weighing depends on the record being wrong" in decide
+    assert "unless a story you are weighing depends on it" in decide
+    assert "Do not narrow a time further than the person gave it." in decide
     assert "add no word that weakens or questions it" in split.PROMPT["write_report"]
     assert "so do not ask it yourself" in split.PROMPT["write_message"]
 
 
 def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly():
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
-    assert "Stay with them until their account covers what happened and anything it changes in the record" in decide
+    assert "Stay with them until you have their full first-hand account of what happened" in decide
     assert "as theirs and plainly: nothing that weakens it" in decide
     assert "When you mention what someone said, say whose it is" in report
     assert "say where the parcel is, as far as they know" in split.ROLES["parcel_holder"]["can"]  # restored in the 2026-11-09 review
@@ -543,7 +544,7 @@ def test_states_are_case_specific_and_limits_stay_consistent():
     decide = split.PROMPT["decide"]
     assert "past actions and role permissions do not show it" in decide
     assert "`wants` is the outcome they want, not something they already did" in decide
-    assert "anything it changes in the record" in decide and "and where the parcel is now" not in decide
+    assert "anything it changes in the record" not in decide and "and where the parcel is now" not in decide
     assert "such as deliver at a time" not in split.PROMPT["write_message"]
     assert "Null unless the suggestion waits on a reply" in split.PROMPT["write_report"]
     assert split.ContactRef.model_json_schema()["properties"]["role"]["enum"] == ["merchant", "parcel_holder"]

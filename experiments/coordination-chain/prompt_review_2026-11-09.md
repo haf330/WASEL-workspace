@@ -67,3 +67,11 @@ Owner question: are the states used while thinking and weighing scenarios? Not b
 and the states were written last as a summary. Added at the start of the situation's carry-forward line: start from the last
 situation and the last states; for the newest answer, say which open question it answers, which difference it explains or adds,
 and which way forward it moves. Applied.
+
+## 9. Choosing your next action
+
+Decision: Claude's recommendation. Step 1 stays with whoever gave the reason "until you have their full first-hand account of what
+happened" (was "…covers what happened and anything it changes in the record", parcel-shaped). Questions are about what people
+"saw, heard, did, or were told"; "assuming an event nobody reported" (parcel) is dropped. The record rule is "unless a story you
+are weighing depends on it" ("someone has said otherwise" dropped). Rescheduling adds "Do not narrow a time further than the person
+gave it" (R090 kept narrowing "next week" to a day). The rest is kept. Applied.
