@@ -140,3 +140,6 @@ Roles now say: you may ask whether someone can do something now, but never arran
 later is the Branch Manager's, so never ask anyone about later days or times. Next-action step 4 adds: report when a fix cannot
 happen now and what remains is the manager's to arrange. The parcel holder's role now reads "say whether they could deliver now".
 One probe on R094's last input: no open questions, next action `report`.
+Owner refinement, 2026-11-09: "now" became "within the same outing" (the trip the parcel is already on before it goes back);
+any delivery after that outing is the Branch Manager's. Applied in the roles principle, next-action step 4 and the parcel
+holder's role.
