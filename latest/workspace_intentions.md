@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Review the split loop for tangles before cleaning — intention, 2026-11-09
+
+Owner: the recent changes may have tangled the instructions and states. Review the whole split loop (deciding, writer, report, decision and follow-through prompts, the roles store, the case file and the code rules that shape it) for problems, overfitting, unnecessary instructions, repetitions and contradictions, and present them; the owner decides what to clean before anything changes. Review only: no prompt or code change. Accepted by the owner as the measure for judging runs (2026-11-09): the report states the real cause or honestly says it is unclear; at most about four questions; no voiced doubt and no role break; a suggestion the manager could act on. Base application `47c47d7` on `stage4-agent-redesign`, workspace `dbf0e8a`.
+
 ## The writer phrases the need as a person would ask — intention, 2026-11-09
 
 Owner, during R087: the question sent to the driver read like the agent's thinking. The writer had copied the deciding step's `need` word for word ("Ask only what `need` asks" from R082 made it transcribe). Planned in the split copy's writer prompt only: `need` is what to find out, not the words to send; write it as a person would ask, tied to what this person already said in their own words when that makes it clearer, with a brief reason if it helps; still ask nothing beyond `need`. R087 stopped first. Offline checks, one live writer call on R087's brief, then a replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R087's opening.
