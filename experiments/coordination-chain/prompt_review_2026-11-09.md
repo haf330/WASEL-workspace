@@ -54,3 +54,9 @@ it supposes about each point where the pieces do not fit (the schema writes `dif
 job: `means` says what the pieces establish, rule out and leave unexplained, and no longer settles on a story (it had ended with
 "what the account as a whole shows happened", which anchored the agent early, as in R089); each `would_show` that someone
 reachable could answer goes into `open_questions`. Applied.
+
+## 8. States, taken from the situation
+
+Decision: Claude's recommendation. `differences` holds only each point that still does not fit once both have been looked at in
+good faith; `open_questions` drops the repeat of Trust ("Never ask whether an account is true") and adds "When someone gave only a
+summary, such as a verdict or a label, their full first-hand account is still open" (what R090 needed). The rest is kept. Applied.

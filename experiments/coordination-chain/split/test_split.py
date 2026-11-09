@@ -625,3 +625,9 @@ def test_the_cleanup_removed_case_examples_and_leftovers():
     assert "returning the parcel to the branch is their normal job" not in split.PROMPT["read_decision"]
     assert "quotes in their original language" not in split.PROMPT["write_report"]
     assert "ask the Branch Manager for a decision" in split.ROLES["wasel"]["can"]
+
+
+def test_states_keep_only_what_still_does_not_fit_and_a_summary_stays_open():
+    decide = split.PROMPT["decide"]
+    assert "each point that still does not fit once you have looked for how both can be true" in decide
+    assert "When someone gave only a summary, such as a verdict or a label, their full first-hand account is still open." in decide
