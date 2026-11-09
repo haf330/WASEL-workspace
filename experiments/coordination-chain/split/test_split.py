@@ -389,8 +389,11 @@ def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
 def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change():
     prompt = split.PROMPT["decide"]
     assert "several truly different stories of what really happened, each covering the whole situation, explaining what `means` leaves unexplained" in prompt
-    assert "a story may suppose that someone's account, or the record, is wrong or incomplete" in prompt
-    assert "write a story in which that claim is false" in prompt
+    assert "a story may suppose an error in an account or the record" in prompt
+    assert "first a story in which everyone's account is true as they meant it" in prompt
+    assert "write a story in which that claim is false" not in prompt
+    assert "Each `would_show` that someone you can reach could answer goes into `open_questions`." in prompt
+    assert "Do not settle on a story here: the scenarios do that." in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
     assert "never doubt you voice" in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt

@@ -43,3 +43,14 @@ in `means`, when pieces do not fit, first look for how both can be true (a diffe
 thing, a label); the parcel-case "event nobody has described… whoever was there" is replaced by "what it leaves unexplained is
 open, for whoever would know first-hand; a scenario's guess does not answer it". The carry-forward (`your_last_situation`) stays.
 Applied.
+
+## 7. Weigh scenarios, and how it fits the merged scratchpad
+
+Decision: Claude's recommendation. Scenarios are written in a good-faith order (everyone's account true as they meant it; then
+honest errors such as a label, a misunderstanding, wrong data or different moments; only then someone's account wrong), replacing
+"take each claim… and write a story in which that claim is false" (from R078, when stories collapsed; the need for different
+stories stays). The privacy sentence now says "a story may suppose an error in an account or the record". Each scenario says what
+it supposes about each point where the pieces do not fit (the schema writes `differences` after scenarios). To give each step one
+job: `means` says what the pieces establish, rule out and leave unexplained, and no longer settles on a story (it had ended with
+"what the account as a whole shows happened", which anchored the agent early, as in R089); each `would_show` that someone
+reachable could answer goes into `open_questions`. Applied.
