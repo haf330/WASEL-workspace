@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Why it happened stays open; same-outing tries need a change — intention, 2026-11-09
+
+Owner, during R097 (no-answer-bad-hour): the driver question "Where is the parcel now, and can you deliver it during this same outing?" was odd with no details; then stop and fix. Planned in the split copy's deciding prompt: (1) in `means`, a recorded reason, even when an account repeats it, says what happened, not why; when what happened does not fit what someone wants or would expect, why is still open; (2) asking whether someone can do something within the same outing needs something changed that could make it work. R097 closed as stopped first. Offline checks, live probes on R097's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R097.
+
 ## Where record errors come from; one person, one account — intention, 2026-11-09
 
 Owner, after R096: apply both proposed fixes. Planned in the split copy: (1) deciding prompt, in `means`, a record error is explained only once its source is known; until then how it arose is open, and tools are looked at first, people asked only what no tool shows (R096 never called `order_details`, which showed the merchant had submitted the right number). (2) Report prompt, in Trust: when one person's statements seem to differ, look first for how both can be true and write them as one account (R096's report set the merchant's two true statements against each other). Not done: suggesting a record correction, since no draft role may change records; asked under T009 instead. R096 closed first. Offline checks, one live probe on R096's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `8d3fef9`.
