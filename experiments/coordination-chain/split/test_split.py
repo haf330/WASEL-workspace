@@ -396,7 +396,7 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "Do not settle on a story here: the scenarios do that." in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
     assert "Your private guesses stay in scenarios." in prompt
-    assert "Trying again what already failed could work only if something has changed since" in prompt
+    assert "Trying again what already failed makes sense only if something has changed since" in prompt
     assert "Ask each person for their full first-hand account: what exactly they saw, heard, did, or were told." in prompt
     assert "People usually tell you the truth as they know it." in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
@@ -503,17 +503,17 @@ def test_the_case_file_says_who_owes_only_the_confirmation(folder, models, tmp_p
 def test_the_goal_and_order_of_questions_put_understanding_first():
     decide = split.PROMPT["decide"]
     assert "Your goal is to find out what happened and what each person can do" in decide
-    assert "**Choosing your next action.** In this order:" in decide
+    assert "**Choosing your next action.** Use your judgment: this is the usual shape, not a fixed order." in decide
     assert "or that matters whichever is true" not in decide and "**When accounts differ.**" not in decide
     assert "unless a story you are weighing depends on it" in decide
-    assert "do not narrow a time further than the person gave it" in decide
+    assert "Nobody promises or asks for a delivery time" in decide
     assert "Never write or imply that an account is untrue, unproven or unconfirmed." in split.PROMPT["write_report"]
     assert "so do not ask it yourself" in split.PROMPT["write_message"]
 
 
 def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly():
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
-    assert "Stay with them until you have their full first-hand account of what happened" in decide
+    assert "hear their full first-hand account before going to others" in decide
     assert "as theirs and plainly" in decide
     assert "is their account: write it as theirs" in report and "is fact" not in report
     assert "say where the parcel is, as far as they know" in split.ROLES["parcel_holder"]["can"]  # restored in the 2026-11-09 review
@@ -521,13 +521,15 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
 
 def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():
     decide = split.PROMPT["decide"]
-    assert "including rescheduling: whether, when and by whom the parcel is delivered again" in decide
-    assert "Do not ask a parcel holder whether or when they could deliver, or to try a delivery, unless `manager_instruction` asks for it" in decide
+    assert "including whether, when and by whom the parcel is delivered again: you may ask people what they could do, but never arrange it" in decide
+    assert "never ask for a preferred time" in decide and "pass it on as given" in decide
+    assert "Do not ask a parcel holder whether or when they could deliver" not in decide  # removed 2026-11-09: more room
     assert "Read each answer for what it plainly means" in decide
     assert "A correction replaces only what it changes: keep everything else they told you" in decide
     holder = split.ROLES["parcel_holder"]
     assert not any("could deliver at a given time" in item for item in holder["can"])
-    assert any(item.startswith("ask a parcel holder whether or when they could deliver") for item in split.ROLES["wasel"]["cannot"])
+    assert not any("whether or when they could deliver" in item for item in split.ROLES["wasel"]["cannot"])
+    assert any(item.startswith("say whether and when they could deliver") for item in holder["can"])
     assert "say what the customer or anyone else told them" in holder["can"]
     assert "arranging and rescheduling are the Branch Manager's" in split.PROMPT["write_report"]
     assert "still do not fit after looking for how both can be true" in split.PROMPT["write_report"]
@@ -538,7 +540,7 @@ def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
     assert "Ask only what `need` asks, and add no question or request of your own." in split.PROMPT["write_message"]
     decide = split.PROMPT["decide"]
     assert "A condition someone sets for how a way forward happens goes into that way forward's `needs`" in decide
-    assert "Ask the merchant to do something only when their role covers it" in decide
+    assert "you may ask people what they could do, but never arrange it" in decide
 
 
 def test_states_are_case_specific_and_limits_stay_consistent():
@@ -656,3 +658,12 @@ def test_a_full_stop_inside_a_closing_quote_ends_the_sentence():
     assert split._sentence("Nobody called") == "Nobody called."
     assert split._who({"role": "customer"}) == "Customer"
     assert "a point you explain as a record error is not a difference" in split.PROMPT["decide"]
+
+
+def test_times_are_never_asked_and_a_managers_if_then_is_a_decision():
+    decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
+    assert "Nobody promises or asks for a delivery time" in decide
+    assert "that is their decision: start nothing new on what they said they will handle" in decide
+    assert "aim to reach a report in a few messages" in decide
+    assert "Never suggest or ask for a preferred delivery time" in report and "Give the customer's times" not in report
+    assert "Add no contingency or extra step the case does not need." in report

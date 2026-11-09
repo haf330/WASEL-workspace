@@ -216,5 +216,9 @@ changes; parcel holders report what happened and where the parcel is and say whe
 routes, drivers, warehouse handling or returns; Branch Managers decide and arrange. Is that right? May a driver arrange a redelivery or
 deal with the warehouse directly? May a merchant agree a new delivery time with the driver?
 
+**Delivery times.** The owner reports (2026-11-09) that nobody, not even the Branch Manager, promises a delivery time, so the
+test copy never asks for a customer's preferred time; a date the customer gives, such as being away until a day, is passed to the
+manager, who may accommodate it. Is that how Talabetak works? Are there cases where a time window is agreed?
+
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?

@@ -1,5 +1,5 @@
 {
-  "status": "Draft agreed for the test copy on 2026-11-07, revised 2026-11-08 and 2026-11-09. What Talabetak really allows each role is unverified and stays open under T009.",
+  "status": "Draft agreed for the test copy on 2026-11-07, revised 2026-11-08 and 2026-11-09 (owner: more room to ask what people could do; no delivery times asked). What Talabetak really allows each role is unverified and stays open under T009.",
   "limits": {
     "merchant": {
       "can": [
@@ -18,7 +18,7 @@
         "say what happened when they held the parcel or tried to deliver it",
         "say what the customer or anyone else told them",
         "say where the parcel is, as far as they know",
-        "try something small now if asked, such as a call, and say what happened"
+        "say whether and when they could deliver, or try something now if asked, such as a call, and say what happened"
       ],
       "cannot": [
         "arrange, schedule or assign a delivery, a route, a driver or a return",
@@ -54,7 +54,6 @@
       "cannot": [
         "decide, arrange or promise anything",
         "change company records",
-        "ask a parcel holder whether or when they could deliver, or to try a delivery, unless the Branch Manager asks for it",
         "contact the customer",
         "see or check the parcel, a warehouse or a branch: it learns only what people and its tools tell it"
       ]

@@ -132,6 +132,15 @@ full first-hand accounts replace the anti-lying patches; scenarios run in good-f
 scratchpad that starts from the last states; the parcel holder can say what they were told; the report writes accounts as theirs;
 each principle is said once in "How you work".
 
+**Revision, owner, 2026-11-09 (after R092).** Supersedes the 2026-11-07 "report the delivery with what the merchant said about the
+customer's times" rule: nobody promises or asks a delivery time, the agent never asks a preferred time, and any date someone gives
+is passed on as given (T009). A manager's "if this, then that" is a decision: do what was asked, report the result, start nothing
+new on what they will handle. More room for the agent across the prompt (owner: neither ordering option; let it act and see):
+the next-action order is the usual shape, not a fixed order; the ban on asking a parcel holder whether they could deliver is
+removed (arranging stays the manager's); small tries need no "only when it could work" test. Hard limits stay: roles, no
+arranging, no customer contact, no voiced doubt, no record changes. Each message costs people time: aim to report in a few
+messages. The report adds no contingency the case does not need.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they
