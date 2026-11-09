@@ -389,7 +389,8 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
     assert "never doubt you voice" in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt
-    assert "Once someone has answered a point" in prompt
+    assert "Ask each person for their full first-hand account: what exactly they saw, heard, did, or were told." in prompt
+    assert "People usually tell you the truth as they know it." in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert fields[:4] == ["thinking", "situation", "scenarios", "most_plausible"]
 
@@ -571,7 +572,7 @@ def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert fields.index("thinking") < fields.index("situation") < fields.index("scenarios")
     assert "A scenario may guess at it, but a guess does not answer it." in decide
-    assert "An event that what they said implies, but that nobody has described, is not an answered point." in decide
+    assert "That is never re-asking or settling who is right" in decide
 
 
 def test_the_last_situation_reaches_the_next_step(folder, models, tmp_path):
