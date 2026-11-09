@@ -60,3 +60,10 @@ reachable could answer goes into `open_questions`. Applied.
 Decision: Claude's recommendation. `differences` holds only each point that still does not fit once both have been looked at in
 good faith; `open_questions` drops the repeat of Trust ("Never ask whether an account is true") and adds "When someone gave only a
 summary, such as a verdict or a label, their full first-hand account is still open" (what R090 needed). The rest is kept. Applied.
+
+## 8b. The thinking reads the last states
+
+Owner question: are the states used while thinking and weighing scenarios? Not before: each part built only on its own last value,
+and the states were written last as a summary. Added at the start of the situation's carry-forward line: start from the last
+situation and the last states; for the newest answer, say which open question it answers, which difference it explains or adds,
+and which way forward it moves. Applied.

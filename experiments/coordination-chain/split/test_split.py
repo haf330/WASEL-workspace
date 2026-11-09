@@ -631,3 +631,9 @@ def test_states_keep_only_what_still_does_not_fit_and_a_summary_stays_open():
     decide = split.PROMPT["decide"]
     assert "each point that still does not fit once you have looked for how both can be true" in decide
     assert "When someone gave only a summary, such as a verdict or a label, their full first-hand account is still open." in decide
+
+
+def test_the_thinking_starts_from_the_last_states():
+    decide = split.PROMPT["decide"]
+    assert "Start from `your_last_situation` and the last states" in decide
+    assert "say which open question it answers, which difference it explains or adds, and which way forward it moves" in decide
