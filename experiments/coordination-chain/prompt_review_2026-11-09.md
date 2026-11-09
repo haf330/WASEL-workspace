@@ -158,3 +158,12 @@ had submitted the right number). In the report's Trust paragraph, one person's s
 how both can be true and written as one account (R096's report said the merchant "first said the number was correct, then
 corrected it"). Not added: suggesting a record correction, since no draft role may change records; asked under T009. Probes on
 R096's input: the agent checks `order_details` before reporting; the report no longer contrasts the merchant. Applied.
+
+During R097 (owner: the driver question "Where is the parcel now, and can you deliver it during this same outing?" was odd with
+no details; stop and fix): the agent took "No Answer" as explained by the driver repeating it, saw no conflict with the
+customer wanting the order, and asked for a same-outing try with nothing changed. Now: in `means`, a recorded reason, even when an
+account repeats it, says what happened, not why, and when that does not fit what someone wants or would be expected to do, why is
+open; in roles, a same-outing question needs something changed that could make it work; the small-tries line says a failed attempt
+is not explained until you know why it failed; next-action step 3 counts the situation understood only with why anything that
+failed did fail. Probes on R097's input (three deciding steps live): with the first two lines alone the agent still asked the
+driver to try again; with all four it asked the merchant whether the customer can receive or has a constraint. Applied.

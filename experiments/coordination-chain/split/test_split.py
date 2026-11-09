@@ -396,7 +396,7 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "Do not settle on a story here: the scenarios do that." in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
     assert "Your private guesses stay in scenarios." in prompt
-    assert "Trying again what already failed makes sense only if something has changed since" in prompt
+    assert "A failed attempt is not explained until you know why it failed" in prompt
     assert "Ask each person for their full first-hand account: what exactly they saw, heard, did, or were told." in prompt
     assert "People usually tell you the truth as they know it." in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
@@ -703,3 +703,17 @@ def test_the_report_writes_one_persons_statements_as_one_account():
     prompt = split.PROMPT["write_report"]
     assert "When one person's statements seem to differ, first look for how both can be true" in prompt
     assert "Set them side by side only if they still do not fit." in prompt
+
+
+def test_a_recorded_reason_says_what_happened_not_why():
+    prompt = split.PROMPT["decide"]
+    assert "A recorded reason, even when an account repeats it, says what happened, not why" in prompt
+    assert "why it happened is still open" in prompt
+
+
+def test_a_same_outing_try_needs_a_change():
+    assert "once something has changed that could make it work, but never arrange it" in split.PROMPT["decide"]
+
+
+def test_the_situation_is_understood_only_with_why_things_failed():
+    assert "including why anything that failed did fail, ask what a way forward still needs" in split.PROMPT["decide"]
