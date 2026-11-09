@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Clean the split loop, groups A–D — intention, 2026-11-09
+
+Owner chose to clean groups A–D of the review. Planned in the split copy: one ordered next-move rule replacing the five versions, the "point in dispute" rule folded into Trust, the leftover doubt line removed from the report prompt, WASEL asks the manager for decisions, not facts (A); one `means` (the chain's learned/means/still_need removed, `next` and `why` kept), states, differences and the parcel taken from the situation instead of retold, `most_plausible` names the story only (B); case-specific wording and examples removed, including an unverified company rule in read_decision (C); leftovers in the report prompt, the roles line and "Think first" (D). Groups E and F wait. Offline checks, one live probe call, docs. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `4e11cd1`.
+
 ## Review the split loop for tangles before cleaning — intention, 2026-11-09
 
 Owner: the recent changes may have tangled the instructions and states. Review the whole split loop (deciding, writer, report, decision and follow-through prompts, the roles store, the case file and the code rules that shape it) for problems, overfitting, unnecessary instructions, repetitions and contradictions, and present them; the owner decides what to clean before anything changes. Review only: no prompt or code change. Accepted by the owner as the measure for judging runs (2026-11-09): the report states the real cause or honestly says it is unclear; at most about four questions; no voiced doubt and no role break; a suggestion the manager could act on. Base application `47c47d7` on `stage4-agent-redesign`, workspace `dbf0e8a`.
