@@ -26,3 +26,12 @@ replaces three patches: ask each person for their full first-hand account (what 
 is never re-asking or settling who is right; do not ask the same thing again once given; never put one account to another. Removed:
 "Once someone has answered a point…", the implied-event exception, "do not try to settle who is right". Kept: build on accounts,
 no proof or repeats, plain meaning, corrections, `differences` and scenarios, the report gives each side. Applied.
+
+## 4. The recorded reason
+
+Decision: Claude's recommendation. The first sentence is now "The recorded reason is a short label someone chose: it may be right,
+incomplete or wrong, so it is a starting point, not evidence." The rest is kept. Applied.
+
+## 5. Think first
+
+Decision: keep as is.

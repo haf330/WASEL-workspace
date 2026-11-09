@@ -322,7 +322,7 @@ def test_a_confirmation_alone_does_not_hold_a_question(folder, models, tmp_path)
 
 
 def test_the_prompts_treat_a_recorded_reason_as_a_label_and_never_ask_for_proof():
-    assert "The recorded reason is a label someone chose, not evidence." in split.PROMPT["decide"]
+    assert "it may be right, incomplete or wrong, so it is a starting point, not evidence" in split.PROMPT["decide"]
     assert "Never ask someone to prove, back up or repeat" in split.PROMPT["decide"]
 
 
