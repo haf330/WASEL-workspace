@@ -112,6 +112,14 @@ names the story and why only. Case examples are removed ("the attempt", "such as
 ("<role> says", original-language quotes, "Think first"'s question line). The deciding prompt went from 2,623 to 2,054 words. One
 probe call on R087's input still stayed with the driver.
 
+**Cleanup, owner, 2026-11-09 (review groups E–F).** The deciding case file says each thing once: reply status only in `waiting_for`
+and `held_for_you`; `now_local` without `now`; `holder_on_record` without `people.current_holder`; no `questions_left`; no empty
+`follow_through`; no "SIMULATED" line inside message texts (the people still receive it). The writer prompt is in two short groups,
+how to write and what they may hear: the long rule is split, someone's words are recalled only when the question builds on them and
+not in every message, and rules repeating the deciding prompt are merged. One probe on R087's input, deciding and writing live: "You
+mentioned you tried calling the customer and think the parcel is at the warehouse. What happened to it after the call attempt,
+including whether it was moved and how?"
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

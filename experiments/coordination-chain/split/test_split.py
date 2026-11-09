@@ -588,11 +588,23 @@ def test_the_last_situation_reaches_the_next_step(folder, models, tmp_path):
 def test_the_writer_phrases_the_need_instead_of_copying_it():
     writer = split.PROMPT["write_message"]
     assert "`need` is what the agent wants to find out or tell, not the words to send" in writer
-    assert "When you ask about something they said, first recall it briefly in their words, then ask what is missing." in writer
-    assert "what this person told you themselves, which you may repeat back to them" in writer
+    assert "Use `why` to see what is missing" in writer
+    assert "When the question builds on something this person told you, recall it briefly in their words first." in writer
+    assert "Do not do this in every message." in writer
     assert "Ask only what `need` asks, and add no question or request of your own." in writer
-    assert "Use `why` to understand what is missing, and ask about that." in writer
     assert "Write `need` as the gap itself, in plain words" in split.PROMPT["decide"]
+
+
+def test_the_case_file_says_each_thing_once(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    seen = models.m["decide"].seen[-1]
+    assert "now" not in seen and "not_yet_answered_by" not in seen and "now_local" in seen
+    assert "current_holder" not in seen["people"]
+    assert all("questions_left" not in (seen["people"].get(role) or {}) for role in ("merchant", "branch_manager"))
+    assert not any(m["text"].startswith("SIMULATED") for m in seen["messages"])
+    assert "waiting_for" in seen and "held_for_you" in seen
 
 
 def test_the_cleanup_removed_case_examples_and_leftovers():

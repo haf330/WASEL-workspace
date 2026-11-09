@@ -118,6 +118,29 @@ SOURCE_LABEL = {"merchant": "The merchant says", "parcel_holder": "The parcel ho
 ROLE_LABEL = {"merchant": "Merchant", "parcel_holder": "Parcel holder", "customer": "Customer", "record": "Record"}
 
 
+SIMULATED_PREFIX = "SIMULATED - no real delivery\n"
+
+
+def _trimmed(view: dict) -> dict:
+    """Drop what the case file says twice or that means nothing to the model (2026-11-09 cleanup)."""
+    for key in ("now", "not_yet_answered_by"):
+        view.pop(key, None)
+    if not view.get("follow_through"):
+        view.pop("follow_through", None)
+    people = view.get("people") or {}
+    people.pop("current_holder", None)
+    entries = [people.get(role) for role in ("merchant", "branch_manager")]
+    entries += list(people.get("people_who_held_the_parcel") or ())
+    for entry in entries:
+        if isinstance(entry, dict):
+            entry.pop("waiting_for_their_reply", None)
+            entry.pop("questions_left", None)
+    for message in view.get("messages") or ():
+        if isinstance(message.get("text"), str) and message["text"].startswith(SIMULATED_PREFIX):
+            message["text"] = message["text"][len(SIMULATED_PREFIX):]
+    return view
+
+
 def _sentence(text: str) -> str:
     text = text.strip()
     return text if text.endswith((".", "!", "?")) else text + "."
@@ -534,7 +557,7 @@ class SplitAgent(ToolLoopAgent):
             view["manager_instruction"] = task
         if not_done:
             view["not_done"] = not_done
-        return view
+        return _trimmed(view)
 
     STATE_KEYS = ("states", "differences", "open_questions", "parcel", "ways_forward")
 

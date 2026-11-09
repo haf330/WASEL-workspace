@@ -4,6 +4,10 @@
 
 Owner chose to clean groups E and F of the review. Planned in the split copy: the deciding case file drops duplicates (reply status kept only in `waiting_for` and `held_for_you`, `now_local` without `now`, `holder_on_record` without `people.current_holder`, no `questions_left`, no empty `follow_through`, no "SIMULATED" prefix inside message texts); the writer prompt's long rule is split into short ones, recalling someone's words only when the question builds on them, and the rules that repeat the deciding prompt are merged. Offline checks, one live probe, docs. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `a59e33e`.
 
+### Progress — 2026-11-09
+
+Done as planned (`_trimmed` in `split.py`, `prompts/write_message.md` rewritten, tests). 45 split and 12 play checks pass, Ruff clean. One probe, deciding and writing live on R087's input: a natural question recalling the driver's words, staying with the driver. A full play to the report is next when the owner chooses.
+
 ## Clean the split loop, groups A–D — intention, 2026-11-09
 
 Owner chose to clean groups A–D of the review. Planned in the split copy: one ordered next-move rule replacing the five versions, the "point in dispute" rule folded into Trust, the leftover doubt line removed from the report prompt, WASEL asks the manager for decisions, not facts (A); one `means` (the chain's learned/means/still_need removed, `next` and `why` kept), states, differences and the parcel taken from the situation instead of retold, `most_plausible` names the story only (B); case-specific wording and examples removed, including an unverified company rule in read_decision (C); leftovers in the report prompt, the roles line and "Think first" (D). Groups E and F wait. Offline checks, one live probe call, docs. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `4e11cd1`.
