@@ -183,7 +183,7 @@ def test_states_carry_to_the_next_step_and_into_the_report(folder, models, tmp_p
     asyncio.run(play.reply("holder", "It rang, nobody answered."))
     [report] = sent_to(play, "Branch Manager")
     assert "Where each person stands:" in report
-    assert "- Customer (through the merchant): Through the merchant: unreachable so far. Wants: To receive the order." in report
+    assert "- Customer: Through the merchant: unreachable so far. Wants: To receive the order." in report
     said = [entry["words"] for entry in models.m["write_report"].seen[-1]["everything_said"]]
     assert "Keep it. The number is correct." in said
     assert models.m["write_report"].seen[-1]["people_states"][0]["who"]["role"] == "customer"
@@ -648,3 +648,11 @@ def test_each_principle_is_said_once_near_the_top():
         assert decide.count(name) == 1
     assert decide.count("first-hand account") <= 4
     assert decide.count("Start from `your_last_scenarios`") == 0 and "Each of these builds on its last value" not in decide
+
+
+def test_a_full_stop_inside_a_closing_quote_ends_the_sentence():
+    assert split._sentence('Step 2 reason: “Customer refused.”') == 'Step 2 reason: “Customer refused.”'
+    assert split._sentence('They said "no".') == 'They said "no".'
+    assert split._sentence("Nobody called") == "Nobody called."
+    assert split._who({"role": "customer"}) == "Customer"
+    assert "a point you explain as a record error is not a difference" in split.PROMPT["decide"]

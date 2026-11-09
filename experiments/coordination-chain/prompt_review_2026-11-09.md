@@ -100,3 +100,9 @@ sections refer to these instead of restating them; the three lists of honest err
 decided. 2,032 words. 48 split and 12 play checks pass. One probe on R090's input: `so_far` now carries the "Delayed, will be
 delivered next time" step; the scenarios run in good-faith order (both true at different moments, or "refused" meaning that
 attempt); the agent asks the driver for their full first-hand account of the call, including what each of them said.
+
+## After R091: report slips fixed
+
+The customer's person line has no fixed "(through the merchant)" label (part of its story came through the driver); a full stop
+inside a closing quote ends the sentence (no more "Customer refused.”."); a point explained as a record error is not also a
+difference. Left for later: a light hedge in R091's record error, and "how you learned that" in the question to the merchant.

@@ -141,15 +141,14 @@ def _trimmed(view: dict) -> dict:
 
 def _sentence(text: str) -> str:
     text = text.strip()
-    return text if text.endswith((".", "!", "?")) else text + "."
+    # A full stop inside a closing quote already ends the sentence (R091: "Customer refused.".).
+    return text if text.rstrip("\"'”’)").endswith((".", "!", "?")) else text + "."
 
 
 def _who(ref: dict) -> str:
     role = ref.get("role") or ref.get("source")
-    label = ROLE_LABEL.get(role, role)
-    if role == "customer":
-        label += " (through the merchant)"
-    return label
+    # No fixed "(through the merchant)" for the customer: the story says who passed each part on (R091).
+    return ROLE_LABEL.get(role, role)
 
 
 # The parcel state was removed on 2026-11-09 (owner): it pushed the agent toward the parcel question.
