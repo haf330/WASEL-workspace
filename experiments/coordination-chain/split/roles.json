@@ -1,5 +1,5 @@
 {
-  "status": "Draft agreed for the test copy on 2026-11-07, revised 2026-11-08. What Talabetak really allows each role is unverified and stays open under T009.",
+  "status": "Draft agreed for the test copy on 2026-11-07, revised 2026-11-08 and 2026-11-09. What Talabetak really allows each role is unverified and stays open under T009.",
   "limits": {
     "merchant": {
       "can": [
@@ -46,7 +46,8 @@
     },
     "wasel": {
       "can": [
-        "ask the merchant, the parcel holders and the Branch Manager",
+        "ask the merchant and the parcel holders about the case",
+        "ask the Branch Manager for a decision",
         "tell them what they need to know",
         "report to the Branch Manager"
       ],

@@ -172,9 +172,7 @@ class DecideStep(Record):
     open_questions: tuple[OpenQuestion, ...] = ()
     parcel: ParcelState | None = None
     ways_forward: tuple[WayForward, ...] = ()
-    learned: str
-    means: str
-    still_need: str | None = None
+    # The chain's learned/means/still_need were removed in the 2026-11-09 cleanup: the situation carries them.
     next: Literal["check", "ask", "tell", "report", "wait", "close"]
     why: str
     check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
@@ -577,7 +575,7 @@ class SplitAgent(ToolLoopAgent):
         for event in tools.store.case_trace(tools.merchant_id, tools.case.case_id):
             if event.kind == "chain_step":
                 step = event.data["step"]
-                chain.append({key: step[key] for key in ("learned", "means", "next", "why")})
+                chain.append({key: step.get(key) for key in ("next", "why")})
                 if step["message"]:
                     chain[-1]["message"] = {k: step["message"][k] for k in ("role", "kind", "need")}
             elif event.kind == "chain_result" and chain:

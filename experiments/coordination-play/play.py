@@ -385,9 +385,7 @@ class Play:
             step = data["step"]
             lines = [
                 f"STEP {at} ({data['stage']}): {step['next']}",
-                f"Learned: {step['learned']}",
-                f"Means: {step['means']}",
-                f"Still need: {step['still_need']}",
+                f"Means: {(step.get('situation') or {}).get('means') or step.get('means')}",
                 f"Why: {step['why']}",
             ]
             if step.get("check"):

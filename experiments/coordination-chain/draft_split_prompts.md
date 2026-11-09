@@ -100,6 +100,18 @@ plain words, not a question tied to something already answered. Probes on R087's
 agent's framing ("After the customer didn't answer your call, what happened to the parcel?"); with the `need` line the question still
 hung on the call; on the third call the deciding step chose the merchant instead (Luna varies). Not yet shown to fix the wording.
 
+**Cleanup, owner, 2026-11-09 (review groups A–D).** The five next-move rules are one ordered rule: whoever gave the reason until their
+account covers what happened and what it changes in the record; then the open question that would most change `means`; only then
+what a way forward needs; report when nothing is missing or nobody reachable can answer. "When accounts differ" is folded into Trust,
+without "do not ask about the point in dispute again". The report prompt's leftover "Doubt only when…" is gone. WASEL asks the manager
+for decisions, never for facts (roles and deciding prompt). The chain's `learned`, `means` and `still_need` are removed, leaving one
+`means` (the situation's) and `next` with `why`. States, differences, the parcel, open questions and ways forward are now filled from
+the situation in one section, without retelling the case; a person's `story` is their part in one or two sentences. `most_plausible`
+names the story and why only. Case examples are removed ("the attempt", "such as where the parcel is now", "probably", "such as a call",
+"the parcel's place is the parcel's", and read_decision's unverified "returning the parcel is their normal job"), and the leftovers
+("<role> says", original-language quotes, "Think first"'s question line). The deciding prompt went from 2,623 to 2,054 words. One
+probe call on R087's input still stayed with the driver.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

@@ -14,7 +14,7 @@ The deciding step, the writer, the report writer and the decision reader get it.
 
 | Call | Model | Job |
 |---|---|---|
-| `decide` | Luna | One chain step: thinking, the situation (the case as one connected account and what it means), scenarios and the most plausible one, person states (story, wants, available), differences between accounts, open questions (whom to ask and why), the parcel, ways forward (has, needs, missing question ids, blocked by), learned, means, still need, next, why; what to share |
+| `decide` | Luna | One chain step: thinking, the situation (the case as one connected account and what it means), scenarios and the most plausible one, person states (story, wants, available), differences between accounts, open questions (whom to ask and why), the parcel, ways forward (has, needs, missing question ids, blocked by), all taken from the situation; next and why; what to share |
 | `write_message` | Luna | Question, request, answer, result, manager update, reminder or closing |
 | `write_report` | Luna | The report to the Branch Manager |
 | `read_confirmation` | Luna | Lists details someone corrected |

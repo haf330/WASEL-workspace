@@ -55,7 +55,7 @@ class Models:
 
 
 def step(next_step, **fields):
-    return {"thinking": "Scripted thinking.", "learned": "L.", "means": f"Means {next_step}.", "still_need": None, "next": next_step,
+    return {"thinking": "Scripted thinking.", "next": next_step,
             "why": "Because.", "check": None, "message": None, "closing": None, **fields}
 
 
@@ -383,7 +383,7 @@ def test_the_live_setup_uses_luna_for_every_call_and_has_no_reviewer():
 
 def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change():
     prompt = split.PROMPT["decide"]
-    assert "several truly different stories of what really happened, each explaining what `means` leaves unexplained, each covering the whole situation" in prompt
+    assert "several truly different stories of what really happened, each covering the whole situation, explaining what `means` leaves unexplained" in prompt
     assert "a story may suppose that someone's account, or the record, is wrong or incomplete" in prompt
     assert "write a story in which that claim is false" in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
@@ -413,7 +413,7 @@ def test_the_next_step_sees_the_last_scenarios(folder, models, tmp_path):
 def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leaves_unknown():
     prompt = split.PROMPT["decide"]
     assert "the correction replaces only what it changes" in prompt
-    assert "ask what it now leaves unknown, and who could tell" in prompt
+    assert "ask what it now leaves unknown, and who could tell" not in prompt  # folded into the situation (2026-11-09)
     assert "the parcel where someone can deliver it, someone able to act, and a customer who can receive" in prompt
 
 
@@ -421,7 +421,8 @@ def test_no_rule_or_message_casts_doubt():
     decide, writer = split.PROMPT["decide"], split.PROMPT["write_message"]
     assert "Doubt only when" not in decide
     assert "put the other account to them" not in decide
-    assert "Do not put one person's account to another to see who is right" in decide
+    assert "never put one person's account to another" in decide
+    assert "Doubt only when" not in split.PROMPT["write_report"]
     assert "Never say in a message whether the record or its reason is reliable or verified" in decide
     assert "never ask whether what someone said is true" in writer
 
@@ -433,8 +434,10 @@ def test_states_hold_a_story_wants_and_availability_and_track_the_parcel_and_way
     assert set(way) == {"outcome", "has", "needs", "missing", "blocked_by"}
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert (fields.index("states") < fields.index("differences") < fields.index("open_questions")
-            < fields.index("parcel") < fields.index("ways_forward") < fields.index("learned"))
-    assert "**The parcel.**" in split.PROMPT["decide"] and "**Ways forward.**" in split.PROMPT["decide"]
+            < fields.index("parcel") < fields.index("ways_forward") < fields.index("next"))
+    assert not {"learned", "means", "still_need"} & set(fields)
+    assert "**States, taken from the situation.**" in split.PROMPT["decide"]
+    assert "do not tell the case again in other words" in split.PROMPT["decide"]
 
 
 PARCEL = {"where": "Probably at the warehouse", "source": "parcel_holder"}
@@ -491,7 +494,8 @@ def test_the_case_file_says_who_owes_only_the_confirmation(folder, models, tmp_p
 def test_the_goal_and_order_of_questions_put_understanding_first():
     decide = split.PROMPT["decide"]
     assert "Your goal is to find out what happened and what each person can do" in decide
-    assert "First ask what decides between your stories and between the ways forward" in decide
+    assert "**Choosing your next action.** In this order:" in decide
+    assert "or that matters whichever is true" not in decide and "**When accounts differ.**" not in decide
     assert "a story you are weighing depends on the record being wrong" in decide
     assert "add no word that weakens or questions it" in split.PROMPT["write_report"]
     assert "so do not ask it yourself" in split.PROMPT["write_message"]
@@ -500,8 +504,8 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
 def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly():
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
     assert "Stay with them until their account covers what happened and anything it changes in the record" in decide
-    assert "Write each account plainly, as theirs" in decide
-    assert 'Write each account in the form "<role> says ..."' in report
+    assert "as theirs and plainly: nothing that weakens it" in decide
+    assert "When you mention what someone said, say whose it is" in report
     source = split.ParcelState.model_json_schema()["properties"]["source"]
     assert source["anyOf"][0]["enum"] == ["merchant", "parcel_holder", "record"]
 
@@ -566,7 +570,7 @@ def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
     assert decide.index("**The situation.**") < decide.index("**Weigh scenarios.**")
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert fields.index("thinking") < fields.index("situation") < fields.index("scenarios")
-    assert "a guess does not answer it, and asking about it is not asking an answered point again" in decide
+    assert "A scenario may guess at it, but a guess does not answer it." in decide
     assert "An event that what they said implies, but that nobody has described, is not an answered point." in decide
 
 
@@ -589,3 +593,14 @@ def test_the_writer_phrases_the_need_instead_of_copying_it():
     assert "Ask only what `need` asks, and add no question or request of your own." in writer
     assert "Use `why` to understand what is missing, and ask about that." in writer
     assert "Write `need` as the gap itself, in plain words" in split.PROMPT["decide"]
+
+
+def test_the_cleanup_removed_case_examples_and_leftovers():
+    decide = split.PROMPT["decide"]
+    assert "the attempt, and why each person said" not in decide
+    assert "such as where the parcel is now" not in decide and "such as \"probably\"" not in decide
+    assert "Ask the Branch Manager for decisions, never for facts of the case." in decide
+    assert "the parcel's place is the parcel's" not in split.PROMPT["write_message"]
+    assert "returning the parcel to the branch is their normal job" not in split.PROMPT["read_decision"]
+    assert "quotes in their original language" not in split.PROMPT["write_report"]
+    assert "ask the Branch Manager for a decision" in split.ROLES["wasel"]["can"]
