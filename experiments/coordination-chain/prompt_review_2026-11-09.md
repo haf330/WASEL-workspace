@@ -167,3 +167,14 @@ open; in roles, a same-outing question needs something changed that could make i
 is not explained until you know why it failed; next-action step 3 counts the situation understood only with why anything that
 failed did fail. Probes on R097's input (three deciding steps live): with the first two lines alone the agent still asked the
 driver to try again; with all four it asked the merchant whether the customer can receive or has a constraint. Applied.
+
+During R098 (owner, 2026-11-10: asking whether the customer can receive now is problematic; the parcel's place was asked; never
+pursue a solution before it is feasible, such as asking whether the customer can receive now before the driver confirms delivery
+within the outing). The agent still saw no mismatch, gave no story a cause for the unanswered calls, and the ban on later days or
+times left "now" as its only question. Now: roles ban planning a later delivery or asking which later day or time could work
+(never a preferred time), while what stopped something or limits someone is a fact to ask openly and pass on; stories explain why
+anything that failed did fail; next-action step 3 checks first what could rule a way forward out, starting with whoever would act,
+and asks others to work for it only while it is still possible; nothing is asked whose answer would not change a story or a way
+forward; the `means` line now says anything that failed has a cause even when nothing conflicts, open until someone who would know
+says so. Probes on R098's input: without the stronger `means` line the agent asked the driver for more detail; with it, the merchant
+for the customer's circumstances. Left: "now" and "wanting the order" in that question; the parcel question in the first message.

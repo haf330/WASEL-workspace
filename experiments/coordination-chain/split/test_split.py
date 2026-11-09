@@ -684,7 +684,7 @@ def test_questions_are_plain_few_and_never_ask_how_someone_learned_something():
 
 def test_later_deliveries_are_the_managers_and_no_immediate_fix_means_report():
     decide = split.PROMPT["decide"]
-    assert "never ask anyone about later days or times" in decide
+    assert "never plan it, or ask anyone which later day or time could work" in decide
     assert "when a fix cannot happen within the same outing and what remains is the Branch Manager's to arrange" in decide
     assert "the trip the parcel is already on before it goes back" in decide
 
@@ -708,7 +708,7 @@ def test_the_report_writes_one_persons_statements_as_one_account():
 def test_a_recorded_reason_says_what_happened_not_why():
     prompt = split.PROMPT["decide"]
     assert "A recorded reason, even when an account repeats it, says what happened, not why" in prompt
-    assert "why it happened is still open" in prompt
+    assert "Anything that failed has a cause even when nothing conflicts" in prompt
 
 
 def test_a_same_outing_try_needs_a_change():
@@ -717,3 +717,19 @@ def test_a_same_outing_try_needs_a_change():
 
 def test_the_situation_is_understood_only_with_why_things_failed():
     assert "including why anything that failed did fail, ask what a way forward still needs" in split.PROMPT["decide"]
+
+
+def test_what_limits_someone_is_a_fact_to_ask():
+    assert "What stopped something from working, or what limits someone, is still a fact of the case" in split.PROMPT["decide"]
+
+
+def test_stories_give_a_cause_for_each_failure():
+    assert "Stories that give no cause for a failure are not yet different enough." in split.PROMPT["decide"]
+
+
+def test_a_way_forward_is_checked_for_what_could_rule_it_out_first():
+    assert "Check first what could rule it out, starting with whoever would have to act" in split.PROMPT["decide"]
+
+
+def test_only_questions_that_could_change_something_are_asked():
+    assert "ask nothing whose answer would not change a story or a way forward" in split.PROMPT["decide"]
