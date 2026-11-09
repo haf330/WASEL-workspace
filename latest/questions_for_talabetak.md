@@ -220,5 +220,9 @@ deal with the warehouse directly? May a merchant agree a new delivery time with 
 test copy never asks for a customer's preferred time; a date the customer gives, such as being away until a day, is passed to the
 manager, who may accommodate it. Is that how Talabetak works? Are there cases where a time window is agreed?
 
+**Correcting a wrong record value.** When a value on the order record is wrong, such as a customer phone number that differs
+from what the merchant submitted (seen in a simulated play on 2026-11-09), who corrects it, and how? In the test copy no role
+may change company records, so the report does not suggest a correction.
+
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?

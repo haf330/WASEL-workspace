@@ -151,3 +151,10 @@ Owner, 2026-11-09 (R095): the report's light hedging in the customer line ("repo
 
 After R095 (owner): the report's `where_it_stands` starts with the cause, in plain words, as the accounts show it, then whether
 it was solved or what stops the order now. In R095 the cause was only in "Why". Applied.
+
+After R096 (owner: apply both): in `means`, a record error is explained only once you know where it came from; until then how
+it arose is open, tools first, people only for what no tool shows (R096 never called `order_details`, which showed the merchant
+had submitted the right number). In the report's Trust paragraph, one person's statements that seem to differ are first read for
+how both can be true and written as one account (R096's report said the merchant "first said the number was correct, then
+corrected it"). Not added: suggesting a record correction, since no draft role may change records; asked under T009. Probes on
+R096's input: the agent checks `order_details` before reporting; the report no longer contrasts the merchant. Applied.

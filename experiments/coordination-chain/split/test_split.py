@@ -691,3 +691,15 @@ def test_later_deliveries_are_the_managers_and_no_immediate_fix_means_report():
 
 def test_the_report_leads_with_the_cause():
     assert "Start with the cause, in plain words, as the accounts show it." in split.PROMPT["write_report"]
+
+
+def test_a_record_error_is_explained_only_with_its_source():
+    prompt = split.PROMPT["decide"]
+    assert "A record error is explained only once you know where it came from." in prompt
+    assert "look first at what your tools show, and ask a person only what no tool shows" in prompt
+
+
+def test_the_report_writes_one_persons_statements_as_one_account():
+    prompt = split.PROMPT["write_report"]
+    assert "When one person's statements seem to differ, first look for how both can be true" in prompt
+    assert "Set them side by side only if they still do not fit." in prompt
