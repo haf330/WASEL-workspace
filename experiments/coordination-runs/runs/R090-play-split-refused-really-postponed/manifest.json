@@ -2,10 +2,10 @@
  "id": "R090",
  "probe": "play",
  "label": "play-split-refused-really-postponed",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-09T08:30:04+00:00",
  "change": "First play of a scenario where nobody lies, after the A-F cleanup and with nothing pushing the parcel question.",
- "explanation": "In progress: the owner is playing the people by hand.",
+ "explanation": "Stopped by the owner to rework the prompt for the general case. First play of a scenario where nobody lies. Good: a scenario named the true story (a postponement read as a refusal); no doubt voiced; the merchant question helped whichever story held. Not good: the situation did not link the record's earlier 'Delayed, will be delivered next time' step; the agent never asked the driver what the customer actually said, the question that separates its stories, and treated the difference as something to report; it then refined the delivery day with the merchant, which is the manager's to arrange. Likely causes: the Trust rule against settling who is right, read as a bar on hearing a full first-hand account, and the scenario rule that writes stories by making claims false, both shaped by the lying scenario.",
  "application": {
   "commit": "47c47d7",
   "changed_files": []
@@ -66,5 +66,58 @@
  "scenarios": [
   "refused-really-postponed"
  ],
- "output": "scratch/coordination-play/20261109T103004-refused-really-postponed"
+ "output": "scratch/coordination-play/20261109T103004-refused-really-postponed",
+ "transcript": [
+  {
+   "at": "2026-11-09T20:30:52.351893+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 444555. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 444555. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nSIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001 — Could you tell us what happened while you had the parcel that led to the cancellation request, including any interaction you had with the customer?\n\nSIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001 — هل يمكنك إخبارنا بما حدث أثناء وجود الطرد لديك وأدى إلى طلب الإلغاء، بما في ذلك أي تواصل لك مع العميل؟"
+  },
+  {
+   "at": "2026-11-09T20:30:52.367252+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 444555. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 444555. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+  },
+  {
+   "at": "2026-11-09T20:30:53.316907+00:00",
+   "who": "Merchant said",
+   "text": "order details are correct"
+  },
+  {
+   "at": "2026-11-09T20:31:13.557477+00:00",
+   "who": "Parcel holder said",
+   "text": "when i called the customer, they refused to accept the parcel"
+  },
+  {
+   "at": "2026-11-09T20:32:20.748643+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nSIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001 — Could you check with the customer whether they’re willing to receive the order another day, and what day or time would work for them? Please let us know."
+  },
+  {
+   "at": "2026-11-09T20:32:21.859678+00:00",
+   "who": "Merchant said",
+   "text": "yes they said they could receive it next week"
+  },
+  {
+   "at": "2026-11-09T20:33:07.480541+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nSIM-09cacac3ccd44cf7a7e5d8c7552328a5-000001 — You mentioned they could receive it next week. Could you check which day or time works for them and let us know?"
+  }
+ ],
+ "finished_at": "2026-11-09T09:06:18+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.010848720"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
 }
