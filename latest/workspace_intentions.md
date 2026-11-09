@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Where record errors come from; one person, one account — intention, 2026-11-09
+
+Owner, after R096: apply both proposed fixes. Planned in the split copy: (1) deciding prompt, in `means`, a record error is explained only once its source is known; until then how it arose is open, and tools are looked at first, people asked only what no tool shows (R096 never called `order_details`, which showed the merchant had submitted the right number). (2) Report prompt, in Trust: when one person's statements seem to differ, look first for how both can be true and write them as one account (R096's report set the merchant's two true statements against each other). Not done: suggesting a record correction, since no draft role may change records; asked under T009 instead. R096 closed first. Offline checks, one live probe on R096's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `8d3fef9`.
+
 ## Report when no immediate fix is possible — intention, 2026-11-09
 
 Owner, after R094: stop and fix. With more room the agent asked the driver to deliver now, which the owner allowed; when he could not, it asked which days he could try, planning a later delivery. Planned in the split copy's deciding prompt: once an immediate fix is not possible, report; when and by whom the parcel is delivered later is the Branch Manager's, so nobody is asked about later days or times. Asking whether someone can do something now stays open. R094 closed first. Offline checks, one live probe on R094's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R094.
