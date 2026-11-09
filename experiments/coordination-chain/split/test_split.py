@@ -733,3 +733,11 @@ def test_a_way_forward_is_checked_for_what_could_rule_it_out_first():
 
 def test_only_questions_that_could_change_something_are_asked():
     assert "ask nothing whose answer would not change a story or a way forward" in split.PROMPT["decide"]
+
+
+def test_open_questions_hold_only_what_the_roles_allow():
+    assert "Hold no question the roles do not let you ask, such as whether or when a delivery after this outing could work." in split.PROMPT["decide"]
+
+
+def test_the_report_never_suggests_asking_about_a_later_delivery():
+    assert "Never suggest asking anyone about a later delivery or which day or time could work" in split.PROMPT["write_report"]

@@ -178,3 +178,10 @@ and asks others to work for it only while it is still possible; nothing is asked
 forward; the `means` line now says anything that failed has a cause even when nothing conflicts, open until someone who would know
 says so. Probes on R098's input: without the stronger `means` line the agent asked the driver for more detail; with it, the merchant
 for the customer's circumstances. Left: "now" and "wanting the order" in that question; the parcel question in the first message.
+
+After R099 (owner, 2026-11-10: fix it): the report's suggestion asked WASEL to ask the merchant whether the customer can receive
+on a later outing, and the deciding step kept that as an open question. Now the report never suggests asking anyone about a later
+delivery or which day or time could work, and gives what limits it as people said it; open questions hold nothing the roles do
+not let WASEL ask, such as whether or when a delivery after this outing could work. Probes on R099's input: no open questions at
+the report; the suggestion is that the manager arrange a further attempt, taking the customer's hours and the morning route into
+account. Applied. Open, for discussion: the agent never looks for other ways a blocked need could be met.
