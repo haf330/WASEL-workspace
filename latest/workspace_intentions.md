@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Times, manager decisions, and more room for the agent — intention, 2026-11-09
+
+Owner, after R092. (1) Nobody promises or asks a delivery time: the agent never asks the customer's preferred time; a date someone gives, such as being away until a day, is passed on as given and the manager uses it. Revises the 2026-11-07 "report the delivery with the customer's times" rule; owner-stated practice, to confirm under T009. (2) Whether the customer can receive is still reported when someone says it. (3) A manager's "if this, then that" is a decision: do what was asked, report the result, start nothing new on what the manager will handle. (4) On ordering, neither proposed option: give the agent more room to act across the prompt and see what happens, keeping the hard limits (no arranging, no customer contact, no doubt voiced, no record changes, roles); workflow rules become guidance. Ask the driver about delivering is no longer banned. (5) Keep reaching a report in few messages in mind. Planned in the split copy's prompts and roles store; the code's one-question-at-a-time hold is not changed without asking. R092 closed first. Offline checks. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R092.
+
 ## Fix R091's report slips — intention, 2026-11-09
 
 Owner: fix the code issues R091 showed. Planned in the split copy: the customer's person line no longer gets a fixed "(through the merchant)" label, since the story itself says who passed each part on; the full stop helper sees a period inside a closing quote; a point already explained as a record error is not also kept as a difference. Behaviour notes (a light hedge in the record error, "how you learned that") stay for later. Offline checks only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `89facb7`.
