@@ -18,7 +18,7 @@
         "say what happened when they held the parcel or tried to deliver it",
         "say what the customer or anyone else told them",
         "say where the parcel is, as far as they know",
-        "say whether and when they could deliver, or try something now if asked, such as a call, and say what happened"
+        "say whether they could deliver now, or try something now if asked, such as a call, and say what happened"
       ],
       "cannot": [
         "arrange, schedule or assign a delivery, a route, a driver or a return",

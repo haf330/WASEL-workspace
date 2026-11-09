@@ -132,3 +132,11 @@ difference. Left for later: a light hedge in R091's record error, and "how you l
   the second still asked whether the customer wants the order; the third: "What did the customer tell you about being home and
   where to deliver the parcel? If that isn't clear, please contact them for precise directions and to check whether they can
   receive it, then let me know what they say."
+
+### Fixed after R094 (owner: stop and fix)
+
+With more room the agent asked the driver to try delivery now (kept), then, when he could not, asked which days he could try.
+Roles now say: you may ask whether someone can do something now, but never arrange it; when and by whom the parcel is delivered
+later is the Branch Manager's, so never ask anyone about later days or times. Next-action step 4 adds: report when a fix cannot
+happen now and what remains is the manager's to arrange. The parcel holder's role now reads "say whether they could deliver now".
+One probe on R094's last input: no open questions, next action `report`.

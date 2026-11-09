@@ -4,6 +4,10 @@
 
 Owner, after R094: stop and fix. With more room the agent asked the driver to deliver now, which the owner allowed; when he could not, it asked which days he could try, planning a later delivery. Planned in the split copy's deciding prompt: once an immediate fix is not possible, report; when and by whom the parcel is delivered later is the Branch Manager's, so nobody is asked about later days or times. Asking whether someone can do something now stays open. R094 closed first. Offline checks, one live probe on R094's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R094.
 
+### Progress — 2026-11-09
+
+Built in `prompts/decide.md` and `roles.json`. 52 split and 12 play checks pass. One probe on R094's last input: the agent reported. No play yet.
+
 ## Plain questions, no re-asking, share only what is needed — intention, 2026-11-09
 
 Owner, after R093: stop and fix six issues together. Planned in the split copy's deciding and writer prompts: messages in everyday words, never prompt terms or record labels, at most two closely related things per message, full sentences; a first-hand account is what someone saw, heard, did or was told, never when or how they learned it, and once they have given what matters, no more detail or source is asked; another person's words are passed on only when this person needs them to answer; what someone's words or actions already show, including what they want, is not asked. R093 closed first. Offline checks, one live probe on R093's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R093.

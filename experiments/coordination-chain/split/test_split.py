@@ -521,7 +521,7 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
 
 def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():
     decide = split.PROMPT["decide"]
-    assert "including whether, when and by whom the parcel is delivered again: you may ask people what they could do, but never arrange it" in decide
+    assert "including whether, when and by whom the parcel is delivered again: you may ask whether someone can do something now, but never arrange it" in decide
     assert "never ask for a preferred time" in decide and "pass it on as given" in decide
     assert "Do not ask a parcel holder whether or when they could deliver" not in decide  # removed 2026-11-09: more room
     assert "Read each answer for what it plainly means" in decide
@@ -529,7 +529,7 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
     holder = split.ROLES["parcel_holder"]
     assert not any("could deliver at a given time" in item for item in holder["can"])
     assert not any("whether or when they could deliver" in item for item in split.ROLES["wasel"]["cannot"])
-    assert any(item.startswith("say whether and when they could deliver") for item in holder["can"])
+    assert any(item.startswith("say whether they could deliver now") for item in holder["can"])
     assert "say what the customer or anyone else told them" in holder["can"]
     assert "arranging and rescheduling are the Branch Manager's" in split.PROMPT["write_report"]
     assert "still do not fit after looking for how both can be true" in split.PROMPT["write_report"]
@@ -540,7 +540,7 @@ def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
     assert "Ask only what `need` asks, and add no question or request of your own:" in split.PROMPT["write_message"]
     decide = split.PROMPT["decide"]
     assert "A condition someone sets for how a way forward happens goes into that way forward's `needs`" in decide
-    assert "you may ask people what they could do, but never arrange it" in decide
+    assert "you may ask whether someone can do something now, but never arrange it" in decide
 
 
 def test_states_are_case_specific_and_limits_stay_consistent():
@@ -680,3 +680,9 @@ def test_questions_are_plain_few_and_never_ask_how_someone_learned_something():
     assert "Pass on what someone else said only when this person needs it to answer" in writer
     assert "The merchant does not need delivery facts, such as where the parcel is or who holds it" in decide
     assert "take it that the customer still wants it unless someone says otherwise, and do not ask" in decide
+
+
+def test_later_deliveries_are_the_managers_and_no_immediate_fix_means_report():
+    decide = split.PROMPT["decide"]
+    assert "never ask anyone about later days or times" in decide
+    assert "when a fix cannot happen now and what remains is the Branch Manager's to arrange" in decide
