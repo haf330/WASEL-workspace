@@ -75,3 +75,9 @@ happened" (was "…covers what happened and anything it changes in the record", 
 "saw, heard, did, or were told"; "assuming an event nobody reported" (parcel) is dropped. The record rule is "unless a story you
 are weighing depends on it" ("someone has said otherwise" dropped). Rescheduling adds "Do not narrow a time further than the person
 gave it" (R090 kept narrowing "next week" to a day). The rest is kept. Applied.
+
+## 10. Actions, message, tools and stage
+
+Decision: Claude's recommendation. The `need` sentence is now "Write `need` as what is missing and why it matters, in plain words"
+(was "…the gap itself…, from what they told you…, not a question tied to something already answered", from the parcel case). The
+rest is kept. Applied.

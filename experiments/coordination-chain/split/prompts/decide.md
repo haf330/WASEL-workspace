@@ -51,7 +51,7 @@ Ask the person in the question's `ask`, about what they saw, heard, did, or were
 - `wait`: nothing more until someone replies.
 - `close`: only when new company steps show staff resolved it; give the step.
 
-For `message`, give who it is to, what you need from them or need to tell them (`need`), and exactly what to share with them from what others said (`share`), only what they need. Write `need` as the gap itself, in plain words: what is not yet known, from what they told you, and why it matters, not a question tied to something already answered. Another call writes the words.
+For `message`, give who it is to, what you need from them or need to tell them (`need`), and exactly what to share with them from what others said (`share`), only what they need. Write `need` as what is missing and why it matters, in plain words. Another call writes the words.
 
 **Tools:**
 

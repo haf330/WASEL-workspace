@@ -602,7 +602,7 @@ def test_the_writer_phrases_the_need_instead_of_copying_it():
     assert "When the question builds on something this person told you, recall it briefly in their words first." in writer
     assert "Do not do this in every message." in writer
     assert "Ask only what `need` asks, and add no question or request of your own." in writer
-    assert "Write `need` as the gap itself, in plain words" in split.PROMPT["decide"]
+    assert "Write `need` as what is missing and why it matters, in plain words." in split.PROMPT["decide"]
 
 
 def test_the_case_file_says_each_thing_once(folder, models, tmp_path):
