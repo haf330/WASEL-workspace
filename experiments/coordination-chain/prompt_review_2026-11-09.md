@@ -81,3 +81,12 @@ gave it" (R090 kept narrowing "next week" to a day). The rest is kept. Applied.
 Decision: Claude's recommendation. The `need` sentence is now "Write `need` as what is missing and why it matters, in plain words"
 (was "…the gap itself…, from what they told you…, not a question tied to something already answered", from the parcel case). The
 rest is kept. Applied.
+
+## 11. Writer and report
+
+The writer was already rewritten in the E–F cleanup. Report prompt, Claude's recommendation: Trust is one short paragraph (an
+account is theirs, written as theirs and each side the same way; the recorded reason is a starting point, not evidence; never
+write or imply that an account is untrue, unproven or unconfirmed), replacing "is fact" and three separate no-doubt lines;
+`problem_clear` is false only when the accounts still do not fit after looking for how both can be true; `suggestion` is shorter
+(roles by `role_limits`, arranging and rescheduling are the manager's, the customer's times as the merchant said them), and the
+silent-person case stays only in `if_no_response`. Applied. Next: one consolidation pass over the whole deciding prompt.

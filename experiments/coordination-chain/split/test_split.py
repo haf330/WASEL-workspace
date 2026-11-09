@@ -507,7 +507,7 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
     assert "or that matters whichever is true" not in decide and "**When accounts differ.**" not in decide
     assert "unless a story you are weighing depends on it" in decide
     assert "Do not narrow a time further than the person gave it." in decide
-    assert "add no word that weakens or questions it" in split.PROMPT["write_report"]
+    assert "Never write or imply that an account is untrue, unproven or unconfirmed." in split.PROMPT["write_report"]
     assert "so do not ask it yourself" in split.PROMPT["write_message"]
 
 
@@ -515,7 +515,7 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
     assert "Stay with them until you have their full first-hand account of what happened" in decide
     assert "as theirs and plainly: nothing that weakens it" in decide
-    assert "When you mention what someone said, say whose it is" in report
+    assert "is their account: write it as theirs" in report and "is fact" not in report
     assert "say where the parcel is, as far as they know" in split.ROLES["parcel_holder"]["can"]  # restored in the 2026-11-09 review
 
 
@@ -529,7 +529,8 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
     assert not any("could deliver at a given time" in item for item in holder["can"])
     assert any(item.startswith("ask a parcel holder whether or when they could deliver") for item in split.ROLES["wasel"]["cannot"])
     assert "say what the customer or anyone else told them" in holder["can"]
-    assert "Rescheduling is the manager's too" in split.PROMPT["write_report"]
+    assert "arranging and rescheduling are the Branch Manager's" in split.PROMPT["write_report"]
+    assert "still do not fit after looking for how both can be true" in split.PROMPT["write_report"]
     assert "A new delivery or its time is arranged by the manager" in split.PROMPT["read_decision"]
 
 
