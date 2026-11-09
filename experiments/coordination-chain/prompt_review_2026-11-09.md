@@ -143,3 +143,8 @@ One probe on R094's last input: no open questions, next action `report`.
 Owner refinement, 2026-11-09: "now" became "within the same outing" (the trip the parcel is already on before it goes back);
 any delivery after that outing is the Branch Manager's. Applied in the roles principle, next-action step 4 and the parcel
 holder's role.
+
+Owner, 2026-11-09 (R095): naming a record label to the person who chose it (such as "Address not found" to the driver) and asking
+"what led you to request cancellation" are acceptable; not to be changed.
+
+Owner, 2026-11-09 (R095): the report's light hedging in the customer line ("reportedly", "presumed") is acceptable for now.
