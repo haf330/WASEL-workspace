@@ -392,10 +392,10 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "a story may suppose an error in an account or the record" in prompt
     assert "first a story in which everyone's account is true as they meant it" in prompt
     assert "write a story in which that claim is false" not in prompt
-    assert "Each `would_show` that someone you can reach could answer goes into `open_questions`." in prompt
+    assert "Each `would_show` that someone you can reach could answer goes into `open_questions`; a guess does not answer it." in prompt
     assert "Do not settle on a story here: the scenarios do that." in prompt
     assert "Two stories that would give the same answer to every question you could ask are one story" in prompt
-    assert "never doubt you voice" in prompt
+    assert "Your private guesses stay in scenarios." in prompt
     assert "Trying again what already failed could work only if something has changed since" in prompt
     assert "Ask each person for their full first-hand account: what exactly they saw, heard, did, or were told." in prompt
     assert "People usually tell you the truth as they know it." in prompt
@@ -421,7 +421,7 @@ def test_the_next_step_sees_the_last_scenarios(folder, models, tmp_path):
 
 def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leaves_unknown():
     prompt = split.PROMPT["decide"]
-    assert "the correction replaces only what it changes" in prompt
+    assert "A correction replaces only what it changes" in prompt
     assert "ask what it now leaves unknown, and who could tell" not in prompt  # folded into the situation (2026-11-09)
     assert "have what it physically depends on, such as someone able to act and a customer who can receive" in prompt
 
@@ -432,7 +432,7 @@ def test_no_rule_or_message_casts_doubt():
     assert "put the other account to them" not in decide
     assert "never put one person's account to another" in decide
     assert "Doubt only when" not in split.PROMPT["write_report"]
-    assert "Never say in a message whether the record or its reason is reliable or verified" in decide
+    assert "never say or imply, in a message or a state, that an account or the record is untrue, unreliable or unverified" in decide
     assert "never ask whether what someone said is true" in writer
 
 
@@ -506,7 +506,7 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
     assert "**Choosing your next action.** In this order:" in decide
     assert "or that matters whichever is true" not in decide and "**When accounts differ.**" not in decide
     assert "unless a story you are weighing depends on it" in decide
-    assert "Do not narrow a time further than the person gave it." in decide
+    assert "do not narrow a time further than the person gave it" in decide
     assert "Never write or imply that an account is untrue, unproven or unconfirmed." in split.PROMPT["write_report"]
     assert "so do not ask it yourself" in split.PROMPT["write_message"]
 
@@ -514,17 +514,17 @@ def test_the_goal_and_order_of_questions_put_understanding_first():
 def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly():
     decide, report = split.PROMPT["decide"], split.PROMPT["write_report"]
     assert "Stay with them until you have their full first-hand account of what happened" in decide
-    assert "as theirs and plainly: nothing that weakens it" in decide
+    assert "as theirs and plainly" in decide
     assert "is their account: write it as theirs" in report and "is fact" not in report
     assert "say where the parcel is, as far as they know" in split.ROLES["parcel_holder"]["can"]  # restored in the 2026-11-09 review
 
 
 def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():
     decide = split.PROMPT["decide"]
-    assert "Rescheduling is the Branch Manager's" in decide
+    assert "including rescheduling: whether, when and by whom the parcel is delivered again" in decide
     assert "Do not ask a parcel holder whether or when they could deliver, or to try a delivery, unless `manager_instruction` asks for it" in decide
     assert "Read each answer for what it plainly means" in decide
-    assert "the correction replaces only what it changes: keep everything else they told you" in decide
+    assert "A correction replaces only what it changes: keep everything else they told you" in decide
     holder = split.ROLES["parcel_holder"]
     assert not any("could deliver at a given time" in item for item in holder["can"])
     assert any(item.startswith("ask a parcel holder whether or when they could deliver") for item in split.ROLES["wasel"]["cannot"])
@@ -537,7 +537,7 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
 def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
     assert "Ask only what `need` asks, and add no question or request of your own." in split.PROMPT["write_message"]
     decide = split.PROMPT["decide"]
-    assert "A condition someone sets for how a way forward happens belongs to that way forward and to whoever arranges it" in decide
+    assert "A condition someone sets for how a way forward happens goes into that way forward's `needs`" in decide
     assert "Ask the merchant to do something only when their role covers it" in decide
 
 
@@ -581,8 +581,8 @@ def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
     assert decide.index("**Think in the situation.**") < decide.index("**Weigh scenarios.**")
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert fields.index("situation") < fields.index("scenarios")
-    assert "A scenario's guess does not answer it." in decide
-    assert "That is never re-asking or settling who is right" in decide
+    assert "a guess does not answer it" in decide
+    assert "Asking for it is never re-asking or settling who is right" in decide
 
 
 def test_the_last_situation_reaches_the_next_step(folder, models, tmp_path):
@@ -631,11 +631,20 @@ def test_the_cleanup_removed_case_examples_and_leftovers():
 
 def test_states_keep_only_what_still_does_not_fit_and_a_summary_stays_open():
     decide = split.PROMPT["decide"]
-    assert "each point that still does not fit once you have looked for how both can be true" in decide
-    assert "When someone gave only a summary, such as a verdict or a label, their full first-hand account is still open." in decide
+    assert "each point that still does not fit, stored once" in decide
+    assert "including a full first-hand account where only a summary was given" in decide
 
 
 def test_the_thinking_starts_from_the_last_states():
     decide = split.PROMPT["decide"]
     assert "Start from `your_last_situation` and the last states" in decide
     assert "say which open question it answers, which difference it explains or adds, and which way forward it moves" in decide
+
+
+def test_each_principle_is_said_once_near_the_top():
+    decide = split.PROMPT["decide"]
+    assert decide.index("**How you work.**") < decide.index("**Think in the situation.**")
+    for name in ("**Good faith.**", "**First-hand accounts.**", "**No doubt voiced.**", "**Roles.**", "**Build on what you had.**"):
+        assert decide.count(name) == 1
+    assert decide.count("first-hand account") <= 4
+    assert decide.count("Start from `your_last_scenarios`") == 0 and "Each of these builds on its last value" not in decide

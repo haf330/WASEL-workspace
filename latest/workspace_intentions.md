@@ -2,7 +2,11 @@
 
 ## Part-by-part review of the deciding prompt for the general case — intention, 2026-11-09
 
-Owner, after R090: the split prompt is polluted by fixes for a scenario where someone lies; review each part together and fit it to the general case. The owner decides each part; Claude applies what the owner approves as the review goes and records each decision in `experiments/coordination-chain/prompt_review_2026-11-09.md`. Offline checks after each change; no play until the owner asks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `70462e5`.
+Owner, after R090: the split prompt is polluted by fixes for a scenario where someone lies; review each part together and fit it to the general case. The owner decides each part; Claude applies what the owner approves as the review goes and records each decision in `experiments/coordination-chain/prompt_review_2026-11-09.md`. Offline checks after each change; no play until the owner asks. Parts 1–11 applied; last, one consolidation pass so each principle (good faith and first-hand accounts, no voiced doubt, roles and arranging, building on the last version) is said once.
+
+### Progress — 2026-11-09
+
+All eleven parts and the consolidation pass done, each committed; decisions in `experiments/coordination-chain/prompt_review_2026-11-09.md`. 48 split and 12 play checks pass, Ruff clean. One probe on R090's input: the agent asked the driver for the full exchange on the call. No full play yet. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `70462e5`.
 
 ## Remove what pushes the parcel question — intention, 2026-11-09
 

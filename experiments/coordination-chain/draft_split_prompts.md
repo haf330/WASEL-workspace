@@ -126,6 +126,12 @@ with them / came back"), "and where the parcel is" in the situation, "the parcel
 depends on, and the parcel holder's "say where the parcel is" in the roles store. WASEL's limit on seeing places stays. Not a settled
 decision.
 
+**Review, owner, 2026-11-09: fitted to the general case.** After R090 the owner judged the prompt polluted by fixes for a scenario where someone
+lies, and reviewed it part by part with Claude. Decisions and reasons are in `prompt_review_2026-11-09.md`. In short: good faith and
+full first-hand accounts replace the anti-lying patches; scenarios run in good-faith order; thinking and the situation are one uncapped
+scratchpad that starts from the last states; the parcel holder can say what they were told; the report writes accounts as theirs;
+each principle is said once in "How you work".
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

@@ -90,3 +90,13 @@ write or imply that an account is untrue, unproven or unconfirmed), replacing "i
 `problem_clear` is false only when the accounts still do not fit after looking for how both can be true; `suggestion` is shorter
 (roles by `role_limits`, arranging and rescheduling are the manager's, the customer's times as the merchant said them), and the
 silent-person case stays only in `if_no_response`. Applied. Next: one consolidation pass over the whole deciding prompt.
+
+## Consolidation pass
+
+Each principle is now said once, in a "How you work" section near the top: good faith; first-hand accounts (a summary is not
+one yet; asking for it is never re-asking; plain meaning; corrections); no doubt voiced; roles (decisions from the manager,
+arranging and rescheduling, no narrowing of times, conditions into `needs`, merchant tasks); build on what you had. The later
+sections refer to these instead of restating them; the three lists of honest errors are one. Part 1's wording is kept as
+decided. 2,032 words. 48 split and 12 play checks pass. One probe on R090's input: `so_far` now carries the "Delayed, will be
+delivered next time" step; the scenarios run in good-faith order (both true at different moments, or "refused" meaning that
+attempt); the agent asks the driver for their full first-hand account of the call, including what each of them said.
