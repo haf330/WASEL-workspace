@@ -506,7 +506,7 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
     assert "Stay with them until their account covers what happened and anything it changes in the record" in decide
     assert "as theirs and plainly: nothing that weakens it" in decide
     assert "When you mention what someone said, say whose it is" in report
-    assert "say where the parcel is, as far as they know" not in split.ROLES["parcel_holder"]["can"]
+    assert "say where the parcel is, as far as they know" in split.ROLES["parcel_holder"]["can"]  # restored in the 2026-11-09 review
 
 
 def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():
@@ -517,7 +517,8 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
     assert "the correction replaces only what it changes: keep everything else they told you" in decide
     holder = split.ROLES["parcel_holder"]
     assert not any("could deliver at a given time" in item for item in holder["can"])
-    assert holder["cannot"][0].startswith("be asked whether or when they could deliver")
+    assert any(item.startswith("ask a parcel holder whether or when they could deliver") for item in split.ROLES["wasel"]["cannot"])
+    assert "say what the customer or anyone else told them" in holder["can"]
     assert "Rescheduling is the manager's too" in split.PROMPT["write_report"]
     assert "A new delivery or its time is arranged by the manager" in split.PROMPT["read_decision"]
 

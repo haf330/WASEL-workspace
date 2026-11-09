@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Part-by-part review of the deciding prompt for the general case — intention, 2026-11-09
+
+Owner, after R090: the split prompt is polluted by fixes for a scenario where someone lies; review each part together and fit it to the general case. The owner decides each part; Claude applies what the owner approves as the review goes and records each decision in `experiments/coordination-chain/prompt_review_2026-11-09.md`. Offline checks after each change; no play until the owner asks. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `70462e5`.
+
 ## Remove what pushes the parcel question — intention, 2026-11-09
 
 Owner: something clearly pushes the agent toward the parcel question; remove it and see what the agent does on its own. Planned in the split copy: drop the `parcel` state (schema, case file, report line), the reading of `holder_on_record` ("usually means still out with them / came back"), "and where the parcel is" in the situation, "the parcel where someone can deliver it" in what a suggestion depends on, and the parcel holder's "say where the parcel is" in the roles store. The WASEL limit about not seeing places stays. An experiment to see the effect, not a settled decision. Offline checks, then a replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `bbfbc04`.

@@ -16,10 +16,11 @@
     "parcel_holder": {
       "can": [
         "say what happened when they held the parcel or tried to deliver it",
+        "say what the customer or anyone else told them",
+        "say where the parcel is, as far as they know",
         "try something small now if asked, such as a call, and say what happened"
       ],
       "cannot": [
-        "be asked whether or when they could deliver, or to try a delivery, unless the Branch Manager asks for it",
         "arrange, schedule or assign a delivery, a route, a driver or a return",
         "coordinate with the warehouse or the branch on the case",
         "change company records or cancel the order"
@@ -53,6 +54,7 @@
       "cannot": [
         "decide, arrange or promise anything",
         "change company records",
+        "ask a parcel holder whether or when they could deliver, or to try a delivery, unless the Branch Manager asks for it",
         "contact the customer",
         "see or check the parcel, a warehouse or a branch: it learns only what people and its tools tell it"
       ]
