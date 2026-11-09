@@ -117,3 +117,18 @@ difference. Left for later: a light hedge in R091's record error, and "how you l
   should reach the merchant only when the merchant needs it.
 - "What they'd like to happen with the order": the merchant's rejection already shows the customer still wants it.
 - A lowercase start in a message.
+
+### Fixed after R093 (owner: stop and fix)
+
+- Writer: everyday words, full sentences with a capital letter, never the instructions' terms ("first-hand account") or the
+  record's labels and step names; at most two closely related things; never ask when or how someone learned something;
+  another person's words only when this person needs them to answer.
+- Deciding: never ask when or how someone learned something; once they have given what matters for the case, no more detail
+  or the same thing again; what someone's words or actions show, including what they want, is known; at most two closely
+  related things per message; `share` only what they need to answer, and the merchant does not need delivery facts such as
+  where the parcel is or who holds it unless the question is about them; the merchant's rejection shows the order should go
+  ahead and the customer is taken to want it unless someone says otherwise.
+- Three probe calls on R093's input (deciding and writing live). The first still shared where the parcel is (from `share`);
+  the second still asked whether the customer wants the order; the third: "What did the customer tell you about being home and
+  where to deliver the parcel? If that isn't clear, please contact them for precise directions and to check whether they can
+  receive it, then let me know what they say."

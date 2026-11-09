@@ -537,7 +537,7 @@ def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meanin
 
 
 def test_the_writer_adds_nothing_and_conditions_stay_with_whoever_arranges():
-    assert "Ask only what `need` asks, and add no question or request of your own." in split.PROMPT["write_message"]
+    assert "Ask only what `need` asks, and add no question or request of your own:" in split.PROMPT["write_message"]
     decide = split.PROMPT["decide"]
     assert "A condition someone sets for how a way forward happens goes into that way forward's `needs`" in decide
     assert "you may ask people what they could do, but never arrange it" in decide
@@ -604,7 +604,7 @@ def test_the_writer_phrases_the_need_instead_of_copying_it():
     assert "Use `why` to see what is missing" in writer
     assert "When the question builds on something this person told you, recall it briefly in their words first." in writer
     assert "Do not do this in every message." in writer
-    assert "Ask only what `need` asks, and add no question or request of your own." in writer
+    assert "Ask only what `need` asks, and add no question or request of your own:" in writer
     assert "Write `need` as what is missing and why it matters, in plain words." in split.PROMPT["decide"]
 
 
@@ -667,3 +667,16 @@ def test_times_are_never_asked_and_a_managers_if_then_is_a_decision():
     assert "aim to reach a report in a few messages" in decide
     assert "Never suggest or ask for a preferred delivery time" in report and "Give the customer's times" not in report
     assert "Add no contingency or extra step the case does not need." in report
+
+
+def test_questions_are_plain_few_and_never_ask_how_someone_learned_something():
+    decide, writer = split.PROMPT["decide"], split.PROMPT["write_message"]
+    assert "Never ask when or how they learned something." in decide and "Never ask when or how they learned something." in writer
+    assert "Once they have given what matters for the case, do not ask for more detail, or the same thing again." in decide
+    assert "including what someone wants when their words or actions show it" in decide
+    assert "at most two closely related things in one message" in decide and "at most two closely related things" in writer
+    assert "only what they need in order to answer, never more" in decide
+    assert 'Never use words from the agent\'s instructions, such as "first-hand account"' in writer
+    assert "Pass on what someone else said only when this person needs it to answer" in writer
+    assert "The merchant does not need delivery facts, such as where the parcel is or who holds it" in decide
+    assert "take it that the customer still wants it unless someone says otherwise, and do not ask" in decide
