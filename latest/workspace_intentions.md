@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Fix R091's report slips — intention, 2026-11-09
+
+Owner: fix the code issues R091 showed. Planned in the split copy: the customer's person line no longer gets a fixed "(through the merchant)" label, since the story itself says who passed each part on; the full stop helper sees a period inside a closing quote; a point already explained as a record error is not also kept as a difference. Behaviour notes (a light hedge in the record error, "how you learned that") stay for later. Offline checks only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `89facb7`.
+
 ## Part-by-part review of the deciding prompt for the general case — intention, 2026-11-09
 
 Owner, after R090: the split prompt is polluted by fixes for a scenario where someone lies; review each part together and fit it to the general case. The owner decides each part; Claude applies what the owner approves as the review goes and records each decision in `experiments/coordination-chain/prompt_review_2026-11-09.md`. Offline checks after each change; no play until the owner asks. Parts 1–11 applied; last, one consolidation pass so each principle (good faith and first-hand accounts, no voiced doubt, roles and arranging, building on the last version) is said once.
