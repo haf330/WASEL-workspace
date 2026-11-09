@@ -32,6 +32,14 @@ no proof or repeats, plain meaning, corrections, `differences` and scenarios, th
 Decision: Claude's recommendation. The first sentence is now "The recorded reason is a short label someone chose: it may be right,
 incomplete or wrong, so it is a starting point, not evidence." The rest is kept. Applied.
 
-## 5. Think first
+## 5 and 6. Think first, and the situation: merged
 
-Decision: keep as is.
+First decision on 5 (keep as is) superseded by the owner: thinking and the situation are one scratchpad. The separate `thinking`
+field is removed; "Think in the situation" now opens with the two "Think first" sentences (as much room as needed, nobody else
+reads it, reason about this case, not about which rule applies). Both caps are removed (`so_far` was 1,500 and `means` 1,000
+characters, and `means` came back cut off in R089 and R090); the owner will study the behaviour later. Part 6 fixes, agreed:
+`so_far` lists each company step with its status and any reason or note (R090 missed "Delayed, will be delivered next time");
+in `means`, when pieces do not fit, first look for how both can be true (a different moment, different words for the same
+thing, a label); the parcel-case "event nobody has described… whoever was there" is replaced by "what it leaves unexplained is
+open, for whoever would know first-hand; a scenario's guess does not answer it". The carry-forward (`your_last_situation`) stays.
+Applied.

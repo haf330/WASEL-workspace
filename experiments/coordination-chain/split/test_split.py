@@ -55,7 +55,7 @@ class Models:
 
 
 def step(next_step, **fields):
-    return {"thinking": "Scripted thinking.", "next": next_step,
+    return {"situation": {"so_far": "Scripted account.", "means": "Scripted reasoning."}, "next": next_step,
             "why": "Because.", "check": None, "message": None, "closing": None, **fields}
 
 
@@ -337,10 +337,15 @@ def test_an_answer_needs_something_they_wrote(folder, models, tmp_path):
     ]
 
 
-def test_thinking_comes_first_and_has_no_limit():
+def test_the_situation_is_the_first_and_only_scratchpad_with_no_limit():
     schema = split.DecideStep.model_json_schema()
-    assert next(iter(schema["properties"])) == "thinking"
-    assert "maxLength" not in schema["properties"]["thinking"]
+    assert next(iter(schema["properties"])) == "situation" and "thinking" not in schema["properties"]
+    situation = split.Situation.model_json_schema()["properties"]
+    assert "maxLength" not in situation["so_far"] and "maxLength" not in situation["means"]
+    decide = split.PROMPT["decide"]
+    assert "**Think first.**" not in decide and "`situation` is your scratchpad" in decide
+    assert "each company step with its status and any reason or note" in decide
+    assert "first look for how they can both be true" in decide
 
 
 def test_closing_messages_go_out_as_written_and_the_case_closes(folder, models, tmp_path):
@@ -392,7 +397,7 @@ def test_the_deciding_step_weighs_whole_scenarios_and_retries_only_on_a_change()
     assert "Ask each person for their full first-hand account: what exactly they saw, heard, did, or were told." in prompt
     assert "People usually tell you the truth as they know it." in prompt
     fields = list(split.DecideStep.model_json_schema()["properties"])
-    assert fields[:4] == ["thinking", "situation", "scenarios", "most_plausible"]
+    assert fields[:3] == ["situation", "scenarios", "most_plausible"] and "thinking" not in fields
 
 
 SCENARIO_A = {"story": "The parcel never left.", "fits": "No call.", "does_not_fit": "The record.",
@@ -567,11 +572,11 @@ def test_person_lines_end_with_one_full_stop(folder, models, tmp_path):
 
 def test_the_parts_of_the_case_are_linked_and_implied_events_stay_open():
     decide = split.PROMPT["decide"]
-    assert "**The situation.**" in decide and "**Link what you know.**" not in decide
-    assert decide.index("**The situation.**") < decide.index("**Weigh scenarios.**")
+    assert "**Think in the situation.**" in decide and "**Link what you know.**" not in decide
+    assert decide.index("**Think in the situation.**") < decide.index("**Weigh scenarios.**")
     fields = list(split.DecideStep.model_json_schema()["properties"])
-    assert fields.index("thinking") < fields.index("situation") < fields.index("scenarios")
-    assert "A scenario may guess at it, but a guess does not answer it." in decide
+    assert fields.index("situation") < fields.index("scenarios")
+    assert "A scenario's guess does not answer it." in decide
     assert "That is never re-asking or settling who is right" in decide
 
 

@@ -164,10 +164,11 @@ class WayForward(Record):
 
 
 class Situation(Record):
-    """The case retold as one connected account, and what it means together (owner, 2026-11-08)."""
+    """The agent's one scratchpad (owner, 2026-11-09: thinking merged in, caps removed): the case retold as one
+    connected account, then what it means together."""
 
-    so_far: str = Field(max_length=1500)
-    means: str = Field(max_length=1000)
+    so_far: str
+    means: str
 
 
 class Scenario(Record):
@@ -181,9 +182,8 @@ class Scenario(Record):
 
 
 class DecideStep(Record):
-    # First and unlimited, so the model reasons before it commits (M56).
-    thinking: str
-    situation: Situation | None = None
+    # First and unlimited, so the model reasons before it commits (M56); it replaces the separate thinking field.
+    situation: Situation
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     states: tuple[PersonState, ...] = ()

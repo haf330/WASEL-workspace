@@ -63,7 +63,7 @@ async def opening(case: dict) -> dict:
             for e in trace if e.kind == "call" and e.data["name"] == "decide"
             for m in e.data["model"]
         ],
-        "thinking_chars": [len(step.get("thinking") or "") for step in steps],
+        "thinking_chars": [len(((step.get("situation") or {}).get("means")) or "") for step in steps],
         "outcome": next((e.data for e in reversed(trace) if e.kind == "wake_finished"), {}),
         "failed": any(e.kind == "wake_failed" for e in trace),
         "cost_usd": str(sum(
