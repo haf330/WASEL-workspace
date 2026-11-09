@@ -4,6 +4,10 @@
 
 Owner: something clearly pushes the agent toward the parcel question; remove it and see what the agent does on its own. Planned in the split copy: drop the `parcel` state (schema, case file, report line), the reading of `holder_on_record` ("usually means still out with them / came back"), "and where the parcel is" in the situation, "the parcel where someone can deliver it" in what a suggestion depends on, and the parcel holder's "say where the parcel is" in the roles store. The WASEL limit about not seeing places stays. An experiment to see the effect, not a settled decision. Offline checks, then a replay. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `bbfbc04`.
 
+### Progress — 2026-11-09
+
+Removed as planned, plus the case file's own `usually_means` reading of the holder. 45 split and 12 play checks pass, Ruff clean. Replay next.
+
 ## Clean the split loop, groups E–F — intention, 2026-11-09
 
 Owner chose to clean groups E and F of the review. Planned in the split copy: the deciding case file drops duplicates (reply status kept only in `waiting_for` and `held_for_you`, `now_local` without `now`, `holder_on_record` without `people.current_holder`, no `questions_left`, no empty `follow_through`, no "SIMULATED" prefix inside message texts); the writer prompt's long rule is split into short ones, recalling someone's words only when the question builds on them, and the rules that repeat the deciding prompt are merged. Offline checks, one live probe, docs. Luna only. No application change. Invented data; private files not opened. Base application `47c47d7` on `stage4-agent-redesign`, workspace `a59e33e`.

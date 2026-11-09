@@ -116,7 +116,7 @@ def test_the_start_confirms_details_with_everyone_and_asks_one_person(folder, mo
         assert message.startswith("SIMULATED - no real delivery\nOrder ")
     view = models.m["decide"].seen[0]
     assert view["stage"] == "investigating" and view["now_local"]
-    assert view["holder_on_record"]["usually_means"] == "still out with them"
+    assert "usually_means" not in view["holder_on_record"]  # removed 2026-11-09: it pushed the parcel question
     assert "recorded_at_local" in view["case"]["current_order"]["steps"][0]
 
 
@@ -414,7 +414,7 @@ def test_the_deciding_step_builds_on_corrections_and_asks_what_each_answer_leave
     prompt = split.PROMPT["decide"]
     assert "the correction replaces only what it changes" in prompt
     assert "ask what it now leaves unknown, and who could tell" not in prompt  # folded into the situation (2026-11-09)
-    assert "the parcel where someone can deliver it, someone able to act, and a customer who can receive" in prompt
+    assert "have what it physically depends on, such as someone able to act and a customer who can receive" in prompt
 
 
 def test_no_rule_or_message_casts_doubt():
@@ -434,13 +434,13 @@ def test_states_hold_a_story_wants_and_availability_and_track_the_parcel_and_way
     assert set(way) == {"outcome", "has", "needs", "missing", "blocked_by"}
     fields = list(split.DecideStep.model_json_schema()["properties"])
     assert (fields.index("states") < fields.index("differences") < fields.index("open_questions")
-            < fields.index("parcel") < fields.index("ways_forward") < fields.index("next"))
+            < fields.index("ways_forward") < fields.index("next"))
+    assert "parcel" not in fields
     assert not {"learned", "means", "still_need"} & set(fields)
     assert "**States, taken from the situation.**" in split.PROMPT["decide"]
     assert "do not tell the case again in other words" in split.PROMPT["decide"]
 
 
-PARCEL = {"where": "Probably at the warehouse", "source": "parcel_holder"}
 QUESTION = {"id": "Q1", "question": "What happened to the parcel after the attempt?",
             "ask": {"role": "parcel_holder", "holder_step": None}, "why": "Shows where it can leave from."}
 DIFFERENCE = {"first": {"source": "parcel_holder", "text": "Probably at the warehouse"},
@@ -451,17 +451,17 @@ WAY = {"outcome": "Deliver tomorrow.", "has": ["The customer wants it."], "needs
 def test_the_parcel_and_ways_forward_carry_to_the_next_step_and_the_report(folder, models, tmp_path):
     play = started(folder, models, tmp_path)
     models.queue("decide", step("wait", states=[CUSTOMER], differences=[DIFFERENCE], open_questions=[QUESTION],
-                                parcel=PARCEL, ways_forward=[WAY]))
+                                ways_forward=[WAY]))
     asyncio.run(play.reply("merchant", "Details are right."))
     models.queue("decide", step("report"))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "It is still at the warehouse."))
     seen = models.m["decide"].seen[-1]
-    assert seen["parcel_state"]["where"] == "Probably at the warehouse"
+    assert "parcel_state" not in seen
     assert seen["ways_forward"][0]["missing"] == ["Q1"] and seen["open_questions"][0]["id"] == "Q1"
     assert seen["differences"][0]["second"]["source"] == "record"
     [report] = sent_to(play, "Branch Manager")
-    assert "Where the parcel is:\nThe parcel holder says: Probably at the warehouse.\n" in report
+    assert "Where the parcel is:" not in report
     assert "Where accounts differ:\n- Parcel holder: Probably at the warehouse. Record: With the driver." in report
     assert "Still open:\n- What happened to the parcel after the attempt?" in report
 
@@ -506,8 +506,7 @@ def test_whoever_gave_the_reason_is_heard_first_and_accounts_are_written_plainly
     assert "Stay with them until their account covers what happened and anything it changes in the record" in decide
     assert "as theirs and plainly: nothing that weakens it" in decide
     assert "When you mention what someone said, say whose it is" in report
-    source = split.ParcelState.model_json_schema()["properties"]["source"]
-    assert source["anyOf"][0]["enum"] == ["merchant", "parcel_holder", "record"]
+    assert "say where the parcel is, as far as they know" not in split.ROLES["parcel_holder"]["can"]
 
 
 def test_rescheduling_stays_with_the_manager_and_answers_keep_their_plain_meaning():

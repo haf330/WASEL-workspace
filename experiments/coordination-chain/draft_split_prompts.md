@@ -120,6 +120,12 @@ not in every message, and rules repeating the deciding prompt are merged. One pr
 mentioned you tried calling the customer and think the parcel is at the warehouse. What happened to it after the call attempt,
 including whether it was moved and how?"
 
+**Experiment, owner, 2026-11-09: nothing pushes the parcel question.** Removed to see what the agent does unprompted: the `parcel`
+state (schema, case file, report line), the reading of `holder_on_record` in the prompt and the case file ("usually means still out
+with them / came back"), "and where the parcel is" in the situation, "the parcel where someone can deliver it" in what a suggestion
+depends on, and the parcel holder's "say where the parcel is" in the roles store. WASEL's limit on seeing places stays. Not a settled
+decision.
+
 Confirmation, owner 2026-11-05: code sends the merchant and the parcel holder the customer name, phone, address and price at the same
 time, asking them to confirm. The agent's first question goes in the same message to the person it asks first; the other gets only the
 confirmation. Afterwards the agent works one person at a time. A question for someone who has not yet answered is held, not sent; when they

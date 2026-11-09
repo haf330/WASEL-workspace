@@ -16,7 +16,6 @@
     "parcel_holder": {
       "can": [
         "say what happened when they held the parcel or tried to deliver it",
-        "say where the parcel is, as far as they know",
         "try something small now if asked, such as a call, and say what happened"
       ],
       "cannot": [

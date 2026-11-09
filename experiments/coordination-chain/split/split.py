@@ -113,8 +113,6 @@ class OpenQuestion(Record):
     why: str = Field(max_length=160)
 
 
-SOURCE_LABEL = {"merchant": "The merchant says", "parcel_holder": "The parcel holder says",
-                "customer": "The customer says, through the merchant", "record": "The company record shows"}
 ROLE_LABEL = {"merchant": "Merchant", "parcel_holder": "Parcel holder", "customer": "Customer", "record": "Record"}
 
 
@@ -154,9 +152,7 @@ def _who(ref: dict) -> str:
     return label
 
 
-class ParcelState(Record):
-    where: str | None = Field(default=None, max_length=200)
-    source: Literal["merchant", "parcel_holder", "record"] | None = None
+# The parcel state was removed on 2026-11-09 (owner): it pushed the agent toward the parcel question.
 
 
 class WayForward(Record):
@@ -193,7 +189,6 @@ class DecideStep(Record):
     states: tuple[PersonState, ...] = ()
     differences: tuple[Difference, ...] = ()
     open_questions: tuple[OpenQuestion, ...] = ()
-    parcel: ParcelState | None = None
     ways_forward: tuple[WayForward, ...] = ()
     # The chain's learned/means/still_need were removed in the 2026-11-09 cleanup: the situation carries them.
     next: Literal["check", "ask", "tell", "report", "wait", "close"]
@@ -307,7 +302,7 @@ class SplitTools(CaseTools):
         return [item for item in super()._unanswered() if item[1] not in self.told]
 
     def _render(self, what, solution, claims, conflicts, unknowns, checked, undetermined=None):
-        # Shape from the judged state redesign (owner-approved 2026-11-08): the suggestion, the parcel once,
+        # Shape from the judged state redesign (owner-approved 2026-11-08): the suggestion,
         # one line per person, the differences and the open questions; exact words stay in the case record.
         report = self.report
         bundle = getattr(self, "state_bundle", None) or {}
@@ -324,10 +319,6 @@ class SplitTools(CaseTools):
         lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
-        parcel = bundle.get("parcel") or {}
-        if parcel.get("where"):
-            label = SOURCE_LABEL.get(parcel.get("source"), "Said")
-            lines += ["", "Where the parcel is:", f"{label}: {_sentence(parcel['where'])}"]
         states = bundle.get("states") or []
         if states:
             lines += ["", "Where each person stands:"]
@@ -534,9 +525,6 @@ class SplitAgent(ToolLoopAgent):
         view["holder_on_record"] = {
             "kind": holder.kind,
             "name": holder.display_name or holder.reference,
-            "usually_means": "still out with them"
-            if holder.kind == "person"
-            else "back at a warehouse or branch",
         }
         view["role_limits"] = ROLES
         view["confirmations"] = self._confirmations_view(tools)
@@ -547,7 +535,6 @@ class SplitAgent(ToolLoopAgent):
         view["people_states"] = bundle.get("states", [])
         view["differences"] = bundle.get("differences", [])
         view["open_questions"] = bundle.get("open_questions", [])
-        view["parcel_state"] = bundle.get("parcel")
         view["ways_forward"] = bundle.get("ways_forward", [])
         view["your_last_scenarios"] = self._scenarios(tools)
         view["your_last_situation"] = self._last_situation(tools)
@@ -559,7 +546,7 @@ class SplitAgent(ToolLoopAgent):
             view["not_done"] = not_done
         return _trimmed(view)
 
-    STATE_KEYS = ("states", "differences", "open_questions", "parcel", "ways_forward")
+    STATE_KEYS = ("states", "differences", "open_questions", "ways_forward")
 
     def _bundle(self, tools) -> dict:
         """The state parts of the latest step that wrote states, taken together so ids and references match."""
