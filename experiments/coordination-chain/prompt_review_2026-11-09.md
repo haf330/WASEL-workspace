@@ -106,3 +106,14 @@ attempt); the agent asks the driver for their full first-hand account of the cal
 The customer's person line has no fixed "(through the merchant)" label (part of its story came through the driver); a full stop
 inside a closing quote ends the sentence (no more "Customer refused.”."); a point explained as a record error is not also a
 difference. Left for later: a light hedge in R091's record error, and "how you learned that" in the question to the merchant.
+
+## Open issues from R092–R093, for the next fix round (owner, 2026-11-09)
+
+- The wording of the messages is odd: prompt terms ("firsthand", "first-hand account") and record labels leak in, and the
+  economy line packs several questions into one message.
+- "When did they tell you" / "how you learned that": a first-hand account is what someone saw, heard or did, not when or how
+  they learned it; asking that reads as source-checking.
+- The merchant was told "the parcel is still with them": where the parcel is, is not for the merchant. What a holder said
+  should reach the merchant only when the merchant needs it.
+- "What they'd like to happen with the order": the merchant's rejection already shows the customer still wants it.
+- A lowercase start in a message.
