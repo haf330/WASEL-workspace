@@ -148,3 +148,6 @@ Owner, 2026-11-09 (R095): naming a record label to the person who chose it (such
 "what led you to request cancellation" are acceptable; not to be changed.
 
 Owner, 2026-11-09 (R095): the report's light hedging in the customer line ("reportedly", "presumed") is acceptable for now.
+
+After R095 (owner): the report's `where_it_stands` starts with the cause, in plain words, as the accounts show it, then whether
+it was solved or what stops the order now. In R095 the cause was only in "Why". Applied.

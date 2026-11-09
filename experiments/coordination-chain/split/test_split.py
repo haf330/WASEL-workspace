@@ -687,3 +687,7 @@ def test_later_deliveries_are_the_managers_and_no_immediate_fix_means_report():
     assert "never ask anyone about later days or times" in decide
     assert "when a fix cannot happen within the same outing and what remains is the Branch Manager's to arrange" in decide
     assert "the trip the parcel is already on before it goes back" in decide
+
+
+def test_the_report_leads_with_the_cause():
+    assert "Start with the cause, in plain words, as the accounts show it." in split.PROMPT["write_report"]
