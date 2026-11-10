@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Stage two fixes from the first live play — intention, 2026-11-10
+
+Owner (haf330) approved all three proposed fixes: (1) the reply reader leaves a point unanswered when the reply gives only a label or verdict in place of what happened; (2) the one-request limit counts only requests about a way forward, so a request made to find the cause falls under the re-ask rule instead; (3) the confirmation reader treats a reported problem with a detail that gives no different value as confirmed (the problem stays in what the person said). Checks: offline suite, Ruff, one live play of the same scenario. Luna only. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `68736cc`.
+
 ## Redesign stage two: procedure and stop rules in code — intention, 2026-11-10
 
 Owner (haf330) answered four questions before building:
