@@ -385,7 +385,7 @@ class Play:
             step = data["step"]
             lines = [
                 f"STEP {at} ({data['stage']}): {step['next']}",
-                f"Means: {(step.get('situation') or {}).get('means') or step.get('means')}",
+                f"Thinking: {step.get('thinking') or (step.get('situation') or {}).get('means') or step.get('means')}",
                 f"Why: {step['why']}",
             ]
             if step.get("check"):
@@ -401,7 +401,8 @@ class Play:
             result = json.dumps(data["result"], ensure_ascii=False)[:700]
             return f"CALL {at}: {data['name']} -> {result}"
         if event.kind in (
-            "blocked", "held", "confirmation_sent", "confirmation_read", "manager_task", "review_failed"
+            "blocked", "held", "confirmation_sent", "confirmation_read", "manager_task", "review_failed",
+            "reply_read", "asked"
         ):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False)[:600]}"
         if event.kind == "chain_step":

@@ -115,6 +115,10 @@ checks precede publication. Final both-origin refresh found no incoming commits;
 main and redesign refs remain unchanged. Final commit/ref verification is reported
 after commit, not claimed in advance by this entry.
 
+### Progress — 2026-11-10
+
+Built in the split copy: the `read_reply` call and prompt, the kept `facts` and `asked` records, the slimmer deciding schema and prompt (2,457 words, from 2,582), question `points` (schema limit two), and the report's "What each person said" from the kept facts with differences listed by the report writer. 82 split and play checks pass, Ruff clean. One live play on Luna (`phone-driver-used-old-number`, played by Claude from the sheets, in ignored `scratch/coordination-bench/plays/S1/`): the read call recorded each reply accurately and marked asked points correctly. Behaviour is not better yet, as expected for plumbing: the agent sent the merchant four messages in a row on one point and never asked which number was called. Those are what the next stages address (limits and stop rules in code, then checklists). The 90-play bench was not run for this stage: it is planned after stage two, when a behaviour change is expected. Play not finished to a report, so the new report layout is checked offline only.
+
 ## Merge the second search into the checklist ideas — intention, 2026-11-10
 
 Owner (haf330) pasted the results of the prompt given to another chatbot. Planned: add the ideas that are new to `experiments/coordination-chain/checklist_ideas_2026-11-10.md`, tagged by origin, with the ways forward and what each needs, the courier status names as reported, and a note on what is unsourced, unverified or in conflict with the owner's rules. The pool stays a pool; no checklist is chosen, and no prompt or code changes. Pulled Moustafa's seven commits first (fact/checklist specification and the reserved `experiments/coordination-facts/` prototype); nothing here touches that path. Base application `47c47d7` on `stage4-agent-redesign`, workspace `426f95b`.

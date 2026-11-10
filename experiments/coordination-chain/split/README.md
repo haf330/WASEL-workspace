@@ -7,6 +7,12 @@ unchanged, and its checked tools still run every send.
 reviewer blocked the right question and its suggested message led the agent astray. They are in history before this change
 (`prompts/review_*.md`, `score_reviewer.py`, `review_cases.json`).
 
+**Redesign stage one (owner, 2026-11-10).** Code now keeps what people said (`facts`) and every point asked with its state
+(`asked`: waiting, answered, not answered in their reply, no reply), in the case trace. The deciding call no longer retells the
+case or writes person states and differences; the report shows what each person said from the kept facts, and the report writer
+lists remaining differences. Not yet built: procedure and stop rules in code, per-reason checklists, the report built from facts.
+The version before this change is `af836ef` (bench version B).
+
 **Role limits.** `roles.json` says what each role can and cannot do (owner, 2026-11-07). It is a draft; company facts stay under T009.
 The deciding step, the writer, the report writer and the decision reader get it.
 
@@ -14,9 +20,10 @@ The deciding step, the writer, the report writer and the decision reader get it.
 
 | Call | Model | Job |
 |---|---|---|
-| `decide` | Luna | One chain step: the situation as its only scratchpad (the case as one connected account, then what it means, no length cap), scenarios and the most plausible one, person states (story, wants, available), differences between accounts, open questions (whom to ask and why), ways forward (has, needs, missing question ids, blocked by), all taken from the situation; next and why; what to share |
+| `read_reply` | Luna | Reads each reply from the merchant or a parcel holder once: what it says (own, or passed on from the customer), which of that person's earlier entries it replaces, which asked points it answers, and any question to WASEL |
+| `decide` | Luna | One chain step: `thinking` as its only scratchpad (no length cap), scenarios and the most plausible one, open questions (whom to ask and why), ways forward (has, needs, missing question ids, blocked by); next and why; what to share, and the one or two `points` a question asks |
 | `write_message` | Luna | Question, request, answer, result, manager update, reminder or closing |
-| `write_report` | Luna | The report to the Branch Manager |
+| `write_report` | Luna | The report to the Branch Manager, with any differences that remain |
 | `read_confirmation` | Luna | Lists details someone corrected |
 | `read_decision` | Luna | Reads the manager's reply: approve, change, decline, task or unclear |
 | `read_follow_through` | Luna | Reads the answer to "will you do it" |

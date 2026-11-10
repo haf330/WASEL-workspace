@@ -66,6 +66,8 @@ class Message(Record):
     kind: Literal["question", "request", "answer", "result", "manager_update"]
     need: str = Field(max_length=800)
     share: str | None = Field(default=None, max_length=800)
+    # The one or two things a question or request asks, a few words each; code keeps them and whether they were answered.
+    points: tuple[str, ...] = Field(default=(), max_length=2)
 
 
 class Closing(Record):
@@ -73,26 +75,14 @@ class Closing(Record):
     step_sequence: int
 
 
-# State redesign judged by GPT-6 Astra after a Claude/Sol debate, owner-approved 2026-11-08
-# (experiments/coordination-chain/state_redesign_plan.md).
-
-
-class PersonRef(Record):
-    role: Literal["merchant", "parcel_holder", "customer"]
-    holder_step: int | None = None
+# Redesign stage one (owner, 2026-11-10): code keeps what people said and what was asked, so the
+# deciding call no longer retells the case or rewrites person states each step.
 
 
 class ContactRef(Record):
     # Factual questions go only to people WASEL can reach; the manager is not a fact source.
     role: Literal["merchant", "parcel_holder"]
     holder_step: int | None = None
-
-
-class PersonState(Record):
-    who: PersonRef
-    story: str = Field(max_length=400)
-    wants: str | None = Field(default=None, max_length=160)
-    available: str | None = Field(default=None, max_length=160)
 
 
 class AccountSide(Record):
@@ -162,14 +152,6 @@ class WayForward(Record):
     blocked_by: str | None = Field(default=None, max_length=300)
 
 
-class Situation(Record):
-    """The agent's one scratchpad (owner, 2026-11-09: thinking merged in, caps removed): the case retold as one
-    connected account, then what it means together."""
-
-    so_far: str
-    means: str
-
-
 class Scenario(Record):
     """One possible story of the whole situation (owner, 2026-11-06: Tree of Thoughts style)."""
 
@@ -182,11 +164,9 @@ class Scenario(Record):
 
 class DecideStep(Record):
     # First and unlimited, so the model reasons before it commits (M56); it replaces the separate thinking field.
-    situation: Situation
+    thinking: str
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
-    states: tuple[PersonState, ...] = ()
-    differences: tuple[Difference, ...] = ()
     open_questions: tuple[OpenQuestion, ...] = ()
     ways_forward: tuple[WayForward, ...] = ()
     # The chain's learned/means/still_need were removed in the 2026-11-09 cleanup: the situation carries them.
@@ -214,9 +194,29 @@ class Report(Record):
     problem_clear: bool
     where_it_stands: str = Field(max_length=500)
     record_errors: tuple[str, ...] = ()
+    differences: tuple[Difference, ...] = ()
     suggestion: str = Field(max_length=800)
     why: str = Field(max_length=800)
     if_no_response: str | None = Field(default=None, max_length=500)
+
+
+class Said(Record):
+    """One thing a reply says, as the person's own or as passed on from the customer."""
+
+    text: str = Field(max_length=300)
+    of: Literal["self", "customer"] = "self"
+
+
+class PointRead(Record):
+    id: str = Field(max_length=12)
+    answered: bool
+
+
+class ReplyRead(Record):
+    said: tuple[Said, ...] = ()
+    replaces: tuple[str, ...] = ()
+    points: tuple[PointRead, ...] = ()
+    asks_us: str | None = Field(default=None, max_length=300)
 
 
 class Correction(Record):
@@ -248,6 +248,7 @@ SCHEMAS = {
     "write_message": Written,
     "write_report": Report,
     "read_confirmation": ConfirmationRead,
+    "read_reply": ReplyRead,
     "read_decision": DecisionRead,
     "read_follow_through": FollowThroughRead,
 }
@@ -285,6 +286,7 @@ class Calls:
 class SplitTools(CaseTools):
     report: Report | None = None
     state_bundle: dict | None = None
+    said_lines: tuple = ()
     telling = False
     told: frozenset = frozenset()
 
@@ -318,17 +320,9 @@ class SplitTools(CaseTools):
         lines += ["", "Suggested next move:", solution, "", "Why:", report.why]
         if report.if_no_response:
             lines += ["", "If they stay silent:", report.if_no_response]
-        states = bundle.get("states") or []
-        if states:
-            lines += ["", "Where each person stands:"]
-            for state in states:
-                parts = [_sentence(state["story"])]
-                if state.get("wants"):
-                    parts.append(f"Wants: {_sentence(state['wants'])}")
-                if state.get("available"):
-                    parts.append(f"Available: {_sentence(state['available'])}")
-                lines.append(f"- {_who(state['who'])}: " + " ".join(parts))
-        differences = bundle.get("differences") or []
+        if self.said_lines:
+            lines += ["", "What each person said:", *[f"- {line}" for line in self.said_lines]]
+        differences = [item.model_dump(mode="json") for item in report.differences]
         if differences:
             lines += ["", "Where accounts differ:"]
             for item in differences:
@@ -363,12 +357,14 @@ class SplitAgent(ToolLoopAgent):
         tools.__class__ = SplitTools
         tools.report, tools.telling, tools.told = None, False, frozenset()
         tools.state_bundle = None
+        tools.said_lines = ()
         tools.checked_conclusion = True
         tools.model_context = context
         tools.confirm_values = None
         tools.save_replies_as_claims()
         await self._load_confirm_values(tools)
         await self._read_confirmations(tools)
+        await self._read_replies(tools)
         proposal = tools._proposal()
         if proposal is not None and proposal.state == ProposalState.PENDING:
             if tools.wake.reason == f"reply_from_{CoordinationRole.BRANCH_MANAGER.value}":
@@ -418,6 +414,9 @@ class SplitAgent(ToolLoopAgent):
                 return None, ["A manager_update goes to the branch_manager."]
             if message.kind == "answer" and not self._has_written(tools, message):
                 return None, [f"{message.role.value} has not written anything to answer. Tell them nothing."]
+            asks_person = expects and message.role in PEOPLE_ROLES
+            if asks_person and not message.points:
+                return None, ["Give the one or two things you ask in message.points, a few words each."]
             if expects and stage == "investigating":
                 waiting = self._open_question_elsewhere(tools, message)
                 if waiting:
@@ -430,6 +429,8 @@ class SplitAgent(ToolLoopAgent):
             problems = await self._deliver(case, tools, message, step.why)
             if problems:
                 return None, problems
+            if asks_person:
+                self._note_asked(tools, message)
             if step.next == "ask":
                 await self._send_confirmations(case, tools)
                 return await self._run(tools, AgentAction(thought="split", tool="wait", reason="question sent"))
@@ -530,13 +531,19 @@ class SplitAgent(ToolLoopAgent):
         view["waiting_for"] = self._waiting_view(tools)
         view["held_for_you"] = self._held_view(tools)
         view["your_chain"] = self._chain_view(tools)
+        view["facts"] = self._facts_view(tools)
+        view["asked"] = [
+            {key: point[key] for key in ("id", "to", "holder_step", "point", "state") if point[key] is not None}
+            for point in self._asked(tools)
+        ]
+        asking = self._questions_to_us(tools)
+        if asking:
+            view["questions_to_you"] = asking
         bundle = self._bundle(tools)
-        view["people_states"] = bundle.get("states", [])
-        view["differences"] = bundle.get("differences", [])
         view["open_questions"] = bundle.get("open_questions", [])
         view["ways_forward"] = bundle.get("ways_forward", [])
         view["your_last_scenarios"] = self._scenarios(tools)
-        view["your_last_situation"] = self._last_situation(tools)
+        view["your_last_thinking"] = self._last_thinking(tools)
         view["stage"] = stage
         task = self._manager_task(tools)
         if task:
@@ -545,21 +552,165 @@ class SplitAgent(ToolLoopAgent):
             view["not_done"] = not_done
         return _trimmed(view)
 
-    STATE_KEYS = ("states", "differences", "open_questions", "ways_forward")
+    STATE_KEYS = ("open_questions", "ways_forward")
 
     def _bundle(self, tools) -> dict:
-        """The state parts of the latest step that wrote states, taken together so ids and references match."""
-        for event in reversed(self._events(tools, "chain_step")):
-            step = event.data["step"]
-            if step.get("states"):
-                return {key: step.get(key) for key in self.STATE_KEYS}
-        return {}
+        """The open questions and ways forward of the latest step, taken together so ids match."""
+        steps = self._events(tools, "chain_step")
+        return {key: steps[-1].data["step"].get(key) for key in self.STATE_KEYS} if steps else {}
 
-    def _last_situation(self, tools) -> dict | None:
-        for event in reversed(self._events(tools, "chain_step")):
-            if event.data["step"].get("situation"):
-                return event.data["step"]["situation"]
-        return None
+    def _last_thinking(self, tools) -> str | None:
+        steps = self._events(tools, "chain_step")
+        return steps[-1].data["step"].get("thinking") if steps else None
+
+    # What code keeps: what each reply said, and every point asked
+
+    def _thread_steps(self, tools) -> dict:
+        """Thread id to holder step, for telling several holders apart; empty with one holder."""
+        steps = self._holder_steps(tools)
+        if len(steps) < 2:
+            return {}
+        found = {}
+        for step in steps:
+            contact = tools._contact(CoordinationRole.PARCEL_HOLDER, step)
+            thread = tools.store.find_thread(contact) if contact else None
+            if thread is not None:
+                found[str(thread.thread_id)] = step
+        return found
+
+    def _facts(self, tools) -> list[dict]:
+        """Every entry the read call recorded, numbered in order; a replaced entry names what replaced it."""
+        facts: list[dict] = []
+        for event in self._events(tools, "reply_read"):
+            data = event.data
+            new = [
+                {"id": f"F{len(facts) + offset}", "thread_id": data["thread_id"], "role": data["role"],
+                 "holder_step": data.get("holder_step"), "of": said["of"], "text": said["text"],
+                 "replaced_by": None}
+                for offset, said in enumerate(data["read"]["said"], start=1)
+            ]
+            if new:
+                for fact in facts:
+                    # Only the same person's own earlier entries can be replaced.
+                    if fact["id"] in data["read"]["replaces"] and fact["thread_id"] == data["thread_id"]:
+                        fact["replaced_by"] = new[0]["id"]
+            facts += new
+        return facts
+
+    def _facts_view(self, tools) -> list[dict]:
+        view = []
+        for fact in self._facts(tools):
+            if fact["replaced_by"]:
+                continue
+            entry = {"id": fact["id"], "from": fact["role"]}
+            if fact["holder_step"] is not None:
+                entry["holder_step"] = fact["holder_step"]
+            if fact["of"] == "customer":
+                entry["about"] = "what the customer said or did, as this person passed it on"
+            entry["said"] = fact["text"]
+            view.append(entry)
+        return view
+
+    def _said_lines(self, tools) -> tuple:
+        """One line per person for the report, from the kept entries."""
+        people: dict = {}
+        for fact in self._facts(tools):
+            if fact["replaced_by"]:
+                continue
+            label = ROLE_LABEL[fact["role"]]
+            if fact["holder_step"] is not None:
+                label += f" (step {fact['holder_step']})"
+            own, passed = people.setdefault(label, ([], []))
+            (passed if fact["of"] == "customer" else own).append(_sentence(fact["text"]))
+        lines = []
+        for label, (own, passed) in people.items():
+            parts = own + (["From the customer: " + " ".join(passed)] if passed else [])
+            lines.append(f"{label}: " + " ".join(parts))
+        return tuple(lines)
+
+    def _note_asked(self, tools, message) -> None:
+        contact = tools._contact(message.role, message.holder_step)
+        thread = tools.store.find_thread(contact) if contact else None
+        if thread is None:
+            return
+        count = sum(len(event.data["points"]) for event in self._events(tools, "asked"))
+        self._trace(tools.case, "asked", thread_id=str(thread.thread_id), role=message.role.value,
+                    holder_step=self._thread_steps(tools).get(str(thread.thread_id)),
+                    points=[{"id": f"Q{count + n}", "point": point} for n, point in enumerate(message.points, start=1)])
+
+    def _asked(self, tools) -> list[dict]:
+        """Every point asked, with where it stands: waiting, answered, not answered in their reply, or no reply."""
+        read: dict = {}
+        replied_after: dict = {}
+        reads = self._events(tools, "reply_read")
+        for event in reads:
+            for point in event.data["read"]["points"]:
+                read[point["id"]] = read.get(point["id"]) or point["answered"]
+        asked = []
+        for event in self._events(tools, "asked"):
+            thread = event.data["thread_id"]
+            replied_after[thread] = any(
+                r.data["thread_id"] == thread and r.recorded_at >= event.recorded_at for r in reads
+            )
+            for point in event.data["points"]:
+                if read.get(point["id"]):
+                    state = "answered"
+                elif point["id"] in read or replied_after[thread]:
+                    state = "not answered in their reply"
+                elif any(str(thread_id) == thread and tools._awaiting_reply(thread_id)
+                         for thread_id in tools._participants()):
+                    state = "waiting"
+                else:
+                    state = "no reply"
+                asked.append({"id": point["id"], "to": event.data["role"], "holder_step": event.data.get("holder_step"),
+                              "point": point["point"], "state": state, "thread_id": thread})
+        return asked
+
+    def _questions_to_us(self, tools) -> list[dict]:
+        """A question someone asked WASEL in their latest reply, until a message has gone to them since."""
+        asking = []
+        latest = {}
+        for event in self._events(tools, "reply_read"):
+            latest[event.data["thread_id"]] = event.data
+        for thread_id in tools._participants():
+            data = latest.get(str(thread_id))
+            if not data or not data["read"].get("asks_us"):
+                continue
+            messages = tools.store.thread_messages(thread_id)
+            if messages and isinstance(messages[-1], InboundMessage):
+                asking.append({"from": data["role"], "question": data["read"]["asks_us"]})
+        return asking
+
+    async def _read_replies(self, tools) -> None:
+        """Each reply from the merchant or a parcel holder is read once: what it says, and which asked points it answers."""
+        participants = tools._participants()
+        done = {e.data["message_id"] for e in self._events(tools, "reply_read")}
+        steps = None
+        for message in tools._messages():
+            if not isinstance(message, InboundMessage) or str(message.message_id) in done:
+                continue
+            role = participants[message.thread_id].role
+            if role not in PEOPLE_ROLES or not message.text.strip():
+                continue
+            steps = self._thread_steps(tools) if steps is None else steps
+            thread = str(message.thread_id)
+            before = [m for m in tools.store.thread_messages(message.thread_id)
+                      if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
+            content = {
+                "from": role.value,
+                "reply": message.text,
+                "our_last_message_to_them": before[-1].request.text if before else None,
+                "asked_points": [{"id": p["id"], "point": p["point"]} for p in self._asked(tools)
+                                 if p["thread_id"] == thread and p["state"] != "answered"],
+                "their_earlier_entries": [{"id": f["id"], "said": f["text"]} for f in self._facts(tools)
+                                          if f["thread_id"] == thread and not f["replaced_by"]],
+            }
+            result = await self._call(tools, "read_reply", content)
+            known = {p["id"] for p in content["asked_points"]}
+            read = result.model_dump(mode="json")
+            read["points"] = [p for p in read["points"] if p["id"] in known]
+            self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
+                        role=role.value, holder_step=steps.get(thread), read=read)
 
     def _scenarios(self, tools) -> dict:
         """The scenarios and choice from the latest step that weighed them, to revise rather than restart."""
@@ -838,6 +989,7 @@ class SplitAgent(ToolLoopAgent):
         report = await self._call(tools, "write_report", content)
         tools.report = report
         tools.state_bundle = self._bundle(tools)
+        tools.said_lines = self._said_lines(tools)
         causes = tools._causes()
         _, refused = await self._run(
             tools,
