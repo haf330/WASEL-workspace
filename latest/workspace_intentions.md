@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Ask by the next step; two answers are enough — intention, 2026-11-10
+
+Owner, during R100: the agent asked the driver twice about the visit; stop and fix. Planned in the split copy: (1) deciding prompt, ask only what would change what should happen next, and when every likely story leads to the same next step, do not ask to tell them apart (replaces "change a story or a way forward"); (2) when someone answers the same point again in other words, take it as their answer and do not ask them about it again; (3) the side where something failed is that of whoever did not answer, receive or act; (4) writer: never the instructions' wording, now also "what you saw, heard or did". R100 closed as stopped first. Offline checks, live probes on R100's input and R090's (where the driver's account of the call was needed). Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R100.
+
 ## Other ways a blocked need could be met — intention, 2026-11-10
 
 Owner, after R099: the agent never thinks of other ways forward, such as someone else receiving for the customer; build a general rule without overfitting, and the T009 question. Planned in the split copy's deciding prompt, under `ways_forward`: for each need that is not met or is blocked, consider other ways it could be met (another person, place or way); never offer, promise or arrange one; when the main way forward is blocked and someone reachable could say whether another exists, at most one open question for them, passed to the manager as given. T009 asks which alternatives Talabetak accepts. Offline checks, live probes: R099's input (should ask) and R096's (solved within the outing, should not). Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `26bc1aa`.
