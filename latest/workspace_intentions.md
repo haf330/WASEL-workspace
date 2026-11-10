@@ -1,5 +1,23 @@
 # Workspace intentions
 
+## Implement reserved offline coordination facts prototype — intention, 2026-11-10
+
+Owner explicitly authorizes proposed history semantics only as an isolated experiment,
+not application policy. Refreshed both established origins successfully; workspace
+main/origin `d07e787`, application main/origin `3660ed6`, redesign `47c47d7`.
+Status, branch/worktree inventories, shared reservations and source searches show no
+conflicting work in the reserved absent `experiments/coordination-facts/` path;
+unpushed work cannot be ruled out. Existing published reservation remains applicable.
+Implement a standard-library pure in-memory reducer, exact source bindings, explicit
+scopes/corrections, conservative same-event differences, question history and plain
+report evidence. Freeze invented W1–W5 fixtures and offline checks for invalid input,
+replay, partial/ambiguous corrections, separation, silence and late evidence. No phone
+comparison, application/storage/prompt/chain/split edits, private data, paid calls,
+question selection, timers or delay triggers. Preserve haf330 ownership and the two
+unrelated untracked files. Review living docs/README; completion counts unchanged.
+Commit this intention before substantive work, then publish verified artifacts and
+actual evidence under the established workflow, refreshing refs before push.
+
 ## Verify distinct value and reserve isolated facts prototype — intention, 2026-11-10
 
 Owner conditionally authorizes publication if the work is not already done, is
