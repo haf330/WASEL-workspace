@@ -1043,3 +1043,4 @@ def test_checklists_are_drafts_and_cover_the_five_reasons():
     assert "**Checklist.**" in split.PROMPT["decide"]
     assert "each point one thing only" in split.PROMPT["decide"]
     assert "and so does a later attempt or event: it is new" in split.PROMPT["read_reply"]
+    assert "or says they do not know or have nothing (more) to add about it" in split.PROMPT["read_reply"]
