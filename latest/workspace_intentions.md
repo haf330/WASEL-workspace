@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Compare two prompt versions on all 15 scenarios with Sonnet players — intention, 2026-11-10
+
+Owner, after the loop inspection: before changing anything, compare the version judged closest to "performing well" (`3323371`, before the no-answer fixes) with the current one (`af836ef`) on all 15 scenarios. Owner's method: for each case, Claude Sonnet (medium) subagents play the people from the private sheets, following a fixed script, and keep a simple transcript; Claude judges the results at the end. Planned: a small wrapper in `experiments/coordination-bench/` giving each play its own state folder and a frozen copy of each prompt version (outputs in ignored `scratch/coordination-bench/`, not in `experiments/coordination-runs/`); three runs per scenario per version; the agent under test stays on Luna; no prompt or product change. Paid Luna calls, about a cent per play. Base application `47c47d7` on `stage4-agent-redesign`, workspace `5ab51f2`.
+
 ## Inspect the prompt-shaping loop and the split design — intention, 2026-11-10
 
 Owner, stopping R101: inspect what happened while shaping the split agent's prompt, the issues faced and likely to come, what holds the behaviour back, what similar applications do, whether the split is good or weak, and propose a way out of the loop, including architectural change. Planning and analysis only: read the prompt history, run records, current prompts and code; no prompt or code change until the owner chooses. R101 closed as stopped first. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R101.
