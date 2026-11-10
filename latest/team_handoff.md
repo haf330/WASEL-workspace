@@ -1,5 +1,21 @@
 # Team handoff
 
+## Adversarial coordination facts — active bounded reservation, 2026-11-10
+
+Owner: Moustafa's Codex session; sequential workspace main. Refreshed bases:
+workspace `9bccbbf`, application main `3660ed6`, redesign ref `47c47d7`.
+No incoming work or overlapping reservation found in visible shared records/refs;
+this does not exclude unpushed work. Scope: only `experiments/coordination-facts/`
+and required workspace records, adding literal invented adversarial fixtures,
+offline checks and a focused semantic-review note for coordination-owner review.
+Preserve W1–W5/W5-late. Fix documented-contract defects only; retain behavior and
+record decisions where interpretation requires new policy. No application, existing
+chain/split, extraction, resolution, phone comparison, question selection, timers,
+sending, model calls or storage layer. haf330 keeps coordination ownership; M64
+holds. Product/dashboard counts/statuses and unrelated local files stay unchanged.
+The intention is committed and this reservation published before substantive work;
+publication verification follows the checkpoint commit. No messages to other owners.
+
 ## Isolated coordination facts prototype — verified, reservation closed, 2026-11-10
 
 Owner: Moustafa's Codex session. Published intention `426f95b` preceded substantive

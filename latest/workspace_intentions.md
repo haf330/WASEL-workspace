@@ -1,5 +1,32 @@
 # Workspace intentions
 
+## Adversarial coordination facts and semantic review — intention, 2026-11-10
+
+Owner requests the next small offline increment. Both established origins fetched
+successfully: workspace main/origin `9bccbbf4cbe0c1a03cf0afebb31c090f77b4a794`,
+application main/origin `3660ed6a0224097705c3e80379610f975476b498`, coordination
+redesign ref `47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. No incoming commits or
+overlapping reservation found in visible refs, worktrees and shared records;
+unpushed work cannot be ruled out. Sequential main; haf330 retains coordination
+ownership and M64 holds. Preserve the two existing unrelated untracked files.
+
+Reserve only `experiments/coordination-facts/` plus required workspace records.
+Keep W1–W5/W5-late fixed. Add invented literal adversarial fixtures and offline
+tests for ambiguous corrections/clarification, speaker/relay/event/stale targets,
+text versus boolean differences, time/event uncertainty, historical answers and
+timeouts, and hostile source/scope/content replay. Prepare a source-linked semantic
+review with expected/observed behavior and concrete unresolved examples. Fix only
+clear violations of the documented experimental contract; preserve behavior where
+a new semantic decision is needed. No extraction, resolution, phone comparison,
+question selection, timer, sending, model call, storage layer, application or existing
+chain/split change. Proposed semantics remain experimental, not application policy.
+
+Publish this intention and bounded reservation before substantive work. Run relevant
+offline tests and Ruff lint/format; inspect the exact staged changes. Review living
+documents, product README and dashboard; leave completion counts/statuses unchanged.
+Update actual evidence and handoff, fetch both origins again, inspect incoming work,
+then publish focused verified workspace commits and verify remote refs/statuses.
+
 ## Merge the second search into the checklist ideas — intention, 2026-11-10
 
 Owner (haf330) pasted the results of the prompt given to another chatbot. Planned: add the ideas that are new to `experiments/coordination-chain/checklist_ideas_2026-11-10.md`, tagged by origin, with the ways forward and what each needs, the courier status names as reported, and a note on what is unsourced, unverified or in conflict with the owner's rules. The pool stays a pool; no checklist is chosen, and no prompt or code changes. Pulled Moustafa's seven commits first (fact/checklist specification and the reserved `experiments/coordination-facts/` prototype); nothing here touches that path. Base application `47c47d7` on `stage4-agent-redesign`, workspace `426f95b`.
