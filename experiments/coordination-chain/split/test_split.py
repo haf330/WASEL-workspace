@@ -685,7 +685,7 @@ def test_questions_are_plain_few_and_never_ask_how_someone_learned_something():
 def test_later_deliveries_are_the_managers_and_no_immediate_fix_means_report():
     decide = split.PROMPT["decide"]
     assert "never plan it, or ask anyone which later day or time could work" in decide
-    assert "when a fix cannot happen within the same outing and what remains is the Branch Manager's to arrange" in decide
+    assert "when a fix cannot happen within the same outing, what remains is the Branch Manager's to arrange" in decide
     assert "the trip the parcel is already on before it goes back" in decide
 
 
@@ -741,3 +741,15 @@ def test_open_questions_hold_only_what_the_roles_allow():
 
 def test_the_report_never_suggests_asking_about_a_later_delivery():
     assert "Never suggest asking anyone about a later delivery or which day or time could work" in split.PROMPT["write_report"]
+
+
+def test_a_blocked_need_is_checked_for_other_ways():
+    prompt = split.PROMPT["decide"]
+    assert "For each need that is not met or is blocked, think about other ways it could be met, on each side of what blocks it" in prompt
+    assert "Never offer, promise or arrange one, and do not suppose the company allows it." in prompt
+    assert "ask them at most one such question" in prompt
+
+
+def test_reporting_waits_for_the_other_ways_question():
+    assert "you have asked about any other way to meet what blocked it" in split.PROMPT["decide"]
+    assert "other than whoever already said they cannot" in split.PROMPT["decide"]

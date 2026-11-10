@@ -185,3 +185,12 @@ delivery or which day or time could work, and gives what limits it as people sai
 not let WASEL ask, such as whether or when a delivery after this outing could work. Probes on R099's input: no open questions at
 the report; the suggestion is that the manager arrange a further attempt, taking the customer's hours and the morning route into
 account. Applied. Open, for discussion: the agent never looks for other ways a blocked need could be met.
+
+Other ways a blocked need could be met (owner, 2026-11-10, after R099: the agent never thinks of someone else receiving for the
+customer; general, not fitted to that case). In `ways_forward`: for each need not met or blocked, think about other ways it could
+be met, on each side of what blocks it (another person, place or way); never offer, promise or arrange one, nor suppose the company
+allows it; when the main way is blocked, at most one question to someone reachable other than whoever already said they cannot,
+passed to the manager as given. Next-action step 4 reports on no same-outing fix only after that question. T009 asks which
+alternatives Talabetak accepts. Probes on R099's report step: the line alone still reported; with step 4 it re-asked the driver;
+with "each side" and "other than whoever already said they cannot" it asks the merchant whether the customer can receive by another
+feasible means. R096's report step is unaffected. Applied; the wording of that question ("another feasible means") is still vague.

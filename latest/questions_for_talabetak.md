@@ -224,5 +224,9 @@ manager, who may accommodate it. Is that how Talabetak works? Are there cases wh
 from what the merchant submitted (seen in a simulated play on 2026-11-09), who corrects it, and how? In the test copy no role
 may change company records, so the report does not suggest a correction.
 
+**Other ways to deliver.** When the customer cannot receive at the usual place or time, which alternatives does Talabetak accept:
+another person receiving for the customer, another address, collection from a branch, or others? The test copy (2026-11-10) only
+asks whether such a way exists and passes the answer to the Branch Manager; it never offers one as possible.
+
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?
