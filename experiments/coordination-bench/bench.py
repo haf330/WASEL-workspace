@@ -41,7 +41,7 @@ def load(version: str):
     if not (folder / "split.py").is_file():
         raise SystemExit(f"No frozen version {version}. Use `freeze`.")
     sys.path.insert(0, str(folder))
-    import split  # noqa: F401  The play tool then finds this module already loaded.
+    import split
 
     assert Path(split.__file__).parent == folder
     sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
