@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Gather checklist ideas from public sources — intention, 2026-11-10
+
+Owner, after the two-version comparison: build the redesign (facts kept by code, a read call and a choose call, procedure and stop rules in code, a checklist per recorded reason, the report built from recorded facts), which revises the 2026-11-06 hold on recurring scenarios and the keep-it-general rule for per-reason checklists. Before building: gather as many checklist ideas as possible from public sources, and write a prompt the owner can give another chatbot to search as well. Planned: web research on failed-delivery reasons and what dispatchers check for each, recorded with sources in `experiments/coordination-chain/`; every item stays an unverified idea until Talabetak confirms it (T009). No prompt or code change in this step. Base application `47c47d7` on `stage4-agent-redesign`, workspace `5afaa97`.
+
 ## Compare two prompt versions on all 15 scenarios with Sonnet players — intention, 2026-11-10
 
 Owner, after the loop inspection: before changing anything, compare the version judged closest to "performing well" (`3323371`, before the no-answer fixes) with the current one (`af836ef`) on all 15 scenarios. Owner's method: for each case, Claude Sonnet (medium) subagents play the people from the private sheets, following a fixed script, and keep a simple transcript; Claude judges the results at the end. Planned: a small wrapper in `experiments/coordination-bench/` giving each play its own state folder and a frozen copy of each prompt version (outputs in ignored `scratch/coordination-bench/`, not in `experiments/coordination-runs/`); three runs per scenario per version; the agent under test stays on Luna; no prompt or product change. Paid Luna calls, about a cent per play. Base application `47c47d7` on `stage4-agent-redesign`, workspace `5ab51f2`.
