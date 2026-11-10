@@ -16,12 +16,16 @@ authorized proposed history semantics only in the isolated
 literal source-bound assertions and question events, retains correction/history,
 keeps incompatible same-event boolean accounts and timeout/late evidence, and
 prints report evidence without generating causes, outcomes or decisions.
-Verification: 24 standard-library offline tests, Ruff lint/format and runnable W2 /
-W5-late examples. This is not runtime integration or model-quality acceptance.
-Smallest next increment: additional adversarial literal fixtures and coordination-
-owner semantic review; runtime adoption still needs coordinated ownership and
-open decisions. No paid/model tests or product changes; dashboard scope, status
-and completion counts unchanged. M64 holds.
+Verification: 34 standard-library offline tests (original 24 plus 10 adversarial),
+Ruff lint/format and runnable W2 / W5-late / A2 / A7 examples. A1–A8 and the
+[semantic review](../experiments/coordination-facts/semantic_review_2026-11-10.md)
+expose clarification-relationship, compatible-text and uncertain-overlap limits.
+No documented-contract defect was found; reducer and W fixtures are unchanged.
+This is not runtime integration or model-quality acceptance.
+Smallest next increment: coordination-owner review of A2/D1 and an explicit
+clarification relationship contract before implementation; runtime adoption needs
+coordinated ownership and open decisions. No paid/model tests or product changes;
+dashboard scope, status and completion counts unchanged. M64 holds.
 
 ## Stage 2 bounded R2 baseline closure — 2026-11-05
 

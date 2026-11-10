@@ -12,7 +12,11 @@ From the workspace root, with Python 3.12+ (standard library only):
 ```powershell
 python experiments/coordination-facts/fixtures.py W2
 python experiments/coordination-facts/fixtures.py W5-late
+python experiments/coordination-facts/adversarial_fixtures.py A2
+python experiments/coordination-facts/adversarial_fixtures.py A7
 python -m unittest discover -s experiments/coordination-facts -v
+ruff check experiments/coordination-facts
+ruff format --check experiments/coordination-facts
 ```
 
 The example prints a plain evidence ledger. W2 shows active `called-corrected`
@@ -20,6 +24,11 @@ PHONE-A, the retained PHONE-B assertion it supersedes, unchanged origin/count/re
 the customer's account through the merchant, and unknown current availability.
 It computes no phone comparison. PHONE-A/B/C are opaque invented labels, never
 phone-parser inputs. Available fixtures: W1, W2, W3, W4, W5 and W5-late.
+The separate `adversarial_fixtures.py` registry adds A1–A8 without changing those
+fixtures. A2 prints a later clarification with the earlier ambiguity still visible;
+A7 prints timeout history and a late answer. Invalid attempts are literal records
+in `correction_attacks` and `replay_attacks`, exercised by `test_adversarial.py`.
+The command examples print accepted evidence only; they do not apply those attacks.
 
 ## Input/output contract
 
@@ -97,7 +106,14 @@ same handover event. This mapping is a fixed test interpretation, not extraction
 Tests cover W1–W5, exact source resolution, replay at every prefix, duplicate replay,
 partial/ambiguous/chained corrections, event/time/predicate separation, invalid
 scope/source/target/value references, unknown answers, silence and late evidence.
-The fixture/replay check rejects socket/DNS use. No paid or model calls are needed.
+The fixture/replay check rejects socket/DNS use. Ten new adversarial checks bring
+the total to 34; every new check also blocks connection creation. They cover three
+plausible correction targets, later explicit clarification and alternative encodings,
+speaker/relay/event/stale-target guards, compatible text versus incompatible booleans,
+uncertain time/event overlap, new evidence after answered unknown, late answers and
+missing-source/cross-case/changed-content replay with prior-state preservation.
+No paid or model calls are needed. [Semantic review](semantic_review_2026-11-10.md)
+records inputs, source IDs, expected/observed behavior and unresolved choices.
 
 ## Limits and smallest next increment
 
@@ -112,9 +128,15 @@ normalization/comparison, checklist activation, question selection, live routing
 report construction/send race handling or manager notification. A late reply updates
 the projection only; any already sent report would remain an external historical act.
 
-Smallest useful next increment: freeze additional adversarial literal cases for
-ambiguous corrections and compatible free-text accounts, then review these semantics
-with the coordination owner. Runtime adoption, company contracts/T009, checklist
+The adversarial review found no clear documented-contract defect; the reducer is
+unchanged. A later explicit clarification can supersede one candidate but cannot
+separately resolve an earlier ambiguity relationship. Compatible paraphrases stay
+unresolved; separate time/event keys expose no potential-overlap relationship.
+Tests preserve these limitations rather than introducing semantic policy.
+
+Smallest useful next increment: coordination-owner review of A2 and decision D1 in
+the semantic note, defining an explicit clarification relationship before any new
+representation or reducer behavior. Runtime adoption, company contracts/T009, checklist
 research and the late-report race remain separate decisions. These offline checks
 establish mechanics only; they show no improvement in model reasoning or readiness
 for runtime integration.

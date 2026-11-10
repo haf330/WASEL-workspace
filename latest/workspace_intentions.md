@@ -27,6 +27,34 @@ documents, product README and dashboard; leave completion counts/statuses unchan
 Update actual evidence and handoff, fetch both origins again, inspect incoming work,
 then publish focused verified workspace commits and verify remote refs/statuses.
 
+### Verification evidence — 2026-11-10
+
+Intention/reservation `5472adb83cb7c2eface07e5b9cb9e3994ed2257f` was committed,
+pushed and remote-ref verified before substantive work. Added separate fixed A1–A8
+fixtures, five correction attacks, seven replay attacks and 10 focused tests;
+34 total offline tests pass. Every new check blocks sockets/DNS/connections.
+Prefix/duplicate replay, exact source/history resolution and prior-state preservation
+pass. Ruff lint/format and W2 / W5-late / A2 / A7 command examples pass.
+Extra import/modernization/bugbear lint passes on the new files; its optional
+whole-folder run flags only pre-existing B905 in unchanged `facts.py:126`.
+The source-linked semantic review records inputs, expected/observed behavior and
+three decisions: clarification relationships, compatible paraphrases and uncertain
+time/event overlap. A2 preserves unrelated facts and earlier ambiguity; a full
+machine-readable clarification resolution needs a new contract decision. No clear
+documented-contract defect found; reducer, W fixtures and original tests unchanged.
+No new semantic policy, model-quality claim or runtime-integration claim.
+
+Reviewed living documents/product README and dashboard source/export. Updated
+affected workspace descriptions; product README needs no change. Dashboard files
+are identical to `9bccbbf`; completion scope/status/counts remain unchanged.
+Application main remains `3660ed6a0224097705c3e80379610f975476b498`; no application
+or existing chain/split changes. haf330 ownership, M64 hold and unrelated untracked
+playground lockfile/Stage 4 brief preserved. Semantic note prepared for review only;
+no messages sent. Exact staged scope/content/whitespace and final incoming-work/ref
+checks precede publication. Final both-origin refresh found no incoming commits;
+main and redesign refs remain unchanged. Final commit/ref verification is reported
+after commit, not claimed in advance by this entry.
+
 ## Merge the second search into the checklist ideas — intention, 2026-11-10
 
 Owner (haf330) pasted the results of the prompt given to another chatbot. Planned: add the ideas that are new to `experiments/coordination-chain/checklist_ideas_2026-11-10.md`, tagged by origin, with the ways forward and what each needs, the courier status names as reported, and a note on what is unsourced, unverified or in conflict with the owner's rules. The pool stays a pool; no checklist is chosen, and no prompt or code changes. Pulled Moustafa's seven commits first (fact/checklist specification and the reserved `experiments/coordination-facts/` prototype); nothing here touches that path. Base application `47c47d7` on `stage4-agent-redesign`, workspace `426f95b`.

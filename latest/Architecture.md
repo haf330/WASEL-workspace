@@ -17,7 +17,10 @@ Owner-authorized experimental implementation now exists in
 [`experiments/coordination-facts/`](../experiments/coordination-facts/README.md):
 a model-free immutable in-memory projection over literal CaseClaim/CaseEvidence
 concepts, with exact sources, scoped histories/corrections, conservative differences
-and independent question history. W1–W5 and focused mechanics pass 24 offline tests.
+and independent question history. W1–W5 and adversarial A1–A8 pass 34 offline tests.
+The [semantic review](../experiments/coordination-facts/semantic_review_2026-11-10.md)
+records clarification-relationship, paraphrase and uncertain-overlap limitations;
+no documented-contract defect was found and reducer behavior is unchanged.
 This adopts no application policy and imports no runtime/storage code. No model
 reasoning or runtime-integration claim; phone comparison, question selection,
 interval interpretation and the report-send race remain outside it. Dashboard

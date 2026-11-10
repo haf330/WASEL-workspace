@@ -1,20 +1,40 @@
 # Team handoff
 
-## Adversarial coordination facts — active bounded reservation, 2026-11-10
+## Adversarial coordination facts — verified, reservation closed on publication, 2026-11-10
 
 Owner: Moustafa's Codex session; sequential workspace main. Refreshed bases:
 workspace `9bccbbf`, application main `3660ed6`, redesign ref `47c47d7`.
-No incoming work or overlapping reservation found in visible shared records/refs;
-this does not exclude unpushed work. Scope: only `experiments/coordination-facts/`
-and required workspace records, adding literal invented adversarial fixtures,
-offline checks and a focused semantic-review note for coordination-owner review.
-Preserve W1–W5/W5-late. Fix documented-contract defects only; retain behavior and
-record decisions where interpretation requires new policy. No application, existing
-chain/split, extraction, resolution, phone comparison, question selection, timers,
-sending, model calls or storage layer. haf330 keeps coordination ownership; M64
-holds. Product/dashboard counts/statuses and unrelated local files stay unchanged.
-The intention is committed and this reservation published before substantive work;
-publication verification follows the checkpoint commit. No messages to other owners.
+Published intention/reservation `5472adb83cb7c2eface07e5b9cb9e3994ed2257f` preceded
+substantive work. No incoming work or overlapping reservation found in visible
+shared records/refs; this does not exclude unpushed work. Added only literal invented
+A1–A8 fixtures, correction/replay attacks, 10 focused tests and the
+[semantic review](../experiments/coordination-facts/semantic_review_2026-11-10.md)
+in the reserved folder plus required workspace records. All 34 offline tests pass,
+including socket/DNS/connection guards on new checks, prefix/duplicate replay,
+exact sources/history, rejection atomicity, answered unknown and late timeout history.
+Ruff lint/format and W2 / W5-late / A2 / A7 command examples pass.
+Extra stricter lint passes on new files; whole-folder stricter selection flags
+pre-existing B905 in unchanged `facts.py:126` (length-checked zip, no `strict`).
+
+No documented-contract defect found; reducer, W1–W5/W5-late and original tests
+unchanged. A2 shows a representation gap: explicit clarification can supersede one
+candidate but cannot resolve the earlier ambiguity relationship independently.
+Compatible paraphrases remain unresolved; uncertain scope groups expose no overlap
+relationship. Tests preserve current behavior; D1–D3 are review choices, not policy.
+Smallest next increment: coordination owner reviews A2/D1 and selects an explicit
+clarification relationship contract before implementation. No message sent.
+
+No application, existing chain/split, extraction, resolution, phone comparison,
+question selection, timer, sending, model call or storage layer. haf330 keeps
+coordination ownership; M64 holds. Living docs/product README/dashboard reviewed;
+only affected workspace descriptions updated. Product/dashboard completion
+counts/statuses and both dashboard files unchanged. Unrelated untracked playground
+lockfile and Stage 4 brief preserved. Application remains exactly
+`3660ed6a0224097705c3e80379610f975476b498`. Exact staged review and both-origin
+refresh precede final publication; no incoming commits found in either origin on
+the final refresh. This reservation ends with publication of the enclosing workspace
+commit; actual final commit/ref verification is reported afterward. No model-reasoning
+or runtime-readiness claim.
 
 ## Isolated coordination facts prototype — verified, reservation closed, 2026-11-10
 

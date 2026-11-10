@@ -6,9 +6,11 @@
 review draft; it is unchanged by implementation. New reserved
 [`experiments/coordination-facts/`](../experiments/coordination-facts/README.md)
 contains standard-library `facts.py` (pure reducer and evidence projection),
-`fixtures.py` (fixed invented W1–W5 plus late W5), `test_facts.py` (24 offline tests)
-and README (contract, commands and limits). No application dependency, database,
-schema, runtime prompt or existing split/chain implementation change. Proposed
+`fixtures.py` (unchanged fixed W1–W5 plus late W5), `test_facts.py` (original 24 tests),
+`adversarial_fixtures.py` (A1–A8 and rejected literal attempts), `test_adversarial.py`
+(10 focused offline checks), a source-linked semantic-review note and README
+(contract, commands and limits). The reducer is unchanged. No application dependency,
+database, schema, runtime prompt or existing split/chain implementation change. Proposed
 semantics are experimental, not application policy. No generated reports/caches
 are tracked; completion counts and coordination ownership remain unchanged.
 
