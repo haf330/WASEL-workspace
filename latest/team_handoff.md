@@ -1,5 +1,21 @@
 # Team handoff
 
+## Active reservation: isolated coordination facts prototype — 2026-11-10
+
+Owner: Moustafa's Codex session. Reserved path: new workspace-only
+`experiments/coordination-facts/`, sequential workspace `main`. Scope: model-free
+projection of literal, attributed assertions/question events into fact histories,
+with correction links, event scope, replay and timeout checks using invented
+fixtures. Reuse existing CaseClaim/CaseEvidence concepts; no second runtime store.
+No application branch or schema reservation. Do not edit existing split/chain
+implementation, prompts, database, adapters, timers or live routing. haf330 retains
+coordination implementation ownership. Draft semantics remain experimental;
+runtime adoption requires review, pending research and ownership coordination.
+This reservation is for an isolated prototype, not permission to implement the
+full redesign. No prototype has been built. Bases: workspace shared `e5627dd`,
+local `66675f1`; application `3660ed6`, redesign `47c47d7`. Publication is verified
+separately; recheck handoff and shared refs before beginning implementation.
+
 ## Bounded fact/checklist specification — completed draft, 2026-11-10
 
 Owner requested documentation only. Intention `3b19c46` preceded design; both

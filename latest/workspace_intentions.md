@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Verify distinct value and reserve isolated facts prototype — intention, 2026-11-10
+
+Owner conditionally authorizes publication if the work is not already done, is
+high value and can be reserved without conflicts. Initial read-only fetch and
+duplication/ownership inspection preceded this checkpoint. Both origins remain
+at workspace `e5627dd` / application `3660ed6`; local workspace `66675f1` has four
+reviewed documentation commits awaiting publication. Record the audit and reserve
+only a new workspace `experiments/coordination-facts/` offline prototype, owned by
+Moustafa's Codex session. No implementation in this turn. Reuse existing claim/
+evidence concepts; do not build another runtime store. Exclude application code,
+split/chain code, prompts, schemas, adapters, timers and live routing. Existing
+coordination ownership, open semantic decisions, research dependency and M64 hold
+remain. Publish reviewed documentation/reservation to the established workspace
+remote under the owner's conditional authorization if the audit supports it;
+verify remote refs. Never claim certainty about unshared work.
+
 ## Bounded coordination fact and checklist contract — intention, 2026-11-10
 
 Owner requests one reviewable specification for the accepted redesign, covering
