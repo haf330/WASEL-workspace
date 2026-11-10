@@ -4,6 +4,10 @@
 
 Owner (haf330) approved all three proposed fixes: (1) the reply reader leaves a point unanswered when the reply gives only a label or verdict in place of what happened; (2) the one-request limit counts only requests about a way forward, so a request made to find the cause falls under the re-ask rule instead; (3) the confirmation reader treats a reported problem with a detail that gives no different value as confirmed (the problem stays in what the person said). Checks: offline suite, Ruff, one live play of the same scenario. Luna only. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `68736cc`.
 
+### Progress — 2026-11-10
+
+Applied all three. 90 split and play checks pass, Ruff clean. One live play of `phone-driver-used-old-number` (ignored `scratch/coordination-bench/plays/S3/`): fix 1 held (the driver's "the number does not work" left the point unanswered, so a follow-up was asked); fix 3 held (no false phone correction, no false record error); fix 2 was not exercised (no request was made). Report after four messages, saying honestly the cause could not be established; the cause (an old saved number) was still missed, because no question asked which number was called. New findings, not fixed: the message writer turned the reason in the agent's note into an extra question about delivering on this outing, so the cause-first rule (which checks only the tagged points) was bypassed; and the agent tagged a merchant question as `ability` to get past the condition rule. Next proposed: the writer asks only the tagged points; then stage three (checklists), which targets the missing specific questions.
+
 ## Redesign stage two: procedure and stop rules in code — intention, 2026-11-10
 
 Owner (haf330) answered four questions before building:

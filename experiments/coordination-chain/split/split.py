@@ -636,14 +636,20 @@ class SplitAgent(ToolLoopAgent):
                                 "again: ask someone else who could know, or report.")
             elif len(lineage) >= 2:
                 problems.append(f"'{earlier['point']}' was already asked of them twice. Ask someone else, or report.")
-        if message.kind == "request":
-            requests = [p for p in asked if p.get("kind") == "request"]
+        if self._acts_for_way_forward(message):
+            requests = [p for p in asked if p.get("request_number")]
             first = {p["id"] for p in requests if p.get("request_number") == 1}
             follow_up = all(point.repeats in first for point in message.points)
             if requests and (not follow_up or len({p.get("request_number") for p in requests}) >= 2):
                 problems.append("Only one request to do something now per case, with one follow-up on it. Report "
                                 "with what is known, the result left open.")
         return problems
+
+    @staticmethod
+    def _acts_for_way_forward(message) -> bool:
+        """A request to do something now that counts toward the one-request limit: one about a way forward. A request
+        made to find the cause falls under the re-ask rule instead (owner, 2026-11-10)."""
+        return message.kind == "request" and any(point.purpose == "way_forward" for point in message.points)
 
     def _lineage(self, asked, point_id, thread_id) -> list[dict]:
         """Every point to this person that asks the same thing as point_id, through `repeats` links either way."""
@@ -735,10 +741,10 @@ class SplitAgent(ToolLoopAgent):
             return
         events = self._events(tools, "asked")
         count = sum(len(event.data["points"]) for event in events)
-        requests = len({e.data.get("request_number") for e in events if e.data.get("message_kind") == "request"})
+        requests = len({e.data.get("request_number") for e in events if e.data.get("request_number")})
         self._trace(tools.case, "asked", thread_id=str(thread.thread_id), role=message.role.value,
                     holder_step=self._thread_steps(tools).get(str(thread.thread_id)), message_kind=message.kind,
-                    request_number=requests + 1 if message.kind == "request" else None,
+                    request_number=requests + 1 if self._acts_for_way_forward(message) else None,
                     points=[{"id": f"Q{count + n}", "point": point.text, "purpose": point.purpose,
                              "step": point.step, "repeats": point.repeats}
                             for n, point in enumerate(message.points, start=1)])

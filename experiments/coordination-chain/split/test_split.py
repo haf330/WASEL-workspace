@@ -919,3 +919,26 @@ def test_a_way_forward_point_needs_a_step_and_the_cause_has_a_state():
         split.Point.model_validate({"text": "Deliver now", "purpose": "way_forward"})
     assert split.Cause.model_json_schema()["properties"]["state"]["enum"] == ["open", "found", "cannot_be_found"]
     assert "**What code refuses.**" in split.PROMPT["decide"]
+
+
+def test_a_request_to_find_the_cause_does_not_use_up_the_one_request(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", asking("merchant", ("Call the customer now and ask what happened", "cause", None, None),
+                                  kind="request"))
+    models.queue("write_message", text("Could you call the customer now and ask what happened?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    models.queue("read_reply", read(("The customer answered", "self"), points=[("Q2", True)]))
+    models.queue("decide", asking("parcel_holder", ("Try delivering now", "way_forward", "ability", None),
+                                  kind="request", cause=FOUND))
+    models.queue("write_message", text("Could you try delivering it now and tell us how it goes?"))
+    asyncio.run(play.reply("merchant", "They answered."))
+    assert "Could you try delivering it now" in sent_to(play, "Parcel holder")[-1]
+
+
+def test_labels_are_not_answers_and_a_problem_without_a_value_is_no_correction():
+    assert "a short label or verdict given in place of what happened does not give it: leave it false" in split.PROMPT["read_reply"]
+    reader = split.PROMPT["read_confirmation"]
+    assert "or reported a problem with a detail without giving a different value for it" in reader
+    assert "or null if they gave none" not in reader
