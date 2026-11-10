@@ -20,6 +20,11 @@ already answered, or skipped twice; more than one request to act now, apart from
 file shows `messages_to_people_before_report` so plays can be read for it.
 The writer gets the tagged points and asks exactly those, so these rules cover everything sent.
 
+**Redesign stage three (owner, 2026-11-10).** `checklists.json` holds draft checklists per recorded reason (drafts until
+T009). The case file shows the items for the case's reason, the general ones and the way-forward ones, each with its status; each
+point names the `item` it covers, and the deciding step can `skip` an item with why. Code holds way-forward points and the report
+until every cause item is covered; items whose skip rule is "never" cannot be skipped; the report lists items marked not needed.
+
 **Role limits.** `roles.json` says what each role can and cannot do (owner, 2026-11-07). It is a draft; company facts stay under T009.
 The deciding step, the writer, the report writer and the decision reader get it.
 

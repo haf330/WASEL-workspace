@@ -1,0 +1,217 @@
+{
+ "status": "Draft from experiments/coordination-chain/checklists_draft_2026-11-10.md, reviewed and approved by the owner on 2026-11-10. Not Talabetak rules: the real reason codes and dispatcher practice stay open under T009.",
+ "general": [
+  {
+   "id": "E1",
+   "fact": "Phone, address and price now, against what the merchant first submitted",
+   "who": "tool",
+   "stage": "cause",
+   "skip_when": "never",
+   "tool": "order_details"
+  },
+  {
+   "id": "E2",
+   "fact": "Earlier cases on this order and how they ended",
+   "who": "tool",
+   "stage": "cause",
+   "skip_when": "never",
+   "tool": "earlier_cases"
+  },
+  {
+   "id": "E3",
+   "fact": "What the driver actually did: went to the address, called, or both, and how many times",
+   "who": "parcel_holder",
+   "stage": "cause",
+   "skip_when": "the driver's account already says it"
+  },
+  {
+   "id": "E4",
+   "fact": "Whether the merchant has spoken to the customer since the failure, and what the customer said",
+   "who": "merchant",
+   "stage": "cause",
+   "skip_when": "the merchant already passed on the customer's words from after the failure"
+  }
+ ],
+ "way_forward": [
+  {
+   "id": "F1",
+   "fact": "Whether the driver could still deliver on this outing, and whether the parcel is with them now",
+   "who": "parcel_holder",
+   "stage": "ability",
+   "skip_when": "the driver already said they cannot, or the outing is over"
+  },
+  {
+   "id": "F2",
+   "fact": "What the way forward needs from the customer's side, such as someone there to receive, through the merchant",
+   "who": "merchant",
+   "stage": "condition",
+   "skip_when": "F1 answered no"
+  },
+  {
+   "id": "F3",
+   "fact": "When the main way is blocked: whether another way exists, such as another person to receive or another place",
+   "who": "someone who has not already said no, at most once",
+   "stage": "condition",
+   "skip_when": "the main way is open"
+  },
+  {
+   "id": "F4",
+   "fact": "One try now, if something changed that could make it work, and its result",
+   "who": "parcel_holder",
+   "stage": "ability",
+   "skip_when": "nothing has changed since the failure"
+  }
+ ],
+ "reasons": {
+  "No Answer": [
+   {
+    "id": "N1",
+    "fact": "Which number the driver called, and where they took it from: the order list or their own phone",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "never for this reason"
+   },
+   {
+    "id": "N2",
+    "fact": "What happened on the call: it rang with no answer, was switched off, busy, or out of service",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "N3",
+    "fact": "At what time of day the calls were made, and how many",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "N4",
+    "fact": "Whether the customer says they had a call or missed call",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "E4 already gives the customer's account"
+   },
+   {
+    "id": "N5",
+    "fact": "What kept the customer from answering, or what limits when they can take a call, as the customer said it",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "already said"
+   }
+  ],
+  "Wrong Number": [
+   {
+    "id": "P1",
+    "fact": "Exactly which number the driver called, and where they took it from: the order list or their own phone",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "never for this reason"
+   },
+   {
+    "id": "P2",
+    "fact": "What happened on the call: a stranger answered, out of service, no ring, no answer",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "P3",
+    "fact": "The number the merchant has for the customer, and when they last reached the customer on it",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "P4",
+    "fact": "If the numbers differ: where the difference came from, tools first, then the merchant, for example from the customer's own message",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "the numbers match"
+   }
+  ],
+  "Customer refused": [
+   {
+    "id": "R1",
+    "fact": "The customer's own words, and whether it was at the door or by phone",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "R2",
+    "fact": "Who refused: the customer or someone else at the address",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "R1 makes it plain"
+   },
+   {
+    "id": "R3",
+    "fact": "Whether they refused the order, or only that moment or day; any date or limit they gave, as given",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "R1 makes it plain"
+   },
+   {
+    "id": "R4",
+    "fact": "If money came up: the amount the driver asked for, against the record",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "money did not come up"
+   },
+   {
+    "id": "R5",
+    "fact": "If money came up: the amount the merchant agreed with the customer",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "money did not come up"
+   }
+  ],
+  "Address not found": [
+   {
+    "id": "A1",
+    "fact": "Which part of the address could not be found, and where the driver looked",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "A2",
+    "fact": "Whether the driver called the customer for directions, and what happened",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   }
+  ],
+  "Customer not at address": [
+   {
+    "id": "H1",
+    "fact": "What the driver did at the address: rang, knocked, called from the door, and at what time",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "H2",
+    "fact": "Whether anyone else was there, and what they said",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   },
+   {
+    "id": "H3",
+    "fact": "What the customer says about that time: were they there, did anyone come",
+    "who": "merchant",
+    "stage": "cause",
+    "skip_when": "E4 already gives it"
+   },
+   {
+    "id": "H4",
+    "fact": "Whether the place the driver went is the one in the address: building, floor",
+    "who": "parcel_holder",
+    "stage": "cause",
+    "skip_when": "already said"
+   }
+  ]
+ }
+}

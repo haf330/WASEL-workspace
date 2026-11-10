@@ -36,6 +36,9 @@ PROMPTS = Path(__file__).with_name("prompts")
 PROMPT = {path.stem: path.read_text(encoding="utf-8") for path in PROMPTS.glob("*.md")}
 # What each role may do, a draft (owner, 2026-11-07); company facts stay under T009.
 ROLES = json.loads(Path(__file__).with_name("roles.json").read_text(encoding="utf-8"))["limits"]
+# Checklists per recorded reason (owner, 2026-11-10): drafts until T009.
+CHECKLISTS = json.loads(Path(__file__).with_name("checklists.json").read_text(encoding="utf-8"))
+COVERED = ("answered", "checked", "not needed", "nobody to ask", "asked twice, not answered", "no reply")
 LOCAL = ZoneInfo("Asia/Beirut")
 MAX_STEPS_PER_WAKE = 8
 # No limit for now (owner, 2026-11-04): this only stops a runaway test.
@@ -68,6 +71,7 @@ class Point(Record):
     # For a way forward: `ability` asks whoever would have to act whether they can; `condition` is anything else it needs.
     step: Literal["ability", "condition"] | None = None
     repeats: str | None = Field(default=None, max_length=12)
+    item: str | None = Field(default=None, max_length=8)  # the checklist item it covers
 
     @model_validator(mode="after")
     def _way_forward_has_a_step(self):
@@ -178,6 +182,11 @@ class Scenario(Record):
     plausibility: Literal["high", "medium", "low"]
 
 
+class Skip(Record):
+    item: str = Field(max_length=8)
+    because: str = Field(max_length=300)
+
+
 class Cause(Record):
     state: Literal["open", "found", "cannot_be_found"]
     text: str | None = Field(default=None, max_length=400)
@@ -189,6 +198,7 @@ class DecideStep(Record):
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     cause: Cause
+    skip: tuple[Skip, ...] = ()
     open_questions: tuple[OpenQuestion, ...] = ()
     ways_forward: tuple[WayForward, ...] = ()
     # The chain's learned/means/still_need were removed in the 2026-11-09 cleanup: the situation carries them.
@@ -309,6 +319,7 @@ class SplitTools(CaseTools):
     report: Report | None = None
     state_bundle: dict | None = None
     said_lines: tuple = ()
+    not_asked: tuple = ()
     telling = False
     told: frozenset = frozenset()
 
@@ -353,6 +364,8 @@ class SplitTools(CaseTools):
         questions = bundle.get("open_questions") or []
         if questions:
             lines += ["", "Still open:", *[f"- {item['question']}" for item in questions]]
+        if self.not_asked:
+            lines += ["", "Not asked, as not needed:", *[f"- {line}" for line in self.not_asked]]
         lines += ["", "Reply with what should happen."]
         return "\n".join(lines)
 
@@ -380,6 +393,7 @@ class SplitAgent(ToolLoopAgent):
         tools.report, tools.telling, tools.told = None, False, frozenset()
         tools.state_bundle = None
         tools.said_lines = ()
+        tools.not_asked = ()
         tools.checked_conclusion = True
         tools.model_context = context
         tools.confirm_values = None
@@ -565,6 +579,9 @@ class SplitAgent(ToolLoopAgent):
             for point in self._asked(tools)
         ]
         view["messages_to_people_before_report"] = self._messages_before_report(tools)
+        view["checklist"] = {"reason": self._reason(tools), "items": [
+            {key: item[key] for key in ("id", "fact", "who", "stage", "skip_when", "status", "because") if key in item}
+            for item in self._checklist(tools)]}
         cause = self._last_cause(tools)
         if cause:
             view["your_last_cause"] = cause
@@ -591,6 +608,50 @@ class SplitAgent(ToolLoopAgent):
         steps = self._events(tools, "chain_step")
         return {key: steps[-1].data["step"].get(key) for key in self.STATE_KEYS} if steps else {}
 
+    # Checklists (stage three, owner 2026-11-10)
+
+    def _reason(self, tools) -> str | None:
+        steps = tools._order_view()["steps"]
+        return steps[-1].get("reason") if steps else None
+
+    def _checklist(self, tools) -> list[dict]:
+        """The items for this case's recorded reason, the general ones and the way-forward ones, each with its status."""
+        items = list(CHECKLISTS["general"]) + list(CHECKLISTS["reasons"].get(self._reason(tools) or "", ()))
+        items += list(CHECKLISTS["way_forward"])
+        asked = self._asked(tools)
+        checked = {event.data["step"].get("check") for event in self._events(tools, "chain_step")
+                   if event.data["step"].get("next") == "check"}
+        skips = {}
+        for event in self._events(tools, "chain_step"):
+            for skip in event.data["step"].get("skip") or ():
+                skips[skip["item"]] = skip["because"]
+        result = []
+        for item in items:
+            status = "open"
+            points = [p for p in asked if p.get("item") == item["id"]]
+            never = item["skip_when"].startswith("never")
+            if item.get("tool"):
+                status = "checked" if item["tool"] in checked else "open"
+            elif any(p["state"] == "answered" for p in points):
+                status = "answered"
+            elif any(p["state"] == "waiting" for p in points):
+                status = "asked, waiting"
+            elif item["who"] in ("merchant", "parcel_holder") and tools._contact(CoordinationRole(item["who"])) is None:
+                status = "nobody to ask"
+            elif any(p["state"] == "no reply" for p in points):
+                status = "no reply"
+            elif len(points) >= 2:
+                status = "asked twice, not answered"
+            elif points:
+                status = "asked once, not answered"
+            if status == "open" and item["id"] in skips and not never:
+                status = "not needed"
+            entry = {**item, "status": status}
+            if status == "not needed":
+                entry["because"] = skips[item["id"]]
+            result.append(entry)
+        return result
+
     def _last_cause(self, tools) -> dict | None:
         steps = self._events(tools, "chain_step")
         return steps[-1].data["step"].get("cause") if steps else None
@@ -609,9 +670,18 @@ class SplitAgent(ToolLoopAgent):
         contact = tools._contact(message.role, message.holder_step)
         thread = tools.store.find_thread(contact) if contact else None
         thread_id = str(thread.thread_id) if thread else None
+        known_items = {item["id"] for item in self._checklist(tools)}
+        open_items = [item for item in self._checklist(tools) if item["stage"] == "cause" and item["status"] not in COVERED]
         for point in message.points:
+            if point.item is not None and point.item not in known_items:
+                problems.append(f"item {point.item} is not in your checklist.")
             if point.purpose == "way_forward":
-                if step.cause.state == "open":
+                if open_items:
+                    problems.append(
+                        f"'{point.text}' is about a way forward. First cover the checklist's cause items: "
+                        + ", ".join(f"{item['id']} ({item['fact']})" for item in open_items)
+                        + ". Ask them, check them with the tool, or mark them in skip with why they are not needed.")
+                elif step.cause.state == "open":
                     problems.append(
                         f"'{point.text}' is about a way forward. State the cause first (cause.state found), or that "
                         "nobody you can reach could explain it (cannot_be_found). Until then ask only about the cause.")
@@ -746,7 +816,7 @@ class SplitAgent(ToolLoopAgent):
                     holder_step=self._thread_steps(tools).get(str(thread.thread_id)), message_kind=message.kind,
                     request_number=requests + 1 if self._acts_for_way_forward(message) else None,
                     points=[{"id": f"Q{count + n}", "point": point.text, "purpose": point.purpose,
-                             "step": point.step, "repeats": point.repeats}
+                             "step": point.step, "repeats": point.repeats, "item": point.item}
                             for n, point in enumerate(message.points, start=1)])
 
     def _asked(self, tools) -> list[dict]:
@@ -775,7 +845,8 @@ class SplitAgent(ToolLoopAgent):
                     state = "no reply"
                 asked.append({"id": point["id"], "to": event.data["role"], "holder_step": event.data.get("holder_step"),
                               "point": point["point"], "purpose": point.get("purpose"), "step": point.get("step"),
-                              "repeats": point.get("repeats"), "kind": event.data.get("message_kind"),
+                              "repeats": point.get("repeats"), "item": point.get("item"),
+                              "kind": event.data.get("message_kind"),
                               "request_number": event.data.get("request_number"), "state": state, "thread_id": thread})
         return asked
 
@@ -1100,11 +1171,18 @@ class SplitAgent(ToolLoopAgent):
             tools._require_replies_in()
         except ToolRefused as refusal:
             return None, [str(refusal)]
+        open_items = [item for item in self._checklist(tools) if item["stage"] == "cause" and item["status"] not in COVERED]
+        if open_items:
+            return None, ["Before the report, cover the checklist's cause items: "
+                          + ", ".join(f"{item['id']} ({item['fact']}, {item['status']})" for item in open_items)
+                          + ". Ask them, check them with the tool, or mark them in skip with why they are not needed."]
         content = self._report_case(tools)
         report = await self._call(tools, "write_report", content)
         tools.report = report
         tools.state_bundle = self._bundle(tools)
         tools.said_lines = self._said_lines(tools)
+        tools.not_asked = tuple(f"{item['fact']}: {item['because']}" for item in self._checklist(tools)
+                                if item["status"] == "not needed")
         causes = tools._causes()
         _, refused = await self._run(
             tools,

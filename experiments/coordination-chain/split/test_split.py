@@ -84,6 +84,20 @@ def models():
     return Models()
 
 
+REAL_CHECKLISTS = split.CHECKLISTS
+
+
+@pytest.fixture(autouse=True)
+def no_checklist(monkeypatch):
+    """Checks written before stage three run without checklists; `checklists` puts the real ones back."""
+    monkeypatch.setattr(split, "CHECKLISTS", {"general": [], "way_forward": [], "reasons": {}})
+
+
+@pytest.fixture
+def checklists(monkeypatch):
+    monkeypatch.setattr(split, "CHECKLISTS", REAL_CHECKLISTS)
+
+
 @pytest.fixture
 def folder(tmp_path):
     return tmp_path / "state"
@@ -945,3 +959,84 @@ def test_labels_are_not_answers_and_a_problem_without_a_value_is_no_correction()
     reader = split.PROMPT["read_confirmation"]
     assert "or reported a problem with a detail without giving a different value for it" in reader
     assert "or null if they gave none" not in reader
+
+
+# Stage three: checklists per recorded reason (owner, 2026-11-10)
+
+
+def skipping(*items, **fields):
+    return step("wait", skip=[{"item": item, "because": "Already said."} for item in items], **fields)
+
+
+def test_the_case_file_shows_the_checklist_for_the_recorded_reason(folder, models, tmp_path, checklists):
+    started(folder, models, tmp_path)
+    seen = models.m["decide"].seen[0]["checklist"]
+    assert seen["reason"] == "Wrong Number"
+    ids = [item["id"] for item in seen["items"]]
+    assert ids[:4] == ["E1", "E2", "E3", "E4"] and "P1" in ids and "N1" not in ids and ids[-4:] == ["F1", "F2", "F3", "F4"]
+    assert all(item["status"] == "open" for item in seen["items"])
+
+
+def test_a_way_forward_and_the_report_wait_for_the_cause_items(folder, models, tmp_path, checklists):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide",
+                 asking("parcel_holder", ("Can you deliver on this outing", "way_forward", "ability", None), cause=FOUND),
+                 step("report"), asking("merchant", ("What number do you have", "cause", None, None)))
+    models.queue("write_message", text("What number do you have for the customer?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    seen = models.m["decide"].seen
+    assert "First cover the checklist's cause items: E1" in seen[-2]["not_done"][0]
+    assert "Before the report, cover the checklist's cause items: E1" in seen[-1]["not_done"][0]
+    assert not sent_to(play, "Branch Manager")
+
+
+def test_items_are_covered_by_a_tool_an_answer_or_a_reasoned_skip_and_never_items_stay(folder, models, tmp_path,
+                                                                                    checklists):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    to_merchant = asking("merchant", ("What number do you have", "cause", None, None))
+    to_merchant["message"]["points"][0]["item"] = "P3"
+    to_merchant["skip"] = [{"item": item, "because": "Already said."} for item in ("E3", "E4", "P1", "P2", "P4")]
+    models.queue("decide", step("check", check="order_details"), step("check", check="earlier_cases"), to_merchant)
+    models.queue("write_message", text("What number do you have for the customer?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    items = {item["id"]: item for item in models.m["decide"].seen[-1]["checklist"]["items"]}
+    assert items["E1"]["status"] == items["E2"]["status"] == "checked"
+    assert items["P1"]["status"] == "open" and items["P3"]["status"] == "open"
+    models.queue("read_reply", read(("The number is 03 765432", "self"), points=[("Q2", True)]))
+    to_holder = asking("parcel_holder", ("Which number did you call", "cause", None, None))
+    to_holder["message"]["points"][0]["item"] = "P1"
+    models.queue("decide", to_holder)
+    models.queue("write_message", text("Which number did you call?"))
+    asyncio.run(play.reply("merchant", "03 765432."))
+    items = {item["id"]: item for item in models.m["decide"].seen[-1]["checklist"]["items"]}
+    assert items["P3"]["status"] == "answered"
+    assert items["E3"]["status"] == "not needed" and items["E3"]["because"] == "Already said."
+    assert items["P1"]["status"] == "open"  # "never for this reason": cannot be skipped
+    models.queue("read_reply", read(("I called the number on my list", "self"), points=[("Q3", True)]))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "The one on my list."))
+    [report] = sent_to(play, "Branch Manager")
+    assert "Not asked, as not needed:\n- What the driver actually did" in report
+
+
+def test_an_unknown_item_is_refused(folder, models, tmp_path, checklists):
+    play = started(folder, models, tmp_path)
+    answered_by_holder(play, models, ("Q1", True))
+    bad = asking("merchant", ("What number do you have", "cause", None, None))
+    bad["message"]["points"][0]["item"] = "Z9"
+    models.queue("decide", bad, step("wait"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "item Z9 is not in your checklist." in models.m["decide"].seen[-1]["not_done"]
+
+
+def test_checklists_are_drafts_and_cover_the_five_reasons():
+    data = split.CHECKLISTS if split.CHECKLISTS["reasons"] else REAL_CHECKLISTS
+    assert "T009" in data["status"]
+    assert set(data["reasons"]) == {"No Answer", "Wrong Number", "Customer refused", "Address not found",
+                                    "Customer not at address"}
+    assert "**Checklist.**" in split.PROMPT["decide"]
