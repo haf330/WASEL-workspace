@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Writer asks only the tagged points; draft per-reason checklists — intention, 2026-11-10
+
+Owner (haf330) approved both: (1) the message writer gets the tagged points of a question or request and asks exactly those, with the agent's need and reason only as background for wording, so code's rules cover everything sent; (2) stage three begins with drafting five checklists (No Answer, Wrong Number, Customer refused, Address not found, Customer not at address) from `checklist_ideas_2026-11-10.md`, shown to the owner before anything is built. Every item stays a draft until Talabetak answers T009. Checks for (1): offline suite, Ruff, one live first message. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `91839b9`.
+
 ## Stage two fixes from the first live play — intention, 2026-11-10
 
 Owner (haf330) approved all three proposed fixes: (1) the reply reader leaves a point unanswered when the reply gives only a label or verdict in place of what happened; (2) the one-request limit counts only requests about a way forward, so a request made to find the cause falls under the re-ask rule instead; (3) the confirmation reader treats a reported problem with a detail that gives no different value as confirmed (the problem stays in what the person said). Checks: offline suite, Ruff, one live play of the same scenario. Luna only. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `68736cc`.
