@@ -9,6 +9,8 @@ Where each idea comes from:
 - **[B]** our own 15 invented scenarios and the 90 bench plays (facts the agent missed).
 - **[O]** what the owner has said about Talabetak.
 - **[E]** the earlier outcome research, `recurring_outcomes_research.md`.
+- **[C]** the second search, run by the owner with another chatbot (section "Second search" below). **[C*]** means that
+  chatbot marked the item "no source": it is its own reasoning.
 
 **Nothing here is a Talabetak rule.** Reason names are the ones in our scenarios. The real reason codes, and what a dispatcher
 does for each, are asked under T009.
@@ -152,6 +154,92 @@ source becomes "ask the merchant to ask the customer" here.
 - [Shipa: last-mile challenges in the Middle East](https://shipa.com/blog/cracking-last-mile-delivery-challenges-in-the-middle-east/), [HERE: delivering without an address (Aramex)](https://www.here.com/learn/blog/aramex-how-do-you-deliver-packages-without-an-address)
 - [Racklify: delivery refusal management](https://racklify.com/encyclopedia/what-is-delivery-refusal-management-operational-definition-and-key-steps/), [EasySell: why COD customers refuse](https://easysellapp.com/sr-eu/blogs/wiki/cod-customers-refuse-delivery-how-to-stop-it)
 - Earlier list with its own sources: `recurring_outcomes_research.md`.
+
+## Second search (another chatbot), added 2026-11-10
+
+The owner ran the prompt at the end of this file in another chatbot and pasted the answer. Only ideas that are new to the tables
+above are listed here; the rest repeated them. Numbering continues from each table.
+
+**How far to trust it.** The pasted answer carried source names but no links, so nothing below has been opened and checked.
+About a third of its items, and nearly all of its Lebanon detail, are marked "no source" by the chatbot itself. Some named
+sources look unrelated to the claim (a shop's shipping policy cited for a courier's status names, a pet hospital's terms cited
+for wallet payment). Treat [C] as "a vendor page probably says something like this" and [C*] as a plausible guess. The Lebanon
+items are things the owner can judge from his own knowledge better than any source here.
+
+### New candidate facts
+
+| # | Fact to find out | Who would know | From |
+|---|---|---|---|
+| G17 | If the record says the customer asked for another day: did the customer ask, or did the driver choose it? | driver, merchant | C |
+| G18 | Did the merchant or the customer cancel or change the order directly with each other while it was out? | merchant | C |
+| N12 | Was the customer told the delivery was coming that day? | merchant | C |
+| N13 | Does the customer's phone silence or mark the driver's number as spam? | merchant | C* |
+| N14 | Was the customer somewhere with no signal (so only a message would reach them)? | merchant | C* |
+| P11 | Does the printed label show the same number as the driver's list (a digit cut off or a prefix missing)? | driver | C |
+| P12 | Did the driver dial it exactly as written (prefix, digit order)? | driver | C* |
+| P13 | Did the person who answered know the customer (family, colleague)? | driver | C* |
+| P14 | Is the customer's number a foreign one that the driver's line cannot call? | merchant, tool | C* |
+| R15 | Did the parcel look damaged, wet or opened when it was shown? | driver | C |
+| R16 | Was the customer surprised by a charge they did not expect (delivery fee, surcharge)? | merchant, driver | C |
+| R17 | Did the customer want only part of the order? | driver, merchant | C* |
+| R18 | Would the customer accept if the merchant spoke to them and cleared it up? | merchant | C |
+| R19 | Which currency does the list show, and which did the customer offer? | driver | C |
+| R20 | If the amount was converted at the door: which rate did each side use? | driver, merchant | C* |
+| R21 | Did the driver turn down the customer's banknotes (old, torn or stamped dollars)? | driver | C* |
+| R22 | Did the driver have change for the note the customer had? | driver | C* |
+| R23 | Had the customer no cash at all, or only not the exact amount? When do they expect to have it? | driver, merchant | C |
+| R24 | Could the customer pay another way (a money-transfer wallet)? Does the company accept that? | merchant, company rule | C |
+| R25 | If the customer wanted to open it first: does the merchant allow that? Was the parcel sealed? What made the customer want to check? | merchant, driver | C, C* |
+| A11 | Is there another town or area with the same or a similar name, and which one did the driver go to? | driver, merchant | C* |
+| A12 | Is there a doorman (natour) or a shop at the building who can guide the driver? | merchant | C* |
+| A13 | Does the landmark in the address still exist under that name? | merchant, driver | C* |
+| A14 | Could the driver's vehicle reach the place (road closed, unpaved, snow)? | driver | C |
+| A15 | Has the customer moved, or are they at another address now? Is that one in the same area? For how long? | merchant | C |
+| H9 | Is the address a home or a workplace, and was it closed at that hour? | driver, merchant | C |
+| H10 | Was there electricity for the bell or intercom at that time? (extends H7) | merchant | C* |
+| H11 | Was someone there who could not accept it (no cash, not allowed to)? | driver, merchant | C |
+| H12 | Is there someone the customer names who could receive it (doorman, neighbour, shop downstairs), and how would they pay? | merchant | C* |
+
+### Ways forward and what each needs (from the second search)
+
+Useful for the "is this way forward possible" step. What the company allows is unknown for every row (T009).
+
+| Way forward | What must be true first | From |
+|---|---|---|
+| Deliver again on the same outing | driver still in or coming back through the area; the customer reachable and able to receive; cash ready | C |
+| Deliver another day | the customer has said when they can receive; the parcel may be held that long | C |
+| Deliver to another address | inside the same driver's or branch's area; the merchant confirms the change; any extra fee settled | C |
+| Another person receives | the customer names the person; payment arranged with them | C* |
+| Customer collects from a branch | the company offers it; the parcel is held there for a set time | C |
+| Change of amount | the merchant approves the new amount; the driver's list is updated | C |
+| Return to the merchant | attempts used up, a firm refusal, or the customer unreachable after the merchant tried | C |
+
+### Courier status names, as reported and not checked
+
+Aramex problem codes SH005 (incomplete address), SH006 (consignee not available), SH014 (refused); Bosta "delivery attempt
+failed" with numbered error codes; Wakilni "failed delivery attempt" and "consignee rescheduled"; SMSA "delivery attempted";
+Naqel "consignee not available / held at facility"; Delhivery "customer not available" and "cash not ready"; Shiprocket
+"NDR raised"; iThink "customer not available at the time of delivery", "open delivery request by customer", "payment mode or
+amount dispute"; Ninja Van "customer unavailable" and "customer reject/cancel"; DHL, FedEx and UPS "recipient not home /
+business closed". The code numbers could be invented; do not rely on one before opening the courier's own page. The chatbot
+reports that Lebanese couriers publish plain status words, not code lists. Talabetak's own reasons are still a T009 question.
+
+Reasons it added to "other reasons" above: currency or banknote dispute; customer wants only part of the order; customer moved
+during transit; merchant recalled the order; customer asked to collect from a branch.
+
+### What in the second search conflicts with the owner's rules, or cannot be used
+
+- **Made-up pretexts.** To ask a driver about an attempt without accusing, it suggests lines such as "we are seeing network dead
+  spots in that area today" or "so I can guide you to the entrance". WASEL would be stating things it does not know and offering
+  help it cannot give. The usable part is the neutral, concrete question underneath: which landmark did you reach, which number
+  did you dial, was the doorman at the gate.
+- **Signs of a false attempt** (status changed minutes after the last stop, a batch of failures at the end of the shift, no
+  outgoing call on the driver's phone) need timestamps, positions or call logs. WASEL has none and may not voice doubt.
+- **Agreeing a date or a return time with the customer.** A limit the customer gives is passed on; the manager arranges.
+- **Instructing people** (tell the driver to get change at a shop, to wait while the merchant approves opening the box, to accept
+  a wallet payment). WASEL does not instruct, and none of these is a known Talabetak practice.
+- **Numbers with no source:** two or three attempts before return, parcels held three to five days, branch pickup within 48 to 72
+  hours, return fee of 50 or 100 percent, a fixed exchange rate printed on the list. All are T009 questions.
 
 ## Prompt for another chatbot
 
