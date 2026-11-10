@@ -1182,7 +1182,7 @@ class SplitAgent(ToolLoopAgent):
         tools.state_bundle = self._bundle(tools)
         tools.said_lines = self._said_lines(tools)
         tools.not_asked = tuple(f"{item['fact']}: {item['because']}" for item in self._checklist(tools)
-                                if item["status"] == "not needed")
+                                if item["status"] == "not needed" and item["stage"] == "cause")
         causes = tools._causes()
         _, refused = await self._run(
             tools,

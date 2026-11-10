@@ -517,7 +517,7 @@ def test_the_deciding_step_keeps_open_questions_and_ways_forward_but_no_states()
     assert set(split.ReplyRead.model_json_schema()["properties"]) == {"said", "replaces", "points", "asks_us"}
     reader = split.PROMPT["read_reply"]
     assert "add nothing, interpret nothing, and judge nothing" in reader
-    assert "Something added to an earlier entry replaces nothing." in reader
+    assert "Something added to an earlier entry replaces nothing, and so does a later attempt or event" in reader
 
 
 QUESTION = {"id": "Q1", "question": "What happened to the parcel after the attempt?",
@@ -999,7 +999,7 @@ def test_items_are_covered_by_a_tool_an_answer_or_a_reasoned_skip_and_never_item
     answered_by_holder(play, models, ("Q1", True))
     to_merchant = asking("merchant", ("What number do you have", "cause", None, None))
     to_merchant["message"]["points"][0]["item"] = "P3"
-    to_merchant["skip"] = [{"item": item, "because": "Already said."} for item in ("E3", "E4", "P1", "P2", "P4")]
+    to_merchant["skip"] = [{"item": item, "because": "Already said."} for item in ("E3", "E4", "P1", "P2", "P4", "F3")]
     models.queue("decide", step("check", check="order_details"), step("check", check="earlier_cases"), to_merchant)
     models.queue("write_message", text("What number do you have for the customer?"))
     asyncio.run(play.reply("holder", "It rang."))
@@ -1022,6 +1022,7 @@ def test_items_are_covered_by_a_tool_an_answer_or_a_reasoned_skip_and_never_item
     asyncio.run(play.reply("holder", "The one on my list."))
     [report] = sent_to(play, "Branch Manager")
     assert "Not asked, as not needed:\n- What the driver actually did" in report
+    assert "another way exists" not in report  # way-forward items stay out of this list
 
 
 def test_an_unknown_item_is_refused(folder, models, tmp_path, checklists):
@@ -1040,3 +1041,5 @@ def test_checklists_are_drafts_and_cover_the_five_reasons():
     assert set(data["reasons"]) == {"No Answer", "Wrong Number", "Customer refused", "Address not found",
                                     "Customer not at address"}
     assert "**Checklist.**" in split.PROMPT["decide"]
+    assert "each point one thing only" in split.PROMPT["decide"]
+    assert "and so does a later attempt or event: it is new" in split.PROMPT["read_reply"]
