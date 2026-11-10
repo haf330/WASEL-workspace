@@ -18,6 +18,31 @@ unrelated untracked files. Review living docs/README; completion counts unchange
 Commit this intention before substantive work, then publish verified artifacts and
 actual evidence under the established workflow, refreshing refs before push.
 
+### Implementation evidence — 2026-11-10
+
+Intention `426f95b` was committed and published before substantive implementation.
+Built only the reserved new folder: frozen scoped inputs and pure reducer,
+exact message/tool binding, append-only targeted corrections, active/history views,
+conservative differences, independent question progress and plain report evidence.
+Fixed invented W1–W5/W5-late and 24 offline tests pass, including prefix/duplicate
+replay, invalid-batch preservation, cross-scope/source/target rejection, partial/
+ambiguous/chained corrections, event/time/predicate separation, unknown answers,
+silence and late evidence. Ruff lint/format and W2/W5-late examples pass.
+Semantics remain experimental: source validation is not semantic extraction;
+only opposing same-event boolean values are mechanically conflicting, unequal
+free text stays unresolved, time labels are literal, missing slots are explicit.
+No phone comparison, readiness/action selection, cause/outcome/decision generation,
+manager notification or runtime integration. Reviewed Architecture, repo_structure,
+implementation_plan, product README and dashboard source/export: update affected
+workspace descriptions only; product/dashboard scope/status/counts unchanged.
+Application remains `3660ed6`; haf330 coordination ownership and M64 preserved.
+Unrelated playground uv.lock and Stage 4 brief remain untracked and untouched.
+Exact staged paths/content and whitespace reviewed. Prepublication fetch found
+`a5bfa9e`/`506232e` (second-search research and records), explicitly leaving this
+reservation untouched. Reviewed additions: no implementation conflict; preserve
+them during integration. Application refs unchanged. Commit/push/ref verification follow;
+this entry does not claim its own enclosing commit was already published.
+
 ## Verify distinct value and reserve isolated facts prototype — intention, 2026-11-10
 
 Owner conditionally authorizes publication if the work is not already done, is

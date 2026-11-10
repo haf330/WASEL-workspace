@@ -1,20 +1,42 @@
 # Team handoff
 
-## Active reservation: isolated coordination facts prototype — 2026-11-10
+## Isolated coordination facts prototype — verified, reservation closed, 2026-11-10
 
-Owner: Moustafa's Codex session. Reserved path: new workspace-only
-`experiments/coordination-facts/`, sequential workspace `main`. Scope: model-free
-projection of literal, attributed assertions/question events into fact histories,
-with correction links, event scope, replay and timeout checks using invented
-fixtures. Reuse existing CaseClaim/CaseEvidence concepts; no second runtime store.
-No application branch or schema reservation. Do not edit existing split/chain
-implementation, prompts, database, adapters, timers or live routing. haf330 retains
-coordination implementation ownership. Draft semantics remain experimental;
-runtime adoption requires review, pending research and ownership coordination.
-This reservation is for an isolated prototype, not permission to implement the
-full redesign. No prototype has been built. Bases: workspace shared `e5627dd`,
-local `66675f1`; application `3660ed6`, redesign `47c47d7`. Publication is verified
-separately; recheck handoff and shared refs before beginning implementation.
+Owner: Moustafa's Codex session. Published intention `426f95b` preceded substantive
+work on sequential workspace `main`; refreshed workspace base `d07e787`, application
+main `3660ed6a0224097705c3e80379610f975476b498`, redesign `47c47d7`.
+No conflicting work found in visible refreshed shared refs/task records or the
+reserved new path; this cannot exclude unpushed work. Implemented only
+[`experiments/coordination-facts/`](../experiments/coordination-facts/README.md)
+plus required workspace records. Pure standard-library immutable reducer consumes
+literal attributed assertions/question events; exact excerpts/tool fields, explicit
+scope, partial correction/history, conservative differences and report evidence.
+Question progress stays independent of knowledge; timeout history survives late
+answers. No cause, delivery result, suggestion or managerial decision is generated.
+
+Verification: **24 offline tests pass**, covering W1–W5/W5-late, every replay prefix,
+duplicate replay, invalid-batch preservation, invalid sources/scopes/targets, partial/
+ambiguous/chained corrections, separate predicates/events/times, explicit unknown,
+reminder/timeout and late evidence. Ruff lint/format and W2/W5-late examples pass.
+Source bindings resolve in the evidence view; fixture/replay tests block sockets/DNS.
+No paid calls, private data, application edits, storage layer, existing chain/split
+changes, provider settings, schemas, adapters, timers, routing or delay work.
+
+Proposed semantics are authorized only as an experiment, not application policy.
+Opposing same-event booleans conflict; unequal free text is unresolved, literal time
+labels are not interval reasoning, and exact citations do not validate meaning.
+No phone comparison (PHONE-A/B remain opaque), question selection, live sending or
+report-send race resolution. Next useful increment: more adversarial literal cases
+and semantic review with coordination owner. Runtime adoption/research/T009 stay
+open. Prepublication fetch found `a5bfa9e`/`506232e`: second-search candidate
+research and records only, explicitly respecting this reservation. Reviewed the
+additions; no conflicting implementation. Checklist selection/fit with the redesign
+remain owner-coordinated. haf330 retains coordination ownership; M64 remains held.
+Reviewed living docs,
+product README and dashboard source/export; counts/statuses unchanged. Existing
+untracked playground lockfile and Stage 4 brief preserved. The enclosing workspace
+commit is the closing record; publication/ref verification is reported after commit.
+Earlier entries below are historical checkpoints, including then-pending publication.
 
 ## Bounded fact/checklist specification — completed draft, 2026-11-10
 

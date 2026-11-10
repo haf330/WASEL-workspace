@@ -1,0 +1,120 @@
+# Coordination facts — experimental offline prototype
+
+This exercises the proposed history semantics in the
+[November 10 contract](../coordination-chain/fact_checklist_contract_2026-11-10.md),
+including its publication audit. The owner authorized this isolated experiment;
+these semantics are **not adopted application policy**. haf330 retains coordination
+ownership. The application, existing chain/split experiment and delay-trigger hold
+are unchanged.
+
+From the workspace root, with Python 3.12+ (standard library only):
+
+```powershell
+python experiments/coordination-facts/fixtures.py W2
+python experiments/coordination-facts/fixtures.py W5-late
+python -m unittest discover -s experiments/coordination-facts -v
+```
+
+The example prints a plain evidence ledger. W2 shows active `called-corrected`
+PHONE-A, the retained PHONE-B assertion it supersedes, unchanged origin/count/result,
+the customer's account through the merchant, and unknown current availability.
+It computes no phone comparison. PHONE-A/B/C are opaque invented labels, never
+phone-parser inputs. Available fixtures: W1, W2, W3, W4, W5 and W5-late.
+
+## Input/output contract
+
+`facts.py` defines frozen input records, `State(scope)`, `reduce(state, input)`,
+`apply(state, inputs)`, `replay(scope, inputs)`, `evidence(state)` and `report(state)`.
+`fixtures.py` supplies literal, fixed invented inputs; its helper does no extraction
+or question selection. IDs are caller supplied and stable within a case. All source,
+assertion and question-event IDs share one namespace. Input order is authoritative;
+sources/targets/dependencies must precede references. Receipt timestamps are supplied,
+timezone-aware metadata, not a sorting or scheduling instruction.
+
+- `Scope` carries merchant, order and case. `Fact` adds predicate, subject/person,
+  event/attempt, literal event time/interval label and optional holder step. Unknown
+  event/time is `None`, never a guessed time. Recorded holder requires a step.
+- `Source` carries an attributed message, tool snapshot or literal question-event
+  record, plus received/read time. `Binding` cites exact Python Unicode character
+  offsets `[start:end]` and excerpt, or an exact snapshot field key. Tool fields
+  are supplied flattened keys; their assertion value must match exactly.
+- `Assertion` has a typed scalar or explicit unknown (`None`), speaker and optional
+  reported speaker. The speaker must match the source actor. Recorded values use
+  tools; person accounts use messages. Recorded holder and loading/possession are
+  separate predicates, as are original/current phone and actual called number.
+- `corrects=(id,)` represents a caller-declared explicit correction, from a new
+  message by the same speaker/relay about exactly the same fact scope. It appends
+  a replacement and supersedes only that active assertion. History and other
+  assertions remain. Another speaker, event, predicate, time or company record
+  cannot be corrected this way. Stale/missing targets are rejected. Ambiguous
+  target candidates require `ambiguous=True`; all candidates and the new assertion
+  remain active and interpretation is unresolved. There is no inferred correction.
+- A view groups exact fact keys. Opposite boolean accounts in one explicit event
+  are `conflicting`; unequal other scalar values are `unresolved`, since different
+  text may describe compatible details. Identical values are compatible. Unknown
+  values do not conflict with known accounts. Different predicates, subjects,
+  event IDs or literal time labels remain separate. No winner is selected.
+- `QuestionEvent` records supplied progress, recipient, missing-fact/action reason,
+  dependencies, source, optional answer assertion IDs and external deadline reference.
+  Progress is eligible → pending → answered/timed_out, with one optional reminder;
+  blocked/not_needed are terminal alternatives. Late answered events may follow a
+  timeout; the timeout remains in history. Answered requires same-fact assertions
+  from that recipient's cited reply. An explicit unknown assertion answers the
+  question while coverage stays unknown. Reminder/timeout creates no assertion.
+  Answered questions cannot silently reopen. These are local history transitions,
+  not a scheduler, investigation lock, report-readiness or role policy.
+- Exact ID/content replay is a no-op, even after later supersession. Changed content
+  under an old ID is rejected. Invalid inputs raise `Invalid` and never mutate the
+  prior state; an invalid batch returns no replacement state. Raw evidence already
+  accepted remains; callers can append a source separately before trying an assertion.
+  No failure is turned into a negative fact or an automatic outbound action.
+- `evidence` returns detached plain data: active assertions, correction/history
+  references, sources, scoped coverage/relations, unresolved differences, missing
+  supplied fact/question slots and full question history. `report` renders those
+  references as text. It emits no inferred cause, delivery outcome, managerial
+  decision, suggestion, report-ready flag or send operation.
+
+## Reuse and fixture interpretation
+
+This follows `CaseClaim`'s exact attributed statement/message linkage and retention
+of differing accounts, and `CaseEvidence`'s distinction between record values and
+real-world truth (`WASEL/src/wasel_core/domain/coordination.py`, reviewed on main
+3660ed6 and redesign 47c47d7). Assertions are a proposed projection over those
+concepts, not a replacement runtime claim store. There are no application imports,
+database, storage adapters or persistence guarantees.
+
+The paper examples are frozen as code, with invented message IDs, scoped event IDs,
+UTC receipt times and explicit question bookkeeping. W3's location question is
+recorded before the supplied unknown answer; it is not a repeated follow-up. W5
+shares one confirmation/question message and consumes literal hour-2/hour-24 events;
+hour 25 supplies only the declared called number/origin. No trigger is run. The
+paper's ordinary initial confirmations are not expanded into extra facts/results.
+Repeated historical calls without individually described outcomes use one supplied
+accounted-attempt group; the fixtures do not invent per-call details. W4 deliberately
+maps the two exact receipt accounts to opposite boolean assertions about D in the
+same handover event. This mapping is a fixed test interpretation, not extraction.
+
+Tests cover W1–W5, exact source resolution, replay at every prefix, duplicate replay,
+partial/ambiguous/chained corrections, event/time/predicate separation, invalid
+scope/source/target/value references, unknown answers, silence and late evidence.
+The fixture/replay check rejects socket/DNS use. No paid or model calls are needed.
+
+## Limits and smallest next increment
+
+Exact citation validation does **not** prove an assertion or correction means what
+its source says. Literal IDs/time labels are not entity resolution or interval
+overlap logic. Free-text differences need interpretation; unknown/known time scopes
+are not automatically joined. Missing information is limited to supplied slots;
+this does not discover what else should be asked. Inputs are trusted Python records,
+not a network deserializer or production security boundary. Replaying an ordered log
+is deterministic, not commutative. There is no durable storage, extraction, phone
+normalization/comparison, checklist activation, question selection, live routing,
+report construction/send race handling or manager notification. A late reply updates
+the projection only; any already sent report would remain an external historical act.
+
+Smallest useful next increment: freeze additional adversarial literal cases for
+ambiguous corrections and compatible free-text accounts, then review these semantics
+with the coordination owner. Runtime adoption, company contracts/T009, checklist
+research and the late-report race remain separate decisions. These offline checks
+establish mechanics only; they show no improvement in model reasoning or readiness
+for runtime integration.

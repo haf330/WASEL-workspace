@@ -1,6 +1,6 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## Coordination facts/checklists — bounded specification completed, 2026-11-10
+## Coordination facts/checklists — isolated offline prototype verified, 2026-11-10
 
 [Review draft](../experiments/coordination-chain/fact_checklist_contract_2026-11-10.md)
 defines recorded-holder versus physical-possession and stored versus called-phone
@@ -8,10 +8,20 @@ facts, source-bound histories, conditional questions, waiting and manager report
 Five invented paper examples cover wrong labels, correction, conflicting accounts,
 silence and late evidence. This completes the requested specification, not the
 redesign implementation. New semantics, checklist activation, late-report race
-handling, extra owner research and T009 remain open. A model-free workspace
-reducer prototype is the smallest proposed next increment after semantic review;
-runtime integration also requires coordinated ownership. No paid/model tests or
-product changes; dashboard scope, status and completion counts unchanged. M64 holds.
+handling, checklist selection and T009 remain open. The second-search research
+arrived at `506232e`; its unverified candidate pool does not change this prototype.
+The owner subsequently
+authorized proposed history semantics only in the isolated
+[offline prototype](../experiments/coordination-facts/README.md). It now projects
+literal source-bound assertions and question events, retains correction/history,
+keeps incompatible same-event boolean accounts and timeout/late evidence, and
+prints report evidence without generating causes, outcomes or decisions.
+Verification: 24 standard-library offline tests, Ruff lint/format and runnable W2 /
+W5-late examples. This is not runtime integration or model-quality acceptance.
+Smallest next increment: additional adversarial literal fixtures and coordination-
+owner semantic review; runtime adoption still needs coordinated ownership and
+open decisions. No paid/model tests or product changes; dashboard scope, status
+and completion counts unchanged. M64 holds.
 
 ## Stage 2 bounded R2 baseline closure — 2026-11-05
 
