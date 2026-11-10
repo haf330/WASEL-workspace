@@ -47,8 +47,12 @@ Application remains `3660ed6`; haf330 coordination ownership and M64 preserved.
 Unrelated playground uv.lock and Stage 4 brief remain untracked and untouched.
 Exact staged paths/content and whitespace reviewed. Prepublication fetch found
 `a5bfa9e`/`506232e` (second-search research and records), explicitly leaving this
-reservation untouched. Reviewed additions: no implementation conflict; preserve
-them during integration. Application refs unchanged. Commit/push/ref verification follow;
+reservation untouched. Reviewed additions: no implementation conflict. Prototype
+`200d9cf` was committed, then incoming `506232e` merged as `f112ded` without
+conflicts. Research and teammate records are retained; prototype files unchanged
+by integration. Final delta versus incoming main contains only the reserved folder
+and five required workspace records. Application/dashboard remain unchanged.
+Commit/push/ref verification follows;
 this entry does not claim its own enclosing commit was already published.
 
 ## Verify distinct value and reserve isolated facts prototype — intention, 2026-11-10

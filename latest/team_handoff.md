@@ -32,10 +32,14 @@ open. Prepublication fetch found `a5bfa9e`/`506232e`: second-search candidate
 research and records only, explicitly respecting this reservation. Reviewed the
 additions; no conflicting implementation. Checklist selection/fit with the redesign
 remain owner-coordinated. haf330 retains coordination ownership; M64 remains held.
-Reviewed living docs,
-product README and dashboard source/export; counts/statuses unchanged. Existing
-untracked playground lockfile and Stage 4 brief preserved. The enclosing workspace
-commit is the closing record; publication/ref verification is reported after commit.
+Reviewed living docs, product README and dashboard source/export; counts/statuses unchanged. Existing
+untracked playground lockfile and Stage 4 brief preserved. Prototype commit
+`200d9cf` and incoming research `506232e` are integrated in merge `f112ded`,
+without conflicts; incoming intentions/handoff/research are retained. Prototype
+code/fixtures/tests are identical across that merge. Final delta against incoming
+main contains only the reserved folder and five required workspace records;
+application and dashboard remain unchanged. The enclosing workspace commit is the
+closing record; publication/ref verification is reported after commit.
 Earlier entries below are historical checkpoints, including then-pending publication.
 
 ## Bounded fact/checklist specification — completed draft, 2026-11-10
