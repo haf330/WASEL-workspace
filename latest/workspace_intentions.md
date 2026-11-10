@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Redesign stage three: checklists per recorded reason — intention, 2026-11-10
+
+Owner (haf330): "build it". Owner chose that cause items must be covered before any way-forward question and before the report. Planned in the split copy: `split/checklists.json` from the reviewed draft (`checklists_draft_2026-11-10.md`, drafts until T009); the case file shows the list for the case's recorded reason plus the general items, each with its status; each asked point names the item it covers; the deciding step may mark an item not needed, with why. An item counts as covered when answered, checked with its tool, marked not needed, asked twice without an answer, left without reply, or when nobody can be asked. Code refuses way-forward points and the report while any cause item is uncovered, and the report lists items marked not needed. Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `55b3f90`.
+
 ## Writer asks only the tagged points; draft per-reason checklists — intention, 2026-11-10
 
 Owner (haf330) approved both: (1) the message writer gets the tagged points of a question or request and asks exactly those, with the agent's need and reason only as background for wording, so code's rules cover everything sent; (2) stage three begins with drafting five checklists (No Answer, Wrong Number, Customer refused, Address not found, Customer not at address) from `checklist_ideas_2026-11-10.md`, shown to the owner before anything is built. Every item stays a draft until Talabetak answers T009. Checks for (1): offline suite, Ruff, one live first message. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `91839b9`.
