@@ -1,5 +1,19 @@
 # Workspace intentions
 
+## Project catch-up and contribution assessment — intention, 2026-11-10
+
+Owner asks to catch up and identify where we can contribute properly. Initial
+read-only orientation and remote refresh preceded this checkpoint. Workspace was
+fast-forwarded safely from `0e5da71` to `e5627dd`; application main is
+`3660ed6a0224097705c3e80379610f975476b498`, redesign remote `47c47d7`.
+Inspect the latest split experiment, recorded comparison, ownership and unresolved
+company inputs. Produce an evidence-based contribution assessment with a bounded
+next task and completion criteria. No product/prompt/policy changes, paid calls,
+private data access, delay-trigger work, or takeover of coordination ownership.
+Preserve the two existing untracked files. Record findings and limits; publish
+reviewed workspace documentation under the standing workflow. No new application
+verification or live model quality result is implied by this assessment.
+
 ## Gather checklist ideas from public sources — intention, 2026-11-10
 
 Owner, after the two-version comparison: build the redesign (facts kept by code, a read call and a choose call, procedure and stop rules in code, a checklist per recorded reason, the report built from recorded facts), which revises the 2026-11-06 hold on recurring scenarios and the keep-it-general rule for per-reason checklists. Before building: gather as many checklist ideas as possible from public sources, and write a prompt the owner can give another chatbot to search as well. Planned: web research on failed-delivery reasons and what dispatchers check for each, recorded with sources in `experiments/coordination-chain/`; every item stays an unverified idea until Talabetak confirms it (T009). No prompt or code change in this step. Base application `47c47d7` on `stage4-agent-redesign`, workspace `5afaa97`.
