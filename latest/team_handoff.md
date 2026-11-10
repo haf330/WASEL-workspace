@@ -1,5 +1,20 @@
 # Team handoff
 
+## Catch-up and contribution assessment — 2026-11-10
+
+Both origins fetched; workspace safely fast-forwarded to `e5627dd` before intention
+`f1748d5`. Application main remains `3660ed6`; fetched redesign branch `47c47d7`.
+See [assessment](contribution_assessment_2026-11-10.md) for current experiment,
+latest accepted redesign direction and benchmark limits. The November 10 research
+intention records owner approval of code-kept facts/procedure and per-reason
+checklists, revising the earlier recurring-scenario hold; only research is completed.
+Suggested next contribution is a bounded fact/checklist contract and controlled
+test specification, subject to the existing research dependency and ownership.
+No application/prompt/policy change, paid calls, new quality verification or transfer
+of coordination ownership. M64 delay-trigger hold remains. Existing untracked
+playground lockfile and Stage 4 brief preserved. Documentation-only assessment;
+dashboard scope and status unchanged. Publication is verified separately.
+
 ## Stage 2 R2 Dora retrieval — verified, reservation closed, 2026-11-05
 
 Scope is only RoutingReference Latin vowel folding, focused tests, one literal
