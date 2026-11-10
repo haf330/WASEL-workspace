@@ -1,5 +1,31 @@
 # Workspace intentions
 
+## D1 clarification relationship contract — intention, 2026-11-10
+
+Owner requests a proposal only, before changing reducer semantics. Refreshed both
+established origins: workspace main/origin `fd30899dfbed003733c0590bd861a851c0cdeae4`,
+application main/origin `3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. No incoming work or overlapping
+reservation found in visible shared records, refs and worktrees; unpushed work
+cannot be excluded. Sequential workspace main; haf330 keeps coordination ownership.
+
+Reserve only documentation in `experiments/coordination-facts/` plus required
+workspace records. Prepare a concise D1 proposal using A2: separate clarification
+of a candidate relationship from assertion-value supersession; recommend exact
+source/scope/speaker/relay guards, target eligibility, replay/repeat/conflict rules,
+and active/history/report views. Supply literal normal/adversarial paper traces
+and expected views; identify the smallest owner decision set. All new semantics
+remain proposals, not approved policy. Do not change reducer, fixtures, tests,
+application or chain/split implementation; do not settle D2/D3, question selection
+or late-report precedence. No extraction, resolution, model calls, timers, sending
+or storage layer. Preserve unrelated local files, M64 and dashboard counts/statuses.
+
+Commit and publish this intention/reservation before substantive design. Validate
+current A2 mechanics and document links/scope; review living docs/product README,
+update actual evidence/handoff, inspect exact staged content and whitespace, refresh
+both origins again before publication and verify published refs/statuses. Publishing
+the proposal is authorized; adopting it or implementing it is not.
+
 ## Adversarial coordination facts and semantic review — intention, 2026-11-10
 
 Owner requests the next small offline increment. Both established origins fetched

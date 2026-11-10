@@ -1,5 +1,19 @@
 # Team handoff
 
+## D1 clarification contract proposal — active bounded reservation, 2026-11-10
+
+Owner: Moustafa's Codex session, sequential workspace main. Refreshed workspace
+`fd30899`, application main `3660ed6`, redesign ref `47c47d7`; no incoming work or
+overlapping visible reservation found. Unpushed work cannot be excluded. Scope is
+documentation only in `experiments/coordination-facts/` and required workspace
+records: D1 relationship contract, A2 and adversarial paper traces, expected views
+and explicit approval choices. No reducer/fixture/test/application/chain/split edits.
+No new semantics adopted; D2/D3, question selection and late-report precedence stay
+outside this increment. haf330 retains coordination ownership, M64 holds, dashboard
+counts/statuses and the two unrelated untracked files stay unchanged. Intention and
+this reservation are committed/published before substantive design; ref verification
+follows that checkpoint. No messages to other owners.
+
 ## Adversarial coordination facts — verified, reservation closed on publication, 2026-11-10
 
 Owner: Moustafa's Codex session; sequential workspace main. Refreshed bases:
