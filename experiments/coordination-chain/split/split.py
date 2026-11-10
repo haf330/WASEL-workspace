@@ -60,6 +60,22 @@ CONFIRMATION = (
 # What each model call returns
 
 
+class Point(Record):
+    """One thing a question or request asks (stage two, owner 2026-11-10): what it is for, and what it asks again."""
+
+    text: str = Field(max_length=160)
+    purpose: Literal["cause", "way_forward"]
+    # For a way forward: `ability` asks whoever would have to act whether they can; `condition` is anything else it needs.
+    step: Literal["ability", "condition"] | None = None
+    repeats: str | None = Field(default=None, max_length=12)
+
+    @model_validator(mode="after")
+    def _way_forward_has_a_step(self):
+        if self.purpose == "way_forward" and self.step is None:
+            raise ValueError("a way_forward point needs step: ability or condition")
+        return self
+
+
 class Message(Record):
     role: CoordinationRole
     holder_step: int | None = None
@@ -67,7 +83,7 @@ class Message(Record):
     need: str = Field(max_length=800)
     share: str | None = Field(default=None, max_length=800)
     # The one or two things a question or request asks, a few words each; code keeps them and whether they were answered.
-    points: tuple[str, ...] = Field(default=(), max_length=2)
+    points: tuple[Point, ...] = Field(default=(), max_length=2)
 
 
 class Closing(Record):
@@ -162,11 +178,17 @@ class Scenario(Record):
     plausibility: Literal["high", "medium", "low"]
 
 
+class Cause(Record):
+    state: Literal["open", "found", "cannot_be_found"]
+    text: str | None = Field(default=None, max_length=400)
+
+
 class DecideStep(Record):
     # First and unlimited, so the model reasons before it commits (M56); it replaces the separate thinking field.
     thinking: str
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
+    cause: Cause
     open_questions: tuple[OpenQuestion, ...] = ()
     ways_forward: tuple[WayForward, ...] = ()
     # The chain's learned/means/still_need were removed in the 2026-11-09 cleanup: the situation carries them.
@@ -417,6 +439,11 @@ class SplitAgent(ToolLoopAgent):
             asks_person = expects and message.role in PEOPLE_ROLES
             if asks_person and not message.points:
                 return None, ["Give the one or two things you ask in message.points, a few words each."]
+            if asks_person:
+                broken = self._rules_broken(tools, step, message)
+                if broken:
+                    self._trace(case, "rule_refused", message=message.model_dump(mode="json"), problems=broken)
+                    return None, broken
             if expects and stage == "investigating":
                 waiting = self._open_question_elsewhere(tools, message)
                 if waiting:
@@ -533,9 +560,14 @@ class SplitAgent(ToolLoopAgent):
         view["your_chain"] = self._chain_view(tools)
         view["facts"] = self._facts_view(tools)
         view["asked"] = [
-            {key: point[key] for key in ("id", "to", "holder_step", "point", "state") if point[key] is not None}
+            {key: point[key] for key in ("id", "to", "holder_step", "point", "purpose", "step", "kind", "state")
+             if point.get(key) is not None}
             for point in self._asked(tools)
         ]
+        view["messages_to_people_before_report"] = self._messages_before_report(tools)
+        cause = self._last_cause(tools)
+        if cause:
+            view["your_last_cause"] = cause
         asking = self._questions_to_us(tools)
         if asking:
             view["questions_to_you"] = asking
@@ -558,6 +590,74 @@ class SplitAgent(ToolLoopAgent):
         """The open questions and ways forward of the latest step, taken together so ids match."""
         steps = self._events(tools, "chain_step")
         return {key: steps[-1].data["step"].get(key) for key in self.STATE_KEYS} if steps else {}
+
+    def _last_cause(self, tools) -> dict | None:
+        steps = self._events(tools, "chain_step")
+        return steps[-1].data["step"].get("cause") if steps else None
+
+    def _messages_before_report(self, tools) -> int:
+        """Questions and requests sent to the merchant or a parcel holder before the first report (no cap yet:
+        owner, 2026-11-10, wants to see how many plays take)."""
+        reports = [e.recorded_at for e in self._events(tools, "call") if e.data.get("name") == "write_report"]
+        return sum(1 for event in self._events(tools, "asked") if not reports or event.recorded_at < reports[0])
+
+    def _rules_broken(self, tools, step, message) -> list[str]:
+        """Stage two rules (owner, 2026-11-10), checked before a question or request is written."""
+        problems = []
+        asked = self._asked(tools)
+        by_id = {point["id"]: point for point in asked}
+        contact = tools._contact(message.role, message.holder_step)
+        thread = tools.store.find_thread(contact) if contact else None
+        thread_id = str(thread.thread_id) if thread else None
+        for point in message.points:
+            if point.purpose == "way_forward":
+                if step.cause.state == "open":
+                    problems.append(
+                        f"'{point.text}' is about a way forward. State the cause first (cause.state found), or that "
+                        "nobody you can reach could explain it (cannot_be_found). Until then ask only about the cause.")
+                elif point.step == "condition" and not any(
+                    p.get("purpose") == "way_forward" and p.get("step") == "ability" and p["state"] == "answered"
+                    for p in asked
+                ):
+                    problems.append(
+                        f"'{point.text}' asks for something a way forward needs. First ask whoever would have to act "
+                        "whether they can (step ability), and have their answer.")
+            if point.repeats is None:
+                continue
+            earlier = by_id.get(point.repeats)
+            if earlier is None:
+                problems.append(f"repeats names {point.repeats}, which is not in asked.")
+                continue
+            if earlier["thread_id"] != thread_id:
+                continue  # the same point may go to someone else
+            lineage = self._lineage(asked, earlier["id"], thread_id)
+            if any(p["state"] == "answered" for p in lineage):
+                problems.append(f"They already answered '{earlier['point']}' ({earlier['id']}). Do not ask them "
+                                "again: ask someone else who could know, or report.")
+            elif len(lineage) >= 2:
+                problems.append(f"'{earlier['point']}' was already asked of them twice. Ask someone else, or report.")
+        if message.kind == "request":
+            requests = [p for p in asked if p.get("kind") == "request"]
+            first = {p["id"] for p in requests if p.get("request_number") == 1}
+            follow_up = all(point.repeats in first for point in message.points)
+            if requests and (not follow_up or len({p.get("request_number") for p in requests}) >= 2):
+                problems.append("Only one request to do something now per case, with one follow-up on it. Report "
+                                "with what is known, the result left open.")
+        return problems
+
+    def _lineage(self, asked, point_id, thread_id) -> list[dict]:
+        """Every point to this person that asks the same thing as point_id, through `repeats` links either way."""
+        links = {p["id"]: p.get("repeats") for p in asked}
+
+        def root(pid):
+            seen = set()
+            while links.get(pid) and pid not in seen:
+                seen.add(pid)
+                pid = links[pid]
+            return pid
+
+        top = root(point_id)
+        return [p for p in asked if root(p["id"]) == top and p["thread_id"] == thread_id]
 
     def _last_thinking(self, tools) -> str | None:
         steps = self._events(tools, "chain_step")
@@ -633,10 +733,15 @@ class SplitAgent(ToolLoopAgent):
         thread = tools.store.find_thread(contact) if contact else None
         if thread is None:
             return
-        count = sum(len(event.data["points"]) for event in self._events(tools, "asked"))
+        events = self._events(tools, "asked")
+        count = sum(len(event.data["points"]) for event in events)
+        requests = len({e.data.get("request_number") for e in events if e.data.get("message_kind") == "request"})
         self._trace(tools.case, "asked", thread_id=str(thread.thread_id), role=message.role.value,
-                    holder_step=self._thread_steps(tools).get(str(thread.thread_id)),
-                    points=[{"id": f"Q{count + n}", "point": point} for n, point in enumerate(message.points, start=1)])
+                    holder_step=self._thread_steps(tools).get(str(thread.thread_id)), message_kind=message.kind,
+                    request_number=requests + 1 if message.kind == "request" else None,
+                    points=[{"id": f"Q{count + n}", "point": point.text, "purpose": point.purpose,
+                             "step": point.step, "repeats": point.repeats}
+                            for n, point in enumerate(message.points, start=1)])
 
     def _asked(self, tools) -> list[dict]:
         """Every point asked, with where it stands: waiting, answered, not answered in their reply, or no reply."""
@@ -663,7 +768,9 @@ class SplitAgent(ToolLoopAgent):
                 else:
                     state = "no reply"
                 asked.append({"id": point["id"], "to": event.data["role"], "holder_step": event.data.get("holder_step"),
-                              "point": point["point"], "state": state, "thread_id": thread})
+                              "point": point["point"], "purpose": point.get("purpose"), "step": point.get("step"),
+                              "repeats": point.get("repeats"), "kind": event.data.get("message_kind"),
+                              "request_number": event.data.get("request_number"), "state": state, "thread_id": thread})
         return asked
 
     def _questions_to_us(self, tools) -> list[dict]:

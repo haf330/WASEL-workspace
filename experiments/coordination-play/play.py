@@ -402,7 +402,7 @@ class Play:
             return f"CALL {at}: {data['name']} -> {result}"
         if event.kind in (
             "blocked", "held", "confirmation_sent", "confirmation_read", "manager_task", "review_failed",
-            "reply_read", "asked"
+            "reply_read", "asked", "rule_refused"
         ):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False)[:600]}"
         if event.kind == "chain_step":

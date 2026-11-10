@@ -56,12 +56,13 @@ class Models:
 
 
 def step(next_step, **fields):
-    return {"thinking": "Scripted reasoning.", "next": next_step,
+    return {"thinking": "Scripted reasoning.", "cause": {"state": "open", "text": None}, "next": next_step,
             "why": "Because.", "check": None, "message": None, "closing": None, **fields}
 
 
 def ask(role, need="What happened on the call?", kind="question", share=None):
-    return step("ask", message={"role": role, "kind": kind, "need": need, "share": share, "points": [need[:60]]})
+    return step("ask", message={"role": role, "kind": kind, "need": need, "share": share,
+                                "points": [{"text": need[:60], "purpose": "cause"}]})
 
 
 def tell(role, need, kind="answer"):
@@ -248,7 +249,7 @@ def test_a_question_names_its_points_and_never_more_than_two(folder, models, tmp
     refused = models.m["decide"].seen[-1]["not_done"]
     assert refused == ["Give the one or two things you ask in message.points, a few words each."]
     three = ask("merchant")
-    three["message"]["points"] = ["a", "b", "c"]
+    three["message"]["points"] = [{"text": x, "purpose": "cause"} for x in "abc"]
     with pytest.raises(ValidationError):
         split.DecideStep.model_validate(three)
 
@@ -764,7 +765,9 @@ def test_a_same_outing_try_needs_a_change():
 
 
 def test_the_situation_is_understood_only_with_why_things_failed():
-    assert "including why anything that failed did fail, ask what a way forward still needs" in split.PROMPT["decide"]
+    decide = split.PROMPT["decide"]
+    assert "once the accounts explain what happened and why anything that failed did fail" in decide
+    assert "3. Once the cause is stated, ask what a way forward still needs: first whether whoever would have to act can" in decide
 
 
 def test_what_limits_someone_is_a_fact_to_ask():
@@ -776,7 +779,7 @@ def test_stories_give_a_cause_for_each_failure():
 
 
 def test_a_way_forward_is_checked_for_what_could_rule_it_out_first():
-    assert "Check first what could rule it out, starting with whoever would have to act" in split.PROMPT["decide"]
+    assert "a `condition` point before whoever would have to act has answered an `ability` point" in split.PROMPT["decide"]
 
 
 def test_only_questions_that_could_change_something_are_asked():
@@ -809,3 +812,110 @@ def test_a_point_answered_twice_is_taken_as_the_answer():
 
 def test_the_failing_side_is_whoever_did_not_answer_receive_or_act():
     assert "usually someone on the side of whoever did not answer, receive or act" in split.PROMPT["decide"]
+
+
+# Stage two: rules held by code (owner, 2026-11-10)
+
+FOUND = {"state": "found", "text": "The driver called an old number."}
+
+
+def asking(role, *points, kind="question", cause=None):
+    made = step("ask", message={"role": role, "kind": kind, "need": "Need.", "share": None, "points": [
+        {"text": text, "purpose": purpose, "step": stage, "repeats": repeats} for text, purpose, stage, repeats in points
+    ]})
+    if cause:
+        made["cause"] = cause
+    return made
+
+
+def answered_by_holder(play, models, *points):
+    """The holder replies; the read call marks the given points answered or not."""
+    models.queue("read_reply", read(("It rang", "self"), points=points))
+
+
+def test_a_way_forward_waits_for_the_cause(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", asking("merchant", ("Can the customer receive now", "way_forward", "condition", None)),
+                 step("wait"))
+    asyncio.run(play.reply("holder", "It rang."))
+    [problem] = models.m["decide"].seen[-1]["not_done"]
+    assert "State the cause first" in problem
+    assert "RULE_REFUSED" in play.trace() and len(sent_to(play, "Merchant")) == 1
+
+
+def test_whoever_would_act_is_asked_before_anyone_prepares(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)  # a merchant who owes the confirmation would be held
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide",
+                 asking("merchant", ("Can the customer receive now", "way_forward", "condition", None), cause=FOUND),
+                 asking("parcel_holder", ("Can you deliver on this outing", "way_forward", "ability", None), cause=FOUND))
+    models.queue("write_message", text("Could you still deliver it on this trip?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "First ask whoever would have to act whether they can" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Could you still deliver it on this trip?" in sent_to(play, "Parcel holder")[-1]
+    models.queue("read_reply", read(("I can deliver until 6pm", "self"), points=[("Q2", True)]))
+    models.queue("decide",
+                 asking("merchant", ("Can the customer receive now", "way_forward", "condition", None), cause=FOUND))
+    models.queue("write_message", text("Can the customer receive it before 6pm?"))
+    asyncio.run(play.reply("holder", "Yes, until 6pm."))
+    assert "Can the customer receive it before 6pm?" in sent_to(play, "Merchant")[-1]
+    assert [p["purpose"] for p in models.m["decide"].seen[-1]["asked"]] == ["cause", "way_forward"]
+
+
+def test_an_answered_point_is_not_asked_again_of_that_person(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)  # a merchant who owes the confirmation would be held
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", asking("parcel_holder", ("What happened on the call", "cause", None, "Q1")),
+                 asking("merchant", ("What happened on the call", "cause", None, "Q1")))
+    models.queue("write_message", text("Do you know what happened on the call?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "They already answered 'What happened on the call?'" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Do you know what happened on the call?" in sent_to(play, "Merchant")[-1]  # someone else may be asked
+
+
+def test_a_skipped_point_may_be_asked_once_more(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    answered_by_holder(play, models, ("Q1", False))
+    models.queue("decide", asking("parcel_holder", ("Which number was called", "cause", None, "Q1")))
+    models.queue("write_message", text("Which number did you call?"))
+    asyncio.run(play.reply("holder", "I tried."))
+    answered_by_holder(play, models, ("Q2", False))
+    models.queue("decide", asking("parcel_holder", ("Which number was called", "cause", None, "Q2")), step("wait"))
+    asyncio.run(play.reply("holder", "I tried, I said."))
+    assert "was already asked of them twice" in models.m["decide"].seen[-1]["not_done"][0]
+    assert models.m["decide"].seen[-1]["messages_to_people_before_report"] == 2
+
+
+def test_one_request_to_act_now_with_one_follow_up(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", asking("parcel_holder", ("Call the number now", "way_forward", "ability", None),
+                                  kind="request", cause=FOUND))
+    models.queue("write_message", text("Could you call 03 123456 now and tell us what happens?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    answered_by_holder(play, models, ("Q2", False))
+    models.queue("decide",
+                 asking("parcel_holder", ("Call again later", "way_forward", "ability", None), kind="request",
+                        cause=FOUND),
+                 asking("parcel_holder", ("Call the number now", "way_forward", "ability", "Q2"), kind="request",
+                        cause=FOUND))
+    models.queue("write_message", text("Did the call go through?"))
+    asyncio.run(play.reply("holder", "Will try."))
+    assert "Only one request to do something now per case" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Did the call go through?" in sent_to(play, "Parcel holder")[-1]
+    answered_by_holder(play, models, ("Q4", False))
+    models.queue("decide", asking("parcel_holder", ("Call the number now", "way_forward", "ability", "Q4"),
+                                  kind="request", cause=FOUND), step("wait"))
+    asyncio.run(play.reply("holder", "Not yet."))
+    assert models.m["decide"].seen[-1]["not_done"]
+
+
+def test_a_way_forward_point_needs_a_step_and_the_cause_has_a_state():
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        split.Point.model_validate({"text": "Deliver now", "purpose": "way_forward"})
+    assert split.Cause.model_json_schema()["properties"]["state"]["enum"] == ["open", "found", "cannot_be_found"]
+    assert "**What code refuses.**" in split.PROMPT["decide"]

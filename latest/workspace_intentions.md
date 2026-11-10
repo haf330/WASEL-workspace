@@ -11,6 +11,10 @@ Code refuses a step that breaks a rule and tells the deciding call why, as it do
 
 Owner also set: no bench unless the owner asks. Checks: offline suite, Ruff, one live play. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `87c9b40`.
 
+### Progress — 2026-11-10
+
+Built: tagged points (`purpose`, `step`, `repeats`), a `cause` field, the four refusals in code, a count of messages before the report, prompt text for them. 88 split and play checks pass, Ruff clean. One live play on Luna (`phone-driver-used-old-number`, played by Claude from the sheets, ignored `scratch/coordination-bench/plays/S2/`): every rule fired as built; report after four messages; cause missed (never asked which number was called). Three findings for the owner before any fix: (1) the reader marked the driver's one-line label as answering "what happened", so the re-ask rule then blocked the specific follow-up and the agent gave up on the cause; (2) the one-request limit was used up by a fact-finding request to the merchant (call the customer now), so the driver's delivery try was refused; (3) the confirmation reader turned "the number does not work" into a phone correction with no value, a false record error in the report (also in 8 of version B's bench plays). Not fixed yet; the owner asked for fixes to be explained first.
+
 ## Redesign stage one: facts kept by code, a read call and a slimmer deciding call — intention, 2026-11-10
 
 Owner (haf330), after seeing Moustafa's specification and reserved facts prototype: "prioritise our work, let's keep building". This session builds the approved redesign in the split copy, in place, and does not wait for or touch `experiments/coordination-facts/`. Stage one of the agreed order (changes 2 and 1):

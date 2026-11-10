@@ -13,6 +13,12 @@ case or writes person states and differences; the report shows what each person 
 lists remaining differences. Not yet built: procedure and stop rules in code, per-reason checklists, the report built from facts.
 The version before this change is `af836ef` (bench version B).
 
+**Redesign stage two (owner, 2026-11-10).** Each asked point is tagged `cause` or `way_forward` (`ability` or `condition`)
+and names any earlier point it `repeats`; the deciding step states `cause` (open, found, cannot_be_found). Code refuses: a
+way-forward point while the cause is open; a condition point before an ability point is answered; a point the same person
+already answered, or skipped twice; more than one request to act now, apart from one follow-up. No message cap yet: the case
+file shows `messages_to_people_before_report` so plays can be read for it.
+
 **Role limits.** `roles.json` says what each role can and cannot do (owner, 2026-11-07). It is a draft; company facts stay under T009.
 The deciding step, the writer, the report writer and the decision reader get it.
 
