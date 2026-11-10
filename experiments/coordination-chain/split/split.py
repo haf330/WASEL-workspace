@@ -888,6 +888,8 @@ class SplitAgent(ToolLoopAgent):
             "to": message.role.value,
             "order_number": case.company_order_number,
             "need": message.need,
+            # The writer asks exactly these (owner, 2026-11-10), so code's rules cover everything sent.
+            "points": [point.text for point in message.points] if kind in ("question", "request") else [],
             "why": why,
             "share": message.share,
             "must_act_on_decision": asks_to_act,
