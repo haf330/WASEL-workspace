@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Stage three fixes from the first live play — intention, 2026-11-10
+
+Owner (haf330) approved all three: (1) the reply reader treats a later attempt or event as new, never as a correction of an earlier one; (2) the report's not-needed list shows only cause items; (3) each tagged point asks one thing, so a message holds at most two real questions. Checks: offline suite, Ruff, one live play of the same scenario. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `58913fb`.
+
 ## Redesign stage three: checklists per recorded reason — intention, 2026-11-10
 
 Owner (haf330): "build it". Owner chose that cause items must be covered before any way-forward question and before the report. Planned in the split copy: `split/checklists.json` from the reviewed draft (`checklists_draft_2026-11-10.md`, drafts until T009); the case file shows the list for the case's recorded reason plus the general items, each with its status; each asked point names the item it covers; the deciding step may mark an item not needed, with why. An item counts as covered when answered, checked with its tool, marked not needed, asked twice without an answer, left without reply, or when nobody can be asked. Code refuses way-forward points and the report while any cause item is uncovered, and the report lists items marked not needed. Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `55b3f90`.
