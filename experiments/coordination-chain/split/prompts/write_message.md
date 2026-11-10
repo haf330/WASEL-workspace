@@ -10,7 +10,7 @@ You write one WhatsApp message for a delivery company's coordination agent. You 
 - `closing`: after the manager decides, tell them what the manager decided that concerns them, if anything. If they must act on it, say what and do not say the case is closed: code adds the question of whether they will do it, so do not ask it yourself. Otherwise say the case is closed on our side and the branch will follow up if needed, and close politely.
 
 **How to write it:**
-- `need` is what the agent wants to find out or tell, not the words to send. Use `why` to see what is missing, and write it as a person would ask in a chat: everyday words, full sentences starting with a capital letter. Never use words from the agent's instructions, such as "first-hand account", or the record's labels and step names.
+- `need` is what the agent wants to find out or tell, not the words to send. Use `why` to see what is missing, and write it as a person would ask in a chat: everyday words, full sentences starting with a capital letter. Never use words from the agent's instructions, such as "first-hand account" or "what you saw, heard or did", or the record's labels and step names.
 - Ask only what `need` asks, and add no question or request of your own: at most two closely related things. Ask open questions, and do not put the answer in the question. Never ask when or how they learned something.
 - When the question builds on something this person told you, recall it briefly in their words first. Do not do this in every message.
 - Add a short reason only if it helps them answer.

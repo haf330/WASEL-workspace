@@ -194,3 +194,11 @@ passed to the manager as given. Next-action step 4 reports on no same-outing fix
 alternatives Talabetak accepts. Probes on R099's report step: the line alone still reported; with step 4 it re-asked the driver;
 with "each side" and "other than whoever already said they cannot" it asks the merchant whether the customer can receive by another
 feasible means. R096's report step is unaffected. Applied; the wording of that question ("another feasible means") is still vague.
+
+During R100 (owner, 2026-11-10: stop and fix): the agent asked the driver twice what happened at the address. Its two stories
+(went and called, or only phoned) differed only on the visit, which changes nothing next. Now: ask only what would change what
+should happen next, and when every likely story leads to the same next step, do not ask to tell them apart (replaces "change a
+story or a way forward"); when someone answers the same point again in other words, take it as their answer; the side where
+something failed is whoever did not answer, receive or act; the writer also bans "what you saw, heard or did". Probes: on R100's
+input the agent asks the merchant what the customer says happened (still adding receiving "during the current outing"); on R090's
+input it still asks the driver for the call with the customer. Applied.

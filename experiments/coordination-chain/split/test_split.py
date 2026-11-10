@@ -732,7 +732,7 @@ def test_a_way_forward_is_checked_for_what_could_rule_it_out_first():
 
 
 def test_only_questions_that_could_change_something_are_asked():
-    assert "ask nothing whose answer would not change a story or a way forward" in split.PROMPT["decide"]
+    assert "when every likely story leads to the same next step, do not ask to tell them apart" in split.PROMPT["decide"]
 
 
 def test_open_questions_hold_only_what_the_roles_allow():
@@ -753,3 +753,11 @@ def test_a_blocked_need_is_checked_for_other_ways():
 def test_reporting_waits_for_the_other_ways_question():
     assert "you have asked about any other way to meet what blocked it" in split.PROMPT["decide"]
     assert "other than whoever already said they cannot" in split.PROMPT["decide"]
+
+
+def test_a_point_answered_twice_is_taken_as_the_answer():
+    assert "When someone answers the same point again in other words, that is what they know" in split.PROMPT["decide"]
+
+
+def test_the_failing_side_is_whoever_did_not_answer_receive_or_act():
+    assert "usually someone on the side of whoever did not answer, receive or act" in split.PROMPT["decide"]
