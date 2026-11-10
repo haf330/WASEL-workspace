@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Redesign stage two: procedure and stop rules in code — intention, 2026-11-10
+
+Owner (haf330) answered four questions before building:
+- **No message cap for now.** Inspect how many messages plays take, then decide. Code will count messages to people before the first report, so the count is easy to read.
+- **Re-asking.** A point a person has answered, including "I don't know", is never asked of them again. A point their reply skipped may be asked once more. The same point may go to someone else.
+- **Cause first, then whoever would act.** Each asked point is tagged `cause` or `way_forward`. Way-forward points are refused until the deciding step states the cause, or that it cannot be found from the people it can reach. Then whoever would have to act is asked whether they can (`ability`) before anyone is asked for anything else that way needs (`condition`).
+- **Try now.** At most one "do it now and tell me" request per case, plus one follow-up, then the report.
+Code refuses a step that breaks a rule and tells the deciding call why, as it does today. The prompt keeps the principles and drops the procedure code now holds.
+
+Owner also set: no bench unless the owner asks. Checks: offline suite, Ruff, one live play. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `87c9b40`.
+
 ## Redesign stage one: facts kept by code, a read call and a slimmer deciding call — intention, 2026-11-10
 
 Owner (haf330), after seeing Moustafa's specification and reserved facts prototype: "prioritise our work, let's keep building". This session builds the approved redesign in the split copy, in place, and does not wait for or touch `experiments/coordination-facts/`. Stage one of the agreed order (changes 2 and 1):
