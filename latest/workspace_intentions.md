@@ -8,6 +8,10 @@ Owner (haf330), after seeing Moustafa's specification and reserved facts prototy
 - the deciding call no longer retells the case or rewrites person states and differences: it keeps one `thinking` scratchpad, scenarios, open questions, ways forward and the next action; a question or request names its one or two `points` (schema limit two);
 - the report shows what each person said from the kept facts; the report writer lists remaining differences once.
 Not in this stage: procedure and stop rules in code, checklists, the report built from facts. Checks: offline suite updated, Ruff, live probes on recorded cases, then the 15-scenario bench against version B (`af836ef`) with the same player script (paid Luna calls, about a cent a play, Sonnet players). Luna only for the agent. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `506232e`.
+### Progress — 2026-11-10
+
+Built in the split copy: the `read_reply` call and prompt, the kept `facts` and `asked` records, the slimmer deciding schema and prompt (2,457 words, from 2,582), question `points` (schema limit two), and the report's "What each person said" from the kept facts with differences listed by the report writer. 82 split and play checks pass, Ruff clean. One live play on Luna (`phone-driver-used-old-number`, played by Claude from the sheets, in ignored `scratch/coordination-bench/plays/S1/`): the read call recorded each reply accurately and marked asked points correctly. Behaviour is not better yet, as expected for plumbing: the agent sent the merchant four messages in a row on one point and never asked which number was called. Those are what the next stages address (limits and stop rules in code, then checklists). The 90-play bench was not run for this stage: it is planned after stage two, when a behaviour change is expected. Play not finished to a report, so the new report layout is checked offline only.
+
 ## D1 clarification relationship contract — intention, 2026-11-10
 
 Owner requests a proposal only, before changing reducer semantics. Refreshed both
@@ -114,10 +118,6 @@ no messages sent. Exact staged scope/content/whitespace and final incoming-work/
 checks precede publication. Final both-origin refresh found no incoming commits;
 main and redesign refs remain unchanged. Final commit/ref verification is reported
 after commit, not claimed in advance by this entry.
-
-### Progress — 2026-11-10
-
-Built in the split copy: the `read_reply` call and prompt, the kept `facts` and `asked` records, the slimmer deciding schema and prompt (2,457 words, from 2,582), question `points` (schema limit two), and the report's "What each person said" from the kept facts with differences listed by the report writer. 82 split and play checks pass, Ruff clean. One live play on Luna (`phone-driver-used-old-number`, played by Claude from the sheets, in ignored `scratch/coordination-bench/plays/S1/`): the read call recorded each reply accurately and marked asked points correctly. Behaviour is not better yet, as expected for plumbing: the agent sent the merchant four messages in a row on one point and never asked which number was called. Those are what the next stages address (limits and stop rules in code, then checklists). The 90-play bench was not run for this stage: it is planned after stage two, when a behaviour change is expected. Play not finished to a report, so the new report layout is checked offline only.
 
 ## Merge the second search into the checklist ideas — intention, 2026-11-10
 
