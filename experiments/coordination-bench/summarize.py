@@ -9,6 +9,7 @@ import re
 import sys
 from pathlib import Path
 
+BRIEF = "--brief" in sys.argv
 PLAYS = Path(__file__).resolve().parents[2] / "scratch/coordination-bench/plays"
 BLOCK = re.compile(r"^\[(To [^,\]]+|[^\]]+ said), \+([\d.]+)h\]\n", re.MULTILINE)
 
@@ -54,8 +55,10 @@ def digest(out: Path) -> str:
             text = english(body)
             if text:
                 questions += who != "To Branch Manager"
-                lines.append(f"  AGENT -> {who[3:]}: {cut(text, 300)}")
+                lines.append(f"  AGENT -> {who[3:]}: {cut(text, 150 if BRIEF else 300)}")
         else:
+            if BRIEF:
+                continue
             lines.append(f"  {who.upper()}: {cut(body, 110)}")
     closed = next((line for line in status.splitlines() if line.startswith("Case:")), "Case: ?")
     cost = next((line for line in status.splitlines() if "cost" in line.lower()), "")
@@ -67,8 +70,9 @@ def digest(out: Path) -> str:
 
 
 def main() -> None:
-    version = sys.argv[1] if len(sys.argv) > 1 else "*"
-    scenario = sys.argv[2] if len(sys.argv) > 2 else "*"
+    names = [arg for arg in sys.argv[1:] if arg != "--brief"]
+    version = names[0] if names else "*"
+    scenario = names[1] if len(names) > 1 else "*"
     for out in sorted(PLAYS.glob(f"{version}/{scenario}/run*/out")):
         if (out / "conversation.txt").is_file():
             print(f"\n=== {out.parts[-4]} / {out.parts[-3]} / {out.parts[-2]}")
