@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Merge the second search into the checklist ideas — intention, 2026-11-10
+
+Owner (haf330) pasted the results of the prompt given to another chatbot. Planned: add the ideas that are new to `experiments/coordination-chain/checklist_ideas_2026-11-10.md`, tagged by origin, with the ways forward and what each needs, the courier status names as reported, and a note on what is unsourced, unverified or in conflict with the owner's rules. The pool stays a pool; no checklist is chosen, and no prompt or code changes. Pulled Moustafa's seven commits first (fact/checklist specification and the reserved `experiments/coordination-facts/` prototype); nothing here touches that path. Base application `47c47d7` on `stage4-agent-redesign`, workspace `426f95b`.
+
 ## Implement reserved offline coordination facts prototype — intention, 2026-11-10
 
 Owner explicitly authorizes proposed history semantics only as an isolated experiment,
