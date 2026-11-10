@@ -4,6 +4,10 @@
 
 Owner (haf330) pasted the results of the prompt given to another chatbot. Planned: add the ideas that are new to `experiments/coordination-chain/checklist_ideas_2026-11-10.md`, tagged by origin, with the ways forward and what each needs, the courier status names as reported, and a note on what is unsourced, unverified or in conflict with the owner's rules. The pool stays a pool; no checklist is chosen, and no prompt or code changes. Pulled Moustafa's seven commits first (fact/checklist specification and the reserved `experiments/coordination-facts/` prototype); nothing here touches that path. Base application `47c47d7` on `stage4-agent-redesign`, workspace `426f95b`.
 
+### Progress — 2026-11-10
+
+Done. The ideas file has a "Second search" section: 29 new candidate facts (98 in all), a table of ways forward and what each needs, courier status names as reported, and what conflicts with the owner's rules or cannot be used. The pasted answer had source names but no links, so none of it was opened and checked; items the chatbot marked "no source" are tagged. No checklist chosen; no prompt or code change. Next: the owner's choice of what goes into each draft checklist, and agreeing with Moustafa how his facts prototype and specification fit the redesign.
+
 ## Implement reserved offline coordination facts prototype — intention, 2026-11-10
 
 Owner explicitly authorizes proposed history semantics only as an isolated experiment,
