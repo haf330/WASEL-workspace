@@ -134,9 +134,14 @@ separately resolve an earlier ambiguity relationship. Compatible paraphrases sta
 unresolved; separate time/event keys expose no potential-overlap relationship.
 Tests preserve these limitations rather than introducing semantic policy.
 
-Smallest useful next increment: coordination-owner review of A2 and decision D1 in
-the semantic note, defining an explicit clarification relationship before any new
-representation or reducer behavior. Runtime adoption, company contracts/T009, checklist
+The [D1 contract proposal](d1_clarification_contract_proposal_2026-11-10.md) now
+recommends a separate clarification record, historical-reference guards and explicit
+selected/disputed target views, without changing value supersession or aggregate
+fact relations. Its literal paper traces are unimplemented; D1-A/B/C require owner
+approval. No proposed rule has been adopted.
+
+Smallest useful next increment: coordination-owner approval of D1-A/B/C before a
+new isolated representation and tests. Runtime adoption, company contracts/T009, checklist
 research and the late-report race remain separate decisions. These offline checks
 establish mechanics only; they show no improvement in model reasoning or readiness
 for runtime integration.

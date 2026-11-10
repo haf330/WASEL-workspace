@@ -68,3 +68,8 @@ Smallest useful next increment: coordination owner reviews D1 using A2 and selec
 an explicit relationship contract; only then add its isolated representation and
 tests. D2/D3, checklist selection, T009 and late-report precedence remain separate.
 No model reasoning improvement, runtime readiness or completion-count gain claimed.
+
+Subsequent documentation-only follow-up:
+[D1 contract proposal](d1_clarification_contract_proposal_2026-11-10.md) supplies
+precise proposed guards, normal/adversarial paper traces and owner choices D1-A/B/C.
+It preserves the observed behavior above; approval and implementation remain pending.

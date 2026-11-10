@@ -13,6 +13,10 @@ contains standard-library `facts.py` (pure reducer and evidence projection),
 database, schema, runtime prompt or existing split/chain implementation change. Proposed
 semantics are experimental, not application policy. No generated reports/caches
 are tracked; completion counts and coordination ownership remain unchanged.
+The folder also contains the documentation-only
+[`d1_clarification_contract_proposal_2026-11-10.md`](../experiments/coordination-facts/d1_clarification_contract_proposal_2026-11-10.md),
+with proposed record/guards/views, paper traces and three pending owner choices.
+No clarification record is implemented in `facts.py`.
 
 ## Stage 4 agent redesign layout — 2026-11-04
 

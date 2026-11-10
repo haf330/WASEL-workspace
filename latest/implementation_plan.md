@@ -22,10 +22,13 @@ Ruff lint/format and runnable W2 / W5-late / A2 / A7 examples. A1–A8 and the
 expose clarification-relationship, compatible-text and uncertain-overlap limits.
 No documented-contract defect was found; reducer and W fixtures are unchanged.
 This is not runtime integration or model-quality acceptance.
-Smallest next increment: coordination-owner review of A2/D1 and an explicit
-clarification relationship contract before implementation; runtime adoption needs
-coordinated ownership and open decisions. No paid/model tests or product changes;
-dashboard scope, status and completion counts unchanged. M64 holds.
+The [D1 contract proposal](../experiments/coordination-facts/d1_clarification_contract_proposal_2026-11-10.md)
+now specifies recommended source/identity/history guards and selected/disputed target
+views, preserving independent value corrections and existing aggregate fact relations.
+It is unimplemented and unapproved. Smallest next increment: owner decisions D1-A/B/C,
+then an isolated clarification record/projection and separate offline fixtures/tests.
+Runtime adoption needs coordinated ownership and open decisions. No paid/model tests
+or product changes; dashboard scope, status and completion counts unchanged. M64 holds.
 
 ## Stage 2 bounded R2 baseline closure — 2026-11-05
 

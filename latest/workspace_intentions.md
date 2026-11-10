@@ -26,6 +26,32 @@ update actual evidence/handoff, inspect exact staged content and whitespace, ref
 both origins again before publication and verify published refs/statuses. Publishing
 the proposal is authorized; adopting it or implementing it is not.
 
+### Proposal and verification evidence — 2026-11-10
+
+Published intention/reservation `f4816a09c59e48d75a580099889d46c90bf97496`
+preceded substantive design. The D1 proposal recommends one append-only relationship
+record, exact source/scope/speaker/relay/candidate checks, historical superseded
+references without revival, repeat/dispute handling and separate target views.
+Value correction remains independent; raw ambiguity and existing aggregate fact
+relations stay conservative. Normal A2 and adversarial paper traces distinguish
+verified current behavior from unimplemented proposed outputs. D1-A/B/C are the
+smallest approval set; no decision accepted or implementation authorized by this task.
+
+Existing 34 offline tests, standard Ruff lint/format and current A2 example pass.
+The paper L1 JSON parses; its scope/fact/candidate and exact `[0:124]` citation
+match the fixed A2 source. Current before/after active views match the proposal.
+23 affected local links resolve. These checks do not execute proposed semantics.
+All five Python implementation/fixture/test files, chain/split and both dashboard
+files are unchanged versus `fd30899`; product/dashboard counts/statuses unchanged.
+Reviewed living documents and product README; updated only affected workspace
+descriptions/pointers, with no product README change needed. Application main is
+`3660ed6a0224097705c3e80379610f975476b498`; haf330 ownership/M64 and both unrelated
+untracked files preserved. D2/D3, question selection and late-report precedence
+remain outside this increment. No model calls or messages to others. Exact staged
+scope/content/whitespace checks precede publication. Both origins refreshed again:
+no incoming commits; main/redesign refs unchanged. Final
+commit and remote-ref verification are reported after commit, not assumed here.
+
 ## Adversarial coordination facts and semantic review — intention, 2026-11-10
 
 Owner requests the next small offline increment. Both established origins fetched

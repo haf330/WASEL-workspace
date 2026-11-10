@@ -1,18 +1,32 @@
 # Team handoff
 
-## D1 clarification contract proposal — active bounded reservation, 2026-11-10
+## D1 clarification proposal — complete draft, reservation closes on publication, 2026-11-10
 
 Owner: Moustafa's Codex session, sequential workspace main. Refreshed workspace
 `fd30899`, application main `3660ed6`, redesign ref `47c47d7`; no incoming work or
-overlapping visible reservation found. Unpushed work cannot be excluded. Scope is
-documentation only in `experiments/coordination-facts/` and required workspace
-records: D1 relationship contract, A2 and adversarial paper traces, expected views
-and explicit approval choices. No reducer/fixture/test/application/chain/split edits.
-No new semantics adopted; D2/D3, question selection and late-report precedence stay
-outside this increment. haf330 retains coordination ownership, M64 holds, dashboard
-counts/statuses and the two unrelated untracked files stay unchanged. Intention and
-this reservation are committed/published before substantive design; ref verification
-follows that checkpoint. No messages to other owners.
+overlapping visible reservation found. Unpushed work cannot be excluded. Published
+intention/reservation `f4816a09c59e48d75a580099889d46c90bf97496` preceded design.
+The [D1 proposal](../experiments/coordination-facts/d1_clarification_contract_proposal_2026-11-10.md)
+recommends a separate clarification record, exact guards, historical references
+without value revival, repeated/disputed selections and an appended report section.
+Normal A2 and adversarial paper traces show expected views; proposed semantics have
+not been executed or adopted. D1-A/B/C await explicit owner approval. Smallest next
+implementation after approval: record validation, separate target projections and
+new isolated fixtures/tests, preserving independent corrections and aggregate views.
+
+Evidence: 34 existing offline tests, standard Ruff lint/format and current A2 example
+pass. Paper L1 JSON/source `[0:124]`, current before/after A2 views and 23 affected
+local links checked. All five Python files and chain/split remain identical to
+`fd30899`; no reducer/fixture/test/application edits. Living docs/product README and
+dashboard reviewed; only affected workspace descriptions/pointers updated. Both
+dashboard files/counts/statuses and unrelated untracked playground lockfile/Stage 4
+brief preserved. Application remains `3660ed6a0224097705c3e80379610f975476b498`.
+haf330 retains coordination ownership; M64 holds. D2/D3, question selection and
+late-report precedence stay outside this increment. No model call or message sent.
+Both origins refreshed again: no incoming commits or ref changes. Exact staged
+review precedes final publication;
+reservation ends with publication of this record. Final commit/ref verification
+is reported afterward; no model-quality or runtime-readiness claim.
 
 ## Adversarial coordination facts — verified, reservation closed on publication, 2026-11-10
 
