@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Bounded coordination fact and checklist contract — intention, 2026-11-10
+
+Owner requests one reviewable specification for the accepted redesign, covering
+recorded holder versus physical possession and stored versus actually called
+phone numbers. Bases after successful fetch of both established origins:
+workspace main `0521dae`, upstream `e5627dd`; application main `3660ed6`.
+Inspect accepted trust/roles/timers, current tools and split experiment, latest
+research and benchmark. Define attributed fact histories, conditional checklists,
+stopping/report rules, invented controlled walkthroughs, open decisions and the
+smallest subsequent implementation. Check for pending owner research. No app or
+runtime prompt changes, paid calls, private data, delay triggers or transfer of
+coordination ownership. Preserve existing untracked files and local commits.
+Review living docs and record limits; completion counts remain unchanged.
+Earlier assessment publication was auto-review rejected; do not bypass that
+rejection. Follow the requested Git workflow and report publication separately.
+
 ## Project catch-up and contribution assessment — intention, 2026-11-10
 
 Owner asks to catch up and identify where we can contribute properly. Initial
