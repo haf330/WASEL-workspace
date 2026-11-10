@@ -31,6 +31,8 @@ $B save                       # saves the conversation and the agent's trace; ru
 
 (Write the command out in full each time; shell variables do not carry over between calls.)
 
+Run one command at a time and wait for it to finish before the next. Never run two commands at once.
+
 ## How to reply
 
 After `start`, and after every reply, read the agent's new messages and the line "Agent is waiting on: ...".
