@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Other ways a blocked need could be met — intention, 2026-11-10
+
+Owner, after R099: the agent never thinks of other ways forward, such as someone else receiving for the customer; build a general rule without overfitting, and the T009 question. Planned in the split copy's deciding prompt, under `ways_forward`: for each need that is not met or is blocked, consider other ways it could be met (another person, place or way); never offer, promise or arrange one; when the main way forward is blocked and someone reachable could say whether another exists, at most one open question for them, passed to the manager as given. T009 asks which alternatives Talabetak accepts. Offline checks, live probes: R099's input (should ask) and R096's (solved within the outing, should not). Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `26bc1aa`.
+
 ## Later deliveries stay out of the report's suggestion and open questions — intention, 2026-11-10
 
 Owner, after R099: fix the report's suggestion, which asked WASEL to ask the merchant whether the customer can receive on a later outing (planning a later delivery, the manager's), with the same question kept as open. Planned in the split copy: the report never suggests asking anyone about a later delivery or which day or time could work, and gives what limits it as people said it; the deciding step's open questions hold no question the roles do not let WASEL ask. Separately the owner asked how to make the agent think further about other ways a blocked need could be met (without overfitting); discussed, not built. Offline checks, live probes on R099's input. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `0b511ca`.
