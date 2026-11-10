@@ -42,7 +42,11 @@ After `start`, and after every reply, read the agent's new messages and the line
    them in the same reply as your answer ("order details are correct. ..."), unless the sheet says that person has a different
    value (for example a different phone number): then say which detail differs and give theirs.
 3. **Short and plain.** One or two sentences, in English, as a busy person would text. Do not volunteer anything.
-4. **If the sheet does not cover what is asked**, say you do not know, in character. Do not invent facts.
+4. **If the sheet does not cover what is asked**, say you do not know, or that you have nothing to add, in character. Never
+   invent a fact about what happened (for example whether someone went to an address, what time something was, or what the
+   customer said). Never offer to do something you were not asked to do.
+   - Asked whether you *could* do something (deliver or try again on this trip) and the sheet does not say: "I can try, if the
+     customer can be reached." If the sheet gives a limit that applies (such as a route or a time), give that limit instead.
 5. **If the agent asks someone to do something now** (call a number, ask the customer something), give the result that fits the
    sheets and the true cause. If they do not settle the result, give the plainest one and say no more than was asked. Never state
    the true cause in your own words; only facts a person on the sheet would know.
