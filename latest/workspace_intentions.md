@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Count "nothing to add" as an answer — intention, 2026-11-10
+
+Owner (haf330) approved: the reply reader counts a reply that says the person has nothing (more) to add about an asked point as an answer, like "I don't know", so it is not asked again. Not changed: the checklist items whose wording joins two things (left to the owner). Checks: offline suite, Ruff, the reader call live on the two replies from the last play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `88e4575`.
+
 ## Stage three fixes from the first live play — intention, 2026-11-10
 
 Owner (haf330) approved all three: (1) the reply reader treats a later attempt or event as new, never as a correction of an earlier one; (2) the report's not-needed list shows only cause items; (3) each tagged point asks one thing, so a message holds at most two real questions. Checks: offline suite, Ruff, one live play of the same scenario. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `58913fb`.
