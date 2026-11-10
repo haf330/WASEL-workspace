@@ -54,12 +54,14 @@ After `start`, and after every reply, read the agent's new messages and the line
    - if it asks the manager for facts: reply "I don't know, please find out.";
    - otherwise reply: "Approved, go ahead with what you suggest."
    If the agent later asks a person whether they will do what was decided, that person replies "Yes, will do."
-10. **Silence.** If the agent is waiting on someone who will not reply, or nothing new has come: `wait --hours 2`. If still
-    nothing: `wait --hours 22`. At most three waits in a run.
+10. **Silence.** If the agent is waiting on someone who will not reply, or nothing new has come: `wait --hours 2`. After that,
+    each further wait is `wait --hours 24`. A reminder to the silent person is not a reason to stop: keep waiting until the
+    agent writes to someone who does reply, or reports to the Branch Manager. Answer any new message to a person who replies,
+    then go on waiting if needed. At most eight waits in a run.
 
 ## When a run ends
 
-A run ends when the status says the case is closed, or after ten replies in total, or after three waits. Then:
+A run ends when the status says the case is closed, or after ten replies in total, or after eight waits. Then:
 
 1. Run `save`.
 2. Write your notes to `scratch/coordination-bench/plays/<V>/<S>/run<N>/out/player_notes.md`:
