@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Redesign stage one: facts kept by code, a read call and a slimmer deciding call — intention, 2026-11-10
+
+Owner (haf330), after seeing Moustafa's specification and reserved facts prototype: "prioritise our work, let's keep building". This session builds the approved redesign in the split copy, in place, and does not wait for or touch `experiments/coordination-facts/`. Stage one of the agreed order (changes 2 and 1):
+- a new `read_reply` call reads each reply from the merchant or a parcel holder once and records what it said (one entry per thing said, own or passed on from the customer), which earlier entries of the same person it replaces, which asked points it answered, and any question to WASEL;
+- code keeps those entries (`facts`) and every point asked with its state (`asked`: waiting, answered, not answered in their reply, no reply) in the case trace and shows both to the deciding call;
+- the deciding call no longer retells the case or rewrites person states and differences: it keeps one `thinking` scratchpad, scenarios, open questions, ways forward and the next action; a question or request names its one or two `points` (schema limit two);
+- the report shows what each person said from the kept facts; the report writer lists remaining differences once.
+Not in this stage: procedure and stop rules in code, checklists, the report built from facts. Checks: offline suite updated, Ruff, live probes on recorded cases, then the 15-scenario bench against version B (`af836ef`) with the same player script (paid Luna calls, about a cent a play, Sonnet players). Luna only for the agent. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `506232e`.
 ## D1 clarification relationship contract — intention, 2026-11-10
 
 Owner requests a proposal only, before changing reducer semantics. Refreshed both
