@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## Coordination contract artifact — documentation only, 2026-11-10
+
+`experiments/coordination-chain/fact_checklist_contract_2026-11-10.md` is a review
+draft with two conditional checklists, fact/source mapping, correction and question
+history, five invented paper walkthroughs, evaluation criteria and a proposed
+isolated offline prototype. No prototype, application module, schema or runtime
+prompt is added. The existing split experiment is not promoted to main; its
+branch dependency is documented in the draft. Completion counts are unchanged.
+
 ## Stage 4 agent redesign layout — 2026-11-04
 
 On application branch `stage4-agent-redesign` only: `src/wasel_core/coordination/decision.py`, `decision_instructions.md`,

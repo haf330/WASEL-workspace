@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded coordination fact contract — specification only, 2026-11-10
+
+The accepted redesign direction recorded in the November 10 intentions puts facts,
+procedure and stopping rules in code, with narrow model calls and conditional
+checklists. [Review draft](../experiments/coordination-chain/fact_checklist_contract_2026-11-10.md)
+specifies holder/possession and stored/called-phone facts, attributed histories,
+corrections, waiting and reports. Its new semantics remain proposals; no runtime
+change or acceptance gain. Extra owner research and T009 remain open. Main is
+`3660ed6`; the current workspace split experiment depends on redesign-branch tools
+at `47c47d7`, including `_require_replies_in`, absent from main. Coordination
+ownership and M64's delay-trigger hold remain. Earlier entries are dated checkpoints.
+
 ## Stage 4 agent redesign, investigation stage on a branch, proposal stage unchanged — 2026-11-04
 
 Application branch `stage4-agent-redesign` (M55–M58), not on `main`, which stays at `48749e7`. New `DecisionAgent`: one model decision

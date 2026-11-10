@@ -1,5 +1,25 @@
 # Team handoff
 
+## Bounded fact/checklist specification — completed draft, 2026-11-10
+
+Owner requested documentation only. Intention `3b19c46` preceded design; both
+origins fetched successfully. Application main remains
+`3660ed6a0224097705c3e80379610f975476b498`, fetched redesign branch `47c47d7`.
+[Specification](../experiments/coordination-chain/fact_checklist_contract_2026-11-10.md)
+defines sourced assertion history, corrections, question states, two conditional
+checklists, report rules, five controlled invented paper traces and separate
+evaluation dimensions. New contract semantics are proposals, not accepted rules.
+No later shared owner research was found; checklist selection remains dependent
+on that input. T009 is still open. No app/schema/runtime prompt change, paid call,
+private data, task-ownership transfer or delay-trigger work. The split calls
+`_require_replies_in`, available on redesign branch but absent from main; do not
+assume main compatibility. Reviewed living docs/product README and unchanged
+dashboard counts; documentation/link/scope checks only, no new quality claim.
+Next proposed increment: isolated model-free assertion reducer with scripted
+fixtures after review of new semantics, without live integration. Publication
+remains subject to the earlier auto-review rejection; local commits and untracked
+files are preserved. Verify actual publication separately.
+
 ## Catch-up and contribution assessment — 2026-11-10
 
 Both origins fetched; workspace safely fast-forwarded to `e5627dd` before intention
