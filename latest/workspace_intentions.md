@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Inspect the prompt-shaping loop and the split design — intention, 2026-11-10
+
+Owner, stopping R101: inspect what happened while shaping the split agent's prompt, the issues faced and likely to come, what holds the behaviour back, what similar applications do, whether the split is good or weak, and propose a way out of the loop, including architectural change. Planning and analysis only: read the prompt history, run records, current prompts and code; no prompt or code change until the owner chooses. R101 closed as stopped first. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R101.
+
 ## Ask by the next step; two answers are enough — intention, 2026-11-10
 
 Owner, during R100: the agent asked the driver twice about the visit; stop and fix. Planned in the split copy: (1) deciding prompt, ask only what would change what should happen next, and when every likely story leads to the same next step, do not ask to tell them apart (replaces "change a story or a way forward"); (2) when someone answers the same point again in other words, take it as their answer and do not ask them about it again; (3) the side where something failed is that of whoever did not answer, receive or act; (4) writer: never the instructions' wording, now also "what you saw, heard or did". R100 closed as stopped first. Offline checks, live probes on R100's input and R090's (where the driver's account of the call was needed). Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R100.
