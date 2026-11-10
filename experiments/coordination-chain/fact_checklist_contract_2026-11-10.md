@@ -345,3 +345,38 @@ Readiness now: this specification is complete for review. Runtime checklist
 integration cannot begin on it as an approved contract. The small offline
 prototype is clearly scoped but awaits approval of its new semantics. No full
 application acceptance, benchmark improvement or company readiness is claimed.
+
+## Publication audit and isolated reservation — 2026-11-10
+
+The owner subsequently authorized publication conditionally on distinct work,
+value and a non-conflicting implementation reservation. Both origins were fetched
+again: shared workspace remains `e5627dd`, main application `3660ed6`, redesign
+branch `47c47d7`. Checked their tracked code, plans, current task records, branch
+inventory and local worktree inventory. No shared implementation or reservation
+for `experiments/coordination-facts/` was found; the local directory is absent.
+This conclusion is bounded to visible shared records, not unpushed teammate work.
+
+| Already exists; reuse it | Distinct work reserved for the offline prototype |
+|---|---|
+| `CaseClaim`: exact attributed statements, message linkage and preservation of conflicting claims | Typed, event-scoped projection and explicit correction/supersession relationships; keep the claim sources rather than replace their store |
+| `CaseEvidence`: record/comparison summaries; `CaseCause`: cited working theories | Active fact/history views that do not promote a theory to a fact |
+| Split `Correction`, person states, differences and model-generated open questions | Deterministic history/replay and question-event projection, independent of model regeneration |
+| Existing reminders, deadlines and no-answer wake | Consume literal timeout events as unanswered knowledge; do not implement another timer |
+| November 8 state redesign and November 10 checklist research | Test the proposed new history semantics in isolation; do not repeat the existing prompt/state redesign or research |
+
+Value judgment: **8/10**, because this tests a specific missing mechanism behind
+repeated phone/custody failures and can reject a weak contract before live-agent
+integration. It does not itself fix model question selection or prove quality
+improvement. Building a second claim store or another prompt rewrite would have
+less distinct value and is outside this reservation.
+
+Reservation: Moustafa's Codex session owns only new
+`experiments/coordination-facts/` on workspace main for the model-free prototype,
+invented fixtures, checks and its README. No application modules, existing
+split/chain code or prompts, schemas, provider configuration, adapters, timers or
+live routing are reserved. haf330 retains coordination ownership. Runtime
+semantics, full checklist selection, pending research and T009 remain open; the
+prototype can exercise proposals as proposals without adopting them in runtime.
+Recheck shared ownership/refs before starting; publication is a coordination
+checkpoint, not a guarantee against future changes. No implementation is made
+in this publication task. See the active reservation in the handoff.

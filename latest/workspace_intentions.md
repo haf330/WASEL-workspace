@@ -16,6 +16,20 @@ remain. Publish reviewed documentation/reservation to the established workspace
 remote under the owner's conditional authorization if the audit supports it;
 verify remote refs. Never claim certainty about unshared work.
 
+### Audit result — 2026-11-10
+
+Recorded the reuse/difference matrix and 8/10 value judgment in the contract's
+publication audit. Existing CaseClaim/CaseEvidence and split correction/state
+records already cover important foundations; the reserved gap is deterministic,
+event-scoped correction/history and question-event projection, not another store.
+No existing shared implementation/reservation or local directory was found for
+`experiments/coordination-facts/`. Searches covered main/redesign coordination
+code, shared workspace experiments, task records and branch/worktree inventories.
+No incoming changes after refreshed fetch. Reserved only the new isolated path;
+no app/code/prompt/test change or prototype implementation. User's conditional
+publication criteria are satisfied within the inspected shared record; unshared
+work cannot be ruled out. Publication and remote verification follow.
+
 ## Bounded coordination fact and checklist contract — intention, 2026-11-10
 
 Owner requests one reviewable specification for the accepted redesign, covering
