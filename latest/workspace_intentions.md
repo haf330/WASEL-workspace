@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Design review of the split agent — record, 2026-11-11
+
+Owner (haf330) declined the bench for now and asked for an explanation of how the split works today (prompt, code checks, calls, loop) and what the design issue is. Analysis only, given in chat; this entry was written with the answer, not before it. Nothing built, no play, no bench, no model call. Split unchanged at `0c07db9`; application `47c47d7` on `stage4-agent-redesign`; workspace after `bd85efb`.
+
+Findings from reading `split.py` and `prompts/decide.md`:
+- The deciding prompt is 3,044 words, larger than the 2,582 the 2026-11-10 inspection called too large. One call still writes thinking, scenarios, the cause, the outing state, skips, open questions, ways forward, the next action and the message brief.
+- The code rules act on labels the deciding call writes about itself (`purpose`, `step`, `repeats`, `item`, `skip`, `cause.state`, `outing`). A wrong or missing label switches the rule off (R108: `outing` left unknown, so the stop rule did not fire).
+- The inspection recommended that code pick the next missing fact. What was built keeps the free deciding call and adds refusals on top of it.
+
+Proposal, not approved: code works out the state from what the reply reader records and offers the deciding call a short list of allowed next moves to pick from, with one free question per case; the stop is decided by code.
+
 ## Undo the hand-over rule after R108 — intention, 2026-11-11
 
 Owner (haf330), stopping R108: "return to the previous version"; asked, the owner chose to undo only the last change (the hand-over rule, `78ef7c0`) and keep everything else from R102 to R107. Planned: restore `split.py`, `test_split.py` and `prompts/decide.md` to `0c07db9`; run the offline checks. No new fix, no play. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `238b20e`.
