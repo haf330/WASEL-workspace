@@ -1,5 +1,22 @@
 # Team handoff
 
+## E8/N2 correction consistency — active bounded reservation, 2026-11-11
+
+Moustafa's Codex session, owner-authorized by "go ahead": only the menu's E8 reader/
+gate correction boundary, separate focused tests, reader instructions and required
+docs on workspace main. Refreshed workspace `06439d3`, application main `3660ed6`,
+redesign `47c47d7`; no incoming or competing visible reservation. haf330 retains
+broader coordination ownership and R109. Publish this intention/reservation before
+substantive implementation; preserve unrelated files and M64/T009.
+
+Target: explicit same-attempt correction updates E8 and N2/E3/E4 applicability while
+retaining source/fact and asked history. Reuse declared `replaces` semantics with a
+minimal statement link where needed, not broad last-wins/event inference. Red/green
+tests must cover other events, speakers/relays, stale targets, unknowns and replay.
+No split/application implementation change, D1 adoption, new store, live model,
+saved-play change, benchmark, new timer or dashboard/count change. This bounded
+reservation ends with verified publication; no message to another owner is sent.
+
 ## Sync and contribution reassessment — complete, reservation closes on publication, 2026-11-11
 
 Moustafa's Codex session owns only the sync/assessment documentation in `latest/`

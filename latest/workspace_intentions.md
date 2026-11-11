@@ -1,5 +1,34 @@
 # Workspace intentions
 
+## E8/N2 explicit correction consistency — intention, 2026-11-11
+
+Owner says "go ahead" on the proposed bounded offline E8/N2 increment. Both origins
+refreshed: workspace main/origin `06439d3e16f65b7a65c25490f352e05577c75f4a`,
+application main/origin `3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. No incoming commits or new competing
+reservation found. This authorization reserves only the menu's E8 reader/gate
+boundary, focused offline regression tests, reader instructions and matching docs
+on sequential workspace main; haf330 retains broader coordination ownership/R109.
+No messages to others. Preserve both unrelated untracked files and paused work.
+
+Commit/publish this intention before implementation. Prove the explicit same-attempt
+correction mismatch red, then make the smallest correction-aware gate refresh.
+Reuse the reader's existing `replaces` contract (correction/take-back, never a later
+event) and add only a minimal item-to-recorded-statement link if needed to distinguish
+the E8 source. Protect other events, speakers/relays, unrelated facts, stale targets,
+unknowns, reply replay and asked-point history. Do not implement broad last-wins
+semantics, D1, another store or general extraction/event resolution. If a material
+new semantic decision remains necessary, document it rather than silently invent it.
+
+Scope: menu implementation/reader prompt, a separate focused test module/fixtures
+and required documentation/records. Preserve split implementation, application code,
+existing facts-prototype fixtures/tests and checklist policy. Tests use supplied
+reader outputs, archived application ref `47c47d7` and isolated scratch settings/
+ledger; no live model, saved-play mutation, benchmark, timer or send integration.
+Run focused red/green and existing menu/split/play plus facts checks; review living
+docs/product README/dashboard without changing completion counts. Inspect exact
+staged paths/content, refresh incoming work again before push, publish and verify.
+
 ## Sync and next meaningful increment assessment — intention, 2026-11-11
 
 Owner requests synchronization, updated shared context and a proposed next useful
