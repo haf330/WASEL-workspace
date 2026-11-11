@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Menu copy: first play of choosing from the whole checklist — intention, 2026-11-11
+
+Owner (haf330): "run a play then". One live replay of no-answer-bad-hour on `e93572f` (the agent thinks and chooses from the whole checklist; code validates), the owner playing the people, to compare with R110 and R113. Watch the reader for over-answering and the thinking for how it uses the possible causes. No fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Menu copy: the agent thinks and chooses from the whole checklist; code validates — intention, 2026-11-11
 
 Owner (haf330): "the agent thinks, chooses from the checklist what fits, code validates, and then writing"; "let's do it". Planned in the menu copy (from `ed10f41`):
