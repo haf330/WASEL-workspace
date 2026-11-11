@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Menu test copy of the coordination agent — intention, 2026-11-11
+
+Owner (haf330), after the design review below: "yes build it". Planned: a separate test copy, `experiments/coordination-chain/menu/`, next to the split, which stays untouched at `0c07db9`.
+- Checklist items get conditions code can test (an item applies only once a named gate item has a given yes/no answer), in place of prose skip rules. Drafts until T009.
+- The reply reader also says which checklist items a reply answers, asked or volunteered, with yes/no for gate items: a call made, a visit made, the parcel with the holder, someone saying it cannot happen today.
+- Code runs the tool checks and the opening account question itself, waits while a reply is owed, and otherwise builds a short list of allowed moves: open cause items that apply; way-forward items once required cause items are covered and nothing rules out the outing; one free question per case; the report once required cause items are covered. A list holding only the report is sent without a model pick.
+- The deciding call only picks from the list (one or two items for one person, the free question, or the report) with one line of why. No scenarios, ways forward or self-set labels.
+- Writers and the small readers stay as in the split.
+Defaults taken, told to the owner: code runs the tools and the opening question itself; no cap on optional questions yet. Checks: an offline suite with scripted calls, Ruff, one live first message on Luna. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `18ecb3b`.
+
 ## Design review of the split agent — record, 2026-11-11
 
 Owner (haf330) declined the bench for now and asked for an explanation of how the split works today (prompt, code checks, calls, loop) and what the design issue is. Analysis only, given in chat; this entry was written with the answer, not before it. Nothing built, no play, no bench, no model call. Split unchanged at `0c07db9`; application `47c47d7` on `stage4-agent-redesign`; workspace after `bd85efb`.
