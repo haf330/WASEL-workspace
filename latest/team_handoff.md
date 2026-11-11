@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: possible causes added — 2026-11-11
+
+haf330's session. On the menu copy as at `2f6e678`, after R113 (cause missed; the picker called "no answer" a cause and took the record as the driver's words): the checklist now has possible causes per reason with the items that test each; the picker sees them with their status, and each menu entry says which causes it tests; the company record is labelled as such for the picker and the report writer. No new gate. 122 offline checks pass; not played live. Still open: the same-trip question closed from past-tense words (R110, R113); unneeded optional questions; no merchant item required. Application unchanged at `47c47d7`.
+
 ## Menu copy reverted to 2f6e678 — 2026-11-11
 
 haf330's session. The owner stopped R112 and reverted the menu folder to `2f6e678` (after R110). Undone: `d4d4caf` (same-trip answers count only when asked) and `29920bf` (N6 required for No Answer). Kept: the merchant's rejection in the report (`d1cd7d6`) and the one rule for corrected yes/no answers (`e964f0f`), both before `2f6e678`. R111 and R112 stay in the run log as what those changes did. Open: the two R110 faults (the same-trip answer read from a past-tense account; the driver's limit never asked) and unneeded optional questions (R112). 120 offline checks pass. Application unchanged at `47c47d7`. The menu folder remains haf330's.

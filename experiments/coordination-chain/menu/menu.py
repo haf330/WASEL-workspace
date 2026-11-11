@@ -114,6 +114,11 @@ def items_for(reason: str | None) -> list[dict]:
     return [{**item, "required": True} if item["id"] in extra else dict(item) for item in items]
 
 
+def causes_for(reason: str | None) -> list[dict]:
+    """The possible causes for this recorded reason, and the general ones (owner, 2026-11-11: drafts until T009)."""
+    return list(CHECKLISTS["general_causes"]) + list(CHECKLISTS["reasons"].get(reason or "", {}).get("causes", ()))
+
+
 class MenuAgent(split.SplitAgent):
     prompt_version = "coordination-menu-test"
 
@@ -281,8 +286,10 @@ class MenuAgent(split.SplitAgent):
                 continue
             if item["stage"] == "way_forward" and not outing_open:
                 continue
+            tests = [cause["cause"] for cause in causes_for(self._reason(tools)) if item["id"] in cause["tested_by"]]
             moves.append({"id": item["id"], "to": item["who"], "does": f"Ask the {item['who']}: {item['fact']}",
-                          "required": bool(item.get("required")), "about": item["stage"]})
+                          "required": bool(item.get("required")), "about": item["stage"],
+                          **({"tests": tests} if tests else {})})
         if not self._free_used(tools):
             moves += [{"id": f"FREE:{who}", "to": who,
                        "does": f"Ask the {who} one question of your own, about something the list does not cover"}
@@ -345,6 +352,19 @@ class MenuAgent(split.SplitAgent):
         for key in ("your_chain", "checklist", "open_questions", "ways_forward", "your_last_scenarios",
                     "your_last_thinking", "your_last_cause", "held_for_you", "not_done"):
             view.pop(key, None)
+        # The company record, labelled as such: nobody's words (owner, 2026-11-11, after R113).
+        holder = view.pop("holder_on_record", None)
+        if holder:
+            view["record_shows"] = {"parcel_with": holder, "note": "What the company system shows. Nobody has said it, "
+                                    "and a person may say otherwise."}
+        by_id = {item["id"]: item for item in self._checklist(tools)}
+        view["possible_causes"] = [
+            {"cause": cause["cause"], "tested_by": [
+                {"id": i, "fact": by_id[i]["fact"], "status": by_id[i]["status"],
+                 **({"answer": by_id[i]["value"]} if by_id[i].get("value") else {})}
+                for i in cause["tested_by"] if i in by_id]}
+            for cause in causes_for(self._reason(tools))
+        ]
         view["found_so_far"] = [
             {"id": item["id"], "fact": item["fact"], "status": item["status"],
              **({"answer": item["value"]} if item.get("value") else {})}

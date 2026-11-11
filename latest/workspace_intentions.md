@@ -8,6 +8,10 @@ Owner (haf330), after R113: "these three points are really important, let's add 
 3. Who the record shows holding the parcel reaches the picker and the report writer labelled as the company record, not anyone's words.
 Prompts: a few sentences in `pick.md` (a failure such as no answer is what happened, not why; the cause is clear only when the facts show one) and one in `write_report.md` (the record is not anyone's words). Checks: offline suite, Ruff. No play in this change. Base application `47c47d7`, workspace `bcbf6b1`.
 
+### Progress — 2026-11-11
+
+Built as planned: 16 possible causes (2 general, 3 to 4 per reason), each with its testing items; `possible_causes` and per-entry `tests` in the picker's view; `record_shows` in place of `holder_on_record` for the picker and the report writer; two short paragraphs in `pick.md` (now 489 words) and two sentences in `write_report.md`. Two new offline checks; 122 pass, Ruff clean. Not played live.
+
 ## Menu copy back to 2f6e678 — intention, 2026-11-11
 
 Owner (haf330), stopping R112: "go back to the version 'R110 is stopped and recorded (2f6e678)'. we will deal with this from there on". Planned: restore the five menu files changed since (`menu.py`, `prompts/read_reply.md`, `checklists.json`, `test_menu.py`, `README.md`) to `2f6e678`. This undoes `d4d4caf` (same-trip answers count only when asked) and `29920bf` (N6 required). Run records R111 and R112 and the intentions entries for those changes stay as history, as with the undo in `bd85efb`. Checks: offline suite. No play. Base application `47c47d7`, workspace `ba6b025`.

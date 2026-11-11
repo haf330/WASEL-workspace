@@ -117,6 +117,42 @@ def test_every_condition_names_a_yes_no_item_of_its_own_list():
     assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "N2"}
 
 
+def test_every_cause_is_tested_by_items_of_its_own_list():
+    for reason in [None, *menu.CHECKLISTS["reasons"]]:
+        ids = {item["id"] for item in menu.items_for(reason)}
+        causes = menu.causes_for(reason)
+        assert len({cause["id"] for cause in causes}) == len(causes) >= 2
+        for cause in causes:
+            assert cause["tested_by"] and set(cause["tested_by"]) <= ids, (reason, cause["id"])
+    assert [c["id"] for c in menu.causes_for(None)] == ["C_NO_ATTEMPT", "C_NO_PARCEL"]
+
+
+def test_the_picker_sees_the_causes_what_tests_them_and_the_record_as_a_record(tmp_path, models):
+    play = started(tmp_path, models, "no-answer-bad-hour")
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("I called twice, no answer", points=[("Q1", True)], items=[("E0", None), ("E8", "yes")]))
+    models.queue("pick", pick("N2"))
+    asyncio.run(play.reply("holder", "I called twice, no answer."))
+    seen = models.m["pick"].seen[-1]
+    causes = {c["cause"]: c for c in seen["possible_causes"]}
+    hour = causes["The calls came at a time the customer could not answer"]
+    assert [(t["id"], t["status"]) for t in hour["tested_by"]] == [("N5", "open"), ("N6", "open")]
+    assert {"id": "E8", "fact": "Whether the driver called or spoke to the customer", "status": "answered",
+            "answer": "yes"} in causes["No real attempt was made: the driver did not go or did not call"]["tested_by"]
+    moves = {move["id"]: move for move in seen["menu"]}
+    assert moves["N6"]["tests"] == ["The calls came at a time the customer could not answer",
+                                    "The customer's phone was off, busy or out of service"]
+    assert "tests" not in moves["FREE:merchant"]
+    assert "holder_on_record" not in seen and seen["record_shows"]["note"].startswith("What the company system shows")
+    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "I called 03 222333."))
+    written = models.m["write_report"].seen[-1]
+    assert "record_shows" in written and "holder_on_record" not in written and "possible_causes" in written
+    assert "not anyone's words" in menu.PROMPT["write_report"] and "is what happened, not why" in menu.PROMPT["pick"]
+
+
 def test_code_opens_the_case_without_a_pick(tmp_path, models):
     play = started(tmp_path, models)
     assert models.m["pick"].seen == []

@@ -71,6 +71,14 @@ the earlier one. A later, separate attempt does not change it: that is the reade
 replaced an E8-only mechanism from another session (`611372e`); that mechanism, its checks and its reader-only harness can be
 restored from `0ef2afd`.
 
+## Possible causes (owner, 2026-11-11, after R113)
+
+`checklists.json` lists possible causes for each recorded reason, and two for every reason (no real attempt; parcel not
+with the driver), each naming the items that would show or rule it out. The picker sees each cause with its items and their
+status, and each menu entry says which causes it tests. Whether a cause is shown is the picker's judgment: code adds no gate.
+Who the record shows holding the parcel reaches the picker and the report writer as `record_shows`, marked as the company
+record, not anyone's words. Drafts until T009.
+
 ## Ownership
 
 This folder is haf330's (owner, 2026-11-11). Other sessions do not edit it without the owner's explicit approval.
