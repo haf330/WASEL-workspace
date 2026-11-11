@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Rework the checklists after R102 — intention, 2026-11-11
+
+Owner (haf330), after stopping R102 (the No Answer checklist steered the agent to a question that no longer made sense once the driver said he never called): "Yes, rework it". Planned in `split/checklists.json` and the deciding prompt:
+- only a small core per reason is required (code holds way-forward questions and the report until those are covered); every other item is guidance, asked only when it would change what should happen next;
+- two new general cause items, required: when an attempt or call did not happen, why not; when the driver's account does not show a real attempt, whether the parcel is physically with him. This narrows the 2026-11-09 decision (no parcel question by default): the parcel is asked only when the driver's own account leaves the attempt in doubt, never as an opening question. Owner agreed to this change;
+- compound items split into single facts;
+- the prompt says the list comes from a recorded reason that may be wrong: items about what did not happen are skipped with why.
+Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `ba24284`.
+
 ## Count "nothing to add" as an answer — intention, 2026-11-10
 
 Owner (haf330) approved: the reply reader counts a reply that says the person has nothing (more) to add about an asked point as an answer, like "I don't know", so it is not asked again. Not changed: the checklist items whose wording joins two things (left to the owner). Checks: offline suite, Ruff, the reader call live on the two replies from the last play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `88e4575`.
