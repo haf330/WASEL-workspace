@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: the agent thinks and chooses from the whole checklist — 2026-11-11
+
+haf330's session, owner's design: the choosing call thinks freely, then chooses from the whole checklist (statuses, causes tested, conditions, whether each can be asked now and why not); code validates only against what it holds (ids, statuses, conditions, who owes a reply, required items before ways forward and the report) and refuses with the reason. Brought back: same-trip answers count only when asked (`d4d4caf`). Dropped: forcing a required item into each choice. 125 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: possible causes added — 2026-11-11
 
 haf330's session. On the menu copy as at `2f6e678`, after R113 (cause missed; the picker called "no answer" a cause and took the record as the driver's words): the checklist now has possible causes per reason with the items that test each; the picker sees them with their status, and each menu entry says which causes it tests; the company record is labelled as such for the picker and the report writer. No new gate. 122 offline checks pass; not played live. Still open: the same-trip question closed from past-tense words (R110, R113); unneeded optional questions; no merchant item required. Application unchanged at `47c47d7`.

@@ -10,6 +10,10 @@ Owner (haf330): "the agent thinks, chooses from the checklist what fits, code va
 - Kept as before: code runs the tools and the opening account question, and takes the move when only one is possible. Required items unchanged (reason-by-reason review later).
 Checks: offline suite, Ruff. No play in this change. No bench. Base application `47c47d7`, workspace `ed10f41`.
 
+### Progress — 2026-11-11
+
+Built as planned. `pick` now has `thinking` first (no limit) and sees `checklist` (every item: status, answer, tests, applies_when, can_ask_now / not_now) and `other_moves`; refusals give the item's reason; the "include a required item" rule is gone; `d4d4caf` reapplied; the trace and `play.py` show the thinking with each choice. `pick.md` rewritten (about 520 words). One new offline check, others updated; 125 pass, Ruff clean. Not played live.
+
 ## Menu copy: possible causes, what each item tests, the record marked as unconfirmed — intention, 2026-11-11
 
 Owner (haf330), after R113: "these three points are really important, let's add them now!". On the menu copy as at `2f6e678` (no other change):

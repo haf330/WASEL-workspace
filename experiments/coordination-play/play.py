@@ -407,8 +407,9 @@ class Play:
                 lines.append(f"Message to {m['role']} ({m['kind']}): {m['need']}{share}")
             return "\n".join(lines)
         if event.kind == "menu_step":
+            thinking = f"\nThinking: {data['thinking']}" if data.get("thinking") else ""
             return (f"MOVE {at} ({data['stage']}, picked by {data['picked_by']}): {', '.join(data['chosen'])}\n"
-                    f"Listed: {', '.join(data['menu'])}\nWhy: {data['why']}")
+                    f"Allowed: {', '.join(data['menu'])}\nWhy: {data['why']}{thinking}")
         if event.kind in ("menu_check", "menu_refused", "menu_result"):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False, default=str)[:600]}"
         if event.kind == "call":

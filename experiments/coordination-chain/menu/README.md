@@ -8,38 +8,29 @@ and everything after the report.
 about the cause, is the outing ruled out). A wrong label switched the rule off. Here code works out where the case stands and
 lists the moves allowed now. The deciding call only picks from the list.
 
-## How code builds the list
+## How it works now (owner, 2026-11-11): the agent thinks and chooses, code validates
 
-Code holds three things:
-- **The checklist** for the recorded reason (`checklists.json`, drafts until T009). An item can carry a condition code can test:
-  it applies only while named yes/no items have given answers (`when`: `all`, `any`, `none`).
-- **What the reader recorded.** After each reply, `read_reply` says which checklist items the reply answers, asked or
-  volunteered, with yes or no for yes/no items, and whether the reply says the delivery cannot happen on this outing.
-- **What was asked**: which item, to whom, how many times, and whether they replied.
+1. Code runs the tool items (order details, earlier cases), sends the details to confirm, and asks the parcel holder for
+   their account (item E0, marked `auto`). While someone owes an answer to our question, code waits.
+2. Each reply is read by `read_reply`: what was said, and which checklist items it answers. A same-trip item is shown to
+   the reader only once it was asked; a person's own "not on this trip" counts only in reply to a same-trip question, the
+   customer's words passed on count at once. A later plain yes or no corrects an earlier one.
+3. The choosing call (`pick`) writes `thinking` first, with no length limit, then chooses from the **whole checklist**:
+   every item with its status, answer, the possible causes it tests, when it applies, and whether it can be asked now (with
+   `not_now` saying why not), plus a question of its own (once per case) and the report.
+4. Code validates against what code itself holds, never against labels the model writes about itself, and refuses with
+   the reason:
+   - an item already answered, asked twice, without reply, or whose condition is false;
+   - a tool item (code checks those);
+   - a person who owes a reply or was just messaged;
+   - a same-trip item or the report while a required item is open; a same-trip item once the parcel is not with the
+     holder or the trip is ruled out;
+   - the report while someone owes a reply; two moves to different people; a second free question.
+   After three refusals code takes the first askable required item, else the report, else waits. When only one move is
+   possible, code takes it without a model call.
+5. The writer words the chosen items; code sends and waits. The report writer writes the report.
 
-On each step, in this order:
-1. Code runs the tool items not yet checked (order details, earlier cases).
-2. If someone owes an answer to a question of ours, code waits.
-3. Otherwise code lists:
-   - each cause item that is open, applies, and whose person can be asked now (reachable, owes no reply);
-   - way-forward items, only when every required cause item is covered, nobody said the parcel is not with the holder, and
-     nobody said the delivery cannot happen on this outing;
-   - one free question per person, until one has been asked (one per case; one more after a manager task);
-   - the report, when every required cause item is covered and nobody owes a reply.
-4. Code takes the move itself when there is no real choice: an `auto` item not yet asked (the opening account), a list with one
-   move, or nothing to do but wait.
-5. Otherwise the `pick` call chooses one move, or two for the same person. Code refuses a pick that is not on the list, mixes
-   people, or leaves out a required item while one is listed. After three refused picks code takes the first required item,
-   else the report.
-
-An item is covered when it is answered, checked, does not apply, was asked twice without an answer, got no reply, or nobody can
-be asked. After the report the list is: answer a person's question, pass a new fact to the manager, or wait.
-
-## What is still a model judgment
-
-- The reader's yes or no on the gate items, and its `not_this_outing`.
-- The pick between an optional item, the free question and the report. There is no cap on optional questions yet.
-- The wording of messages and the report, as in the split.
+The model's freedom: which item fits, in what order, the free question, and when the cause is clear enough to report.
 
 ## Not built
 

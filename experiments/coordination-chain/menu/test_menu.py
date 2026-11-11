@@ -56,17 +56,20 @@ class Models:
         self.m[name].replies.extend(replies)
 
     def menus(self):
-        return [[move["id"] for move in seen["menu"]] for seen in self.m["pick"].seen]
+        """What code allowed at each choice: every checklist entry and other move with can_ask_now."""
+        return [[entry["id"] for entry in seen.get("checklist", []) + seen["other_moves"] if entry["can_ask_now"]]
+                for seen in self.m["pick"].seen]
 
 
 def pick(*moves, **fields):
-    return {"why": "Because.", "moves": list(moves), **fields}
+    return {"thinking": "Scripted thinking.", "why": "Because.", "moves": list(moves), **fields}
 
 
-def read(*said, points=(), items=(), not_this_outing=None, asks_us=None):
+def read(*said, points=(), items=(), not_this_outing=None, by=None, asks_us=None):
     return {"said": [{"text": words, "of": "self"} for words in said], "replaces": [],
             "points": [{"id": i, "answered": a} for i, a in points],
             "items": [{"id": i, "value": v} for i, v in items], "not_this_outing": not_this_outing,
+            "not_this_outing_by": by,
             "asks_us": asks_us}
 
 
@@ -127,6 +130,27 @@ def test_every_cause_is_tested_by_items_of_its_own_list():
     assert [c["id"] for c in menu.causes_for(None)] == ["C_NO_ATTEMPT", "C_NO_PARCEL"]
 
 
+def test_the_agent_thinks_and_sees_the_whole_checklist(tmp_path, models):
+    play = started(tmp_path, models)
+    models.queue("read_reply", read("No answer", points=[("Q1", False)]))
+    models.queue("pick", pick("E5", thinking="He gave only a label. Whether he went there tests a real attempt."))
+    asyncio.run(play.reply("holder", "No answer."))
+    seen = models.m["pick"].seen[-1]
+    entries = {entry["id"]: entry for entry in seen["checklist"]}
+    # Every item, asked or not, allowed or not, with why not.
+    assert set(entries) == {item["id"] for item in menu.items_for("No Answer")}
+    assert entries["E1"] == {**entries["E1"], "can_ask_now": False, "not_now": "code checks this with its tool"}
+    assert entries["N2"]["not_now"] == "does not apply here: its condition is not met"
+    assert entries["N2"]["applies_when"] == "only when E8 is yes"
+    assert entries["F1"]["not_now"].startswith("first the required items:")
+    assert entries["E5"]["can_ask_now"] and "No real attempt" in entries["E5"]["tests"][0]
+    assert {e["id"]: e for e in seen["other_moves"]}["REPORT"]["can_ask_now"] is False
+    # Required first is no longer forced: E5 alone is accepted, and the thinking is kept with the choice.
+    assert seen.get("not_done") is None
+    assert steps(play)[-1]["thinking"] == "He gave only a label. Whether he went there tests a real attempt."
+    assert menu.Pick.model_json_schema()["required"][0] == "thinking"
+
+
 def test_the_picker_sees_the_causes_what_tests_them_and_the_record_as_a_record(tmp_path, models):
     play = started(tmp_path, models, "no-answer-bad-hour")
     asyncio.run(play.reply("merchant", "Details are right."))
@@ -139,7 +163,7 @@ def test_the_picker_sees_the_causes_what_tests_them_and_the_record_as_a_record(t
     assert [(t["id"], t["status"]) for t in hour["tested_by"]] == [("N5", "open"), ("N6", "open")]
     assert {"id": "E8", "fact": "Whether the driver called or spoke to the customer", "status": "answered",
             "answer": "yes"} in causes["No real attempt was made: the driver did not go or did not call"]["tested_by"]
-    moves = {move["id"]: move for move in seen["menu"]}
+    moves = {move["id"]: move for move in seen["checklist"] + seen["other_moves"]}
     assert moves["N6"]["tests"] == ["The calls came at a time the customer could not answer",
                                     "The customer's phone was off, busy or out of service"]
     assert "tests" not in moves["FREE:merchant"]
@@ -188,7 +212,7 @@ def test_the_list_follows_what_the_reader_recorded(tmp_path, models):
     asyncio.run(play.reply("holder", "I did not call. Nothing to add."))
     listed = models.menus()[-1]
     assert {"E3", "E4"} <= set(listed) and not {"N2", "N4", "E8", "E0", "REPORT", "F1"} & set(listed)
-    found = {item["id"]: item for item in models.m["pick"].seen[-1]["found_so_far"]}
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
     assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "does not apply"
 
 
@@ -207,24 +231,69 @@ def test_a_later_plain_answer_corrects_an_earlier_one(tmp_path, models):
     assert offered["E8"]["answered_so_far"] == "yes" and "E0" not in offered
     listed = models.menus()[-1]
     assert {"E3", "E4"} <= set(listed) and "N2" not in listed
-    found = {item["id"]: item for item in models.m["pick"].seen[-1]["found_so_far"]}
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
     assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "answered"
     # A reply that mentions it without a plain yes or no keeps the answer.
     models.queue("read_reply", read("No point", points=[("Q3", True), ("Q4", False)], items=[("E8", None)]))
     models.queue("pick", pick("E4"))
     asyncio.run(play.reply("holder", "There was no point calling."))
-    assert {i["id"]: i for i in models.m["pick"].seen[-1]["found_so_far"]}["E8"]["answer"] == "no"
+    assert {i["id"]: i for i in models.m["pick"].seen[-1]["checklist"]}["E8"]["answer"] == "no"
     assert "answered_so_far" in menu.PROMPT["read_reply"] and "said_index" not in menu.PROMPT["read_reply"]
+
+
+NO_ANSWER_HOUR = "no-answer-bad-hour"
+
+
+def test_what_someone_can_do_now_is_known_only_by_asking_them(tmp_path, models):
+    play = started(tmp_path, models, NO_ANSWER_HOUR)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    # R110: a report of the past, read as an answer to the same-trip question nobody asked.
+    models.queue("read_reply", read("I called twice, no answer", "I could not deliver", points=[("Q1", True)],
+                                    items=[("E0", None), ("E8", "yes"), ("F1", "no")], not_this_outing=True, by="self"))
+    models.queue("pick", pick("N2"))
+    asyncio.run(play.reply("holder", "I called once each time, no answer, so I could not deliver."))
+    assert not [i for i in models.m["read_reply"].seen[-1]["items"] if i["id"].startswith("F")]
+    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
+    models.queue("pick", pick("F1"))
+    asyncio.run(play.reply("holder", "I called 03 222333."))
+    listed = models.menus()[-1]
+    assert {"F1", "REPORT"} <= set(listed)
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
+    assert found["F1"]["status"] == "open" and "answer" not in found["F1"]  # nobody asked him
+    assert models.m["write_message"].seen[-1]["points"] == ["whether you could still deliver it on this trip"]
+    # Asked, he answers: now his own word counts, and the other same-trip items drop out.
+    models.queue("read_reply", read("My route passes there only in the morning", points=[("Q3", True)],
+                                    items=[("F1", "no")], not_this_outing=True, by="self"))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "No, my route only passes there in the morning."))
+    assert "F1" in {i["id"] for i in models.m["read_reply"].seen[-1]["items"]}
+    listed = models.menus()[-1]
+    assert "REPORT" in listed and not {"F1", "F2", "F3", "F4"} & set(listed)
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
+    assert found["F1"]["answer"] == "no"
+
+
+def test_a_persons_own_word_on_the_trip_needs_the_question(tmp_path, models):
+    play = started(tmp_path, models, REFUSED)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("The customer refused", "I could not deliver", points=[("Q1", True)],
+                                    items=[("E0", None), ("E8", "yes"), ("R1", None)], not_this_outing=True, by="self"))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "The customer refused, so I could not deliver."))
+    assert "F1" in models.menus()[-1]
 
 
 def test_a_bad_pick_is_refused_and_code_falls_back(tmp_path, models):
     play = started(tmp_path, models)
     models.queue("read_reply", read("I did not call", points=[("Q1", True)], items=[("E8", "no")]))
-    models.queue("pick", pick("REPORT"), pick("E5"), pick("E3", "FREE:merchant", free_question="who called"))
+    models.queue("pick", pick("REPORT"), pick("N2"), pick("E3", "FREE:merchant", free_question="who called"))
     asyncio.run(play.reply("holder", "I did not call."))
     refusals = [seen.get("not_done") for seen in models.m["pick"].seen]
-    assert refusals[0] is None and "not on the list" in refusals[1][0]
-    assert "Required items are still open" in refusals[2][0]
+    assert refusals[0] is None
+    assert refusals[1] == ["REPORT cannot be chosen now: first the required items: E3, E4."]
+    assert refusals[2] == ["N2 cannot be chosen now: does not apply here: its condition is not met."]
     last = steps(play)[-1]
     assert last["chosen"] == ["E3"] and last["picked_by"] == "code" and last["why"] == "Fallback after refused picks."
     assert models.m["write_message"].seen[-1]["points"] == ["what kept you from going or calling"]
@@ -280,7 +349,7 @@ def test_the_customer_ruling_out_today_removes_the_way_forward(tmp_path, models)
     asyncio.run(play.reply("holder", "I called and the customer refused."))
     assert "R1" in models.menus()[-1] and "REPORT" not in models.menus()[-1]
     models.queue("read_reply", read("The customer said not today, maybe next week", points=[("Q2", True)],
-                                    items=[("R1", None), ("E8", "yes")], not_this_outing=True))
+                                    items=[("R1", None), ("E8", "yes")], not_this_outing=True, by="customer"))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "She said not today, I am not there, maybe next week."))

@@ -34,6 +34,15 @@ COVERED = ("answered", "checked", "does not apply", "nobody to ask", "asked twic
 ASKABLE = ("open", "asked once, not answered")
 MAX_PICK_TRIES = 3
 ALONE = ("REPORT", "WAIT", "UPDATE")
+# Why an item cannot be asked now, by its status, as the choosing call sees it.
+NOT_NOW = {
+    "answered": "already answered",
+    "asked, waiting": "asked; their reply is still awaited",
+    "does not apply": "does not apply here: its condition is not met",
+    "asked twice, not answered": "asked twice already without an answer",
+    "no reply": "asked, and they did not reply",
+    "nobody to ask": "nobody to ask",
+}
 
 
 # What the two changed model calls return
@@ -52,13 +61,17 @@ class MenuReplyRead(Record):
     points: tuple[split.PointRead, ...] = ()
     asks_us: str | None = Field(default=None, max_length=300)
     items: tuple[ItemRead, ...] = ()
-    # Whether this reply says the delivery cannot happen on this outing, for them or for the customer.
+    # Whether this reply says the delivery cannot happen on this outing, and whose words say so: the person's own,
+    # or the customer's as passed on. Code counts the person's own only in reply to a same-trip question.
     not_this_outing: bool | None = None
+    not_this_outing_by: Literal["self", "customer"] | None = None
 
 
 class Pick(Record):
-    """The deciding call's whole output: which listed moves to take, and why."""
+    """The choosing call: it thinks first, then chooses from the whole checklist (owner, 2026-11-11)."""
 
+    # First and unlimited, so the model reasons before it commits; only the trace shows it.
+    thinking: str
     why: str = Field(max_length=400)
     moves: tuple[str, ...] = Field(min_length=1, max_length=2)
     free_question: str | None = Field(default=None, max_length=split.POINT_LIMIT)
@@ -114,6 +127,18 @@ def items_for(reason: str | None) -> list[dict]:
     return [{**item, "required": True} if item["id"] in extra else dict(item) for item in items]
 
 
+def when_text(when: dict) -> str:
+    """A condition in plain words, such as "only when E8 is yes"."""
+    parts = []
+    if when.get("all"):
+        parts.append(" and ".join(f"{item} is {value}" for item, value in when["all"].items()))
+    if when.get("any"):
+        parts.append("one of " + ", ".join(f"{item} is {value}" for item, value in when["any"].items()))
+    if when.get("none"):
+        parts.append("not when " + " or ".join(f"{item} is {value}" for item, value in when["none"].items()))
+    return "only when " + "; ".join(parts)
+
+
 def causes_for(reason: str | None) -> list[dict]:
     """The possible causes for this recorded reason, and the general ones (owner, 2026-11-11: drafts until T009)."""
     return list(CHECKLISTS["general_causes"]) + list(CHECKLISTS["reasons"].get(reason or "", {}).get("causes", ()))
@@ -134,12 +159,16 @@ class MenuAgent(split.SplitAgent):
         return answers
 
     def _not_this_outing(self, tools) -> bool:
-        """Someone's latest word on it is that the delivery cannot happen on this outing."""
+        """Someone's latest word on it is that the delivery cannot happen on this outing. What someone can do now is
+        known only by asking them (owner, stage two 2026-11-10, restored after R110): a person's own word counts only
+        when their reply answers a same-trip question; the customer's own words, passed on, count at once."""
         latest: dict = {}
         for event in self._events(tools, "reply_read"):
-            value = event.data["read"].get("not_this_outing")
-            if value is not None:
-                latest[event.data["thread_id"]] = value
+            read = event.data["read"]
+            if read.get("not_this_outing") is None:
+                continue
+            if read.get("not_this_outing_by") == "customer" or read.get("answered_way_forward"):
+                latest[event.data["thread_id"]] = read["not_this_outing"]
         return any(latest.values())
 
     def _checklist(self, tools) -> list[dict]:
@@ -213,8 +242,13 @@ class MenuAgent(split.SplitAgent):
             before = [m for m in tools.store.thread_messages(message.thread_id)
                       if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
             # A yes/no item stays offered after it is answered, with the answer so far, so a correction can be read.
+            # A same-trip item is offered only once it was asked of them (R110: "I could not deliver" was read as an
+            # answer to "can you still deliver on this trip", which nobody had asked).
+            asked_items = {p.get("item") for p in self._asked(tools) if p["thread_id"] == thread}
             open_items = [item for item in self._checklist(tools)
-                          if item["who"] == role.value and (item["status"] != "answered" or item.get("answer") == "yes_no")]
+                          if item["who"] == role.value
+                          and (item["status"] != "answered" or item.get("answer") == "yes_no")
+                          and (item["stage"] != "way_forward" or item["id"] in asked_items)]
             content = {
                 "from": role.value,
                 "reply": message.text,
@@ -231,10 +265,14 @@ class MenuAgent(split.SplitAgent):
             result = await self._call(tools, "read_reply", content)
             read = result.model_dump(mode="json")
             known = {p["id"] for p in content["asked_points"]}
+            asked = {p["id"]: p.get("item") for p in content["asked_points"]}
             read["points"] = [p for p in read["points"] if p["id"] in known]
             yes_no = {item["id"] for item in open_items if item.get("answer") == "yes_no"}
             read["items"] = [{"id": item["id"], "value": item["value"] if item["id"] in yes_no else None}
                              for item in read["items"] if item["id"] in {i["id"] for i in open_items}]
+            way = {item["id"] for item in open_items if item["stage"] == "way_forward"}
+            read["answered_way_forward"] = any(
+                point["answered"] and asked.get(point["id"]) in way for point in read["points"])
             self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
                         role=role.value, holder_step=steps.get(thread), read=read)
 
@@ -267,8 +305,35 @@ class MenuAgent(split.SplitAgent):
         return bool(marks) and any(e.recorded_at > max(marks) and e.data["read"]["said"]
                                    for e in self._events(tools, "reply_read"))
 
+    def _gates(self, tools) -> tuple[list[dict], bool, str | None]:
+        """The items, whether every required item is covered, and why the same trip is closed, if it is."""
+        items = self._checklist(tools)
+        ready = not any(item.get("required") and item["status"] not in COVERED for item in items)
+        if not ready:
+            closed = "first the required items: " + ", ".join(
+                item["id"] for item in items if item.get("required") and item["status"] not in COVERED)
+        elif self._item_reads(tools).get("E4") == "no":
+            closed = "the parcel holder says the parcel is not with them"
+        elif self._not_this_outing(tools):
+            closed = "this trip is ruled out by what was said"
+        else:
+            closed = None
+        return items, ready, closed
+
+    def _not_now(self, tools, item, closed) -> str | None:
+        """Why code would refuse this item now, or None if it may be asked."""
+        if item.get("tool"):
+            return "code checks this with its tool"
+        if item["status"] not in ASKABLE:
+            return NOT_NOW.get(item["status"], item["status"])
+        if not self._free_to_ask(tools, item["who"]):
+            return f"the {item['who']} owes a reply, or was just messaged"
+        if item["stage"] == "way_forward" and closed:
+            return closed
+        return None
+
     def _menu(self, tools, stage) -> list[dict]:
-        """The moves allowed now. Every rule on what may be asked, and when, lives here."""
+        """The moves allowed now. Every limit on what may be asked, and when, lives here."""
         moves = [{"id": f"ANSWER:{asking['from']}", "to": asking["from"],
                   "does": f"Answer what the {asking['from']} asked: {asking['question']}"}
                  for asking in self._questions_to_us(tools)
@@ -277,14 +342,9 @@ class MenuAgent(split.SplitAgent):
             if self._news_for_manager(tools):
                 moves.append({"id": "UPDATE", "does": "Pass a new fact on to the Branch Manager"})
             return moves + [{"id": "WAIT", "does": "Nothing to do now"}]
-        items = self._checklist(tools)
-        values = self._item_reads(tools)
-        ready = not any(item.get("required") and item["status"] not in COVERED for item in items)
-        outing_open = ready and values.get("E4") != "no" and not self._not_this_outing(tools)
+        items, ready, closed = self._gates(tools)
         for item in items:
-            if item.get("tool") or item["status"] not in ASKABLE or not self._free_to_ask(tools, item["who"]):
-                continue
-            if item["stage"] == "way_forward" and not outing_open:
+            if self._not_now(tools, item, closed):
                 continue
             tests = [cause["cause"] for cause in causes_for(self._reason(tools)) if item["id"] in cause["tested_by"]]
             moves.append({"id": item["id"], "to": item["who"], "does": f"Ask the {item['who']}: {item['fact']}",
@@ -311,11 +371,13 @@ class MenuAgent(split.SplitAgent):
         first = [i for i in ids if i in auto]
         return first[:1] or None
 
-    def _pick_problems(self, moves, pick) -> list[str]:
+    def _pick_problems(self, tools, stage, moves, pick) -> list[str]:
         by_id = {move["id"]: move for move in moves}
-        unknown = [chosen for chosen in pick.moves if chosen not in by_id]
-        if unknown:
-            return [f"{', '.join(unknown)} is not on the list. Choose only ids from `menu`."]
+        refused = [chosen for chosen in pick.moves if chosen not in by_id]
+        if refused:
+            reasons = {entry["id"]: entry.get("not_now") for entry in self._choices_view(tools, stage, moves)}
+            return [f"{chosen} cannot be chosen now: {reasons.get(chosen) or 'it is not a checklist id or move'}."
+                    for chosen in refused]
         chosen = [by_id[i] for i in pick.moves]
         problems = []
         if len(chosen) == 2:
@@ -325,9 +387,6 @@ class MenuAgent(split.SplitAgent):
                 problems.append("Two moves in one message must go to the same person.")
             if len(set(pick.moves)) == 1 or all(move["id"].startswith("FREE:") for move in chosen):
                 problems.append("Choose two different moves, and at most one free question.")
-        must = [move["id"] for move in moves if move.get("required")]
-        if must and not any(i in must for i in pick.moves):
-            problems.append(f"Required items are still open: include one of {', '.join(must)}.")
         if any(i.startswith("FREE:") for i in pick.moves):
             text = pick.free_question or ""
             if not text.strip():
@@ -365,23 +424,63 @@ class MenuAgent(split.SplitAgent):
                 for i in cause["tested_by"] if i in by_id]}
             for cause in causes_for(self._reason(tools))
         ]
+        view["checklist"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" in entry]
+        view["other_moves"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" not in entry]
+        view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "menu_check")}
+        view["earlier_moves"] = [{"chosen": e.data["chosen"], "why": e.data["why"]}
+                                 for e in self._events(tools, "menu_step")]
+        if not_done:
+            view["not_done"] = not_done
+        return view
+
+    def _choices_view(self, tools, stage, moves) -> list[dict]:
+        """Every checklist item with its status, what it tests, when it applies and whether it can be asked now;
+        then the other moves. The agent chooses from all of it; code refuses what is not allowed, with the reason."""
+        allowed = {move["id"] for move in moves}
+        causes = causes_for(self._reason(tools))
+        items, _, closed = self._gates(tools)
+        view = []
+        if stage == "investigating":
+            for item in items:
+                entry = {"id": item["id"], "fact": item["fact"], "who": item["who"], "stage": item["stage"],
+                         "required": bool(item.get("required")), "status": item["status"]}
+                if item.get("value"):
+                    entry["answer"] = item["value"]
+                tests = [cause["cause"] for cause in causes if item["id"] in cause["tested_by"]]
+                if tests:
+                    entry["tests"] = tests
+                if item.get("when"):
+                    entry["applies_when"] = when_text(item["when"])
+                if item["id"] in allowed:
+                    entry["can_ask_now"] = True
+                else:
+                    entry["can_ask_now"] = False
+                    entry["not_now"] = self._not_now(tools, item, closed) or "not allowed now"
+                view.append(entry)
+            free_used = self._free_used(tools)
+            for who in ("parcel_holder", "merchant"):
+                move = f"FREE:{who}"
+                view.append({"id": move, "does": f"One question of your own to the {who}, once per case",
+                             "can_ask_now": move in allowed,
+                             **({} if move in allowed else {"not_now": "already used" if free_used
+                                                            else f"the {who} owes a reply, or was just messaged"})})
+            report = {"id": "REPORT", "does": "Send the report to the Branch Manager", "can_ask_now": "REPORT" in allowed}
+            if "REPORT" not in allowed:
+                report["not_now"] = closed if closed and closed.startswith("first") else "someone still owes a reply"
+            view.append(report)
+        view += [{"id": move["id"], "does": move["does"], "can_ask_now": True} for move in moves
+                 if move["id"] in ("WAIT", "UPDATE") or move["id"].startswith("ANSWER:")]
+        return view
+
+    def _report_case(self, tools) -> dict:
+        view = self._pick_file(tools, "investigating", [], [])
+        for key in ("checklist", "other_moves", "stage"):
+            view.pop(key, None)
         view["found_so_far"] = [
             {"id": item["id"], "fact": item["fact"], "status": item["status"],
              **({"answer": item["value"]} if item.get("value") else {})}
             for item in self._checklist(tools) if item["status"] != "open"
         ]
-        view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "menu_check")}
-        view["earlier_moves"] = [{"chosen": e.data["chosen"], "why": e.data["why"]}
-                                 for e in self._events(tools, "menu_step")]
-        view["menu"] = moves
-        if not_done:
-            view["not_done"] = not_done
-        return view
-
-    def _report_case(self, tools) -> dict:
-        view = self._pick_file(tools, "investigating", [], [])
-        for key in ("menu", "stage"):
-            view.pop(key, None)
         view["everything_said"] = [
             {"role": claim.role.value, "words": claim.statement.text} for claim in tools._claims()
         ]
@@ -402,7 +501,7 @@ class MenuAgent(split.SplitAgent):
             chosen, why, pick = self._auto(tools, moves), "The list left one move.", None
             if chosen is None:
                 pick = await self._call(tools, "pick", self._pick_file(tools, stage, moves, not_done))
-                not_done = self._pick_problems(moves, pick)
+                not_done = self._pick_problems(tools, stage, moves, pick)
                 if not_done and bad_picks + 1 < MAX_PICK_TRIES:
                     bad_picks += 1
                     self._trace(case, "menu_refused", pick=pick.model_dump(mode="json"), problems=not_done)
@@ -411,7 +510,7 @@ class MenuAgent(split.SplitAgent):
                     list(pick.moves), pick.why)
                 pick = None if not_done else pick
             self._trace(case, "menu_step", stage=stage, menu=[move["id"] for move in moves], chosen=chosen,
-                        why=why, picked_by="model" if pick else "code")
+                        why=why, picked_by="model" if pick else "code", thinking=pick.thinking if pick else None)
             not_done = await self._carry_out_moves(case, tools, moves, chosen, why, pick)
             bad_picks = 0
             if not_done:
