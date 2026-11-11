@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Menu copy: one simple rule for corrected yes/no answers; menu folder ownership — intention, 2026-11-11
+
+Owner (haf330), after reading what Moustafa's session changed in the menu copy: "use the simpler approach you proposed and yes, keep them out". Planned:
+- Replace the E8-only correction mechanism (`611372e`: `said_index`, `recorded_e8`, `_accept_items`, `_e8_source`, the reader prompt paragraph) with one rule for every yes/no item: it stays visible to the reader after it is answered, with the answer recorded so far, and a later plain yes or no from the same person replaces it. A later, separate attempt does not change it.
+- Its checks (`test_e8_corrections.py`) and the reader-only harness built on it (`reader_probe.py`, `test_reader_probe.py`, `reader_cases.json`) are removed with git, recoverable from `0ef2afd`. The two review notes stay, marked superseded, since other documents link to them.
+- Record in the handoff and team workflow that `experiments/coordination-chain/menu/` is haf330's: other sessions do not edit it without the owner's explicit approval.
+Not touched: `experiments/coordination-facts/` (Moustafa's), the split, the application. Checks: offline suite, Ruff; no live call, no bench. Base application `47c47d7`, workspace `d1cd7d6`.
+
 ## Menu copy: the merchant's rejection in the report — intention, 2026-11-11
 
 Owner (haf330), after play R109 (report after two questions, right cause; the merchant's rejection missing from "What each person said", as in R105): approved one fix. Code adds the merchant's rejection, as written, as the merchant's first line in that section. No model call, no prompt change. Not approved: any change to make the merchant be asked before the report (the owner rejected forcing a question, asking at the start, and a prompt sentence); still under discussion. Checks: offline suite, Ruff. No live call needed, no bench. Menu copy only; split and application unchanged. Base application `47c47d7`, workspace `197e614`.
