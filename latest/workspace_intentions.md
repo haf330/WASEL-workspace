@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Undo the hand-over rule after R108 — intention, 2026-11-11
+
+Owner (haf330), stopping R108: "return to the previous version"; asked, the owner chose to undo only the last change (the hand-over rule, `78ef7c0`) and keep everything else from R102 to R107. Planned: restore `split.py`, `test_split.py` and `prompts/decide.md` to `0c07db9`; run the offline checks. No new fix, no play. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `238b20e`.
+
 ## Narrow the stop rule after R107 — intention, 2026-11-11
 
 Owner (haf330) approved: after the cause is stated and nothing can be fixed within the outing, one more question is allowed, only to collect what the manager needs to arrange the next step: a limit or date someone already gave about when or how the customer can receive, as they said it, from whoever would know. It is tagged as a hand-over point; a time or preference is never asked. Then report. Not in this change: the two small report fixes and the plays of other reasons (proposed, not yet approved). No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `24ca7d9`.
