@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Menu copy: one play of no-answer-bad-hour — intention, 2026-11-11
+
+Owner (haf330): "yes start it". After R109 the open question is whether the menu reaches the merchant when only the merchant holds a fact about the customer; in this scenario that fact is the cause (the customer works until 5pm). One live play on Luna, the owner playing the people; no fix during or after it without the owner's yes. The missing-day gap from R109 stays open, undecided. No bench. No application change. Base application `47c47d7`, workspace `01e54fc`.
+
 ## Menu copy: one simple rule for corrected yes/no answers; menu folder ownership — intention, 2026-11-11
 
 Owner (haf330), after reading what Moustafa's session changed in the menu copy: "use the simpler approach you proposed and yes, keep them out". Planned:
