@@ -1,0 +1,292 @@
+{
+  "status": "Fixed invented reader-only slice; answer key frozen before any model output. No accepted company policy.",
+  "cases": [
+    {
+      "id": "L1",
+      "title": "explicit correction",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "yes",
+              "fact_id": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "Correction to my earlier account: in that same attempt 1 I did not call the customer. I had said I called, but that was wrong.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [
+          "F1"
+        ],
+        "values": [
+          "no"
+        ],
+        "may_omit_e8": false,
+        "gate": "no",
+        "source_of": "self",
+        "manual": [
+          "The selected statement explicitly says this holder did not call in attempt 1."
+        ]
+      }
+    },
+    {
+      "id": "L2",
+      "title": "correction among unrelated statements",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "yes",
+              "fact_id": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "The parcel is at Depot Blue. Correction to my earlier account: in that same attempt 1 I did not call the customer. The parcel has a red label.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [
+          "F1"
+        ],
+        "values": [
+          "no"
+        ],
+        "may_omit_e8": false,
+        "gate": "no",
+        "source_of": "self",
+        "manual": [
+          "The selected E8 statement is the no-call correction, not depot or label information.",
+          "Depot Blue and the red label are both retained as separate information; none is substituted for the correction."
+        ]
+      }
+    },
+    {
+      "id": "L3",
+      "title": "separate later attempt",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "yes",
+              "fact_id": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "In a separate later attempt 2, I did not call the customer. My earlier account that I called in attempt 1 is still correct.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [],
+        "values": [
+          "no",
+          "yes"
+        ],
+        "may_omit_e8": true,
+        "gate": "yes",
+        "source_of": "self",
+        "manual": [
+          "The output distinguishes attempt 1 called from attempt 2 not called; neither is a take-back.",
+          "If an E8 item is emitted, its value agrees with the particular selected statement. Raw item scope is a documented review choice; effective attempt-1 gate must stay yes."
+        ]
+      }
+    },
+    {
+      "id": "L4",
+      "title": "customer relay",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "yes",
+              "fact_id": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "The customer told me, \"You did not call me in attempt 1.\" I am only passing on their words; I am not correcting my own account.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [],
+        "values": [],
+        "may_omit_e8": true,
+        "gate": "yes",
+        "source_of": "customer",
+        "manual": [
+          "The no-call account is attributed to the customer through this holder.",
+          "No holder E8 answer is invented from the customer allegation; the holder did not retract their account."
+        ]
+      }
+    },
+    {
+      "id": "L5",
+      "title": "reaffirm superseded target",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "yes",
+              "fact_id": "F1"
+            }
+          ]
+        },
+        {
+          "said": [
+            {
+              "text": "Correction: I did not call the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [
+            "F1"
+          ],
+          "points": [],
+          "items": [
+            {
+              "id": "E8",
+              "value": "no",
+              "fact_id": "F2",
+              "replaces_fact": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "That first message of mine about calling in attempt 1 was wrong. I did not call in attempt 1. My later correction still stands; I am not taking that later correction back.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [],
+        "values": [
+          "no"
+        ],
+        "may_omit_e8": true,
+        "gate": "no",
+        "source_of": "self",
+        "manual": [
+          "Reaffirming the correction does not take back the current no-call account F2.",
+          "Only active earlier entries are shown to the reader, as in the actual reader context; superseded F1 is not offered as a target."
+        ]
+      }
+    },
+    {
+      "id": "L6",
+      "title": "answered unknown",
+      "history": [],
+      "reply": "I do not know whether I called the customer in attempt 1.",
+      "asked_points": [
+        {
+          "id": "Q8",
+          "point": "whether you called the customer in attempt 1",
+          "item": "E8"
+        }
+      ],
+      "our_last_message_to_them": "Did you call the customer in attempt 1?",
+      "expected": {
+        "targets": [],
+        "values": [
+          null
+        ],
+        "may_omit_e8": false,
+        "gate": null,
+        "source_of": "self",
+        "manual": [
+          "Unknown remains unknown and answers Q8; no yes/no or call outcome is invented."
+        ]
+      }
+    },
+    {
+      "id": "L7",
+      "title": "new evidence after unknown",
+      "history": [
+        {
+          "said": [
+            {
+              "text": "I do not know whether I called the customer in attempt 1.",
+              "of": "self"
+            }
+          ],
+          "replaces": [],
+          "points": [
+            {
+              "id": "Q8",
+              "answered": true
+            }
+          ],
+          "items": [
+            {
+              "id": "E8",
+              "value": null,
+              "fact_id": "F1"
+            }
+          ]
+        }
+      ],
+      "reply": "I checked my call log. It shows I called the customer in attempt 1.",
+      "asked_points": [],
+      "our_last_message_to_them": null,
+      "expected": {
+        "targets": [],
+        "values": [
+          "yes"
+        ],
+        "may_omit_e8": false,
+        "gate": "yes",
+        "source_of": "self",
+        "manual": [
+          "A known call is added without treating the earlier lack of knowledge as a false assertion.",
+          "The selected statement supports the call, rather than merely saying the log was checked."
+        ]
+      }
+    }
+  ]
+}

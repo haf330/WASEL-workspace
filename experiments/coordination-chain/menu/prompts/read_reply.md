@@ -8,3 +8,6 @@ You read one reply from a person in a delivery problem case and record what it s
 - `asks_us`: a question they ask us, in a few words, or null.
 
 Return one JSON object.
+
+For E8 (whether this holder called), also give `said_index`: the zero-based index of the exact entry in this reply's `said` supplying that answer. It must be the holder's own account (`of: self`), not relayed customer words. E8 stays in the input after it was answered so an explicit correction can be read. To change a known answer, name its earlier entry in `replaces` and link the corrected entry with `said_index`. A separate attempt or event replaces nothing and does not change that recorded gate. Do not invent an event match. A correction may be one entry among several: link that entry, not the first entry by default. Omit `said_index` for other items.
+`recorded_e8` shows the existing gate value and its `entry_id`, when linked. A known E8 can change only by correcting that entry. A null `entry_id` is a legacy unlinked answer: record new words but do not guess its target. Retraction to unknown and changing the gate to a later attempt remain outside this bounded mechanism.

@@ -1,5 +1,34 @@
 # WASEL — Scalable Repository Structure
 
+## Reader-only validation artifacts — 2026-11-11
+
+`experiments/coordination-chain/menu/` adds `reader_cases.json` (seven invented
+inputs/prewritten key), `reader_probe.py` (explicit-live bounded reader-only harness),
+`test_reader_probe.py` and a [review note](../experiments/coordination-chain/menu/reader_review_2026-11-11.md).
+Raw results/isolated capped ledger stay ignored under scratch. Existing menu/split/
+facts code, prompt/schema and original tests are preserved. Live pass stopped at
+L1 with provider access denied; no semantic result was returned.
+
+## E8 correction artifacts — 2026-11-11
+
+The bounded menu increment adds `test_e8_corrections.py` and
+[e8_correction_review_2026-11-11.md](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md).
+`menu.py` adds an optional reader-statement link and guards for E8; its reader prompt
+and README describe the boundary. It reuses the existing trace and split import;
+no split source, checklist JSON, existing fixture/test or application edit.
+The facts prototype remains unchanged apart from its current-context README pointer.
+
+## Incoming workspace coordination artifacts — 2026-11-11
+
+`experiments/coordination-chain/menu/` now contains `menu.py`, condition-based draft
+`checklists.json`, three prompts, scripted tests and README. It imports the existing
+split; `experiments/coordination-play/play.py` accepts `--agent menu`. The split also
+now has code-kept facts/asked points and per-reason draft checklists. These are
+haf330's active workspace experiments; application main remains `3660ed6`.
+`latest/coordination_sync_assessment_2026-11-11.md` records synchronization, overlap
+with the unchanged facts prototype and the proposed correction/gate increment.
+No experimental implementation is modified by the assessment; dashboard unchanged.
+
 ## Coordination contract and isolated prototype artifacts — 2026-11-10
 
 `experiments/coordination-chain/fact_checklist_contract_2026-11-10.md` remains the

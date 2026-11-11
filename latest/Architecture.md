@@ -1,5 +1,38 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## E8 reader-only access check — live semantics incomplete, 2026-11-11
+
+A bounded [reader-only probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
+now supplies seven fixed invented contexts to the unchanged reader, with structural
+inspection and manual criteria, without coordinator/actions/sending. The one live
+attempt returned `provider_access_denied`; no completion, six cases unattempted.
+This leaves interpretation quality unverified. Provider access must be established
+before a fresh authorized pass. No application, gate/reducer, prompt/schema, D1,
+product/dashboard status/count or broader ownership change. M64/T009 remain open.
+
+## Bounded E8 correction mechanics — 2026-11-11
+
+Owner-authorized workspace-only [menu increment](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
+links E8 to its reader statement and accepts explicit current-entry corrections
+within the same thread/role/holder step. Gate applicability and fact/report evidence
+agree for the tested trace; asked history is retained. No split/application change,
+general event resolution or D1 adoption. Legacy links, withdrawal to unknown and
+later-attempt selection remain unresolved. Live reader behavior is unverified.
+Broader ownership/R109 remain with haf330; M64/T009 and dashboard counts unchanged.
+
+## Workspace coordination redesign sync — 2026-11-11
+
+Workspace `197e614` adds the [menu test copy](../experiments/coordination-chain/menu/README.md)
+beside the redesigned split: code keeps facts/asked points and checklist state,
+then offers allowed moves to a small pick call. This is workspace experimental
+code owned by haf330, not application-main implementation. Main remains `3660ed6`,
+redesign ref `47c47d7`; branch-only tools/settings are still required. R109 has
+only an opening live message in the shared record. No broad quality claim.
+[Sync assessment](coordination_sync_assessment_2026-11-11.md) recommends checking
+explicit corrections across the reader-to-menu gate boundary before extending D1.
+D1-A/B/C remain unapproved; M64/T009 and dashboard counts/statuses are unchanged.
+The dated prototype entry below remains its own experimental scope.
+
 ## Coordination fact contract and isolated offline prototype — 2026-11-10
 
 The accepted redesign direction recorded in the November 10 intentions puts facts,

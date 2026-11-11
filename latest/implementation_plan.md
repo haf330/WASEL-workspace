@@ -1,5 +1,43 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Reader-only increment — harness verified, live access blocked, 2026-11-11
+
+Owner-authorized [seven-case reader probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
+followed published reservation `4444d30` and frozen pre-call cases/harness `df3fe5c`.
+One live request returned `provider_access_denied`; no completion, L2–L7 unattempted.
+The capped scratch ledger reserved USD 0.0089437; actual charge unknown. No semantic
+pass rate or runtime/model-quality claim. Offline mechanics and reviewed failure
+record are reusable; access to the same configured endpoint must be restored before
+an explicitly authorized fresh pass. No prompt/reducer/policy fix to fit a score.
+Dashboard completion counts/status, application README/product scope, broader
+haf330 ownership/R109, D1, M64 and T009 remain unchanged.
+
+## Bounded E8 correction increment — offline mechanics, 2026-11-11
+
+Owner's “go ahead” authorized the [E8 correction boundary](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
+after published reservation `d5cab4a`. Supplied reader outputs now update the linked
+known E8 through an explicit current-entry correction, with N2/E3/E4 applicability,
+fact history, unrelated entries and asked progress checked offline. No broader
+coordination ownership transfer, D1 approval or runtime/model-quality acceptance.
+Legacy migration, known-to-unknown withdrawal and later-attempt selection remain
+open. Next useful increment: separately authorize invented live reader-only checks
+of the new source link, before any action/sending evaluation. Existing product
+README and dashboard reviewed: product scope/status/counts remain unchanged.
+
+## Coordination contribution priority after sync — 2026-11-11
+
+Incoming workspace `197e614` implements split facts/procedure/checklists and a
+separate [menu experiment](../experiments/coordination-chain/menu/README.md), owned
+by haf330. R109 remains its first open owner play; no benchmark is authorized by
+this sync. Application main stays `3660ed6`, redesign ref `47c47d7`.
+The [updated assessment](coordination_sync_assessment_2026-11-11.md) recommends one
+bounded offline increment: explicit same-attempt corrections must reach the E8
+call gate and its N2 dependency without rewriting asked history or unrelated facts.
+Proposed only; agree ownership/reservation and any missing event/source distinction
+before implementation. D1-A/B/C remain unapproved and are no longer assumed to be
+the immediate next contribution. No application or dashboard completion change.
+Earlier dated prototype plans below describe their isolated path, not a new priority.
+
 ## Coordination facts/checklists — isolated offline prototype verified, 2026-11-10
 
 [Review draft](../experiments/coordination-chain/fact_checklist_contract_2026-11-10.md)

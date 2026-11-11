@@ -3,6 +3,183 @@
 ## Menu copy: the merchant's rejection in the report — intention, 2026-11-11
 
 Owner (haf330), after play R109 (report after two questions, right cause; the merchant's rejection missing from "What each person said", as in R105): approved one fix. Code adds the merchant's rejection, as written, as the merchant's first line in that section. No model call, no prompt change. Not approved: any change to make the merchant be asked before the report (the owner rejected forcing a question, asking at the start, and a prompt sentence); still under discussion. Checks: offline suite, Ruff. No live call needed, no bench. Menu copy only; split and application unchanged. Base application `47c47d7`, workspace `197e614`.
+## E8 reader-only increment — harness prepared, live validation blocked, 2026-11-11
+
+Actual outcome: reservation `4444d30` was published before fixture/harness work.
+Pre-call commit `df3fe5c` froze seven invented English E8-only input slices, semantic
+criteria, reader-only harness and tests. One live HTTP attempt on existing configured
+`openai/gpt-6-luna` / Azure returned `provider_access_denied`, no completion; remaining
+six cases unattempted. The fresh USD 0.50 ledger retained reservation USD 0.0089437;
+no provider-reported charge metadata, so actual charge unknown. No retry/provider/
+credential switch. See [review/provenance](../experiments/coordination-chain/menu/reader_review_2026-11-11.md).
+Live semantic validation remains incomplete; no inferred success or model-quality claim.
+
+The harness was reviewed after the stopped attempt: its projection now filters to
+E8 only, matching the actual offered slice, and flags invented other item IDs. A
+regression proves this. Frozen cases/manual key, reader prompt/schema and reducer
+remain unchanged; no live rerun. The review distinguishes the as-run harness hash
+from this post-attempt inspection fix. Offline evidence: 40 menu/harness checks pass
+together (nine new + 31 existing),
+34 unchanged facts checks pass; standard lint/new-file/facts formatting pass.
+No app/split/facts implementation, original fixture/test, saved play, company or
+messaging adapter, picker/writer/action loop, timer or report-send change. M64/T009,
+D1, legacy/unknown decisions and broader haf330 coordination/R109 ownership preserved.
+
+Living docs/product README/dashboard reviewed, affected workspace descriptions and
+menu README updated. Product scope/status and dashboard files/counts unchanged.
+Both origins refreshed again: no incoming work, origin workspace `4444d30`, app main
+`3660ed6`, redesign `47c47d7`. Two unrelated untracked files remain untouched. Exact
+staged review and publication close the reservation; access to the configured
+endpoint and a newly authorized frozen pass remain the smallest next increment.
+No messages sent. Actual final commit/ref verification follows publication.
+
+Original pre-work intention follows:
+
+Owner says “go ahead with next increment” on the proposed live reader-only check.
+Both origins refreshed with no incoming change: workspace main/origin
+`611372e2e0272a1118abfbbc7eb107304ebafb01`, application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Sequential workspace main. Preserve
+haf330's broader coordination ownership/R109, two unrelated untracked files,
+M64/T009 and all product/dashboard counts. No message to another owner.
+
+Publish this intention/reservation before substantive fixture/harness work. Reserve
+only new reader-only cases/harness/tests/review within
+`experiments/coordination-chain/menu/`, its README and required workspace records.
+Use seven fixed invented inputs and a prewritten semantic answer key: explicit
+same-attempt correction, correction among unrelated statements, later attempt,
+customer relay, stale target, unknown, and new evidence after unknown. Validate
+schema, value, selected statement/attribution, replacement target and gate consequence;
+review free-text meaning manually rather than exact-string grading. Reuse unchanged
+reader prompt/schema and existing acceptance projection. No reducer or prompt fix
+to improve this run's score; record failures and smallest justified follow-up.
+
+Bound: one pass, at most 21 provider attempts (existing maximum three schema attempts
+per input), isolated usage ledger capped at USD 0.50, no automatic repeated run.
+Use existing configured Luna reader and credentials through established loader;
+never print credentials. Archived exact redesign source/settings support imports
+without switching/editing app main. Stop/report provider or budget failures honestly.
+Raw generated results/settings/ledger stay ignored in scratch; commit reusable cases,
+harness/tests and a concise reviewed evidence table with hashes/provenance/cost.
+No pick/agent loop, question selection, timers, action/report generation or sending,
+company adapter, saved play, broad benchmark, D1 adoption, legacy migration or
+known-to-unknown policy change. Run offline harness checks and existing focused
+regressions/lint/format; review living docs/product README/dashboard, exact staged
+changes, refresh incoming work before publication and verify published refs.
+
+## E8/N2 explicit correction consistency — completed offline, 2026-11-11
+
+Actual outcome: intention/reservation `d5cab4a` published before implementation.
+Red test proved answered E8 absent from reader input. Added optional `said_index`,
+source-linked E8 trace metadata and guarded explicit corrections of its current
+active entry; N2/E3/E4 applicability, exact fact replacement and asked history agree
+for supplied outputs. New 17-check module preserves original fixtures/tests. See
+[review and unresolved boundaries](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md).
+No new store or split/application/checklist edit, D1 approval or general event inference.
+Legacy source migration, known-to-unknown withdrawal and later-attempt selection
+remain open; conservative legacy protection may retain unrelated legacy entries.
+
+Evidence: 136 menu/split/play checks passed together (119 existing + 17 new);
+final strengthened focused assertions reran 17/17. Independent facts checks 34/34,
+standard Ruff lint and facts/new-test format checks pass. Whole-file menu formatting
+fails both baseline and current compact file; no unrelated reformat. Initial red-run
+setup used inaccessible shared pytest temp cleanup; workspace-local test temp fixed
+that before the intended failing assertion. Exact archived `47c47d7` app source and
+scratch-only settings/ledger used, existing time zones, external network/DNS blocked,
+Windows loopback for asyncio only. No model/live play, bench, saved-run or real ledger
+change. New reader schema/prompt unverified live; mechanics only.
+
+Living docs, product README and dashboard reviewed. Affected workspace context
+updated; app README/product status and both dashboard files/counts unchanged. Both
+origins refreshed again with no incoming changes: workspace origin `d5cab4a`, app main
+`3660ed6`, redesign `47c47d7`. Broader ownership/R109, M64/T009 and the two unrelated
+untracked files preserved. Exact staged review and final publication close this
+reservation; final enclosing commit reference is reported after committing.
+
+Original pre-work intention follows:
+
+Owner says "go ahead" on the proposed bounded offline E8/N2 increment. Both origins
+refreshed: workspace main/origin `06439d3e16f65b7a65c25490f352e05577c75f4a`,
+application main/origin `3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. No incoming commits or new competing
+reservation found. This authorization reserves only the menu's E8 reader/gate
+boundary, focused offline regression tests, reader instructions and matching docs
+on sequential workspace main; haf330 retains broader coordination ownership/R109.
+No messages to others. Preserve both unrelated untracked files and paused work.
+
+Commit/publish this intention before implementation. Prove the explicit same-attempt
+correction mismatch red, then make the smallest correction-aware gate refresh.
+Reuse the reader's existing `replaces` contract (correction/take-back, never a later
+event) and add only a minimal item-to-recorded-statement link if needed to distinguish
+the E8 source. Protect other events, speakers/relays, unrelated facts, stale targets,
+unknowns, reply replay and asked-point history. Do not implement broad last-wins
+semantics, D1, another store or general extraction/event resolution. If a material
+new semantic decision remains necessary, document it rather than silently invent it.
+
+Scope: menu implementation/reader prompt, a separate focused test module/fixtures
+and required documentation/records. Preserve split implementation, application code,
+existing facts-prototype fixtures/tests and checklist policy. Tests use supplied
+reader outputs, archived application ref `47c47d7` and isolated scratch settings/
+ledger; no live model, saved-play mutation, benchmark, timer or send integration.
+Run focused red/green and existing menu/split/play plus facts checks; review living
+docs/product README/dashboard without changing completion counts. Inspect exact
+staged paths/content, refresh incoming work again before push, publish and verify.
+
+## Sync and next meaningful increment assessment — intention, 2026-11-11
+
+Owner requests synchronization, updated shared context and a proposed next useful
+increment, not implementation. Both established origins fetched successfully.
+Workspace safely fast-forwarded from `4e1ede6` to
+`197e614a6885d35fee4c53dbcdf735bbe27aec5d` after checking incoming paths against
+the two unrelated untracked files. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`; redesign ref remains
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Incoming work builds split facts,
+procedure/checklists and a separate menu copy; haf330 owns this active coordination
+work and R109's first play. The facts prototype/D1 files were untouched.
+
+Commit/publish this intention before substantive assessment. Reserve documentation
+only in `latest/` plus any necessary existing prototype-document pointer. Inspect
+the incoming code/tests/decisions, compare overlap with our prototype, verify useful
+offline mechanics where the current application ref supports them, and propose one
+bounded next increment with evidence, ownership, prerequisites and completion checks.
+Review living docs/product README and update affected workspace descriptions.
+Do not adopt D1-A/B/C or implement new behavior, edit owned menu/split/application
+code, run R109/paid calls/benchmarks, change dashboards/counts, or touch unrelated
+local files. M64/T009 and experimental-policy distinctions remain. Review exact
+staged changes, recheck both origins before publication and verify final refs.
+
+### Sync/assessment evidence — 2026-11-11
+
+Intention `513325c` was committed and published before substantive assessment.
+Incoming workspace `197e614` preserves our prototype/D1 files and builds split
+facts/procedure/checklists plus the separate menu experiment. Reviewed its code,
+reader/pick prompts, checklist conditions, tests, run records and owner decisions.
+No approval of D1-A/B/C found. R109 remains an owner play; no bench authorized.
+The new assessment recommends one explicit same-attempt correction/gate increment,
+not another independent fact store or automatic D1 implementation. In a read-only
+scripted trace the reader records no call and replaces F1, but E8=no is filtered
+out because E8 was already answered; gate stays yes and N2 remains offered.
+
+Verification: incoming menu/split/play suites had 118 passes and one setup failure
+(missing temporary ledger); the exact remaining check passed after scratch-only
+initialization, accounting for all 119. Used archived application source/examples
+at `47c47d7`, existing local time-zone data and Windows loopback permission, with
+external connections/DNS blocked. Initial setup attempts failed on absent branch
+settings/time zones and a socket guard blocking the local event loop; no failures
+were hidden or fixed in product code. The correction observation was repeated.
+All 34 facts-prototype tests and its standard lint/format pass. No model call,
+benchmark, live-play action, code/test fix, shared ledger/configuration change or
+message to other owners. Scratch artifacts remain ignored.
+
+Reviewed all living docs/product README/dashboard; updated workspace descriptions
+and a prototype pointer. Product README and dashboard scope/status/counts unchanged.
+Application main remains `3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d7`; haf330 ownership, M64/T009 and both unrelated untracked files preserved.
+Future implementation needs a bounded owner-agreed reservation; none is claimed.
+Exact staged/privacy/scope/link checks and refreshed incoming-work review precede
+publication. Final refresh found no additional incoming work in either repository;
+application refs remain unchanged. Actual final commit/ref verification is reported
+after commit.
 
 ## Menu test copy of the coordination agent — intention, 2026-11-11
 

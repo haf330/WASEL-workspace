@@ -44,6 +44,8 @@ class ItemRead(Record):
 
     id: str = Field(max_length=8)
     value: Literal["yes", "no"] | None = None
+    # Zero-based source in this reply's `said`; older traces have no link.
+    said_index: int | None = Field(default=None, ge=0)
 
 
 class MenuReplyRead(Record):
@@ -116,6 +118,80 @@ def items_for(reason: str | None) -> list[dict]:
 
 class MenuAgent(split.SplitAgent):
     prompt_version = "coordination-menu-test"
+
+    def _e8_source(self, tools):
+        source = None
+        for event in self._events(tools, "reply_read"):
+            for item in event.data["read"].get("items") or ():
+                if item["id"] == "E8" and (item.get("value") is not None or source is None):
+                    source = (event.data, item)
+        return source
+
+    def _facts(self, tools) -> list[dict]:
+        facts = super()._facts(tools)
+        by_id = {fact["id"]: fact for fact in facts}
+        for event in self._events(tools, "reply_read"):
+            for item in event.data["read"].get("items") or ():
+                target = item.get("replaces_fact") if item["id"] == "E8" else None
+                if target in by_id:
+                    # The split links all corrections to said[0]. E8 has an exact source.
+                    by_id[target]["replaced_by"] = item["fact_id"]
+        return facts
+
+    def _accept_items(self, tools, read, offered, thread, role, holder_step):
+        """Bind E8 to a literal reader entry; refresh only its explicit current correction."""
+        facts = self._facts(tools)
+        by_id = {fact["id"]: fact for fact in facts}
+        source = self._e8_source(tools)
+        protected = {item["fact_id"] for event in self._events(tools, "reply_read")
+                     for item in event.data["read"].get("items") or ()
+                     if item["id"] == "E8" and item.get("fact_id")}
+        offset = 0
+        for event in self._events(tools, "reply_read"):
+            previous = event.data["read"]
+            if any(item["id"] == "E8" and not item.get("fact_id") for item in previous.get("items") or ()):
+                # Legacy records cannot identify which entry supplied E8. Do not guess.
+                protected.update(f"F{offset + i + 1}" for i in range(len(previous["said"])))
+            offset += len(previous["said"])
+        accepted, corrected = [], set()
+        yes_no = {item["id"] for item in offered if item.get("answer") == "yes_no"}
+        ids = {item["id"] for item in offered}
+        e8_count = sum(item["id"] == "E8" for item in read["items"])
+        for item in read["items"]:
+            if item["id"] not in ids:
+                continue
+            entry = {"id": item["id"], "value": item["value"] if item["id"] in yes_no else None}
+            if item["id"] != "E8":
+                accepted.append(entry)
+                continue
+            if e8_count != 1:
+                continue
+            index = item.get("said_index")
+            linked = index is not None and index < len(read["said"]) and read["said"][index]["of"] == "self"
+            if index is not None and not linked:
+                continue
+            if source and (source[0]["thread_id"] != thread or source[0]["role"] != role
+                           or source[0].get("holder_step") != holder_step):
+                continue
+            if source and source[1].get("value") is not None:
+                data, old = source
+                target = old.get("fact_id")
+                fact = by_id.get(target)
+                if not (linked and entry["value"] is not None and fact and not fact["replaced_by"]
+                        and target in read["replaces"] and data["thread_id"] == thread
+                        and data["role"] == role and data.get("holder_step") == holder_step
+                        and fact["of"] == "self"):
+                    continue
+                entry["replaces_fact"] = target
+                corrected.add(target)
+            if linked:
+                entry["fact_id"] = f"F{len(facts) + index + 1}"
+            accepted.append(entry)
+        read["items"] = accepted
+        # Keep invalid/stale E8 take-backs from changing facts while leaving the gate intact.
+        # The unfiltered model result remains in the existing call trace.
+        read["replaces"] = [target for target in read["replaces"]
+                            if target not in protected or target in corrected]
 
     # What code holds: each item's state, from the reader's records and from what was asked
 
@@ -196,7 +272,8 @@ class MenuAgent(split.SplitAgent):
             before = [m for m in tools.store.thread_messages(message.thread_id)
                       if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
             open_items = [item for item in self._checklist(tools)
-                          if item["who"] == role.value and item["status"] != "answered"]
+                          if item["who"] == role.value and (item["status"] != "answered" or item["id"] == "E8")]
+            e8 = self._e8_source(tools)
             content = {
                 "from": role.value,
                 "reply": message.text,
@@ -206,16 +283,16 @@ class MenuAgent(split.SplitAgent):
                                  if p["thread_id"] == thread and p["state"] != "answered"],
                 "items": [{"id": item["id"], "fact": item["fact"], "answer": item.get("answer", "text")}
                           for item in open_items],
-                "their_earlier_entries": [{"id": f["id"], "said": f["text"]} for f in self._facts(tools)
+                "their_earlier_entries": [{"id": f["id"], "said": f["text"], "of": f["of"]} for f in self._facts(tools)
                                           if f["thread_id"] == thread and not f["replaced_by"]],
+                "recorded_e8": {"value": e8[1].get("value"), "entry_id": e8[1].get("fact_id")}
+                               if e8 and e8[0]["thread_id"] == thread else None,
             }
             result = await self._call(tools, "read_reply", content)
             read = result.model_dump(mode="json")
             known = {p["id"] for p in content["asked_points"]}
             read["points"] = [p for p in read["points"] if p["id"] in known]
-            yes_no = {item["id"] for item in open_items if item.get("answer") == "yes_no"}
-            read["items"] = [{"id": item["id"], "value": item["value"] if item["id"] in yes_no else None}
-                             for item in read["items"] if item["id"] in {i["id"] for i in open_items}]
+            self._accept_items(tools, read, open_items, thread, role.value, steps.get(thread))
             self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
                         role=role.value, holder_step=steps.get(thread), read=read)
 
