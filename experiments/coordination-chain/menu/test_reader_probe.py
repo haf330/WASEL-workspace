@@ -65,6 +65,16 @@ def test_wrong_target_and_dangling_index_do_not_receive_a_semantic_pass():
     )
 
 
+def test_an_item_absent_from_the_input_is_flagged_and_filtered_from_projection():
+    read = output().model_dump(mode="json")
+    read["items"].append({"id": "E4", "value": "no"})
+    result = probe.inspect_result(
+        probe.load_cases()[0], menu.MenuReplyRead.model_validate(read)
+    )
+    assert not result["checks"]["only_offered_items"]
+    assert [item["id"] for item in result["accepted"]["items"]] == ["E8"]
+
+
 class FakeReader:
     def __init__(self, failure=None, raw=None, reserve=None):
         self.failure, self.raw, self.reserve = failure, raw, reserve

@@ -91,6 +91,7 @@ def inspect_result(case, result):
             else None
         )
     checks = {
+        "only_offered_items": all(item["id"] == "E8" for item in read["items"]),
         "replacement_targets": sorted(read["replaces"]) == sorted(expected["targets"]),
         "e8_value": (not items and expected["may_omit_e8"])
         or (len(items) == 1 and items[0]["value"] in expected["values"]),
@@ -105,7 +106,7 @@ def inspect_result(case, result):
     snapshot._accept_items(
         None,
         accepted,
-        menu.items_for("No Answer"),
+        [item for item in menu.items_for("No Answer") if item["id"] == "E8"],
         "invented-holder",
         "parcel_holder",
         None,

@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## Reader-only validation artifacts — 2026-11-11
+
+`experiments/coordination-chain/menu/` adds `reader_cases.json` (seven invented
+inputs/prewritten key), `reader_probe.py` (explicit-live bounded reader-only harness),
+`test_reader_probe.py` and a [review note](../experiments/coordination-chain/menu/reader_review_2026-11-11.md).
+Raw results/isolated capped ledger stay ignored under scratch. Existing menu/split/
+facts code, prompt/schema and original tests are preserved. Live pass stopped at
+L1 with provider access denied; no semantic result was returned.
+
 ## E8 correction artifacts — 2026-11-11
 
 The bounded menu increment adds `test_e8_corrections.py` and

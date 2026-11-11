@@ -1,38 +1,38 @@
 # Team handoff
 
-## E8 live reader-only validation — intention and bounded reservation, 2026-11-11
+## E8 reader-only increment — harness verified, live evaluation blocked; reservation closes on publication, 2026-11-11
 
-Owner says “go ahead with next increment” on the proposed live reader-only check.
-Both origins refreshed with no incoming change: workspace main/origin
-`611372e2e0272a1118abfbbc7eb107304ebafb01`, application main/origin
-`3660ed6a0224097705c3e80379610f975476b498`, redesign
-`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Sequential workspace main. Preserve
-haf330's broader coordination ownership/R109, two unrelated untracked files,
-M64/T009 and all product/dashboard counts. No message to another owner.
+Moustafa's Codex session followed owner authorization and published reservation
+`4444d30`. Seven invented English E8-only cases, semantic key and harness committed
+at `df3fe5c` before the call. [Review and provenance](../experiments/coordination-chain/menu/reader_review_2026-11-11.md).
+One live HTTP/model attempt through configured Luna/Azure returned
+`provider_access_denied`; zero completions, L2–L7 unattempted. No semantic pass rate.
+Fresh USD 0.50 scratch ledger reserved USD 0.0089437; actual charge unknown.
+Credential presence is verified, validity/root cause is not. No automatic second pass,
+provider switch or credential change. Next: establish access to that same endpoint,
+then explicitly authorize a fresh pass of the frozen key before changing behavior.
 
-Publish this intention/reservation before substantive fixture/harness work. Reserve
-only new reader-only cases/harness/tests/review within
-`experiments/coordination-chain/menu/`, its README and required workspace records.
-Use seven fixed invented inputs and a prewritten semantic answer key: explicit
-same-attempt correction, correction among unrelated statements, later attempt,
-customer relay, stale target, unknown, and new evidence after unknown. Validate
-schema, value, selected statement/attribution, replacement target and gate consequence;
-review free-text meaning manually rather than exact-string grading. Reuse unchanged
-reader prompt/schema and existing acceptance projection. No reducer or prompt fix
-to improve this run's score; record failures and smallest justified follow-up.
+Reusable `reader_cases.json`, `reader_probe.py`, nine focused harness checks and
+review note added. The unchanged reader/prompt/schema are called without any picker,
+coordinator, company adapter, persistent messaging store or action/report loop.
+Structural inspection leaves semantic review pending. After the access failure,
+review tightened only the harness's offered-item filter and added its regression;
+as-run hash/version remains recorded and no live call was repeated. Offline evidence: 40 menu/harness checks pass
+together (nine new + 31 existing),
+34 unchanged facts checks pass; standard lint/new-file/facts formatting pass.
+All generated raw data/settings/ledger
+stay ignored in scratch. No shared ledger, saved play, split/facts implementation,
+original tests, product code or prompt/reducer/policy change.
 
-Bound: one pass, at most 21 provider attempts (existing maximum three schema attempts
-per input), isolated usage ledger capped at USD 0.50, no automatic repeated run.
-Use existing configured Luna reader and credentials through established loader;
-never print credentials. Archived exact redesign source/settings support imports
-without switching/editing app main. Stop/report provider or budget failures honestly.
-Raw generated results/settings/ledger stay ignored in scratch; commit reusable cases,
-harness/tests and a concise reviewed evidence table with hashes/provenance/cost.
-No pick/agent loop, question selection, timers, action/report generation or sending,
-company adapter, saved play, broad benchmark, D1 adoption, legacy migration or
-known-to-unknown policy change. Run offline harness checks and existing focused
-regressions/lint/format; review living docs/product README/dashboard, exact staged
-changes, refresh incoming work before publication and verify published refs.
+Refreshed again: no incoming changes; workspace origin `4444d30`, application main/
+origin `3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. haf330 retains broader coordination
+ownership/R109; M64/T009 and D1-A/B/C remain open. D2/D3, legacy migration,
+known-to-unknown withdrawal, question selection and late-report policy untouched.
+Living docs/product README/dashboard reviewed; affected workspace context updated;
+product/dashboard status/counts unchanged. Both unrelated untracked files preserved.
+No messages sent. Exact staged review precedes final publication and verified refs.
+Live semantic evaluation remains incomplete despite the completed harness/failure record.
 
 ## E8/N2 correction consistency — complete offline, reservation closes on publication, 2026-11-11
 

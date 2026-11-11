@@ -1,6 +1,36 @@
 # Workspace intentions
 
-## E8 live reader-only validation — intention and bounded reservation, 2026-11-11
+## E8 reader-only increment — harness prepared, live validation blocked, 2026-11-11
+
+Actual outcome: reservation `4444d30` was published before fixture/harness work.
+Pre-call commit `df3fe5c` froze seven invented English E8-only input slices, semantic
+criteria, reader-only harness and tests. One live HTTP attempt on existing configured
+`openai/gpt-6-luna` / Azure returned `provider_access_denied`, no completion; remaining
+six cases unattempted. The fresh USD 0.50 ledger retained reservation USD 0.0089437;
+no provider-reported charge metadata, so actual charge unknown. No retry/provider/
+credential switch. See [review/provenance](../experiments/coordination-chain/menu/reader_review_2026-11-11.md).
+Live semantic validation remains incomplete; no inferred success or model-quality claim.
+
+The harness was reviewed after the stopped attempt: its projection now filters to
+E8 only, matching the actual offered slice, and flags invented other item IDs. A
+regression proves this. Frozen cases/manual key, reader prompt/schema and reducer
+remain unchanged; no live rerun. The review distinguishes the as-run harness hash
+from this post-attempt inspection fix. Offline evidence: 40 menu/harness checks pass
+together (nine new + 31 existing),
+34 unchanged facts checks pass; standard lint/new-file/facts formatting pass.
+No app/split/facts implementation, original fixture/test, saved play, company or
+messaging adapter, picker/writer/action loop, timer or report-send change. M64/T009,
+D1, legacy/unknown decisions and broader haf330 coordination/R109 ownership preserved.
+
+Living docs/product README/dashboard reviewed, affected workspace descriptions and
+menu README updated. Product scope/status and dashboard files/counts unchanged.
+Both origins refreshed again: no incoming work, origin workspace `4444d30`, app main
+`3660ed6`, redesign `47c47d7`. Two unrelated untracked files remain untouched. Exact
+staged review and publication close the reservation; access to the configured
+endpoint and a newly authorized frozen pass remain the smallest next increment.
+No messages sent. Actual final commit/ref verification follows publication.
+
+Original pre-work intention follows:
 
 Owner says “go ahead with next increment” on the proposed live reader-only check.
 Both origins refreshed with no incoming change: workspace main/origin

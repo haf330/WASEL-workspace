@@ -85,3 +85,39 @@ uv run --project WASEL pytest experiments/coordination-chain/menu -q
 Use redesign application source/settings (`47c47d7`), as required by the imported
 split; application main `3660ed6` lacks that branch's tools/settings. This increment
 adopts no D1 or company policy and changes no product completion count.
+
+## Reader-only validation — attempted, access denied, 2026-11-11
+
+Seven fixed invented English cases and their prewritten answer key are in
+[reader_cases.json](reader_cases.json). [reader_probe.py](reader_probe.py) calls only
+`read_reply`, then inspects the existing projection without a coordinator or store.
+Structural checks leave manual semantic review pending. An explicit `--live` flag
+is required; outputs/ledger use a fresh directory under ignored workspace scratch.
+A pass permits at most 21 attempts and USD 0.50 conservative reservations; it stops
+on provider/schema/budget failure and makes no automatic second pass.
+
+[Evidence and remaining work](reader_review_2026-11-11.md): L1 returned
+`provider_access_denied`, with no completion; L2–L7 are unattempted. One request
+reserved USD 0.0089437; actual charge is unknown. Live semantic validation remains
+incomplete. No prompt, reducer, provider or credential change was made.
+
+Offline checks (no credentials or model calls):
+
+```bash
+uv run --project WASEL pytest experiments/coordination-chain/menu -q
+```
+
+For an explicitly authorized fresh live pass, use the existing provider settings
+and credentials, with application imports/settings from the exact redesign ref
+(`47c47d7`), then run:
+
+```bash
+python experiments/coordination-chain/menu/reader_probe.py --live --settings /path/to/redesign/examples/coordination-decision.toml --credentials WASEL/.env --output scratch/reader-pass-new
+```
+
+Set `PYTHONPATH` to that redesign export's `src` or use its checkout/environment;
+application main `3660ed6` lacks the required imports/settings. The configured
+shared usage/diagnostics paths are not opened by this probe: it uses its own capped
+ledger. Existing configured model/pricing/terms are recorded, with no fallback.
+Access to the same endpoint must be restored before retrying; this command is not
+an automatic startup, play or broad benchmark.

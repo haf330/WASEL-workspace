@@ -7,7 +7,10 @@ implementation. The [E8 review](../experiments/coordination-chain/menu/e8_correc
 records the implemented source-link/correction boundary, literal traces, checks and
 remaining choices. The assessment below is the pre-fix checkpoint, including the
 original observation; it is retained as evidence. haf330's broader coordination
-ownership/R109 remain. No D1 approval, live model/play or product status change.
+ownership/R109 remain. The subsequent authorized
+[reader-only attempt](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
+stopped on provider access denial without a completion; live semantic evaluation
+remains incomplete. No D1 approval, live play or product status change.
 
 ## Refreshed state
 

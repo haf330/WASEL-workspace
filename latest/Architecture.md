@@ -1,5 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## E8 reader-only access check — live semantics incomplete, 2026-11-11
+
+A bounded [reader-only probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
+now supplies seven fixed invented contexts to the unchanged reader, with structural
+inspection and manual criteria, without coordinator/actions/sending. The one live
+attempt returned `provider_access_denied`; no completion, six cases unattempted.
+This leaves interpretation quality unverified. Provider access must be established
+before a fresh authorized pass. No application, gate/reducer, prompt/schema, D1,
+product/dashboard status/count or broader ownership change. M64/T009 remain open.
+
 ## Bounded E8 correction mechanics — 2026-11-11
 
 Owner-authorized workspace-only [menu increment](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)

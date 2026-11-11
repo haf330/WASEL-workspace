@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Reader-only increment — harness verified, live access blocked, 2026-11-11
+
+Owner-authorized [seven-case reader probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
+followed published reservation `4444d30` and frozen pre-call cases/harness `df3fe5c`.
+One live request returned `provider_access_denied`; no completion, L2–L7 unattempted.
+The capped scratch ledger reserved USD 0.0089437; actual charge unknown. No semantic
+pass rate or runtime/model-quality claim. Offline mechanics and reviewed failure
+record are reusable; access to the same configured endpoint must be restored before
+an explicitly authorized fresh pass. No prompt/reducer/policy fix to fit a score.
+Dashboard completion counts/status, application README/product scope, broader
+haf330 ownership/R109, D1, M64 and T009 remain unchanged.
+
 ## Bounded E8 correction increment — offline mechanics, 2026-11-11
 
 Owner's “go ahead” authorized the [E8 correction boundary](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
