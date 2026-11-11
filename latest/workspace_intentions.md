@@ -8,6 +8,8 @@ Owner (haf330), stopping R111: "make N6 required". In R111 the required No Answe
 
 Done: N6 is required in `menu/checklists.json`; the offline check now expects the merchant's side before the same-trip question and the report. 122 checks pass, Ruff clean. Not yet played live.
 
+Owner: "Yes, replay". One live replay of no-answer-bad-hour, the owner playing the people; no fix without the owner's yes; watch the reader for over-answering.
+
 ## Menu copy: what someone can do now is known only by asking them — intention, 2026-11-11
 
 Owner (haf330), after R110 ("yes apply that, then replay no-answer-bad-hour"): restore the stage-two principle (2026-11-10) that whoever would have to act is asked whether they can. In R110 the reader recorded "can you still deliver on this trip" as no from "I could not deliver" (about the past), so the question was never asked, the driver's morning-only route never came out, and the report said he cannot deliver on this outing. Planned, in code: a same-trip item counts only when it answers that item asked of the person; the reader is shown same-trip items only once asked; the reader says whose words rule out the trip (the person's own, or the customer's passed on), and the person's own counts only in reply to a same-trip question, the customer's at once. Same-trip items stay optional (no forced question). Not in this change: the reader's over-answering of other items (R109's refusal items); the owner asked to watch the replay for it and find a way to solve it. Checks: offline suite, Ruff, one live replay of no-answer-bad-hour. No bench. Base application `47c47d7`, workspace `2f6e678`.
