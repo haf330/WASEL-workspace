@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Menu copy: the agent thinks and chooses from the whole checklist; code validates — intention, 2026-11-11
+
+Owner (haf330): "the agent thinks, chooses from the checklist what fits, code validates, and then writing"; "let's do it". Planned in the menu copy (from `ed10f41`):
+- The choosing call gets a `thinking` space with no length limit (first field) and sees the whole checklist: every item with its status, the causes it tests, when it applies, and whether it can be asked now (and if not, why). It chooses one or two items for one person, one question of its own, or the report.
+- Code validates against what code itself holds (item ids, statuses, conditions, who owes a reply, roles), never against labels the model writes about itself. It refuses with the reason; the agent chooses again; after three refusals code takes the first askable required item, else the report, else waits.
+- Limits kept: no repeat of an answered item or one asked twice; an item whose condition is false is refused; ways forward and the report wait for required items; no report while a reply is owed; one free question per case. Dropped: the rule that a required item must be included while one is open (a choice, not a limit).
+- Brought back: `d4d4caf`, a reading may open a question but closing one needs the person's own answer to it or the customer's words (same-trip items).
+- Kept as before: code runs the tools and the opening account question, and takes the move when only one is possible. Required items unchanged (reason-by-reason review later).
+Checks: offline suite, Ruff. No play in this change. No bench. Base application `47c47d7`, workspace `ed10f41`.
+
 ## Menu copy: possible causes, what each item tests, the record marked as unconfirmed — intention, 2026-11-11
 
 Owner (haf330), after R113: "these three points are really important, let's add them now!". On the menu copy as at `2f6e678` (no other change):
