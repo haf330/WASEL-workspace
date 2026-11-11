@@ -1,6 +1,35 @@
 # Workspace intentions
 
-## E8/N2 explicit correction consistency — intention, 2026-11-11
+## E8/N2 explicit correction consistency — completed offline, 2026-11-11
+
+Actual outcome: intention/reservation `d5cab4a` published before implementation.
+Red test proved answered E8 absent from reader input. Added optional `said_index`,
+source-linked E8 trace metadata and guarded explicit corrections of its current
+active entry; N2/E3/E4 applicability, exact fact replacement and asked history agree
+for supplied outputs. New 17-check module preserves original fixtures/tests. See
+[review and unresolved boundaries](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md).
+No new store or split/application/checklist edit, D1 approval or general event inference.
+Legacy source migration, known-to-unknown withdrawal and later-attempt selection
+remain open; conservative legacy protection may retain unrelated legacy entries.
+
+Evidence: 136 menu/split/play checks passed together (119 existing + 17 new);
+final strengthened focused assertions reran 17/17. Independent facts checks 34/34,
+standard Ruff lint and facts/new-test format checks pass. Whole-file menu formatting
+fails both baseline and current compact file; no unrelated reformat. Initial red-run
+setup used inaccessible shared pytest temp cleanup; workspace-local test temp fixed
+that before the intended failing assertion. Exact archived `47c47d7` app source and
+scratch-only settings/ledger used, existing time zones, external network/DNS blocked,
+Windows loopback for asyncio only. No model/live play, bench, saved-run or real ledger
+change. New reader schema/prompt unverified live; mechanics only.
+
+Living docs, product README and dashboard reviewed. Affected workspace context
+updated; app README/product status and both dashboard files/counts unchanged. Both
+origins refreshed again with no incoming changes: workspace origin `d5cab4a`, app main
+`3660ed6`, redesign `47c47d7`. Broader ownership/R109, M64/T009 and the two unrelated
+untracked files preserved. Exact staged review and final publication close this
+reservation; final enclosing commit reference is reported after committing.
+
+Original pre-work intention follows:
 
 Owner says "go ahead" on the proposed bounded offline E8/N2 increment. Both origins
 refreshed: workspace main/origin `06439d3e16f65b7a65c25490f352e05577c75f4a`,

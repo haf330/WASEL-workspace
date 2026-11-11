@@ -1,5 +1,14 @@
 # WASEL — Scalable Repository Structure
 
+## E8 correction artifacts — 2026-11-11
+
+The bounded menu increment adds `test_e8_corrections.py` and
+[e8_correction_review_2026-11-11.md](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md).
+`menu.py` adds an optional reader-statement link and guards for E8; its reader prompt
+and README describe the boundary. It reuses the existing trace and split import;
+no split source, checklist JSON, existing fixture/test or application edit.
+The facts prototype remains unchanged apart from its current-context README pointer.
+
 ## Incoming workspace coordination artifacts — 2026-11-11
 
 `experiments/coordination-chain/menu/` now contains `menu.py`, condition-based draft

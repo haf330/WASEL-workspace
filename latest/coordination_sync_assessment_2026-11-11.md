@@ -1,5 +1,14 @@
 # Coordination sync and next contribution — 2026-11-11
 
+## Follow-through — bounded offline increment, 2026-11-11
+
+The owner subsequently said “go ahead”; reservation `d5cab4a` was published before
+implementation. The [E8 review](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
+records the implemented source-link/correction boundary, literal traces, checks and
+remaining choices. The assessment below is the pre-fix checkpoint, including the
+original observation; it is retained as evidence. haf330's broader coordination
+ownership/R109 remain. No D1 approval, live model/play or product status change.
+
 ## Refreshed state
 
 Workspace fast-forwarded safely from `4e1ede6` to

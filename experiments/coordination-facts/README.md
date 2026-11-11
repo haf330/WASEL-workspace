@@ -11,8 +11,10 @@ November 11 sync: the owner has since built code-kept facts/checklists and a men
 copy in the existing coordination experiment. This isolated prototype remains
 unchanged and D1-A/B/C remain unapproved. The
 [current contribution assessment](../../latest/coordination_sync_assessment_2026-11-11.md)
-prioritizes the existing reader-to-menu correction boundary; coordinate with haf330
-before extending or integrating either design. The D1 next-step discussion below
+records the now owner-authorized, bounded offline
+[E8 correction increment](../coordination-chain/menu/e8_correction_review_2026-11-11.md).
+The separate facts prototype and D1 remain unchanged; coordinate with haf330 before
+extending or integrating either design. The D1 next-step discussion below
 is conditional on choosing that isolated path.
 
 From the workspace root, with Python 3.12+ (standard library only):

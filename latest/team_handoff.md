@@ -1,21 +1,39 @@
 # Team handoff
 
-## E8/N2 correction consistency — active bounded reservation, 2026-11-11
+## E8/N2 correction consistency — complete offline, reservation closes on publication, 2026-11-11
 
-Moustafa's Codex session, owner-authorized by "go ahead": only the menu's E8 reader/
-gate correction boundary, separate focused tests, reader instructions and required
-docs on workspace main. Refreshed workspace `06439d3`, application main `3660ed6`,
-redesign `47c47d7`; no incoming or competing visible reservation. haf330 retains
-broader coordination ownership and R109. Publish this intention/reservation before
-substantive implementation; preserve unrelated files and M64/T009.
+Moustafa's Codex session, owner-authorized by “go ahead”, followed published
+intention/reservation `d5cab4a`. Bounded [menu increment and review](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md):
+answered E8 stays in reader input; optional statement index links the gate to an
+existing fact ID; only an explicit current-entry correction in the same thread/
+role/holder step refreshes a known answer. Tested E8=no removes N2 and offers E3/E4,
+retaining unrelated statements, exact replacement history and asked progress.
+Raw reader output remains in call traces; no new store. Other gate rules unchanged.
 
-Target: explicit same-attempt correction updates E8 and N2/E3/E4 applicability while
-retaining source/fact and asked history. Reuse declared `replaces` semantics with a
-minimal statement link where needed, not broad last-wins/event inference. Red/green
-tests must cover other events, speakers/relays, stale targets, unknowns and replay.
-No split/application implementation change, D1 adoption, new store, live model,
-saved-play change, benchmark, new timer or dashboard/count change. This bounded
-reservation ends with verified publication; no message to another owner is sent.
+Evidence: failing reader-offer regression before fix; 136 menu/split/play tests pass
+in one invocation (119 existing + 17 new); final strengthened focused assertions
+17/17; separate facts 34/34. Standard lint and facts/new-test formatting pass.
+Whole menu file's compact style fails formatter both before/after; preserved.
+Tests used exact archived redesign source/settings `47c47d7`, scratch-only ledger,
+existing time zones and Windows loopback with external connections/DNS blocked.
+No model/live play/bench, saved-run change, split/application code, checklist edit,
+D1 adoption, timer or send integration. New reader schema/prompt remains unverified live.
+
+Limits: legacy E8 links cannot be inferred; conservative protection can retain other
+entries in an unlinked source reply. Known-to-unknown withdrawal and later-attempt
+selection remain unresolved. Supplied `replaces` is an interpretation, not proof of
+event identity. General split correction semantics are unchanged outside E8 guards.
+Next useful increment: separately authorized invented live reader-only checks of
+this link/contract, before action/sending evaluation; then resolve needed legacy/
+unknown handling. D1-A/B/C, D2/D3, question selection and late-report policy remain open.
+
+Both origins refreshed again: no incoming change; workspace origin `d5cab4a`,
+application main/origin `3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. haf330 retains broader coordination
+ownership/R109; M64/T009, unrelated untracked files and dashboard counts unchanged.
+Living docs/product README/dashboard reviewed; workspace context updated only.
+No messages sent. Exact staged review precedes final commit/publication; actual
+published reference follows the enclosing commit, not a guessed self-reference.
 
 ## Sync and contribution reassessment — complete, reservation closes on publication, 2026-11-11
 

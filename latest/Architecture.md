@@ -1,5 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Bounded E8 correction mechanics — 2026-11-11
+
+Owner-authorized workspace-only [menu increment](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
+links E8 to its reader statement and accepts explicit current-entry corrections
+within the same thread/role/holder step. Gate applicability and fact/report evidence
+agree for the tested trace; asked history is retained. No split/application change,
+general event resolution or D1 adoption. Legacy links, withdrawal to unknown and
+later-attempt selection remain unresolved. Live reader behavior is unverified.
+Broader ownership/R109 remain with haf330; M64/T009 and dashboard counts unchanged.
+
 ## Workspace coordination redesign sync — 2026-11-11
 
 Workspace `197e614` adds the [menu test copy](../experiments/coordination-chain/menu/README.md)

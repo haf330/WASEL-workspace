@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded E8 correction increment — offline mechanics, 2026-11-11
+
+Owner's “go ahead” authorized the [E8 correction boundary](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
+after published reservation `d5cab4a`. Supplied reader outputs now update the linked
+known E8 through an explicit current-entry correction, with N2/E3/E4 applicability,
+fact history, unrelated entries and asked progress checked offline. No broader
+coordination ownership transfer, D1 approval or runtime/model-quality acceptance.
+Legacy migration, known-to-unknown withdrawal and later-attempt selection remain
+open. Next useful increment: separately authorize invented live reader-only checks
+of the new source link, before any action/sending evaluation. Existing product
+README and dashboard reviewed: product scope/status/counts remain unchanged.
+
 ## Coordination contribution priority after sync — 2026-11-11
 
 Incoming workspace `197e614` implements split facts/procedure/checklists and a

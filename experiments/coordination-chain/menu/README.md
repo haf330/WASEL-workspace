@@ -62,3 +62,26 @@ Offline checks, every model call scripted:
 ```bash
 uv run --project WASEL pytest experiments/coordination-chain/menu/test_menu.py -q
 ```
+
+## Explicit E8 corrections — offline increment, 2026-11-11
+
+E8 stays available to the reader after being answered. Its optional `said_index`
+links the gate to a particular statement in that reply. A known answer changes
+only through an explicit correction of its current active entry, in the same
+thread/role/holder step, linked to the holder's own new yes/no statement. This also
+updates N2/E3/E4 applicability under the existing draft conditions. Facts and asked
+history remain in the existing trace; other gates retain their existing behavior.
+
+See [literal traces, verification and limits](e8_correction_review_2026-11-11.md).
+Old unlinked answers remain readable, with conservative replacement protection;
+known-to-unknown withdrawal and switching to later attempts remain unresolved.
+Live reader behavior is unverified; supplied outputs establish mechanics only.
+Run both menu test modules with:
+
+```bash
+uv run --project WASEL pytest experiments/coordination-chain/menu -q
+```
+
+Use redesign application source/settings (`47c47d7`), as required by the imported
+split; application main `3660ed6` lacks that branch's tools/settings. This increment
+adopts no D1 or company policy and changes no product completion count.
