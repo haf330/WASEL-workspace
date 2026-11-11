@@ -10,6 +10,8 @@ Done: the menu folder matches `2f6e678` exactly; 120 checks pass, Ruff clean. Op
 
 Owner: "replay". One live replay of no-answer-bad-hour on the reverted menu copy (`ee1d658`, menu as at `2f6e678`), the owner playing the people; no fix without the owner's yes.
 
+R113 done and stopped at the report: cause missed (merchant and call time never asked), same-trip question closed again from "couldn't deliver", the visit asked twice, and the report says the driver still has the parcel, which nobody said.
+
 ## Menu copy: N6 required for No Answer — intention, 2026-11-11
 
 Owner (haf330), stopping R111: "make N6 required". In R111 the required No Answer items (account, did you call, which number) cover only the driver's side, so code opened the same-trip question and the report before anyone asked why the customer did not answer. Planned: in `menu/checklists.json`, N6 ("what kept the customer from answering, as the customer said it", merchant, applies only when a call was made) becomes required. Covered as any item: answered, "don't know", no reply, or asked twice. Not changed: other reasons (Customer not at address has the same gap, H4 optional; left until a play shows it). Checks: offline suite, Ruff. No live play in this change. Draft until T009. Base application `47c47d7`.
