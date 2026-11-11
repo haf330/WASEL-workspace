@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Menu copy: possible causes, what each item tests, the record marked as unconfirmed — intention, 2026-11-11
+
+Owner (haf330), after R113: "these three points are really important, let's add them now!". On the menu copy as at `2f6e678` (no other change):
+1. `checklists.json` gets a short list of possible causes per recorded reason, plus general ones for every reason (no real attempt; parcel not with the driver). General dispatcher knowledge, not copied from the scenarios; drafts until T009.
+2. Each cause names the items that test it. The picker sees each possible cause with its items and their status, and each menu entry says which causes it tests. Code does not decide whether a cause is confirmed: that stays the picker's judgment, with no new gate.
+3. Who the record shows holding the parcel reaches the picker and the report writer labelled as the company record, not anyone's words.
+Prompts: a few sentences in `pick.md` (a failure such as no answer is what happened, not why; the cause is clear only when the facts show one) and one in `write_report.md` (the record is not anyone's words). Checks: offline suite, Ruff. No play in this change. Base application `47c47d7`, workspace `bcbf6b1`.
+
 ## Menu copy back to 2f6e678 — intention, 2026-11-11
 
 Owner (haf330), stopping R112: "go back to the version 'R110 is stopped and recorded (2f6e678)'. we will deal with this from there on". Planned: restore the five menu files changed since (`menu.py`, `prompts/read_reply.md`, `checklists.json`, `test_menu.py`, `README.md`) to `2f6e678`. This undoes `d4d4caf` (same-trip answers count only when asked) and `29920bf` (N6 required). Run records R111 and R112 and the intentions entries for those changes stay as history, as with the undo in `bd85efb`. Checks: offline suite. No play. Base application `47c47d7`, workspace `ba6b025`.
