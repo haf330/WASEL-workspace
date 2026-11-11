@@ -68,7 +68,8 @@ class Point(Record):
     """One thing a question or request asks (stage two, owner 2026-11-10): what it is for, and what it asks again."""
 
     text: str = Field(max_length=160)
-    purpose: Literal["cause", "way_forward"]
+    # handover: what the manager needs to arrange the next step, as someone already said it (owner, 2026-11-11, R107).
+    purpose: Literal["cause", "way_forward", "handover"]
     # For a way forward: `ability` asks whoever would have to act whether they can; `condition` is anything else it needs.
     step: Literal["ability", "condition"] | None = None
     repeats: str | None = Field(default=None, max_length=12)
@@ -704,9 +705,15 @@ class SplitAgent(ToolLoopAgent):
     def _rules_broken(self, tools, step, message) -> list[str]:
         """Stage two rules (owner, 2026-11-10), checked before a question or request is written."""
         problems = []
-        if step.cause.state != "open" and not self._manager_task(tools) and (
+        stopped = step.cause.state != "open" and not self._manager_task(tools) and (
             step.outing == "ruled_out" or self._parcel_not_with_holder(tools)
-        ):
+        )
+        handover_asked = any(point.get("purpose") == "handover" for point in self._asked(tools))
+        if stopped and all(point.purpose == "handover" for point in message.points) and not handover_asked:
+            return []  # one message for what the manager needs, then the report
+        if any(point.purpose == "handover" for point in message.points) and step.cause.state == "open":
+            return ["A handover point waits until the cause is stated."]
+        if stopped:
             return [("The cause is stated and nothing can be fixed within this outing, so nothing more you could ask "
                      "would change what happens next. Report now; put what is still unknown in open_questions.")]
         asked = self._asked(tools)

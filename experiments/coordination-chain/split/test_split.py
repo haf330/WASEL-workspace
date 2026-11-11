@@ -1183,3 +1183,30 @@ def test_conditional_items_wait_for_their_condition_and_the_customer_can_rule_ou
     decide = split.PROMPT["decide"]
     assert "An item that starts with \"When\" applies only once that has happened" in decide
     assert "anyone a fix depends on, the customer included, saying they cannot" in decide
+
+
+# Narrowed stop rule after R107 (owner, 2026-11-11)
+
+
+def test_after_the_stop_one_handover_message_is_allowed_then_only_the_report(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    early = asking("merchant", ("What the customer said about when they can receive", "handover", None, None))
+    handover = asking("merchant", ("What the customer said about when they can receive", "handover", None, None),
+                      cause=FOUND)
+    handover["outing"] = "ruled_out"
+    models.queue("decide", early, handover)
+    models.queue("write_message", text("What did the customer tell you about when they can receive it?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "A handover point waits until the cause is stated." in models.m["decide"].seen[-1]["not_done"]
+    assert "when they can receive it?" in sent_to(play, "Merchant")[-1]
+    models.queue("read_reply", read(("The customer asked for next week", "customer"), points=[("Q2", True)]))
+    again = asking("merchant", ("What the customer said about the address", "handover", None, None), cause=FOUND)
+    again["outing"] = "ruled_out"
+    models.queue("decide", again, step("report", cause=FOUND, outing="ruled_out"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("merchant", "Next week."))
+    assert "Report now" in models.m["decide"].seen[-1]["not_done"][0]
+    assert sent_to(play, "Branch Manager")
+    assert "never as a time or a preference" in split.PROMPT["decide"]
