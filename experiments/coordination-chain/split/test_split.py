@@ -1151,3 +1151,35 @@ def test_the_stop_rule_also_holds_when_the_holder_says_the_parcel_is_not_with_th
 def test_a_best_guess_is_an_answer():
     assert "A best guess or a hedged answer is their answer too" in split.PROMPT["decide"]
     assert split.DecideStep.model_json_schema()["properties"]["outing"]["default"] == "unknown"
+
+
+# Fixes after R106 (owner, 2026-11-11)
+
+
+def test_a_skip_covers_an_item_that_was_asked_once_and_left_unanswered(folder, models, tmp_path, checklists):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    first = asking("parcel_holder", ("Why no call was made", "cause", None, None))
+    first["message"]["points"][0]["item"] = "E3"
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", first)
+    models.queue("write_message", text("Why was no call made?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    models.queue("read_reply", read(("I did call", "self"), points=[("Q2", False)]))
+    later = asking("merchant", ("Which number you have", "cause", None, None))
+    later["skip"] = [{"item": "E3", "because": "He called."}]
+    models.queue("decide", later)
+    models.queue("write_message", text("Which number do you have?"))
+    asyncio.run(play.reply("holder", "I did call."))
+    models.queue("read_reply", read(("03 765432", "self")))
+    models.queue("decide", asking("parcel_holder", ("Which number you called", "cause", None, None)))
+    models.queue("write_message", text("Which number did you call?"))
+    asyncio.run(play.reply("merchant", "03 765432."))
+    items = {item["id"]: item["status"] for item in models.m["decide"].seen[-1]["checklist"]["items"]}
+    assert items["E3"] == "not needed"
+
+
+def test_conditional_items_wait_for_their_condition_and_the_customer_can_rule_out_the_outing():
+    decide = split.PROMPT["decide"]
+    assert "An item that starts with \"When\" applies only once that has happened" in decide
+    assert "anyone a fix depends on, the customer included, saying they cannot" in decide

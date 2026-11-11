@@ -656,7 +656,8 @@ class SplitAgent(ToolLoopAgent):
                 status = "asked twice, not answered"
             elif points:
                 status = "asked once, not answered"
-            if status == "open" and item["id"] in skips and not never:
+            # A reasoned skip covers any item not yet answered, asked before or not (R106 stalled on this).
+            if status in ("open", "asked once, not answered") and item["id"] in skips and not never:
                 status = "not needed"
             entry = {**item, "status": status}
             if status == "not needed":

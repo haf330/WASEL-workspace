@@ -25,7 +25,7 @@
    "who": "parcel_holder",
    "stage": "cause",
    "required": true,
-   "skip_when": "every attempt and call the driver describes did happen"
+   "skip_when": "nobody has said that an attempt or call did not happen"
   },
   {
    "id": "E4",
@@ -33,7 +33,7 @@
    "who": "parcel_holder",
    "stage": "cause",
    "required": true,
-   "skip_when": "the driver's account shows a real attempt"
+   "skip_when": "nothing so far suggests the attempt was not real"
   },
   {
    "id": "E5",
