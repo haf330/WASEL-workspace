@@ -4,6 +4,10 @@
 
 Owner (haf330), after R110 ("yes apply that, then replay no-answer-bad-hour"): restore the stage-two principle (2026-11-10) that whoever would have to act is asked whether they can. In R110 the reader recorded "can you still deliver on this trip" as no from "I could not deliver" (about the past), so the question was never asked, the driver's morning-only route never came out, and the report said he cannot deliver on this outing. Planned, in code: a same-trip item counts only when it answers that item asked of the person; the reader is shown same-trip items only once asked; the reader says whose words rule out the trip (the person's own, or the customer's passed on), and the person's own counts only in reply to a same-trip question, the customer's at once. Same-trip items stay optional (no forced question). Not in this change: the reader's over-answering of other items (R109's refusal items); the owner asked to watch the replay for it and find a way to solve it. Checks: offline suite, Ruff, one live replay of no-answer-bad-hour. No bench. Base application `47c47d7`, workspace `2f6e678`.
 
+### Progress — 2026-11-11
+
+Built as planned (code, one clause in the reader prompt: `not_this_outing_by`). Two new offline checks: R110's past-tense reply no longer closes the trip, the same-trip question is then listed and asked, and his answer to it counts; a person's own "could not deliver" leaves the same-trip question listed. 122 checks pass, Ruff clean. Live replay next.
+
 ## Menu copy: one play of no-answer-bad-hour — intention, 2026-11-11
 
 Owner (haf330): "yes start it". After R109 the open question is whether the menu reaches the merchant when only the merchant holds a fact about the customer; in this scenario that fact is the cause (the customer works until 5pm). One live play on Luna, the owner playing the people; no fix during or after it without the owner's yes. The missing-day gap from R109 stays open, undecided. No bench. No application change. Base application `47c47d7`, workspace `01e54fc`.
