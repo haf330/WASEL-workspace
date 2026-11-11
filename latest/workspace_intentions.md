@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Narrow the stop rule after R107 — intention, 2026-11-11
+
+Owner (haf330) approved: after the cause is stated and nothing can be fixed within the outing, one more question is allowed, only to collect what the manager needs to arrange the next step: a limit or date someone already gave about when or how the customer can receive, as they said it, from whoever would know. It is tagged as a hand-over point; a time or preference is never asked. Then report. Not in this change: the two small report fixes and the plays of other reasons (proposed, not yet approved). No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `24ca7d9`.
+
 ## Fixes after R106 — intention, 2026-11-11
 
 Owner (haf330) approved: (1) code bug: a skip with a reason covers any item not yet answered, including one asked once and left unanswered (R106 stalled on this); (2) a fix within the outing is ruled out when anyone it depends on has said they cannot, the customer included through their own words; (3) an item that applies only once something has happened (it starts with "When") is skipped with why until then, not asked in advance. Then a replay of `refused-really-postponed`. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after R106.
