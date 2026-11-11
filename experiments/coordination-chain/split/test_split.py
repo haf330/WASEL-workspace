@@ -668,7 +668,8 @@ def test_the_writer_phrases_the_need_instead_of_copying_it():
     writer = split.PROMPT["write_message"]
     assert "`need` is what the agent wants to find out or tell, not the words to send" in writer
     assert "Use `why` to see what is missing" in writer
-    assert "When the question builds on something this person told you, recall it briefly in their words first." in writer
+    assert "When the question builds on something this person told you, you may first recall it, quoting their exact words." in writer
+    assert "Never combine, reword or add to what they said." in writer
     assert "Do not do this in every message." in writer
     assert "Add no question or request of your own." in writer
     assert "Write `need` as what is missing and why it matters, in plain words." in split.PROMPT["decide"]
@@ -1086,7 +1087,7 @@ def test_no_way_forward_is_asked_while_the_holder_says_the_parcel_is_not_with_th
                  asking("merchant", ("Which number you have", "cause", None, None)))
     models.queue("write_message", text("Which number do you have for the customer?"))
     asyncio.run(play.reply("holder", "I don't have it."))
-    assert "says the parcel is not with them" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Report now" in models.m["decide"].seen[-1]["not_done"][0]  # the stop rule answers first, R104
 
 
 def test_skip_ids_are_read_from_a_leading_id_or_a_range_and_others_are_refused(folder, models, tmp_path, checklists):
@@ -1115,3 +1116,38 @@ def test_partial_answers_count_and_checklist_wording_stays_out():
     assert "never in the checklist's wording" in split.PROMPT["decide"]
     assert "or a checklist's wording" in split.PROMPT["write_message"]
     assert "When no way forward is left within the same outing, report." in split.PROMPT["decide"]
+
+
+# Fixes after R104 (owner, 2026-11-11)
+
+
+def test_once_the_cause_is_stated_and_the_outing_is_ruled_out_only_the_report_is_allowed(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    late = asking("merchant", ("Where the parcel is now", "cause", None, None), cause=FOUND)
+    late["outing"] = "ruled_out"
+    models.queue("decide", late, step("report", cause=FOUND))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "Report now" in models.m["decide"].seen[-1]["not_done"][0]
+    assert sent_to(play, "Branch Manager") and len(sent_to(play, "Merchant")) == 1
+
+
+def test_the_stop_rule_also_holds_when_the_holder_says_the_parcel_is_not_with_them(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    held = read(("The parcel is not with me", "self"), points=[("Q1", True)])
+    held["parcel_with_them"] = "no"
+    models.queue("read_reply", held)
+    models.queue("decide", asking("parcel_holder", ("Where the parcel is now", "cause", None, None), cause=FOUND),
+                 asking("parcel_holder", ("Where the parcel is now", "cause", None, None)))
+    models.queue("write_message", text("Where is the parcel now?"))
+    asyncio.run(play.reply("holder", "I don't have it."))
+    assert "Report now" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Where is the parcel now?" in sent_to(play, "Parcel holder")[-1]  # while the cause is open, asking goes on
+
+
+def test_a_best_guess_is_an_answer():
+    assert "A best guess or a hedged answer is their answer too" in split.PROMPT["decide"]
+    assert split.DecideStep.model_json_schema()["properties"]["outing"]["default"] == "unknown"

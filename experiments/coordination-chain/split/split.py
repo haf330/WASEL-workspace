@@ -199,6 +199,8 @@ class DecideStep(Record):
     scenarios: tuple[Scenario, ...] = ()
     most_plausible: str | None = Field(default=None, max_length=600)
     cause: Cause
+    # Whether a fix within the same outing is still possible (owner, 2026-11-11: stop rule after R104).
+    outing: Literal["possible", "ruled_out", "unknown"] = "unknown"
     skip: tuple[Skip, ...] = ()
     open_questions: tuple[OpenQuestion, ...] = ()
     ways_forward: tuple[WayForward, ...] = ()
@@ -701,6 +703,11 @@ class SplitAgent(ToolLoopAgent):
     def _rules_broken(self, tools, step, message) -> list[str]:
         """Stage two rules (owner, 2026-11-10), checked before a question or request is written."""
         problems = []
+        if step.cause.state != "open" and not self._manager_task(tools) and (
+            step.outing == "ruled_out" or self._parcel_not_with_holder(tools)
+        ):
+            return [("The cause is stated and nothing can be fixed within this outing, so nothing more you could ask "
+                     "would change what happens next. Report now; put what is still unknown in open_questions.")]
         asked = self._asked(tools)
         by_id = {point["id"]: point for point in asked}
         contact = tools._contact(message.role, message.holder_step)
