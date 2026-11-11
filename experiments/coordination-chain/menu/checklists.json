@@ -58,7 +58,7 @@
      "ask": "at what time you called", "who": "parcel_holder", "stage": "cause", "required": false,
      "when": {"all": {"E8": "yes"}}},
     {"id": "N6", "fact": "What kept the customer from answering, as the customer said it",
-     "ask": "what kept the customer from answering", "who": "merchant", "stage": "cause", "required": true,
+     "ask": "what kept the customer from answering", "who": "merchant", "stage": "cause", "required": false,
      "when": {"all": {"E8": "yes"}}}
    ]
   },

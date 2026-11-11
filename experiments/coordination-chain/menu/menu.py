@@ -52,10 +52,8 @@ class MenuReplyRead(Record):
     points: tuple[split.PointRead, ...] = ()
     asks_us: str | None = Field(default=None, max_length=300)
     items: tuple[ItemRead, ...] = ()
-    # Whether this reply says the delivery cannot happen on this outing, and whose words say so: the person's own,
-    # or the customer's as passed on. Code counts the person's own only in reply to a same-trip question.
+    # Whether this reply says the delivery cannot happen on this outing, for them or for the customer.
     not_this_outing: bool | None = None
-    not_this_outing_by: Literal["self", "customer"] | None = None
 
 
 class Pick(Record):
@@ -131,16 +129,12 @@ class MenuAgent(split.SplitAgent):
         return answers
 
     def _not_this_outing(self, tools) -> bool:
-        """Someone's latest word on it is that the delivery cannot happen on this outing. What someone can do now is
-        known only by asking them (owner, stage two 2026-11-10, restored after R110): a person's own word counts only
-        when their reply answers a same-trip question; the customer's own words, passed on, count at once."""
+        """Someone's latest word on it is that the delivery cannot happen on this outing."""
         latest: dict = {}
         for event in self._events(tools, "reply_read"):
-            read = event.data["read"]
-            if read.get("not_this_outing") is None:
-                continue
-            if read.get("not_this_outing_by") == "customer" or read.get("answered_way_forward"):
-                latest[event.data["thread_id"]] = read["not_this_outing"]
+            value = event.data["read"].get("not_this_outing")
+            if value is not None:
+                latest[event.data["thread_id"]] = value
         return any(latest.values())
 
     def _checklist(self, tools) -> list[dict]:
@@ -214,13 +208,8 @@ class MenuAgent(split.SplitAgent):
             before = [m for m in tools.store.thread_messages(message.thread_id)
                       if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
             # A yes/no item stays offered after it is answered, with the answer so far, so a correction can be read.
-            # A same-trip item is offered only once it was asked of them (R110: "I could not deliver" was read as an
-            # answer to "can you still deliver on this trip", which nobody had asked).
-            asked_items = {p.get("item") for p in self._asked(tools) if p["thread_id"] == thread}
             open_items = [item for item in self._checklist(tools)
-                          if item["who"] == role.value
-                          and (item["status"] != "answered" or item.get("answer") == "yes_no")
-                          and (item["stage"] != "way_forward" or item["id"] in asked_items)]
+                          if item["who"] == role.value and (item["status"] != "answered" or item.get("answer") == "yes_no")]
             content = {
                 "from": role.value,
                 "reply": message.text,
@@ -237,14 +226,10 @@ class MenuAgent(split.SplitAgent):
             result = await self._call(tools, "read_reply", content)
             read = result.model_dump(mode="json")
             known = {p["id"] for p in content["asked_points"]}
-            asked = {p["id"]: p.get("item") for p in content["asked_points"]}
             read["points"] = [p for p in read["points"] if p["id"] in known]
             yes_no = {item["id"] for item in open_items if item.get("answer") == "yes_no"}
             read["items"] = [{"id": item["id"], "value": item["value"] if item["id"] in yes_no else None}
                              for item in read["items"] if item["id"] in {i["id"] for i in open_items}]
-            way = {item["id"] for item in open_items if item["stage"] == "way_forward"}
-            read["answered_way_forward"] = any(
-                point["answered"] and asked.get(point["id"]) in way for point in read["points"])
             self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
                         role=role.value, holder_step=steps.get(thread), read=read)
 

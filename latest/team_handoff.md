@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy reverted to 2f6e678 — 2026-11-11
+
+haf330's session. The owner stopped R112 and reverted the menu folder to `2f6e678` (after R110). Undone: `d4d4caf` (same-trip answers count only when asked) and `29920bf` (N6 required for No Answer). Kept: the merchant's rejection in the report (`d1cd7d6`) and the one rule for corrected yes/no answers (`e964f0f`), both before `2f6e678`. R111 and R112 stay in the run log as what those changes did. Open: the two R110 faults (the same-trip answer read from a past-tense account; the driver's limit never asked) and unneeded optional questions (R112). 120 offline checks pass. Application unchanged at `47c47d7`. The menu folder remains haf330's.
+
 ## For Moustafa's sessions: menu folder ownership, and your E8 work replaced — 2026-11-11
 
 Owner direction (haf330): `experiments/coordination-chain/menu/` is haf330's. Do not edit

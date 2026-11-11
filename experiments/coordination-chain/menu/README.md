@@ -71,13 +71,6 @@ the earlier one. A later, separate attempt does not change it: that is the reade
 replaced an E8-only mechanism from another session (`611372e`); that mechanism, its checks and its reader-only harness can be
 restored from `0ef2afd`.
 
-## What someone can do now (owner, 2026-11-11, after R110)
-
-Known only by asking them, as in stage two of the split. A same-trip item is shown to the reader only after it was asked of
-that person, so an account of what already happened ("I could not deliver") cannot answer it. The reader says whose words
-rule out the trip: the customer's, passed on, count at once; a person's own count only when their reply answers a same-trip
-question. Same-trip items stay optional. Anything said unasked stays in what that person said.
-
 ## Ownership
 
 This folder is haf330's (owner, 2026-11-11). Other sessions do not edit it without the owner's explicit approval.
