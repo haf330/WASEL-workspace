@@ -1,5 +1,18 @@
 # Team handoff
 
+## Sync and contribution reassessment — active documentation reservation, 2026-11-11
+
+Moustafa's Codex session owns only the sync/assessment documentation in `latest/`
+and any necessary existing prototype-document pointer, on sequential workspace main.
+Both origins refreshed; workspace fast-forwarded safely to `197e614`, application
+main `3660ed6`, redesign ref `47c47d7`. Incoming split/menu work is haf330's; R109
+remains open for that owner. Assess the next useful bounded offline contribution
+against the new implementation rather than assume D1 remains the priority.
+No implementation, D1 approval, menu/split/application edits, live play, benchmark,
+model calls, ownership transfer or dashboard/count change. Preserve both unrelated
+untracked files and M64. Publish this intention/reservation before substantive
+assessment; final evidence and publication verification follow. No messages sent.
+
 ## Menu test copy of the coordination agent — built, first play open, 2026-11-11
 
 Owner: haf330's session, sequential workspace main. Application unchanged at `47c47d7` on `stage4-agent-redesign`. After a design review of the split (the deciding prompt had grown to 3,044 words, and code rules acted on labels the deciding call wrote about itself), the owner asked for a menu design. Built as a separate test copy, [`experiments/coordination-chain/menu/`](../experiments/coordination-chain/menu/README.md): code works out each checklist item's state from what the reply reader recorded and from what was asked, lists the allowed moves, and a small `pick` call chooses. The split stays at `0c07db9` and is imported, not copied. `play.py` accepts `--agent menu`.

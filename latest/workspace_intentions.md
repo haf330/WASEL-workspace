@@ -1,5 +1,28 @@
 # Workspace intentions
 
+## Sync and next meaningful increment assessment — intention, 2026-11-11
+
+Owner requests synchronization, updated shared context and a proposed next useful
+increment, not implementation. Both established origins fetched successfully.
+Workspace safely fast-forwarded from `4e1ede6` to
+`197e614a6885d35fee4c53dbcdf735bbe27aec5d` after checking incoming paths against
+the two unrelated untracked files. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`; redesign ref remains
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Incoming work builds split facts,
+procedure/checklists and a separate menu copy; haf330 owns this active coordination
+work and R109's first play. The facts prototype/D1 files were untouched.
+
+Commit/publish this intention before substantive assessment. Reserve documentation
+only in `latest/` plus any necessary existing prototype-document pointer. Inspect
+the incoming code/tests/decisions, compare overlap with our prototype, verify useful
+offline mechanics where the current application ref supports them, and propose one
+bounded next increment with evidence, ownership, prerequisites and completion checks.
+Review living docs/product README and update affected workspace descriptions.
+Do not adopt D1-A/B/C or implement new behavior, edit owned menu/split/application
+code, run R109/paid calls/benchmarks, change dashboards/counts, or touch unrelated
+local files. M64/T009 and experimental-policy distinctions remain. Review exact
+staged changes, recheck both origins before publication and verify final refs.
+
 ## Menu test copy of the coordination agent — intention, 2026-11-11
 
 Owner (haf330), after the design review below: "yes build it". Planned: a separate test copy, `experiments/coordination-chain/menu/`, next to the split, which stays untouched at `0c07db9`.
