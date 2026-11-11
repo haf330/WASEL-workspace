@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Menu copy: the merchant's rejection in the report — intention, 2026-11-11
+
+Owner (haf330), after play R109 (report after two questions, right cause; the merchant's rejection missing from "What each person said", as in R105): approved one fix. Code adds the merchant's rejection, as written, as the merchant's first line in that section. No model call, no prompt change. Not approved: any change to make the merchant be asked before the report (the owner rejected forcing a question, asking at the start, and a prompt sentence); still under discussion. Checks: offline suite, Ruff. No live call needed, no bench. Menu copy only; split and application unchanged. Base application `47c47d7`, workspace `197e614`.
+
 ## Menu test copy of the coordination agent — intention, 2026-11-11
 
 Owner (haf330), after the design review below: "yes build it". Planned: a separate test copy, `experiments/coordination-chain/menu/`, next to the split, which stays untouched at `0c07db9`.
