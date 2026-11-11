@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Fixes after R104 — intention, 2026-11-11
+
+Owner (haf330) approved all three: (1) the writer recalls what someone said only by quoting their exact words, never combining or rewording them; (2) a best guess ("probably", "I think") is the person's answer: not asked again for more certainty or in other words; (3) a stop rule in code: once the cause is stated (found, or cannot be found) and nothing can be fixed within the same outing, questions to people are refused and only the report is allowed (unless the manager asked for something). The deciding step states whether a fix within the outing is still possible; a holder saying the parcel is not with them counts as ruled out. This is not a message cap. Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `fbbc484`.
+
 ## Fixes after R103 — intention, 2026-11-11
 
 Owner (haf330) approved all five: (1) a way forward whose physical need is ruled out is dropped without asking, and when none is left within the outing the agent reports; in code, the reader records whether a holder says the parcel is or is not with them, and way-forward points are refused while the holder says it is not; (2) code refuses a point that holds several things (long, joined by "and", or a list) and asks for it split; (3) the reader counts a point answered when the reply gives any part of it; (4) code reads skip ids forgivingly (leading id, ranges) and refuses ids it still cannot match; (5) points and needs are written in plain words for the person, never in checklist wording. Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `8d95b4f`.
