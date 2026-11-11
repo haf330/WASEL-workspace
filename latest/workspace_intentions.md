@@ -6,7 +6,7 @@ Owner (haf330) approved all three: (1) the writer recalls what someone said only
 
 ### Progress — 2026-11-11
 
-Built all three (the guess rule is worded without a case example: "a best guess or a hedged answer"). 103 split and play checks pass, Ruff clean. Live check: replay with the owner (R105), next.
+Built all three (the guess rule is worded without a case example: "a best guess or a hedged answer"). 103 split and play checks pass, Ruff clean. R105 (owner replay of `parcel-never-with-driver`): complete and closed; true cause reported after two questions, the stop rule fired as built. Slips left: hedged location written as unknown in the report, a typo carried into what people said, the merchant's rejection missing there, checklist wording in the not-needed lines.
 
 ## Fixes after R103 — intention, 2026-11-11
 
