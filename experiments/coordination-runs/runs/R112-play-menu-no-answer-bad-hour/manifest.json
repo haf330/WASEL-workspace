@@ -1,0 +1,143 @@
+{
+ "id": "R112",
+ "probe": "play",
+ "label": "play-menu-no-answer-bad-hour",
+ "status": "finished",
+ "started_at": "2026-11-11T19:34:11+00:00",
+ "change": "Replay after R111: N6 (what kept the customer from answering, through the merchant) required for No Answer when a call was made (29920bf).",
+ "explanation": "Stopped by the owner after four messages, before a report. N6 held: the merchant was asked what kept the customer from answering before any same-trip question; the same-trip question then brought out the driver's morning-only route, recorded as his answer. The reader again read 'so I wouldn't deliver it' as not on this trip, ignored by code as built. Then the picker asked whether he went to the address, which changed nothing, and skipped the time of the calls. The owner then reverted the menu copy to 2f6e678.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "6c83c0e",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v8",
+   "fingerprint": "7a950618662c"
+  },
+  "test-play": {
+   "name": "test-play-v61",
+   "fingerprint": "18e80bbe3d16"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "no-answer-bad-hour"
+ ],
+ "output": "scratch/coordination-play/20261111T213411-no-answer-bad-hour",
+ "transcript": [
+  {
+   "at": "2026-11-12T13:34:16.030860+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-0bd5acae5be64b12999a5330079f8035-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 222333. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-0bd5acae5be64b12999a5330079f8035-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 222333. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nSIM-0bd5acae5be64b12999a5330079f8035-000001, could you tell me what happened with this delivery?\n\nSIM-0bd5acae5be64b12999a5330079f8035-000001، هل يمكنك إخباري بما حدث مع هذا التوصيل؟"
+  },
+  {
+   "at": "2026-11-12T13:34:16.044705+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-0bd5acae5be64b12999a5330079f8035-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 222333. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-0bd5acae5be64b12999a5330079f8035-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 222333. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+  },
+  {
+   "at": "2026-11-12T13:34:16.837492+00:00",
+   "who": "Merchant said",
+   "text": "order details confirmed"
+  },
+  {
+   "at": "2026-11-12T13:34:23.461000+00:00",
+   "who": "Parcel holder said",
+   "text": "order details confirmed. I tried to deliver the order twice and called the customer once each time an i got now answer, so i wouldn't deliver it"
+  },
+  {
+   "at": "2026-11-12T13:34:52.178935+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-0bd5acae5be64b12999a5330079f8035-000001, which number did you call?"
+  },
+  {
+   "at": "2026-11-12T13:34:53.305346+00:00",
+   "who": "Parcel holder said",
+   "text": "I called 03 222333, the number on my list"
+  },
+  {
+   "at": "2026-11-12T13:35:15.171272+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nSIM-0bd5acae5be64b12999a5330079f8035-000001 — What did the customer say kept them from answering?"
+  },
+  {
+   "at": "2026-11-12T13:35:15.893376+00:00",
+   "who": "Merchant said",
+   "text": "the customer works until 5pm and can't take calls before"
+  },
+  {
+   "at": "2026-11-12T13:35:34.535440+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-0bd5acae5be64b12999a5330079f8035-000001, could you still deliver it on this trip?"
+  },
+  {
+   "at": "2026-11-12T13:35:35.052387+00:00",
+   "who": "Parcel holder said",
+   "text": "no, my route only passes there in the morning"
+  },
+  {
+   "at": "2026-11-12T13:35:54.601559+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSIM-0bd5acae5be64b12999a5330079f8035-000001, could you tell me whether you went to the address?"
+  }
+ ],
+ "finished_at": "2026-11-11T19:43:27+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.005739700"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}
