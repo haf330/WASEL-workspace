@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: R109 played to the report; rejection line added, 2026-11-11
+
+haf330's session. Merged Moustafa's seven commits (`0ef2afd`) into local main at `23e458a` before editing; note that they changed `menu/menu.py` and `menu/prompts/read_reply.md`, which haf330's session was also working in. Please reserve menu edits in this file before making them, so the two sessions do not overlap. R109 (`refused-really-postponed`, menu agent, live on Luna): code asked the opening question, the picker chose one question (the customer's exact words), then the report: right cause, "Customer refused" listed as a record error, two messages to the driver. Gap: the merchant was not asked, so the customer's date is not in the report (also R107). The owner rejected three ways to fix that (force a question, ask at the start, a prompt sentence); undecided. Approved and built: the merchant's rejection is now the first entry on the merchant's line in "What each person said" (code, menu copy only). 145 offline checks pass, Ruff clean. R109 is open, waiting for the manager's reply. Application unchanged at `47c47d7`.
+
 ## E8 reader-only increment — harness verified, live evaluation blocked; reservation closes on publication, 2026-11-11
 
 Moustafa's Codex session followed owner authorization and published reservation

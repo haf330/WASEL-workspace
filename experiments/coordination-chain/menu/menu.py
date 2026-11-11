@@ -250,6 +250,19 @@ class MenuAgent(split.SplitAgent):
         return {"open_questions": [{"question": item["fact"]} for item in self._checklist(tools)
                                    if item["status"] in left], "ways_forward": []}
 
+    def _said_lines(self, tools) -> tuple:
+        """The split's lines, with the merchant's rejection, as written, first among the merchant's own."""
+        lines = list(super()._said_lines(tools))
+        if tools is None:  # a projection of kept facts alone, with no case behind it (test_e8_corrections)
+            return tuple(lines)
+        rejection = f'Rejected the cancellation: "{tools._claims()[0].statement.text.strip()}"'
+        label = split.ROLE_LABEL["merchant"]
+        for number, line in enumerate(lines):
+            if line.startswith(f"{label}: "):
+                lines[number] = f"{label}: {rejection} " + line[len(label) + 2:]
+                return tuple(lines)
+        return (f"{label}: {rejection}", *lines)
+
     def _holder_step(self, tools, who) -> int | None:
         """With several holders, the latest person who held the parcel; otherwise None."""
         steps = self._holder_steps(tools)

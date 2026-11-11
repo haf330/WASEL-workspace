@@ -3,6 +3,11 @@
 ## Menu copy: the merchant's rejection in the report — intention, 2026-11-11
 
 Owner (haf330), after play R109 (report after two questions, right cause; the merchant's rejection missing from "What each person said", as in R105): approved one fix. Code adds the merchant's rejection, as written, as the merchant's first line in that section. No model call, no prompt change. Not approved: any change to make the merchant be asked before the report (the owner rejected forcing a question, asking at the start, and a prompt sentence); still under discussion. Checks: offline suite, Ruff. No live call needed, no bench. Menu copy only; split and application unchanged. Base application `47c47d7`, workspace `197e614`.
+
+### Progress — 2026-11-11
+
+Done. Before the work, seven commits from Moustafa's session arrived on workspace main, changing `menu/menu.py` and `menu/prompts/read_reply.md` (E8 correction links) and adding reader probes; merged (`23e458a`), all menu checks passed on the merge. Then built: `MenuAgent._said_lines` puts the merchant's rejection, as written, first on the merchant's line of "What each person said"; a caller with no case (the E8 projection check) gets the kept facts alone. 145 checks pass (menu folder, split and play together), Ruff clean. R109 stays open at the report, waiting for the manager; its play showed: opening question by code, one picked question (the customer's exact words), then the report with the right cause and the record error; the merchant was not asked, so the customer's date is missing, as in R107. No fix chosen for that yet.
+
 ## E8 reader-only increment — harness prepared, live validation blocked, 2026-11-11
 
 Actual outcome: reservation `4444d30` was published before fixture/harness work.

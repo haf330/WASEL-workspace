@@ -191,6 +191,9 @@ def test_no_way_forward_is_listed_once_the_parcel_is_not_with_the_holder(tmp_pat
     [report] = sent_to(play, "Branch Manager")
     assert "The parcel was never loaded." in report and "The parcel is not with me." in report
     assert "Still open:" not in report
+    # The merchant only confirmed the details: their rejection still stands as their line (R105, R109).
+    assert ('What each person said:\n- Merchant: Rejected the cancellation: "Why cancel? The customer has been waiting '
+            'and nobody called them."\n- Parcel holder:') in report
     assert "found_so_far" in models.m["write_report"].seen[-1] and "menu" not in models.m["write_report"].seen[-1]
 
 
@@ -209,7 +212,8 @@ def test_the_free_question_is_asked_once(tmp_path, models):
 
 def test_the_customer_ruling_out_today_removes_the_way_forward(tmp_path, models):
     play = started(tmp_path, models, REFUSED)
-    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("The customer is travelling"))
+    asyncio.run(play.reply("merchant", "Details are right. The customer is travelling."))
     models.queue("read_reply", read("The customer refused", points=[("Q1", True)], items=[("E0", None)]))
     models.queue("pick", pick("R1"))
     asyncio.run(play.reply("holder", "I called and the customer refused."))
@@ -222,6 +226,8 @@ def test_the_customer_ruling_out_today_removes_the_way_forward(tmp_path, models)
     listed = models.menus()[-1]
     # A real call was made: neither why-not nor the parcel question is listed, and no same-outing item.
     assert not {"E3", "E4", "F1", "F4"} & set(listed) and {"REPORT", "E6", "R4"} <= set(listed)
+    assert ('- Merchant: Rejected the cancellation: "The customer did not refuse, they just asked for another day." '
+            'The customer is travelling.') in sent_to(play, "Branch Manager")[-1]
 
 
 def test_without_that_word_the_way_forward_is_listed_after_the_required_items(tmp_path, models):
