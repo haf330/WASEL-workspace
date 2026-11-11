@@ -580,7 +580,8 @@ class SplitAgent(ToolLoopAgent):
         ]
         view["messages_to_people_before_report"] = self._messages_before_report(tools)
         view["checklist"] = {"reason": self._reason(tools), "items": [
-            {key: item[key] for key in ("id", "fact", "who", "stage", "skip_when", "status", "because") if key in item}
+            {key: item[key] for key in ("id", "fact", "who", "stage", "required", "skip_when", "status", "because")
+             if key in item}
             for item in self._checklist(tools)]}
         cause = self._last_cause(tools)
         if cause:
@@ -652,6 +653,10 @@ class SplitAgent(ToolLoopAgent):
             result.append(entry)
         return result
 
+    def _open_required(self, tools) -> list[dict]:
+        """Required items not yet covered (owner, 2026-11-11: only a small core is held; the rest is guidance)."""
+        return [item for item in self._checklist(tools) if item.get("required") and item["status"] not in COVERED]
+
     def _last_cause(self, tools) -> dict | None:
         steps = self._events(tools, "chain_step")
         return steps[-1].data["step"].get("cause") if steps else None
@@ -671,14 +676,14 @@ class SplitAgent(ToolLoopAgent):
         thread = tools.store.find_thread(contact) if contact else None
         thread_id = str(thread.thread_id) if thread else None
         known_items = {item["id"] for item in self._checklist(tools)}
-        open_items = [item for item in self._checklist(tools) if item["stage"] == "cause" and item["status"] not in COVERED]
+        open_items = self._open_required(tools)
         for point in message.points:
             if point.item is not None and point.item not in known_items:
                 problems.append(f"item {point.item} is not in your checklist.")
             if point.purpose == "way_forward":
                 if open_items:
                     problems.append(
-                        f"'{point.text}' is about a way forward. First cover the checklist's cause items: "
+                        f"'{point.text}' is about a way forward. First cover the checklist's required items: "
                         + ", ".join(f"{item['id']} ({item['fact']})" for item in open_items)
                         + ". Ask them, check them with the tool, or mark them in skip with why they are not needed.")
                 elif step.cause.state == "open":
@@ -1171,9 +1176,9 @@ class SplitAgent(ToolLoopAgent):
             tools._require_replies_in()
         except ToolRefused as refusal:
             return None, [str(refusal)]
-        open_items = [item for item in self._checklist(tools) if item["stage"] == "cause" and item["status"] not in COVERED]
+        open_items = self._open_required(tools)
         if open_items:
-            return None, ["Before the report, cover the checklist's cause items: "
+            return None, ["Before the report, cover the checklist's required items: "
                           + ", ".join(f"{item['id']} ({item['fact']}, {item['status']})" for item in open_items)
                           + ". Ask them, check them with the tool, or mark them in skip with why they are not needed."]
         content = self._report_case(tools)

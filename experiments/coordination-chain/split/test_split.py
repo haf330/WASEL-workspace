@@ -987,8 +987,9 @@ def test_a_way_forward_and_the_report_wait_for_the_cause_items(folder, models, t
     models.queue("write_message", text("What number do you have for the customer?"))
     asyncio.run(play.reply("holder", "It rang."))
     seen = models.m["decide"].seen
-    assert "First cover the checklist's cause items: E1" in seen[-2]["not_done"][0]
-    assert "Before the report, cover the checklist's cause items: E1" in seen[-1]["not_done"][0]
+    assert "First cover the checklist's required items: E1" in seen[-2]["not_done"][0]
+    assert "Before the report, cover the checklist's required items: E1" in seen[-1]["not_done"][0]
+    assert "E5" not in seen[-1]["not_done"][0]  # guidance items are not held
     assert not sent_to(play, "Branch Manager")
 
 
@@ -998,14 +999,15 @@ def test_items_are_covered_by_a_tool_an_answer_or_a_reasoned_skip_and_never_item
     confirmed(play, models)
     answered_by_holder(play, models, ("Q1", True))
     to_merchant = asking("merchant", ("What number do you have", "cause", None, None))
-    to_merchant["message"]["points"][0]["item"] = "P3"
-    to_merchant["skip"] = [{"item": item, "because": "Already said."} for item in ("E3", "E4", "P1", "P2", "P4", "F3")]
+    to_merchant["message"]["points"][0]["item"] = "P4"
+    to_merchant["skip"] = [{"item": item, "because": "Already said."} for item in ("E3", "E4", "P2", "E5", "F3")]
     models.queue("decide", step("check", check="order_details"), step("check", check="earlier_cases"), to_merchant)
     models.queue("write_message", text("What number do you have for the customer?"))
     asyncio.run(play.reply("holder", "It rang."))
     items = {item["id"]: item for item in models.m["decide"].seen[-1]["checklist"]["items"]}
     assert items["E1"]["status"] == items["E2"]["status"] == "checked"
-    assert items["P1"]["status"] == "open" and items["P3"]["status"] == "open"
+    assert items["P1"]["status"] == "open" and items["P4"]["status"] == "open"
+    assert items["P1"]["required"] and not items["P3"]["required"]
     models.queue("read_reply", read(("The number is 03 765432", "self"), points=[("Q2", True)]))
     to_holder = asking("parcel_holder", ("Which number did you call", "cause", None, None))
     to_holder["message"]["points"][0]["item"] = "P1"
@@ -1013,15 +1015,14 @@ def test_items_are_covered_by_a_tool_an_answer_or_a_reasoned_skip_and_never_item
     models.queue("write_message", text("Which number did you call?"))
     asyncio.run(play.reply("merchant", "03 765432."))
     items = {item["id"]: item for item in models.m["decide"].seen[-1]["checklist"]["items"]}
-    assert items["P3"]["status"] == "answered"
+    assert items["P4"]["status"] == "answered"
     assert items["E3"]["status"] == "not needed" and items["E3"]["because"] == "Already said."
-    assert items["P1"]["status"] == "open"  # "never for this reason": cannot be skipped
     models.queue("read_reply", read(("I called the number on my list", "self"), points=[("Q3", True)]))
     models.queue("decide", step("report"))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "The one on my list."))
     [report] = sent_to(play, "Branch Manager")
-    assert "Not asked, as not needed:\n- What the driver actually did" in report
+    assert "Not asked, as not needed:\n- When an attempt or call did not happen: why not" in report
     assert "another way exists" not in report  # way-forward items stay out of this list
 
 
@@ -1044,3 +1045,16 @@ def test_checklists_are_drafts_and_cover_the_five_reasons():
     assert "each point one thing only" in split.PROMPT["decide"]
     assert "and so does a later attempt or event: it is new" in split.PROMPT["read_reply"]
     assert "or says they do not know or have nothing (more) to add about it" in split.PROMPT["read_reply"]
+
+
+def test_the_checklist_has_a_small_required_core_of_single_facts_and_the_list_may_not_fit():
+    data = REAL_CHECKLISTS
+    general = {item["id"]: item for item in data["general"]}
+    assert general["E3"]["required"] and general["E3"]["fact"].startswith("When an attempt or call did not happen")
+    assert general["E4"]["required"] and "physically with him" in general["E4"]["fact"]
+    for items in data["reasons"].values():
+        assert 1 <= sum(item["required"] for item in items) <= 2
+    assert not any(item["required"] for item in data["way_forward"])
+    decide = split.PROMPT["decide"]
+    assert "The list is chosen by the recorded reason, which may be wrong" in decide
+    assert "Ask any other item only when its answer would change what should happen next." in decide

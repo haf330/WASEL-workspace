@@ -9,6 +9,10 @@ Owner (haf330), after stopping R102 (the No Answer checklist steered the agent t
 - the prompt says the list comes from a recorded reason that may be wrong: items about what did not happen are skipped with why.
 Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `ba24284`.
 
+### Progress — 2026-11-11
+
+Built: `checklists.json` reworked (each item one fact; `required` on tool items E1–E2, the two new general items E3 why-not and E4 parcel-with-him-when-no-real-attempt, and one or two items per reason; everything else guidance); code holds way-forward points and the report only for required items; the prompt says the list may not fit the case. 96 split and play checks pass, Ruff clean. Live check: replay of `parcel-never-with-driver` with the owner, next.
+
 ## Count "nothing to add" as an answer — intention, 2026-11-10
 
 Owner (haf330) approved: the reply reader counts a reply that says the person has nothing (more) to add about an asked point as an answer, like "I don't know", so it is not asked again. Not changed: the checklist items whose wording joins two things (left to the owner). Checks: offline suite, Ruff, the reader call live on the two replies from the last play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `88e4575`.
