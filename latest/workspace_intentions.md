@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Fixes after R103 — intention, 2026-11-11
+
+Owner (haf330) approved all five: (1) a way forward whose physical need is ruled out is dropped without asking, and when none is left within the outing the agent reports; in code, the reader records whether a holder says the parcel is or is not with them, and way-forward points are refused while the holder says it is not; (2) code refuses a point that holds several things (long, joined by "and", or a list) and asks for it split; (3) the reader counts a point answered when the reply gives any part of it; (4) code reads skip ids forgivingly (leading id, ranges) and refuses ids it still cannot match; (5) points and needs are written in plain words for the person, never in checklist wording. Checks: offline suite, Ruff, one live play. No bench. Luna only. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace after `8d95b4f`.
+
 ## Rework the checklists after R102 — intention, 2026-11-11
 
 Owner (haf330), after stopping R102 (the No Answer checklist steered the agent to a question that no longer made sense once the driver said he never called): "Yes, rework it". Planned in `split/checklists.json` and the deciding prompt:
