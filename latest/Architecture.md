@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Workspace coordination redesign sync — 2026-11-11
+
+Workspace `197e614` adds the [menu test copy](../experiments/coordination-chain/menu/README.md)
+beside the redesigned split: code keeps facts/asked points and checklist state,
+then offers allowed moves to a small pick call. This is workspace experimental
+code owned by haf330, not application-main implementation. Main remains `3660ed6`,
+redesign ref `47c47d7`; branch-only tools/settings are still required. R109 has
+only an opening live message in the shared record. No broad quality claim.
+[Sync assessment](coordination_sync_assessment_2026-11-11.md) recommends checking
+explicit corrections across the reader-to-menu gate boundary before extending D1.
+D1-A/B/C remain unapproved; M64/T009 and dashboard counts/statuses are unchanged.
+The dated prototype entry below remains its own experimental scope.
+
 ## Coordination fact contract and isolated offline prototype — 2026-11-10
 
 The accepted redesign direction recorded in the November 10 intentions puts facts,

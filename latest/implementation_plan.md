@@ -1,5 +1,19 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Coordination contribution priority after sync — 2026-11-11
+
+Incoming workspace `197e614` implements split facts/procedure/checklists and a
+separate [menu experiment](../experiments/coordination-chain/menu/README.md), owned
+by haf330. R109 remains its first open owner play; no benchmark is authorized by
+this sync. Application main stays `3660ed6`, redesign ref `47c47d7`.
+The [updated assessment](coordination_sync_assessment_2026-11-11.md) recommends one
+bounded offline increment: explicit same-attempt corrections must reach the E8
+call gate and its N2 dependency without rewriting asked history or unrelated facts.
+Proposed only; agree ownership/reservation and any missing event/source distinction
+before implementation. D1-A/B/C remain unapproved and are no longer assumed to be
+the immediate next contribution. No application or dashboard completion change.
+Earlier dated prototype plans below describe their isolated path, not a new priority.
+
 ## Coordination facts/checklists — isolated offline prototype verified, 2026-11-10
 
 [Review draft](../experiments/coordination-chain/fact_checklist_contract_2026-11-10.md)

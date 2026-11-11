@@ -1,5 +1,16 @@
 # WASEL — Scalable Repository Structure
 
+## Incoming workspace coordination artifacts — 2026-11-11
+
+`experiments/coordination-chain/menu/` now contains `menu.py`, condition-based draft
+`checklists.json`, three prompts, scripted tests and README. It imports the existing
+split; `experiments/coordination-play/play.py` accepts `--agent menu`. The split also
+now has code-kept facts/asked points and per-reason draft checklists. These are
+haf330's active workspace experiments; application main remains `3660ed6`.
+`latest/coordination_sync_assessment_2026-11-11.md` records synchronization, overlap
+with the unchanged facts prototype and the proposed correction/gate increment.
+No experimental implementation is modified by the assessment; dashboard unchanged.
+
 ## Coordination contract and isolated prototype artifacts — 2026-11-10
 
 `experiments/coordination-chain/fact_checklist_contract_2026-11-10.md` remains the

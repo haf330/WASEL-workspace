@@ -23,6 +23,39 @@ code, run R109/paid calls/benchmarks, change dashboards/counts, or touch unrelat
 local files. M64/T009 and experimental-policy distinctions remain. Review exact
 staged changes, recheck both origins before publication and verify final refs.
 
+### Sync/assessment evidence — 2026-11-11
+
+Intention `513325c` was committed and published before substantive assessment.
+Incoming workspace `197e614` preserves our prototype/D1 files and builds split
+facts/procedure/checklists plus the separate menu experiment. Reviewed its code,
+reader/pick prompts, checklist conditions, tests, run records and owner decisions.
+No approval of D1-A/B/C found. R109 remains an owner play; no bench authorized.
+The new assessment recommends one explicit same-attempt correction/gate increment,
+not another independent fact store or automatic D1 implementation. In a read-only
+scripted trace the reader records no call and replaces F1, but E8=no is filtered
+out because E8 was already answered; gate stays yes and N2 remains offered.
+
+Verification: incoming menu/split/play suites had 118 passes and one setup failure
+(missing temporary ledger); the exact remaining check passed after scratch-only
+initialization, accounting for all 119. Used archived application source/examples
+at `47c47d7`, existing local time-zone data and Windows loopback permission, with
+external connections/DNS blocked. Initial setup attempts failed on absent branch
+settings/time zones and a socket guard blocking the local event loop; no failures
+were hidden or fixed in product code. The correction observation was repeated.
+All 34 facts-prototype tests and its standard lint/format pass. No model call,
+benchmark, live-play action, code/test fix, shared ledger/configuration change or
+message to other owners. Scratch artifacts remain ignored.
+
+Reviewed all living docs/product README/dashboard; updated workspace descriptions
+and a prototype pointer. Product README and dashboard scope/status/counts unchanged.
+Application main remains `3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d7`; haf330 ownership, M64/T009 and both unrelated untracked files preserved.
+Future implementation needs a bounded owner-agreed reservation; none is claimed.
+Exact staged/privacy/scope/link checks and refreshed incoming-work review precede
+publication. Final refresh found no additional incoming work in either repository;
+application refs remain unchanged. Actual final commit/ref verification is reported
+after commit.
+
 ## Menu test copy of the coordination agent — intention, 2026-11-11
 
 Owner (haf330), after the design review below: "yes build it". Planned: a separate test copy, `experiments/coordination-chain/menu/`, next to the split, which stays untouched at `0c07db9`.

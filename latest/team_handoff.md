@@ -1,17 +1,34 @@
 # Team handoff
 
-## Sync and contribution reassessment — active documentation reservation, 2026-11-11
+## Sync and contribution reassessment — complete, reservation closes on publication, 2026-11-11
 
 Moustafa's Codex session owns only the sync/assessment documentation in `latest/`
-and any necessary existing prototype-document pointer, on sequential workspace main.
-Both origins refreshed; workspace fast-forwarded safely to `197e614`, application
-main `3660ed6`, redesign ref `47c47d7`. Incoming split/menu work is haf330's; R109
-remains open for that owner. Assess the next useful bounded offline contribution
-against the new implementation rather than assume D1 remains the priority.
-No implementation, D1 approval, menu/split/application edits, live play, benchmark,
-model calls, ownership transfer or dashboard/count change. Preserve both unrelated
-untracked files and M64. Publish this intention/reservation before substantive
-assessment; final evidence and publication verification follow. No messages sent.
+and an existing prototype-document pointer, on sequential workspace main. Intention
+`513325c` was published before assessment. Both origins refreshed; workspace safely
+fast-forwarded to `197e614`, application main remains exactly
+`3660ed6a0224097705c3e80379610f975476b498`, redesign ref `47c47d7`. Incoming split/menu
+work is haf330's; R109 stays with that owner. See the
+[updated assessment](coordination_sync_assessment_2026-11-11.md).
+
+Recommended next increment: test-first explicit same-attempt corrections across the
+E8 call gate and N2 dependency. Read-only scripted observation: later no-call account
+and replacement of F1 are stored, but E8=no is filtered out because E8 was answered;
+effective E8 stays yes and N2 remains listed. No fix made. Coordinate ownership and
+source/event controls before implementing. D1-A/B/C remain unapproved; do not assume
+the isolated clarification representation is still the priority.
+
+Verification: incoming suites 118 passed plus one temporary-ledger setup failure;
+that exact check passed after isolated scratch initialization (119 accounted for).
+Used exact archived redesign source/examples, existing time zones, Windows loopback
+permission and blocked external connections/DNS; all calls scripted. Earlier setup
+errors and remedies are documented in the assessment. Correction observation repeated;
+34 facts tests and standard lint/format pass. No model call, live play or bench.
+Living docs/product README/dashboard reviewed; only workspace context updated.
+No code/test/application edit, D1 approval, ownership transfer or dashboard/count
+change. Both unrelated untracked files, shared ledgers, saved plays, M64/T009 preserved.
+Final both-origin refresh found no additional incoming work or application ref change.
+No messages sent. Documentation reservation ends on publication; actual final
+commit/ref verification follows the enclosing commit.
 
 ## Menu test copy of the coordination agent — built, first play open, 2026-11-11
 
