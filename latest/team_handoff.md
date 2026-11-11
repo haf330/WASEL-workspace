@@ -1,5 +1,39 @@
 # Team handoff
 
+## E8 live reader-only validation — intention and bounded reservation, 2026-11-11
+
+Owner says “go ahead with next increment” on the proposed live reader-only check.
+Both origins refreshed with no incoming change: workspace main/origin
+`611372e2e0272a1118abfbbc7eb107304ebafb01`, application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Sequential workspace main. Preserve
+haf330's broader coordination ownership/R109, two unrelated untracked files,
+M64/T009 and all product/dashboard counts. No message to another owner.
+
+Publish this intention/reservation before substantive fixture/harness work. Reserve
+only new reader-only cases/harness/tests/review within
+`experiments/coordination-chain/menu/`, its README and required workspace records.
+Use seven fixed invented inputs and a prewritten semantic answer key: explicit
+same-attempt correction, correction among unrelated statements, later attempt,
+customer relay, stale target, unknown, and new evidence after unknown. Validate
+schema, value, selected statement/attribution, replacement target and gate consequence;
+review free-text meaning manually rather than exact-string grading. Reuse unchanged
+reader prompt/schema and existing acceptance projection. No reducer or prompt fix
+to improve this run's score; record failures and smallest justified follow-up.
+
+Bound: one pass, at most 21 provider attempts (existing maximum three schema attempts
+per input), isolated usage ledger capped at USD 0.50, no automatic repeated run.
+Use existing configured Luna reader and credentials through established loader;
+never print credentials. Archived exact redesign source/settings support imports
+without switching/editing app main. Stop/report provider or budget failures honestly.
+Raw generated results/settings/ledger stay ignored in scratch; commit reusable cases,
+harness/tests and a concise reviewed evidence table with hashes/provenance/cost.
+No pick/agent loop, question selection, timers, action/report generation or sending,
+company adapter, saved play, broad benchmark, D1 adoption, legacy migration or
+known-to-unknown policy change. Run offline harness checks and existing focused
+regressions/lint/format; review living docs/product README/dashboard, exact staged
+changes, refresh incoming work before publication and verify published refs.
+
 ## E8/N2 correction consistency — complete offline, reservation closes on publication, 2026-11-11
 
 Moustafa's Codex session, owner-authorized by “go ahead”, followed published
