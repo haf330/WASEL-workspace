@@ -1,5 +1,9 @@
 # E8 explicit correction boundary — offline review, 2026-11-11
 
+> **Superseded 2026-11-11 (owner, haf330).** The mechanism described here was replaced by one rule for every yes/no item;
+> see the [menu README](README.md#corrected-yesno-answers-owner-2026-11-11). Its code, checks and harness were removed and can be
+> restored from `0ef2afd`. Kept as history.
+
 Status: bounded experimental mechanics, authorized by the owner's “go ahead” after
 [the sync assessment](../../../latest/coordination_sync_assessment_2026-11-11.md).
 Intention/reservation `d5cab4a` was published before implementation. Starting refs:

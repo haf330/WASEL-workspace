@@ -1,6 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Menu copy status — 2026-11-11
+
+Owner-led experiment, workspace only; no product status or dashboard count changes.
+R109 (`refused-really-postponed`) reached a report after two questions with the right
+cause; the merchant was not asked, so the customer's exact date is missing (also R107);
+no fix chosen. Since then: the merchant's rejection appears in the report, and corrected
+yes/no answers use one general rule (E8-only mechanism and its reader harness removed).
+Next: owner decides on the missing-date gap, then single plays of other scenarios.
+
 ## Reader-only increment — harness verified, live access blocked, 2026-11-11
+
+**Superseded 2026-11-11:** harness removed with the E8 mechanism (restore from `0ef2afd`).
 
 Owner-authorized [seven-case reader probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
 followed published reservation `4444d30` and frozen pre-call cases/harness `df3fe5c`.
@@ -13,6 +24,8 @@ Dashboard completion counts/status, application README/product scope, broader
 haf330 ownership/R109, D1, M64 and T009 remain unchanged.
 
 ## Bounded E8 correction increment — offline mechanics, 2026-11-11
+
+**Superseded 2026-11-11:** replaced by one rule for every yes/no item in the menu copy.
 
 Owner's “go ahead” authorized the [E8 correction boundary](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
 after published reservation `d5cab4a`. Supplied reader outputs now update the linked

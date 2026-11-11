@@ -8,6 +8,10 @@ Owner (haf330), after reading what Moustafa's session changed in the menu copy: 
 - Record in the handoff and team workflow that `experiments/coordination-chain/menu/` is haf330's: other sessions do not edit it without the owner's explicit approval.
 Not touched: `experiments/coordination-facts/` (Moustafa's), the split, the application. Checks: offline suite, Ruff; no live call, no bench. Base application `47c47d7`, workspace `d1cd7d6`.
 
+### Progress — 2026-11-11
+
+Done as planned. `menu.py` lost the E8-only code (about 90 lines); every yes/no item now stays offered to the reader with `answered_so_far`, and the reader prompt gained one sentence for it (the E8 paragraph removed). One new offline check: "I called" then "I said I called, but I did not" swaps the which-number item for the why-not and parcel items; a reply with no plain answer keeps the earlier one. 120 checks pass (menu, split, play), Ruff clean. Not run live. Four files removed, two review notes marked superseded, ownership written in `latest/team_workflow.md` and the menu README; living documents marked.
+
 ## Menu copy: the merchant's rejection in the report — intention, 2026-11-11
 
 Owner (haf330), after play R109 (report after two questions, right cause; the merchant's rejection missing from "What each person said", as in R105): approved one fix. Code adds the merchant's rejection, as written, as the merchant's first line in that section. No model call, no prompt change. Not approved: any change to make the merchant be asked before the report (the owner rejected forcing a question, asking at the start, and a prompt sentence); still under discussion. Checks: offline suite, Ruff. No live call needed, no bench. Menu copy only; split and application unchanged. Base application `47c47d7`, workspace `197e614`.

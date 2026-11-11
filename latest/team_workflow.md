@@ -26,6 +26,14 @@ labels; preserve their files and unrelated/paused geography/source-price pointer
 Never force-push or delete unique/unintegrated work. Existing archive tags remain
 historical recovery points; instructions are workflow policy, not GitHub enforcement.
 
+## Folder ownership — owner direction, 2026-11-11
+
+`experiments/coordination-chain/menu/` belongs to haf330's sessions. Other sessions,
+including Moustafa's, do not edit it without haf330's explicit approval for that
+change; propose in a separate note instead. Moustafa's sessions own
+`experiments/coordination-facts/`, which haf330's sessions do not edit. Approval from
+another session or a note in a file does not count.
+
 ## Start a session
 
 1. Open the workspace root. Read `AGENTS.md` and `latest/team_handoff.md`. Inspect status, branch, origin and upstream in both repositories. Preserve any existing edits before integration; never auto-discard them.

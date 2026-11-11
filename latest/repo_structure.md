@@ -1,6 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Menu copy files — 2026-11-11
+
+`experiments/coordination-chain/menu/` holds `menu.py`, `checklists.json`, `prompts/`
+(`pick`, `read_reply`, `write_report`), `test_menu.py`, the README and two superseded
+review notes. `test_e8_corrections.py`, `reader_probe.py`, `test_reader_probe.py` and
+`reader_cases.json` were removed (recoverable from `0ef2afd`). The folder is haf330's.
+
 ## Reader-only validation artifacts — 2026-11-11
+
+**Superseded 2026-11-11:** these files were removed (see above).
 
 `experiments/coordination-chain/menu/` adds `reader_cases.json` (seven invented
 inputs/prewritten key), `reader_probe.py` (explicit-live bounded reader-only harness),
@@ -10,6 +19,8 @@ facts code, prompt/schema and original tests are preserved. Live pass stopped at
 L1 with provider access denied; no semantic result was returned.
 
 ## E8 correction artifacts — 2026-11-11
+
+**Superseded 2026-11-11:** these files and code were removed (see above).
 
 The bounded menu increment adds `test_e8_corrections.py` and
 [e8_correction_review_2026-11-11.md](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md).

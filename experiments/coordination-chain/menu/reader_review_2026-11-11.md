@@ -1,5 +1,9 @@
 # E8 reader-only validation — access failure recorded, 2026-11-11
 
+> **Superseded 2026-11-11 (owner, haf330).** The mechanism described here was replaced by one rule for every yes/no item;
+> see the [menu README](README.md#corrected-yesno-answers-owner-2026-11-11). Its code, checks and harness were removed and can be
+> restored from `0ef2afd`. Kept as history.
+
 **Live semantic validation remains incomplete.** One request for L1 reached the
 configured provider path and returned `provider_access_denied`; no reader completion
 was returned. L2–L7 were not attempted. This is an access failure, not evidence of

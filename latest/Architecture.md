@@ -1,6 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Menu copy: one rule for corrected yes/no answers — 2026-11-11
+
+Owner (haf330) replaced the E8-only correction mechanism (sections below, now superseded)
+with one rule in the [menu copy](../experiments/coordination-chain/menu/README.md): every
+yes/no checklist item stays visible to the reply reader after it is answered, and a later
+plain yes or no from the same person replaces it; dependent items follow. Whether a reply
+is a correction or a separate later attempt is the reader's judgment. Offline checks only;
+not run live. The menu folder is haf330's; other sessions do not edit it without approval.
+
 ## E8 reader-only access check — live semantics incomplete, 2026-11-11
+
+**Superseded 2026-11-11:** the harness was removed with the E8 mechanism (restore from `0ef2afd`).
 
 A bounded [reader-only probe](../experiments/coordination-chain/menu/reader_review_2026-11-11.md)
 now supplies seven fixed invented contexts to the unchanged reader, with structural
@@ -11,6 +22,8 @@ before a fresh authorized pass. No application, gate/reducer, prompt/schema, D1,
 product/dashboard status/count or broader ownership change. M64/T009 remain open.
 
 ## Bounded E8 correction mechanics — 2026-11-11
+
+**Superseded 2026-11-11:** replaced by the one yes/no rule above.
 
 Owner-authorized workspace-only [menu increment](../experiments/coordination-chain/menu/e8_correction_review_2026-11-11.md)
 links E8 to its reader statement and accepts explicit current-entry corrections

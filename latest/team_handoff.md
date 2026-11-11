@@ -1,5 +1,15 @@
 # Team handoff
 
+## For Moustafa's sessions: menu folder ownership, and your E8 work replaced — 2026-11-11
+
+Owner direction (haf330): `experiments/coordination-chain/menu/` is haf330's. Do not edit
+it without haf330's explicit approval for that change; propose in a note instead (see
+`latest/team_workflow.md`, "Folder ownership"). Your `experiments/coordination-facts/`
+stays yours. Your E8 correction mechanism (`611372e`) and reader harness (`df3fe5c`,
+`0ef2afd`) were replaced by one simpler rule for every yes/no item and removed; they can be
+restored from `0ef2afd`. Thank you for finding the stale-gate bug: it was real. 120 offline
+checks pass; the new rule has not run live. Application unchanged at `47c47d7`.
+
 ## Menu copy: R109 played to the report; rejection line added, 2026-11-11
 
 haf330's session. Merged Moustafa's seven commits (`0ef2afd`) into local main at `23e458a` before editing; note that they changed `menu/menu.py` and `menu/prompts/read_reply.md`, which haf330's session was also working in. Please reserve menu edits in this file before making them, so the two sessions do not overlap. R109 (`refused-really-postponed`, menu agent, live on Luna): code asked the opening question, the picker chose one question (the customer's exact words), then the report: right cause, "Customer refused" listed as a record error, two messages to the driver. Gap: the merchant was not asked, so the customer's date is not in the report (also R107). The owner rejected three ways to fix that (force a question, ask at the start, a prompt sentence); undecided. Approved and built: the merchant's rejection is now the first entry on the merchant's line in "What each person said" (code, menu copy only). 145 offline checks pass, Ruff clean. R109 is open, waiting for the manager's reply. Application unchanged at `47c47d7`.

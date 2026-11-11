@@ -156,6 +156,31 @@ def test_the_list_follows_what_the_reader_recorded(tmp_path, models):
     assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "does not apply"
 
 
+def test_a_later_plain_answer_corrects_an_earlier_one(tmp_path, models):
+    play = started(tmp_path, models)
+    models.queue("read_reply", read("I called the customer", points=[("Q1", True)], items=[("E8", "yes")]))
+    models.queue("pick", pick("N2"))
+    asyncio.run(play.reply("holder", "I called the customer."))
+    assert "N2" in models.menus()[-1] and not {"E3", "E4"} & set(models.menus()[-1])
+    # The answered yes/no item is still offered to the reader, with the answer so far; a text item is not.
+    offered = {item["id"]: item for item in models.m["read_reply"].seen[-1]["items"]}
+    models.queue("read_reply", read("I did not call", points=[("Q2", True)], items=[("E8", "no")]))
+    models.queue("pick", pick("E3", "E4"))
+    asyncio.run(play.reply("holder", "Sorry, I said I called, but I did not."))
+    offered = {item["id"]: item for item in models.m["read_reply"].seen[-1]["items"]}
+    assert offered["E8"]["answered_so_far"] == "yes" and "E0" not in offered
+    listed = models.menus()[-1]
+    assert {"E3", "E4"} <= set(listed) and "N2" not in listed
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["found_so_far"]}
+    assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "answered"
+    # A reply that mentions it without a plain yes or no keeps the answer.
+    models.queue("read_reply", read("No point", points=[("Q3", True), ("Q4", False)], items=[("E8", None)]))
+    models.queue("pick", pick("E4"))
+    asyncio.run(play.reply("holder", "There was no point calling."))
+    assert {i["id"]: i for i in models.m["pick"].seen[-1]["found_so_far"]}["E8"]["answer"] == "no"
+    assert "answered_so_far" in menu.PROMPT["read_reply"] and "said_index" not in menu.PROMPT["read_reply"]
+
+
 def test_a_bad_pick_is_refused_and_code_falls_back(tmp_path, models):
     play = started(tmp_path, models)
     models.queue("read_reply", read("I did not call", points=[("Q1", True)], items=[("E8", "no")]))
