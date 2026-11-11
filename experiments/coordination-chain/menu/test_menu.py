@@ -115,7 +115,7 @@ def test_every_condition_names_a_yes_no_item_of_its_own_list():
             for group in (item.get("when") or {}).values():
                 for other in group:
                     assert items[other].get("answer") == "yes_no", (item["id"], other)
-    assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "N2"}
+    assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "N2", "N6"}
 
 
 def test_code_opens_the_case_without_a_pick(tmp_path, models):
@@ -195,15 +195,21 @@ def test_what_someone_can_do_now_is_known_only_by_asking_them(tmp_path, models):
     asyncio.run(play.reply("holder", "I called once each time, no answer, so I could not deliver."))
     assert not [i for i in models.m["read_reply"].seen[-1]["items"] if i["id"].startswith("F")]
     models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
-    models.queue("pick", pick("F1"))
+    models.queue("pick", pick("N6"))
     asyncio.run(play.reply("holder", "I called 03 222333."))
+    # R111: the driver's side alone does not give why nobody answered; the customer's side comes first.
+    listed = models.menus()[-1]
+    assert "N6" in listed and not {"F1", "REPORT"} & set(listed)
+    models.queue("read_reply", read("The customer works until 5pm", points=[("Q3", True)], items=[("N6", None)]))
+    models.queue("pick", pick("F1"))
+    asyncio.run(play.reply("merchant", "The customer works until 5pm."))
     listed = models.menus()[-1]
     assert {"F1", "REPORT"} <= set(listed)
     found = {item["id"]: item for item in models.m["pick"].seen[-1]["found_so_far"]}
     assert "F1" not in found  # still open: nobody asked him
     assert models.m["write_message"].seen[-1]["points"] == ["whether you could still deliver it on this trip"]
     # Asked, he answers: now his own word counts, and the other same-trip items drop out.
-    models.queue("read_reply", read("My route passes there only in the morning", points=[("Q3", True)],
+    models.queue("read_reply", read("My route passes there only in the morning", points=[("Q4", True)],
                                     items=[("F1", "no")], not_this_outing=True, by="self"))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
