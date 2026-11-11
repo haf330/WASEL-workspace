@@ -4,6 +4,8 @@
 
 Owner (haf330): "run a play then". One live replay of no-answer-bad-hour on `e93572f` (the agent thinks and chooses from the whole checklist; code validates), the owner playing the people, to compare with R110 and R113. Watch the reader for over-answering and the thinking for how it uses the possible causes. No fix without the owner's yes. No bench. Base application `47c47d7`.
 
+R114 stopped by the owner after three questions; the owner will now review every prompt, check, rule and loop himself, piece by piece. Owner decision (2026-11-11): what the record shows is taken as true unless something points to a mistake in it; the `record_shows` note ("Nobody has said it") goes too far and is to be revised in that review.
+
 ## Menu copy: the agent thinks and chooses from the whole checklist; code validates — intention, 2026-11-11
 
 Owner (haf330): "the agent thinks, chooses from the checklist what fits, code validates, and then writing"; "let's do it". Planned in the menu copy (from `ed10f41`):
