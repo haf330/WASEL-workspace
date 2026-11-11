@@ -514,7 +514,7 @@ def test_the_deciding_step_keeps_open_questions_and_ways_forward_but_no_states()
     assert not hasattr(split, "PersonState") and not hasattr(split, "Situation")
     assert "**What code keeps for you.**" in split.PROMPT["decide"]
     assert "`states`:" not in split.PROMPT["decide"] and "`differences`:" not in split.PROMPT["decide"]
-    assert set(split.ReplyRead.model_json_schema()["properties"]) == {"said", "replaces", "points", "asks_us"}
+    assert set(split.ReplyRead.model_json_schema()["properties"]) == {"said", "replaces", "points", "asks_us", "parcel_with_them"}
     reader = split.PROMPT["read_reply"]
     assert "add nothing, interpret nothing, and judge nothing" in reader
     assert "Something added to an earlier entry replaces nothing, and so does a later attempt or event" in reader
@@ -942,7 +942,7 @@ def test_a_request_to_find_the_cause_does_not_use_up_the_one_request(folder, mod
     play = started(folder, models, tmp_path)
     confirmed(play, models)
     answered_by_holder(play, models, ("Q1", True))
-    models.queue("decide", asking("merchant", ("Call the customer now and ask what happened", "cause", None, None),
+    models.queue("decide", asking("merchant", ("Call the customer now to ask what happened", "cause", None, None),
                                   kind="request"))
     models.queue("write_message", text("Could you call the customer now and ask what happened?"))
     asyncio.run(play.reply("holder", "It rang."))
@@ -1058,3 +1058,60 @@ def test_the_checklist_has_a_small_required_core_of_single_facts_and_the_list_ma
     decide = split.PROMPT["decide"]
     assert "The list is chosen by the recorded reason, which may be wrong" in decide
     assert "Ask any other item only when its answer would change what should happen next." in decide
+
+
+# Fixes after R103 (owner, 2026-11-11)
+
+
+def test_a_point_holding_several_things_is_refused(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    models.queue("decide", asking("merchant", ("Whether you spoke to the customer and what they said", "cause", None, None)),
+                 asking("merchant", ("Whether you spoke to the customer", "cause", None, None)))
+    models.queue("write_message", text("Have you spoken to the customer?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    assert "holds several things" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "Have you spoken to the customer?" in sent_to(play, "Merchant")[-1]
+
+
+def test_no_way_forward_is_asked_while_the_holder_says_the_parcel_is_not_with_them(folder, models, tmp_path):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    held = read(("The parcel is not with me", "self"), points=[("Q1", True)])
+    held["parcel_with_them"] = "no"
+    models.queue("read_reply", held)
+    models.queue("decide",
+                 asking("parcel_holder", ("Can you deliver on this outing", "way_forward", "ability", None), cause=FOUND),
+                 asking("merchant", ("Which number you have", "cause", None, None)))
+    models.queue("write_message", text("Which number do you have for the customer?"))
+    asyncio.run(play.reply("holder", "I don't have it."))
+    assert "says the parcel is not with them" in models.m["decide"].seen[-1]["not_done"][0]
+
+
+def test_skip_ids_are_read_from_a_leading_id_or_a_range_and_others_are_refused(folder, models, tmp_path, checklists):
+    play = started(folder, models, tmp_path)
+    confirmed(play, models)
+    answered_by_holder(play, models, ("Q1", True))
+    loose = asking("merchant", ("Which number you have", "cause", None, None))
+    loose["skip"] = [{"item": "P3: what happened", "because": "Already said."}, {"item": "E6-E7", "because": "No."}]
+    bad = asking("merchant", ("Which number you have", "cause", None, None))
+    bad["skip"] = [{"item": "the call items", "because": "No call."}]
+    models.queue("decide", bad, loose)
+    models.queue("write_message", text("Which number do you have for the customer?"))
+    asyncio.run(play.reply("holder", "It rang."))
+    seen = models.m["decide"].seen[-1]
+    assert "skip names the call items, which match no checklist id" in seen["not_done"][0]
+    models.queue("read_reply", read(("03 765432", "self"), points=[("Q2", True)]))
+    models.queue("decide", asking("parcel_holder", ("Which number you called", "cause", None, None)))
+    models.queue("write_message", text("Which number did you call?"))
+    asyncio.run(play.reply("merchant", "03 765432."))
+    items = {item["id"]: item["status"] for item in models.m["decide"].seen[-1]["checklist"]["items"]}
+    assert items["P3"] == items["E6"] == items["E7"] == "not needed"
+
+
+def test_partial_answers_count_and_checklist_wording_stays_out():
+    assert "or any part of it" in split.PROMPT["read_reply"] and "`parcel_with_them`" in split.PROMPT["read_reply"]
+    assert "never in the checklist's wording" in split.PROMPT["decide"]
+    assert "or a checklist's wording" in split.PROMPT["write_message"]
+    assert "When no way forward is left within the same outing, report." in split.PROMPT["decide"]

@@ -38,6 +38,7 @@ PROMPT = {path.stem: path.read_text(encoding="utf-8") for path in PROMPTS.glob("
 ROLES = json.loads(Path(__file__).with_name("roles.json").read_text(encoding="utf-8"))["limits"]
 # Checklists per recorded reason (owner, 2026-11-10): drafts until T009.
 CHECKLISTS = json.loads(Path(__file__).with_name("checklists.json").read_text(encoding="utf-8"))
+POINT_LIMIT = 90
 COVERED = ("answered", "checked", "not needed", "nobody to ask", "asked twice, not answered", "no reply")
 LOCAL = ZoneInfo("Asia/Beirut")
 MAX_STEPS_PER_WAKE = 8
@@ -183,7 +184,7 @@ class Scenario(Record):
 
 
 class Skip(Record):
-    item: str = Field(max_length=8)
+    item: str = Field(max_length=40)
     because: str = Field(max_length=300)
 
 
@@ -249,6 +250,8 @@ class ReplyRead(Record):
     replaces: tuple[str, ...] = ()
     points: tuple[PointRead, ...] = ()
     asks_us: str | None = Field(default=None, max_length=300)
+    # Whether this reply says the parcel is, or is not, physically with this person (owner, 2026-11-11).
+    parcel_with_them: Literal["yes", "no"] | None = None
 
 
 class Correction(Record):
@@ -432,6 +435,10 @@ class SplitAgent(ToolLoopAgent):
         return WakeOutcome("stalled", "step_limit")
 
     async def _carry_out(self, case, tools, step, stage):
+        unread = self._unread_skips(tools, step)
+        if unread:
+            return None, [(f"skip names {', '.join(unread)}, which match no checklist id. Give one id per skip, "
+                           "such as \"N2\", and say why in because.")]
         allowed = ("tell", "wait") if stage != "investigating" else None
         if allowed and step.next not in allowed:
             return None, [f"At stage {stage} only tell and wait are allowed."]
@@ -623,9 +630,11 @@ class SplitAgent(ToolLoopAgent):
         checked = {event.data["step"].get("check") for event in self._events(tools, "chain_step")
                    if event.data["step"].get("next") == "check"}
         skips = {}
+        known = {item["id"] for item in items}
         for event in self._events(tools, "chain_step"):
             for skip in event.data["step"].get("skip") or ():
-                skips[skip["item"]] = skip["because"]
+                for item_id in self._skip_ids(skip["item"], known):
+                    skips[item_id] = skip["because"]
         result = []
         for item in items:
             status = "open"
@@ -653,6 +662,28 @@ class SplitAgent(ToolLoopAgent):
             result.append(entry)
         return result
 
+    def _parcel_not_with_holder(self, tools) -> bool:
+        """The latest thing any parcel holder said about having the parcel, if anything, is that they do not."""
+        latest = None
+        for event in self._events(tools, "reply_read"):
+            if event.data["role"] == CoordinationRole.PARCEL_HOLDER.value and event.data["read"].get("parcel_with_them"):
+                latest = event.data["read"]["parcel_with_them"]
+        return latest == "no"
+
+    @staticmethod
+    def _skip_ids(raw: str, known) -> list[str]:
+        """The ids a skip names: a leading id ("N2: because ..."), or a range ("N2-N5")."""
+        found = re.match(r"\s*([A-Z])(\d+)\s*[-–]\s*(?:\1)?(\d+)\b", raw)
+        if found:
+            letter, first, last = found.group(1), int(found.group(2)), int(found.group(3))
+            return [f"{letter}{n}" for n in range(first, last + 1) if f"{letter}{n}" in known]
+        found = re.match(r"\s*([A-Z]\d+)\b", raw)
+        return [found.group(1)] if found and found.group(1) in known else []
+
+    def _unread_skips(self, tools, step) -> list[str]:
+        known = {item["id"] for item in self._checklist(tools)}
+        return [skip.item for skip in step.skip if not self._skip_ids(skip.item, known)]
+
     def _open_required(self, tools) -> list[dict]:
         """Required items not yet covered (owner, 2026-11-11: only a small core is held; the rest is guidance)."""
         return [item for item in self._checklist(tools) if item.get("required") and item["status"] not in COVERED]
@@ -677,7 +708,14 @@ class SplitAgent(ToolLoopAgent):
         thread_id = str(thread.thread_id) if thread else None
         known_items = {item["id"] for item in self._checklist(tools)}
         open_items = self._open_required(tools)
+        parcel_gone = self._parcel_not_with_holder(tools)
         for point in message.points:
+            if len(point.text) > POINT_LIMIT or " and " in f" {point.text.lower()} " or point.text.count(",") >= 2:
+                problems.append(f"'{point.text}' holds several things. Each point asks one thing, in a few words: "
+                                "split it, and ask at most two points in one message.")
+            if point.purpose == "way_forward" and parcel_gone:
+                problems.append("The parcel holder says the parcel is not with them, so nothing can be delivered on "
+                                "this outing; getting it delivered later is the Branch Manager's. Report.")
             if point.item is not None and point.item not in known_items:
                 problems.append(f"item {point.item} is not in your checklist.")
             if point.purpose == "way_forward":
