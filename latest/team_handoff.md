@@ -1,5 +1,11 @@
 # Team handoff
 
+## Menu test copy of the coordination agent — built, first play open, 2026-11-11
+
+Owner: haf330's session, sequential workspace main. Application unchanged at `47c47d7` on `stage4-agent-redesign`. After a design review of the split (the deciding prompt had grown to 3,044 words, and code rules acted on labels the deciding call wrote about itself), the owner asked for a menu design. Built as a separate test copy, [`experiments/coordination-chain/menu/`](../experiments/coordination-chain/menu/README.md): code works out each checklist item's state from what the reply reader recorded and from what was asked, lists the allowed moves, and a small `pick` call chooses. The split stays at `0c07db9` and is imported, not copied. `play.py` accepts `--agent menu`.
+
+Evidence: 119 offline checks pass (14 menu, 93 split, 12 play), Ruff clean. Live on Luna: only the opening message (R109, open). The reader's new fields and the pick call have not run live, so nothing is claimed about behaviour. No bench (owner's rule: only when asked). Checklists and conditions are drafts under T009. Moustafa's `experiments/coordination-facts/` was not touched. Next: the owner plays R109, one scenario at a time.
+
 ## D1 clarification proposal — complete draft, reservation closes on publication, 2026-11-10
 
 Owner: Moustafa's Codex session, sequential workspace main. Refreshed workspace

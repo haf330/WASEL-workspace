@@ -10,6 +10,10 @@ Owner (haf330), after the design review below: "yes build it". Planned: a separa
 - Writers and the small readers stay as in the split.
 Defaults taken, told to the owner: code runs the tools and the opening question itself; no cap on optional questions yet. Checks: an offline suite with scripted calls, Ruff, one live first message on Luna. No bench. No application change. Base application `47c47d7` on `stage4-agent-redesign`, workspace `18ecb3b`.
 
+### Progress — 2026-11-11
+
+Built: `experiments/coordination-chain/menu/` (`menu.py`, `checklists.json` with testable conditions, prompts for `pick`, `read_reply` and `write_report`, `test_menu.py`, README) and `--agent menu` in the play tool. The pick prompt is 375 words (the split's deciding prompt is 3,044). 14 menu checks pass with the 93 split and 12 play checks (119), Ruff clean. One live first message on Luna (R109, `refused-really-postponed`, open for the owner to play): code ran both tools and asked the holder "What happened with this delivery?" with no pick call. The reader and the pick have not run live yet. Not built: closing on new company steps; several holders (items go to the latest one). Two small departures from what the owner was told: required items must be included in a pick while one is listed, and the free question is offered to either person until one is asked.
+
 ## Design review of the split agent — record, 2026-11-11
 
 Owner (haf330) declined the bench for now and asked for an explanation of how the split works today (prompt, code checks, calls, loop) and what the design issue is. Analysis only, given in chat; this entry was written with the answer, not before it. Nothing built, no play, no bench, no model call. Split unchanged at `0c07db9`; application `47c47d7` on `stage4-agent-redesign`; workspace after `bd85efb`.

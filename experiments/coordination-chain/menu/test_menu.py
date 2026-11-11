@@ -1,0 +1,304 @@
+"""Offline checks of the menu design, with every model call scripted: no key, no paid calls.
+
+    uv run --project WASEL pytest experiments/coordination-chain/menu/test_menu.py -q
+"""
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
+import menu
+import play as tool
+from wasel_core.geography.execution import GeographicLimits
+
+NO_ANSWER = "parcel-never-with-driver"
+REFUSED = "refused-really-postponed"
+
+
+class Script:
+    def __init__(self, default=None):
+        self.replies, self.seen, self.default = [], [], default
+
+    async def complete(self, messages, context):
+        self.seen.append(json.loads(messages[-1]["content"]))
+        if self.replies:
+            reply = self.replies.pop(0)
+        elif self.default is not None:
+            # A callable default gives each call its own words: code refuses to send the same text twice.
+            reply = self.default(len(self.seen)) if callable(self.default) else self.default
+        else:
+            raise AssertionError("No scripted reply left")
+        return json.dumps(reply, ensure_ascii=False)
+
+
+class Models:
+    def __init__(self):
+        self.m = {name: Script() for name in menu.SCHEMAS}
+        self.m["read_confirmation"].default = {"status": "confirmed", "corrections": []}
+        self.m["read_reply"].default = {"said": [], "replaces": [], "points": [], "asks_us": None}
+        self.m["write_message"].default = lambda n: {"text": f"A question {n}.", "arabic_text": f"سؤال {n}."}
+
+    def factory(self, store, messaging, company, policy, clock):
+        return menu.menu_coordinator(
+            store, messaging, company, policy, clock,
+            actor_reference=tool.probe.ACTOR,
+            calls=menu.MenuCalls(self.m),
+            limits=GeographicLimits(model_attempts=500, total_seconds=600),
+            allowance=None,
+        )
+
+    def queue(self, name, *replies):
+        self.m[name].replies.extend(replies)
+
+    def menus(self):
+        return [[move["id"] for move in seen["menu"]] for seen in self.m["pick"].seen]
+
+
+def pick(*moves, **fields):
+    return {"why": "Because.", "moves": list(moves), **fields}
+
+
+def read(*said, points=(), items=(), not_this_outing=None, asks_us=None):
+    return {"said": [{"text": words, "of": "self"} for words in said], "replaces": [],
+            "points": [{"id": i, "answered": a} for i, a in points],
+            "items": [{"id": i, "value": v} for i, v in items], "not_this_outing": not_this_outing,
+            "asks_us": asks_us}
+
+
+REPORT = {
+    "problem_clear": True, "where_it_stands": "The parcel was never loaded.", "record_errors": [],
+    "suggestion": "Check the warehouse.", "why": "The driver does not have it.", "if_no_response": None,
+}
+
+
+@pytest.fixture
+def models():
+    return Models()
+
+
+def started(tmp_path, models, scenario=NO_ANSWER):
+    play = tool.Play.create(tool.find_case(scenario), tmp_path / "state", "Offline check.", models.factory,
+                            tmp_path / "records", agent="menu")
+    asyncio.run(play.open_case())
+    return play
+
+
+def sent_to(play, label):
+    return [entry["text"] for entry in play.transcript() if entry["who"] == f"To {label}"]
+
+
+def steps(play):
+    return [event.data for event in play._trace() if event.kind == "menu_step"]
+
+
+def test_a_condition_holds_only_on_recorded_answers():
+    when = {"any": {"E5": "no", "E8": "no"}, "none": {"E5": "yes", "E8": "yes"}}
+    assert not menu.holds(when, {})
+    assert menu.holds(when, {"E8": "no"})
+    assert not menu.holds(when, {"E5": "no", "E8": "yes"})  # a real call: the no-attempt items stay out
+    assert menu.holds({"all": {"E8": "yes"}}, {"E8": "yes"}) and not menu.holds({"all": {"E8": "yes"}}, {"E8": None})
+    assert menu.holds(None, {})
+
+
+def test_every_condition_names_a_yes_no_item_of_its_own_list():
+    for reason in [None, *menu.CHECKLISTS["reasons"]]:
+        items = {item["id"]: item for item in menu.items_for(reason)}
+        assert len(items) == len(menu.items_for(reason))
+        for item in items.values():
+            assert item.get("tool") or item["ask"]
+            for group in (item.get("when") or {}).values():
+                for other in group:
+                    assert items[other].get("answer") == "yes_no", (item["id"], other)
+    assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "N2"}
+
+
+def test_code_opens_the_case_without_a_pick(tmp_path, models):
+    play = started(tmp_path, models)
+    assert models.m["pick"].seen == []
+    [holder] = sent_to(play, "Parcel holder")
+    [merchant] = sent_to(play, "Merchant")
+    assert "please check these details" in holder and "A question 1." in holder
+    assert "please check these details" in merchant and "A question" not in merchant
+    assert models.m["write_message"].seen[0]["points"] == ["what happened with this delivery"]
+    assert [event.data["tool"] for event in play._trace() if event.kind == "menu_check"] == [
+        "order_details", "earlier_cases"]
+    [step] = steps(play)
+    assert step["chosen"] == ["E0"] and step["picked_by"] == "code"
+
+
+def test_the_list_follows_what_the_reader_recorded(tmp_path, models):
+    play = started(tmp_path, models)
+    # A label only: the account is not given, and nothing says whether a call was made.
+    models.queue("read_reply", read("No answer from the customer", points=[("Q1", False)]))
+    models.queue("pick", pick("E8", "E0"))
+    asyncio.run(play.reply("holder", "No answer."))
+    [listed] = models.menus()
+    assert {"E0", "E8", "E5", "FREE:parcel_holder"} <= set(listed)
+    # Nothing shows a missed attempt yet, the merchant has not confirmed, and required items are open.
+    assert not {"E3", "E4", "N2", "F1", "REPORT", "E6"} & set(listed)
+    read_input = models.m["read_reply"].seen[-1]
+    assert {"id": "E8", "fact": "Whether the driver called or spoke to the customer", "answer": "yes_no"} in read_input["items"]
+    assert all(item["id"] not in ("E1", "E6") for item in read_input["items"])
+    assert models.m["write_message"].seen[-1]["points"] == ["whether you called the customer",
+                                                           "what happened with this delivery"]
+    # He did not call: the call items drop out, and why-not and the parcel question become required.
+    models.queue("read_reply", read("I did not call", points=[("Q2", True), ("Q3", True)], items=[("E8", "no")]))
+    models.queue("pick", pick("E3", "E4"))
+    asyncio.run(play.reply("holder", "I did not call. Nothing to add."))
+    listed = models.menus()[-1]
+    assert {"E3", "E4"} <= set(listed) and not {"N2", "N4", "E8", "E0", "REPORT", "F1"} & set(listed)
+    found = {item["id"]: item for item in models.m["pick"].seen[-1]["found_so_far"]}
+    assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "does not apply"
+
+
+def test_a_bad_pick_is_refused_and_code_falls_back(tmp_path, models):
+    play = started(tmp_path, models)
+    models.queue("read_reply", read("I did not call", points=[("Q1", True)], items=[("E8", "no")]))
+    models.queue("pick", pick("REPORT"), pick("E5"), pick("E3", "FREE:merchant", free_question="who called"))
+    asyncio.run(play.reply("holder", "I did not call."))
+    refusals = [seen.get("not_done") for seen in models.m["pick"].seen]
+    assert refusals[0] is None and "not on the list" in refusals[1][0]
+    assert "Required items are still open" in refusals[2][0]
+    last = steps(play)[-1]
+    assert last["chosen"] == ["E3"] and last["picked_by"] == "code" and last["why"] == "Fallback after refused picks."
+    assert models.m["write_message"].seen[-1]["points"] == ["what kept you from going or calling"]
+
+
+def reach_the_parcel_answer(tmp_path, models):
+    play = started(tmp_path, models)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("I did not call", points=[("Q1", True)], items=[("E8", "no")]))
+    models.queue("pick", pick("E3", "E4"))
+    asyncio.run(play.reply("holder", "I did not call."))
+    models.queue("read_reply", read("There was no point", "The parcel is not with me",
+                                    points=[("Q2", True), ("Q3", True)], items=[("E3", None), ("E4", "no")]))
+    return play
+
+
+def test_no_way_forward_is_listed_once_the_parcel_is_not_with_the_holder(tmp_path, models):
+    play = reach_the_parcel_answer(tmp_path, models)
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "No point. I do not have it."))
+    listed = models.menus()[-1]
+    assert "REPORT" in listed and not {"F1", "F2", "F3", "F4", "E3", "E4"} & set(listed)
+    assert {"E5", "E6", "FREE:merchant", "FREE:parcel_holder"} <= set(listed)
+    [report] = sent_to(play, "Branch Manager")
+    assert "The parcel was never loaded." in report and "The parcel is not with me." in report
+    assert "Still open:" not in report
+    assert "found_so_far" in models.m["write_report"].seen[-1] and "menu" not in models.m["write_report"].seen[-1]
+
+
+def test_the_free_question_is_asked_once(tmp_path, models):
+    play = reach_the_parcel_answer(tmp_path, models)
+    models.queue("pick", pick("FREE:parcel_holder", "E5"), pick("FREE:parcel_holder", free_question="where the parcel is"))
+    asyncio.run(play.reply("holder", "No point. I do not have it."))
+    assert "free question needs its words" in models.m["pick"].seen[-1]["not_done"][0]
+    assert models.m["write_message"].seen[-1]["points"] == ["where the parcel is"]
+    models.queue("read_reply", read("Probably at the warehouse", points=[("Q4", True)]))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "Probably at the warehouse."))
+    assert not [i for i in models.menus()[-1] if i.startswith("FREE:")]
+
+
+def test_the_customer_ruling_out_today_removes_the_way_forward(tmp_path, models):
+    play = started(tmp_path, models, REFUSED)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("The customer refused", points=[("Q1", True)], items=[("E0", None)]))
+    models.queue("pick", pick("R1"))
+    asyncio.run(play.reply("holder", "I called and the customer refused."))
+    assert "R1" in models.menus()[-1] and "REPORT" not in models.menus()[-1]
+    models.queue("read_reply", read("The customer said not today, maybe next week", points=[("Q2", True)],
+                                    items=[("R1", None), ("E8", "yes")], not_this_outing=True))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "She said not today, I am not there, maybe next week."))
+    listed = models.menus()[-1]
+    # A real call was made: neither why-not nor the parcel question is listed, and no same-outing item.
+    assert not {"E3", "E4", "F1", "F4"} & set(listed) and {"REPORT", "E6", "R4"} <= set(listed)
+
+
+def test_without_that_word_the_way_forward_is_listed_after_the_required_items(tmp_path, models):
+    play = started(tmp_path, models, REFUSED)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("The customer said the price was wrong", points=[("Q1", True)],
+                                    items=[("E0", None), ("R1", None)]))
+    models.queue("pick", pick("F1"))
+    asyncio.run(play.reply("holder", "At the door she said the price was wrong."))
+    listed = models.menus()[-1]
+    assert "F1" in listed and not {"F2", "F3", "F4"} & set(listed)
+    models.queue("read_reply", read("I can still deliver", points=[("Q2", True)], items=[("F1", "yes")]))
+    models.queue("pick", pick("F4"))
+    asyncio.run(play.reply("holder", "Yes I can."))
+    assert {"F2", "F4"} <= set(models.menus()[-1]) and "F3" not in models.menus()[-1]
+    assert models.m["write_message"].seen[-1]["kind"] == "request"
+
+
+def test_code_waits_while_an_answer_is_owed(tmp_path, models):
+    play = started(tmp_path, models)
+    asyncio.run(play.reply("merchant", "Details are right. Nobody called the customer."))
+    assert models.m["pick"].seen == [] and len(sent_to(play, "Merchant")) == 1
+
+
+def test_an_item_asked_twice_without_an_answer_is_covered_and_reported_as_open(tmp_path, models):
+    play = started(tmp_path, models, REFUSED)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("Refused", points=[("Q1", False)]))
+    models.queue("pick", pick("E0", "R1"))
+    asyncio.run(play.reply("holder", "Refused."))
+    models.queue("read_reply", read("Refused", points=[("Q2", False), ("Q3", False)]))
+    models.queue("pick", pick("R1"))
+    asyncio.run(play.reply("holder", "Refused."))
+    assert "E0" not in models.menus()[-1] and "R1" in models.menus()[-1]
+    models.queue("read_reply", read("Refused", points=[("Q4", False)]))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "Refused."))
+    assert "REPORT" in models.menus()[-1] and not {"E0", "R1"} & set(models.menus()[-1])
+    [report] = sent_to(play, "Branch Manager")
+    assert "Still open:\n- The parcel holder's own account" in report and "- The customer's own words when refusing" in report
+
+
+def test_after_the_report_code_waits_and_an_approval_closes(tmp_path, models):
+    play = reach_the_parcel_answer(tmp_path, models)
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "No point. I do not have it."))
+    picks = len(models.m["pick"].seen)
+    models.queue("read_decision", {"kind": "approve", "quote": "Approved", "what_happens": "The branch checks.",
+                                   "who_must_act": []})
+    asyncio.run(play.reply("manager", "Approved"))
+    assert len(models.m["pick"].seen) == picks
+    assert "closed" in play.status().splitlines()[1]
+
+
+def test_a_new_fact_after_the_report_can_go_to_the_manager(tmp_path, models):
+    play = reach_the_parcel_answer(tmp_path, models)
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "No point. I do not have it."))
+    models.queue("read_reply", read("The customer is leaving tomorrow"))
+    models.queue("pick", pick("UPDATE", note="The merchant says the customer is leaving tomorrow."))
+    # The first try is refused by the sending checks (no Arabic for someone whose language is unknown):
+    # the update stays on the list until one is really sent.
+    models.queue("pick", pick("UPDATE", note="The merchant says the customer is leaving tomorrow."))
+    models.queue("write_message", {"text": "New: the customer is leaving tomorrow.", "arabic_text": None},
+                 {"text": "New: the customer is leaving tomorrow.", "arabic_text": "جديد: الزبون يغادر غدا."})
+    asyncio.run(play.reply("merchant", "By the way the customer leaves tomorrow."))
+    assert models.menus()[-2:] == [["UPDATE", "WAIT"], ["UPDATE", "WAIT"]]
+    assert "leaving tomorrow" in sent_to(play, "Branch Manager")[-1]
+    assert steps(play)[-1]["chosen"] == ["WAIT"]
+
+
+def test_the_pick_prompt_stays_small_and_schemas_load():
+    assert len(menu.PROMPT["pick"].split()) < 600 and "decide" not in menu.PROMPT
+    assert "items" in menu.PROMPT["read_reply"] and "found_so_far" in menu.PROMPT["write_report"]
+    assert set(menu.SCHEMAS) == set(menu.PROMPT)
+    for schema in menu.SCHEMAS.values():
+        schema.model_json_schema()

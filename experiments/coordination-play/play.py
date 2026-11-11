@@ -26,8 +26,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain/split"))
+sys.path.insert(0, str(ROOT / "experiments/coordination-chain/menu"))
 import chain
 import live_probe as probe
+import menu
 import split
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
@@ -96,7 +98,14 @@ def split_factory(store, messaging, company, policy, clock):
     )
 
 
-FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory}
+def menu_factory(store, messaging, company, policy, clock):
+    """The menu design: code lists the allowed moves and Luna picks (owner, 2026-11-11)."""
+    return menu.live_menu_coordinator(
+        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
+    )
+
+
+FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory, "menu": menu_factory}
 
 
 def prepare_live() -> None:
@@ -152,6 +161,8 @@ class Play:
                 "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8") if agent == "reviewed" else None,
                 "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
                 "split_prompts": split.PROMPT if agent == "split" else None,
+                "menu_prompts": menu.PROMPT if agent == "menu" else None,
+                "menu_checklists": menu.CHECKLISTS if agent == "menu" else None,
                 "second_case": second,
             },
             runs=1,
@@ -395,6 +406,11 @@ class Play:
                 share = f" | Share: {m['share']}" if m.get("share") else ""
                 lines.append(f"Message to {m['role']} ({m['kind']}): {m['need']}{share}")
             return "\n".join(lines)
+        if event.kind == "menu_step":
+            return (f"MOVE {at} ({data['stage']}, picked by {data['picked_by']}): {', '.join(data['chosen'])}\n"
+                    f"Listed: {', '.join(data['menu'])}\nWhy: {data['why']}")
+        if event.kind in ("menu_check", "menu_refused", "menu_result"):
+            return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False, default=str)[:600]}"
         if event.kind == "call":
             if data["name"] == "decide":
                 return f"CALL {at}: decide"
