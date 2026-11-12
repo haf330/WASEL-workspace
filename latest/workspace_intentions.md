@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Menu copy: a simpler reader that reads the whole reply — intention, 2026-11-12
+
+Owner (haf330), reviewing the reader piece by piece: remove "interpret nothing, and judge nothing"; the reader should read the whole reply and understand it together instead of splitting it into entries ("the whole thing is too complicated even for me"); for things said unasked, option B ("yes i recommend B"). Planned in the menu copy:
+- The reader gets who wrote, the reply, our last message, the questions we asked them, the yes/no checklist questions they could also settle, and their earlier replies as written.
+- It returns: what they mean (one or two sentences, from the whole reply); for each question we asked, answered or not, with yes or no where it is a yes/no question; any other yes/no checklist question the reply settles with a clear yes or no it states outright (never a same-trip question); whether they take back something they told us before; a question they ask us.
+- Removed: the split into entries, `replaces`, the two kinds of "answered", `not_this_outing` and its "whose words". The same trip is closed only by the answer to the same-trip question (and the parcel not being with the holder, as before).
+- Code keeps each reply word for word; "what each person said" in the report shows the real words.
+Checks: offline suite, Ruff. No play in this change. Base application `47c47d7`, workspace `1463754`.
+
 ## Menu copy: first play of choosing from the whole checklist — intention, 2026-11-11
 
 Owner (haf330): "run a play then". One live replay of no-answer-bad-hour on `e93572f` (the agent thinks and chooses from the whole checklist; code validates), the owner playing the people, to compare with R110 and R113. Watch the reader for over-answering and the thinking for how it uses the possible causes. No fix without the owner's yes. No bench. Base application `47c47d7`.
