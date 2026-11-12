@@ -1,5 +1,30 @@
 # Workspace intentions
 
+## Internal coordination evidence need — intention/reservation, 2026-11-12
+
+Moustafa's Codex session reserves documentation only on workspace main, base
+`6094319` (local deferral intention preserved with incoming `2ecc7b7`). Both origins
+refreshed; application main/origin `3660ed6`, redesign origin `22e8229`. Incoming
+open fixes, saved plays and haf330's reservations inspected and preserved. No
+visible facts collision; unpushed work cannot be excluded. Preserve both unrelated
+untracked files and haf330's menu/open ownership.
+
+Publish before substantive assessment. Record owner's R058 human-exercise deferral:
+no reviewer answers or human evaluation result exist; operational readability is
+not a requirement for this internal evidence artifact. Trace at most one concrete
+consumer of attributed evidence/corrections/uncertain scope through current producer,
+representation and consequence; distinguish main, redesign and workspace experiments.
+Compare existing mechanism with frozen facts, require a demonstrated unmet need,
+and deliver one concise source-backed note recommending freeze/no work or one
+bounded proposal with checks and unresolved decisions. Documentation and required
+latest records only. D1 unapproved. No implementation/integration, semantics,
+mappings, fixtures/tests, report output, D3 breadth/order, saved plays, menu/open/split,
+application, dashboard/counts, model/provider calls or messages to others. Run existing
+offline facts checks and lint/format, review exact staged diff/whitespace, refresh
+both origins for collisions, publish and verify refs and both statuses. No accuracy,
+model-quality, company-policy adoption or runtime-readiness claim. This is intent,
+not completed evidence; reservation closes only with published completion record.
+
 ## Defer R058 human exercise — intention, 2026-11-12
 
 Owner explicitly defers the exercise: record deferred, neither passed nor failed;
