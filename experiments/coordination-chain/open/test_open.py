@@ -163,7 +163,7 @@ def test_ledger_entries_must_name_asked_questions_by_id(tmp_path, models):
     play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
     reading = {"addressed": True, "known": True, "part_unknown": None, "refs": []}
     models.queue("decide", step("wait", ledger=[{"question": "What happen", **reading}]),
-                 step("wait", ledger=[{"question": "Q1", **reading}]))
+                 step("wait", ledger=[{"question": "Q1: What happened?", **reading}]))
     asyncio.run(play.reply("holder", "I called twice, no answer."))
     seen = models.m["decide"].seen[-1]
     assert seen["not_done"] == [("ledger names What happen, which are not question ids. Use the `id` of a question "
@@ -172,6 +172,7 @@ def test_ledger_entries_must_name_asked_questions_by_id(tmp_path, models):
                  step("wait"))
     asyncio.run(play.reply("merchant", "Details are right."))
     assert models.m["decide"].seen[-1]["questions_asked"][0]["known"] is True
+    assert open_design.question_id("Q12: Please tell") == "Q12" and open_design.question_id("Q3") == "Q3"
     assert "naming it by its `id`" in open_design.PROMPT["decide"]
     assert "any request WASEL itself made" in open_design.PROMPT["write_report"]
 

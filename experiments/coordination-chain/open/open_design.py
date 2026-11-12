@@ -15,6 +15,7 @@ The split supplies confirmations, sending, reminders and everything after the re
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Literal
@@ -56,7 +57,7 @@ class Note(Record):
 class LedgerUpdate(Record):
     """The decider's reading of where one asked question stands. Whether a reply came is code's to say."""
 
-    question: str = Field(max_length=12)
+    question: str = Field(max_length=80)  # its id, read from the start (R122)
     addressed: bool
     known: bool
     part_unknown: str | None = Field(default=None, max_length=300)
@@ -149,6 +150,12 @@ class OpenCalls(split.Calls):
             trace("call", name=name, result=result.model_dump(mode="json"), model=cost)
             return result
         raise DependencyFailure("invalid_model_output")
+
+
+def question_id(raw: str) -> str:
+    """The leading question id, as in "Q1" or "Q1: Please…" (R122: the decider added the question's start)."""
+    found = re.match(r"\s*(Q\d+)\b", raw)
+    return found.group(1) if found else raw.strip()
 
 
 def playbook_for(reason: str | None) -> dict:
@@ -263,7 +270,7 @@ class OpenAgent(split.SplitAgent):
         readings = {}
         for event in self._events(tools, "open_step"):
             for entry in event.data["step"].get("ledger") or ():
-                readings[entry["question"]] = entry
+                readings[question_id(entry["question"])] = entry
         ledger = []
         for event in self._events(tools, "open_asked"):
             data = event.data
@@ -317,7 +324,7 @@ class OpenAgent(split.SplitAgent):
             step = await self._call(tools, "decide", self._open_file(tools, stage, not_done))
             bad = self._bad_refs(tools, step)
             asked = {event.data["id"] for event in self._events(tools, "open_asked")}
-            unknown = sorted({entry.question for entry in step.ledger} - asked)
+            unknown = sorted({entry.question for entry in step.ledger if question_id(entry.question) not in asked})
             if bad:
                 not_done = [(f"Message numbers {', '.join(map(str, bad))} are not in this case. Cite only the "
                              "`number` of a message in `messages`.")]

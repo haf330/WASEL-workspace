@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Open design: read the leading id in ledger entries — intention, 2026-11-12
+
+Owner (haf330): "Yes, fix and retry". In R122 the decider wrote ledger ids as "Q1: Please…"; the id check accepted only a bare "Q1", refused three times, and the three-refusal stop handed the case to staff. Planned: read the leading question id (`Q` and digits) and accept it; refuse only when no asked id is found. Then retry R122. Checks: offline suite, Ruff. Base application `22e8229` on `stage4-agent-redesign`.
+
+### Progress — 2026-11-12
+
+Done: `question_id` reads the leading id; a ledger entry may now be up to 80 characters (it was 12, so a longer entry would also have failed the schema). The ledger check accepts "Q1: …". Checks pass, Ruff clean. Retry next.
+
 ## Application: retry rate limits and fall back to Luna via OpenAI — intention, 2026-11-12
 
 Owner (haf330): "yes we should change it and we should have a fallback model"; asked which, chose "Luna via OpenAI". The play error log showed the failures in R120 to R122 were OpenRouter error bodies with code 429 `rate_limit_exceeded` ("temporarily rate-limited upstream. Please retry shortly"), which the application read as a final `model_refused_or_invalid_response`. Planned on application branch `stage4-agent-redesign` (base `47c47d7`): (1) `wasel_runtime/geography/openrouter.py` treats an error body with a temporary code (408, 429, 500, 502, 503, 504) as temporary, so the existing retries (2 s, 6 s) run; (2) `wasel_runtime/coordination_agent.LiveCoordinationModel` tries the next configured candidate when the first stays temporarily unavailable, and records the switch; (3) `examples/coordination-decision.toml` adds a second candidate: the same model `openai/gpt-6-luna` through provider `openai`, same prices and settings. Owner note: the OpenAI provider's data terms are not checked in our records (Azure's were); the settings' `provider_terms_checked` flag is shared. Tests in the application; application README if behaviour docs mention the provider. Then the open play R122 continues. Workspace after `7ae3f03`.
