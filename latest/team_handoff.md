@@ -1,5 +1,9 @@
 # Team handoff
 
+## Application: rate-limit retries and a Luna fallback — 2026-11-12
+
+haf330's session. Live plays failed with OpenRouter error bodies (code 429, "temporarily rate-limited upstream"), which the client read as final. On `stage4-agent-redesign` at `22e8229`: temporary error bodies are retried; the coordination model falls back to the next configured candidate; `examples/coordination-decision.toml` adds GPT-6 Luna through OpenAI after Azure (owner's choice; OpenAI's data terms are not checked in our records). The geography client gets the same error-body rule. Full application suite passes. Application `main` is unchanged.
+
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One
