@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open decider: either side ruling out today rules out this trip — intention, 2026-11-12
+
+Owner (haf330), during R120 ("do it"): the agent asked the driver whether he can still reach the address on this trip after the driver had passed on the customer's "not there to receive the order today". The prompt lists what a trip needs only in the playbook, and example 1 says the driver's ability "needs asking". Planned in `open/prompts/decide.md`: example 1 adds "unless the customer's side has already ruled out today"; the "Keep times apart" line adds that a delivery on this trip needs both sides, and when either side has ruled it out, from anyone's account, it is ruled out and the other side is not asked about it. R120 is in progress and its later wakes will use the new prompt. Checks: offline suite, Ruff. Base application `47c47d7`.
+
 ## Open design: pacing rule and a short-question limit — intention, 2026-11-12
 
 Owner (haf330), stopping R119: bundling "is quite annoying", and asking whether the customer can receive it today after the merchant wrote "another day" comes from the same place, "the model seems eager to get all the info in 1 go"; "ok do these and replay now". Planned: (1) in `open/prompts/decide.md`, a pacing rule: find things over several short messages, most important first; the first message to each person asks for their own account in one open question; then one follow-up at a time; check the notes and the merchant's rejection before asking; the "Before you report" list is for the report, not one message; (2) in code, a question longer than 160 characters (order number not counted) is refused with the reason. Then one live replay of refused-really-postponed, as the owner asked. No bench. Base application `47c47d7`.
