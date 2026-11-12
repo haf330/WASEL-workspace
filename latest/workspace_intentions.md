@@ -4,6 +4,8 @@
 
 Owner (haf330): "Play first". One live play of no-answer-bad-hour on `672839f` (simpler reader, cleaned checklist, the trip as four conditions, the customer's side required unless earlier words give it, the agent's own wording, the cleaned choosing call, no fallback question), the owner playing the people, to compare with R110 to R114. Quote every agent message and its thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
 
+R115 stopped by the owner after three messages, to try a less restricted design next (a decider with tools and the checklist as help, a message writer and a report writer).
+
 ## Menu copy: no fallback question after refused choices — intention, 2026-11-12
 
 Owner (haf330), reviewing the code checks: (1) agreed that after three refused choices code should not pick a question the agent did not choose; (3) waiting for everyone while one answer is owed is "currently tentative just till we get the model reasoning correctly about the cases. ultimately i want to leave room for back and forth interaction between the agent and the ones in the loop" (recorded, not changed now); (5) and (6) keep as they are. Planned: after three refused choices the wake stops as stalled, which the application already flags for staff (`agent_stalled`), with the refusals in the trace; nothing is sent. Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `5bbc355`.
