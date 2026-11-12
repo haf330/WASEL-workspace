@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open design: four fixes after R122 — intention, 2026-11-12
+
+Owner (haf330): "i was not convinced with the fifth one. all other 4 are alright". Planned in `open/`: (1) a person's correction is their account: the decider does not ask them to confirm it (prompt), and the report's differences must have two different sources (code check; the report writer retries) and the prompt says a person's own correction goes in their account; (2) the suggestion is written to the Branch Manager as a move they can make (report prompt); (3) "What each person said" shows each reply with the question it answered (code); (4) the report gives first the reason that settles this trip (report prompt). Not done: fix 5 (asking directly about what the record assumes). Checks: offline suite, Ruff. No live play. Base application `22e8229`.
+
 ## Open design: read the leading id in ledger entries — intention, 2026-11-12
 
 Owner (haf330): "Yes, fix and retry". In R122 the decider wrote ledger ids as "Q1: Please…"; the id check accepted only a bare "Q1", refused three times, and the three-refusal stop handed the case to staff. Planned: read the leading question id (`Q` and digits) and accept it; refuse only when no asked id is found. Then retry R122. Checks: offline suite, Ruff. Base application `22e8229` on `stage4-agent-redesign`.
