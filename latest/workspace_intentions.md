@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Shared closing prompts: a decision is not yet done — intention, 2026-11-12
+
+Owner (haf330): "Yes, apply both". In R118 the decision reader wrote the manager's approval as "Arrange a redelivery…", and the closing writer told the merchant "The manager has arranged a redelivery", which overstates an approval (the driver's closing said "will arrange"). Planned: one sentence in `split/prompts/read_decision.md` (`what_happens` says what will happen and who will do it; a decision is not yet done) and one in `split/prompts/write_message.md` (a closing says what was decided as something that will happen, and who will do it; never as done unless someone reported it). Both prompts are shared by the split, menu and open copies. Checks: offline suites, Ruff. No live play. Base application `47c47d7`.
+
 ## Open design: two fixes after R118 — intention, 2026-11-12
 
 Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call times not asked; the visit question asked again). Planned: (2) the report part "Requests made and their results" is described as WASEL's own requests to do something now, and "None" when there were none (the report listed the merchant's rejection there); (4) code refuses a step whose ledger names a question id that was not asked, with the reason, and the prompt says to use the `id` from `questions_asked` (the decider wrote question text instead of ids, so its readings were never matched). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
