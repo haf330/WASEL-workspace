@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: the trip as four conditions — 2026-11-12
+
+haf330's session, owner's design. A delivery on this trip needs the parcel with the driver (E4, record taken as true), the driver able to go (F1), the customer able to receive (F5, asked of the merchant or recorded from the customer's words passed on) and the block fixed or fixable (F6). Any no closes the trip; the agent and report writer see `this_trip`. Company allowance waits for T009. 126 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: a simpler reader — 2026-11-12
 
 haf330's session, owner's review piece by piece. The reader now reads each reply as a whole: what the person means, which asked questions it answers (yes/no where needed), and other yes/no checklist questions it settles plainly (never a same-trip one); replies are kept word for word for the report. Removed: entry splitting, `replaces`, `not_this_outing`. 125 offline checks pass; not played live. Application unchanged at `47c47d7`.

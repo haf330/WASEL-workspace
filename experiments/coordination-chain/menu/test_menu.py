@@ -169,7 +169,7 @@ def test_the_picker_sees_the_causes_what_tests_them_and_the_record_as_a_record(t
     assert moves["N6"]["tests"] == ["The calls came at a time the customer could not answer",
                                     "The customer's phone was off, busy or out of service"]
     assert "tests" not in moves["FREE:merchant"]
-    assert "holder_on_record" not in seen and seen["record_shows"]["note"].startswith("What the company system shows")
+    assert "holder_on_record" not in seen and seen["record_shows"]["note"].startswith("What the company system shows: true unless")
     models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
@@ -254,7 +254,9 @@ def test_what_someone_can_do_now_is_known_only_by_asking_them(tmp_path, models):
                                     items=[("E8", "yes"), ("F1", "no")]))
     models.queue("pick", pick("N2"))
     asyncio.run(play.reply("holder", "I called once each time, no answer, so I could not deliver."))
-    assert not [i for i in models.m["read_reply"].seen[-1]["other_yes_no_questions"] if i["id"].startswith("F")]
+    # His own ability is not offered unasked; only the customer's side, which passed-on words can settle.
+    assert [i["id"] for i in models.m["read_reply"].seen[-1]["other_yes_no_questions"] if i["id"].startswith("F")] == [
+        "F5"]
     models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
     models.queue("pick", pick("F1"))
     asyncio.run(play.reply("holder", "I called 03 222333."))
@@ -262,17 +264,19 @@ def test_what_someone_can_do_now_is_known_only_by_asking_them(tmp_path, models):
     assert {"F1", "REPORT"} <= set(listed)
     found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
     assert found["F1"]["status"] == "open" and "answer" not in found["F1"]  # nobody asked him
-    assert models.m["write_message"].seen[-1]["points"] == ["whether you could still deliver it on this trip"]
+    assert models.m["write_message"].seen[-1]["points"] == ["whether you can still go there on this trip"]
     # Asked, he answers: now his own word counts, and the other same-trip items drop out.
     models.queue("read_reply", read("My route passes there only in the morning", points=[("Q3", True, "no")]))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "No, my route only passes there in the morning."))
-    assert {"id": "Q3", "question": "whether you could still deliver it on this trip", "yes_no": True} in (
+    assert {"id": "Q3", "question": "whether you can still go there on this trip", "yes_no": True} in (
         models.m["read_reply"].seen[-1]["asked"])
     listed = models.menus()[-1]
-    # He cannot: the ways that need him drop out; whether someone else could receive stays possible.
-    assert "REPORT" in listed and "F3" in listed and not {"F1", "F2", "F4"} & set(listed)
+    # He cannot go there on this trip: every same-trip item drops out, and the trip is ruled out.
+    assert "REPORT" in listed and not {"F1", "F3", "F4", "F5", "F6"} & set(listed)
+    trip = models.m["pick"].seen[-1]["this_trip"]
+    assert trip["state"] == "ruled out: the driver can still go there on this trip is not so"
     found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
     assert found["F1"]["answer"] == "no"
 
@@ -381,12 +385,41 @@ def test_without_that_word_the_way_forward_is_listed_after_the_required_items(tm
     models.queue("pick", pick("F1"))
     asyncio.run(play.reply("holder", "She said: this is not the price I agreed."))
     listed = models.menus()[-1]
-    assert "F1" in listed and not {"F2", "F3", "F4"} & set(listed)
-    models.queue("read_reply", read("I can still deliver", points=[("Q3", True, "yes")]))
-    models.queue("pick", pick("F4"))
+    assert {"F1", "F5", "F6"} <= set(listed) and not {"F3", "F4"} & set(listed)
+    assert models.m["pick"].seen[-1]["this_trip"] == {"state": "still open", "conditions": [
+        {"id": "E4", "condition": "The parcel is with the driver", "now": "yes, as the record shows"},
+        {"id": "F1", "condition": "The driver can still go there on this trip", "now": "not known yet"},
+        {"id": "F5", "condition": "The customer can receive it on this trip", "now": "not known yet"},
+        {"id": "F6", "condition": "What stopped the delivery is fixed or can be fixed now", "now": "not known yet"}]}
+    models.queue("read_reply", read("I can still go there", points=[("Q3", True, "yes")]))
+    models.queue("pick", pick("F5"))
     asyncio.run(play.reply("holder", "Yes I can."))
-    assert {"F2", "F4"} <= set(models.menus()[-1]) and "F3" not in models.menus()[-1]
+    assert {"F5", "F6"} <= set(models.menus()[-1]) and not {"F3", "F4"} & set(models.menus()[-1])
+    assert models.m["write_message"].seen[-1]["points"] == ["whether the customer can receive it today"]
+    # The customer can receive it: one try now becomes possible.
+    models.queue("read_reply", read("The customer is home now", points=[("Q4", True, "yes")]))
+    models.queue("pick", pick("F4"))
+    asyncio.run(play.reply("merchant", "Yes, the customer is home now."))
+    assert "F4" in models.menus()[-1] and models.m["pick"].seen[-1]["this_trip"]["state"] == "still open"
     assert models.m["write_message"].seen[-1]["kind"] == "request"
+
+
+def test_the_customers_words_passed_on_by_the_driver_settle_their_side(tmp_path, models):
+    play = started(tmp_path, models, REFUSED)
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("read_reply", read("The customer said not today, maybe next week", points=[("Q1", True)],
+                                    items=[("E8", "yes"), ("F5", "no")]))
+    models.queue("pick", pick("R1"))
+    asyncio.run(play.reply("holder", "I called, she said not today, maybe next week."))
+    seen = models.m["pick"].seen[-1]
+    assert seen["this_trip"]["state"] == "ruled out: the customer can receive it on this trip is not so"
+    models.queue("read_reply", read("She said: not today, I am not there", points=[("Q2", True)]))
+    models.queue("pick", pick("REPORT"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "She said: not today, I am not there."))
+    listed = models.menus()[-1]
+    # Only another receiver or place is left to ask about; the driver is not asked about this trip.
+    assert "F3" in listed and not {"F1", "F4", "F5", "F6"} & set(listed)
 
 
 def test_code_waits_while_an_answer_is_owed(tmp_path, models):

@@ -8,6 +8,10 @@ Owner (haf330): a delivery on this trip needs (1) the parcel with the driver, (2
 - Trip items stay optional (the agent chooses when and whom to ask); code still lists them only after the required cause items.
 Checks: offline suite, Ruff. No play in this change. Drafts until T009. Base application `47c47d7`, workspace `13519e4`.
 
+### Progress — 2026-11-12
+
+Built as planned, with one refinement found while checking: each same-trip item applies only while none of the other conditions is no (otherwise the driver was still asked after the customer's "not today"). Also applied the owner's record rule of 2026-11-11 to the `record_shows` note and the pick prompt (true unless something points to a mistake; never someone's words). Two new offline checks; 126 pass, Ruff clean. Not played live.
+
 ## Menu copy: a simpler reader that reads the whole reply — intention, 2026-11-12
 
 Owner (haf330), reviewing the reader piece by piece: remove "interpret nothing, and judge nothing"; the reader should read the whole reply and understand it together instead of splitting it into entries ("the whole thing is too complicated even for me"); for things said unasked, option B ("yes i recommend B"). Planned in the menu copy:

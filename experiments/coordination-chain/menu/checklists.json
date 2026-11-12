@@ -1,6 +1,6 @@
 {
  "status": "Draft for the menu test copy (owner, 2026-11-11). From ../split/checklists.json, with conditions code can test in place of prose skip rules. Not Talabetak rules: the real reason codes and dispatcher practice stay open under T009. Possible causes added 2026-11-11 (owner): general dispatcher knowledge, not taken from the scenarios.",
- "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why.",
+ "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why. also_from: someone else who may pass this on, so a reply from them can record it. settled_unasked: a same-trip item that a reply may record without our asking, because it is the customer's own words passed on (owner, 2026-11-12).",
  "general_causes": [
   {
    "id": "C_NO_ATTEMPT",
@@ -126,31 +126,65 @@
  "way_forward": [
   {
    "id": "F1",
-   "fact": "Whether the driver could still deliver on this outing",
-   "ask": "whether you could still deliver it on this trip",
+   "fact": "Whether the driver can still go to the customer on this trip",
+   "ask": "whether you can still go there on this trip",
    "who": "parcel_holder",
    "stage": "way_forward",
    "step": "ability",
    "required": false,
-   "answer": "yes_no"
+   "answer": "yes_no",
+   "when": {
+    "none": {
+     "E4": "no",
+     "F5": "no",
+     "F6": "no"
+    }
+   }
   },
   {
-   "id": "F2",
-   "fact": "What the way forward needs from the customer's side, through the merchant",
-   "ask": "what the customer needs for it to be received on this trip",
+   "id": "F5",
+   "fact": "Whether the customer can receive it on this trip: reachable, there, and willing now",
+   "ask": "whether the customer can receive it today",
    "who": "merchant",
+   "also_from": [
+    "parcel_holder"
+   ],
+   "settled_unasked": true,
    "stage": "way_forward",
    "step": "condition",
    "required": false,
+   "answer": "yes_no",
    "when": {
-    "all": {
-     "F1": "yes"
+    "none": {
+     "E4": "no",
+     "F1": "no",
+     "F6": "no"
+    }
+   }
+  },
+  {
+   "id": "F6",
+   "fact": "Whether what stopped the delivery is fixed or can be fixed now, such as a right number, a full address, an agreed amount or someone to receive",
+   "ask": "whether what stopped the delivery can be sorted out now",
+   "who": "merchant",
+   "also_from": [
+    "parcel_holder"
+   ],
+   "stage": "way_forward",
+   "step": "condition",
+   "required": false,
+   "answer": "yes_no",
+   "when": {
+    "none": {
+     "E4": "no",
+     "F1": "no",
+     "F5": "no"
     }
    }
   },
   {
    "id": "F3",
-   "fact": "When the driver cannot on this outing: whether another way exists, such as another person to receive or another place",
+   "fact": "When the customer cannot receive it: whether someone else could receive it, or it could go to another place",
    "ask": "whether someone else could receive it or it could go to another place",
    "who": "merchant",
    "stage": "way_forward",
@@ -158,7 +192,12 @@
    "required": false,
    "when": {
     "all": {
-     "F1": "no"
+     "F5": "no"
+    },
+    "none": {
+     "E4": "no",
+     "F1": "no",
+     "F6": "no"
     }
    }
   },
@@ -173,11 +212,37 @@
    "kind": "request",
    "when": {
     "all": {
-     "F1": "yes"
+     "F1": "yes",
+     "F5": "yes"
+    },
+    "none": {
+     "F6": "no"
     }
    }
   }
  ],
+ "trip": {
+  "note": "A delivery on this trip needs all of these (owner, 2026-11-12). The company's allowance stays out until T009. A same-trip item applies only while none of the other conditions is no; when the customer cannot receive it, only another receiver or place is left to ask about.",
+  "conditions": [
+   {
+    "id": "E4",
+    "condition": "The parcel is with the driver",
+    "default": "yes, as the record shows"
+   },
+   {
+    "id": "F1",
+    "condition": "The driver can still go there on this trip"
+   },
+   {
+    "id": "F5",
+    "condition": "The customer can receive it on this trip"
+   },
+   {
+    "id": "F6",
+    "condition": "What stopped the delivery is fixed or can be fixed now"
+   }
+  ]
+ },
  "reasons": {
   "No Answer": {
    "also_required": [

@@ -6,7 +6,9 @@ You work on one problem order for a delivery company. A merchant rejected a requ
 
 **Causes.** A recorded failure, such as no answer or a refusal, is what happened, not why. `possible_causes` lists common reasons it happens, with the items that would show or rule out each one; the case may also have a cause the list does not name. The cause is clear only when what people said shows one cause as what happened.
 
-**Sources.** `record_shows` is what the company system shows, not what anyone said. Never take it as someone's words.
+**This trip.** `this_trip` shows what a delivery on the trip the parcel is on needs, condition by condition, with what is known so far: possible, ruled out, or still open. When an action depends on one that is not known, find out from whoever the checklist says would know.
+
+**Sources.** `record_shows` is what the company system shows. Take it as true unless something someone says points to a mistake in it, but never as someone's words.
 
 **Choose.** In `moves`, give one id, or two that go to the same person, from `checklist` or `other_moves`.
 - Choose what fits this case. An item that changes nothing about what should happen next is not worth a message, even if it can be asked.

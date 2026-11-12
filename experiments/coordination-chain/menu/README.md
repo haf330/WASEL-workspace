@@ -34,6 +34,17 @@ lists the moves allowed now. The deciding call only picks from the list.
 
 The model's freedom: which item fits, in what order, the free question, and when the cause is clear enough to report.
 
+## This trip (owner, 2026-11-12)
+
+A delivery on the trip the parcel is on needs all four: the parcel with the driver (E4; the record counts as true unless
+the driver says otherwise), the driver able to go there (F1, asked of him), the customer able to receive it (F5, asked
+of the merchant, or recorded when the driver passes on the customer's words plainly), and what stopped it fixed or
+fixable now (F6, asked of the merchant, or recorded from the driver). The company's allowance waits for T009. Each
+same-trip item applies only while none of the others is no; when the customer cannot receive it, only another receiver
+or place (F3) is left to ask about; one try now (F4) needs F1 and F5 yes. The agent and the report writer see
+`this_trip`: each condition and whether a delivery on this trip is possible, ruled out or still open. Same-trip items
+stay optional and come after the required cause items.
+
 ## Not built
 
 - Closing a case when new company steps show staff resolved it (the split's `close` action).

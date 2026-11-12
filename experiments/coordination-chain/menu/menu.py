@@ -237,10 +237,13 @@ class MenuAgent(split.SplitAgent):
                       if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
             items = {item["id"]: item for item in self._checklist(tools)}
             asked = [p for p in self._asked(tools) if p["thread_id"] == thread and p["state"] != "answered"]
-            # Option B (owner): a yes/no question we did not ask may be settled by a plain yes or no; never a same-trip
-            # question, which is known only by asking. An answered one stays offered, so a correction can be read.
+            # Option B (owner): a yes/no question we did not ask may be settled by a plain yes or no. A same-trip
+            # question is known only by asking, except the customer's side, which their own words passed on can settle
+            # (`settled_unasked`). An answered one stays offered, so a correction can be read.
             others = [item for item in items.values()
-                      if item["who"] == role.value and item.get("answer") == "yes_no" and item["stage"] != "way_forward"
+                      if (item["who"] == role.value or role.value in item.get("also_from", ()))
+                      and item.get("answer") == "yes_no"
+                      and (item["stage"] != "way_forward" or item.get("settled_unasked"))
                       and item["id"] not in {p.get("item") for p in asked}]
             content = {
                 "from": role.value,
@@ -424,8 +427,9 @@ class MenuAgent(split.SplitAgent):
         # The company record, labelled as such: nobody's words (owner, 2026-11-11, after R113).
         holder = view.pop("holder_on_record", None)
         if holder:
-            view["record_shows"] = {"parcel_with": holder, "note": "What the company system shows. Nobody has said it, "
-                                    "and a person may say otherwise."}
+            # Owner, 2026-11-11: the record is taken as true unless something points to a mistake in it.
+            view["record_shows"] = {"parcel_with": holder, "note": "What the company system shows: true unless "
+                                    "something someone says points to a mistake in it."}
         by_id = {item["id"]: item for item in self._checklist(tools)}
         view["possible_causes"] = [
             {"cause": cause["cause"], "tested_by": [
@@ -434,6 +438,7 @@ class MenuAgent(split.SplitAgent):
                 for i in cause["tested_by"] if i in by_id]}
             for cause in causes_for(self._reason(tools))
         ]
+        view["this_trip"] = self._trip(tools)
         view["checklist"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" in entry]
         view["other_moves"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" not in entry]
         view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "menu_check")}
@@ -442,6 +447,26 @@ class MenuAgent(split.SplitAgent):
         if not_done:
             view["not_done"] = not_done
         return view
+
+    def _trip(self, tools) -> dict:
+        """Whether a delivery on this trip is possible, ruled out or still open, condition by condition (owner,
+        2026-11-12). The record counts as true unless someone says otherwise."""
+        values = self._item_reads(tools)
+        conditions = []
+        for entry in CHECKLISTS["trip"]["conditions"]:
+            value = values.get(entry["id"])
+            shown = value or entry.get("default") or "not known yet"
+            conditions.append({"id": entry["id"], "condition": entry["condition"], "now": shown})
+        known = [values.get(entry["id"]) or ("yes" if entry.get("default") else None)
+                 for entry in CHECKLISTS["trip"]["conditions"]]
+        if "no" in known:
+            state = "ruled out: " + next(c["condition"].lower() for c, v in zip(conditions, known, strict=True)
+                                         if v == "no") + " is not so"
+        elif all(v == "yes" for v in known):
+            state = "possible"
+        else:
+            state = "still open"
+        return {"state": state, "conditions": conditions}
 
     def _choices_view(self, tools, stage, moves) -> list[dict]:
         """Every checklist item with its status, what it tests, when it applies and whether it can be asked now;
