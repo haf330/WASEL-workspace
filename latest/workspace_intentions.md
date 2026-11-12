@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Menu copy: the trip as its own conditions — intention, 2026-11-12
+
+Owner (haf330): a delivery on this trip needs (1) the parcel with the driver, (2) the driver able to go there on this trip, (3) the customer able to receive it on this trip (reachable, there, willing now), (4) what blocked it fixed or fixable now; the company's allowance stays out until T009 ("1) yes"). When the customer's side is unknown the agent "should seek the answer"; "when it needs an info to take an action it should know when and where to seek it". Planned in the menu copy:
+- Trip items in `checklists.json`: (1) is E4 (the record is taken as true unless the driver says otherwise); (2) F1, asked of the driver; (3) new F5, asked of the merchant, also recorded when the driver passes on the customer's words plainly; (4) new F6, asked of the merchant, also recorded from the driver. Each has a condition, so code closes the trip when any of them is no. F2 is folded into F5 and F6; F3 (someone else or another place) applies when F5 is no; F4 (try now) when F1 and F5 are yes.
+- The agent and the report writer see the trip's state: each condition yes, no or not known, and whether a delivery on this trip is possible, ruled out or still open.
+- Trip items stay optional (the agent chooses when and whom to ask); code still lists them only after the required cause items.
+Checks: offline suite, Ruff. No play in this change. Drafts until T009. Base application `47c47d7`, workspace `13519e4`.
+
 ## Menu copy: a simpler reader that reads the whole reply — intention, 2026-11-12
 
 Owner (haf330), reviewing the reader piece by piece: remove "interpret nothing, and judge nothing"; the reader should read the whole reply and understand it together instead of splitting it into entries ("the whole thing is too complicated even for me"); for things said unasked, option B ("yes i recommend B"). Planned in the menu copy:
