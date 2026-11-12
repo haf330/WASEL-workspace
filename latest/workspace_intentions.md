@@ -1,5 +1,27 @@
 # Workspace intentions
 
+## Sync and next-increment prompt — intention, 2026-11-12
+
+Owner requests sync and a prompt, not implementation or live calls. Inspected both
+statuses/remotes and fetched both origins. Workspace safely fast-forwarded from
+`0ef2afd00337e2adb7c33981bdbb76458aa07ab4` to
+`572dbdb46007b3aa5979b93c562ef4749510e73f`; incoming paths do not touch the two
+unrelated untracked files. App main/origin stays
+`3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`.
+
+Commit this checkpoint before substantive assessment. Read incoming ownership,
+living docs/product README, current menu/open design and facts review/proposals.
+Record a concise current-state assessment and a reusable next-increment prompt in
+`latest/`, with handoff and necessary current-context pointers. No owned experiment
+implementation, live/provider call, saved-play/bench, key/setting/ledger change,
+application code, dashboard/count change or message to another owner. New workflow
+explicitly reserves menu edits to haf330's sessions; our earlier E8 mechanism/harness
+has been replaced/removed. Do not restore it. haf330 owns the first open-design play;
+Moustafa's facts folder remains separately owned. Distinguish a proposed next task
+from authorization/reservation to execute it. Review staged changes, refresh both
+origins again, publish the documentation and verify refs; preserve unrelated files.
+
 ## Open design: first play — intention, 2026-11-12
 
 Owner (haf330): "Yes, play it". One live play of no-answer-bad-hour on the open design (`40ae4b9`), the owner playing the people, to compare with R110 to R115. Quote every agent message, record and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
