@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Revised open design: first live play — intention, 2026-11-12
+
+Owner (haf330): "let's run a scenario now". One live play of no-answer-bad-hour (comparable with R110 to R117) on the revised open design (`966df78`), the owner playing the people. Quote every agent message and the decider's notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Open design: build the joint plan with Astra — intention, 2026-11-12
 
 Owner (haf330): "yes to the architecture and the first 5 in the list. do not run any live tests on your own". Accepted decisions (test rules for the experiment, not Talabetak facts; T009 open): (1) before the manager decides, WASEL may request only one immediate action: calling a corrected number after something changed; (2) WASEL may keep asking one person while waiting for the other when the next question does not depend on the missing reply; (3) the customer's account is enough when the driver passes it on clearly, unless something important is missing; (4) after one useful clarification, an important open question goes to the manager unless new information makes another question worth it; (5) WASEL may hand a missing fact nobody else can give to the Branch Manager, as a clear handoff. Question 6 (the 25-play test) not approved: no live tests unless the owner runs or asks for them.
