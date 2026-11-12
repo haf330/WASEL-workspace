@@ -220,7 +220,9 @@ def test_the_prompt_carries_the_owners_decisions():
                   "you may still ask the other", "passed on by the driver is enough",
                   "After one useful clarification", "name it in your report",
                   "Never ask them about our trips, routes or drivers", "Do not assume they called or visited",
-                  "Past against now", "Today against this trip", "Replied against known", "Who sent it against"):
+                  "Past against now", "Today against this trip", "Replied against known", "Who sent it against",
+                  "when either side has ruled it out, from anyone's account, it is ruled out",
+                  "unless the customer's side has already ruled out today"):
         assert words in prompt, words
     assert "Translate it exactly" in open_design.PROMPT["translate"]
     assert open_design.OpenStep.model_json_schema()["required"][:2] == ["notes", "thinking"]

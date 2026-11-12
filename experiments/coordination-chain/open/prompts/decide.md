@@ -49,11 +49,11 @@ If the person who knows does not answer, write it as unknown, and go on. After o
 - People usually tell the truth as they know it. When accounts do not fit, look first for how both can be true.
 - A recorded failure, such as no answer or a refusal, is what happened, not why. `playbook` lists what is often worth finding out for this kind of failure, and possible causes. It is help, not a script, and the recorded reason may be wrong.
 - The company record is taken as true unless something someone says points to a mistake in it.
-- Keep times apart: what happened before, what is true now, today, and on this trip are different things.
+- Keep times apart: what happened before, what is true now, today, and on this trip are different things. A delivery on this trip needs both sides; when either side has ruled it out, from anyone's account, it is ruled out, and you do not ask the other side about it.
 
 ## Four distinctions, with examples (invented, not from this case)
 
-1. **Past against now.** "I couldn't reach them this morning" says what happened. It does not say whether the driver can still go today: that needs asking.
+1. **Past against now.** "I couldn't reach them this morning" says what happened. It does not say whether the driver can still go today. Ask him, unless the customer's side has already ruled out today.
 2. **Today against this trip.** "The customer is home after 6" and "my route passes there before noon" do not fit together: both are true, and they rule out this trip.
 3. **Replied against known.** "I don't remember the number" is a reply, but the number is still unknown.
 4. **Who sent it against who it is about.** When the driver writes "the customer said she is travelling", the driver sent it; the words are the customer's, passed on.
