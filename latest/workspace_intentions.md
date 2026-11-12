@@ -12,6 +12,10 @@ Owner (haf330), reviewing the checklist: "let's fix these issues you mentioned y
 7. Reasons without a list keep the general items only; no new reasons invented.
 Checks: offline suite, Ruff. No play. Drafts until T009. Base application `47c47d7`, workspace `f8464b2`.
 
+### Progress — 2026-11-12
+
+Done as planned: K1–K3 shared by No Answer and Wrong Number (K1 required for both); C1 (what the customer says happened) and C2 (any limit on when or how they can receive) replace E7, N6 and H4; R5, R6 and P5 lose their word-only conditions; H3/H6 and F3/F7 split; E3/E4 explained in plain words; other reasons get the general items only. Code: `items_for` adds the shared items a reason names. One new offline check; 127 pass, Ruff clean. Not played live. Open for the owner: whether any customer-side item is required, and how flexible the checklist should be.
+
 ## Menu copy: the trip as its own conditions — intention, 2026-11-12
 
 Owner (haf330): a delivery on this trip needs (1) the parcel with the driver, (2) the driver able to go there on this trip, (3) the customer able to receive it on this trip (reachable, there, willing now), (4) what blocked it fixed or fixable now; the company's allowance stays out until T009 ("1) yes"). When the customer's side is unknown the agent "should seek the answer"; "when it needs an info to take an action it should know when and where to seek it". Planned in the menu copy:

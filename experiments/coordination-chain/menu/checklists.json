@@ -1,6 +1,6 @@
 {
- "status": "Draft for the menu test copy (owner, 2026-11-11). From ../split/checklists.json, with conditions code can test in place of prose skip rules. Not Talabetak rules: the real reason codes and dispatcher practice stay open under T009. Possible causes added 2026-11-11 (owner): general dispatcher knowledge, not taken from the scenarios.",
- "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why. also_from: someone else who may pass this on, so a reply from them can record it. settled_unasked: a same-trip item that a reply may record without our asking, because it is the customer's own words passed on (owner, 2026-11-12).",
+ "status": "Draft for the menu test copy (owner, 2026-11-11). From ../split/checklists.json, with conditions code can test in place of prose skip rules. Not Talabetak rules: the real reason codes and dispatcher practice stay open under T009. Possible causes added 2026-11-11 (owner): general dispatcher knowledge, not taken from the scenarios. Cleaned up 2026-11-12 (owner): shared call items, one customer-side item, no conditions written only in words, one fact per item.",
+ "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why. also_from: someone else who may pass this on, so a reply from them can record it. settled_unasked: a same-trip item that a reply may record without our asking, because it is the customer's own words passed on (owner, 2026-11-12). shared: items used only by the reasons that name them in `uses`.",
  "general_causes": [
   {
    "id": "C_NO_ATTEMPT",
@@ -65,7 +65,7 @@
   },
   {
    "id": "E3",
-   "fact": "When no visit or call was made: why not",
+   "fact": "When the driver neither went nor called: why not",
    "ask": "what kept you from going or calling",
    "who": "parcel_holder",
    "stage": "cause",
@@ -79,11 +79,12 @@
      "E5": "yes",
      "E8": "yes"
     }
-   }
+   },
+   "note": "Applies once the driver says he did not go or did not call, and nothing says he did either."
   },
   {
    "id": "E4",
-   "fact": "When no visit or call was made: whether the parcel is physically with the driver",
+   "fact": "When the driver neither went nor called: whether the parcel is physically with him",
    "ask": "whether the parcel is with you now",
    "who": "parcel_holder",
    "stage": "cause",
@@ -98,7 +99,8 @@
      "E5": "yes",
      "E8": "yes"
     }
-   }
+   },
+   "note": "Applies once the driver says he did not go or did not call, and nothing says he did either."
   },
   {
    "id": "E6",
@@ -110,8 +112,8 @@
    "answer": "yes_no"
   },
   {
-   "id": "E7",
-   "fact": "What the customer said about the failure, through the merchant",
+   "id": "C1",
+   "fact": "What the customer says happened, through the merchant",
    "ask": "what the customer told you about it",
    "who": "merchant",
    "stage": "cause",
@@ -119,6 +121,58 @@
    "when": {
     "none": {
      "E6": "no"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "fact": "Any limit the customer gave on when or how they can receive it, as they said it",
+   "ask": "whether the customer said when or how they can receive it",
+   "who": "merchant",
+   "also_from": [
+    "parcel_holder"
+   ],
+   "stage": "cause",
+   "required": false
+  }
+ ],
+ "shared": [
+  {
+   "id": "K1",
+   "fact": "Which number the driver called",
+   "ask": "which number you called",
+   "who": "parcel_holder",
+   "stage": "cause",
+   "required": false,
+   "when": {
+    "all": {
+     "E8": "yes"
+    }
+   }
+  },
+  {
+   "id": "K2",
+   "fact": "Where the driver took that number from: the order list or their own phone",
+   "ask": "where you took that number from",
+   "who": "parcel_holder",
+   "stage": "cause",
+   "required": false,
+   "when": {
+    "all": {
+     "E8": "yes"
+    }
+   }
+  },
+  {
+   "id": "K3",
+   "fact": "What happened on the call: rang with no answer, a stranger answered, switched off, busy, or out of service",
+   "ask": "what happened when you called",
+   "who": "parcel_holder",
+   "stage": "cause",
+   "required": false,
+   "when": {
+    "all": {
+     "E8": "yes"
     }
    }
   }
@@ -143,7 +197,7 @@
   },
   {
    "id": "F5",
-   "fact": "Whether the customer can receive it on this trip: reachable, there, and willing now",
+   "fact": "Whether the customer can receive it on this trip",
    "ask": "whether the customer can receive it today",
    "who": "merchant",
    "also_from": [
@@ -164,7 +218,7 @@
   },
   {
    "id": "F6",
-   "fact": "Whether what stopped the delivery is fixed or can be fixed now, such as a right number, a full address, an agreed amount or someone to receive",
+   "fact": "Whether what stopped the delivery is fixed or can be fixed now",
    "ask": "whether what stopped the delivery can be sorted out now",
    "who": "merchant",
    "also_from": [
@@ -184,8 +238,27 @@
   },
   {
    "id": "F3",
-   "fact": "When the customer cannot receive it: whether someone else could receive it, or it could go to another place",
-   "ask": "whether someone else could receive it or it could go to another place",
+   "fact": "When the customer cannot receive it: whether someone else could receive it for them",
+   "ask": "whether someone else could receive it for the customer",
+   "who": "merchant",
+   "stage": "way_forward",
+   "step": "condition",
+   "required": false,
+   "when": {
+    "all": {
+     "F5": "no"
+    },
+    "none": {
+     "E4": "no",
+     "F1": "no",
+     "F6": "no"
+    }
+   }
+  },
+  {
+   "id": "F7",
+   "fact": "When the customer cannot receive it: whether it could go to another place",
+   "ask": "whether it could be delivered to another place",
    "who": "merchant",
    "stage": "way_forward",
    "step": "condition",
@@ -246,66 +319,20 @@
  "reasons": {
   "No Answer": {
    "also_required": [
-    "E8"
+    "E8",
+    "K1"
+   ],
+   "uses": [
+    "K1",
+    "K2",
+    "K3"
    ],
    "items": [
-    {
-     "id": "N2",
-     "fact": "Which number the driver called",
-     "ask": "which number you called",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": true,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
-    {
-     "id": "N3",
-     "fact": "Where the driver took that number from: the order list or their own phone",
-     "ask": "where you took that number from",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": false,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
-    {
-     "id": "N4",
-     "fact": "What happened on the call: rang with no answer, switched off, busy, or out of service",
-     "ask": "what happened when you called",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": false,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
     {
      "id": "N5",
      "fact": "At what time of day the calls were made",
      "ask": "at what time you called",
      "who": "parcel_holder",
-     "stage": "cause",
-     "required": false,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
-    {
-     "id": "N6",
-     "fact": "What kept the customer from answering, as the customer said it",
-     "ask": "what kept the customer from answering",
-     "who": "merchant",
      "stage": "cause",
      "required": false,
      "when": {
@@ -320,8 +347,8 @@
      "id": "C_NUMBER",
      "cause": "The number called was not the customer's",
      "tested_by": [
-      "N2",
-      "N3"
+      "K1",
+      "K2"
      ]
     },
     {
@@ -329,63 +356,31 @@
      "cause": "The calls came at a time the customer could not answer",
      "tested_by": [
       "N5",
-      "N6"
+      "C1",
+      "C2"
      ]
     },
     {
      "id": "C_PHONE",
      "cause": "The customer's phone was off, busy or out of service",
      "tested_by": [
-      "N4",
-      "N6"
+      "K3",
+      "C1"
      ]
     }
    ]
   },
   "Wrong Number": {
    "also_required": [
-    "E8"
+    "E8",
+    "K1"
+   ],
+   "uses": [
+    "K1",
+    "K2",
+    "K3"
    ],
    "items": [
-    {
-     "id": "P1",
-     "fact": "Exactly which number the driver called",
-     "ask": "which number you called",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": true,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
-    {
-     "id": "P2",
-     "fact": "Where the driver took that number from: the order list or their own phone",
-     "ask": "where you took that number from",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": false,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
-    {
-     "id": "P3",
-     "fact": "What happened on the call: a stranger answered, out of service, no ring, no answer",
-     "ask": "what happened when you called",
-     "who": "parcel_holder",
-     "stage": "cause",
-     "required": false,
-     "when": {
-      "all": {
-       "E8": "yes"
-      }
-     }
-    },
     {
      "id": "P4",
      "fact": "The number the merchant has for the customer",
@@ -396,8 +391,8 @@
     },
     {
      "id": "P5",
-     "fact": "If the numbers differ: where the difference came from",
-     "ask": "where the other number came from",
+     "fact": "Where the number on the order came from",
+     "ask": "where the customer's number on the order came from",
      "who": "merchant",
      "stage": "cause",
      "required": false
@@ -408,8 +403,8 @@
      "id": "C_CALLED_OTHER",
      "cause": "The driver called a number other than the one on the order",
      "tested_by": [
-      "P1",
-      "P2"
+      "K1",
+      "K2"
      ]
     },
     {
@@ -424,7 +419,7 @@
      "id": "C_MISLABEL",
      "cause": "The number was right, nobody answered, and it was recorded as a wrong number",
      "tested_by": [
-      "P3"
+      "K3"
      ]
     }
    ]
@@ -465,7 +460,7 @@
     },
     {
      "id": "R5",
-     "fact": "If money came up: the amount the driver asked for",
+     "fact": "The amount the driver asked the customer for",
      "ask": "which amount you asked for",
      "who": "parcel_holder",
      "stage": "cause",
@@ -473,7 +468,7 @@
     },
     {
      "id": "R6",
-     "fact": "If money came up: the amount the merchant agreed with the customer",
+     "fact": "The amount the merchant agreed with the customer",
      "ask": "which amount you agreed with the customer",
      "who": "merchant",
      "stage": "cause",
@@ -488,7 +483,7 @@
       "R1",
       "R4",
       "E6",
-      "E7"
+      "C1"
      ]
     },
     {
@@ -496,7 +491,8 @@
      "cause": "The customer wanted it, but not at that moment or day",
      "tested_by": [
       "R1",
-      "R4"
+      "R4",
+      "C2"
      ]
     },
     {
@@ -602,11 +598,12 @@
     },
     {
      "id": "H3",
-     "fact": "Whether anyone else was there, and what they said",
+     "fact": "Whether anyone else was there",
      "ask": "whether anyone else was there",
      "who": "parcel_holder",
      "stage": "cause",
      "required": false,
+     "answer": "yes_no",
      "when": {
       "none": {
        "E5": "no"
@@ -614,12 +611,17 @@
      }
     },
     {
-     "id": "H4",
-     "fact": "What the customer says about that time, through the merchant",
-     "ask": "what the customer says about that time",
-     "who": "merchant",
+     "id": "H6",
+     "fact": "What the person there said",
+     "ask": "what they said",
+     "who": "parcel_holder",
      "stage": "cause",
-     "required": false
+     "required": false,
+     "when": {
+      "all": {
+       "H3": "yes"
+      }
+     }
     },
     {
      "id": "H5",
@@ -641,7 +643,7 @@
      "cause": "The customer was away at that time",
      "tested_by": [
       "H2",
-      "H4"
+      "C1"
      ]
     },
     {
@@ -656,10 +658,12 @@
      "cause": "Someone was there but did not hear or answer",
      "tested_by": [
       "H1",
-      "H3"
+      "H3",
+      "H6"
      ]
     }
    ]
   }
- }
+ },
+ "other_reasons": "A recorded reason with no list here gets the general items and the general causes only."
 }

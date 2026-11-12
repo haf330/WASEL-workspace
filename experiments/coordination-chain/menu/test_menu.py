@@ -119,7 +119,21 @@ def test_every_condition_names_a_yes_no_item_of_its_own_list():
             for group in (item.get("when") or {}).values():
                 for other in group:
                     assert items[other].get("answer") == "yes_no", (item["id"], other)
-    assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "N2"}
+    assert {i["id"] for i in menu.items_for("No Answer") if i["required"]} == {"E1", "E2", "E0", "E3", "E4", "E8", "K1"}
+
+
+def test_the_cleaned_checklist_has_one_fact_per_item_and_no_word_only_conditions():
+    for reason in [None, *menu.CHECKLISTS["reasons"]]:
+        for item in menu.items_for(reason):
+            text = item["fact"].lower()
+            assert not text.startswith("if "), item["id"]
+            assert " and what " not in text and " or it could " not in text, item["id"]
+    # The call questions are written once and used by both phone reasons; other reasons do not see them.
+    assert {"K1", "K2", "K3"} <= {i["id"] for i in menu.items_for("No Answer")}
+    assert {"K1", "K2", "K3"} <= {i["id"] for i in menu.items_for("Wrong Number")}
+    assert not {"K1", "K2", "K3"} & {i["id"] for i in menu.items_for("Customer refused")}
+    # One customer-side item for every reason, through the merchant.
+    assert all("C1" in {i["id"] for i in menu.items_for(r)} for r in [None, *menu.CHECKLISTS["reasons"]])
 
 
 def test_every_cause_is_tested_by_items_of_its_own_list():
@@ -142,8 +156,8 @@ def test_the_agent_thinks_and_sees_the_whole_checklist(tmp_path, models):
     # Every item, asked or not, allowed or not, with why not.
     assert set(entries) == {item["id"] for item in menu.items_for("No Answer")}
     assert entries["E1"] == {**entries["E1"], "can_ask_now": False, "not_now": "code checks this with its tool"}
-    assert entries["N2"]["not_now"] == "does not apply here: its condition is not met"
-    assert entries["N2"]["applies_when"] == "only when E8 is yes"
+    assert entries["K1"]["not_now"] == "does not apply here: its condition is not met"
+    assert entries["K1"]["applies_when"] == "only when E8 is yes"
     assert entries["F1"]["not_now"].startswith("first the required items:")
     assert entries["E5"]["can_ask_now"] and "No real attempt" in entries["E5"]["tests"][0]
     assert {e["id"]: e for e in seen["other_moves"]}["REPORT"]["can_ask_now"] is False
@@ -157,20 +171,20 @@ def test_the_picker_sees_the_causes_what_tests_them_and_the_record_as_a_record(t
     play = started(tmp_path, models, "no-answer-bad-hour")
     asyncio.run(play.reply("merchant", "Details are right."))
     models.queue("read_reply", read("I called twice, no answer", points=[("Q1", True)], items=[("E0", None), ("E8", "yes")]))
-    models.queue("pick", pick("N2"))
+    models.queue("pick", pick("K1"))
     asyncio.run(play.reply("holder", "I called twice, no answer."))
     seen = models.m["pick"].seen[-1]
     causes = {c["cause"]: c for c in seen["possible_causes"]}
     hour = causes["The calls came at a time the customer could not answer"]
-    assert [(t["id"], t["status"]) for t in hour["tested_by"]] == [("N5", "open"), ("N6", "open")]
+    assert [(t["id"], t["status"]) for t in hour["tested_by"]] == [("N5", "open"), ("C1", "open"), ("C2", "open")]
     assert {"id": "E8", "fact": "Whether the driver called or spoke to the customer", "status": "answered",
             "answer": "yes"} in causes["No real attempt was made: the driver did not go or did not call"]["tested_by"]
     moves = {move["id"]: move for move in seen["checklist"] + seen["other_moves"]}
-    assert moves["N6"]["tests"] == ["The calls came at a time the customer could not answer",
+    assert moves["C1"]["tests"] == ["The calls came at a time the customer could not answer",
                                     "The customer's phone was off, busy or out of service"]
     assert "tests" not in moves["FREE:merchant"]
     assert "holder_on_record" not in seen and seen["record_shows"]["note"].startswith("What the company system shows: true unless")
-    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
+    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("K1", None)]))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "I called 03 222333."))
@@ -202,7 +216,7 @@ def test_the_list_follows_what_the_reader_recorded(tmp_path, models):
     [listed] = models.menus()
     assert {"E0", "E8", "E5", "FREE:parcel_holder"} <= set(listed)
     # Nothing shows a missed attempt yet, the merchant has not confirmed, and required items are open.
-    assert not {"E3", "E4", "N2", "F1", "REPORT", "E6"} & set(listed)
+    assert not {"E3", "E4", "K1", "F1", "REPORT", "E6"} & set(listed)
     read_input = models.m["read_reply"].seen[-1]
     assert {"id": "E8", "question": "Whether the driver called or spoke to the customer"} in read_input["other_yes_no_questions"]
     assert [q["id"] for q in read_input["asked"]] == ["Q1"] and read_input["reply"] == "No answer."
@@ -214,17 +228,17 @@ def test_the_list_follows_what_the_reader_recorded(tmp_path, models):
     models.queue("pick", pick("E3", "E4"))
     asyncio.run(play.reply("holder", "I did not call. Nothing to add."))
     listed = models.menus()[-1]
-    assert {"E3", "E4"} <= set(listed) and not {"N2", "N4", "E8", "E0", "REPORT", "F1"} & set(listed)
+    assert {"E3", "E4"} <= set(listed) and not {"K1", "K3", "E8", "E0", "REPORT", "F1"} & set(listed)
     found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
-    assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "does not apply"
+    assert found["E8"]["answer"] == "no" and found["K1"]["status"] == "does not apply"
 
 
 def test_a_later_plain_answer_corrects_an_earlier_one(tmp_path, models):
     play = started(tmp_path, models)
     models.queue("read_reply", read("I called the customer", points=[("Q1", True)], items=[("E8", "yes")]))
-    models.queue("pick", pick("N2"))
+    models.queue("pick", pick("K1"))
     asyncio.run(play.reply("holder", "I called the customer."))
-    assert "N2" in models.menus()[-1] and not {"E3", "E4"} & set(models.menus()[-1])
+    assert "K1" in models.menus()[-1] and not {"E3", "E4"} & set(models.menus()[-1])
     # The answered yes/no item is still offered to the reader, with the answer so far; a text item is not.
     models.queue("read_reply", read("I did not call", points=[("Q2", True)], items=[("E8", "no")]))
     models.queue("pick", pick("E3", "E4"))
@@ -232,9 +246,9 @@ def test_a_later_plain_answer_corrects_an_earlier_one(tmp_path, models):
     offered = {item["id"]: item for item in models.m["read_reply"].seen[-1]["other_yes_no_questions"]}
     assert offered["E8"]["answered_so_far"] == "yes" and "E0" not in offered
     listed = models.menus()[-1]
-    assert {"E3", "E4"} <= set(listed) and "N2" not in listed
+    assert {"E3", "E4"} <= set(listed) and "K1" not in listed
     found = {item["id"]: item for item in models.m["pick"].seen[-1]["checklist"]}
-    assert found["E8"]["answer"] == "no" and found["N2"]["status"] == "answered"
+    assert found["E8"]["answer"] == "no" and found["K1"]["status"] == "answered"
     # A reply that mentions it without a plain yes or no keeps the answer.
     models.queue("read_reply", read("No point", points=[("Q3", True), ("Q4", False)], items=[("E8", None)]))
     models.queue("pick", pick("E4"))
@@ -252,12 +266,12 @@ def test_what_someone_can_do_now_is_known_only_by_asking_them(tmp_path, models):
     # R110: a report of the past, read as an answer to the same-trip question nobody asked.
     models.queue("read_reply", read("I called twice, no answer", "I could not deliver", points=[("Q1", True)],
                                     items=[("E8", "yes"), ("F1", "no")]))
-    models.queue("pick", pick("N2"))
+    models.queue("pick", pick("K1"))
     asyncio.run(play.reply("holder", "I called once each time, no answer, so I could not deliver."))
     # His own ability is not offered unasked; only the customer's side, which passed-on words can settle.
     assert [i["id"] for i in models.m["read_reply"].seen[-1]["other_yes_no_questions"] if i["id"].startswith("F")] == [
         "F5"]
-    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("N2", None)]))
+    models.queue("read_reply", read("I called 03 222333", points=[("Q2", True)], items=[("K1", None)]))
     models.queue("pick", pick("F1"))
     asyncio.run(play.reply("holder", "I called 03 222333."))
     listed = models.menus()[-1]
@@ -300,12 +314,12 @@ def test_a_persons_own_word_on_the_trip_needs_the_question(tmp_path, models):
 def test_a_bad_pick_is_refused_and_code_falls_back(tmp_path, models):
     play = started(tmp_path, models)
     models.queue("read_reply", read("I did not call", points=[("Q1", True)], items=[("E8", "no")]))
-    models.queue("pick", pick("REPORT"), pick("N2"), pick("E3", "FREE:merchant", free_question="who called"))
+    models.queue("pick", pick("REPORT"), pick("K1"), pick("E3", "FREE:merchant", free_question="who called"))
     asyncio.run(play.reply("holder", "I did not call."))
     refusals = [seen.get("not_done") for seen in models.m["pick"].seen]
     assert refusals[0] is None
     assert refusals[1] == ["REPORT cannot be chosen now: first the required items: E3, E4."]
-    assert refusals[2] == ["N2 cannot be chosen now: does not apply here: its condition is not met."]
+    assert refusals[2] == ["K1 cannot be chosen now: does not apply here: its condition is not met."]
     last = steps(play)[-1]
     assert last["chosen"] == ["E3"] and last["picked_by"] == "code" and last["why"] == "Fallback after refused picks."
     assert models.m["write_message"].seen[-1]["points"] == ["what kept you from going or calling"]

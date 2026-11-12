@@ -129,7 +129,8 @@ def items_for(reason: str | None) -> list[dict]:
     """The general items, the recorded reason's and the way-forward ones, with the reason's extra required items."""
     listed = CHECKLISTS["reasons"].get(reason or "", {})
     extra = set(listed.get("also_required", ()))
-    items = list(CHECKLISTS["general"]) + list(listed.get("items", ())) + list(CHECKLISTS["way_forward"])
+    shared = [item for item in CHECKLISTS["shared"] if item["id"] in listed.get("uses", ())]
+    items = list(CHECKLISTS["general"]) + shared + list(listed.get("items", ())) + list(CHECKLISTS["way_forward"])
     return [{**item, "required": True} if item["id"] in extra else dict(item) for item in items]
 
 
