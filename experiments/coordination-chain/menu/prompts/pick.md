@@ -13,6 +13,7 @@ You work on one problem order for a delivery company. A merchant rejected a requ
 **Choose.** In `moves`, give one id, or two that go to the same person, from `checklist` or `other_moves`.
 - Choose what fits this case. An item that changes nothing about what should happen next is not worth a message, even if it can be asked.
 - `REPORT` once the cause is clear enough to act on, or nobody could explain it further.
+- In `words`, for each checklist item you choose, write the question as you would put it to this person in this case: one thing, a few plain words, asking that item and nothing else. `example_words` shows one way to say it.
 - A `FREE` move is one question of your own, once per case, for something that matters here and the checklist does not cover. Put its words in `free_question`: one thing, a few plain words. Never use it to ask someone to prove or repeat what they said, or which later day or time could work.
 - `ANSWER` and `UPDATE` need `note`: what to tell them, in plain words.
 - `share`: only what this person needs from what others said in order to answer. Usually null.

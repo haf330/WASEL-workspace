@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: customer's side required, agent's own wording — 2026-11-12
+
+haf330's session, owner's decisions. C1 (what the customer says happened) is required unless earlier words give it, the merchant's rejection note included (read once at the start). The choosing call words each question for the case; code checks the id and one-thing rule. 129 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: checklist cleaned up — 2026-11-12
 
 haf330's session, owner's review. Shared call items (K1–K3) for the two phone reasons; one customer-side item (C1) and one for limits on receiving (C2); no conditions written only in words; one fact per item. 127 offline checks pass; not played live. Open: whether a customer-side item is required, and how flexible the checklist should be. Application unchanged at `47c47d7`.

@@ -1,6 +1,6 @@
 {
  "status": "Draft for the menu test copy (owner, 2026-11-11). From ../split/checklists.json, with conditions code can test in place of prose skip rules. Not Talabetak rules: the real reason codes and dispatcher practice stay open under T009. Possible causes added 2026-11-11 (owner): general dispatcher knowledge, not taken from the scenarios. Cleaned up 2026-11-12 (owner): shared call items, one customer-side item, no conditions written only in words, one fact per item.",
- "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why. also_from: someone else who may pass this on, so a reply from them can record it. settled_unasked: a same-trip item that a reply may record without our asking, because it is the customer's own words passed on (owner, 2026-11-12). shared: items used only by the reasons that name them in `uses`.",
+ "how_to_read": "fact: what to find out. ask: the same in plain words for the person. who: who would know. answer yes_no: the reader records yes or no, and other items can depend on it. when: the item applies only while it holds (all: every named item has that answer; any: at least one has; none: none has). required: must be covered before a way-forward item or the report. auto: code asks it without a model pick. kind request: asks the person to do something now. causes: what could have made the recorded failure happen; tested_by: the items whose answers would show or rule out that cause. A recorded failure (no answer, refused) is what happened, not why. also_from: someone else who may pass this on, so a reply from them can record it. settled_unasked: an item a reply may record without our asking: the customer's side, from their own words passed on (owner, 2026-11-12). shared: items used only by the reasons that name them in `uses`.",
  "general_causes": [
   {
    "id": "C_NO_ATTEMPT",
@@ -117,12 +117,17 @@
    "ask": "what the customer told you about it",
    "who": "merchant",
    "stage": "cause",
-   "required": false,
+   "required": true,
    "when": {
     "none": {
      "E6": "no"
     }
-   }
+   },
+   "also_from": [
+    "parcel_holder"
+   ],
+   "settled_unasked": true,
+   "note": "Owner, 2026-11-12: a must-ask unless earlier words already give it, the merchant's rejection note included."
   },
   {
    "id": "C2",

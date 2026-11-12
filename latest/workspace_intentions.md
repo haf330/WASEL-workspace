@@ -7,6 +7,10 @@ Owner (haf330) decisions: (1) the customer's side (C1) is a must-ask "if the mer
 - The choosing call writes the words of each chosen question for this case; the item's wording is shown as an example. Code still checks the chosen id (repeats, conditions, required items first, who owes a reply) and that the words ask one thing.
 Then the review continues with the choosing call. Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `272f2c8`.
 
+### Progress — 2026-11-12
+
+Built as planned. One more reader call per case (the rejection note). Two new offline checks (the customer's side covered by the driver's passed-on words; the agent's words refused when they hold two things); 129 pass, Ruff clean. Not played live.
+
 ## Menu copy: checklist clean-up — intention, 2026-11-12
 
 Owner (haf330), reviewing the checklist: "let's fix these issues you mentioned yourself now and see how the checklist becomes", with the checklist meant as inspiration, its contents flexible. Planned in `menu/checklists.json` (and the small code change it needs):

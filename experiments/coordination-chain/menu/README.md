@@ -34,6 +34,14 @@ lists the moves allowed now. The deciding call only picks from the list.
 
 The model's freedom: which item fits, in what order, the free question, and when the cause is clear enough to report.
 
+## The customer's side and the agent's wording (owner, 2026-11-12)
+
+C1, what the customer says happened, is required unless earlier words already give it: the reader may record it from a
+merchant or driver reply without our asking, and code has the reader read the merchant's rejection note once at the
+start for the checklist questions it settles (the note is not repeated in what each person said). The choosing call
+writes the words of each chosen question for the case (`words`; `example_words` shows the file's wording); code still
+checks the chosen id and that the words ask one thing.
+
 ## This trip (owner, 2026-11-12)
 
 A delivery on the trip the parcel is on needs all four: the parcel with the driver (E4; the record counts as true unless

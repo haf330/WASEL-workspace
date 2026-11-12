@@ -57,10 +57,11 @@ class Answer(Record):
 
 
 class Settled(Record):
-    """A yes/no checklist question we did not ask, which the reply settles with a plain yes or no."""
+    """A checklist question we did not ask that the reply plainly answers: yes or no for a yes/no question, no value
+    for a question the customer's side answers in words."""
 
     id: str = Field(max_length=8)
-    value: Literal["yes", "no"]
+    value: Literal["yes", "no"] | None = None
 
 
 class MenuReplyRead(Record):
@@ -73,6 +74,13 @@ class MenuReplyRead(Record):
     asks_us: str | None = Field(default=None, max_length=300)
 
 
+class Words(Record):
+    """How the agent puts one chosen checklist question to this person, for this case."""
+
+    id: str = Field(max_length=8)
+    text: str = Field(max_length=split.POINT_LIMIT)
+
+
 class Pick(Record):
     """The choosing call: it thinks first, then chooses from the whole checklist (owner, 2026-11-11)."""
 
@@ -80,6 +88,7 @@ class Pick(Record):
     thinking: str
     why: str = Field(max_length=400)
     moves: tuple[str, ...] = Field(min_length=1, max_length=2)
+    words: tuple[Words, ...] = Field(default=(), max_length=2)
     free_question: str | None = Field(default=None, max_length=split.POINT_LIMIT)
     note: str | None = Field(default=None, max_length=600)
     share: str | None = Field(default=None, max_length=400)
@@ -221,8 +230,48 @@ class MenuAgent(split.SplitAgent):
 
     # The reader also says which checklist items a reply answers
 
+    @staticmethod
+    def _settleable(items, role, asked_items) -> list[dict]:
+        """Checklist questions not asked of this person that their reply may settle unasked (option B, owner): a yes/no
+        cause question by a plain yes or no, and the customer's side (`settled_unasked`) in their own words passed on.
+        What someone can do now on this trip is known only by asking them."""
+        return [item for item in items.values()
+                if (item["who"] == role or role in item.get("also_from", ()))
+                and item["id"] not in asked_items
+                and ((item.get("answer") == "yes_no" and item["stage"] != "way_forward") or item.get("settled_unasked"))
+                and not (item["status"] == "answered" and item.get("answer") != "yes_no")]
+
+    @staticmethod
+    def _offered(others) -> list[dict]:
+        return [{"id": item["id"], "question": item["fact"], "yes_no": item.get("answer") == "yes_no",
+                 **({"answered_so_far": item["value"]} if item.get("value") else {})} for item in others]
+
+    @staticmethod
+    def _settled(result, others) -> list[dict]:
+        kinds = {item["id"]: item.get("answer") == "yes_no" for item in others}
+        return [{"id": entry.id, "value": entry.value if kinds[entry.id] else None} for entry in result.also_settles
+                if entry.id in kinds and (entry.value is not None or not kinds[entry.id])]
+
+    async def _read_rejection(self, tools) -> None:
+        """The merchant's rejection note, read once, for the checklist questions it already answers (owner, 2026-11-12).
+        It is not added to what each person said: the report already shows it on the merchant's line."""
+        if any(e.data["message_id"] == "rejection" for e in self._events(tools, "reply_read")):
+            return
+        claims = tools._claims()
+        if not claims:
+            return
+        items = {item["id"]: item for item in self._checklist(tools)}
+        others = self._settleable(items, CoordinationRole.MERCHANT.value, set())
+        content = {"from": "merchant", "reply": claims[0].statement.text, "our_last_message_to_them": None,
+                   "asked": [], "other_questions": self._offered(others), "their_earlier_replies": []}
+        result = await self._call(tools, "read_reply", content)
+        self._trace(tools.case, "reply_read", message_id="rejection", thread_id="rejection", role="merchant",
+                    holder_step=None, read={"meaning": result.meaning, "points": [], "takes_back": False,
+                                            "asks_us": None, "items": self._settled(result, others)})
+
     async def _read_replies(self, tools) -> None:
         """Each reply from the merchant or a parcel holder is read once, as a whole (owner, 2026-11-12)."""
+        await self._read_rejection(tools)
         participants = tools._participants()
         done = {e.data["message_id"] for e in self._events(tools, "reply_read")}
         steps = None
@@ -241,20 +290,14 @@ class MenuAgent(split.SplitAgent):
             # Option B (owner): a yes/no question we did not ask may be settled by a plain yes or no. A same-trip
             # question is known only by asking, except the customer's side, which their own words passed on can settle
             # (`settled_unasked`). An answered one stays offered, so a correction can be read.
-            others = [item for item in items.values()
-                      if (item["who"] == role.value or role.value in item.get("also_from", ()))
-                      and item.get("answer") == "yes_no"
-                      and (item["stage"] != "way_forward" or item.get("settled_unasked"))
-                      and item["id"] not in {p.get("item") for p in asked}]
+            others = self._settleable(items, role.value, {p.get("item") for p in asked})
             content = {
                 "from": role.value,
                 "reply": message.text,
                 "our_last_message_to_them": before[-1].request.text if before else None,
                 "asked": [{"id": p["id"], "question": p["point"],
                            "yes_no": items.get(p.get("item"), {}).get("answer") == "yes_no"} for p in asked],
-                "other_yes_no_questions": [{"id": item["id"], "question": item["fact"],
-                                            **({"answered_so_far": item["value"]} if item.get("value") else {})}
-                                           for item in others],
+                "other_questions": self._offered(others),
                 "their_earlier_replies": [f["text"] for f in self._facts(tools) if f["thread_id"] == thread],
             }
             result = await self._call(tools, "read_reply", content)
@@ -269,9 +312,7 @@ class MenuAgent(split.SplitAgent):
                 if answer.answered and item:
                     read["items"].append({"id": item["id"],
                                           "value": answer.value if item.get("answer") == "yes_no" else None})
-            other_ids = {item["id"] for item in others}
-            read["items"] += [{"id": entry.id, "value": entry.value} for entry in result.also_settles
-                              if entry.id in other_ids]
+            read["items"] += self._settled(result, others)
             self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
                         role=role.value, holder_step=steps.get(thread), read=read)
 
@@ -407,6 +448,11 @@ class MenuAgent(split.SplitAgent):
                 problems.append("A free question needs its words in free_question.")
             elif " and " in f" {text.lower()} " or text.count(",") >= 2:
                 problems.append("free_question holds several things. Ask one thing, in a few words.")
+        for words in pick.words:
+            if words.id not in pick.moves:
+                problems.append(f"words name {words.id}, which is not among your moves.")
+            elif " and " in f" {words.text.lower()} " or words.text.count(",") >= 2:
+                problems.append(f"The words for {words.id} hold several things. Ask one thing, in a few words.")
         if any(i == "UPDATE" or i.startswith("ANSWER:") for i in pick.moves) and not (pick.note or "").strip():
             problems.append("Say in note what to tell them.")
         return problems
@@ -480,6 +526,8 @@ class MenuAgent(split.SplitAgent):
             for item in items:
                 entry = {"id": item["id"], "fact": item["fact"], "who": item["who"], "stage": item["stage"],
                          "required": bool(item.get("required")), "status": item["status"]}
+                if item.get("ask"):
+                    entry["example_words"] = item["ask"]
                 if item.get("value"):
                     entry["answer"] = item["value"]
                 tests = [cause["cause"] for cause in causes if item["id"] in cause["tested_by"]]
@@ -597,7 +645,9 @@ class MenuAgent(split.SplitAgent):
                 continue
             item = by_id[move_id]
             way = item["stage"] == "way_forward"
-            points.append(split.Point(text=item["ask"], purpose="way_forward" if way else "cause",
+            # The agent's own words for this case (owner, 2026-11-12); the item's wording if it gave none.
+            text = next((w.text for w in (pick.words if pick else ()) if w.id == move_id), None) or item["ask"]
+            points.append(split.Point(text=text, purpose="way_forward" if way else "cause",
                                       step=item.get("step") if way else None, item=item["id"]))
             facts.append(item["fact"])
             kind = "request" if item.get("kind") == "request" else kind
