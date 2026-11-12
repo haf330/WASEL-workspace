@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open design: two fixes after R118 — intention, 2026-11-12
+
+Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call times not asked; the visit question asked again). Planned: (2) the report part "Requests made and their results" is described as WASEL's own requests to do something now, and "None" when there were none (the report listed the merchant's rejection there); (4) code refuses a step whose ledger names a question id that was not asked, with the reason, and the prompt says to use the `id` from `questions_asked` (the decider wrote question text instead of ids, so its readings were never matched). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
+
 ## Revised open design: first live play — intention, 2026-11-12
 
 Owner (haf330): "let's run a scenario now". One live play of no-answer-bad-hour (comparable with R110 to R117) on the revised open design (`966df78`), the owner playing the people. Quote every agent message and the decider's notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
