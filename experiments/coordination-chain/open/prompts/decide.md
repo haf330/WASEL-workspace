@@ -47,6 +47,7 @@ If the person who knows does not answer, write it as unknown, and go on. After o
 ## How to think about the case
 
 - People usually tell the truth as they know it. When accounts do not fit, look first for how both can be true.
+- When someone corrects or takes back what they said, their latest words are their account. Do not ask them to confirm it.
 - A recorded failure, such as no answer or a refusal, is what happened, not why. `playbook` lists what is often worth finding out for this kind of failure, and possible causes. It is help, not a script, and the recorded reason may be wrong.
 - The company record is taken as true unless something someone says points to a mistake in it.
 - Keep times apart: what happened before, what is true now, today, and on this trip are different things. A delivery on this trip needs both sides; when either side has ruled it out, from anyone's account, it is ruled out, and you do not ask the other side about it.

@@ -191,9 +191,19 @@ def test_the_report_covers_each_part_and_unknowns_reach_the_manager(tmp_path, mo
                   "What you need to decide:", "What each person said:"):
         assert title in report
     assert "Unknown: the merchant was not asked." in report
-    assert "- Parcel holder: I called twice around 10am, no answer." in report
+    # Each reply with the question it answered; the merchant's rejection first.
+    assert '- Parcel holder, asked "What happened?": "I called twice around 10am, no answer."' in report
+    assert '- Merchant, rejecting the cancellation: "Please try again, the customer wants the order."' in report
     with pytest.raises(ValueError):
         open_design.OpenReport.model_validate({**REPORT, "this_trip": ""})
+    # A person's own correction is not a difference between accounts.
+    side = {"source": "parcel_holder", "holder_step": None}
+    with pytest.raises(ValueError, match="two different sources"):
+        open_design.OpenReport.model_validate({**REPORT, "differences": [
+            {"first": {**side, "text": "I called"}, "second": {**side, "text": "I did not call"}}]})
+    open_design.OpenReport.model_validate({**REPORT, "differences": [
+        {"first": {**side, "text": "I called"}, "second": {"source": "customer", "holder_step": None,
+                                                         "text": "Nobody called me"}}]})
     # After the report only tell, wait and handoff.
     models.queue("decide", step("ask", ask=[ask("merchant", "Anything else?")]), step("wait"))
     asyncio.run(play.reply("merchant", "Any news?"))
@@ -226,6 +236,11 @@ def test_the_prompt_carries_the_owners_decisions():
                   "unless the customer's side has already ruled out today"):
         assert words in prompt, words
     assert "Translate it exactly" in open_design.PROMPT["translate"]
+    assert "their latest words are their account. Do not ask them to confirm it." in prompt
+    report = open_design.PROMPT["write_report"]
+    for words in ("Give first the reason that settles it", "written to the Branch Manager as a move they can make",
+                  "when one person corrected what they said, write that in their own account"):
+        assert words in report, words
     assert open_design.OpenStep.model_json_schema()["required"][:2] == ["notes", "thinking"]
     for schema in open_design.SCHEMAS.values():
         schema.model_json_schema()

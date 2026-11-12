@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, ValidationError
+from pydantic import Field, ValidationError, model_validator
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "split"))
@@ -119,6 +119,15 @@ class OpenReport(Record):
     differences: tuple[split.Difference, ...] = ()
     suggestion: str = Field(min_length=1, max_length=800)
     if_no_response: str | None = Field(default=None, max_length=500)
+
+    @model_validator(mode="after")
+    def _differences_have_two_sources(self):
+        # R122: a person's own correction was listed as two accounts that differ (owner, 2026-11-12).
+        for item in self.differences:
+            if (item.first.source, item.first.holder_step) == (item.second.source, item.second.holder_step):
+                raise ValueError("a difference needs two different sources; write a person's own correction in "
+                                 "their account")
+        return self
 
 
 SCHEMAS = {**{name: schema for name, schema in split.SCHEMAS.items()
@@ -232,14 +241,25 @@ class OpenAgent(split.SplitAgent):
         return facts
 
     def _said_lines(self, tools) -> tuple:
-        lines = list(super()._said_lines(tools))
-        rejection = f'Rejected the cancellation: "{tools._claims()[0].statement.text.strip()}"'
-        label = split.ROLE_LABEL["merchant"]
-        for number, line in enumerate(lines):
-            if line.startswith(f"{label}: "):
-                lines[number] = f"{label}: {rejection} " + line[len(label) + 2:]
-                return tuple(lines)
-        return (f"{label}: {rejection}", *lines)
+        """Each reply, word for word, with the question it answered (owner, 2026-11-12, after R122)."""
+        lines = [f'Merchant, rejecting the cancellation: "{tools._claims()[0].statement.text.strip()}"']
+        asked = self._events(tools, "open_asked")
+        participants = tools._participants()
+        steps = self._thread_steps(tools)
+        for message in tools._messages():
+            if not isinstance(message, InboundMessage) or not message.text.strip():
+                continue
+            role = participants[message.thread_id].role
+            if role not in split.PEOPLE_ROLES:
+                continue
+            label = split.ROLE_LABEL[role.value]
+            step = steps.get(str(message.thread_id))
+            label += f" (step {step})" if step is not None else ""
+            before = [e for e in asked if e.data["thread_id"] == str(message.thread_id)
+                      and e.recorded_at <= message.received_at]
+            question = f', asked "{before[-1].data["question"]}"' if before else ""
+            lines.append(f'{label}{question}: "{message.text.strip()}"')
+        return tuple(lines)
 
     # Evidence: messages by number, notes citing them, and the question ledger
 

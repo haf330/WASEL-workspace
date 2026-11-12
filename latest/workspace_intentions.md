@@ -4,6 +4,10 @@
 
 Owner (haf330): "i was not convinced with the fifth one. all other 4 are alright". Planned in `open/`: (1) a person's correction is their account: the decider does not ask them to confirm it (prompt), and the report's differences must have two different sources (code check; the report writer retries) and the prompt says a person's own correction goes in their account; (2) the suggestion is written to the Branch Manager as a move they can make (report prompt); (3) "What each person said" shows each reply with the question it answered (code); (4) the report gives first the reason that settles this trip (report prompt). Not done: fix 5 (asking directly about what the record assumes). Checks: offline suite, Ruff. No live play. Base application `22e8229`.
 
+### Progress — 2026-11-12
+
+Done: the decider prompt line on corrections; the report prompt lines on the settling reason, the suggestion's voice and a person's own correction; `OpenReport` refuses a difference with the same source on both sides; "What each person said" lists each reply with the question it answered, the merchant's rejection first. Checks updated; 140 pass, Ruff clean. Not checked live.
+
 ## Internal coordination evidence need — complete; reservation closes on publication, 2026-11-12
 
 Published intention `6046f3d` was included in published main `d7e73db` before
