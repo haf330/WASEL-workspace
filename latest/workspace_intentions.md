@@ -5,6 +5,27 @@
 Owner (haf330): "yes to the architecture and the first 5 in the list. do not run any live tests on your own". Accepted decisions (test rules for the experiment, not Talabetak facts; T009 open): (1) before the manager decides, WASEL may request only one immediate action: calling a corrected number after something changed; (2) WASEL may keep asking one person while waiting for the other when the next question does not depend on the missing reply; (3) the customer's account is enough when the driver passes it on clearly, unless something important is missing; (4) after one useful clarification, an important open question goes to the manager unless new information makes another question worth it; (5) WASEL may hand a missing fact nobody else can give to the Branch Manager, as a clear handoff. Question 6 (the 25-play test) not approved: no live tests unless the owner runs or asks for them.
 Planned in `experiments/coordination-chain/open/` (the plan in `research_playbook_limits_2026-11-12.md`): (1) the decider writes the final question; code adds the order number and fixed parts; a translate call only translates; time scopes kept apart, F5 no longer read as "this trip"; (2) messages get ids; the decider's record becomes notes that cite message ids, checked by code with the sender attached; a small question ledger (replied by code; addressed, known, part unknown by the decider); (3) the report covers fixed parts, each with content or "unknown", checked by code; a handoff action that names the open issue and the next owner; three refused actions in a row stop the wake with a handoff; (4) the prompt as a core contract, the reason's compact playbook in context every turn, and four short contrastive examples; role statements say what each person may know; (5) offline scripted checks only. No live play, no bench. Menu and split copies untouched except the shared checklist file's trip label. Base application `47c47d7`, workspace `0243f51`.
 
+## One saved-case facts walkthrough — intention/reservation, 2026-11-12
+
+Moustafa's Codex session, sequential workspace main. Starting workspace `c387109`;
+fetched both established origins and safely fast-forwarded research-only incoming
+`248bf10`/`0243f51`, with no facts collision. Application main/origin `3660ed6`,
+redesign origin `47c47d7`; application tree clean. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md and haf330's reservations.
+
+Reserve only one manually authored saved-transcript fixture, focused test module
+and concise walkthrough under experiments/coordination-facts, affected documentation
+and required latest records. Read saved invented plays only; use exact excerpts and
+Unicode offsets, supplied human interpretations, existing types and unchanged report.
+Assess attributed accounts, scope uncertainty, later correction and practical benefit;
+explicitly state any unsupported aspect. Preserve separate relays, literal labels,
+unknowns/history and approved D3 breadth/order. D1 remains unapproved. No reducer,
+projection/report, existing fixture/test, menu/open/split, saved-play, application,
+dashboard/count edit, new semantics, integration, provider/model calls or messages.
+Run requested unittest/Ruff checks, inspect full staged diff/whitespace, refresh both
+origins for collisions, publish and verify refs/statuses. Publish this reservation
+before substantive edits. This is intended work, not completed evidence.
+
 ## D3 offline implementation — verified; reservation closes on publication, 2026-11-12
 
 Moustafa's Codex session on workspace main. Published intention/reservation

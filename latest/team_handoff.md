@@ -1,5 +1,26 @@
 # Team handoff
 
+## One saved-case facts walkthrough — intention/reservation, 2026-11-12
+
+Moustafa's Codex session, sequential workspace main. Starting workspace `c387109`;
+fetched both established origins and safely fast-forwarded research-only incoming
+`248bf10`/`0243f51`, with no facts collision. Application main/origin `3660ed6`,
+redesign origin `47c47d7`; application tree clean. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md and haf330's reservations.
+
+Reserve only one manually authored saved-transcript fixture, focused test module
+and concise walkthrough under experiments/coordination-facts, affected documentation
+and required latest records. Read saved invented plays only; use exact excerpts and
+Unicode offsets, supplied human interpretations, existing types and unchanged report.
+Assess attributed accounts, scope uncertainty, later correction and practical benefit;
+explicitly state any unsupported aspect. Preserve separate relays, literal labels,
+unknowns/history and approved D3 breadth/order. D1 remains unapproved. No reducer,
+projection/report, existing fixture/test, menu/open/split, saved-play, application,
+dashboard/count edit, new semantics, integration, provider/model calls or messages.
+Run requested unittest/Ruff checks, inspect full staged diff/whitespace, refresh both
+origins for collisions, publish and verify refs/statuses. Publish this reservation
+before substantive edits. This is intended work, not completed evidence.
+
 ## D3 offline implementation — verified; reservation closes on publication, 2026-11-12
 
 Moustafa's Codex session on workspace main. Published intention/reservation
