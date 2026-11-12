@@ -18,6 +18,12 @@ D3-A/B/C were approved by the owner on November 12 for this isolated experiment;
 the separate derived view is implemented and verified offline (43 tests).
 D1-A/B/C remain unapproved; the D1 implementation path below remains conditional.
 
+One [saved R058 case walkthrough](saved_case_walkthrough_2026-11-12.md) now tests
+human-supplied mappings against exact saved dialogue with the unchanged report.
+It shows a call correction and uncertain scope/relayed custody, with limited benefit;
+it cannot show independent merchant disagreement or a completed decision. Four new
+offline checks bring the total to 47. No new semantics or D1 approval.
+
 From the workspace root, with Python 3.12+ (standard library only):
 
 ```powershell

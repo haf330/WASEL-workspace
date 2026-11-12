@@ -1,5 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Saved-case walkthrough artifacts — 2026-11-12
+
+`experiments/coordination-facts/saved_case.py` adds one fixed R058 fixture: eleven
+verbatim incoming saved turns, nine human-interpreted assertions and four selected
+prefixes, using only existing input types. `test_saved_case.py` adds four focused
+offline checks; [walkthrough](../experiments/coordination-facts/saved_case_walkthrough_2026-11-12.md)
+records mapping/offsets, evidence, limited benefit and unsupported aspects. Generated
+unchanged reports stay ignored in scratch. Existing implementation/fixtures/tests,
+saved plays, menu/open/split, application and dashboard files/counts are unchanged.
+
 ## D3 offline projection and test artifact — 2026-11-12
 
 `experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md`
