@@ -1,5 +1,21 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## D3 overlap contract prepared — 2026-11-12
+
+The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
+recommends derived scope notices beside unchanged exact-key facts. P1–P6 and
+D3-A/B/C await review; no implementation, D1 approval, runtime or dashboard change.
+
+## Coordination context after sync — 2026-11-12
+
+The current [open design](../experiments/coordination-chain/open/README.md) reads
+replies in its decider and keeps a model-written record; menu now reads whole replies.
+These owner experiments remain workspace-only, with the first open play reserved.
+The earlier E8 source-link mechanism/harness is superseded and removed. See the
+[current assessment](coordination_next_increment_2026-11-12.md): propose D3 scope
+uncertainty only within the isolated facts prototype, without runtime/policy adoption.
+D1 remains unapproved; application main and dashboard counts are unchanged.
+
 ## Menu copy: one rule for corrected yes/no answers — 2026-11-11
 
 Owner (haf330) replaced the E8-only correction mechanism (sections below, now superseded)

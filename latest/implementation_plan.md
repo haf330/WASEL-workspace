@@ -1,5 +1,23 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## D3 proposal ready for review — 2026-11-12
+
+The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
+is documentation only. Next: owner decisions D3-A/B/C before a pure offline
+comparison projection; D1 remains unapproved. D2, runtime integration, M64/T009 and
+dashboard scope/status/counts remain unchanged. No model-quality result claimed.
+
+## Next contribution after current coordination sync — 2026-11-12
+
+Synced implementation base `572dbdb`; application main `3660ed6`, redesign `47c47d7`.
+haf330 owns the current menu and first open-design play. The removed E8 harness is
+superseded; restoring access for it is no longer the recommended next contribution.
+[Next-increment prompt](coordination_next_increment_2026-11-12.md) recommends a
+small documentation-only D3 uncertain-overlap contract using existing A5, within
+Moustafa's facts scope. This proposes review work, not approved semantics or a new
+implementation reservation. D1/D2, runtime integration, M64/T009 and dashboard
+scope/status/counts remain unchanged. No live/model acceptance claim.
+
 ## Menu copy status — 2026-11-11
 
 Owner-led experiment, workspace only; no product status or dashboard count changes.

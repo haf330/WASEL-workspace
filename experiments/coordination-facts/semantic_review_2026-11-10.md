@@ -50,6 +50,11 @@ same explicit handover U is not compared across unknown/known time labels. Decid
 whether to expose potential-overlap relationships without joining facts or declaring
 conflict. Interval meanings and event identity are unspecified; do not make `None`
 a wildcard or infer that “morning” overlaps “before lunch”.
+The [D3 contract proposal](d3_uncertain_overlap_contract_proposal_2026-11-12.md)
+compares derived notices with explicit source-bound relationships, records all ten
+A5 assertions/nine exact-key views and proposes independent undetermined-overlap
+notices with precise guards. P1–P6 and D3-A/B/C remain unapproved; current A5
+behavior above is unchanged. The literal last event is `handover-K`.
 
 ## Verification and next increment
 
@@ -73,3 +78,8 @@ Subsequent documentation-only follow-up:
 [D1 contract proposal](d1_clarification_contract_proposal_2026-11-10.md) supplies
 precise proposed guards, normal/adversarial paper traces and owner choices D1-A/B/C.
 It preserves the observed behavior above; approval and implementation remain pending.
+
+Subsequent November 12 documentation-only follow-up: D3 is now prepared for owner
+review independently of D1. Its broad candidate rule yields 45 paper notices,
+including the five highlighted pairs; no notice projection has been implemented.
+D2, extraction, question selection, report precedence and runtime adoption stay separate.

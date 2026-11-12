@@ -3,6 +3,95 @@
 ## Open design: the roles in plain words — intention, 2026-11-12
 
 Owner (haf330), during the first open play: "Can they receive the parcel on this trip" put to the merchant was the main problem; prompts need "simple words, direct statements clarifying exactly the role of everyone involved"; "He can also try once more now" is risky; "yes" to the draft. Planned in `open/prompts/decide.md`: a section "The people in this case" (WASEL, the driver, the merchant, the customer, the Branch Manager: what each knows and what to ask them; never ask the merchant about trips, routes or drivers) and "Before you report, you need" (the driver's account, the customer's account through the merchant, why it failed, whether this trip is possible and why, any limit given for the next delivery; unknown if the person who knows does not answer). They replace "Who you can reach", the role lines in "What you cannot do" and the trip and each-side lines. The driver line about trying once more is left out, and a request to do something now is allowed only when something has changed since the failure that could make it work. The play in progress is left as it is. Checks: offline suite, Ruff. Base application `47c47d7`, workspace `40ae4b9` and after.
+## D3 uncertain overlap — documentation complete, 2026-11-12
+
+Actual evidence: published pre-work intention/reservation `c22d840` before drafting.
+Prepared the [205-line D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md):
+derived notices versus explicit source-bound records; P1–P6, all ten literal A5
+assertions, nine existing exact-key views, five highlighted pairs, and D3-A/B/C.
+The broad derived rule has 45 paper candidate pairs; no D3 behavior implemented.
+Fixture uses `handover-K`, not the request's `outing-K`; literal preserved.
+D1 remains unapproved; D2/extraction/question selection/report precedence/runtime
+integration remain separate. No semantic or company policy adopted.
+
+Checks: requested unittest discovery 34/34, Ruff lint and format (nine files) pass.
+All ten ledger texts/event/time/value rows and exact binding offsets match A5;
+current ten active assertions/nine views/eight singletons/one unresolved view/no
+missing slot verified; facts-document local links and 205-line length checked.
+Reviewed three living documents, product README and dashboard context: added only
+current proposal/status pointers in latest and facts docs; product README and both
+dashboards/counts stay unchanged. Both origins refreshed again without incoming
+commits: workspace origin `c22d840`, app main `3660ed6`, redesign `47c47d7`.
+No code/fixture/test/menu/open/split/application/saved-play edit, live call,
+credential/ledger change, E8 restoration or message. The two unrelated untracked
+files remain. Exact staged review and final publication close this docs reservation;
+actual final commit/ref confirmation follows publication, not a future SHA here.
+
+Original pre-work intention follows:
+
+Owner requests a documentation-only D3 proposal using unchanged A5, modeled on D1.
+Starting workspace `09c585b396f50f95af69f75fa3adb2d826f46025`; application main
+`3660ed6a0224097705c3e80379610f975476b498`; redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Both established origins fetched;
+no incoming commits against those checkpoints. Sequential workspace main.
+
+Reserve only the new facts D3 proposal, README/semantic-review pointers and required
+latest records. Compare derived notices with explicit source-bound relationships;
+trace all ten A5 assertions and nine current views, propose P1–P6 guards and D3-A/B/C
+choices. No policy adoption; D1 remains unapproved. Preserve all code, fixtures,
+tests, menu/open/split, saved plays, application, dashboard/counts and unrelated
+untracked files. No E8 restoration, provider/live calls, credentials/ledgers or
+messages to other owners. haf330 retains menu ownership and first open-play scope.
+Commit and publish this bounded reservation before drafting. Run existing facts
+unittest/Ruff checks; review living docs/product README, exact staged diff and
+fresh incoming ownership before final publication. Record actual evidence/limits.
+
+## Sync and next-increment prompt — complete documentation, 2026-11-12
+
+Actual: committed intention `db82706` preceded assessment. Read incoming workflow,
+current menu/open implementation/tests, owner reservations, facts/D1/D3 reviews,
+contract/publication audit, living docs/product README/dashboard. Confirmed the old
+E8 mechanism/harness is superseded and removed; menu edits explicitly belong to
+haf330, who also owns the first open-design play. No owned code or saved play edited.
+Prepared [current assessment and reusable prompt](coordination_next_increment_2026-11-12.md)
+for a documentation-only D3 uncertain-overlap proposal using A5 in the owned facts
+scope. Recommendation only: no D3 execution reservation or semantic approval, no
+inferred D1 acceptance. Facts README/current-context records updated; historical
+assessment marked superseded for next-step purposes.
+
+Evidence: unchanged facts 34/34; standard lint/format pass; A5 has ten active
+assertions, nine views, one unresolved unknown-event pair and no missing-information
+entry. Incoming open design's five scripted tests pass using archived exact redesign
+source/settings `47c47d7`, isolated scratch data and blocked external connections/DNS
+with Windows loopback for asyncio. Incoming reported 136-suite result was not rerun
+in full. No live/provider call, key/ledger/setting change, model-quality claim,
+application edit, owned menu/open/split or prototype implementation/test change,
+message to others or dashboard/count change. Both unrelated files preserved.
+Both origins refreshed again; no newer incoming work: workspace origin `572dbdb`,
+app main `3660ed6`, redesign `47c47d7`. Exact staged review precedes publication;
+final enclosing commit and remote verification are reported after publication.
+
+Original pre-work intention follows:
+
+Owner requests sync and a prompt, not implementation or live calls. Inspected both
+statuses/remotes and fetched both origins. Workspace safely fast-forwarded from
+`0ef2afd00337e2adb7c33981bdbb76458aa07ab4` to
+`572dbdb46007b3aa5979b93c562ef4749510e73f`; incoming paths do not touch the two
+unrelated untracked files. App main/origin stays
+`3660ed6a0224097705c3e80379610f975476b498`, redesign ref
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`.
+
+Commit this checkpoint before substantive assessment. Read incoming ownership,
+living docs/product README, current menu/open design and facts review/proposals.
+Record a concise current-state assessment and a reusable next-increment prompt in
+`latest/`, with handoff and necessary current-context pointers. No owned experiment
+implementation, live/provider call, saved-play/bench, key/setting/ledger change,
+application code, dashboard/count change or message to another owner. New workflow
+explicitly reserves menu edits to haf330's sessions; our earlier E8 mechanism/harness
+has been replaced/removed. Do not restore it. haf330 owns the first open-design play;
+Moustafa's facts folder remains separately owned. Distinguish a proposed next task
+from authorization/reservation to execute it. Review staged changes, refresh both
+origins again, publish the documentation and verify refs; preserve unrelated files.
 
 ## Open design: first play — intention, 2026-11-12
 
