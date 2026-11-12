@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open design: replay of refused-really-postponed on the both-sides rule — intention, 2026-11-12
+
+Owner (haf330): "replay". One live replay of refused-really-postponed on `c4e3c51`, the owner playing the people. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Open decider: either side ruling out today rules out this trip — intention, 2026-11-12
 
 Owner (haf330), during R120 ("do it"): the agent asked the driver whether he can still reach the address on this trip after the driver had passed on the customer's "not there to receive the order today". The prompt lists what a trip needs only in the playbook, and example 1 says the driver's ability "needs asking". Planned in `open/prompts/decide.md`: example 1 adds "unless the customer's side has already ruled out today"; the "Keep times apart" line adds that a delivery on this trip needs both sides, and when either side has ruled it out, from anyone's account, it is ruled out and the other side is not asked about it. R120 is in progress and its later wakes will use the new prompt. Checks: offline suite, Ruff. Base application `47c47d7`.
