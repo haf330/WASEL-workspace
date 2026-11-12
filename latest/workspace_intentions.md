@@ -3,6 +3,11 @@
 ## Open design: the roles in plain words — intention, 2026-11-12
 
 Owner (haf330), during the first open play: "Can they receive the parcel on this trip" put to the merchant was the main problem; prompts need "simple words, direct statements clarifying exactly the role of everyone involved"; "He can also try once more now" is risky; "yes" to the draft. Planned in `open/prompts/decide.md`: a section "The people in this case" (WASEL, the driver, the merchant, the customer, the Branch Manager: what each knows and what to ask them; never ask the merchant about trips, routes or drivers) and "Before you report, you need" (the driver's account, the customer's account through the merchant, why it failed, whether this trip is possible and why, any limit given for the next delivery; unknown if the person who knows does not answer). They replace "Who you can reach", the role lines in "What you cannot do" and the trip and each-side lines. The driver line about trying once more is left out, and a request to do something now is allowed only when something has changed since the failure that could make it work. The play in progress is left as it is. Checks: offline suite, Ruff. Base application `47c47d7`, workspace `40ae4b9` and after.
+
+### Progress — 2026-11-12
+
+Done: `open/prompts/decide.md` rewritten with the roles section and the five things needed before a report; the risky driver line left out; requests now need a change since the failure. 136 checks pass. The open play in progress (R116) was not touched.
+
 ## D3 uncertain overlap — documentation complete, 2026-11-12
 
 Actual evidence: published pre-work intention/reservation `c22d840` before drafting.
