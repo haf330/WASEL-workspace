@@ -1,5 +1,40 @@
 # Workspace intentions
 
+## One saved-case facts walkthrough — verified; reservation closes on publication, 2026-11-12
+
+Published intention/reservation `a2943fe` preceded substantive edits. One manually
+authored R058 fixture, four focused tests and a
+[walkthrough](../experiments/coordination-facts/saved_case_walkthrough_2026-11-12.md)
+use existing inputs and unchanged report. Eleven incoming saved turns/timestamps/
+actors and exact Unicode offsets are checked against the original saved transcript;
+nine assertions are explicitly supplied human interpretations, not extraction.
+Four prefixes expose a call correction, retained outcomes, uncertain scope, tentative
+warehouse accounts and a later staff relay. Final: eight active assertions, six views,
+six unranked comparisons and one unresolved text view; notice count is not success.
+
+Assessment 5/10, limited benefit: reviewer can trace call correction and relay, but
+old no-answer outcomes remain active, comparison output repeats and raw-only merchant
+dialogue is not rendered. R058 has no independent merchant/customer disagreement or
+completed decision; no missing statement/unknown-value answer is invented. Recommend
+one independent reading of the frozen evidence before expanding. D1 stays unapproved.
+
+Requested unittest 47/47 (43 unchanged + four focused), Ruff lint/format pass. New
+tests block socket/DNS/connections; all prefixes replay. Four unchanged reports run
+and stay ignored under scratch. All three living docs/product README reviewed;
+affected workspace documentation updated, product README unchanged. No reducer,
+projection/report, existing fixtures/tests, menu/open/split, saved-play, application,
+dashboard/count, adapter/storage/runtime, provider/model call, credential/ledger or
+message changes; no extraction accuracy, model-quality, policy or readiness claim.
+
+Start: workspace `c387109`; both origins refreshed, research-only `248bf10`/`0243f51`
+safely fast-forwarded intact before reservation. No visible facts/ownership collision;
+haf330's reservations preserved. App main/origin `3660ed6a0224097705c3e80379610f975476b498`,
+redesign origin `47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md. Final both-origin refresh
+found no incoming changes or visible collision; application refs unchanged. Complete
+staged diff/whitespace review precedes publication/ref/status verification; actual
+enclosing commit is reported after publishing, not self-referenced here.
+
 ## One saved-case facts walkthrough — intention/reservation, 2026-11-12
 
 Moustafa's Codex session, sequential workspace main. Starting workspace `c387109`;

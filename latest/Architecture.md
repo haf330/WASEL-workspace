@@ -1,5 +1,16 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Saved-case evidence review — 2026-11-12
+
+The [R058 walkthrough](../experiments/coordination-facts/saved_case_walkthrough_2026-11-12.md)
+uses a manually supplied interpretation of saved invented dialogue with existing
+inputs and unchanged reducer/projection/report. It preserves an explicit call
+correction, uncertain literal scopes and a staff relay. Benefit is limited: history
+is traceable, but old outcomes remain active, comparisons repeat evidence and raw-only
+merchant dialogue is absent from the report. R058 has no independent merchant/customer
+disagreement or completed decision. No new semantics, D1 approval, runtime/company
+policy, model-quality claim, application or dashboard/count change.
+
 ## D3 overlap projection implemented offline — 2026-11-12
 
 The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)

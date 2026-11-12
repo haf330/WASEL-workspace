@@ -1,5 +1,18 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## One saved-case review completed offline — 2026-11-12
+
+The [R058 walkthrough](../experiments/coordination-facts/saved_case_walkthrough_2026-11-12.md)
+finds limited evidence-review benefit (5/10): explicit correction history and relayed
+custody remain traceable, while old outcome assertions, repetitive D3 output and
+unrendered raw-only dialogue limit standalone understanding. R058 does not supply
+independent merchant/customer disagreement or a completed operational outcome.
+47 unittest checks (43 unchanged plus four focused checks), Ruff lint/format and
+four unchanged-report prefixes pass. Next recommendation: independent review of this
+frozen case before any expansion. No new semantics/D1 approval, extraction/model
+quality, runtime readiness, product scope or dashboard/count change. Product README
+reviewed; supported behavior/setup/verification remain unaffected and unchanged.
+
 ## D3 experimental increment verified offline — 2026-11-12
 
 The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
