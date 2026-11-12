@@ -1,5 +1,26 @@
 # Workspace intentions
 
+## Frozen R058 independent review — intention/reservation, 2026-11-12
+
+Moustafa's Codex session owns this bounded documentation review on workspace main.
+Start `102f34c`; both origins refreshed, incoming open-design work/reservations
+inspected and safely fast-forwarded to `90a4733`, without a visible facts collision.
+Application main/origin `3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve haf330's menu/open ownership,
+active play and both unrelated untracked files.
+
+Publish this reservation before substantive review. Read original R058 and run
+unchanged initial/before-correction/corrected/final reports; record an independent
+prefix reading before opening the walkthrough assessment, then audit supplied
+mappings, excerpts/Unicode offsets, scopes, correction and relay. Add one concise
+review note, affected documentation and latest records only. Assess 5/10 as a
+hypothesis; retain absent independent disagreement and completed outcome. No code,
+fixture/test, semantics, D3 breadth/order, saved-play, menu/open/split, application,
+dashboard/count, UI/integration, provider/model call or message change. D1 unapproved.
+Run requested unittest/Ruff checks, review complete staged diff/whitespace, refresh
+both origins for collisions, commit/push and verify published refs and both trees.
+This records intentions, not completed evidence.
+
 ## Revised open design: first live play — intention, 2026-11-12
 
 Owner (haf330): "let's run a scenario now". One live play of no-answer-bad-hour (comparable with R110 to R117) on the revised open design (`966df78`), the owner playing the people. Quote every agent message and the decider's notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.

@@ -1,5 +1,26 @@
 # Team handoff
 
+## Frozen R058 independent review — intention/reservation, 2026-11-12
+
+Moustafa's Codex session owns this bounded documentation review on workspace main.
+Start `102f34c`; both origins refreshed, incoming open-design work/reservations
+inspected and safely fast-forwarded to `90a4733`, without a visible facts collision.
+Application main/origin `3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve haf330's menu/open ownership,
+active play and both unrelated untracked files.
+
+Publish this reservation before substantive review. Read original R058 and run
+unchanged initial/before-correction/corrected/final reports; record an independent
+prefix reading before opening the walkthrough assessment, then audit supplied
+mappings, excerpts/Unicode offsets, scopes, correction and relay. Add one concise
+review note, affected documentation and latest records only. Assess 5/10 as a
+hypothesis; retain absent independent disagreement and completed outcome. No code,
+fixture/test, semantics, D3 breadth/order, saved-play, menu/open/split, application,
+dashboard/count, UI/integration, provider/model call or message change. D1 unapproved.
+Run requested unittest/Ruff checks, review complete staged diff/whitespace, refresh
+both origins for collisions, commit/push and verify published refs and both trees.
+This records intentions, not completed evidence.
+
 ## Open design revised with the joint plan — 2026-11-12
 
 haf330's session. Owner approved the architecture from the research with GPT-6 Astra ([note](../experiments/coordination-chain/research_playbook_limits_2026-11-12.md)) and five test rules (one immediate request allowed: calling a corrected number after a change; one open question per person; a driver-relayed customer account can be enough; after one useful clarification an open point goes to the manager; a missing fact is named for the manager). Built in [`open/`](../experiments/coordination-chain/open/README.md): questions sent as written, notes citing message numbers, a question ledger, report coverage with "Unknown" allowed, a handoff action, a three-refusal stop. 138 offline checks pass. Not played live: the owner runs live tests. Application unchanged at `47c47d7`. The menu folder and now `open/` are haf330's.
