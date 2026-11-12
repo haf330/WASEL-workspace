@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Play tool: log the model service's error body — intention, 2026-11-12
+
+Owner (haf330) approved looking into the repeated `model_refused_or_invalid_response` failures in R120 and R121 ("Yes, retry", to retrying once and then looking into it). Three one-off diagnostic calls with the decider's prompt and schema all succeeded (no error to read). Planned: the play tool, for live plays only, records the error body the model service returns (no keys or headers) to `model_errors.log` in the play's ignored scratch folder, by wrapping the application client's reply check in the experiment code; the application is not changed. Checks: offline suite. Base application `47c47d7`.
+
 ## Open design: replay of refused-really-postponed on the both-sides rule — intention, 2026-11-12
 
 Owner (haf330): "replay". One live replay of refused-really-postponed on `c4e3c51`, the owner playing the people. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
