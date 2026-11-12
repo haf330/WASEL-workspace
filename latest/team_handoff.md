@@ -1,5 +1,37 @@
 # Team handoff
 
+## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
+
+Published reservation `d105662` preceded preparation. One
+[evaluation note](../experiments/coordination-facts/r058_human_comprehension_2026-11-12.md)
+records the five-question exercise and pending response/comparison procedure. Four
+unchanged reports (initial/before-correction/corrected/final) were generated as UTF-8
+in ignored scratch and presented in chat without walkthrough, assessments or key.
+Fresh reviewer availability is unconfirmed and no answers are recorded. No agent
+reading is counted as a blinded human result; no comprehension score or post-answer
+comparison is claimed. Correct distinctions/misunderstandings, unsupported confidence
+and outside-context dependencies await actual answers. Walkthrough-assisted correct
+answers must be labelled assisted. No independent merchant/customer disagreement;
+no completed operational outcome. Decision: retain freeze; no new increment selected
+without observed fresh-human evidence. D1 remains unapproved.
+
+47 unchanged unittest discovery checks, Ruff check and Ruff format --check (14 files)
+pass. Reviewed living documents/product README; affected workspace pointers updated,
+product README unchanged. Only one evaluation note, facts README, living docs and
+latest records changed. No implementation, mappings, fixtures/tests, report output,
+D3 breadth/order, saved plays, menu/open/split, application, dashboard/counts, semantics,
+model/provider calls or messages to others. No extraction accuracy, model-quality
+improvement, company-policy adoption or runtime-readiness claim.
+
+Start workspace `9aaffb0`; initial and final both-origin refresh found no incoming
+changes or visible collisions. Application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve haf330's ownership/reservations
+and unrelated untracked playground uv.lock and stage4_agentic_enhancements.md.
+Complete staged diff/whitespace review precedes publication; published refs and both
+tree statuses are verified afterward. The enclosing commit closes the documentation
+preparation reservation on publication; the human exercise remains pending.
+
 ## Frozen R058 human comprehension exercise — intention/reservation, 2026-11-12
 
 Moustafa's Codex session reserves documentation only on workspace main, starting

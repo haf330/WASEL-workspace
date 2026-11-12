@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Frozen R058 human comprehension gate — 2026-11-12
+
+[One evaluation note](../experiments/coordination-facts/r058_human_comprehension_2026-11-12.md)
+prepares a five-question report-only exercise using the four unchanged prefixes.
+Fresh reviewer availability and responses are unconfirmed; human comprehension is
+pending, with no agent reading counted as a blinded result. Retain the freeze.
+No independent merchant/customer disagreement; no completed operational outcome.
+D1 unapproved; no semantics, implementation, product or dashboard/count change.
+
 ## Frozen R058 independent review — 2026-11-12
 
 [Review note](../experiments/coordination-facts/r058_independent_review_2026-11-12.md).
