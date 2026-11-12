@@ -1,5 +1,29 @@
 # Team handoff
 
+## Frozen R058 human comprehension exercise — intention/reservation, 2026-11-12
+
+Moustafa's Codex session reserves documentation only on workspace main, starting
+`9aaffb0`; refreshed both origins with no incoming changes or visible facts collision.
+Application main/origin `3660ed6`, redesign origin `47c47d7`. Preserve haf330's
+menu/open ownership and reservations and both unrelated untracked files.
+
+Publish this intention/reservation before substantive work. Prepare one short
+exercise using unchanged initial/before-correction/corrected/final R058 reports.
+Present only reports and five requested questions to a fresh human reviewer;
+withhold walkthrough, assessments and answer key until responses are recorded.
+Request source/assertion references, confidence and uncertainty. Do not invent
+answers or count agent reading as a blinded human result. If none is available,
+record pending; compare with original transcript/frozen mappings only after answers.
+Add one concise evaluation note, affected documentation and required latest records.
+No implementation, mappings, fixtures/tests, output, D3 breadth/order, saved plays,
+menu/open/split, application, dashboard/counts, semantics, model/provider calls or
+messages to others. D1 unapproved. Keep no independent merchant/customer disagreement
+and no completed operational outcome explicit in evaluation, outside reviewer packet.
+Run unittest discovery and Ruff lint/format checks; review complete staged diff and
+whitespace, refresh both origins for collisions, commit/push and verify refs/trees.
+Retain freeze absent observed human evidence; any next increment is proposal only.
+This is a pre-work reservation, not a result.
+
 ## Frozen R058 independent review — verified; reservation closes on publication, 2026-11-12
 
 Published reservation `127418d` preceded substantive review. Read original 23-turn
