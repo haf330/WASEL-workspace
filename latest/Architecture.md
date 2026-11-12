@@ -4,7 +4,8 @@
 
 The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
 recommends derived scope notices beside unchanged exact-key facts. P1–P6 and
-D3-A/B/C await review; no implementation, D1 approval, runtime or dashboard change.
+D3-A/B/C were approved by the owner on November 12 for this isolated experiment;
+implementation remains pending. No D1 approval, runtime or dashboard change.
 
 ## Coordination context after sync — 2026-11-12
 

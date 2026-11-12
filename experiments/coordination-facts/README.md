@@ -14,7 +14,8 @@ edits to haf330's sessions; this facts folder remains separately owned. See the
 [current assessment and next-increment prompt](../../latest/coordination_next_increment_2026-11-12.md).
 The [D3 uncertain-overlap proposal](d3_uncertain_overlap_contract_proposal_2026-11-12.md)
 now compares derived notices with explicit relationships and traces unchanged A5.
-It recommends a separate derived view; D3-A/B/C await owner review.
+D3-A/B/C were approved by the owner on November 12 for this isolated experiment;
+the separate derived view remains unimplemented.
 D1-A/B/C remain unapproved; the D1 implementation path below remains conditional.
 
 From the workspace root, with Python 3.12+ (standard library only):
@@ -155,8 +156,8 @@ derived scope-comparison notices, separately from exact-key value coverage/relat
 It documents ten A5 assertions, nine unchanged views, all five benchmark pairs and
 the broad rule's 45 paper notices. No new input or semantic overlap verdict.
 
-Smallest next step: owner review of D3-A/B/C before its isolated offline projection
-and tests; D1-A/B/C remain a separate unapproved choice. Runtime adoption, company
-contracts/T009, checklist research and the late-report race remain separate decisions.
+Smallest next implementation, once requested: the approved D3 isolated offline
+projection and tests; D1-A/B/C remain a separate unapproved choice. Runtime adoption,
+company contracts/T009, checklist research and the late-report race remain separate decisions.
 These offline checks establish mechanics only; they show no improvement in model reasoning or readiness
 for runtime integration.

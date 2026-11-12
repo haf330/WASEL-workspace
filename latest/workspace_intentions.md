@@ -1,6 +1,15 @@
 # Workspace intentions
 
-## D3 owner approvals — intention, 2026-11-12
+## D3 owner approvals — recorded, 2026-11-12
+
+Result: intention `571a8e7` preceded decision edits. D3 status and decision table now
+cite the owner's three explicit approvals in this chat, dated November 12, and
+supersede pending status at `96b4b75`. Updated facts and living-document pointers;
+accepted experimental contract remains unimplemented. D1 remains unapproved.
+Reviewed staged text/whitespace, preserved incoming ownership/research and both
+unrelated untracked files. No code, fixtures/tests, product README, dashboard/count,
+provider/live action or message. Existing offline test results are not newly rerun.
+Original intention follows:
 
 Owner explicitly approves D3-A, D3-B and D3-C in this chat. Record these as accepted
 experimental contract choices, with source/date and implementation still pending.

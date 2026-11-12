@@ -4,7 +4,8 @@
 
 The documentation task recommended below now has a
 [D3 contract proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md).
-D3-A/B/C require owner review before implementation; D1 remains unapproved.
+The owner approved D3-A/B/C in this chat on November 12; implementation remains
+pending and D1 remains unapproved.
 The assessment and reusable prompt below retain their original checkpoint context.
 
 ## Verified current state

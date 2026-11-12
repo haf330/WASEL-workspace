@@ -1,5 +1,24 @@
 # Team handoff
 
+## D3-A/B/C accepted — decision record, 2026-11-12
+
+Owner's explicit answers in this chat: “D3-A -> Approve”, “D3-B -> Approve”,
+“D3-C -> Approve”. These supersede the pending choices in proposal `96b4b75`:
+derived notices for every eligible active pair (45 in A5), exact attribution and
+lifecycle guards, independent views/report section and invariant boundaries.
+[D3 contract and decision table](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
+updated with source/date. Experimental contract accepted; implementation remains
+pending. D1 remains unapproved; no runtime/company policy or dashboard change.
+
+Intention `571a8e7` preceded decision edits. Fetched both origins and safely synced
+workspace `96b4b75` to `438fcb6`; incoming menu/open/plays/research are preserved,
+with no facts collision. App main `3660ed6a0224097705c3e80379610f975476b498`,
+redesign `47c47d79e324868c4cd8d6bb1a9755586db3c9c9` unchanged. Only decision/status
+pointers and workspace records edited; no new implementation reservation, code,
+fixtures/tests, calls, messages or unrelated-file changes. Staged text/whitespace
+and current approval pointers checked; prior 34-test result remains historical,
+not rerun for this decision-only update. Earlier entries below retain their dates.
+
 ## D3 uncertain overlap — documentation complete; reservation closes on publication, 2026-11-12
 
 Moustafa's Codex session on workspace main; published intention/reservation `c22d840`
