@@ -1,5 +1,114 @@
 # Team handoff
 
+## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
+
+Published reservation `d105662` preceded preparation. One
+[evaluation note](../experiments/coordination-facts/r058_human_comprehension_2026-11-12.md)
+records the five-question exercise and pending response/comparison procedure. Four
+unchanged reports (initial/before-correction/corrected/final) were generated as UTF-8
+in ignored scratch and presented in chat without walkthrough, assessments or key.
+Moustafa volunteered as the fresh reviewer; no answers are recorded. No agent
+reading is counted as a blinded human result; no comprehension score or post-answer
+comparison is claimed. Correct distinctions/misunderstandings, unsupported confidence
+and outside-context dependencies await actual answers. Walkthrough-assisted correct
+answers must be labelled assisted. No independent merchant/customer disagreement;
+no completed operational outcome. Decision: retain freeze; no new increment selected
+without observed fresh-human evidence. D1 remains unapproved.
+
+47 unchanged unittest discovery checks, Ruff check and Ruff format --check (14 files)
+pass. Reviewed living documents/product README; affected workspace pointers updated,
+product README unchanged. Only one evaluation note, facts README, living docs and
+latest records changed. No implementation, mappings, fixtures/tests, report output,
+D3 breadth/order, saved plays, menu/open/split, application, dashboard/counts, semantics,
+model/provider calls or messages to others. No extraction accuracy, model-quality
+improvement, company-policy adoption or runtime-readiness claim.
+
+Start workspace `9aaffb0`; initial and final both-origin refresh found no incoming
+changes or visible collisions. Application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve haf330's ownership/reservations
+and unrelated untracked playground uv.lock and stage4_agentic_enhancements.md.
+Complete staged diff/whitespace review precedes publication; published refs and both
+tree statuses are verified afterward. The enclosing commit closes the documentation
+preparation reservation on publication; the human exercise remains pending.
+
+## Frozen R058 human comprehension exercise — intention/reservation, 2026-11-12
+
+Moustafa's Codex session reserves documentation only on workspace main, starting
+`9aaffb0`; refreshed both origins with no incoming changes or visible facts collision.
+Application main/origin `3660ed6`, redesign origin `47c47d7`. Preserve haf330's
+menu/open ownership and reservations and both unrelated untracked files.
+
+Publish this intention/reservation before substantive work. Prepare one short
+exercise using unchanged initial/before-correction/corrected/final R058 reports.
+Present only reports and five requested questions to a fresh human reviewer;
+withhold walkthrough, assessments and answer key until responses are recorded.
+Request source/assertion references, confidence and uncertainty. Do not invent
+answers or count agent reading as a blinded human result. If none is available,
+record pending; compare with original transcript/frozen mappings only after answers.
+Add one concise evaluation note, affected documentation and required latest records.
+No implementation, mappings, fixtures/tests, output, D3 breadth/order, saved plays,
+menu/open/split, application, dashboard/counts, semantics, model/provider calls or
+messages to others. D1 unapproved. Keep no independent merchant/customer disagreement
+and no completed operational outcome explicit in evaluation, outside reviewer packet.
+Run unittest discovery and Ruff lint/format checks; review complete staged diff and
+whitespace, refresh both origins for collisions, commit/push and verify refs/trees.
+Retain freeze absent observed human evidence; any next increment is proposal only.
+This is a pre-work reservation, not a result.
+
+## Frozen R058 independent review — verified; reservation closes on publication, 2026-11-12
+
+Published reservation `127418d` preceded substantive review. Read original 23-turn
+R058 and ran all four unchanged reports; recorded prefix interpretation before
+opening the walkthrough assessment. Required handoff had exposed its 5/10 summary,
+so this was not a blinded evaluation. See the concise
+[review](../experiments/coordination-facts/r058_independent_review_2026-11-12.md).
+
+All eleven incoming copies/actors/timestamps and nine original Unicode slices match;
+this case is ASCII. Same-speaker call-kind correction is defensible but leaves three
+no-answer outcomes active. Branch-staff relay identity is contextual; attribution of
+the Operations clause is uncertain. Six notices establish no overlap or dispute;
+raw-only dialogue is absent from report. 5/10 holds for guided auditability only.
+Recommendation: stop expanding this prototype on R058 evidence. No independent
+merchant/customer disagreement or completed operational outcome. D1 unapproved.
+
+47/47 unchanged unittest checks, Ruff check and Ruff format --check (14 files) pass.
+Reviewed all three living docs/product README; affected workspace pointers updated,
+product README unchanged. Only one review note, facts README, living docs and latest
+records changed. No semantics, implementation, fixture/test, D3 breadth/order,
+menu/open/split, saved-play, application, dashboard/count, model/provider call or
+message changes. No extraction accuracy, model-quality, policy or readiness claim.
+
+Both origins refreshed initially and before publication: incoming `90a4733` safely
+fast-forwarded from `102f34c`, with haf330's open-design changes/reservations intact;
+final refresh found no new incoming changes/collision. Application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Complete staged diff/whitespace review
+precedes commit/push; published refs and both tree statuses verified afterward.
+Preserve unrelated untracked playground uv.lock and stage4_agentic_enhancements.md.
+The enclosing commit closes only this documentation reservation on publication.
+
+## Frozen R058 independent review — intention/reservation, 2026-11-12
+
+Moustafa's Codex session owns this bounded documentation review on workspace main.
+Start `102f34c`; both origins refreshed, incoming open-design work/reservations
+inspected and safely fast-forwarded to `90a4733`, without a visible facts collision.
+Application main/origin `3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Preserve haf330's menu/open ownership,
+active play and both unrelated untracked files.
+
+Publish this reservation before substantive review. Read original R058 and run
+unchanged initial/before-correction/corrected/final reports; record an independent
+prefix reading before opening the walkthrough assessment, then audit supplied
+mappings, excerpts/Unicode offsets, scopes, correction and relay. Add one concise
+review note, affected documentation and latest records only. Assess 5/10 as a
+hypothesis; retain absent independent disagreement and completed outcome. No code,
+fixture/test, semantics, D3 breadth/order, saved-play, menu/open/split, application,
+dashboard/count, UI/integration, provider/model call or message change. D1 unapproved.
+Run requested unittest/Ruff checks, review complete staged diff/whitespace, refresh
+both origins for collisions, commit/push and verify published refs and both trees.
+This records intentions, not completed evidence.
+
 ## Open design revised with the joint plan — 2026-11-12
 
 haf330's session. Owner approved the architecture from the research with GPT-6 Astra ([note](../experiments/coordination-chain/research_playbook_limits_2026-11-12.md)) and five test rules (one immediate request allowed: calling a corrected number after a change; one open question per person; a driver-relayed customer account can be enough; after one useful clarification an open point goes to the manager; a missing fact is named for the manager). Built in [`open/`](../experiments/coordination-chain/open/README.md): questions sent as written, notes citing message numbers, a question ledger, report coverage with "Unknown" allowed, a handoff action, a three-refusal stop. 138 offline checks pass. Not played live: the owner runs live tests. Application unchanged at `47c47d7`. The menu folder and now `open/` are haf330's.

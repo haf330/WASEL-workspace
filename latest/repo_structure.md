@@ -1,5 +1,21 @@
 # WASEL — Scalable Repository Structure
 
+## Frozen R058 human exercise artifact — 2026-11-12
+
+[One evaluation note](../experiments/coordination-facts/r058_human_comprehension_2026-11-12.md)
+prepares a five-question report-only exercise using the four unchanged prefixes.
+Moustafa volunteered as the fresh reviewer; responses and human comprehension are
+pending, with no agent reading counted as a blinded result. Retain the freeze.
+No independent merchant/customer disagreement; no completed operational outcome.
+D1 unapproved; no semantics, implementation, product or dashboard/count change.
+
+## Frozen R058 review artifact — 2026-11-12
+
+[Review note](../experiments/coordination-facts/r058_independent_review_2026-11-12.md).
+One concise review note records the pre-walkthrough prefix reading, original-source
+audit, contextual relay uncertainty and stop-expansion recommendation. Existing
+walkthrough, implementation, fixtures/tests and saved plays are frozen and unchanged.
+
 ## Saved-case walkthrough artifacts — 2026-11-12
 
 `experiments/coordination-facts/saved_case.py` adds one fixed R058 fixture: eleven
