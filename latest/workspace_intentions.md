@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Revised open design: a new scenario — intention, 2026-11-12
+
+Owner (haf330): "new scenario?". One live play of refused-really-postponed on the revised open design (`a82a244`), the owner playing the people: a different recorded reason (Customer refused), where the customer's date reached the report in none of R106 to R109. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Shared closing prompts: a decision is not yet done — intention, 2026-11-12
 
 Owner (haf330): "Yes, apply both". In R118 the decision reader wrote the manager's approval as "Arrange a redelivery…", and the closing writer told the merchant "The manager has arranged a redelivery", which overstates an approval (the driver's closing said "will arrange"). Planned: one sentence in `split/prompts/read_decision.md` (`what_happens` says what will happen and who will do it; a decision is not yet done) and one in `split/prompts/write_message.md` (a closing says what was decided as something that will happen, and who will do it; never as done unless someone reported it). Both prompts are shared by the split, menu and open copies. Checks: offline suites, Ruff. No live play. Base application `47c47d7`.
