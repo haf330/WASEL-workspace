@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open design: parcel-never-with-driver — intention, 2026-11-12
+
+Owner (haf330): "new scenario". One live play of parcel-never-with-driver on the open design (`f350abe`), the owner playing the people: the cause sits with the driver (the parcel was never loaded; he did not call), unlike the two customer-side scenarios played today; both bench versions scored 0 of 6 on it. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Open report: differences do not repeat record errors — intention, 2026-11-12
 
 Owner (haf330): "Yes, add it". In R121 "Where accounts differ" listed "Customer refused" against both accounts, which "Errors on the record" already said. Planned: in `open/prompts/write_report.md`, `differences` leaves out anything listed in `record_errors` (the rule the older report prompt had). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
