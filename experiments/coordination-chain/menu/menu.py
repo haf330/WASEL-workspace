@@ -48,23 +48,29 @@ NOT_NOW = {
 # What the two changed model calls return
 
 
-class ItemRead(Record):
-    """A checklist item a reply answers, asked or volunteered; yes or no for a yes/no item."""
+class Answer(Record):
+    """Whether the reply answers one question we asked; yes or no when it is a yes/no question."""
 
-    id: str = Field(max_length=8)
+    id: str = Field(max_length=12)
+    answered: bool
     value: Literal["yes", "no"] | None = None
 
 
+class Settled(Record):
+    """A yes/no checklist question we did not ask, which the reply settles with a plain yes or no."""
+
+    id: str = Field(max_length=8)
+    value: Literal["yes", "no"]
+
+
 class MenuReplyRead(Record):
-    said: tuple[split.Said, ...] = ()
-    replaces: tuple[str, ...] = ()
-    points: tuple[split.PointRead, ...] = ()
+    """The reader reads the whole reply together (owner, 2026-11-12)."""
+
+    meaning: str = Field(max_length=400)
+    answers: tuple[Answer, ...] = ()
+    also_settles: tuple[Settled, ...] = ()
+    takes_back: bool = False
     asks_us: str | None = Field(default=None, max_length=300)
-    items: tuple[ItemRead, ...] = ()
-    # Whether this reply says the delivery cannot happen on this outing, and whose words say so: the person's own,
-    # or the customer's as passed on. Code counts the person's own only in reply to a same-trip question.
-    not_this_outing: bool | None = None
-    not_this_outing_by: Literal["self", "customer"] | None = None
 
 
 class Pick(Record):
@@ -158,19 +164,6 @@ class MenuAgent(split.SplitAgent):
                 answers[item["id"]] = item.get("value") or answers.get(item["id"])
         return answers
 
-    def _not_this_outing(self, tools) -> bool:
-        """Someone's latest word on it is that the delivery cannot happen on this outing. What someone can do now is
-        known only by asking them (owner, stage two 2026-11-10, restored after R110): a person's own word counts only
-        when their reply answers a same-trip question; the customer's own words, passed on, count at once."""
-        latest: dict = {}
-        for event in self._events(tools, "reply_read"):
-            read = event.data["read"]
-            if read.get("not_this_outing") is None:
-                continue
-            if read.get("not_this_outing_by") == "customer" or read.get("answered_way_forward"):
-                latest[event.data["thread_id"]] = read["not_this_outing"]
-        return any(latest.values())
-
     def _checklist(self, tools) -> list[dict]:
         asked = self._asked(tools)
         answers = self._item_reads(tools)
@@ -228,6 +221,7 @@ class MenuAgent(split.SplitAgent):
     # The reader also says which checklist items a reply answers
 
     async def _read_replies(self, tools) -> None:
+        """Each reply from the merchant or a parcel holder is read once, as a whole (owner, 2026-11-12)."""
         participants = tools._participants()
         done = {e.data["message_id"] for e in self._events(tools, "reply_read")}
         steps = None
@@ -241,40 +235,58 @@ class MenuAgent(split.SplitAgent):
             thread = str(message.thread_id)
             before = [m for m in tools.store.thread_messages(message.thread_id)
                       if isinstance(m, OutboundMessage) and m.claimed_at <= message.received_at]
-            # A yes/no item stays offered after it is answered, with the answer so far, so a correction can be read.
-            # A same-trip item is offered only once it was asked of them (R110: "I could not deliver" was read as an
-            # answer to "can you still deliver on this trip", which nobody had asked).
-            asked_items = {p.get("item") for p in self._asked(tools) if p["thread_id"] == thread}
-            open_items = [item for item in self._checklist(tools)
-                          if item["who"] == role.value
-                          and (item["status"] != "answered" or item.get("answer") == "yes_no")
-                          and (item["stage"] != "way_forward" or item["id"] in asked_items)]
+            items = {item["id"]: item for item in self._checklist(tools)}
+            asked = [p for p in self._asked(tools) if p["thread_id"] == thread and p["state"] != "answered"]
+            # Option B (owner): a yes/no question we did not ask may be settled by a plain yes or no; never a same-trip
+            # question, which is known only by asking. An answered one stays offered, so a correction can be read.
+            others = [item for item in items.values()
+                      if item["who"] == role.value and item.get("answer") == "yes_no" and item["stage"] != "way_forward"
+                      and item["id"] not in {p.get("item") for p in asked}]
             content = {
                 "from": role.value,
                 "reply": message.text,
                 "our_last_message_to_them": before[-1].request.text if before else None,
-                "asked_points": [{"id": p["id"], "point": p["point"], "item": p.get("item")}
-                                 for p in self._asked(tools)
-                                 if p["thread_id"] == thread and p["state"] != "answered"],
-                "items": [{"id": item["id"], "fact": item["fact"], "answer": item.get("answer", "text"),
-                           **({"answered_so_far": item["value"]} if item.get("value") else {})}
-                          for item in open_items],
-                "their_earlier_entries": [{"id": f["id"], "said": f["text"]} for f in self._facts(tools)
-                                          if f["thread_id"] == thread and not f["replaced_by"]],
+                "asked": [{"id": p["id"], "question": p["point"],
+                           "yes_no": items.get(p.get("item"), {}).get("answer") == "yes_no"} for p in asked],
+                "other_yes_no_questions": [{"id": item["id"], "question": item["fact"],
+                                            **({"answered_so_far": item["value"]} if item.get("value") else {})}
+                                           for item in others],
+                "their_earlier_replies": [f["text"] for f in self._facts(tools) if f["thread_id"] == thread],
             }
             result = await self._call(tools, "read_reply", content)
-            read = result.model_dump(mode="json")
-            known = {p["id"] for p in content["asked_points"]}
-            asked = {p["id"]: p.get("item") for p in content["asked_points"]}
-            read["points"] = [p for p in read["points"] if p["id"] in known]
-            yes_no = {item["id"] for item in open_items if item.get("answer") == "yes_no"}
-            read["items"] = [{"id": item["id"], "value": item["value"] if item["id"] in yes_no else None}
-                             for item in read["items"] if item["id"] in {i["id"] for i in open_items}]
-            way = {item["id"] for item in open_items if item["stage"] == "way_forward"}
-            read["answered_way_forward"] = any(
-                point["answered"] and asked.get(point["id"]) in way for point in read["points"])
+            by_id = {p["id"]: p for p in asked}
+            read = {"reply": message.text, "meaning": result.meaning, "takes_back": result.takes_back,
+                    "asks_us": result.asks_us, "points": [], "items": []}
+            for answer in result.answers:
+                if answer.id not in by_id:
+                    continue
+                read["points"].append({"id": answer.id, "answered": answer.answered})
+                item = items.get(by_id[answer.id].get("item"))
+                if answer.answered and item:
+                    read["items"].append({"id": item["id"],
+                                          "value": answer.value if item.get("answer") == "yes_no" else None})
+            other_ids = {item["id"] for item in others}
+            read["items"] += [{"id": entry.id, "value": entry.value} for entry in result.also_settles
+                              if entry.id in other_ids]
             self._trace(tools.case, "reply_read", message_id=str(message.message_id), thread_id=thread,
                         role=role.value, holder_step=steps.get(thread), read=read)
+
+    # What each person said: their replies, word for word, with what the reader understood
+
+    def _facts(self, tools) -> list[dict]:
+        facts = []
+        for event in self._events(tools, "reply_read"):
+            data = event.data
+            if data["read"].get("reply"):
+                facts.append({"id": f"F{len(facts) + 1}", "thread_id": data["thread_id"], "role": data["role"],
+                              "holder_step": data.get("holder_step"), "of": "self", "text": data["read"]["reply"],
+                              "meaning": data["read"].get("meaning"), "replaced_by": None})
+        return facts
+
+    def _facts_view(self, tools) -> list[dict]:
+        return [{"id": fact["id"], "from": fact["role"], **({"holder_step": fact["holder_step"]}
+                                                             if fact["holder_step"] is not None else {}),
+                 "said": fact["text"], "meaning": fact["meaning"]} for fact in self._facts(tools)]
 
     # The menu
 
@@ -302,7 +314,7 @@ class MenuAgent(split.SplitAgent):
         """A person's reply was read after the report and after any update already sent."""
         marks = [e.recorded_at for e in self._events(tools, "call") if e.data.get("name") == "write_report"]
         marks += [e.recorded_at for e in self._events(tools, "menu_update_sent")]
-        return bool(marks) and any(e.recorded_at > max(marks) and e.data["read"]["said"]
+        return bool(marks) and any(e.recorded_at > max(marks) and e.data["read"].get("reply")
                                    for e in self._events(tools, "reply_read"))
 
     def _gates(self, tools) -> tuple[list[dict], bool, str | None]:
@@ -314,8 +326,6 @@ class MenuAgent(split.SplitAgent):
                 item["id"] for item in items if item.get("required") and item["status"] not in COVERED)
         elif self._item_reads(tools).get("E4") == "no":
             closed = "the parcel holder says the parcel is not with them"
-        elif self._not_this_outing(tools):
-            closed = "this trip is ruled out by what was said"
         else:
             closed = None
         return items, ready, closed
