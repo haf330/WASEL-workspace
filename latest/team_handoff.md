@@ -1,5 +1,23 @@
 # Team handoff
 
+## D3 offline implementation — reservation, 2026-11-12
+
+Moustafa's Codex session owns only `experiments/coordination-facts/` and affected
+workspace documentation/records on main. Owner authorizes approved D3-A/B/C
+(P1–P6): pure active-pair projection, appended evidence report section and separate
+offline tests using unchanged A5. Bases: workspace `37c9b2bc05e0ef19756581b7d8d8ec989f453309`,
+application main `3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Both remotes refreshed; no incoming
+changes or visible facts ownership collision. Publish this reservation before edits.
+Preserve reducers, inputs, corrections/replay, fixtures/existing tests and exact-key
+views. Verify all 45 A5 pairs, provenance, attribution, ordering, detachment,
+exclusions, replay/rejection and supersession; run requested unittest/Ruff checks.
+No menu/open/split/saved plays/application/dashboard edits, D1/D2, extraction,
+actions, runtime integration, E8 restoration, provider calls, credentials/ledgers
+or messages. haf330's ownership/reservations and unrelated untracked files remain.
+Review living documents/product README; update affected facts/latest records,
+refresh both remotes before publication, inspect staged diff and publish evidence.
+
 ## D3-A/B/C accepted — decision record, 2026-11-12
 
 Owner's explicit answers in this chat: “D3-A -> Approve”, “D3-B -> Approve”,
