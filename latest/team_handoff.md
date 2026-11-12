@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: the choosing call cleaned up — 2026-11-12
+
+haf330's session, owner's review. The choosing prompt names the hand-over in its goal, says once when to report, names roles, and drops `share`; the call sees each thing once (messages word for word, the reader's meaning, the checklist). 131 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: customer's side required, agent's own wording — 2026-11-12
 
 haf330's session, owner's decisions. C1 (what the customer says happened) is required unless earlier words give it, the merchant's rejection note included (read once at the start). The choosing call words each question for the case; code checks the id and one-thing rule. 129 offline checks pass; not played live. Application unchanged at `47c47d7`.

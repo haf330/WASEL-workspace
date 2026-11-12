@@ -7,6 +7,7 @@ split's, reused unchanged: this file imports `../split/split.py`.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Literal
@@ -78,7 +79,7 @@ class Words(Record):
     """How the agent puts one chosen checklist question to this person, for this case."""
 
     id: str = Field(max_length=8)
-    text: str = Field(max_length=split.POINT_LIMIT)
+    text: str = Field(max_length=160)
 
 
 class Pick(Record):
@@ -89,9 +90,8 @@ class Pick(Record):
     why: str = Field(max_length=400)
     moves: tuple[str, ...] = Field(min_length=1, max_length=2)
     words: tuple[Words, ...] = Field(default=(), max_length=2)
-    free_question: str | None = Field(default=None, max_length=split.POINT_LIMIT)
+    free_question: str | None = Field(default=None, max_length=160)
     note: str | None = Field(default=None, max_length=600)
-    share: str | None = Field(default=None, max_length=400)
 
 
 SCHEMAS = {**{name: schema for name, schema in split.SCHEMAS.items() if name != "decide"},
@@ -141,6 +141,12 @@ def items_for(reason: str | None) -> list[dict]:
     shared = [item for item in CHECKLISTS["shared"] if item["id"] in listed.get("uses", ())]
     items = list(CHECKLISTS["general"]) + shared + list(listed.get("items", ())) + list(CHECKLISTS["way_forward"])
     return [{**item, "required": True} if item["id"] in extra else dict(item) for item in items]
+
+
+def one_thing(text: str) -> bool:
+    """At most one question, and its last clause asks one thing; context said before it is allowed (owner, 2026-11-12)."""
+    clause = re.split(r"[:;.]\s", text.strip())[-1]
+    return text.count("?") <= 1 and " and " not in f" {clause.lower()} " and clause.count(",") < 2
 
 
 def when_text(when: dict) -> str:
@@ -329,9 +335,10 @@ class MenuAgent(split.SplitAgent):
         return facts
 
     def _facts_view(self, tools) -> list[dict]:
+        """What the reader understood each reply to mean; the words themselves are in `messages` (owner, 2026-11-12)."""
         return [{"id": fact["id"], "from": fact["role"], **({"holder_step": fact["holder_step"]}
                                                              if fact["holder_step"] is not None else {}),
-                 "said": fact["text"], "meaning": fact["meaning"]} for fact in self._facts(tools)]
+                 "meaning": fact["meaning"]} for fact in self._facts(tools)]
 
     # The menu
 
@@ -446,12 +453,12 @@ class MenuAgent(split.SplitAgent):
             text = pick.free_question or ""
             if not text.strip():
                 problems.append("A free question needs its words in free_question.")
-            elif " and " in f" {text.lower()} " or text.count(",") >= 2:
+            elif not one_thing(text):
                 problems.append("free_question holds several things. Ask one thing, in a few words.")
         for words in pick.words:
             if words.id not in pick.moves:
                 problems.append(f"words name {words.id}, which is not among your moves.")
-            elif " and " in f" {words.text.lower()} " or words.text.count(",") >= 2:
+            elif not one_thing(words.text):
                 problems.append(f"The words for {words.id} hold several things. Ask one thing, in a few words.")
         if any(i == "UPDATE" or i.startswith("ANSWER:") for i in pick.moves) and not (pick.note or "").strip():
             problems.append("Say in note what to tell them.")
@@ -485,6 +492,8 @@ class MenuAgent(split.SplitAgent):
                 for i in cause["tested_by"] if i in by_id]}
             for cause in causes_for(self._reason(tools))
         ]
+        for key in ("asked", "messages_to_people_before_report"):
+            view.pop(key, None)
         view["this_trip"] = self._trip(tools)
         view["checklist"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" in entry]
         view["other_moves"] = [entry for entry in self._choices_view(tools, stage, moves) if "fact" not in entry]
@@ -652,7 +661,7 @@ class MenuAgent(split.SplitAgent):
             facts.append(item["fact"])
             kind = "request" if item.get("kind") == "request" else kind
         message = split.Message(role=CoordinationRole(who), holder_step=self._holder_step(tools, who), kind=kind,
-                                need="Find out: " + "; ".join(facts), share=pick.share if pick else None,
+                                need="Find out: " + "; ".join(facts), share=None,
                                 points=tuple(points))
         problems = await self._deliver(case, tools, message, why)
         if problems:

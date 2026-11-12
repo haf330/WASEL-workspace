@@ -234,6 +234,26 @@ def test_the_agent_words_each_question_and_code_checks_it(tmp_path, models):
     assert entries["K1"]["example_words"] == "which number you called"
 
 
+def test_one_thing_allows_context_before_the_question():
+    assert menu.one_thing("which number did you call")
+    assert menu.one_thing("The driver called 03 111222, and it did not work. Is that the number you have?")
+    assert not menu.one_thing("which number did you dial, and when")
+    assert not menu.one_thing("Did you call? Did you go there?")
+
+
+def test_the_choosing_call_sees_each_thing_once(tmp_path, models):
+    play = started(tmp_path, models)
+    models.queue("read_reply", read("He called, no answer", points=[("Q1", True)], items=[("E8", "yes")]))
+    models.queue("pick", pick("K1"))
+    asyncio.run(play.reply("holder", "I called, no answer."))
+    seen = models.m["pick"].seen[-1]
+    assert "asked" not in seen and "messages_to_people_before_report" not in seen
+    assert seen["facts"][-1] == {"id": seen["facts"][-1]["id"], "from": "parcel_holder", "meaning": "He called, no answer"}
+    assert any(m.get("text") == "I called, no answer." for m in seen["messages"])
+    assert "share" not in menu.Pick.model_json_schema()["properties"]
+    assert "what the Branch Manager will need to arrange the next step" in menu.PROMPT["pick"]
+
+
 def test_code_opens_the_case_without_a_pick(tmp_path, models):
     play = started(tmp_path, models)
     assert models.m["pick"].seen == []

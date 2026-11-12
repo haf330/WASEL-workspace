@@ -14,6 +14,10 @@ Owner (haf330): "let's fix the issues you mentioned in a way this becomes harmon
 9. Leftover fields explained or dropped: `waiting_for` and `confirmations` explained; `messages_to_people_before_report` dropped from this view.
 One rule for "one thing" for the agent's words and the free question: at most one question, and the last clause holds one thing (context before it is allowed). Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `3f87a7a`.
 
+### Progress — 2026-11-12
+
+Done as planned. `pick.md` rewritten and trimmed to 598 words (from 584 before the additions; one "when to report" section; roles named; `why` for the message writer). `share` removed; `asked` and `messages_to_people_before_report` dropped from the choosing view; `facts` there is the reader's meaning only (also for the report writer). New `one_thing` rule for the agent's words and the free question. Two new offline checks; 131 pass, Ruff clean. Not played live.
+
 ## Menu copy: the customer's side required; the agent words its questions — intention, 2026-11-12
 
 Owner (haf330) decisions: (1) the customer's side (C1) is a must-ask "if the merchant's rejection note and previous messages do not cover it ... no need to ask the question if someone already provided the answer at some point"; (2) "yes the agents wording with the critical code limits"; (3) "keep reviewing". Planned in the menu copy:
