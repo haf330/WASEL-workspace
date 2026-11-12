@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Defer R058 human exercise — intention, 2026-11-12
+
+Owner explicitly defers the exercise: record deferred, neither passed nor failed;
+retain freeze and prioritize correctness, provenance, correction handling and
+uncertainty preservation. Audit inspectability may be revisited with documented
+conventions available; standalone readability is not a current requirement.
+Update the existing note, affected documentation and latest records only. No
+implementation or report changes. Start workspace `c0f1dd3`, application main
+`3660ed6`, redesign `47c47d7`; both origins refreshed with no incoming changes.
+Preserve ownership, D1 unapproved, and both unrelated untracked files. Review exact
+diff/whitespace, refresh both origins, publish and verify refs/statuses.
+
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One
