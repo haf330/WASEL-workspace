@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## Open design experiment: decider, messenger, reporter — intention, 2026-11-12
+
+Owner (haf330), stopping R115: an experiment with the earlier split shape (decider, message writer, report writer) where the decider has its tools back, the checklist as help whenever it wants it, and no restrictions forcing every output: goals stated explicitly, where it can and cannot go, the alternatives, "the goal is to resolve the problem on the spot or report it". Replies: the decider reads them "itself, but nudge it to keep a comprehensive record of what is happening around it". Prompts carry the essence of the recent work without cornering the model.
+Defaults taken where the owner did not answer (stated to the owner, revisable after the first play): code keeps only safety checks (the application's sending checks, one message per person per wake, never the exact same words twice); no checklist gates, no waiting rule, no report gate; the checklist is a tool the decider can call.
+Planned: a new folder `experiments/coordination-chain/open/`, importing the split for confirmations, sending, the writer, the report layout and everything after the report; `--agent open` in the play tool; offline checks with scripted calls. The split and menu copies are untouched. No play in this change. Base application `47c47d7`, workspace `c5c36f0`.
+
 ## Menu copy: first play after the owner's review — intention, 2026-11-12
 
 Owner (haf330): "Play first". One live play of no-answer-bad-hour on `672839f` (simpler reader, cleaned checklist, the trip as four conditions, the customer's side required unless earlier words give it, the agent's own wording, the cleaned choosing call, no fallback question), the owner playing the people, to compare with R110 to R114. Quote every agent message and its thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
