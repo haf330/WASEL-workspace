@@ -19,6 +19,25 @@ next to the split and the menu copy and imports both.
    the customer's account and who passed it on, why it failed, this trip, requests made and their results, limits for
    the next step, and what the manager needs to decide. Code adds what each person said, word for word.
 
+## After R123 (owner approved, 2026-11-12)
+
+R123 stopped at the Branch Manager report, with no manager decision or operational resolution. It reported no parcel
+with the driver, but that fact came from the owner's explanation rather than a direct possession question. The driver
+was unsure of the parcel's location. A repeated location question and duplicate order-details checks were observed.
+One failed report wake retried within the same play. No code or prompt changed during the play.
+
+Existing prompt lines now say to check assumptions behind the next step when accounts do not explain the failure,
+use uncertain answers without asking the same point again, and ask only when answers could change the explanation or
+next step. Accounts about different events or times need not conflict; unresolved differences can go to the manager.
+The existing correction rule stays. These are general judgment instructions, not code checks of a question's value.
+No parcel-specific question or new mandatory checklist was added. This revises the earlier decision to defer assumption
+guidance after R122. The prompt changes have not been checked live; no further play or bench was run.
+
+Code reuses a successful `check` result saved in the case trace, including across wakes. A nonblank `refresh_reason`
+allows a fresh read, for example after staff report a change. The decider judges whether the reason is useful; code
+only requires it to be stated. Refused checks can be retried; they do not replace successful results in `tool_results`.
+Reuse and refresh are traced. All 147 affected offline checks and Ruff pass. This does not cache the application's automatic reads at the start of a wake.
+
 ## Owner decisions in it (2026-11-12; test rules, not Talabetak facts, T009 open)
 
 - Before the manager decides, the only request allowed is calling a corrected number after something changed.
@@ -39,6 +58,7 @@ next to the split and the menu copy and imports both.
 | Notes cite existing message numbers; code adds who sent each | Keeps the record tied to real messages and the right person. It does not check the meaning |
 | The report fills every part, or says "Unknown" | No part is silently left out. Whether a part is right is still judgment |
 | Three refused actions in a row stop the wake and flag the case for staff | No endless loop; no question chosen for the agent |
+| Successful tool checks are reused unless a refresh reason is stated | Stops duplicate reads without blocking a justified refresh |
 | No duplicate sends; a report waits while someone owes a reply, unless their silence deadline passed | Split and application |
 
 Model judgments (what a reply means, whether a question is answered, whether two time windows fit, the cause) stay

@@ -92,6 +92,66 @@ def numbers(seen, text):
     return [m["number"] for m in seen["messages"] if m.get("text") == text]
 
 
+@pytest.mark.parametrize("check", ["order_details", "order_steps", "earlier_cases"])
+def test_successful_checks_are_reused_across_wakes(tmp_path, models, monkeypatch, check):
+    calls = []
+    original = open_design.OpenAgent._run
+
+    async def counted(self, tools, action):
+        calls.append(action.tool)
+        return await original(self, tools, action)
+
+    monkeypatch.setattr(open_design.OpenAgent, "_run", counted)
+    play = started(tmp_path, models, step("check", check=check), step("check", check=check),
+                   step("ask", ask=[ask("merchant", "What happened?")]), step("wait"))
+    models.queue("decide", step("check", check=check), step("wait"))
+    asyncio.run(play.reply("merchant", "I am not sure."))
+    assert calls.count(open_design.split.CHECK_TOOLS[check]) == 1
+    assert check in models.m["decide"].seen[-1]["tool_results"]
+
+
+@pytest.mark.parametrize("check", ["order_details", "order_steps", "earlier_cases"])
+def test_a_stated_reason_refreshes_the_saved_result(tmp_path, models, monkeypatch, check):
+    calls = []
+    original = open_design.OpenAgent._run
+
+    async def counted(self, tools, action):
+        if action.tool == open_design.split.CHECK_TOOLS[check]:
+            calls.append(action.tool)
+            return {"read": len(calls)}, []
+        return await original(self, tools, action)
+
+    monkeypatch.setattr(open_design.OpenAgent, "_run", counted)
+    play = started(tmp_path, models, step("check", check=check),
+                   step("check", check=check, refresh_reason="Staff say the order record changed."),
+                   step("check", check=check, refresh_reason="  "), step("wait"))
+    assert len(calls) == 2
+    assert models.m["decide"].seen[-1]["tool_results"][check] == {"read": 2}
+    events = [e for e in play._trace() if e.kind == "open_check"]
+    assert events[1].data["refresh_reason"] == "Staff say the order record changed."
+    assert events[2].data["reused"] is True
+
+
+def test_a_refused_check_can_be_retried_without_a_refresh_reason(tmp_path, models, monkeypatch):
+    calls = []
+    original = open_design.OpenAgent._run
+
+    async def refused_once(self, tools, action):
+        if action.tool == "read_order_details":
+            calls.append(action.tool)
+            if len(calls) == 1:
+                return None, ["Temporarily unavailable."]
+            return {"found": True}, []
+        return await original(self, tools, action)
+
+    monkeypatch.setattr(open_design.OpenAgent, "_run", refused_once)
+    started(tmp_path, models, step("check", check="order_details"),
+            step("check", check="order_details"), step("check", check="order_details"), step("wait"))
+    assert len(calls) == 2
+    assert "order_details" not in models.m["decide"].seen[1]["tool_results"]
+    assert models.m["decide"].seen[-1]["tool_results"]["order_details"] == {"found": True}
+
+
 def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
     play = started(tmp_path, models, step("check", check="order_details"),
                    step("ask", ask=[ask("parcel_holder", "What happened when you tried to deliver it?"),

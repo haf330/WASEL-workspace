@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Open experiment after R123; live acceptance pending — 2026-11-12
+
+R123 closed at the Branch Manager report, without a manager decision or operational resolution. Owner then approved replacing overlapping prompt guidance on assumptions, question value, uncertainty, disagreements and stopping, plus a repeated-tool guard. Changes are workspace-only: 147 affected offline checks and Ruff pass; the new checks establish reuse across wakes, deliberate refresh and retry of refused checks. They do not establish better model judgment. No further live play or bench authorized or run; prompt quality remains incomplete until a separately authorized live check. Product README reviewed and unchanged. Dashboard evidence updated; statuses and counts unchanged.
+
 ## Facts freeze retained; human exercise deferred — 2026-11-12
 
 [One concise assessment](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
@@ -997,7 +1001,7 @@ Dashboard: 18 of 52 whole-project items are complete, splitting five new contrac
 
 Implement small increments together. The stages below are proposals; revise their scope and order when evidence supports a better approach. Define acceptance criteria for each selected increment before implementing it.
 
-The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 37 of 70 mapped WASEL work items; the Increment 3 item stays pending until model-quality acceptance. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
+The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 39 of 72 mapped WASEL work items; the Increment 3 item stays pending until model-quality acceptance. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
 
 ## Current progress — 2026-10-27
 

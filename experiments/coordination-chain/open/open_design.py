@@ -93,6 +93,7 @@ class OpenStep(Record):
     thinking: str
     next: Literal["check", "ask", "tell", "report", "handoff", "wait", "close"]
     check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
+    refresh_reason: str | None = Field(default=None, max_length=400)
     ask: tuple[Ask, ...] = Field(default=(), max_length=2)
     tell: Tell | None = None
     handoff: Handoff | None = None
@@ -312,10 +313,13 @@ class OpenAgent(split.SplitAgent):
             view.pop(key, None)
         holder = view.pop("holder_on_record", None)
         if holder:
-            view["record_shows"] = {"parcel_with": holder, "note": "What the company system shows: true unless "
-                                    "something someone says points to a mistake in it."}
+            view["record_shows"] = {
+                "parcel_with": holder,
+                "note": "What the company system shows; use it as the starting point. When the accounts do not "
+                        "explain the failure, consider whether a recorded fact behind your next step needs checking."}
         view["playbook"] = playbook_for(self._reason(tools))
-        view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "open_check")}
+        view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "open_check")
+                                if not e.data.get("refused")}
         view["your_notes"] = self._notes_view(tools)
         view["questions_asked"] = self._ledger(tools)
         view["your_last_thinking"] = self._last(tools, "thinking")
@@ -373,8 +377,15 @@ class OpenAgent(split.SplitAgent):
         if step.next == "check":
             if step.check is None:
                 return ["next is check, but check is empty."]
+            previous = [e for e in self._events(tools, "open_check")
+                        if e.data["tool"] == step.check and not e.data.get("refused")]
+            if previous and not (step.refresh_reason or "").strip():
+                self._trace(case, "open_check", tool=step.check, result=previous[-1].data["result"],
+                            refused=[], reused=True)
+                return []
             result, refused = await self._run(tools, AgentAction(thought="open", tool=split.CHECK_TOOLS[step.check]))
-            self._trace(case, "open_check", tool=step.check, result=result, refused=refused)
+            self._trace(case, "open_check", tool=step.check, result=result, refused=refused,
+                        refresh_reason=step.refresh_reason)
             return refused
         if step.next == "ask":
             if not step.ask:

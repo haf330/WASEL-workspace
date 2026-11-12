@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Open experiment after R123 — 2026-11-12
+
+The workspace-only [open design](../experiments/coordination-chain/open/README.md) now replaces existing guidance on record assumptions, question value, uncertain answers, disagreements and when to report. The decider may report unresolved differences; the correction rule stays. Code reuses successful case-trace tool checks unless a refresh reason is stated, across wakes; refused checks remain retryable. This is separate from automatic application reads. No production application change. Prompt quality remains unverified live; R123 predates these changes and ended at the manager report without a decision.
+
 ## Internal evidence consumer assessment — 2026-11-12
 
 [One concise assessment](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)

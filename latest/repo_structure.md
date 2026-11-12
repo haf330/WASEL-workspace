@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Open experiment files after R123 — 2026-11-12
+
+`experiments/coordination-chain/open/` keeps its existing structure. Changes are confined to `open_design.py`, the existing decider/report prompts, offline tests and README. `OpenStep.refresh_reason` permits deliberate tool refresh; successful results otherwise come from the case trace. R123's existing run manifest retains the invented conversation and report, with its closure recorded in the run log. No new runtime package, menu/facts edit or application file.
+
 ## Internal evidence assessment artifact — 2026-11-12
 
 [One concise assessment](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
