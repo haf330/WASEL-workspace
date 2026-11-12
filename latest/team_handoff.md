@@ -1,5 +1,9 @@
 # Team handoff
 
+## Post-fix parcel replay — active, 2026-11-12
+
+haf330 explicitly requested "replay" after fixes `acf70fb`. One new owner-played `parcel-never-with-driver` run on open is authorized; no code/prompt change during it, no bench or other scenario. Application redesign remains `22e8229`. Outcome pending; previous no-post-fix-live statements below describe the state before this request. Close the run and this entry afterwards.
+
 ## Where the coordination agent stands after R123 — 2026-11-12
 
 haf330's session. R123 closed at the Branch Manager report; no manager decision or operational resolution. Possession came from the owner driver's explanation, not a direct question. The report preserved no-call correction, no possession, uncertain warehouse location and this trip ruled out. One provider failure retried within R123. No code/prompt changes during the play; no other live play or bench.
