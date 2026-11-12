@@ -314,9 +314,15 @@ class OpenAgent(split.SplitAgent):
         for _ in range(split.MAX_STEPS_PER_WAKE):
             step = await self._call(tools, "decide", self._open_file(tools, stage, not_done))
             bad = self._bad_refs(tools, step)
+            asked = {event.data["id"] for event in self._events(tools, "open_asked")}
+            unknown = sorted({entry.question for entry in step.ledger} - asked)
             if bad:
                 not_done = [(f"Message numbers {', '.join(map(str, bad))} are not in this case. Cite only the "
                              "`number` of a message in `messages`.")]
+            elif unknown:
+                # R118: the decider named questions by their text, so its readings never matched (owner, 2026-11-12).
+                not_done = [(f"ledger names {', '.join(unknown)}, which are not question ids. Use the `id` of a "
+                             "question in `questions_asked`, such as Q1.")]
             else:
                 self._trace(case, "open_step", step=step.model_dump(mode="json"), stage=stage)
                 not_done = await self._act(case, tools, step, stage)

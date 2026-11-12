@@ -9,7 +9,7 @@ Fill every part. When something is not known, write "Unknown:" and what is missi
 - `customer_account`: what the customer said, and who passed it on.
 - `cause`: why the delivery failed, as the accounts show it, with any uncertainty. `problem_clear` is false when the cause could not be determined.
 - `this_trip`: whether a delivery on this trip is possible, ruled out or unknown, and why.
-- `requests_and_results`: any request made to do something now, and what happened; "None" if none.
+- `requests_and_results`: any request WASEL itself made to someone to do something now, such as calling a corrected number, and what happened; "None" if WASEL made none. What the merchant asked for when rejecting the cancellation is not a request here: it belongs in `record_and_rejection`.
 - `limits`: any limit or date people gave for the next delivery, in their words.
 - `decision_needed`: what the Branch Manager needs to decide, and any fact they need to find out because nobody else could give it.
 - `record_errors`: any value on the record someone corrected, and any recorded reason that does not fit what people said.

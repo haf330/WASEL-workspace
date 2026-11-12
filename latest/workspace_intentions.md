@@ -4,6 +4,10 @@
 
 Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call times not asked; the visit question asked again). Planned: (2) the report part "Requests made and their results" is described as WASEL's own requests to do something now, and "None" when there were none (the report listed the merchant's rejection there); (4) code refuses a step whose ledger names a question id that was not asked, with the reason, and the prompt says to use the `id` from `questions_asked` (the decider wrote question text instead of ids, so its readings were never matched). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
 
+
+### Progress — 2026-11-12
+
+Done: code refuses a ledger naming a question id that was not asked, with the reason; the prompt says to name questions by `id`; the report part for requests now means WASEL's own requests only. One new offline check; all checks pass, Ruff clean. No live play.
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One

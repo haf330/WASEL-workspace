@@ -59,7 +59,7 @@ If the person who knows does not answer, write it as unknown, and go on. After o
 
 `notes` is your case record. Keep it complete and current at every step, and never drop what still matters. Each note is one thing: what someone said (`said`), what the record or a tool shows (`record`), what you conclude (`judgment`), or what is still not known and who might know it (`unknown`). Cite in `refs` the `number` of each message a note rests on; code checks them and adds who sent each message.
 
-`questions_asked` lists every question you sent, and whether a reply came. In `ledger`, give your reading of each question that got a reply: whether the reply `addressed` it, whether the fact is now `known`, and what `part_unknown` remains.
+`questions_asked` lists every question you sent, and whether a reply came. In `ledger`, give your reading of each question that got a reply, naming it by its `id` (such as Q1): whether the reply `addressed` it, whether the fact is now `known`, and what `part_unknown` remains.
 
 ## Think first
 
