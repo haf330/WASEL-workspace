@@ -6,6 +6,10 @@ Owner (haf330), stopping R115: an experiment with the earlier split shape (decid
 Defaults taken where the owner did not answer (stated to the owner, revisable after the first play): code keeps only safety checks (the application's sending checks, one message per person per wake, never the exact same words twice); no checklist gates, no waiting rule, no report gate; the checklist is a tool the decider can call.
 Planned: a new folder `experiments/coordination-chain/open/`, importing the split for confirmations, sending, the writer, the report layout and everything after the report; `--agent open` in the play tool; offline checks with scripted calls. The split and menu copies are untouched. No play in this change. Base application `47c47d7`, workspace `c5c36f0`.
 
+### Progress — 2026-11-12
+
+Built: `open/open_design.py`, `open/prompts/decide.md` (782 words) and `open/prompts/write_report.md`, `open/test_open.py`, README, and `--agent open` in the play tool. Found while building: the application itself refuses a report while someone owes a reply (unless their silence deadline passed), and the split holds a second question to someone who has not answered; both stay. Five new offline checks; 136 pass with the menu, split and play checks, Ruff clean. Not played live.
+
 ## Menu copy: first play after the owner's review — intention, 2026-11-12
 
 Owner (haf330): "Play first". One live play of no-answer-bad-hour on `672839f` (simpler reader, cleaned checklist, the trip as four conditions, the customer's side required unless earlier words give it, the agent's own wording, the cleaned choosing call, no fallback question), the owner playing the people, to compare with R110 to R114. Quote every agent message and its thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.

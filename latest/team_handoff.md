@@ -1,5 +1,9 @@
 # Team handoff
 
+## Open design test copy — built, 2026-11-12
+
+haf330's session, owner's experiment: [`experiments/coordination-chain/open/`](../experiments/coordination-chain/open/README.md). A decider with its tools and the checklist as an optional tool, a message writer and a report writer; goals, limits and alternatives stated in the prompt; code keeps safety checks only. The decider reads replies itself and keeps a full case record. The menu and split copies are unchanged. 136 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: no fallback question — 2026-11-12
 
 haf330's session, owner's review of the code checks. After three refused choices the wake stops and the case is flagged for staff; code never picks a question for the agent. Waiting for everyone while one answer is owed stays for now; the owner's aim is back-and-forth with the people in the loop. 131 offline checks pass. Application unchanged at `47c47d7`.

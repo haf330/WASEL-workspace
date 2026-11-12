@@ -27,9 +27,11 @@ sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain/split"))
 sys.path.insert(0, str(ROOT / "experiments/coordination-chain/menu"))
+sys.path.insert(0, str(ROOT / "experiments/coordination-chain/open"))
 import chain
 import live_probe as probe
 import menu
+import open_design
 import split
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
@@ -105,7 +107,15 @@ def menu_factory(store, messaging, company, policy, clock):
     )
 
 
-FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory, "menu": menu_factory}
+def open_factory(store, messaging, company, policy, clock):
+    """The open design: a decider with tools and the checklist as help, no steering in code (owner, 2026-11-12)."""
+    return open_design.live_open_coordinator(
+        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
+    )
+
+
+FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory, "menu": menu_factory,
+             "open": open_factory}
 
 
 def prepare_live() -> None:
@@ -162,7 +172,8 @@ class Play:
                 "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
                 "split_prompts": split.PROMPT if agent == "split" else None,
                 "menu_prompts": menu.PROMPT if agent == "menu" else None,
-                "menu_checklists": menu.CHECKLISTS if agent == "menu" else None,
+                "menu_checklists": menu.CHECKLISTS if agent in ("menu", "open") else None,
+                "open_prompts": open_design.PROMPT if agent == "open" else None,
                 "second_case": second,
             },
             runs=1,
@@ -410,7 +421,18 @@ class Play:
             thinking = f"\nThinking: {data['thinking']}" if data.get("thinking") else ""
             return (f"MOVE {at} ({data['stage']}, picked by {data['picked_by']}): {', '.join(data['chosen'])}\n"
                     f"Allowed: {', '.join(data['menu'])}\nWhy: {data['why']}{thinking}")
-        if event.kind in ("menu_check", "menu_refused", "menu_result"):
+        if event.kind == "open_step":
+            step = data["step"]
+            lines = [f"STEP {at} ({data['stage']}): {step['next']}" + (f" {step['check']}" if step.get("check") else ""),
+                     f"Record: {step['record']}", f"Thinking: {step['thinking']}"]
+            for ask in step.get("ask") or ():
+                lines.append(f"Asks {ask['to']} ({ask['kind']}): {' | '.join(ask['words'])}  [why: {ask['why']}]")
+            if step.get("tell"):
+                lines.append(f"Tells {step['tell']['to']} ({step['tell']['kind']}): {step['tell']['note']}")
+            return "\n".join(lines)
+        if event.kind == "open_result":
+            return f"RESULT {at}: {data['result']}"
+        if event.kind in ("menu_check", "menu_refused", "menu_result", "open_check"):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False, default=str)[:600]}"
         if event.kind == "call":
             if data["name"] == "decide":
