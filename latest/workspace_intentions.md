@@ -7,7 +7,7 @@ Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call t
 
 ### Progress — 2026-11-12
 
-Done: code refuses a ledger naming a question id that was not asked, with the reason; the prompt says to name questions by `id`; the report part for requests now means WASEL's own requests only. One new offline check; all checks pass, Ruff clean. No live play.
+Done: code refuses a ledger naming a question id that was not asked, with the reason; the prompt says to name questions by `id`; the report part for requests now means WASEL's own requests only. One new offline check. Correction: commit `9bf48c6` went out with that check failing (its script ran out of steps) and one lint finding; both fixed in the next commit, after which 139 checks pass and Ruff is clean. No live play.
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One
