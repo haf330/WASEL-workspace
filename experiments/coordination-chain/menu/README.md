@@ -57,7 +57,8 @@ stay optional and come after the required cause items.
 
 While anyone owes an answer to our question, code waits and asks nobody else. This is tentative, "just till we get the
 model reasoning correctly about the cases"; the aim is to leave room for back-and-forth between the agent and the people
-in the loop.
+in the loop. The rule that two questions in one step go to the same person stays too, to be revisited with it
+(owner, 2026-11-12).
 
 ## Not built
 

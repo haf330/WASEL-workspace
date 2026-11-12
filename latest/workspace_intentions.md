@@ -8,6 +8,8 @@ Owner (haf330), reviewing the code checks: (1) agreed that after three refused c
 
 Done: the fallback is removed; after three refused choices the wake stops as `agent_choice_refused` and the case is flagged (`agent_stalled`). The owner's waiting direction is in the menu README. 131 checks pass, Ruff clean.
 
+Owner (2026-11-12) on the same-person rule for two questions: "keep it and we shall revisit it", together with the waiting rule.
+
 ## Menu copy: the choosing call cleaned up — intention, 2026-11-12
 
 Owner (haf330): "let's fix the issues you mentioned in a way this becomes harmonic with the other parts". Planned for the choosing call:
