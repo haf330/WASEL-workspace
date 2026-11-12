@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Menu copy: the customer's side required; the agent words its questions — intention, 2026-11-12
+
+Owner (haf330) decisions: (1) the customer's side (C1) is a must-ask "if the merchant's rejection note and previous messages do not cover it ... no need to ask the question if someone already provided the answer at some point"; (2) "yes the agents wording with the critical code limits"; (3) "keep reviewing". Planned in the menu copy:
+- C1 becomes required. It counts as covered when any earlier words give it: the reader may record it unasked from a merchant or driver reply, and code has the reader read the merchant's rejection note once at the start, recording only the checklist questions it settles (the note is not added to what each person said, where it already shows).
+- The choosing call writes the words of each chosen question for this case; the item's wording is shown as an example. Code still checks the chosen id (repeats, conditions, required items first, who owes a reply) and that the words ask one thing.
+Then the review continues with the choosing call. Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `272f2c8`.
+
 ## Menu copy: checklist clean-up — intention, 2026-11-12
 
 Owner (haf330), reviewing the checklist: "let's fix these issues you mentioned yourself now and see how the checklist becomes", with the checklist meant as inspiration, its contents flexible. Planned in `menu/checklists.json` (and the small code change it needs):
