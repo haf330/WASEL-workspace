@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## D3 owner approvals — intention, 2026-11-12
+
+Owner explicitly approves D3-A, D3-B and D3-C in this chat. Record these as accepted
+experimental contract choices, with source/date and implementation still pending.
+Documentation only: update D3 status/decision table and current pointers/records;
+D1 remains unapproved and all prior code/live/ownership exclusions remain.
+Starting workspace `96b4b75`; fetched and fast-forwarded incoming `438fcb6` after
+checking paths/ownership. Incoming work concerns haf330's menu/open/plays/research;
+no facts changes or competing D3 reservation. Application main/origin `3660ed6`,
+redesign `47c47d7`. Preserve incoming research/replay intentions and unrelated files.
+Commit this checkpoint before decision edits; check exact staged text and publish.
+
 ## Research: playbooks, code limits and explicit limitations for the coordination agent — intention, 2026-11-12
 
 Owner (haf330): "continue research to figure out how we should use the playbook, what it should tell, what code should enforce, how do we identify the weak parts of the agent that cannot be actually solved and need to be explicit limitations of the system and all else that matters". Revised by the owner before it started: "talk to codex cli, use gpt 6 astra on high effort to do a thorough and deep research with all the context needed, and derive together the plan, ask me any questions that would clarify possible assumptions or ambiguities (tell that to astra too)". Planned: Codex CLI (`gpt-6-astra`, high reasoning effort, read-only sandbox, web search) reads the workspace context and primary sources and returns findings, a proposed plan and questions for the owner; Claude reviews it with Astra, then writes the agreed findings to `experiments/coordination-chain/research_playbook_limits_2026-11-12.md` with sources and brings the plan and questions to the owner. No code or prompt change, no play, no model calls to Luna. No private data in queries. Base application `47c47d7`.
