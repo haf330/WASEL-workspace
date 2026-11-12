@@ -1,8 +1,14 @@
 # Workspace intentions
 
+## Open design: general fixes after R123 — intention, 2026-11-12
+
+Owner (haf330) approved the three general changes, simple replacements of existing guidance, and a repeated-tool guard: question important record assumptions when accounts do not explain the failure; ask only when answers can change the explanation or next step, including uncertain replies; report useful remaining unknowns rather than settle every disagreement. Keep existing correction rule. Reuse successful tool checks unless relevant input changed or the decider states a refresh reason. Scope: workspace open experiment, offline regression checks, README, living documents, dashboard evidence and handoff. No other live play or bench. No production application or menu/facts edits. Base workspace `caa588b`; application `stage4-agent-redesign` `22e8229`. The preceding assessment used R123 and prompt inspection; this intention precedes implementation, not that assessment. Commit and publish before edits.
+
 ## Live replay of parcel-never-with-driver on the open design — intention, 2026-11-12
 
 Owner (haf330): one live replay of `parcel-never-with-driver` with `--agent open`, the owner playing merchant, driver and Branch Manager. After each reply: quote the agent's messages word for word, show the decider's notes and reasons from `play.py trace`, and say briefly what went well and wrong. No code or prompt change during the play; fixes proposed afterwards and only on the owner's yes. No other live play, no bench. Close the run record afterwards. Base: workspace `c3acabf`, application `stage4-agent-redesign` `22e8229`.
+
+Closed as R123 at the Branch Manager report, without a manager decision or operational resolution. One provider failure retried within this play. Possession came from the owner driver explanation, not a direct possession question. Repeated location question and duplicate order-details checks observed. Code and prompts stayed unchanged throughout. Fixes approved afterwards; implementation is the separate intention above.
 
 ## Open design: four fixes after R122 — intention, 2026-11-12
 
