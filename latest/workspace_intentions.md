@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Live replay of parcel-never-with-driver on the open design — intention, 2026-11-12
+
+Owner (haf330): one live replay of `parcel-never-with-driver` with `--agent open`, the owner playing merchant, driver and Branch Manager. After each reply: quote the agent's messages word for word, show the decider's notes and reasons from `play.py trace`, and say briefly what went well and wrong. No code or prompt change during the play; fixes proposed afterwards and only on the owner's yes. No other live play, no bench. Close the run record afterwards. Base: workspace `c3acabf`, application `stage4-agent-redesign` `22e8229`.
+
 ## Open design: four fixes after R122 — intention, 2026-11-12
 
 Owner (haf330): "i was not convinced with the fifth one. all other 4 are alright". Planned in `open/`: (1) a person's correction is their account: the decider does not ask them to confirm it (prompt), and the report's differences must have two different sources (code check; the report writer retries) and the prompt says a person's own correction goes in their account; (2) the suggestion is written to the Branch Manager as a move they can make (report prompt); (3) "What each person said" shows each reply with the question it answered (code); (4) the report gives first the reason that settles this trip (report prompt). Not done: fix 5 (asking directly about what the record assumes). Checks: offline suite, Ruff. No live play. Base application `22e8229`.
