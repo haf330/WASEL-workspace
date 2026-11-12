@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: a simpler reader — 2026-11-12
+
+haf330's session, owner's review piece by piece. The reader now reads each reply as a whole: what the person means, which asked questions it answers (yes/no where needed), and other yes/no checklist questions it settles plainly (never a same-trip one); replies are kept word for word for the report. Removed: entry splitting, `replaces`, `not_this_outing`. 125 offline checks pass; not played live. Application unchanged at `47c47d7`.
+
 ## Menu copy: the agent thinks and chooses from the whole checklist — 2026-11-11
 
 haf330's session, owner's design: the choosing call thinks freely, then chooses from the whole checklist (statuses, causes tested, conditions, whether each can be asked now and why not); code validates only against what it holds (ids, statuses, conditions, who owes a reply, required items before ways forward and the report) and refuses with the reason. Brought back: same-trip answers count only when asked (`d4d4caf`). Dropped: forcing a required item into each choice. 125 offline checks pass; not played live. Application unchanged at `47c47d7`.

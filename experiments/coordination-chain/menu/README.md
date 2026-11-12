@@ -12,9 +12,11 @@ lists the moves allowed now. The deciding call only picks from the list.
 
 1. Code runs the tool items (order details, earlier cases), sends the details to confirm, and asks the parcel holder for
    their account (item E0, marked `auto`). While someone owes an answer to our question, code waits.
-2. Each reply is read by `read_reply`: what was said, and which checklist items it answers. A same-trip item is shown to
-   the reader only once it was asked; a person's own "not on this trip" counts only in reply to a same-trip question, the
-   customer's words passed on count at once. A later plain yes or no corrects an earlier one.
+2. Each reply is read once, as a whole, by `read_reply` (owner, 2026-11-12): what the person means, in one or two
+   sentences; for each question we asked them, answered or not, with yes or no for a yes/no question; any other yes/no
+   checklist question the reply settles with a plain yes or no (never a same-trip question, which is known only by
+   asking); whether they take back something they said; a question they ask us. Code keeps each reply word for word:
+   "what each person said" in the report shows their real words. A later plain yes or no corrects an earlier one.
 3. The choosing call (`pick`) writes `thinking` first, with no length limit, then chooses from the **whole checklist**:
    every item with its status, answer, the possible causes it tests, when it applies, and whether it can be asked now (with
    `not_now` saying why not), plus a question of its own (once per case) and the report.
@@ -56,11 +58,7 @@ uv run --project WASEL pytest experiments/coordination-chain/menu/test_menu.py -
 
 ## Corrected yes/no answers (owner, 2026-11-11)
 
-A yes/no item stays offered to the reader after it is answered, with `answered_so_far`. A later plain yes or no from the same
-person replaces the earlier one, and the items that depend on it follow. A reply that mentions it without a plain answer keeps
-the earlier one. A later, separate attempt does not change it: that is the reader's judgment, written in its prompt. This
-replaced an E8-only mechanism from another session (`611372e`); that mechanism, its checks and its reader-only harness can be
-restored from `0ef2afd`.
+Superseded on 2026-11-12 by the simpler reader (step 2 above).
 
 ## Possible causes (owner, 2026-11-11, after R113)
 

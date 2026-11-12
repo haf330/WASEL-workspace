@@ -9,6 +9,10 @@ Owner (haf330), reviewing the reader piece by piece: remove "interpret nothing, 
 - Code keeps each reply word for word; "what each person said" in the report shows the real words.
 Checks: offline suite, Ruff. No play in this change. Base application `47c47d7`, workspace `1463754`.
 
+### Progress — 2026-11-12
+
+Built as planned (`0dc869e`). `read_reply` prompt rewritten (265 words, from 475); schema `meaning`, `answers`, `also_settles`, `takes_back`, `asks_us`; code keeps each reply word for word as what the person said. Same-trip items are closed only by the answer to the same-trip question; the customer's "not today" no longer closes them by itself, so the driver is asked. Side effect seen in the checks: a plain confirmation such as "Details are right." now appears in "what each person said". 125 checks pass, Ruff clean. Not played live.
+
 ## Menu copy: first play of choosing from the whole checklist — intention, 2026-11-11
 
 Owner (haf330): "run a play then". One live replay of no-answer-bad-hour on `e93572f` (the agent thinks and chooses from the whole checklist; code validates), the owner playing the people, to compare with R110 and R113. Watch the reader for over-answering and the thinking for how it uses the possible causes. No fix without the owner's yes. No bench. Base application `47c47d7`.
