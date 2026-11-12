@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## D3 documentation artifact — 2026-11-12
+
+`experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md`
+adds a mechanism comparison, literal A5 ledger, paper notices and D3-A/B/C choices.
+README/semantic-review pointers updated; no Python, fixture or test file added/edited.
+
 ## Synced coordination artifacts — 2026-11-12
 
 `coordination-chain/open/` contains its decider, two prompts, five scripted checks

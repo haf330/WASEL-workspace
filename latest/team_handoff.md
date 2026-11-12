@@ -1,16 +1,31 @@
 # Team handoff
 
-## D3 uncertain overlap — active documentation reservation, 2026-11-12
+## D3 uncertain overlap — documentation complete; reservation closes on publication, 2026-11-12
 
-| Owner | Branch / bases | Bounded scope | State |
-|---|---|---|---|
-| Moustafa's Codex session | Workspace main `09c585b`; application main `3660ed6`; redesign `47c47d7` | Facts D3 proposal, README/semantic-review pointers, required latest records only | Publish this reservation before drafting; closes on final documentation publication. |
+Moustafa's Codex session on workspace main; published intention/reservation `c22d840`
+preceded the [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md).
+Both origins refreshed at start and before publication: no incoming work relative
+to workspace `09c585b` plus our reservation; application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. No ownership collision in visible records;
+haf330's menu ownership and first open play remain untouched.
 
-Both origins refreshed; no incoming work since these checkpoints. Existing menu
-ownership and haf330's first open play remain untouched. All Python/fixtures/tests,
-menu/open/split/application/saved plays, dashboards/counts and unrelated files stay
-unchanged. No live/provider calls, credentials/ledgers, restored harness or messages.
-D3 semantics are proposals only; D1 is unapproved. See intentions for checks/limits.
+205-line proposal compares derived notices with explicit source-bound records,
+recommends the former, and provides P1–P6 plus D3-A/B/C. All ten literal A5
+assertions and nine current views are shown, with five benchmark pair traces and
+45 paper notices under the broad candidate rule. Literal fixture event is
+`handover-K` (request says `outing-K`); preserved without rename. D3 choices await
+owner approval; D1 remains unapproved. D2/extraction/question selection/report
+precedence/runtime integration/T009/M64 remain separate.
+
+Requested checks: facts unittest 34/34, Ruff lint and format (nine files) pass.
+Verified ten literal rows/offsets, current A5 counts and facts-document local links.
+Reviewed living docs/product README/dashboard context; only facts documentation
+and required latest records change. No code/fixtures/tests, menu/open/split/saved
+plays, product README or dashboard/count edits; no E8 restoration, live/provider
+calls, credentials/ledgers or messages. Untracked playground uv.lock and
+stage4_agentic_enhancements.md remain unrelated and preserved. Exact staged review
+precedes final publication; this closes the documentation reservation only.
 
 ## Sync and next-increment prompt — documentation complete, 2026-11-12
 

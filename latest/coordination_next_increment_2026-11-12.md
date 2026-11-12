@@ -1,5 +1,12 @@
 # Coordination sync and next-increment prompt — 2026-11-12
 
+## Follow-up: D3 proposal drafted — 2026-11-12
+
+The documentation task recommended below now has a
+[D3 contract proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md).
+D3-A/B/C require owner review before implementation; D1 remains unapproved.
+The assessment and reusable prompt below retain their original checkpoint context.
+
 ## Verified current state
 
 Fetched both established origins and safely fast-forwarded workspace main from

@@ -1,6 +1,30 @@
 # Workspace intentions
 
-## D3 uncertain overlap — intention, 2026-11-12
+## D3 uncertain overlap — documentation complete, 2026-11-12
+
+Actual evidence: published pre-work intention/reservation `c22d840` before drafting.
+Prepared the [205-line D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md):
+derived notices versus explicit source-bound records; P1–P6, all ten literal A5
+assertions, nine existing exact-key views, five highlighted pairs, and D3-A/B/C.
+The broad derived rule has 45 paper candidate pairs; no D3 behavior implemented.
+Fixture uses `handover-K`, not the request's `outing-K`; literal preserved.
+D1 remains unapproved; D2/extraction/question selection/report precedence/runtime
+integration remain separate. No semantic or company policy adopted.
+
+Checks: requested unittest discovery 34/34, Ruff lint and format (nine files) pass.
+All ten ledger texts/event/time/value rows and exact binding offsets match A5;
+current ten active assertions/nine views/eight singletons/one unresolved view/no
+missing slot verified; facts-document local links and 205-line length checked.
+Reviewed three living documents, product README and dashboard context: added only
+current proposal/status pointers in latest and facts docs; product README and both
+dashboards/counts stay unchanged. Both origins refreshed again without incoming
+commits: workspace origin `c22d840`, app main `3660ed6`, redesign `47c47d7`.
+No code/fixture/test/menu/open/split/application/saved-play edit, live call,
+credential/ledger change, E8 restoration or message. The two unrelated untracked
+files remain. Exact staged review and final publication close this docs reservation;
+actual final commit/ref confirmation follows publication, not a future SHA here.
+
+Original pre-work intention follows:
 
 Owner requests a documentation-only D3 proposal using unchanged A5, modeled on D1.
 Starting workspace `09c585b396f50f95af69f75fa3adb2d826f46025`; application main

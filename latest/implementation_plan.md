@@ -1,5 +1,12 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## D3 proposal ready for review — 2026-11-12
+
+The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
+is documentation only. Next: owner decisions D3-A/B/C before a pure offline
+comparison projection; D1 remains unapproved. D2, runtime integration, M64/T009 and
+dashboard scope/status/counts remain unchanged. No model-quality result claimed.
+
 ## Next contribution after current coordination sync — 2026-11-12
 
 Synced implementation base `572dbdb`; application main `3660ed6`, redesign `47c47d7`.
