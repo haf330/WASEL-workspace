@@ -30,10 +30,15 @@ judgment holds only for manual auditability; contextual relay attribution and
 still-active outcomes can mislead. Recommendation: stop expanding this prototype
 on R058 evidence. D1 remains unapproved; no semantics or implementation changed.
 
-The [human comprehension exercise](r058_human_comprehension_2026-11-12.md) is
-prepared using the four unchanged reports. Moustafa volunteered as the fresh reviewer; responses
-are pending; no blinded human result is claimed. Retain the freeze pending
-responses. Reviewer packet excludes prior assessments, walkthrough and answer key.
+The owner has deferred the [human comprehension exercise](r058_human_comprehension_2026-11-12.md),
+neither passed nor failed. No reviewer answers or human evaluation result exist.
+Operational readability is not a requirement for this internal evidence artifact.
+The [internal consumer assessment](internal_consumer_assessment_2026-11-12.md) traces
+one open-decider need already served by attributed messages/notes and the current
+trip rule; facts does not supply temporal interpretation or question selection.
+Retain the freeze; no further work is recommended absent a demonstrated unmet need.
+This current recommendation supersedes older conditional next-increment suggestions
+below; D1 remains unapproved.
 
 From the workspace root, with Python 3.12+ (standard library only):
 

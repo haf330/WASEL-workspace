@@ -1,7 +1,10 @@
 # Frozen R058 report-only comprehension exercise — 2026-11-12
 
-Status: answers pending. Moustafa volunteered in chat as the fresh human reviewer
-on 2026-11-12; no reviewer answers have been recorded.
+Status: deferred by the owner on 2026-11-12, neither passed nor failed.
+No reviewer answers or human evaluation result exist. Moustafa previously volunteered
+as the fresh reviewer; the packet below remains a prepared, unused evaluation.
+Operational readability is not a requirement for this internal evidence artifact;
+correctness, provenance, corrections and uncertainty preservation remain priorities.
 The agent has read required records containing prior assessments; its reading is
 not a blinded human result. Reservation `d105662` was published before preparation.
 
@@ -41,12 +44,15 @@ and dependencies on outside context. Only then reveal the walkthrough/key; a cor
 answer obtained only afterward is assisted understanding, not standalone comprehension.
 No post-answer comparison has occurred. No new answer key is published here.
 
-Decision: retain the freeze. No observed fresh-human comprehension problem yet
-supports selecting a new increment. Obtain the pending human evidence before making
-a narrowly bounded proposal; implement nothing. D1 remains unapproved. No extraction
-accuracy, model-quality improvement, company-policy adoption or runtime readiness claim.
+Decision revised by owner direction, 2026-11-12: defer the exercise and retain the
+freeze. Do not require human comprehension evidence or operational readability to
+assess an internal evidence consumer. The [internal consumer assessment](internal_consumer_assessment_2026-11-12.md)
+finds no demonstrated unmet need for integration; no further work is recommended.
+The response/comparison procedure above applies only if the exercise is resumed.
+D1 remains unapproved. No extraction accuracy, model-quality improvement,
+company-policy adoption or runtime-readiness claim.
 
-Verification: all 47 unchanged unittest discovery checks pass; Ruff check passes;
+Preparation verification (historical): all 47 unchanged unittest discovery checks pass; Ruff check passes;
 Ruff format --check passes (14 files). Four reports replayed unchanged; generated
 copies remain ignored. Only this note, affected documentation and required latest
 records change; all implementation, mappings, fixtures/tests, output, D3 breadth/order,

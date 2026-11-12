@@ -1,5 +1,42 @@
 # Workspace intentions
 
+## Internal coordination evidence need — complete; reservation closes on publication, 2026-11-12
+
+Published intention `6046f3d` was included in published main `d7e73db` before
+substantive assessment. The [concise note](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
+traces one consumer: open's decider must use the holder-relayed customer time limit
+before asking about this trip. R120's unnecessary question had the attributed source
+available; current both-sides prompt rule and saved R121 already address that example.
+Facts adds bindings/correction histories/undetermined scope notices, but does not
+interpret time or choose questions. No demonstrated unmet representation need:
+retain freeze; no further work. One saved replay is not general reliability evidence.
+
+Owner's R058 exercise deferral is recorded in its note, facts README and living
+documents: no reviewer answers or human evaluation result, neither pass nor fail.
+Operational readability is not a requirement for this internal evidence artifact.
+Earlier pending-human gates are superseded, not treated as completed evaluation.
+D1 remains unapproved. No implementation/integration, semantics, mappings,
+fixtures/tests, report output, D3 breadth/order, saved-play, menu/open/split,
+application or dashboard/count changes. No model/provider calls or messages to others;
+no accuracy, model-quality, company-policy adoption or runtime-readiness claim.
+
+Both origins refreshed initially and before publication. Workspace was divergent:
+local deferral intention `e7730c3` preserved with incoming through `2ecc7b7`; resolved
+only the top-of-file intention additions by retaining both. Reservation push raced
+with completed play `7ac8c6b`; fetched/inspected and merged intact before publishing.
+No visible facts collision; haf330's ownership/reservations preserved. Final refresh
+found no additional incoming changes. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`22e82294da790916fadb10ae8e2d1d2d5312406e` stays separate and unmerged into main.
+
+47 unchanged facts unittest checks, Ruff lint and format check (15 Python files)
+pass; local documentation links and documentation-only path scope checked. Reviewed
+three living documents and product README; product README/dashboard unchanged.
+Complete staged diff/stat/whitespace review precedes completion commit; published
+refs and both tree statuses verified afterward. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md. The enclosing published
+commit closes this documentation reservation only; no implementation is proposed.
+
 ## Internal coordination evidence need — intention/reservation, 2026-11-12
 
 Moustafa's Codex session reserves documentation only on workspace main, base
