@@ -1,5 +1,19 @@
 # Workspace intentions
 
+## Menu copy: the choosing call cleaned up — intention, 2026-11-12
+
+Owner (haf330): "let's fix the issues you mentioned in a way this becomes harmonic with the other parts". Planned for the choosing call:
+1. The goal also names what the Branch Manager needs to arrange the next step (as C2 and `this_trip` already do).
+2. No words three times: the call sees the messages word for word once; `facts` becomes what the reader understood each reply to mean; `asked` is dropped (the checklist statuses carry it).
+3. One place says when to report: the cause clear (or nobody could say more), this trip settled (or nobody could tell more), and the limits for the next step known.
+4. Two checklist items stay allowed only for one person, in one message; the prompt says a second only when it matters as much.
+5. The free question stays once per case, with the reason given (code cannot check it for repeats).
+6. `share` is dropped: what someone needs from another person goes into the agent's own words.
+7. Roles are named in the prompt: ask only what a role lets someone know or do; never ask which later day or time could work; arrange nothing.
+8. `why` becomes one sentence for whoever writes the message, distinct from `thinking`.
+9. Leftover fields explained or dropped: `waiting_for` and `confirmations` explained; `messages_to_people_before_report` dropped from this view.
+One rule for "one thing" for the agent's words and the free question: at most one question, and the last clause holds one thing (context before it is allowed). Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `3f87a7a`.
+
 ## Menu copy: the customer's side required; the agent words its questions — intention, 2026-11-12
 
 Owner (haf330) decisions: (1) the customer's side (C1) is a must-ask "if the merchant's rejection note and previous messages do not cover it ... no need to ask the question if someone already provided the answer at some point"; (2) "yes the agents wording with the critical code limits"; (3) "keep reviewing". Planned in the menu copy:
