@@ -31,8 +31,8 @@ still-active outcomes can mislead. Recommendation: stop expanding this prototype
 on R058 evidence. D1 remains unapproved; no semantics or implementation changed.
 
 The [human comprehension exercise](r058_human_comprehension_2026-11-12.md) is
-prepared using the four unchanged reports. Fresh reviewer availability and responses
-are unconfirmed; no blinded human result is claimed. Retain the freeze pending
+prepared using the four unchanged reports. Moustafa volunteered as the fresh reviewer; responses
+are pending; no blinded human result is claimed. Retain the freeze pending
 responses. Reviewer packet excludes prior assessments, walkthrough and answer key.
 
 From the workspace root, with Python 3.12+ (standard library only):

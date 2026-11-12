@@ -1,6 +1,7 @@
 # Frozen R058 report-only comprehension exercise — 2026-11-12
 
-Status: pending. No fresh human reviewer or responses have been confirmed/recorded.
+Status: answers pending. Moustafa volunteered in chat as the fresh human reviewer
+on 2026-11-12; no reviewer answers have been recorded.
 The agent has read required records containing prior assessments; its reading is
 not a blinded human result. Reservation `d105662` was published before preparation.
 
@@ -26,8 +27,9 @@ answer. Explain:
 ## Evaluator record (withhold from participant until responses are recorded)
 
 Reports and questions were presented in chat, with a request for a fresh reviewer;
-availability is unconfirmed. Participant, exposure, answers, references, confidence,
-uncertainty and outside-context requests: not recorded. Correct distinctions,
+Moustafa volunteered as the fresh human reviewer on 2026-11-12. Prior exposure
+is self-reported through that acceptance; this is not independently verified.
+Answers, references, confidence, uncertainty and outside-context requests: not recorded. Correct distinctions,
 misunderstandings and confidence unsupported by evidence: not assessed. No human
 comprehension score is assigned. No independent merchant/customer disagreement;
 no completed operational outcome. These case limits are not participant answers.

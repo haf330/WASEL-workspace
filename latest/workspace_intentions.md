@@ -7,7 +7,7 @@ Published reservation `d105662` preceded preparation. One
 records the five-question exercise and pending response/comparison procedure. Four
 unchanged reports (initial/before-correction/corrected/final) were generated as UTF-8
 in ignored scratch and presented in chat without walkthrough, assessments or key.
-Fresh reviewer availability is unconfirmed and no answers are recorded. No agent
+Moustafa volunteered as the fresh reviewer; no answers are recorded. No agent
 reading is counted as a blinded human result; no comprehension score or post-answer
 comparison is claimed. Correct distinctions/misunderstandings, unsupported confidence
 and outside-context dependencies await actual answers. Walkthrough-assisted correct
