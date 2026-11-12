@@ -2,7 +2,7 @@
 
 ## Post-fix parcel replay — active, 2026-11-12
 
-haf330 explicitly requested "replay" after fixes `acf70fb`. One new owner-played `parcel-never-with-driver` run on open is authorized; no code/prompt change during it, no bench or other scenario. Application redesign remains `22e8229`. Outcome pending; previous no-post-fix-live statements below describe the state before this request. Close the run and this entry afterwards.
+haf330 explicitly requested "replay" after fixes `acf70fb`. One new owner-played `parcel-never-with-driver` run on open is authorized; no code/prompt change during it, no bench or other scenario. Application redesign remains `22e8229`. R124 created; opening wake and one scheduled retry failed with `unsupported_provider_request`, with repeated upstream 429 rate-limit bodies in the saved log. One decider step chose opening questions; no outgoing message was sent. R124 stays open for resumption, not a second start. Code/prompts unchanged. Outcome pending; previous no-post-fix-live statements below describe the state before this request. Close the run and this entry after the play ends.
 
 ## Where the coordination agent stands after R123 — 2026-11-12
 

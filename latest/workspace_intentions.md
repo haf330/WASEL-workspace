@@ -4,6 +4,10 @@
 
 Owner (haf330): "replay" authorizes one new live `parcel-never-with-driver` play with `--agent open` after workspace `acf70fb`; application `stage4-agent-redesign` `22e8229`. Owner plays merchant, driver and Branch Manager. Quote every outgoing message exactly, show notes and stated reasons from the trace after each reply, and give brief feedback. Show sheets on request. No code or prompt changes during this play; no other scenario or bench. Loading credentials for the command remains authorized; do not inspect or display them or open the prohibited workbook/private data paths. Commit/publish this intention before starting, reserve the new run number, then close its record and update the handoff afterwards. This is intent, not a live result.
 
+### Progress — R124 open, provider failure
+
+Intention published as `0db7744` before start. R124 opening wake and one scheduled retry failed (`unsupported_provider_request`; repeated 429 upstream rate-limit bodies recorded). No outgoing messages sent, no human replies yet. Keep the same run open for resumption. No code/prompt change or other live play/bench. No post-fix behavior conclusion.
+
 ## Open design: general fixes after R123 — intention, 2026-11-12
 
 Owner (haf330) approved the three general changes, simple replacements of existing guidance, and a repeated-tool guard: question important record assumptions when accounts do not explain the failure; ask only when answers can change the explanation or next step, including uncertain replies; report useful remaining unknowns rather than settle every disagreement. Keep existing correction rule. Reuse successful tool checks unless relevant input changed or the decider states a refresh reason. Scope: workspace open experiment, offline regression checks, README, living documents, dashboard evidence and handoff. No other live play or bench. No production application or menu/facts edits. Base workspace `caa588b`; application `stage4-agent-redesign` `22e8229`. The preceding assessment used R123 and prompt inspection; this intention precedes implementation, not that assessment. Commit and publish before edits.

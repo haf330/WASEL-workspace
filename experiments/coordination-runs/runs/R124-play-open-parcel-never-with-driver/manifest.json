@@ -1,0 +1,83 @@
+{
+ "id": "R124",
+ "probe": "play",
+ "label": "play-open-parcel-never-with-driver",
+ "status": "started",
+ "started_at": "2026-11-12T21:50:12+00:00",
+ "change": "Replay after R123 general prompt and repeated-tool fixes on acf70fb.",
+ "explanation": "In progress: the owner is playing the people by hand.",
+ "application": {
+  "commit": "22e8229",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "0db7744",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v12",
+   "fingerprint": "438ced199ee5"
+  },
+  "test-play": {
+   "name": "test-play-v72",
+   "fingerprint": "c6ded67df937"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "response_provider": "OpenAI",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna",
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium",
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "parcel-never-with-driver"
+ ],
+ "output": "scratch/coordination-play/20261112T235012-parcel-never-with-driver"
+}
