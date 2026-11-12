@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## Menu copy: checklist clean-up — intention, 2026-11-12
+
+Owner (haf330), reviewing the checklist: "let's fix these issues you mentioned yourself now and see how the checklist becomes", with the checklist meant as inspiration, its contents flexible. Planned in `menu/checklists.json` (and the small code change it needs):
+1. The call questions shared by No Answer and Wrong Number become one set of shared items, used by the reasons that name them.
+2. The customer's side, spread over E7, N6 and H4, becomes one general item through the merchant, plus one optional item for any limit the customer gave on when or how they can receive it. The specific facts (the amount agreed, the number the merchant has) stay.
+3. Not decided here: whether any customer-side item is required (left to the owner, given "inspiration").
+4. Conditions written only in words ("if money came up", "if the numbers differ") are removed; those items are optional and the agent judges.
+5. Items holding two things are split (anyone else there / what they said; someone else could receive / another place).
+6. E3/E4 keep their condition, explained in plain words in the file.
+7. Reasons without a list keep the general items only; no new reasons invented.
+Checks: offline suite, Ruff. No play. Drafts until T009. Base application `47c47d7`, workspace `f8464b2`.
+
 ## Menu copy: the trip as its own conditions — intention, 2026-11-12
 
 Owner (haf330): a delivery on this trip needs (1) the parcel with the driver, (2) the driver able to go there on this trip, (3) the customer able to receive it on this trip (reachable, there, willing now), (4) what blocked it fixed or fixable now; the company's allowance stays out until T009 ("1) yes"). When the customer's side is unknown the agent "should seek the answer"; "when it needs an info to take an action it should know when and where to seek it". Planned in the menu copy:
