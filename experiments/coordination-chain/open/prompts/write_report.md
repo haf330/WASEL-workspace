@@ -13,7 +13,7 @@ Fill every part. When something is not known, write "Unknown:" and what is missi
 - `limits`: any limit or date people gave for the next delivery, in their words.
 - `decision_needed`: what the Branch Manager needs to decide, and any fact they need to find out because nobody else could give it.
 - `record_errors`: any value on the record someone corrected, and any recorded reason that does not fit what people said.
-- `differences`: points where two accounts still do not fit after looking for how both can be true, each side in its own words.
+- `differences`: points where two accounts still do not fit after looking for how both can be true, each side in its own words. Leave out anything you list in `record_errors`.
 - `suggestion`: one concrete next move, offered as a suggestion. Arranging and rescheduling are the Branch Manager's. Never suggest a preferred time or asking anyone which later day could work.
 - `if_no_response`: what to do if the merchant or the driver stays silent; null unless the suggestion waits on them.
 

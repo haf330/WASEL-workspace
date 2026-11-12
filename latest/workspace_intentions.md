@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Open report: differences do not repeat record errors — intention, 2026-11-12
+
+Owner (haf330): "Yes, add it". In R121 "Where accounts differ" listed "Customer refused" against both accounts, which "Errors on the record" already said. Planned: in `open/prompts/write_report.md`, `differences` leaves out anything listed in `record_errors` (the rule the older report prompt had). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
+
+### Progress — 2026-11-12
+
+Done: the line added; checks pass. Not checked live.
+
 ## Play tool: log the model service's error body — intention, 2026-11-12
 
 Owner (haf330) approved looking into the repeated `model_refused_or_invalid_response` failures in R120 and R121 ("Yes, retry", to retrying once and then looking into it). Three one-off diagnostic calls with the decider's prompt and schema all succeeded (no error to read). Planned: the play tool, for live plays only, records the error body the model service returns (no keys or headers) to `model_errors.log` in the play's ignored scratch folder, by wrapping the application client's reply check in the experiment code; the application is not changed. Checks: offline suite. Base application `47c47d7`.
