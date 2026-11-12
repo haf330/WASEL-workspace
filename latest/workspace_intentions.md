@@ -1,5 +1,24 @@
 # Workspace intentions
 
+## D3 uncertain overlap — intention, 2026-11-12
+
+Owner requests a documentation-only D3 proposal using unchanged A5, modeled on D1.
+Starting workspace `09c585b396f50f95af69f75fa3adb2d826f46025`; application main
+`3660ed6a0224097705c3e80379610f975476b498`; redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Both established origins fetched;
+no incoming commits against those checkpoints. Sequential workspace main.
+
+Reserve only the new facts D3 proposal, README/semantic-review pointers and required
+latest records. Compare derived notices with explicit source-bound relationships;
+trace all ten A5 assertions and nine current views, propose P1–P6 guards and D3-A/B/C
+choices. No policy adoption; D1 remains unapproved. Preserve all code, fixtures,
+tests, menu/open/split, saved plays, application, dashboard/counts and unrelated
+untracked files. No E8 restoration, provider/live calls, credentials/ledgers or
+messages to other owners. haf330 retains menu ownership and first open-play scope.
+Commit and publish this bounded reservation before drafting. Run existing facts
+unittest/Ruff checks; review living docs/product README, exact staged diff and
+fresh incoming ownership before final publication. Record actual evidence/limits.
+
 ## Sync and next-increment prompt — complete documentation, 2026-11-12
 
 Actual: committed intention `db82706` preceded assessment. Read incoming workflow,

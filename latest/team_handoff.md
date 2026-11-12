@@ -1,5 +1,17 @@
 # Team handoff
 
+## D3 uncertain overlap — active documentation reservation, 2026-11-12
+
+| Owner | Branch / bases | Bounded scope | State |
+|---|---|---|---|
+| Moustafa's Codex session | Workspace main `09c585b`; application main `3660ed6`; redesign `47c47d7` | Facts D3 proposal, README/semantic-review pointers, required latest records only | Publish this reservation before drafting; closes on final documentation publication. |
+
+Both origins refreshed; no incoming work since these checkpoints. Existing menu
+ownership and haf330's first open play remain untouched. All Python/fixtures/tests,
+menu/open/split/application/saved plays, dashboards/counts and unrelated files stay
+unchanged. No live/provider calls, credentials/ledgers, restored harness or messages.
+D3 semantics are proposals only; D1 is unapproved. See intentions for checks/limits.
+
 ## Sync and next-increment prompt — documentation complete, 2026-11-12
 
 Moustafa's session: safe fast-forward from `0ef2afd` to incoming `572dbdb`; intention
