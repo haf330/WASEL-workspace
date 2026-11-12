@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Open design: first play — intention, 2026-11-12
+
+Owner (haf330): "Yes, play it". One live play of no-answer-bad-hour on the open design (`40ae4b9`), the owner playing the people, to compare with R110 to R115. Quote every agent message, record and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
 ## Open design experiment: decider, messenger, reporter — intention, 2026-11-12
 
 Owner (haf330), stopping R115: an experiment with the earlier split shape (decider, message writer, report writer) where the decider has its tools back, the checklist as help whenever it wants it, and no restrictions forcing every output: goals stated explicitly, where it can and cannot go, the alternatives, "the goal is to resolve the problem on the spot or report it". Replies: the decider reads them "itself, but nudge it to keep a comprehensive record of what is happening around it". Prompts carry the essence of the recent work without cornering the model.
