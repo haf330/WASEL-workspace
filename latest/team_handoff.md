@@ -1,5 +1,9 @@
 # Team handoff
 
+## Menu copy: no fallback question — 2026-11-12
+
+haf330's session, owner's review of the code checks. After three refused choices the wake stops and the case is flagged for staff; code never picks a question for the agent. Waiting for everyone while one answer is owed stays for now; the owner's aim is back-and-forth with the people in the loop. 131 offline checks pass. Application unchanged at `47c47d7`.
+
 ## Menu copy: the choosing call cleaned up — 2026-11-12
 
 haf330's session, owner's review. The choosing prompt names the hand-over in its goal, says once when to report, names roles, and drops `share`; the call sees each thing once (messages word for word, the reader's meaning, the checklist). 131 offline checks pass; not played live. Application unchanged at `47c47d7`.

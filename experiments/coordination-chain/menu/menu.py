@@ -464,13 +464,6 @@ class MenuAgent(split.SplitAgent):
             problems.append("Say in note what to tell them.")
         return problems
 
-    def _fallback(self, moves) -> list[str]:
-        """After repeated bad picks: the first required item, else the report, else the first item, else wait."""
-        ids = [move["id"] for move in moves]
-        asks = [i for i in ids if i not in ALONE and ":" not in i]
-        return ([move["id"] for move in moves if move.get("required")][:1]
-                or [i for i in ids if i == "REPORT"] or asks[:1] or ["WAIT"])
-
     # What the picking call sees
 
     def _pick_file(self, tools, stage, moves, not_done) -> dict:
@@ -595,13 +588,15 @@ class MenuAgent(split.SplitAgent):
             if chosen is None:
                 pick = await self._call(tools, "pick", self._pick_file(tools, stage, moves, not_done))
                 not_done = self._pick_problems(tools, stage, moves, pick)
-                if not_done and bad_picks + 1 < MAX_PICK_TRIES:
+                if not_done:
                     bad_picks += 1
                     self._trace(case, "menu_refused", pick=pick.model_dump(mode="json"), problems=not_done)
-                    continue
-                chosen, why = (self._fallback(moves), "Fallback after refused picks.") if not_done else (
-                    list(pick.moves), pick.why)
-                pick = None if not_done else pick
+                    if bad_picks < MAX_PICK_TRIES:
+                        continue
+                    # Owner, 2026-11-12: code does not choose a question for the agent. The wake stops; the
+                    # application flags the case for staff, and the refusals stay in the trace.
+                    return WakeOutcome("stalled", "agent_choice_refused")
+                chosen, why = list(pick.moves), pick.why
             self._trace(case, "menu_step", stage=stage, menu=[move["id"] for move in moves], chosen=chosen,
                         why=why, picked_by="model" if pick else "code", thinking=pick.thinking if pick else None)
             not_done = await self._carry_out_moves(case, tools, moves, chosen, why, pick)

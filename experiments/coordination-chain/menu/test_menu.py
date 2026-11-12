@@ -382,9 +382,10 @@ def test_a_bad_pick_is_refused_and_code_falls_back(tmp_path, models):
     assert refusals[0] is None
     assert refusals[1] == ["REPORT cannot be chosen now: first the required items: E3, E4."]
     assert refusals[2] == ["K1 cannot be chosen now: does not apply here: its condition is not met."]
-    last = steps(play)[-1]
-    assert last["chosen"] == ["E3"] and last["picked_by"] == "code" and last["why"] == "Fallback after refused picks."
-    assert models.m["write_message"].seen[-1]["points"] == ["what kept you from going or calling"]
+    # Owner, 2026-11-12: no question chosen for the agent. Nothing is sent; the case is flagged for staff.
+    assert [e.kind for e in play._trace()].count("menu_refused") == 3
+    assert steps(play)[-1]["chosen"] == ["E0"] and len(sent_to(play, "Parcel holder")) == 1
+    assert "flagged for a person (agent_stalled)" in play.status()
 
 
 def reach_the_parcel_answer(tmp_path, models):

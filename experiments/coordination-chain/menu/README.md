@@ -28,8 +28,8 @@ lists the moves allowed now. The deciding call only picks from the list.
    - a same-trip item or the report while a required item is open; a same-trip item once the parcel is not with the
      holder or the trip is ruled out;
    - the report while someone owes a reply; two moves to different people; a second free question.
-   After three refusals code takes the first askable required item, else the report, else waits. When only one move is
-   possible, code takes it without a model call.
+   After three refusals the wake stops and the case is flagged for staff; code never chooses a question for the agent
+   (owner, 2026-11-12). When only one move is possible, code takes it without a model call.
 5. The writer words the chosen items; code sends and waits. The report writer writes the report.
 
 The model's freedom: which item fits, in what order, the free question, and when the cause is clear enough to report.
@@ -52,6 +52,12 @@ same-trip item applies only while none of the others is no; when the customer ca
 or place (F3) is left to ask about; one try now (F4) needs F1 and F5 yes. The agent and the report writer see
 `this_trip`: each condition and whether a delivery on this trip is possible, ruled out or still open. Same-trip items
 stay optional and come after the required cause items.
+
+## Owner direction on waiting (2026-11-12)
+
+While anyone owes an answer to our question, code waits and asks nobody else. This is tentative, "just till we get the
+model reasoning correctly about the cases"; the aim is to leave room for back-and-forth between the agent and the people
+in the loop.
 
 ## Not built
 

@@ -4,6 +4,10 @@
 
 Owner (haf330), reviewing the code checks: (1) agreed that after three refused choices code should not pick a question the agent did not choose; (3) waiting for everyone while one answer is owed is "currently tentative just till we get the model reasoning correctly about the cases. ultimately i want to leave room for back and forth interaction between the agent and the ones in the loop" (recorded, not changed now); (5) and (6) keep as they are. Planned: after three refused choices the wake stops as stalled, which the application already flags for staff (`agent_stalled`), with the refusals in the trace; nothing is sent. Checks: offline suite, Ruff. No play. Base application `47c47d7`, workspace `5bbc355`.
 
+### Progress — 2026-11-12
+
+Done: the fallback is removed; after three refused choices the wake stops as `agent_choice_refused` and the case is flagged (`agent_stalled`). The owner's waiting direction is in the menu README. 131 checks pass, Ruff clean.
+
 ## Menu copy: the choosing call cleaned up — intention, 2026-11-12
 
 Owner (haf330): "let's fix the issues you mentioned in a way this becomes harmonic with the other parts". Planned for the choosing call:
