@@ -1,31 +1,48 @@
 # Open design test copy
 
-Built on 2026-11-12 at the owner's request, after R115. Not product code: the application is unchanged. It sits next to the
-split and the menu copy, which stay as they are, and imports both.
+Built on 2026-11-12 at the owner's request, then revised the same day with the joint plan worked out with GPT-6 Astra
+([research and plan](../research_playbook_limits_2026-11-12.md)). Not product code: the application is unchanged. It sits
+next to the split and the menu copy and imports both.
 
-**Idea.** The earlier split shape (decider, message writer, report writer), without code steering the decider. Its prompt
-states the goal (resolve the problem on this trip, or report what happened and why, where this trip stands and what the
-Branch Manager needs to arrange the next step), whom it can reach, what it can and cannot do, how to think about a case,
-and the alternatives when something blocks the delivery. It keeps a full case `record` at every step, and thinks first.
+## How it works
 
-**Calls.** `decide` (this folder's prompt), `write_message` (the split's), `write_report` (this folder's), and the split's
-small readers for confirmations, the manager's decision and follow-through. There is no reply reader: the decider reads
-the messages itself. All on Luna.
+1. Code sends each person the order details to confirm with the first message to them, and keeps every message, with
+   its number and who sent it.
+2. The decider (one Luna call per step) sees the case, every message word for word, the playbook for the recorded
+   reason (what is often worth finding out, possible causes, what a delivery on this trip needs), its own notes and the
+   questions asked. It writes `notes` (its case record, each note citing message numbers), a `ledger` reading of the
+   questions that got replies, `thinking`, then one action: check a tool, ask, tell, report, hand off, wait or close.
+3. A question goes out exactly as the decider wrote it. Code adds the order number and fixed parts (the details to
+   confirm, a fixed bilingual line asking to confirm them); a translate call only translates, when the person's language
+   is not known yet.
+4. The report writer fills fixed parts, each with content or "Unknown": the record and rejection, the driver's account,
+   the customer's account and who passed it on, why it failed, this trip, requests made and their results, limits for
+   the next step, and what the manager needs to decide. Code adds what each person said, word for word.
 
-**Tools the decider can call.** `order_details`, `earlier_cases`, `order_steps`, and `checklist`: the menu copy's draft
-checklist as help (what is often worth finding out for this reason, common causes, what a delivery on this trip needs),
-with no statuses and no rules.
+## Owner decisions in it (2026-11-12; test rules, not Talabetak facts, T009 open)
 
-**What code still does.** Sends each person the order details to confirm with the first message to them; keeps each
-reply word for word for the report; everything after the report (the split's). Safety checks only: the application's
-checks on every message (order number, never another order, never the manager's words, English and Arabic when the
-language is unknown, nothing sent if the order changed), one message per person per wake, never the exact same words
-twice, a question held while that same person still owes a reply, and the application's rule that a report waits while
-someone owes a reply unless their silence deadline passed. A refused action is told back to the decider with the reason.
-After the report, only telling and waiting. Eight steps per wake at most.
+- Before the manager decides, the only request allowed is calling a corrected number after something changed.
+- One open question per person; the other person may still be asked when the question does not depend on the reply.
+- A clear customer account passed on by the driver is enough, unless something important is missing.
+- After one useful clarification, an important open point goes to the manager, unless new information makes another
+  question worth it.
+- A fact nobody else can give is named in the report for the Branch Manager.
+- No live tests unless the owner runs or asks for them.
 
-**Defaults taken, for the owner to confirm** (2026-11-12): safety checks only in code (no waiting rule, no checklist
-gates); the checklist as a tool.
+## What code enforces, and why
+
+| Limit | Why |
+|---|---|
+| The right people and case; the case stages; a real manager message before a decision | Who may be contacted and when is not the model's call (split, application) |
+| The question is sent as written | A rewording changed a question's meaning in R114 |
+| One open question per person | Limits what one person is asked at once, without stopping questions to the other |
+| Notes cite existing message numbers; code adds who sent each | Keeps the record tied to real messages and the right person. It does not check the meaning |
+| The report fills every part, or says "Unknown" | No part is silently left out. Whether a part is right is still judgment |
+| Three refused actions in a row stop the wake and flag the case for staff | No endless loop; no question chosen for the agent |
+| No duplicate sends; a report waits while someone owes a reply, unless their silence deadline passed | Split and application |
+
+Model judgments (what a reply means, whether a question is answered, whether two time windows fit, the cause) stay
+judgments: they are shown as the decider's, never as code-checked facts.
 
 ```bash
 uv run --project WASEL python experiments/coordination-play/play.py start no-answer-bad-hour --agent open --change "Why."

@@ -1,5 +1,9 @@
 # Team handoff
 
+## Open design revised with the joint plan — 2026-11-12
+
+haf330's session. Owner approved the architecture from the research with GPT-6 Astra ([note](../experiments/coordination-chain/research_playbook_limits_2026-11-12.md)) and five test rules (one immediate request allowed: calling a corrected number after a change; one open question per person; a driver-relayed customer account can be enough; after one useful clarification an open point goes to the manager; a missing fact is named for the manager). Built in [`open/`](../experiments/coordination-chain/open/README.md): questions sent as written, notes citing message numbers, a question ledger, report coverage with "Unknown" allowed, a handoff action, a three-refusal stop. 138 offline checks pass. Not played live: the owner runs live tests. Application unchanged at `47c47d7`. The menu folder and now `open/` are haf330's.
+
 ## One saved-case facts walkthrough — verified; reservation closes on publication, 2026-11-12
 
 Published intention/reservation `a2943fe` preceded substantive edits. One manually

@@ -313,7 +313,8 @@
    },
    {
     "id": "F5",
-    "condition": "The customer can receive it on this trip"
+    "condition": "The customer can receive it at a time the driver can come on this trip",
+    "note": "F5 asks only whether the customer can receive it today; whether that fits the driver's time on this trip is a judgment (owner, 2026-11-12)."
    },
    {
     "id": "F6",

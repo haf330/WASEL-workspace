@@ -38,6 +38,7 @@ class Models:
         self.m = {name: Script() for name in open_design.SCHEMAS}
         self.m["read_confirmation"].default = {"status": "confirmed", "corrections": []}
         self.m["write_message"].default = lambda n: {"text": f"A message {n}.", "arabic_text": f"رسالة {n}."}
+        self.m["translate"].default = lambda n: {"arabic_text": f"ترجمة {n}"}
 
     def factory(self, store, messaging, company, policy, clock):
         return open_design.open_coordinator(
@@ -49,17 +50,25 @@ class Models:
         self.m[name].replies.extend(replies)
 
 
-def step(next_step, record="Record so far.", **fields):
-    return {"record": record, "thinking": "Scripted thinking.", "next": next_step, **fields}
+def step(next_step, notes=(), ledger=(), **fields):
+    return {"notes": list(notes) or [{"text": "Nothing known yet.", "kind": "unknown", "refs": []}],
+            "ledger": list(ledger), "thinking": "Scripted thinking.", "next": next_step, **fields}
 
 
-def ask(to, *words, kind="question", why="Because."):
-    return {"to": to, "kind": kind, "words": list(words), "why": why}
+def ask(to, question, kind="question", about="what happened"):
+    return {"to": to, "kind": kind, "about": about, "question": question, "why": "Because."}
 
 
-REPORT = {"problem_clear": True, "where_it_stands": "Calls at 10am; the customer works until 5pm.",
-          "record_errors": [], "suggestion": "Arrange a try after 5pm.", "why": "The customer cannot answer before.",
-          "if_no_response": None}
+REPORT = {"problem_clear": True,
+          "record_and_rejection": "No Answer recorded; the merchant asked to try again.",
+          "driver_account": "Called twice around 10am, no answer.",
+          "customer_account": "Unknown: the merchant was not asked.",
+          "cause": "Calls at 10am; the customer cannot take calls before 5pm.",
+          "this_trip": "Ruled out: the driver passes only in the morning.",
+          "requests_and_results": "None",
+          "limits": "Customer: calls only after 5pm. Driver: mornings only.",
+          "decision_needed": "How to deliver given the two limits.",
+          "suggestion": "Arrange a delivery the two limits allow.", "if_no_response": None}
 
 
 @pytest.fixture
@@ -79,69 +88,109 @@ def sent_to(play, label):
     return [entry["text"] for entry in play.transcript() if entry["who"] == f"To {label}"]
 
 
-def test_the_decider_uses_its_tools_and_the_checklist_then_asks_both_people(tmp_path, models):
-    play = started(tmp_path, models, step("check", check="order_details"), step("check", check="checklist"),
-                   step("ask", ask=[ask("parcel_holder", "what happened with this delivery"),
-                                    ask("merchant", "what the customer told you about it")]),
+def numbers(seen, text):
+    return [m["number"] for m in seen["messages"] if m.get("text") == text]
+
+
+def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
+    play = started(tmp_path, models, step("check", check="order_details"),
+                   step("ask", ask=[ask("parcel_holder", "What happened when you tried to deliver it?"),
+                                    ask("merchant", "What did the customer tell you about it?")]),
+                   step("wait"))
+    [holder], [merchant] = sent_to(play, "Parcel holder"), sent_to(play, "Merchant")
+    # Code adds the order number and the details to confirm; the question itself is unchanged.
+    assert "please check these details" in holder and "What happened when you tried to deliver it?" in holder
+    assert "What did the customer tell you about it?" in merchant
+    # No writer rewords a question: only a translation for the person whose language is not known yet.
+    assert models.m["write_message"].seen == []
+    assert [s["text"] for s in models.m["translate"].seen] == ["What happened when you tried to deliver it?"]
+    assert "ترجمة" in holder
+    seen = models.m["decide"].seen
+    assert seen[0]["playbook"]["recorded_reason"] == "No Answer" and "order_details" in seen[1]["tool_results"]
+    assert [q["id"] for q in seen[-1]["questions_asked"]] == ["Q1", "Q2"]
+    assert seen[-1]["questions_asked"][0] | {} == {**seen[-1]["questions_asked"][0], "replied": False}
+
+
+def test_one_open_question_per_person_and_the_other_may_still_be_asked(tmp_path, models):
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]),
+                   step("ask", ask=[ask("parcel_holder", "Which number did you call?")]),
+                   step("ask", ask=[ask("merchant", "What did the customer tell you about it?")]),
                    step("wait"))
     seen = models.m["decide"].seen
-    assert "order_details" in seen[1]["tool_results"]
-    checklist = seen[2]["tool_results"]["checklist"]
-    assert checklist["recorded_reason"] == "No Answer" and checklist["note"].startswith("Help, not a script")
-    assert "The customer can receive it on this trip" in checklist["a_delivery_on_this_trip_needs"]
-    # No waiting rule: both people get a question in the same step, each with the details to confirm.
-    [holder], [merchant] = sent_to(play, "Parcel holder"), sent_to(play, "Merchant")
-    assert "please check these details" in holder and "A message" in holder
-    assert "please check these details" in merchant and "A message" in merchant
-    assert models.m["write_message"].seen[0]["points"] == ["what happened with this delivery"]
-    # The decider sees its own record and thinking from the last step, and no menu or checklist gates.
-    assert seen[-1]["your_record"] == "Record so far." and "checklist" not in seen[-1] and "menu" not in seen[-1]
-    assert seen[0]["record_shows"]["note"].startswith("What the company system shows: true unless")
+    assert "one open question per person" in seen[2]["not_done"][0]
+    assert len(sent_to(play, "Parcel holder")) == 1 and len(sent_to(play, "Merchant")) == 1
+    assert started is not None
 
 
-def test_replies_are_read_by_the_decider_and_kept_word_for_word(tmp_path, models):
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "what happened")]), step("wait"))
-    models.queue("decide", step("wait", record="He called twice at 10am."))
-    asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
+def test_notes_must_cite_real_messages_and_show_who_sent_them(tmp_path, models):
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    models.queue("decide", step("wait", notes=[{"text": "He called twice.", "kind": "said", "refs": [99]}]),
+                 step("wait"))
+    reply = "I called twice around 10am, no answer."
+    asyncio.run(play.reply("holder", reply))
     seen = models.m["decide"].seen[-1]
-    assert any(m.get("text") == "I called twice around 10am, no answer." for m in seen["messages"])
-    assert "read_reply" not in models.m and "facts" not in seen
-
-
-def test_code_refuses_only_what_is_unsafe_and_says_why(tmp_path, models):
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "what happened")]),
-                   # A second question to someone who has not answered yet is held, and the decider is told.
-                   step("ask", ask=[ask("parcel_holder", "which number")]), step("wait"))
+    assert "Message numbers 99 are not in this case" in seen["not_done"][0]
+    [number] = numbers(seen, reply)
+    models.queue("decide", step("ask", ask=[ask("merchant", "What did the customer tell you about it?")],
+                               notes=[{"text": "He called twice around 10am.", "kind": "said", "refs": [number]}],
+                               ledger=[{"question": "Q1", "addressed": True, "known": True, "part_unknown": None,
+                                        "refs": [number]}]),
+                 step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    # The step after the notes were kept: the note shows who sent the cited message.
     seen = models.m["decide"].seen[-1]
-    assert "not answered yet" in seen["not_done"][0]
-    assert len(sent_to(play, "Parcel holder")) == 1
+    assert seen["your_notes"][0]["refs"] == [{"message": number, "from": "parcel_holder"}]
+    first = seen["questions_asked"][0]
+    assert first["replied"] is True and first["known"] is True
 
 
-def test_a_report_needs_no_checklist_and_shows_what_each_person_said(tmp_path, models):
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "what happened")]), step("wait"))
+def test_the_report_covers_each_part_and_unknowns_reach_the_manager(tmp_path, models):
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
     models.queue("decide", step("wait"))
-    asyncio.run(play.reply("merchant", "Details are right. The customer works until 5pm."))
-    models.queue("decide", step("report", record="Calls at 10am; customer until 5pm."))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report", notes=[{"text": "The customer's side is not known.", "kind": "unknown",
+                                                  "refs": []}]))
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
     [report] = sent_to(play, "Branch Manager")
-    assert "Calls at 10am; the customer works until 5pm." in report
-    assert ('- Merchant: Rejected the cancellation: "Please try again, the customer wants the order." '
-            'Details are right. The customer works until 5pm.') in report
+    for title in ("The record and the merchant's rejection:", "The driver's account:", "The customer's account:",
+                  "Why it failed:", "This trip:", "Requests made and their results:", "Limits for the next step:",
+                  "What you need to decide:", "What each person said:"):
+        assert title in report
+    assert "Unknown: the merchant was not asked." in report
     assert "- Parcel holder: I called twice around 10am, no answer." in report
-    written = models.m["write_report"].seen[-1]
-    assert written["your_record"] == "Calls at 10am; customer until 5pm." and "everything_said" in written
-    # After the report only tell and wait.
-    models.queue("decide", step("ask", ask=[ask("merchant", "anything else")]), step("wait"))
+    with pytest.raises(ValueError):
+        open_design.OpenReport.model_validate({**REPORT, "this_trip": ""})
+    # After the report only tell, wait and handoff.
+    models.queue("decide", step("ask", ask=[ask("merchant", "Anything else?")]), step("wait"))
     asyncio.run(play.reply("merchant", "Any news?"))
-    assert "only tell or wait" in models.m["decide"].seen[-1]["not_done"][0]
+    assert "only tell, wait or handoff" in models.m["decide"].seen[-1]["not_done"][0]
 
 
-def test_the_prompt_states_goals_limits_and_alternatives():
+def test_a_handoff_names_the_issue_and_flags_the_case(tmp_path, models):
+    play = started(tmp_path, models, step("handoff", handoff={"issue": "Two accounts conflict and nobody can tell more.",
+                                                                "next_owner": "Branch Manager"}))
+    assert "flagged for a person (handoff: Two accounts conflict" in play.status()
+
+
+def test_three_refused_actions_in_a_row_stop_and_go_to_staff(tmp_path, models):
+    play = started(tmp_path, models, step("report"), step("report"), step("report"))
+    assert "flagged for a person (agent_stalled)" in play.status()
+    # Only the order details to confirm went out; no report and no question.
+    assert sent_to(play, "Branch Manager") == []
+    assert all("please check these details" in text and "?" not in text.split("Price to collect")[1].split("\n")[0]
+               for text in sent_to(play, "Parcel holder"))
+
+
+def test_the_prompt_carries_the_owners_decisions():
     prompt = open_design.PROMPT["decide"]
-    for words in ("Resolve the problem on the spot", "What you cannot do", "other ways around it",
-                  "`record` is your case record", "the checklist is help, not a script"):
-        assert words in prompt
-    assert open_design.OpenStep.model_json_schema()["required"][:2] == ["record", "thinking"]
+    for words in ("The only request allowed is: call a corrected number",
+                  "you may still ask the other", "passed on by the driver is enough",
+                  "After one useful clarification", "name it in your report",
+                  "Never ask them about our trips, routes or drivers", "Do not assume they called or visited",
+                  "Past against now", "Today against this trip", "Replied against known", "Who sent it against"):
+        assert words in prompt, words
+    assert "Translate it exactly" in open_design.PROMPT["translate"]
+    assert open_design.OpenStep.model_json_schema()["required"][:2] == ["notes", "thinking"]
     for schema in open_design.SCHEMAS.values():
         schema.model_json_schema()

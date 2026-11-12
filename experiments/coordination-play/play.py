@@ -424,9 +424,17 @@ class Play:
         if event.kind == "open_step":
             step = data["step"]
             lines = [f"STEP {at} ({data['stage']}): {step['next']}" + (f" {step['check']}" if step.get("check") else ""),
-                     f"Record: {step['record']}", f"Thinking: {step['thinking']}"]
+                     *[f"Note ({n['kind']}, refs {n.get('refs')}): {n['text']}" for n in step.get("notes") or ()],
+                     *([f"Record: {step['record']}"] if step.get("record") else []),
+                     *[f"Ledger {e['question']}: addressed {e['addressed']}, known {e['known']}"
+                       + (f", part unknown: {e['part_unknown']}" if e.get("part_unknown") else "")
+                       for e in step.get("ledger") or ()],
+                     f"Thinking: {step['thinking']}"]
             for ask in step.get("ask") or ():
-                lines.append(f"Asks {ask['to']} ({ask['kind']}): {' | '.join(ask['words'])}  [why: {ask['why']}]")
+                words = ask.get("question") or " | ".join(ask.get("words") or ())
+                lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [why: {ask['why']}]")
+            if step.get("handoff"):
+                lines.append(f"Hands off to {step['handoff']['next_owner']}: {step['handoff']['issue']}")
             if step.get("tell"):
                 lines.append(f"Tells {step['tell']['to']} ({step['tell']['kind']}): {step['tell']['note']}")
             return "\n".join(lines)

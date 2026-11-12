@@ -1,10 +1,17 @@
-"""The open design, as a test copy (owner, 2026-11-12).
+"""The open design, as a test copy (owner, 2026-11-12), revised with the joint plan in
+`../research_playbook_limits_2026-11-12.md`.
 
-Not product code. A decider with its tools and the checklist as help, a message writer and a report writer, as in the
-split, but without code steering its choices: the goals, what it can and cannot do, and the alternatives are stated in
-its prompt. Code keeps only safety checks: the application's checks on every message, one message per person per wake,
-never the exact same words twice. The split supplies confirmations, sending, the writer, the report layout, reminders
-and everything after the report; the menu copy supplies the checklist file.
+Not product code. A decider that thinks and chooses freely, with the playbook for the recorded reason in its context.
+Code owns identities and evidence, and keeps a few limits, each for a stated reason:
+- the right people and case, and the case stages (the split and the application);
+- a question goes out as the decider wrote it: code adds the order number and fixed parts, and a translate call only
+  translates (R114: a rewording changed a question's meaning);
+- one open question per person, so one person's silence does not stop questions to the other;
+- notes cite messages by number; code checks the numbers exist and attaches who sent them;
+- the report covers fixed parts, each with content or "unknown";
+- three refused actions in a row stop the wake, and the case goes to staff;
+- no duplicate sends (the split and the application).
+The split supplies confirmations, sending, reminders and everything after the report; the menu copy the checklist file.
 """
 
 import json
@@ -20,24 +27,46 @@ sys.path.insert(0, str(HERE.parent / "menu"))
 import menu
 import split
 from wasel_core.coordination.agent import WakeOutcome
-from wasel_core.coordination.tools import AgentAction
+from wasel_core.coordination.tools import AgentAction, ToolRefused
 from wasel_core.domain.coordination import CauseState, CoordinationRole, InboundMessage
 from wasel_core.domain.records import Record
 from wasel_core.geography.execution import DependencyFailure
+from wasel_core.memory.database import MemoryConflict
 
-PROMPT = {**{name: text for name, text in split.PROMPT.items() if name not in ("decide", "read_reply")},
+PROMPT = {**{name: text for name, text in split.PROMPT.items() if name not in ("decide", "read_reply", "write_report")},
           **{path.stem: path.read_text(encoding="utf-8") for path in (HERE / "prompts").glob("*.md")}}
-TOOLS = ("order_steps", "order_details", "earlier_cases", "checklist")
+MAX_REFUSED_IN_A_ROW = 3
+CONFIRM_AGAIN = ("Please also confirm the order details we sent you.",
+                 "يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك.")
 
 
 # What the decider returns
+
+
+class Note(Record):
+    """One line of the agent's case record. `refs` are message numbers; code checks them and adds who sent each."""
+
+    text: str = Field(max_length=500)
+    kind: Literal["said", "record", "judgment", "unknown"]
+    refs: tuple[int, ...] = ()
+
+
+class LedgerUpdate(Record):
+    """The decider's reading of where one asked question stands. Whether a reply came is code's to say."""
+
+    question: str = Field(max_length=12)
+    addressed: bool
+    known: bool
+    part_unknown: str | None = Field(default=None, max_length=300)
+    refs: tuple[int, ...] = ()
 
 
 class Ask(Record):
     to: Literal["merchant", "parcel_holder"]
     holder_step: int | None = None
     kind: Literal["question", "request"]
-    words: tuple[str, ...] = Field(min_length=1, max_length=2)
+    about: str = Field(max_length=160)
+    question: str = Field(max_length=400)
     why: str = Field(max_length=400)
 
 
@@ -48,20 +77,50 @@ class Tell(Record):
     note: str = Field(max_length=800)
 
 
-class OpenStep(Record):
-    """One step: the case record first, then thinking, then one action (owner, 2026-11-12)."""
+class Handoff(Record):
+    issue: str = Field(max_length=500)
+    next_owner: str = Field(max_length=120)
 
-    record: str
+
+class OpenStep(Record):
+    """One step: the case record, the question ledger, thinking, then one action."""
+
+    notes: tuple[Note, ...]
+    ledger: tuple[LedgerUpdate, ...] = ()
     thinking: str
-    next: Literal["check", "ask", "tell", "report", "wait", "close"]
-    check: Literal["order_steps", "order_details", "earlier_cases", "checklist"] | None = None
+    next: Literal["check", "ask", "tell", "report", "handoff", "wait", "close"]
+    check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
     ask: tuple[Ask, ...] = Field(default=(), max_length=2)
     tell: Tell | None = None
+    handoff: Handoff | None = None
     closing: split.Closing | None = None
 
 
-SCHEMAS = {**{name: schema for name, schema in split.SCHEMAS.items() if name not in ("decide", "read_reply")},
-           "decide": OpenStep}
+class Translation(Record):
+    arabic_text: str = Field(max_length=1500)
+
+
+class OpenReport(Record):
+    """The report covers each part, with content or "unknown" (owner, 2026-11-12)."""
+
+    problem_clear: bool
+    record_and_rejection: str = Field(min_length=1, max_length=500)
+    driver_account: str = Field(min_length=1, max_length=600)
+    customer_account: str = Field(min_length=1, max_length=600)
+    cause: str = Field(min_length=1, max_length=500)
+    this_trip: str = Field(min_length=1, max_length=400)
+    requests_and_results: str = Field(min_length=1, max_length=400)
+    limits: str = Field(min_length=1, max_length=500)
+    decision_needed: str = Field(min_length=1, max_length=500)
+    record_errors: tuple[str, ...] = ()
+    differences: tuple[split.Difference, ...] = ()
+    suggestion: str = Field(min_length=1, max_length=800)
+    if_no_response: str | None = Field(default=None, max_length=500)
+
+
+SCHEMAS = {**{name: schema for name, schema in split.SCHEMAS.items()
+              if name not in ("decide", "read_reply", "write_report")},
+           "decide": OpenStep, "translate": Translation, "write_report": OpenReport}
 
 
 class OpenCalls(split.Calls):
@@ -90,24 +149,60 @@ class OpenCalls(split.Calls):
         raise DependencyFailure("invalid_model_output")
 
 
-def checklist_for(reason: str | None) -> dict:
-    """The checklist as help: what is often worth finding out, common causes, and what a delivery on this trip needs."""
+def playbook_for(reason: str | None) -> dict:
+    """The compact playbook for the recorded reason: help, not a script. Drafts, not company rules (T009)."""
     return {
-        "note": "Help, not a script: ask what this case needs, on the list or not. Drafts, not company rules.",
         "recorded_reason": reason,
+        "note": "Help, not a script. The recorded reason may be wrong: follow what people say.",
         "worth_finding_out": [
-            {"fact": item["fact"], "who": item["who"], **({"when": menu.when_text(item["when"])} if item.get("when") else {})}
+            {"fact": item["fact"], "who_may_know": item["who"],
+             **({"when": menu.when_text(item["when"])} if item.get("when") else {})}
             for item in menu.items_for(reason) if not item.get("tool")
         ],
-        "common_causes": [cause["cause"] for cause in menu.causes_for(reason)],
+        "possible_causes": [cause["cause"] for cause in menu.causes_for(reason)],
         "a_delivery_on_this_trip_needs": [entry["condition"] for entry in menu.CHECKLISTS["trip"]["conditions"]],
     }
+
+
+class OpenTools(split.SplitTools):
+    """The report layout: each covered part, then what each person said, word for word."""
+
+    def _render(self, what, solution, claims, conflicts, unknowns, checked, undetermined=None):
+        report = self.report
+        lines = ["SIMULATED - no real delivery"] if self.policy.simulated else []
+        lines += [f"WASEL report for order {self.case.company_order_number}", f"Case: {self.case.case_id}", ""]
+        for title, value in (
+            ("The record and the merchant's rejection", report.record_and_rejection),
+            ("The driver's account", report.driver_account),
+            ("The customer's account", report.customer_account),
+            ("Why it failed" if report.problem_clear else "Why it failed (not determined)", report.cause),
+            ("This trip", report.this_trip),
+            ("Requests made and their results", report.requests_and_results),
+            ("Limits for the next step", report.limits),
+            ("What you need to decide", report.decision_needed),
+        ):
+            lines += [f"{title}:", value, ""]
+        if report.record_errors:
+            lines += ["Errors on the record:", *[f"- {item}" for item in report.record_errors], ""]
+        lines += ["Suggested next move:", solution, ""]
+        if report.if_no_response:
+            lines += ["If they stay silent:", report.if_no_response, ""]
+        if report.differences:
+            lines.append("Where accounts differ:")
+            for item in report.differences:
+                lines.append(f"- {split._who(item.first.model_dump())}: {split._sentence(item.first.text)} "
+                             f"{split._who(item.second.model_dump())}: {split._sentence(item.second.text)}")
+            lines.append("")
+        if self.said_lines:
+            lines += ["What each person said:", *[f"- {line}" for line in self.said_lines], ""]
+        lines.append("Reply with what should happen.")
+        return "\n".join(lines)
 
 
 class OpenAgent(split.SplitAgent):
     prompt_version = "coordination-open-test"
 
-    # The decider reads replies itself; code keeps them word for word for the report.
+    # The decider reads replies itself; code keeps them word for word.
 
     async def _read_replies(self, tools) -> None:
         return None
@@ -128,7 +223,6 @@ class OpenAgent(split.SplitAgent):
         return facts
 
     def _said_lines(self, tools) -> tuple:
-        """Each person's replies word for word, with the merchant's rejection first on their line."""
         lines = list(super()._said_lines(tools))
         rejection = f'Rejected the cancellation: "{tools._claims()[0].statement.text.strip()}"'
         label = split.ROLE_LABEL["merchant"]
@@ -138,11 +232,48 @@ class OpenAgent(split.SplitAgent):
                 return tuple(lines)
         return (f"{label}: {rejection}", *lines)
 
-    # What the decider sees
+    # Evidence: messages by number, notes citing them, and the question ledger
 
-    def _last(self, tools, key):
+    def _senders(self, tools) -> dict:
+        """Message number to who sent it or was sent it, from storage."""
+        participants = tools._participants()
+        senders = {}
+        for number, message in enumerate(tools._messages(), start=1):
+            role = participants[message.thread_id].role.value
+            senders[number] = {"from": role} if isinstance(message, InboundMessage) else {"to": role}
+        return senders
+
+    def _bad_refs(self, tools, step) -> list[int]:
+        known = set(self._senders(tools))
+        refs = [ref for note in step.notes for ref in note.refs] + [ref for entry in step.ledger for ref in entry.refs]
+        return sorted({ref for ref in refs if ref not in known})
+
+    def _notes_view(self, tools) -> list[dict]:
         steps = self._events(tools, "open_step")
-        return steps[-1].data["step"].get(key) if steps else None
+        if not steps:
+            return []
+        senders = self._senders(tools)
+        return [{**note, "refs": [{"message": ref, **senders.get(ref, {})} for ref in note["refs"]]}
+                for note in steps[-1].data["step"]["notes"]]
+
+    def _ledger(self, tools) -> list[dict]:
+        """Every question asked: code says whether a reply came since; the decider's latest reading says the rest."""
+        readings = {}
+        for event in self._events(tools, "open_step"):
+            for entry in event.data["step"].get("ledger") or ():
+                readings[entry["question"]] = entry
+        ledger = []
+        for event in self._events(tools, "open_asked"):
+            data = event.data
+            replied = any(isinstance(m, InboundMessage) and str(m.thread_id) == data["thread_id"]
+                          and m.received_at >= event.recorded_at for m in tools._messages())
+            reading = readings.get(data["id"], {})
+            ledger.append({"id": data["id"], "to": data["to"], "about": data["about"], "question": data["question"],
+                           "replied": replied, "addressed": reading.get("addressed"), "known": reading.get("known"),
+                           "part_unknown": reading.get("part_unknown")})
+        return ledger
+
+    # What the decider sees
 
     def _open_file(self, tools, stage, not_done) -> dict:
         view = self._case_file(tools, stage, [])
@@ -154,60 +285,70 @@ class OpenAgent(split.SplitAgent):
         if holder:
             view["record_shows"] = {"parcel_with": holder, "note": "What the company system shows: true unless "
                                     "something someone says points to a mistake in it."}
+        view["playbook"] = playbook_for(self._reason(tools))
         view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "open_check")}
-        view["your_record"] = self._last(tools, "record")
+        view["your_notes"] = self._notes_view(tools)
+        view["questions_asked"] = self._ledger(tools)
         view["your_last_thinking"] = self._last(tools, "thinking")
-        results = [e.data["result"] for e in self._events(tools, "open_result")]
-        view["earlier_steps"] = [{"next": e.data["step"]["next"], "result": results[n] if n < len(results) else None}
-                                 for n, e in enumerate(self._events(tools, "open_step"))]
         if not_done:
             view["not_done"] = not_done
         return view
 
+    def _last(self, tools, key):
+        steps = self._events(tools, "open_step")
+        return steps[-1].data["step"].get(key) if steps else None
+
     def _report_case(self, tools) -> dict:
         view = self._open_file(tools, "investigating", [])
-        for key in ("stage", "your_last_thinking", "earlier_steps"):
+        for key in ("stage", "your_last_thinking", "playbook"):
             view.pop(key, None)
+        view["handoff_issues"] = [e.data["issue"] for e in self._events(tools, "open_handoff")]
         view["everything_said"] = [{"role": c.role.value, "words": c.statement.text} for c in tools._claims()]
         return view
 
-    # The loop: the decider acts until it waits, reports or closes; code only refuses what is unsafe.
+    # The loop
 
     async def _steps(self, case, tools, stage) -> WakeOutcome:
         not_done: list[str] = []
+        refused_in_a_row = 0
         for _ in range(split.MAX_STEPS_PER_WAKE):
             step = await self._call(tools, "decide", self._open_file(tools, stage, not_done))
-            # Kept before acting, so a report written in this step uses this step's record.
-            self._trace(case, "open_step", step=step.model_dump(mode="json"), stage=stage)
-            not_done = await self._act(case, tools, step, stage)
-            self._trace(case, "open_result", result="; ".join(not_done) if not_done else "done")
+            bad = self._bad_refs(tools, step)
+            if bad:
+                not_done = [(f"Message numbers {', '.join(map(str, bad))} are not in this case. Cite only the "
+                             "`number` of a message in `messages`.")]
+            else:
+                self._trace(case, "open_step", step=step.model_dump(mode="json"), stage=stage)
+                not_done = await self._act(case, tools, step, stage)
+                self._trace(case, "open_result", result="; ".join(not_done) if not_done else "done")
+            refused_in_a_row = refused_in_a_row + 1 if not_done else 0
+            if refused_in_a_row >= MAX_REFUSED_IN_A_ROW:
+                self._trace(case, "open_handoff", issue="Three actions in a row were refused: " + "; ".join(not_done),
+                            next_owner="staff")
+                return WakeOutcome("stalled", "agent_actions_refused")
             if tools.finished is not None:
                 return WakeOutcome(tools.finished)
-            if step.next == "wait" and not not_done:
+            if not not_done and step.next == "wait":
                 return WakeOutcome("stalled", "nothing_to_wait_for")
         return WakeOutcome("stalled", "step_limit")
 
     async def _act(self, case, tools, step, stage) -> list[str]:
-        if stage != "investigating" and step.next not in ("tell", "wait"):
-            return [f"The report is with the Branch Manager (stage {stage}): only tell or wait."]
+        if stage != "investigating" and step.next not in ("tell", "wait", "handoff"):
+            return [f"The report is with the Branch Manager (stage {stage}): only tell, wait or handoff."]
         if step.next == "check":
             if step.check is None:
                 return ["next is check, but check is empty."]
-            if step.check == "checklist":
-                result, refused = checklist_for(self._reason(tools)), []
-            else:
-                result, refused = await self._run(tools, AgentAction(thought="open", tool=split.CHECK_TOOLS[step.check]))
+            result, refused = await self._run(tools, AgentAction(thought="open", tool=split.CHECK_TOOLS[step.check]))
             self._trace(case, "open_check", tool=step.check, result=result, refused=refused)
             return refused
         if step.next == "ask":
             if not step.ask:
                 return ["next is ask, but ask is empty."]
+            if len({ask.to for ask in step.ask}) < len(step.ask):
+                return ["One question per person: two asks must go to different people."]
             problems = []
             for ask in step.ask:
-                message = split.Message(
-                    role=CoordinationRole(ask.to), holder_step=ask.holder_step, kind=ask.kind, need=ask.why,
-                    points=tuple(split.Point(text=words[:160], purpose="cause") for words in ask.words))
-                problems += await self._deliver(case, tools, message, ask.why)
+                problems += await self._ask(case, tools, ask)
             return problems
         if step.next == "tell":
             if step.tell is None:
@@ -219,6 +360,14 @@ class OpenAgent(split.SplitAgent):
             await self._send_confirmations(case, tools)
             _, refused = await self._report(case, tools)
             return refused
+        if step.next == "handoff":
+            if step.handoff is None:
+                return ["next is handoff, but handoff is empty."]
+            self._trace(case, "open_handoff", issue=step.handoff.issue, next_owner=step.handoff.next_owner)
+            tools.store.flag_case(tools.merchant_id, tools.case.case_id,
+                                  reason=f"handoff: {step.handoff.issue}"[:300], at=tools.clock())
+            tools.finished = "flagged"
+            return []
         if step.next == "close":
             if step.closing is None:
                 return ["closing is required to close the case."]
@@ -230,11 +379,43 @@ class OpenAgent(split.SplitAgent):
         _, refused = await self._run(tools, AgentAction(thought="open", tool="wait", reason=(step.thinking or "wait")[:500]))
         return refused
 
+    async def _ask(self, case, tools, ask) -> list[str]:
+        """The question goes out as the decider wrote it. Code adds the order number and fixed parts; a translate call
+        gives the Arabic when the person's language is not known yet (owner, 2026-11-12)."""
+        role = CoordinationRole(ask.to)
+        contact = tools._contact(role, ask.holder_step)
+        if contact is None:
+            return [f"No contact for {ask.to}."]
+        thread = tools.store.find_thread(contact)
+        if thread is not None and tools._awaiting_reply(thread.thread_id):
+            return [f"The {ask.to} has not answered your last question yet: one open question per person."]
+        text = ask.question.strip()
+        fixed = thread is not None and self._unconfirmed(tools, thread)
+        known = role == CoordinationRole.MERCHANT or (thread is not None and tools._language_known(thread.thread_id))
+        arabic = None
+        if not known:
+            arabic = (await self._call(tools, "translate", {"text": text})).arabic_text
+        if fixed:
+            text, arabic = f"{text} {CONFIRM_AGAIN[0]}", arabic and f"{arabic} {CONFIRM_AGAIN[1]}"
+        try:
+            problems = await self._send(case, tools, role, ask.holder_step, split.Written(text=text, arabic_text=arabic),
+                                        ask.kind)
+        except (ToolRefused, MemoryConflict) as refusal:
+            return [str(refusal)]
+        if problems:
+            return problems
+        sent = tools.store.find_thread(contact)
+        count = len(self._events(tools, "open_asked"))
+        self._trace(case, "open_asked", id=f"Q{count + 1}", to=ask.to, thread_id=str(sent.thread_id), about=ask.about,
+                    question=ask.question, question_kind=ask.kind)
+        return []
+
     async def _report(self, case, tools):
-        """The report, with no checklist gate. The application still refuses it while someone owes a reply."""
+        """The report, covering each part. The application refuses it while someone owes a reply, unless their
+        silence deadline passed."""
         try:
             tools._require_replies_in()
-        except split.ToolRefused as refusal:
+        except ToolRefused as refusal:
             return None, [str(refusal)]
         report = await self._call(tools, "write_report", self._report_case(tools))
         tools.report, tools.state_bundle = report, {"open_questions": []}
@@ -242,13 +423,15 @@ class OpenAgent(split.SplitAgent):
         causes = tools._causes()
         _, refused = await self._run(tools, AgentAction(
             thought="open", tool="update_theory", cause_number=causes[0].number if causes else None,
-            cause_description=report.where_it_stands[:400], cause_state=CauseState.OPEN, evidence_refs=()))
+            cause_description=report.cause[:400], cause_state=CauseState.OPEN, evidence_refs=()))
         if refused:
             return None, refused
+        tools.__class__ = OpenTools  # the report layout with every covered part
+        unknowns = tuple(note["text"] for note in self._notes_view(tools) if note["kind"] == "unknown")
         return await self._run(tools, AgentAction(
-            thought="open", tool="propose_to_manager", what_happened=report.where_it_stands,
+            thought="open", tool="propose_to_manager", what_happened=f"{report.cause} {report.this_trip}"[:900],
             proposed_solution=report.suggestion, claim_numbers=tuple(range(1, len(tools._claims()) + 1)),
-            unknowns=(), established=(), cause_tests=(), does_not_fit=()))
+            unknowns=unknowns, established=(), cause_tests=(), does_not_fit=()))
 
 
 def open_coordinator(store, messaging, company, policy, clock, *, actor_reference, calls, limits, allowance,

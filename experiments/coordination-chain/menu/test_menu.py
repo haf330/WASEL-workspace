@@ -466,7 +466,8 @@ def test_without_that_word_the_way_forward_is_listed_after_the_required_items(tm
     assert models.m["pick"].seen[-1]["this_trip"] == {"state": "still open", "conditions": [
         {"id": "E4", "condition": "The parcel is with the driver", "now": "yes, as the record shows"},
         {"id": "F1", "condition": "The driver can still go there on this trip", "now": "not known yet"},
-        {"id": "F5", "condition": "The customer can receive it on this trip", "now": "not known yet"},
+        {"id": "F5", "condition": "The customer can receive it at a time the driver can come on this trip",
+         "now": "not known yet"},
         {"id": "F6", "condition": "What stopped the delivery is fixed or can be fixed now", "now": "not known yet"}]}
     models.queue("read_reply", read("I can still go there", points=[("Q3", True, "yes")]))
     models.queue("pick", pick("F5"))
@@ -489,7 +490,7 @@ def test_the_customers_words_passed_on_by_the_driver_settle_their_side(tmp_path,
     models.queue("pick", pick("R1"))
     asyncio.run(play.reply("holder", "I called, she said not today, maybe next week."))
     seen = models.m["pick"].seen[-1]
-    assert seen["this_trip"]["state"] == "ruled out: the customer can receive it on this trip is not so"
+    assert seen["this_trip"]["state"] == "ruled out: the customer can receive it at a time the driver can come on this trip is not so"
     models.queue("read_reply", read("She said: not today, I am not there", points=[("Q2", True)]))
     models.queue("pick", pick("REPORT"))
     models.queue("write_report", REPORT)
