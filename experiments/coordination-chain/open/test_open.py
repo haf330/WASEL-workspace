@@ -111,6 +111,21 @@ def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
     assert seen[-1]["questions_asked"][0] | {} == {**seen[-1]["questions_asked"][0], "replied": False}
 
 
+def test_a_long_question_is_refused_with_its_length(tmp_path, models):
+    bundle = ("What happened when you tried to deliver this order, including whether you went to the address or "
+              "called, what the customer said if you spoke, and whether you can reach the address on this trip?")
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", bundle)]),
+                   step("ask", ask=[ask("parcel_holder", "What happened when you tried to deliver this order?")]),
+                   step("wait"))
+    assert models.m["decide"].seen[1]["not_done"] == [
+        f"Ask one thing: your question to the parcel_holder is {len(bundle)} characters; at most 160."]
+    [holder] = sent_to(play, "Parcel holder")
+    assert "What happened when you tried to deliver this order?" in holder and "including" not in holder
+    prompt = open_design.PROMPT["decide"]
+    assert "Your first message to each person asks for their own account, in one open question." in prompt
+    assert "is for your report, not for one message" in prompt
+
+
 def test_one_open_question_per_person_and_the_other_may_still_be_asked(tmp_path, models):
     play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]),
                    step("ask", ask=[ask("parcel_holder", "Which number did you call?")]),
@@ -142,6 +157,24 @@ def test_notes_must_cite_real_messages_and_show_who_sent_them(tmp_path, models):
     assert seen["your_notes"][0]["refs"] == [{"message": number, "from": "parcel_holder"}]
     first = seen["questions_asked"][0]
     assert first["replied"] is True and first["known"] is True
+
+
+def test_ledger_entries_must_name_asked_questions_by_id(tmp_path, models):
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    reading = {"addressed": True, "known": True, "part_unknown": None, "refs": []}
+    models.queue("decide", step("wait", ledger=[{"question": "What happen", **reading}]),
+                 step("wait", ledger=[{"question": "Q1: What happened?", **reading}]))
+    asyncio.run(play.reply("holder", "I called twice, no answer."))
+    seen = models.m["decide"].seen[-1]
+    assert seen["not_done"] == [("ledger names What happen, which are not question ids. Use the `id` of a question "
+                                 "in `questions_asked`, such as Q1.")]
+    models.queue("decide", step("ask", ask=[ask("merchant", "What did the customer tell you about it?")]),
+                 step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    assert models.m["decide"].seen[-1]["questions_asked"][0]["known"] is True
+    assert open_design.question_id("Q12: Please tell") == "Q12" and open_design.question_id("Q3") == "Q3"
+    assert "naming it by its `id`" in open_design.PROMPT["decide"]
+    assert "any request WASEL itself made" in open_design.PROMPT["write_report"]
 
 
 def test_the_report_covers_each_part_and_unknowns_reach_the_manager(tmp_path, models):
@@ -188,7 +221,9 @@ def test_the_prompt_carries_the_owners_decisions():
                   "you may still ask the other", "passed on by the driver is enough",
                   "After one useful clarification", "name it in your report",
                   "Never ask them about our trips, routes or drivers", "Do not assume they called or visited",
-                  "Past against now", "Today against this trip", "Replied against known", "Who sent it against"):
+                  "Past against now", "Today against this trip", "Replied against known", "Who sent it against",
+                  "when either side has ruled it out, from anyone's account, it is ruled out",
+                  "unless the customer's side has already ruled out today"):
         assert words in prompt, words
     assert "Translate it exactly" in open_design.PROMPT["translate"]
     assert open_design.OpenStep.model_json_schema()["required"][:2] == ["notes", "thinking"]

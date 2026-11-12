@@ -1,0 +1,113 @@
+{
+ "id": "R120",
+ "probe": "play",
+ "label": "play-open-refused-really-postponed",
+ "status": "finished",
+ "started_at": "2026-11-12T18:54:02+00:00",
+ "change": "Replay after R119 (ab91ba8): pacing rule (one open question first, then one follow-up at a time; check notes and the rejection first) and a 160-character question limit.",
+ "explanation": "Stopped by the owner for a replay. The pacing rule worked: one open question to the driver, one short question to the merchant, no 'today' question to the merchant. But after the driver passed on the customer's 'not there to receive the order today, maybe next week', the decider asked the driver whether he can still reach the address on this trip. Two wakes failed with a provider error (owner: account credit ran out, since topped up); nothing was lost.",
+ "application": {
+  "commit": "47c47d7",
+  "changed_files": []
+ },
+ "workspace": {
+  "commit": "ab91ba8",
+  "changed_files": []
+ },
+ "versions": {
+  "prompt": {
+   "name": "prompt-v15",
+   "fingerprint": "60a170457761"
+  },
+  "settings": {
+   "name": "settings-v8",
+   "fingerprint": "7a950618662c"
+  },
+  "test-play": {
+   "name": "test-play-v68",
+   "fingerprint": "5b1dd8f87fbe"
+  }
+ },
+ "settings": {
+  "usage_ledger": "../data/coordination-usage.sqlite3",
+  "diagnostics_file": "../logs/coordination-diagnostics.jsonl",
+  "google_request_upper_usd": "0",
+  "provider_terms_checked": true,
+  "pricing_checked_at": "2026-10-29T00:00:00Z",
+  "dataset": "synthetic",
+  "candidates": [
+   {
+    "model": "openai/gpt-6-luna",
+    "provider": "azure",
+    "response_provider": "Azure",
+    "input_usd_per_million": "0.1",
+    "output_usd_per_million": "0.5",
+    "max_output_tokens": 16000,
+    "max_input_bytes": 150000,
+    "token_parameter": "max_completion_tokens",
+    "reasoning_effort": "medium"
+   }
+  ],
+  "limits": {
+   "total_seconds": 600,
+   "model_seconds": 120,
+   "model_attempts": 24,
+   "output_corrections": 2,
+   "model_retries": 2
+  }
+ },
+ "model": [
+  "openai/gpt-6-luna"
+ ],
+ "reasoning": [
+  "medium"
+ ],
+ "runs": 1,
+ "scenarios": [
+  "refused-really-postponed"
+ ],
+ "output": "scratch/coordination-play/20261112T205402-refused-really-postponed",
+ "transcript": [
+  {
+   "at": "2026-11-13T06:54:16.381724+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-dfcf1924843d4e9595c471ad60fee244-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 444555. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-dfcf1924843d4e9595c471ad60fee244-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 444555. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-dfcf1924843d4e9595c471ad60fee244-000001: Please describe what happened when you tried to deliver this order.\n\nيرجى وصف ما حدث عندما حاولت تسليم هذا الطلب."
+  },
+  {
+   "at": "2026-11-13T06:54:16.395243+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-dfcf1924843d4e9595c471ad60fee244-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 444555. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-dfcf1924843d4e9595c471ad60fee244-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 444555. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-dfcf1924843d4e9595c471ad60fee244-000001: What has the customer told you about what happened and any limit on when or how they can receive the order?"
+  },
+  {
+   "at": "2026-11-13T06:54:21.787876+00:00",
+   "who": "Merchant said",
+   "text": "order details are correct. the custpomer told me that he cannot take calls before 5pm, as he works till that hour."
+  },
+  {
+   "at": "2026-11-13T06:54:24.070428+00:00",
+   "who": "Parcel holder said",
+   "text": "order details are correct. i went to deliver the order, the customer said he is not there to receive the order today and mentioned maybe next week."
+  },
+  {
+   "at": "2026-11-13T06:54:44.805667+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-dfcf1924843d4e9595c471ad60fee244-000001: Can you still reach the address on this trip? If not, why not?"
+  }
+ ],
+ "finished_at": "2026-11-12T19:24:29+00:00",
+ "summary": {
+  "case_runs": 1,
+  "played_by": "owner",
+  "conclusion_kind": null,
+  "expected_conclusion": "best_explanation",
+  "conclusion_as_expected": 0,
+  "went_back": 0,
+  "agent_cost_usd": "0.004415095"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ]
+}

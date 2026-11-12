@@ -15,6 +15,7 @@ The split supplies confirmations, sending, reminders and everything after the re
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Literal
@@ -36,6 +37,8 @@ from wasel_core.memory.database import MemoryConflict
 PROMPT = {**{name: text for name, text in split.PROMPT.items() if name not in ("decide", "read_reply", "write_report")},
           **{path.stem: path.read_text(encoding="utf-8") for path in (HERE / "prompts").glob("*.md")}}
 MAX_REFUSED_IN_A_ROW = 3
+# Owner, 2026-11-12: a short question asks one thing. Bundles in R116, R117 and R119 ran to about 190 to 220 characters.
+MAX_QUESTION_CHARS = 160
 CONFIRM_AGAIN = ("Please also confirm the order details we sent you.",
                  "يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك.")
 
@@ -54,7 +57,7 @@ class Note(Record):
 class LedgerUpdate(Record):
     """The decider's reading of where one asked question stands. Whether a reply came is code's to say."""
 
-    question: str = Field(max_length=12)
+    question: str = Field(max_length=80)  # its id, read from the start (R122)
     addressed: bool
     known: bool
     part_unknown: str | None = Field(default=None, max_length=300)
@@ -147,6 +150,12 @@ class OpenCalls(split.Calls):
             trace("call", name=name, result=result.model_dump(mode="json"), model=cost)
             return result
         raise DependencyFailure("invalid_model_output")
+
+
+def question_id(raw: str) -> str:
+    """The leading question id, as in "Q1" or "Q1: Please…" (R122: the decider added the question's start)."""
+    found = re.match(r"\s*(Q\d+)\b", raw)
+    return found.group(1) if found else raw.strip()
 
 
 def playbook_for(reason: str | None) -> dict:
@@ -261,7 +270,7 @@ class OpenAgent(split.SplitAgent):
         readings = {}
         for event in self._events(tools, "open_step"):
             for entry in event.data["step"].get("ledger") or ():
-                readings[entry["question"]] = entry
+                readings[question_id(entry["question"])] = entry
         ledger = []
         for event in self._events(tools, "open_asked"):
             data = event.data
@@ -314,9 +323,15 @@ class OpenAgent(split.SplitAgent):
         for _ in range(split.MAX_STEPS_PER_WAKE):
             step = await self._call(tools, "decide", self._open_file(tools, stage, not_done))
             bad = self._bad_refs(tools, step)
+            asked = {event.data["id"] for event in self._events(tools, "open_asked")}
+            unknown = sorted({entry.question for entry in step.ledger if question_id(entry.question) not in asked})
             if bad:
                 not_done = [(f"Message numbers {', '.join(map(str, bad))} are not in this case. Cite only the "
                              "`number` of a message in `messages`.")]
+            elif unknown:
+                # R118: the decider named questions by their text, so its readings never matched (owner, 2026-11-12).
+                not_done = [(f"ledger names {', '.join(unknown)}, which are not question ids. Use the `id` of a "
+                             "question in `questions_asked`, such as Q1.")]
             else:
                 self._trace(case, "open_step", step=step.model_dump(mode="json"), stage=stage)
                 not_done = await self._act(case, tools, step, stage)
@@ -390,6 +405,9 @@ class OpenAgent(split.SplitAgent):
         if thread is not None and tools._awaiting_reply(thread.thread_id):
             return [f"The {ask.to} has not answered your last question yet: one open question per person."]
         text = ask.question.strip()
+        if len(text) > MAX_QUESTION_CHARS:
+            return [(f"Ask one thing: your question to the {ask.to} is {len(text)} characters; at most "
+                     f"{MAX_QUESTION_CHARS}.")]
         fixed = thread is not None and self._unconfirmed(tools, thread)
         known = role == CoordinationRole.MERCHANT or (thread is not None and tools._language_known(thread.thread_id))
         arabic = None

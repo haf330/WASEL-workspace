@@ -118,6 +118,25 @@ FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_fa
              "open": open_factory}
 
 
+def log_model_errors(folder: Path) -> None:
+    """Live plays only: write the error body the model service returns, if any, to the play's ignored scratch folder.
+    The application drops it (owner, 2026-11-12: R120 and R121 failed with no reason recorded). No keys or headers."""
+    from wasel_runtime.geography import openrouter
+
+    original = openrouter.OpenRouterModel._content
+    if getattr(original, "logs_errors", False):
+        return
+
+    def content(self, reply, context, elapsed):
+        if isinstance(reply, dict) and "error" in reply:
+            with (folder / "model_errors.log").open("a", encoding="utf-8") as log:
+                log.write(datetime.now().isoformat() + " " + json.dumps(reply["error"], ensure_ascii=False)[:4000] + "\n")
+        return original(self, reply, context, elapsed)
+
+    content.logs_errors = True
+    openrouter.OpenRouterModel._content = content
+
+
 def prepare_live() -> None:
     load_credentials_file(probe.APP / ".env")
     settings = load_geo_settings(AGENT_SETTINGS)
@@ -667,6 +686,7 @@ def main() -> None:
         play = Play.create(
             case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent, second=second
         )
+        log_model_errors(STATE / name)
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
         try:
@@ -693,6 +713,7 @@ def main() -> None:
             print(play.finish(args.result))
         else:
             prepare_live()
+            log_model_errors(folder)
             if args.command == "reply":
                 note = asyncio.run(play.reply(args.person, args.text))
             else:

@@ -12,6 +12,75 @@ implementation or report changes. Start workspace `c0f1dd3`, application main
 Preserve ownership, D1 unapproved, and both unrelated untracked files. Review exact
 diff/whitespace, refresh both origins, publish and verify refs/statuses.
 
+## Open design: read the leading id in ledger entries — intention, 2026-11-12
+
+Owner (haf330): "Yes, fix and retry". In R122 the decider wrote ledger ids as "Q1: Please…"; the id check accepted only a bare "Q1", refused three times, and the three-refusal stop handed the case to staff. Planned: read the leading question id (`Q` and digits) and accept it; refuse only when no asked id is found. Then retry R122. Checks: offline suite, Ruff. Base application `22e8229` on `stage4-agent-redesign`.
+
+### Progress — 2026-11-12
+
+Done: `question_id` reads the leading id; a ledger entry may now be up to 80 characters (it was 12, so a longer entry would also have failed the schema). The ledger check accepts "Q1: …". Checks pass, Ruff clean. Retry next.
+
+## Application: retry rate limits and fall back to Luna via OpenAI — intention, 2026-11-12
+
+Owner (haf330): "yes we should change it and we should have a fallback model"; asked which, chose "Luna via OpenAI". The play error log showed the failures in R120 to R122 were OpenRouter error bodies with code 429 `rate_limit_exceeded` ("temporarily rate-limited upstream. Please retry shortly"), which the application read as a final `model_refused_or_invalid_response`. Planned on application branch `stage4-agent-redesign` (base `47c47d7`): (1) `wasel_runtime/geography/openrouter.py` treats an error body with a temporary code (408, 429, 500, 502, 503, 504) as temporary, so the existing retries (2 s, 6 s) run; (2) `wasel_runtime/coordination_agent.LiveCoordinationModel` tries the next configured candidate when the first stays temporarily unavailable, and records the switch; (3) `examples/coordination-decision.toml` adds a second candidate: the same model `openai/gpt-6-luna` through provider `openai`, same prices and settings. Owner note: the OpenAI provider's data terms are not checked in our records (Azure's were); the settings' `provider_terms_checked` flag is shared. Tests in the application; application README if behaviour docs mention the provider. Then the open play R122 continues. Workspace after `7ae3f03`.
+
+### Progress — 2026-11-12
+
+Done on application branch `stage4-agent-redesign` at `22e8229` (pushed): error bodies with a temporary code are retried; `LiveCoordinationModel` falls back to the next candidate and records `model_fallback`; the settings add Luna through OpenAI; `docs/coordination.md` describes it. 8 new tests; the full application suite passes (1942), Ruff clean. Not checked live yet: the next play wake will show whether the fallback works on the real service.
+
+## Open design: parcel-never-with-driver — intention, 2026-11-12
+
+Owner (haf330): "new scenario". One live play of parcel-never-with-driver on the open design (`f350abe`), the owner playing the people: the cause sits with the driver (the parcel was never loaded; he did not call), unlike the two customer-side scenarios played today; both bench versions scored 0 of 6 on it. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
+## Open report: differences do not repeat record errors — intention, 2026-11-12
+
+Owner (haf330): "Yes, add it". In R121 "Where accounts differ" listed "Customer refused" against both accounts, which "Errors on the record" already said. Planned: in `open/prompts/write_report.md`, `differences` leaves out anything listed in `record_errors` (the rule the older report prompt had). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
+
+### Progress — 2026-11-12
+
+Done: the line added; checks pass. Not checked live.
+
+## Play tool: log the model service's error body — intention, 2026-11-12
+
+Owner (haf330) approved looking into the repeated `model_refused_or_invalid_response` failures in R120 and R121 ("Yes, retry", to retrying once and then looking into it). Three one-off diagnostic calls with the decider's prompt and schema all succeeded (no error to read). Planned: the play tool, for live plays only, records the error body the model service returns (no keys or headers) to `model_errors.log` in the play's ignored scratch folder, by wrapping the application client's reply check in the experiment code; the application is not changed. Checks: offline suite. Base application `47c47d7`.
+
+## Open design: replay of refused-really-postponed on the both-sides rule — intention, 2026-11-12
+
+Owner (haf330): "replay". One live replay of refused-really-postponed on `c4e3c51`, the owner playing the people. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
+## Open decider: either side ruling out today rules out this trip — intention, 2026-11-12
+
+Owner (haf330), during R120 ("do it"): the agent asked the driver whether he can still reach the address on this trip after the driver had passed on the customer's "not there to receive the order today". The prompt lists what a trip needs only in the playbook, and example 1 says the driver's ability "needs asking". Planned in `open/prompts/decide.md`: example 1 adds "unless the customer's side has already ruled out today"; the "Keep times apart" line adds that a delivery on this trip needs both sides, and when either side has ruled it out, from anyone's account, it is ruled out and the other side is not asked about it. R120 is in progress and its later wakes will use the new prompt. Checks: offline suite, Ruff. Base application `47c47d7`.
+
+## Open design: pacing rule and a short-question limit — intention, 2026-11-12
+
+Owner (haf330), stopping R119: bundling "is quite annoying", and asking whether the customer can receive it today after the merchant wrote "another day" comes from the same place, "the model seems eager to get all the info in 1 go"; "ok do these and replay now". Planned: (1) in `open/prompts/decide.md`, a pacing rule: find things over several short messages, most important first; the first message to each person asks for their own account in one open question; then one follow-up at a time; check the notes and the merchant's rejection before asking; the "Before you report" list is for the report, not one message; (2) in code, a question longer than 160 characters (order number not counted) is refused with the reason. Then one live replay of refused-really-postponed, as the owner asked. No bench. Base application `47c47d7`.
+
+### Progress — 2026-11-12
+
+Built: the pacing section in `open/prompts/decide.md` (and the 160-character note on `ask`); `MAX_QUESTION_CHARS = 160` in `open_design.py`, refused with the length. One new offline check; 140 pass, Ruff clean. Replay next.
+
+## Revised open design: a new scenario — intention, 2026-11-12
+
+Owner (haf330): "new scenario?". One live play of refused-really-postponed on the revised open design (`a82a244`), the owner playing the people: a different recorded reason (Customer refused), where the customer's date reached the report in none of R106 to R109. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
+
+## Shared closing prompts: a decision is not yet done — intention, 2026-11-12
+
+Owner (haf330): "Yes, apply both". In R118 the decision reader wrote the manager's approval as "Arrange a redelivery…", and the closing writer told the merchant "The manager has arranged a redelivery", which overstates an approval (the driver's closing said "will arrange"). Planned: one sentence in `split/prompts/read_decision.md` (`what_happens` says what will happen and who will do it; a decision is not yet done) and one in `split/prompts/write_message.md` (a closing says what was decided as something that will happen, and who will do it; never as done unless someone reported it). Both prompts are shared by the split, menu and open copies. Checks: offline suites, Ruff. No live play. Base application `47c47d7`.
+
+### Progress — 2026-11-12
+
+Done: both sentences added. 139 offline checks pass, Ruff clean. Not checked live: whether Luna now keeps the future tense is unknown until a play.
+
+## Open design: two fixes after R118 — intention, 2026-11-12
+
+Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call times not asked; the visit question asked again). Planned: (2) the report part "Requests made and their results" is described as WASEL's own requests to do something now, and "None" when there were none (the report listed the merchant's rejection there); (4) code refuses a step whose ledger names a question id that was not asked, with the reason, and the prompt says to use the `id` from `questions_asked` (the decider wrote question text instead of ids, so its readings were never matched). Checks: offline suite, Ruff. No live play. Base application `47c47d7`.
+
+
+### Progress — 2026-11-12
+
+Done: code refuses a ledger naming a question id that was not asked, with the reason; the prompt says to name questions by `id`; the report part for requests now means WASEL's own requests only. One new offline check. Correction: commit `9bf48c6` went out with that check failing (its script ran out of steps) and one lint finding; both fixed in the next commit, after which 139 checks pass and Ruff is clean. No live play.
+
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One
