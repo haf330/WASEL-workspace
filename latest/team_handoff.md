@@ -1,5 +1,34 @@
 # Team handoff
 
+## Sync and next-increment prompt — documentation complete, 2026-11-12
+
+Moustafa's session: safe fast-forward from `0ef2afd` to incoming `572dbdb`; intention
+`db82706` preceded substantive assessment. Both origins refreshed again, no additional
+incoming work. App main/origin `3660ed6a0224097705c3e80379610f975476b498`, redesign
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. See the
+[current assessment and ready-to-use prompt](coordination_next_increment_2026-11-12.md).
+
+The old E8 mechanism and reader harness have been replaced/removed. Their historical
+access failure is not a current implementation task. Current menu reads whole replies;
+open design reads them in its decider. Preserve haf330's first open play reservation
+below. Per the new workflow, only haf330's explicit approval for a menu change permits
+our sessions to edit that folder; our facts scope remains distinct.
+
+Recommended next increment, **proposal only**: a small documentation-only D3 contract
+for uncertain event/time overlap using existing A5. No reducer or fixture change, no
+new semantics approved, no D3 execution reservation, no D1 approval, no integration.
+D2, question selection/report precedence and T009/M64 remain outside it. No messages sent.
+
+Checks: unchanged facts 34/34 with lint/format; A5 projection inspected. Incoming
+open design's five scripted tests pass on exact archived redesign source/settings,
+isolated scratch data and external connections/DNS blocked (Windows loopback only).
+The full reported incoming 136-suite result was not rerun. No live play/provider call,
+key/configuration/ledger change or model-quality claim. Living docs/product README/
+dashboard reviewed; workspace context and facts README pointer updated. Application,
+owned experiment code/tests, saved plays, both dashboards/counts and the two unrelated
+untracked files are preserved. Exact staged review and publication follow; actual
+published checkpoint follows the enclosing commit. This closes only this docs task.
+
 ## Open design test copy — built, 2026-11-12
 
 haf330's session, owner's experiment: [`experiments/coordination-chain/open/`](../experiments/coordination-chain/open/README.md). A decider with its tools and the checklist as an optional tool, a message writer and a report writer; goals, limits and alternatives stated in the prompt; code keeps safety checks only. The decider reads replies itself and keeps a full case record. The menu and split copies are unchanged. 136 offline checks pass; not played live. Application unchanged at `47c47d7`.

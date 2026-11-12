@@ -4,18 +4,17 @@ This exercises the proposed history semantics in the
 [November 10 contract](../coordination-chain/fact_checklist_contract_2026-11-10.md),
 including its publication audit. The owner authorized this isolated experiment;
 these semantics are **not adopted application policy**. haf330 retains coordination
-ownership. The application, existing chain/split experiment and delay-trigger hold
-are unchanged.
+ownership. This prototype modifies neither the application nor existing chain/split
+implementation; the delay-trigger hold remains.
 
-November 11 sync: the owner has since built code-kept facts/checklists and a menu
-copy in the existing coordination experiment. This isolated prototype remains
-unchanged and D1-A/B/C remain unapproved. The
-[current contribution assessment](../../latest/coordination_sync_assessment_2026-11-11.md)
-records the now owner-authorized, bounded offline
-[E8 correction increment](../coordination-chain/menu/e8_correction_review_2026-11-11.md).
-The separate facts prototype and D1 remain unchanged; coordinate with haf330 before
-extending or integrating either design. The D1 next-step discussion below
-is conditional on choosing that isolated path.
+November 12 sync: haf330 has replaced the old E8 mechanism and removed its reader
+harness, simplified the menu reader, and built a separate open-design experiment
+whose first play is reserved in the handoff. The workflow explicitly reserves menu
+edits to haf330's sessions; this facts folder remains separately owned. See the
+[current assessment and next-increment prompt](../../latest/coordination_next_increment_2026-11-12.md).
+Recommended next work is a documentation-only D3 uncertain-overlap proposal using
+A5. This is a proposed task, not implementation authorization or accepted policy.
+D1-A/B/C remain unapproved; the D1 implementation path below remains conditional.
 
 From the workspace root, with Python 3.12+ (standard library only):
 

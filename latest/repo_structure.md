@@ -1,5 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Synced coordination artifacts — 2026-11-12
+
+`coordination-chain/open/` contains its decider, two prompts, five scripted checks
+and README; the play tool accepts `--agent open`. Menu's old E8 harness/cases/tests
+are removed, with superseded reviews retained. Their historical files are not
+restored. [Current assessment and reusable prompt](coordination_next_increment_2026-11-12.md)
+reserve no implementation; D3 documentation is proposed in the separately owned
+facts folder. Existing experiment/application code and dashboard files are untouched
+by this synchronization/documentation task.
+
 ## Menu copy files — 2026-11-11
 
 `experiments/coordination-chain/menu/` holds `menu.py`, `checklists.json`, `prompts/`

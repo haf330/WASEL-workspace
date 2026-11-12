@@ -1,5 +1,12 @@
 # Coordination sync and next contribution — 2026-11-11
 
+## Superseded next-step context — sync on 2026-11-12
+
+The E8 implementation and reader harness described below were subsequently replaced
+and removed by haf330. Do not restore them or treat provider recovery for that
+harness as the next task. See the [current ownership, assessment and prompt](coordination_next_increment_2026-11-12.md).
+The original dated observations below remain historical evidence.
+
 ## Follow-through — bounded offline increment, 2026-11-11
 
 The owner subsequently said “go ahead”; reservation `d5cab4a` was published before

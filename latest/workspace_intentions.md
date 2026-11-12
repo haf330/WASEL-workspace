@@ -1,6 +1,31 @@
 # Workspace intentions
 
-## Sync and next-increment prompt — intention, 2026-11-12
+## Sync and next-increment prompt — complete documentation, 2026-11-12
+
+Actual: committed intention `db82706` preceded assessment. Read incoming workflow,
+current menu/open implementation/tests, owner reservations, facts/D1/D3 reviews,
+contract/publication audit, living docs/product README/dashboard. Confirmed the old
+E8 mechanism/harness is superseded and removed; menu edits explicitly belong to
+haf330, who also owns the first open-design play. No owned code or saved play edited.
+Prepared [current assessment and reusable prompt](coordination_next_increment_2026-11-12.md)
+for a documentation-only D3 uncertain-overlap proposal using A5 in the owned facts
+scope. Recommendation only: no D3 execution reservation or semantic approval, no
+inferred D1 acceptance. Facts README/current-context records updated; historical
+assessment marked superseded for next-step purposes.
+
+Evidence: unchanged facts 34/34; standard lint/format pass; A5 has ten active
+assertions, nine views, one unresolved unknown-event pair and no missing-information
+entry. Incoming open design's five scripted tests pass using archived exact redesign
+source/settings `47c47d7`, isolated scratch data and blocked external connections/DNS
+with Windows loopback for asyncio. Incoming reported 136-suite result was not rerun
+in full. No live/provider call, key/ledger/setting change, model-quality claim,
+application edit, owned menu/open/split or prototype implementation/test change,
+message to others or dashboard/count change. Both unrelated files preserved.
+Both origins refreshed again; no newer incoming work: workspace origin `572dbdb`,
+app main `3660ed6`, redesign `47c47d7`. Exact staged review precedes publication;
+final enclosing commit and remote verification are reported after publication.
+
+Original pre-work intention follows:
 
 Owner requests sync and a prompt, not implementation or live calls. Inspected both
 statuses/remotes and fetched both origins. Workspace safely fast-forwarded from
