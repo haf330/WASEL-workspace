@@ -440,6 +440,46 @@ def plain(value):
     return value
 
 
+def scope_comparisons(state):
+    """Detached notices about literal scope gaps, in active combination order."""
+    superseded = superseded_ids(state)
+    active = [
+        x for x in state.inputs if type(x) is Assertion and x.id not in superseded
+    ]
+    notices = []
+    for left, right in combinations(active, 2):
+        a, b = left.fact, right.fact
+        if (
+            left.scope != right.scope
+            or a.predicate != b.predicate
+            or a.subject != b.subject
+            or a.holder_step != b.holder_step
+        ):
+            continue
+        reasons = []
+        for field in ("event", "time"):
+            if getattr(a, field) is None or getattr(b, field) is None:
+                reasons.append("missing_" + field)
+        for field in ("event", "time"):
+            av, bv = getattr(a, field), getattr(b, field)
+            if av is not None and bv is not None and av != bv:
+                reasons.append("different_" + field + "_labels")
+        if reasons:
+            notices.append(
+                {
+                    "scope": plain(left.scope),
+                    "predicate": a.predicate,
+                    "subject": a.subject,
+                    "holder_step": a.holder_step,
+                    "assertions": [left.id, right.id],
+                    "overlap": "undetermined",
+                    "reasons": reasons,
+                    "fact_keys_equal": a == b,
+                }
+            )
+    return notices
+
+
 def evidence(state):
     """Data-only evidence view; no cause, next action, readiness or delivery conclusion."""
     assertions = [x for x in state.inputs if type(x) is Assertion]
@@ -501,6 +541,7 @@ def evidence(state):
         "assertion_history": plain(tuple(assertions)),
         "sources": plain(tuple(x for x in state.inputs if type(x) is Source)),
         "facts": views,
+        "scope_comparisons": scope_comparisons(state),
         "unresolved_differences": [
             v for v in views if v["relationship"] in ("conflicting", "unresolved")
         ],
@@ -571,4 +612,9 @@ def report(state):
                 f"source={event['binding']['source']}; answers={event['answers']}; "
                 f"reason={event['reason']}; deadline={event['deadline_ref']}"
             )
+    if view["scope_comparisons"]:
+        lines.append("SCOPE COMPARISONS — OVERLAP UNDETERMINED")
+        for comparison in view["scope_comparisons"]:
+            lines.append(json.dumps(comparison, sort_keys=True))
+            lines.extend(assertion_line(history[id]) for id in comparison["assertions"])
     return "\n".join(lines)

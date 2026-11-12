@@ -1,22 +1,40 @@
 # Workspace intentions
 
-## D3 offline implementation — reservation, 2026-11-12
+## D3 offline implementation — verified; reservation closes on publication, 2026-11-12
 
-Moustafa's Codex session owns only `experiments/coordination-facts/` and affected
-workspace documentation/records on main. Owner authorizes approved D3-A/B/C
-(P1–P6): pure active-pair projection, appended evidence report section and separate
-offline tests using unchanged A5. Bases: workspace `37c9b2bc05e0ef19756581b7d8d8ec989f453309`,
-application main `3660ed6a0224097705c3e80379610f975476b498`, redesign
-`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Both remotes refreshed; no incoming
-changes or visible facts ownership collision. Publish this reservation before edits.
-Preserve reducers, inputs, corrections/replay, fixtures/existing tests and exact-key
-views. Verify all 45 A5 pairs, provenance, attribution, ordering, detachment,
-exclusions, replay/rejection and supersession; run requested unittest/Ruff checks.
-No menu/open/split/saved plays/application/dashboard edits, D1/D2, extraction,
-actions, runtime integration, E8 restoration, provider calls, credentials/ledgers
-or messages. haf330's ownership/reservations and unrelated untracked files remain.
-Review living documents/product README; update affected facts/latest records,
-refresh both remotes before publication, inspect staged diff and publish evidence.
+Moustafa's Codex session on workspace main. Published intention/reservation
+`1f4df92` preceded substantive edits; owner-approved D3-A/B/C from decision record
+`37c9b2b` is implemented only in `experiments/coordination-facts/`. Pure detached
+`scope_comparisons(state)` is exposed through evidence; report conditionally appends
+`SCOPE COMPARISONS — OVERLAP UNDETERMINED`, ordered pair metadata and both original
+assertion/source bindings. No new input or stored notice history. Exact predicate,
+subject and holder-step boundaries, separate speakers/relays and P1–P6 reasons/
+ordering are preserved. Active-only comparisons recompute after valid supersession.
+
+Checks: requested unittest discovery 43/43 (unchanged 34 plus nine focused D3 tests),
+Ruff check and format check (ten files) pass, with socket/DNS/connection guards in
+all new tests. Unchanged A5: ten active assertions, nine unchanged exact-key views
+(eight singletons and unresolved unknown-event pair), all five benchmark notices,
+45 total pairs = 25 opposite/20 equal values; literal `handover-K` preserved.
+Baseline audit against `37c9b2b`: all 226 W/A fixture prefixes preserve existing
+evidence fields and report sections; 193 no-pair reports are byte-identical.
+New tests also cover provenance, detached output, unknown value versus missing scope,
+boundaries, Unicode offsets/tool fields, attribution, replay/rejection and corrections.
+
+Both origins refreshed at start and again before publication; no incoming changes
+or visible ownership collision. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`, redesign origin remains
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Reviewed three living documents and
+product README; updated facts documentation and living status/evidence only.
+Reducer/input/correction/replay rules, fixtures/existing tests, menu/open/split,
+saved plays, application and dashboard files/counts unchanged. haf330's ownership
+and first open play reservation remain. D1 remains unapproved; D2, extraction,
+question selection, timers, precedence, runtime integration, M64/T009 stay separate.
+No E8 restoration, live/provider calls, credentials/ledger changes or messages.
+No model-quality improvement, company-policy adoption or runtime readiness claimed.
+Unrelated untracked playground uv.lock and stage4_agentic_enhancements.md preserved.
+Complete staged diff/whitespace review precedes commit/push; published refs and both
+working-tree statuses are checked afterward. This closes only the D3 reservation.
 
 ## D3 owner approvals — recorded, 2026-11-12
 

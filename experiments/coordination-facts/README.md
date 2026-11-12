@@ -15,7 +15,7 @@ edits to haf330's sessions; this facts folder remains separately owned. See the
 The [D3 uncertain-overlap proposal](d3_uncertain_overlap_contract_proposal_2026-11-12.md)
 now compares derived notices with explicit relationships and traces unchanged A5.
 D3-A/B/C were approved by the owner on November 12 for this isolated experiment;
-the separate derived view remains unimplemented.
+the separate derived view is implemented and verified offline (43 tests).
 D1-A/B/C remain unapproved; the D1 implementation path below remains conditional.
 
 From the workspace root, with Python 3.12+ (standard library only):
@@ -44,7 +44,8 @@ The command examples print accepted evidence only; they do not apply those attac
 ## Input/output contract
 
 `facts.py` defines frozen input records, `State(scope)`, `reduce(state, input)`,
-`apply(state, inputs)`, `replay(scope, inputs)`, `evidence(state)` and `report(state)`.
+`apply(state, inputs)`, `replay(scope, inputs)`, `scope_comparisons(state)`,
+`evidence(state)` and `report(state)`.
 `fixtures.py` supplies literal, fixed invented inputs; its helper does no extraction
 or question selection. IDs are caller supplied and stable within a case. All source,
 assertion and question-event IDs share one namespace. Input order is authoritative;
@@ -88,11 +89,28 @@ timezone-aware metadata, not a sorting or scheduling instruction.
   prior state; an invalid batch returns no replacement state. Raw evidence already
   accepted remains; callers can append a source separately before trying an assertion.
   No failure is turned into a negative fact or an automatic outbound action.
+- `scope_comparisons(state)` returns detached notices for unordered distinct active
+  assertion pairs sharing exact merchant/order/case, predicate, subject and holder
+  step (`None` equals only `None`). A pair qualifies when either event/time label
+  is missing or the present labels differ, regardless of values or speakers/relays.
+  Original assertion order determines pair and combination order; receipt metadata
+  never sorts them. Each notice contains shared `scope`, `predicate`, `subject`,
+  `holder_step`, ordered `assertions` IDs, `overlap="undetermined"`, `fact_keys_equal`
+  and ordered `reasons`: `missing_event`, `missing_time`, `different_event_labels`,
+  `different_time_labels`. Difference flags require both labels present and unequal.
+  IDs resolve to original assertions/bindings and sources in the same evidence view.
+  Fully identified identical keys produce no notice. Missing scope differs from an
+  unknown value; neither changes exact-key grouping, coverage or relationships.
 - `evidence` returns detached plain data: active assertions, correction/history
   references, sources, scoped coverage/relations, unresolved differences, missing
-  supplied fact/question slots and full question history. `report` renders those
-  references as text. It emits no inferred cause, delivery outcome, managerial
-  decision, suggestion, report-ready flag or send operation.
+  supplied fact/question slots, full question history and `scope_comparisons`.
+  `report` renders those references as text. It emits no inferred cause, delivery outcome, managerial
+  decision, suggestion, report-ready flag or send operation. When notices exist it
+  appends `SCOPE COMPARISONS — OVERLAP UNDETERMINED`, with each pair's literal
+  scopes/values, separate speaker/relay identities, original bindings and reasons.
+  Existing sections stay intact; logs without eligible pairs retain their text.
+  Comparisons are recomputed from active assertions after valid supersession;
+  former notices are reproducible by prefix replay, with no stored notice history.
 
 ## Reuse and fixture interpretation
 
@@ -142,8 +160,8 @@ the projection only; any already sent report would remain an external historical
 The adversarial review found no clear documented-contract defect; the reducer is
 unchanged. A later explicit clarification can supersede one candidate but cannot
 separately resolve an earlier ambiguity relationship. Compatible paraphrases stay
-unresolved; separate time/event keys expose no potential-overlap relationship.
-Tests preserve these limitations rather than introducing semantic policy.
+unresolved. D3 now exposes literal scope gaps as undetermined comparisons, without
+establishing overlap, event identity, interval meaning, compatibility or conflict.
 
 The [D1 contract proposal](d1_clarification_contract_proposal_2026-11-10.md) now
 recommends a separate clarification record, historical-reference guards and explicit
@@ -154,10 +172,15 @@ approval. No proposed rule has been adopted.
 The [D3 proposal](d3_uncertain_overlap_contract_proposal_2026-11-12.md) recommends
 derived scope-comparison notices, separately from exact-key value coverage/relations.
 It documents ten A5 assertions, nine unchanged views, all five benchmark pairs and
-the broad rule's 45 paper notices. No new input or semantic overlap verdict.
+the broad rule's 45 notices, now verified by `test_scope_comparisons.py`. The nine
+new offline checks cover all five benchmark pairs, 25 opposite/20 equal-value pairs,
+ordering, source references, detached output, missing scope versus unknown values,
+excluded boundaries, separate speaker/relay attribution, tool fields, prefix replay,
+rejection preservation and recomputation after valid supersession. A5 retains ten
+active assertions, nine exact-key views and literal `handover-K`. No new input or
+semantic overlap verdict.
 
-Smallest next implementation, once requested: the approved D3 isolated offline
-projection and tests; D1-A/B/C remain a separate unapproved choice. Runtime adoption,
-company contracts/T009, checklist research and the late-report race remain separate decisions.
+D3 isolated offline implementation is complete; D1-A/B/C remain a separate
+unapproved choice. Runtime adoption, company contracts/T009, checklist research and the late-report race remain separate decisions.
 These offline checks establish mechanics only; they show no improvement in model reasoning or readiness
 for runtime integration.
