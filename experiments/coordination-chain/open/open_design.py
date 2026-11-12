@@ -36,6 +36,8 @@ from wasel_core.memory.database import MemoryConflict
 PROMPT = {**{name: text for name, text in split.PROMPT.items() if name not in ("decide", "read_reply", "write_report")},
           **{path.stem: path.read_text(encoding="utf-8") for path in (HERE / "prompts").glob("*.md")}}
 MAX_REFUSED_IN_A_ROW = 3
+# Owner, 2026-11-12: a short question asks one thing. Bundles in R116, R117 and R119 ran to about 190 to 220 characters.
+MAX_QUESTION_CHARS = 160
 CONFIRM_AGAIN = ("Please also confirm the order details we sent you.",
                  "يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك.")
 
@@ -396,6 +398,9 @@ class OpenAgent(split.SplitAgent):
         if thread is not None and tools._awaiting_reply(thread.thread_id):
             return [f"The {ask.to} has not answered your last question yet: one open question per person."]
         text = ask.question.strip()
+        if len(text) > MAX_QUESTION_CHARS:
+            return [(f"Ask one thing: your question to the {ask.to} is {len(text)} characters; at most "
+                     f"{MAX_QUESTION_CHARS}.")]
         fixed = thread is not None and self._unconfirmed(tools, thread)
         known = role == CoordinationRole.MERCHANT or (thread is not None and tools._language_known(thread.thread_id))
         arabic = None

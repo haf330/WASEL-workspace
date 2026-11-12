@@ -111,6 +111,21 @@ def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
     assert seen[-1]["questions_asked"][0] | {} == {**seen[-1]["questions_asked"][0], "replied": False}
 
 
+def test_a_long_question_is_refused_with_its_length(tmp_path, models):
+    bundle = ("What happened when you tried to deliver this order, including whether you went to the address or "
+              "called, what the customer said if you spoke, and whether you can reach the address on this trip?")
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", bundle)]),
+                   step("ask", ask=[ask("parcel_holder", "What happened when you tried to deliver this order?")]),
+                   step("wait"))
+    assert models.m["decide"].seen[1]["not_done"] == [
+        f"Ask one thing: your question to the parcel_holder is {len(bundle)} characters; at most 160."]
+    [holder] = sent_to(play, "Parcel holder")
+    assert "What happened when you tried to deliver this order?" in holder and "including" not in holder
+    prompt = open_design.PROMPT["decide"]
+    assert "Your first message to each person asks for their own account, in one open question." in prompt
+    assert "is for your report, not for one message" in prompt
+
+
 def test_one_open_question_per_person_and_the_other_may_still_be_asked(tmp_path, models):
     play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]),
                    step("ask", ask=[ask("parcel_holder", "Which number did you call?")]),

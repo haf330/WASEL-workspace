@@ -4,6 +4,10 @@
 
 Owner (haf330), stopping R119: bundling "is quite annoying", and asking whether the customer can receive it today after the merchant wrote "another day" comes from the same place, "the model seems eager to get all the info in 1 go"; "ok do these and replay now". Planned: (1) in `open/prompts/decide.md`, a pacing rule: find things over several short messages, most important first; the first message to each person asks for their own account in one open question; then one follow-up at a time; check the notes and the merchant's rejection before asking; the "Before you report" list is for the report, not one message; (2) in code, a question longer than 160 characters (order number not counted) is refused with the reason. Then one live replay of refused-really-postponed, as the owner asked. No bench. Base application `47c47d7`.
 
+### Progress — 2026-11-12
+
+Built: the pacing section in `open/prompts/decide.md` (and the 160-character note on `ask`); `MAX_QUESTION_CHARS = 160` in `open_design.py`, refused with the length. One new offline check; 140 pass, Ruff clean. Replay next.
+
 ## Revised open design: a new scenario — intention, 2026-11-12
 
 Owner (haf330): "new scenario?". One live play of refused-really-postponed on the revised open design (`a82a244`), the owner playing the people: a different recorded reason (Customer refused), where the customer's date reached the report in none of R106 to R109. Quote every agent message, notes and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.
