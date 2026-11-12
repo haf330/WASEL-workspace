@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Checklist: the customer's side in the merchant's terms; research on pacing questions — intention, 2026-11-12
+
+Owner (haf330), during the open replay: "ok we fix the checklist" (F5 told the agent to ask the merchant whether the customer can receive it "on this trip", against the roles prompt); and "can you check online how do people handle the balance for the agent in similar applications ... we need outside assistance" (the agent tries to learn everything in one turn). Planned: F5 reworded to what the merchant knows (whether the customer can receive it today, as the customer told them); the trip condition label stays the company's view. Then a web search on how support and task-oriented agents pace their questions; findings reported in chat, sources listed. No private data in queries. The open play in progress already read the old checklist. Base application `47c47d7`.
+
 ## Open design: replay with the roles prompt — intention, 2026-11-12
 
 Owner (haf330): "Yes, replay". One live replay of no-answer-bad-hour on the open design with the roles prompt (`4d07e19`), the owner playing the people. Quote every agent message, record and thinking; no fix without the owner's yes. No bench. Base application `47c47d7`.

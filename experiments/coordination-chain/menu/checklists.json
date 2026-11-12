@@ -202,8 +202,8 @@
   },
   {
    "id": "F5",
-   "fact": "Whether the customer can receive it on this trip",
-   "ask": "whether the customer can receive it today",
+   "fact": "Whether the customer can receive it today, as the customer told the merchant",
+   "ask": "whether the customer said they can receive it today",
    "who": "merchant",
    "also_from": [
     "parcel_holder"

@@ -472,7 +472,7 @@ def test_without_that_word_the_way_forward_is_listed_after_the_required_items(tm
     models.queue("pick", pick("F5"))
     asyncio.run(play.reply("holder", "Yes I can."))
     assert {"F5", "F6"} <= set(models.menus()[-1]) and not {"F3", "F4"} & set(models.menus()[-1])
-    assert models.m["write_message"].seen[-1]["points"] == ["whether the customer can receive it today"]
+    assert models.m["write_message"].seen[-1]["points"] == ["whether the customer said they can receive it today"]
     # The customer can receive it: one try now becomes possible.
     models.queue("read_reply", read("The customer is home now", points=[("Q4", True, "yes")]))
     models.queue("pick", pick("F4"))
