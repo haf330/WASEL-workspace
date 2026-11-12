@@ -1,5 +1,9 @@
 # Team handoff
 
+## Where the coordination agent stands — 2026-11-12, for the next session
+
+haf330's session. The current design is the open design in [`experiments/coordination-chain/open/`](../experiments/coordination-chain/open/README.md) (workspace `6b3362e`), built from the joint plan in [`research_playbook_limits_2026-11-12.md`](../experiments/coordination-chain/research_playbook_limits_2026-11-12.md), and revised after each owner play: questions sent as written; one open question per person; a pacing rule and a 160-character limit; notes citing message numbers; a question ledger (ids read from the start of the entry); report parts with "Unknown" allowed; either side ruling out today rules out the trip; a person's correction is their account; replies shown with their questions. Application `stage4-agent-redesign` at `22e8229`: temporary OpenRouter error bodies (429) are retried, with a fallback to Luna through OpenAI. Plays today: R118 (no-answer-bad-hour, complete), R121 (refused-really-postponed, complete, date reached the report), R122 (parcel-never-with-driver, true cause reported, but only because the owner's driver volunteered it; the agent never asked whether he had the parcel). Left open on purpose: the parcel question (owner: no prompt fix yet; watch whether it repeats); the visit question asked when it changes nothing; the call times not asked. Owner rules: one live play per scenario, no bench unless asked, no live tests on the agent's own initiative, explain fixes and wait for a yes, fixes general and in simple words.
+
 ## Internal coordination evidence need — complete; reservation closes on publication, 2026-11-12
 
 Published intention `6046f3d` was included in published main `d7e73db` before
