@@ -1,9 +1,16 @@
 # D3: expose undetermined event/time overlap — proposal
 
-Status: **P, awaiting owner approval; documentation only, unimplemented and not
-adopted policy.** Every P1–P6 rule below is proposed. D1-A/B/C remain unapproved.
-Scope: the isolated facts experiment; no code, fixtures, tests, runtime integration,
-menu/open/split, saved plays or dashboard changes. No live/provider calls or messages.
+Status: **D3-A/B/C approved by the owner on 2026-11-12; implemented offline.**
+Source: this chat, “D3-A -> Approve”, “D3-B -> Approve”, “D3-C -> Approve”.
+This supersedes the pending status in the original proposal published at `96b4b75`.
+P1–P6 retain their original proposal labels; their recommended contract is now
+accepted for this isolated experiment, not application/company policy.
+D1-A/B/C remain unapproved. Original proposal/paper traces below retain their labels.
+Implementation follow-up: published reservation `1f4df92` preceded `facts.py` projection/
+report edits and separate `test_scope_comparisons.py`; 43 tests and Ruff checks pass.
+A5's 45 notices now match the paper expectations; its fixtures/views remain unchanged.
+Scope: isolated offline facts only; no runtime integration, menu/open/split, saved
+plays or dashboard changes. No live/provider calls or messages.
 
 Bases refreshed November 12: workspace `09c585b`, application main `3660ed6`,
 redesign `47c47d7`; no incoming commits against those checkpoints. Published
@@ -186,20 +193,20 @@ question selection, timer, report readiness or runtime behavior follows a notice
 
 ## Smallest owner decision set and implementation after approval
 
-| Decision for owner | Recommended choice and consequence |
-|---|---|
-| **D3-A** — mechanism and breadth (P1–P3)? | Approve derived notices for all eligible active pairs, including missing-label exact-key pairs and distinct explicit event IDs. Accept A5's 45 notices; defer explicit relationship inputs and relevance filtering. |
-| **D3-B** — attribution and lifecycle guards (P2/P4)? | Approve exact case/predicate/subject/step guards, preserved separate speakers/relays/sources, unchanged reducer rejection/replay/correction rules, and active-only pairs with historical reproducibility. |
-| **D3-C** — independent views and invariant boundary (P3/P5/P6)? | Approve the notice fields/reasons and appended evidence section while preserving all exact-key coverage, relations, differences and raw history. No semantic overlap verdict or automatic action. |
+| Decision | Approved choice and consequence | Owner decision, 2026-11-12 |
+|---|---|---|
+| **D3-A** — mechanism and breadth (P1–P3)? | Approve derived notices for all eligible active pairs, including missing-label exact-key pairs and distinct explicit event IDs. Accept A5's 45 notices; defer explicit relationship inputs and relevance filtering. | Approved in this chat. |
+| **D3-B** — attribution and lifecycle guards (P2/P4)? | Approve exact case/predicate/subject/step guards, preserved separate speakers/relays/sources, unchanged reducer rejection/replay/correction rules, and active-only pairs with historical reproducibility. | Approved in this chat. |
+| **D3-C** — independent views and invariant boundary (P3/P5/P6)? | Approve the notice fields/reasons and appended evidence section while preserving all exact-key coverage, relations, differences and raw history. No semantic overlap verdict or automatic action. | Approved in this chat. |
 
-This remains a proposal, not policy or implementation approval; D3-A/B/C are unanswered
-and D1 remains unapproved. D2 paraphrases, extraction, question selection, report
-precedence, runtime integration, company contracts/T009 and M64 remain out of scope.
-After explicit approval, the smallest offline implementation is one pure pair
+D3-A/B/C accept the experimental contract above, now implemented offline;
+application/company policy is unchanged. D1 remains unapproved. D2 paraphrases,
+extraction, question selection, report precedence, runtime integration, company contracts/T009 and M64 remain out of scope.
+The implemented offline increment is one pure pair
 projection used by `evidence`, one appended `report` section and a separate focused
 test module using unchanged A5 plus local constructed guard/correction inputs.
 Keep the reducer/input types and fixtures intact; verify nine unchanged A5 views,
 45 notices, exact bindings, same-key missing scopes, equal values, cross-account
 attribution, ineligible boundaries, rejection preservation, replay and supersession.
-Existing 34 tests and standard Ruff checks establish today's mechanics only; paper
-notices establish no model-quality gain or runtime readiness.
+All 34 existing tests plus nine new D3 checks pass, with Ruff lint/format.
+These establish mechanics only, with no model-quality gain or runtime readiness.

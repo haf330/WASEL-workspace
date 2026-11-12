@@ -53,8 +53,11 @@ a wildcard or infer that “morning” overlaps “before lunch”.
 The [D3 contract proposal](d3_uncertain_overlap_contract_proposal_2026-11-12.md)
 compares derived notices with explicit source-bound relationships, records all ten
 A5 assertions/nine exact-key views and proposes independent undetermined-overlap
-notices with precise guards. P1–P6 and D3-A/B/C remain unapproved; current A5
-behavior above is unchanged. The literal last event is `handover-K`.
+notices with precise guards. The owner approved D3-A/B/C on November 12 in this
+chat, accepting the P1–P6 experimental contract. The November 12 offline
+implementation adds 45 undetermined comparisons beside the unchanged nine A5
+exact-key views. See `test_scope_comparisons.py`; the table above records the
+pre-D3 observation, not the current comparison output. The literal last event is `handover-K`.
 
 ## Verification and next increment
 
@@ -79,7 +82,19 @@ Subsequent documentation-only follow-up:
 precise proposed guards, normal/adversarial paper traces and owner choices D1-A/B/C.
 It preserves the observed behavior above; approval and implementation remain pending.
 
-Subsequent November 12 documentation-only follow-up: D3 is now prepared for owner
-review independently of D1. Its broad candidate rule yields 45 paper notices,
-including the five highlighted pairs; no notice projection has been implemented.
+Subsequent November 12 documentation-only follow-up: D3 was prepared independently
+of D1 and then approved by the owner (D3-A/B/C) in this chat. Its broad candidate
+rule yielded 45 paper notices, including the five highlighted pairs; no projection
+existed at that documentation checkpoint. See the implementation follow-up below.
 D2, extraction, question selection, report precedence and runtime adoption stay separate.
+
+## November 12 D3 implementation follow-up
+
+Reservation `1f4df92` preceded the approved pure comparison projection and appended
+report section. Nine focused new offline checks plus the original 34 pass; Ruff
+lint/format passes. A5 retains ten assertions/nine views and yields all 45 pairs
+(25 opposite/20 equal values), including all five documented benchmarks. An audit
+against `37c9b2b` over 226 W/A fixture prefixes preserves every pre-existing evidence
+field and report section; all 193 no-pair reports are byte-identical. Fixtures,
+existing tests and reducer/input/correction/replay code are unchanged. D1 remains
+unapproved; D2, runtime integration, policy adoption and model quality remain open.

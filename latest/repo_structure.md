@@ -1,10 +1,14 @@
 # WASEL — Scalable Repository Structure
 
-## D3 documentation artifact — 2026-11-12
+## D3 offline projection and test artifact — 2026-11-12
 
 `experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md`
-adds a mechanism comparison, literal A5 ledger, paper notices and D3-A/B/C choices.
-README/semantic-review pointers updated; no Python, fixture or test file added/edited.
+adds a mechanism comparison, literal A5 ledger, paper notices and D3-A/B/C choices,
+approved by the owner on November 12. `facts.py` now adds the pure
+`scope_comparisons` projection through evidence and an appended report section;
+`test_scope_comparisons.py` adds nine focused offline checks (43 total pass), using
+unchanged A5 and locally constructed inputs. README/semantic review updated; reducer,
+input types, fixtures and existing tests stay intact. No application/dashboard edit.
 
 ## Synced coordination artifacts — 2026-11-12
 

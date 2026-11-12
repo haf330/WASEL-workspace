@@ -1,10 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
-## D3 overlap contract prepared — 2026-11-12
+## D3 overlap projection implemented offline — 2026-11-12
 
 The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
 recommends derived scope notices beside unchanged exact-key facts. P1–P6 and
-D3-A/B/C await review; no implementation, D1 approval, runtime or dashboard change.
+D3-A/B/C were approved by the owner on November 12 for this isolated experiment;
+`scope_comparisons` now derives every eligible active pair beside unchanged
+exact-key views, with original assertion/source bindings and ordered reason flags.
+The report appends undetermined comparisons only when present. No reducer/input,
+correction/replay or fixture changes. All 43 offline tests and Ruff checks pass.
+No D1 approval, runtime or dashboard change; no semantic overlap or model-quality claim.
 
 ## Coordination context after sync — 2026-11-12
 

@@ -1,11 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## D3 proposal ready for review — 2026-11-12
+## D3 experimental increment verified offline — 2026-11-12
 
 The [D3 proposal](../experiments/coordination-facts/d3_uncertain_overlap_contract_proposal_2026-11-12.md)
-is documentation only. Next: owner decisions D3-A/B/C before a pure offline
-comparison projection; D1 remains unapproved. D2, runtime integration, M64/T009 and
-dashboard scope/status/counts remain unchanged. No model-quality result claimed.
+records owner approval of D3-A/B/C on November 12. The experimental contract
+is implemented as a pure active-pair projection and appended report evidence.
+43 offline tests and Ruff lint/format pass: unchanged A5 has ten active assertions,
+nine views and 45 undetermined comparisons (25 opposite/20 equal values), including
+all five benchmark notices and literal `handover-K`. Baseline audit: 226 fixture
+prefixes preserve prior evidence/report sections; 193 no-pair reports byte-identical.
+D1 remains unapproved. D2, runtime integration, M64/T009 and dashboard scope/status/
+counts remain unchanged. Product README reviewed; its supported scope is unchanged.
+No model-quality result or company-policy adoption claimed.
 
 ## Next contribution after current coordination sync — 2026-11-12
 

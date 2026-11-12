@@ -1,5 +1,62 @@
 # Workspace intentions
 
+## D3 offline implementation — verified; reservation closes on publication, 2026-11-12
+
+Moustafa's Codex session on workspace main. Published intention/reservation
+`1f4df92` preceded substantive edits; owner-approved D3-A/B/C from decision record
+`37c9b2b` is implemented only in `experiments/coordination-facts/`. Pure detached
+`scope_comparisons(state)` is exposed through evidence; report conditionally appends
+`SCOPE COMPARISONS — OVERLAP UNDETERMINED`, ordered pair metadata and both original
+assertion/source bindings. No new input or stored notice history. Exact predicate,
+subject and holder-step boundaries, separate speakers/relays and P1–P6 reasons/
+ordering are preserved. Active-only comparisons recompute after valid supersession.
+
+Checks: requested unittest discovery 43/43 (unchanged 34 plus nine focused D3 tests),
+Ruff check and format check (ten files) pass, with socket/DNS/connection guards in
+all new tests. Unchanged A5: ten active assertions, nine unchanged exact-key views
+(eight singletons and unresolved unknown-event pair), all five benchmark notices,
+45 total pairs = 25 opposite/20 equal values; literal `handover-K` preserved.
+Baseline audit against `37c9b2b`: all 226 W/A fixture prefixes preserve existing
+evidence fields and report sections; 193 no-pair reports are byte-identical.
+New tests also cover provenance, detached output, unknown value versus missing scope,
+boundaries, Unicode offsets/tool fields, attribution, replay/rejection and corrections.
+
+Both origins refreshed at start and again before publication; no incoming changes
+or visible ownership collision. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`, redesign origin remains
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Reviewed three living documents and
+product README; updated facts documentation and living status/evidence only.
+Reducer/input/correction/replay rules, fixtures/existing tests, menu/open/split,
+saved plays, application and dashboard files/counts unchanged. haf330's ownership
+and first open play reservation remain. D1 remains unapproved; D2, extraction,
+question selection, timers, precedence, runtime integration, M64/T009 stay separate.
+No E8 restoration, live/provider calls, credentials/ledger changes or messages.
+No model-quality improvement, company-policy adoption or runtime readiness claimed.
+Unrelated untracked playground uv.lock and stage4_agentic_enhancements.md preserved.
+Complete staged diff/whitespace review precedes commit/push; published refs and both
+working-tree statuses are checked afterward. This closes only the D3 reservation.
+
+## D3 owner approvals — recorded, 2026-11-12
+
+Result: intention `571a8e7` preceded decision edits. D3 status and decision table now
+cite the owner's three explicit approvals in this chat, dated November 12, and
+supersede pending status at `96b4b75`. Updated facts and living-document pointers;
+accepted experimental contract remains unimplemented. D1 remains unapproved.
+Reviewed staged text/whitespace, preserved incoming ownership/research and both
+unrelated untracked files. No code, fixtures/tests, product README, dashboard/count,
+provider/live action or message. Existing offline test results are not newly rerun.
+Original intention follows:
+
+Owner explicitly approves D3-A, D3-B and D3-C in this chat. Record these as accepted
+experimental contract choices, with source/date and implementation still pending.
+Documentation only: update D3 status/decision table and current pointers/records;
+D1 remains unapproved and all prior code/live/ownership exclusions remain.
+Starting workspace `96b4b75`; fetched and fast-forwarded incoming `438fcb6` after
+checking paths/ownership. Incoming work concerns haf330's menu/open/plays/research;
+no facts changes or competing D3 reservation. Application main/origin `3660ed6`,
+redesign `47c47d7`. Preserve incoming research/replay intentions and unrelated files.
+Commit this checkpoint before decision edits; check exact staged text and publish.
+
 ## Research: playbooks, code limits and explicit limitations for the coordination agent — intention, 2026-11-12
 
 Owner (haf330): "continue research to figure out how we should use the playbook, what it should tell, what code should enforce, how do we identify the weak parts of the agent that cannot be actually solved and need to be explicit limitations of the system and all else that matters". Revised by the owner before it started: "talk to codex cli, use gpt 6 astra on high effort to do a thorough and deep research with all the context needed, and derive together the plan, ask me any questions that would clarify possible assumptions or ambiguities (tell that to astra too)". Planned: Codex CLI (`gpt-6-astra`, high reasoning effort, read-only sandbox, web search) reads the workspace context and primary sources and returns findings, a proposed plan and questions for the owner; Claude reviews it with Astra, then writes the agreed findings to `experiments/coordination-chain/research_playbook_limits_2026-11-12.md` with sources and brings the plan and questions to the owner.
