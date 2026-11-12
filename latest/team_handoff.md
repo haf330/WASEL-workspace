@@ -1,5 +1,67 @@
 # Team handoff
 
+## Internal coordination evidence need — complete; reservation closes on publication, 2026-11-12
+
+Published intention `6046f3d` was included in published main `d7e73db` before
+substantive assessment. The [concise note](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
+traces one consumer: open's decider must use the holder-relayed customer time limit
+before asking about this trip. R120's unnecessary question had the attributed source
+available; current both-sides prompt rule and saved R121 already address that example.
+Facts adds bindings/correction histories/undetermined scope notices, but does not
+interpret time or choose questions. No demonstrated unmet representation need:
+retain freeze; no further work. One saved replay is not general reliability evidence.
+
+Owner's R058 exercise deferral is recorded in its note, facts README and living
+documents: no reviewer answers or human evaluation result, neither pass nor fail.
+Operational readability is not a requirement for this internal evidence artifact.
+Earlier pending-human gates are superseded, not treated as completed evaluation.
+D1 remains unapproved. No implementation/integration, semantics, mappings,
+fixtures/tests, report output, D3 breadth/order, saved-play, menu/open/split,
+application or dashboard/count changes. No model/provider calls or messages to others;
+no accuracy, model-quality, company-policy adoption or runtime-readiness claim.
+
+Both origins refreshed initially and before publication. Workspace was divergent:
+local deferral intention `e7730c3` preserved with incoming through `2ecc7b7`; resolved
+only the top-of-file intention additions by retaining both. Reservation push raced
+with completed play `7ac8c6b`; fetched/inspected and merged intact before publishing.
+No visible facts collision; haf330's ownership/reservations preserved. Final refresh
+found no additional incoming changes. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`22e82294da790916fadb10ae8e2d1d2d5312406e` stays separate and unmerged into main.
+
+47 unchanged facts unittest checks, Ruff lint and format check (15 Python files)
+pass; local documentation links and documentation-only path scope checked. Reviewed
+three living documents and product README; product README/dashboard unchanged.
+Complete staged diff/stat/whitespace review precedes completion commit; published
+refs and both tree statuses verified afterward. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md. The enclosing published
+commit closes this documentation reservation only; no implementation is proposed.
+
+## Internal coordination evidence need — intention/reservation, 2026-11-12
+
+Moustafa's Codex session reserves documentation only on workspace main, base
+`6094319` (local deferral intention preserved with incoming `2ecc7b7`). Both origins
+refreshed; application main/origin `3660ed6`, redesign origin `22e8229`. Incoming
+open fixes, saved plays and haf330's reservations inspected and preserved. No
+visible facts collision; unpushed work cannot be excluded. Preserve both unrelated
+untracked files and haf330's menu/open ownership.
+
+Publish before substantive assessment. Record owner's R058 human-exercise deferral:
+no reviewer answers or human evaluation result exist; operational readability is
+not a requirement for this internal evidence artifact. Trace at most one concrete
+consumer of attributed evidence/corrections/uncertain scope through current producer,
+representation and consequence; distinguish main, redesign and workspace experiments.
+Compare existing mechanism with frozen facts, require a demonstrated unmet need,
+and deliver one concise source-backed note recommending freeze/no work or one
+bounded proposal with checks and unresolved decisions. Documentation and required
+latest records only. D1 unapproved. No implementation/integration, semantics,
+mappings, fixtures/tests, report output, D3 breadth/order, saved plays, menu/open/split,
+application, dashboard/counts, model/provider calls or messages to others. Run existing
+offline facts checks and lint/format, review exact staged diff/whitespace, refresh
+both origins for collisions, publish and verify refs and both statuses. No accuracy,
+model-quality, company-policy adoption or runtime-readiness claim. This is intent,
+not completed evidence; reservation closes only with published completion record.
+
 ## Application: rate-limit retries and a Luna fallback — 2026-11-12
 
 haf330's session. Live plays failed with OpenRouter error bodies (code 429, "temporarily rate-limited upstream"), which the client read as final. On `stage4-agent-redesign` at `22e8229`: temporary error bodies are retried; the coordination model falls back to the next configured candidate; `examples/coordination-decision.toml` adds GPT-6 Luna through OpenAI after Azure (owner's choice; OpenAI's data terms are not checked in our records). The geography client gets the same error-body rule. Full application suite passes. Application `main` is unchanged.

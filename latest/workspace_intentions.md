@@ -4,6 +4,80 @@
 
 Owner (haf330): "i was not convinced with the fifth one. all other 4 are alright". Planned in `open/`: (1) a person's correction is their account: the decider does not ask them to confirm it (prompt), and the report's differences must have two different sources (code check; the report writer retries) and the prompt says a person's own correction goes in their account; (2) the suggestion is written to the Branch Manager as a move they can make (report prompt); (3) "What each person said" shows each reply with the question it answered (code); (4) the report gives first the reason that settles this trip (report prompt). Not done: fix 5 (asking directly about what the record assumes). Checks: offline suite, Ruff. No live play. Base application `22e8229`.
 
+## Internal coordination evidence need — complete; reservation closes on publication, 2026-11-12
+
+Published intention `6046f3d` was included in published main `d7e73db` before
+substantive assessment. The [concise note](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
+traces one consumer: open's decider must use the holder-relayed customer time limit
+before asking about this trip. R120's unnecessary question had the attributed source
+available; current both-sides prompt rule and saved R121 already address that example.
+Facts adds bindings/correction histories/undetermined scope notices, but does not
+interpret time or choose questions. No demonstrated unmet representation need:
+retain freeze; no further work. One saved replay is not general reliability evidence.
+
+Owner's R058 exercise deferral is recorded in its note, facts README and living
+documents: no reviewer answers or human evaluation result, neither pass nor fail.
+Operational readability is not a requirement for this internal evidence artifact.
+Earlier pending-human gates are superseded, not treated as completed evaluation.
+D1 remains unapproved. No implementation/integration, semantics, mappings,
+fixtures/tests, report output, D3 breadth/order, saved-play, menu/open/split,
+application or dashboard/count changes. No model/provider calls or messages to others;
+no accuracy, model-quality, company-policy adoption or runtime-readiness claim.
+
+Both origins refreshed initially and before publication. Workspace was divergent:
+local deferral intention `e7730c3` preserved with incoming through `2ecc7b7`; resolved
+only the top-of-file intention additions by retaining both. Reservation push raced
+with completed play `7ac8c6b`; fetched/inspected and merged intact before publishing.
+No visible facts collision; haf330's ownership/reservations preserved. Final refresh
+found no additional incoming changes. Application main/origin remains
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`22e82294da790916fadb10ae8e2d1d2d5312406e` stays separate and unmerged into main.
+
+47 unchanged facts unittest checks, Ruff lint and format check (15 Python files)
+pass; local documentation links and documentation-only path scope checked. Reviewed
+three living documents and product README; product README/dashboard unchanged.
+Complete staged diff/stat/whitespace review precedes completion commit; published
+refs and both tree statuses verified afterward. Preserve unrelated untracked
+playground uv.lock and stage4_agentic_enhancements.md. The enclosing published
+commit closes this documentation reservation only; no implementation is proposed.
+
+## Internal coordination evidence need — intention/reservation, 2026-11-12
+
+Moustafa's Codex session reserves documentation only on workspace main, base
+`6094319` (local deferral intention preserved with incoming `2ecc7b7`). Both origins
+refreshed; application main/origin `3660ed6`, redesign origin `22e8229`. Incoming
+open fixes, saved plays and haf330's reservations inspected and preserved. No
+visible facts collision; unpushed work cannot be excluded. Preserve both unrelated
+untracked files and haf330's menu/open ownership.
+
+Publish before substantive assessment. Record owner's R058 human-exercise deferral:
+no reviewer answers or human evaluation result exist; operational readability is
+not a requirement for this internal evidence artifact. Trace at most one concrete
+consumer of attributed evidence/corrections/uncertain scope through current producer,
+representation and consequence; distinguish main, redesign and workspace experiments.
+Compare existing mechanism with frozen facts, require a demonstrated unmet need,
+and deliver one concise source-backed note recommending freeze/no work or one
+bounded proposal with checks and unresolved decisions. Documentation and required
+latest records only. D1 unapproved. No implementation/integration, semantics,
+mappings, fixtures/tests, report output, D3 breadth/order, saved plays, menu/open/split,
+application, dashboard/counts, model/provider calls or messages to others. Run existing
+offline facts checks and lint/format, review exact staged diff/whitespace, refresh
+both origins for collisions, publish and verify refs and both statuses. No accuracy,
+model-quality, company-policy adoption or runtime-readiness claim. This is intent,
+not completed evidence; reservation closes only with published completion record.
+
+## Defer R058 human exercise — intention, 2026-11-12
+
+Owner explicitly defers the exercise: record deferred, neither passed nor failed;
+retain freeze and prioritize correctness, provenance, correction handling and
+uncertainty preservation. Audit inspectability may be revisited with documented
+conventions available; standalone readability is not a current requirement.
+Update the existing note, affected documentation and latest records only. No
+implementation or report changes. Start workspace `c0f1dd3`, application main
+`3660ed6`, redesign `47c47d7`; both origins refreshed with no incoming changes.
+Preserve ownership, D1 unapproved, and both unrelated untracked files. Review exact
+diff/whitespace, refresh both origins, publish and verify refs/statuses.
+
 ## Open design: read the leading id in ledger entries — intention, 2026-11-12
 
 Owner (haf330): "Yes, fix and retry". In R122 the decider wrote ledger ids as "Q1: Please…"; the id check accepted only a bare "Q1", refused three times, and the three-refusal stop handed the case to staff. Planned: read the leading question id (`Q` and digits) and accept it; refuse only when no asked id is found. Then retry R122. Checks: offline suite, Ruff. Base application `22e8229` on `stage4-agent-redesign`.
@@ -72,6 +146,7 @@ Owner (haf330), after R118: "leave 1 and 3, deal with 2 and 4" (left: the call t
 ### Progress — 2026-11-12
 
 Done: code refuses a ledger naming a question id that was not asked, with the reason; the prompt says to name questions by `id`; the report part for requests now means WASEL's own requests only. One new offline check. Correction: commit `9bf48c6` went out with that check failing (its script ran out of steps) and one lint finding; both fixed in the next commit, after which 139 checks pass and Ruff is clean. No live play.
+
 ## Frozen R058 human comprehension exercise — preparation complete; human evaluation pending, 2026-11-12
 
 Published reservation `d105662` preceded preparation. One

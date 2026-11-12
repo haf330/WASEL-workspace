@@ -1,13 +1,21 @@
 # WASEL — Scalable Repository Structure
 
-## Frozen R058 human exercise artifact — 2026-11-12
+## Internal evidence assessment artifact — 2026-11-12
 
-[One evaluation note](../experiments/coordination-facts/r058_human_comprehension_2026-11-12.md)
-prepares a five-question report-only exercise using the four unchanged prefixes.
-Moustafa volunteered as the fresh reviewer; responses and human comprehension are
-pending, with no agent reading counted as a blinded result. Retain the freeze.
-No independent merchant/customer disagreement; no completed operational outcome.
-D1 unapproved; no semantics, implementation, product or dashboard/count change.
+[One concise assessment](../experiments/coordination-facts/internal_consumer_assessment_2026-11-12.md)
+traces R120's open decider consuming the holder's relayed customer time limit.
+Existing messages/notes preserve the evidence; the current trip rule addresses the
+observed unnecessary question. Frozen facts supplies no temporal interpretation or
+question selection. No demonstrated unmet representation need: retain freeze,
+no further work. Application main `3660ed6`, redesign origin `22e8229`, and workspace
+open/facts experiments remain distinct; haf330's ownership is preserved.
+
+Owner defers the R058 human exercise: no reviewer answers or human evaluation
+result exist, neither pass nor fail. Operational readability is not a requirement
+for this internal evidence artifact. This supersedes earlier pending-exercise gates
+and conditional next-step suggestions below. D1 remains unapproved; no semantics,
+implementation, product scope/status or dashboard/count change. Only assessment,
+affected documentation and required latest records change.
 
 ## Frozen R058 review artifact — 2026-11-12
 
