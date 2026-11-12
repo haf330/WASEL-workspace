@@ -1,5 +1,37 @@
 # Team handoff
 
+## Frozen R058 independent review — verified; reservation closes on publication, 2026-11-12
+
+Published reservation `127418d` preceded substantive review. Read original 23-turn
+R058 and ran all four unchanged reports; recorded prefix interpretation before
+opening the walkthrough assessment. Required handoff had exposed its 5/10 summary,
+so this was not a blinded evaluation. See the concise
+[review](../experiments/coordination-facts/r058_independent_review_2026-11-12.md).
+
+All eleven incoming copies/actors/timestamps and nine original Unicode slices match;
+this case is ASCII. Same-speaker call-kind correction is defensible but leaves three
+no-answer outcomes active. Branch-staff relay identity is contextual; attribution of
+the Operations clause is uncertain. Six notices establish no overlap or dispute;
+raw-only dialogue is absent from report. 5/10 holds for guided auditability only.
+Recommendation: stop expanding this prototype on R058 evidence. No independent
+merchant/customer disagreement or completed operational outcome. D1 unapproved.
+
+47/47 unchanged unittest checks, Ruff check and Ruff format --check (14 files) pass.
+Reviewed all three living docs/product README; affected workspace pointers updated,
+product README unchanged. Only one review note, facts README, living docs and latest
+records changed. No semantics, implementation, fixture/test, D3 breadth/order,
+menu/open/split, saved-play, application, dashboard/count, model/provider call or
+message changes. No extraction accuracy, model-quality, policy or readiness claim.
+
+Both origins refreshed initially and before publication: incoming `90a4733` safely
+fast-forwarded from `102f34c`, with haf330's open-design changes/reservations intact;
+final refresh found no new incoming changes/collision. Application main/origin
+`3660ed6a0224097705c3e80379610f975476b498`; redesign origin
+`47c47d79e324868c4cd8d6bb1a9755586db3c9c9`. Complete staged diff/whitespace review
+precedes commit/push; published refs and both tree statuses verified afterward.
+Preserve unrelated untracked playground uv.lock and stage4_agentic_enhancements.md.
+The enclosing commit closes only this documentation reservation on publication.
+
 ## Frozen R058 independent review — intention/reservation, 2026-11-12
 
 Moustafa's Codex session owns this bounded documentation review on workspace main.

@@ -24,6 +24,12 @@ It shows a call correction and uncertain scope/relayed custody, with limited ben
 it cannot show independent merchant disagreement or a completed decision. Four new
 offline checks bring the total to 47. No new semantics or D1 approval.
 
+Independent [frozen R058 review](r058_independent_review_2026-11-12.md)
+finds guided traceability, not demonstrated standalone comprehension. The 5/10
+judgment holds only for manual auditability; contextual relay attribution and
+still-active outcomes can mislead. Recommendation: stop expanding this prototype
+on R058 evidence. D1 remains unapproved; no semantics or implementation changed.
+
 From the workspace root, with Python 3.12+ (standard library only):
 
 ```powershell
