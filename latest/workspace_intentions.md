@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Research why the model picks weak questions — intention, 2026-11-13
+
+Owner asks why the open agent's model-level judgment is off (R129/R130: questions
+about handling before cause, a repeated address-visit question, missing call/proof/
+timing questions) and asks to research how others explain and address this. Base
+workspace `9ed3d3c`, application redesign `22e8229`. Read the current open prompts,
+inputs and saved traces; compare with published research and practitioner accounts.
+Separate evidence from inference. Output: a research note in
+`experiments/coordination-chain/`. No runtime/prompt edit, model call, play or bench.
+Fixes stay proposals until the owner approves. Owner-only commits.
+
 ## One owner-played scenario after revised plan — intention, 2026-11-13
 
 Owner requests one scenario together to inspect current behavior. Base workspace
