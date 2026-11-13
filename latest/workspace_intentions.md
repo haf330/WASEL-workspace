@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Apply the R137–R138 defect fixes — intention, 2026-11-13
+
+Owner approves the draft's recommendation (`ce58494`): 1a, 1b, 2a, 2b, 3a, 3b, 4a and 4b; not 2c.
+On 1c the owner decides that a pending details confirmation blocks the report only when that
+detail matters to solving the case. Base workspace `ce58494`, app `22e8229`. Change the open
+experiment runtime and prompts only (no WASEL change), add offline tests, run tests and Ruff,
+and update docs and dashboard. No model call, play or bench without separate authorization.
+
 ## Draft fixes for the R137–R138 defects — intention, 2026-11-13
 
 Owner asks for drafts fixing the four defects recorded after R138 (`7e20b35`): pending
