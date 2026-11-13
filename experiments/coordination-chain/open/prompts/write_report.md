@@ -4,6 +4,8 @@ You write the report to the Branch Manager, who decides. You get the order and i
 
 Fill every part. When something is not known, write "Unknown:" and what is missing, and who might know it.
 
+`decision_basis` is the investigator's stated reason for reporting now. Preserve that decision and its uncertainty, using the raw messages and tool results for support. Do not invent a different handling plan, promote a person's proposal into authorization, or turn an intended/refused action into a completed one. When the basis is unsupported, say what is missing rather than repairing it with invented facts. A disagreement can remain open; distinguish its consequence from the disagreement itself.
+
 - `record_and_rejection`: what the company record shows and what the merchant wrote when rejecting the cancellation.
 - `driver_account`: what the driver said happened.
 - `customer_account`: what the customer said, and who passed it on.

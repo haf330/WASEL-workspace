@@ -29,6 +29,29 @@ cached tools, repeated cached work stops, holder selection is checked before tra
 and refused follow-through stays open for the manager. 169 offline checks and Ruff pass.
 Continue with decision guidance and measurement; no new model call/play/bench yet.
 
+### Continuation result — implementation finished, quality remains weak
+
+Evidence/progress checkpoints published as `d934732` and `6fc0e89`. Remaining decision
+and measurement changes implemented and checked: 174 affected offline tests and Ruff
+pass. Structured unknown-cause classification, independent runtime/test identities,
+full results and separate assessment dimensions are verified. All five plan groups
+have implementation; no reliable-coordination acceptance is claimed.
+
+Owner separately approved six final read-only checks and private `.env` loading for
+them. R129 records six actual Azure calls, USD 0.006402530, exact inputs/runtime and
+proposals, full results and assessments. Two confirmation interpretations are correct;
+next-step priority remains weak. No proposed actions executed; no new live play or
+bench, prompt tuning after results or extra model calls. Offline follow-through review
+then generalized the refusal guard to unresolved required commitments, with three
+regression states. Tested/final hashes are separately recorded; model inputs/prompts
+unchanged. Other prohibited paths remain unread. Application `22e8229` unchanged.
+
+Living docs, README, plan status, ledger, handoff and dashboard evidence updated;
+39/72 statuses unchanged. Product README reviewed and unchanged. Run records all
+explained; exact staged material reviewed before owner-only publication. Completion
+commit closes the continuation reservation. Further model/behavior work is a new
+bounded increment, not silently added case rules.
+
 ## Implement revised coordination plan — first increment, 2026-11-13
 
 Owner authorizes starting the revised five-part plan after instruction research.

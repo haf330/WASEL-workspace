@@ -1,10 +1,14 @@
 """Exercise send and follow-through failure paths without provider calls."""
 
 import asyncio
+from types import SimpleNamespace
 
 import open_design
+import pytest
 from test_open import REPORT, Models, ask, started, step
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
+from wasel_core.coordination.tools import AgentAction
+from wasel_core.domain.coordination import CommitmentState
 
 
 def test_uncertain_send_is_not_a_successful_question(tmp_path, monkeypatch):
@@ -67,3 +71,16 @@ def test_refused_follow_through_does_not_close_the_case(tmp_path):
     asyncio.run(play.reply("merchant", "I cannot do that."))
     case = play.store.load_case(play.meta["merchant"], play.case_id)
     assert case.closed_at is None and case.flag_reason == "follow_through_refused"
+
+
+@pytest.mark.parametrize("state", [CommitmentState.AWAITING, CommitmentState.NO_ANSWER, CommitmentState.WILL_NOT])
+def test_original_decision_cannot_close_with_unresolved_required_action(state):
+    agent = object.__new__(open_design.OpenAgent)
+    proposal = SimpleNamespace(proposal_id="p", decision_message_id="decision")
+    record = SimpleNamespace(proposal_id="p", state=state)
+    tools = SimpleNamespace(_messages=lambda: [SimpleNamespace(message_id="decision")],
+                            _proposal=lambda: proposal, merchant_id="m", case=SimpleNamespace(case_id="c"),
+                            store=SimpleNamespace(case_commitments=lambda *args: [record]))
+    action = AgentAction(thought="test", tool="close_case", basis="manager", message_number=1, reason="Answered.")
+    _, refused = asyncio.run(agent._run(tools, action))
+    assert "unresolved or refused" in refused[0]

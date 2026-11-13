@@ -183,7 +183,7 @@ class Play:
             label=f"play-{agent}-{case['id']}" + (f"-and-{second['id']}" if second else ""),
             change=change,
             settings_path=AGENT_SETTINGS,
-            test_values={
+            test_values={"case": case, "manager_sheet": probe.MANAGER_SHEET, "second_case": second} if agent == "open" else {
                 "case": case,
                 "manager_sheet": probe.MANAGER_SHEET,
                 "agent": agent,
@@ -199,6 +199,7 @@ class Play:
             only=[case["id"], *([second["id"]] if second else [])],
             output=output,
             base=records,
+            runtime_values=open_design.runtime_identity() if agent == "open" else None,
         )
         run_records.explain(
             records, record.manifest["id"], "In progress: the owner is playing the people by hand."
@@ -619,8 +620,15 @@ class Play:
         )
         kind = None
         if proposals:
-            cannot = "Could not determine the cause" in proposals[0].text
-            kind = "could_not_determine" if cannot else "best_explanation"
+            if self.meta["agent"] == "open":
+                reports = [e["data"]["result"] for e in trace if e["kind"] == "call"
+                           and e["data"].get("name") == "write_report"
+                           and isinstance(e["data"].get("result", {}).get("problem_clear"), bool)]
+                if reports:
+                    kind = "best_explanation" if reports[-1]["problem_clear"] else "could_not_determine"
+            else:
+                cannot = "Could not determine the cause" in proposals[-1].text
+                kind = "could_not_determine" if cannot else "best_explanation"
         summary = {
             "case_runs": 1,
             "played_by": "owner",

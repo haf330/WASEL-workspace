@@ -14,6 +14,7 @@ Code owns identities and evidence, and keeps a few limits, each for a stated rea
 The split supplies confirmations, sending, reminders and everything after the report; the menu copy the checklist file.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -44,6 +45,22 @@ MAX_QUESTION_CHARS = 160
 ROLE_LIMITS = json.loads((HERE / "roles.json").read_text(encoding="utf-8"))["limits"]
 CONFIRM_AGAIN = ("Please also confirm the order details we sent you.",
                  "يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك.")
+
+
+def runtime_identity():
+    """Instruction/schema identity plus explicit dependency hashes, separate from test inputs."""
+    root = HERE.parents[2]
+    paths = [HERE / name for name in ("open_design.py", "open_evidence.py", "open_progress.py")]
+    paths += [HERE.parent / "split/split.py", HERE.parent / "menu/menu.py", HERE.parent / "menu/checklists.json"]
+    paths += [root / "WASEL/src" / name for name in (
+        "wasel_core/coordination/agent.py", "wasel_core/coordination/tools.py", "wasel_core/coordination/messages.py",
+        "wasel_core/coordination/routing.py", "wasel_core/memory/coordination.py",
+        "wasel_runtime/coordination_agent.py", "wasel_runtime/geography/openrouter.py")]
+    return {"agent": "open", "prompts": {f"{name}.md": text for name, text in PROMPT.items()},
+            "roles": ROLE_LIMITS, "schemas": {name: schema.model_json_schema() for name, schema in SCHEMAS.items()},
+            "playbooks": {reason: playbook_for(reason) for reason in menu.CHECKLISTS["reasons"]},
+            "unknown_reason": playbook_for(None),
+            "source_hashes": {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}}
 
 
 # What the decider returns
@@ -362,6 +379,7 @@ class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
         for key in ("stage", "your_last_thinking", "playbook"):
             view.pop(key, None)
         view["handoff_issues"] = [e.data["issue"] for e in self._events(tools, "open_handoff")]
+        view["decision_basis"] = self._last(tools, "thinking")
         view["everything_said"] = [{"role": c.role.value, "words": c.statement.text} for c in tools._claims()]
         return view
 

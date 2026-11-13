@@ -32,8 +32,8 @@ class OpenProgress:
             source = messages[index - 1] if index and 0 < index <= len(messages) else None
             proposal = tools._proposal()
             if source and proposal and source.message_id == proposal.decision_message_id and any(
-                r.state == CommitmentState.WILL_NOT and r.proposal_id == proposal.proposal_id
+                r.state != CommitmentState.WILL_APPLY and r.proposal_id == proposal.proposal_id
                 for r in tools.store.case_commitments(tools.merchant_id, tools.case.case_id)
             ):
-                return None, ["Follow-through was refused. The original decision cannot close the case; the manager was informed."]
+                return None, ["Required follow-through is unresolved or refused. The original decision cannot close the case."]
         return await super()._run(tools, action)

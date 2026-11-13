@@ -2,7 +2,6 @@ import json
 import subprocess
 
 import pytest
-
 import run_records
 
 
@@ -27,7 +26,7 @@ def space(tmp_path):
     return tmp_path, application, settings
 
 
-def start(space, label="one", test="test one", change="First run."):
+def start(space, label="one", test="test one", change="First run.", runtime=None):
     base, application, settings = space
     return run_records.begin(
         probe="investigation",
@@ -41,7 +40,21 @@ def start(space, label="one", test="test one", change="First run."):
         base=base / "records",
         application=application,
         workspace=application,
+        runtime_values=runtime,
     )
+
+
+def test_runtime_changes_do_not_change_test_identity(space):
+    first = start(space, runtime={"prompts": {"decide.md": "Open instructions"}, "source_hash": "one"})
+    second = start(space, runtime={"prompts": {"decide.md": "Open instructions"}, "source_hash": "two"})
+    assert first.manifest["versions"]["test-investigation"] == second.manifest["versions"]["test-investigation"]
+    assert first.manifest["versions"]["runtime"] != second.manifest["versions"]["runtime"]
+    assert first.manifest["versions"]["prompt"] == second.manifest["versions"]["prompt"]
+    copied = space[0] / "records/prompts" / first.manifest["versions"]["prompt"]["name"] / "decide.md"
+    assert copied.read_text() == "Open instructions"
+    second.finish({}, [{"trace": [], "failure": "Kept for inspection"}])
+    assert json.loads((second.folder / "results.json").read_text())[0]["failure"] == "Kept for inspection"
+    assert all(value is None for value in second.manifest["assessment"].values())
 
 
 def test_a_crashed_run_is_on_record_and_needs_an_explanation(space):

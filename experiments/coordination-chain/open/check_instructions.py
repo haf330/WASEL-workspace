@@ -1,4 +1,4 @@
-"""Four read-only instruction checks, only when the owner authorizes provider calls.
+"""Read-only instruction checks, only when the owner authorizes provider calls.
 
 `prepare OUTPUT` builds invented case snapshots with scripted models. `run OUTPUT`
 asks the real decider once per snapshot and saves its proposal without executing it.
@@ -79,34 +79,31 @@ async def run(output, credentials):
         "usage_ledger": output / "usage.sqlite3", "diagnostics_file": output / "diagnostics.jsonl"})
     UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
     ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
-    runtime = {"prompts": open_design.PROMPT, "roles": open_design.ROLE_LIMITS,
-               "playbooks": {reason: open_design.playbook_for(reason)
-                             for reason in open_design.menu.CHECKLISTS["reasons"]}}
     record = run_records.begin(
         probe="instruction-check", label="open-instructions-read-only",
-        change="First revised-plan increment: coherent task/roles/playbook. Four owner-authorized read-only checks.",
+        change="Owner-authorized read-only checks after remaining revised-plan evidence, progress, decision and measurement repairs.",
         settings_path=SETTINGS, test_values={"snapshots": snapshots}, runs=1,
-        only=[item["id"] for item in snapshots], output=output)
-    # Existing prompt-v labels describe application prompts, not the open experiment.
-    # Preserve exact open inputs separately; do not claim they share that identity.
-    record.manifest["open_runtime"] = {"fingerprint": run_records.fingerprint(runtime), **runtime}
+        only=[item["id"] for item in snapshots], output=output, runtime_values=open_design.runtime_identity())
+    # Runtime, instruction, settings and test identities are distinct in this record.
     record.manifest["fixed_inputs"] = snapshots
     record.manifest["effective_usage_ledger"] = str(settings.usage_ledger)
     record._save()
-    calls = open_design.OpenCalls({"decide": LiveCoordinationModel(
-        settings, schema=open_design.OpenStep.model_json_schema(), schema_name="open_decide")})
+    names = {item.get("call", "decide") for item in snapshots}
+    calls = open_design.OpenCalls({name: LiveCoordinationModel(
+        settings, schema=open_design.SCHEMAS[name].model_json_schema(), schema_name=f"open_{name}") for name in names})
     results = []
     save(results_path, results)
     for snapshot in snapshots:
         context = EvaluationContext(settings.limits, ledger)
         trace = []
-        result = {"id": snapshot["id"], "trace": trace}
+        name = snapshot.get("call", "decide")
+        result = {"id": snapshot["id"], "call": name, "trace": trace}
         try:
-            step = await calls.ask("decide", snapshot["content"], context,
+            step = await calls.ask(name, snapshot["content"], context,
                                    lambda kind, trace=trace, **data: trace.append({"kind": kind, "data": data}))
             result["proposal"] = step.model_dump(mode="json")
-            print(json.dumps({"id": snapshot["id"], "next": step.next,
-                              "ask": [ask.model_dump(mode="json") for ask in step.ask]}, ensure_ascii=False), flush=True)
+            print(json.dumps({"id": snapshot["id"], "proposal": step.model_dump(mode="json")},
+                             ensure_ascii=False), flush=True)
         except (DependencyFailure, LimitReached) as error:
             result["error"] = type(error).__name__ + ": " + str(error)
             print(json.dumps({"id": snapshot["id"], "error": result["error"]}), flush=True)

@@ -1,8 +1,10 @@
 # Proposed fixes from the restored open baseline — 2026-11-13
 
-Status: owner authorized starting the research-refined plan on 2026-11-13. Work is
-split into separately checked increments. The first addresses task/roles/playbook;
-groups 2–5 remain to implement. Owner previously restored open runtime/prompts/tests
+Status: all five groups are implemented in the workspace open experiment, through
+separately checked increments. [Implementation and limits](open/remaining_plan_implementation_2026-11-13.md):
+174 affected offline checks and Ruff pass; six final authorized read-only model checks
+retain weak next-question judgment. This is not reliable-behavior acceptance.
+Owner previously restored open runtime/prompts/tests
 to `72f34e5` and removed speed as a quality objective. R127 ended at the manager report;
 there was no manager decision or operational result. Saved plays and audits remain.
 
@@ -116,5 +118,5 @@ have one clear result and be checked before adding the next.
 
 Nothing in this plan creates new company capabilities or expands WASEL authority.
 No live play or bench is authorized. The owner separately approved four read-only
-Luna checks of fixed invented case snapshots and loading `.env` for their credentials.
+Luna checks of fixed invented case snapshots, then six final checks, and loading `.env` for their credentials.
 Those checks return proposals without executing them; they do not prove reliability.

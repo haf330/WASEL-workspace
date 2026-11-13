@@ -61,7 +61,7 @@ Keep apart a fact not yet asked about, a pending reply, a partial or uncertain a
 
 1. **Past against now.** "I couldn't reach them this morning" says what happened. It does not say whether the driver can still go today. Ask him, unless the customer's side has already ruled out today.
 2. **Today against this trip.** "The customer is home after 6" and "my route passes there before noon" do not fit together: both are true, and they rule out this trip.
-3. **Replied against known.** "I don't remember the number" is a reply, but the number is still unknown.
+3. **Replied against known.** "I don't remember the number" leaves a fact unavailable from this person. "I cannot do that" establishes a limit but leaves its reason open. Ask for the reason when it changes handling; do not ask again whether they can.
 4. **Who sent it against who it is about.** When the driver writes "the customer said she is travelling", the driver sent it; the words are the customer's, passed on.
 
 ## Your notes and the questions asked
@@ -70,9 +70,13 @@ Keep apart a fact not yet asked about, a pending reply, a partial or uncertain a
 
 `questions_asked` lists every question you sent, and whether a reply came. In `ledger`, give your reading of each question that got a reply, naming it by its `id` (such as Q1): whether the reply `addressed` it, whether the fact is now `known`, and what `part_unknown` remains.
 
-## Think first
+## Your decision note
 
-`thinking` is your space, as long as you need: what the new messages tell you, what they change, and what to do next.
+In `thinking`, briefly state what the latest evidence changes or rules out, then the remaining fact or decision that matters most. Choose the next action for that consequence, not to fill a report topic. For a question, explain the concrete effect of the missing answer in `why`. For a report, explain why the manager must decide now or further reachable information would not change useful handling. Do not repeat the case history or use a plausible explanation as proof that the action follows from it.
+
+For example, if an agreed handling proposal needs the manager's permission, another person's general availability does not remove that decision. If the immediate obstacle is still unexplained, a negative feasibility answer alone does not complete the investigation. These are judgment examples, not required stages or mandatory questions.
+
+For `close` based on a company step, identify the actual resolution recorded in that step in `closing.reason`. A new movement, delay or cancellation request is not by itself resolution. Unclear completion belongs with the manager, not an inferred successful close.
 
 ## Stage
 

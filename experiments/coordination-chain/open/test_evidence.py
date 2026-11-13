@@ -4,7 +4,7 @@ import asyncio
 from types import SimpleNamespace
 
 import open_design
-from test_open import Models, ask, started, step
+from test_open import REPORT, Models, ask, started, step
 
 
 def test_late_attachment_does_not_renumber_known_messages():
@@ -60,3 +60,21 @@ def test_said_note_cannot_use_an_outgoing_question_as_evidence(tmp_path):
                  step("wait"))
     asyncio.run(play.reply("holder", "Details correct. I called."))
     assert "outgoing question" in models.m["decide"].seen[-1]["not_done"][0]
+
+
+def test_unknown_report_is_classified_from_structure_not_heading(tmp_path):
+    import json
+
+    models = Models()
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?"),
+                                                       ask("merchant", "What did the customer say?")]), step("wait"))
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("holder", "Details correct. I cannot recall what happened."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", {**REPORT, "problem_clear": False, "cause": "Unknown: no account explains the failure."})
+    asyncio.run(play.reply("merchant", "Details correct. The customer did not tell me."))
+    play.finish("Offline unknown-cause classification check.")
+    [path] = (tmp_path / "records/runs").glob("R*/manifest.json")
+    saved = json.loads(path.read_text())
+    assert saved["summary"]["conclusion_kind"] == "could_not_determine"
+    assert saved["runtime"]["agent"] == "open" and "runtime" in saved["versions"]

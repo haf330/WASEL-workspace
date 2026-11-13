@@ -44,6 +44,7 @@ SCORE_KEYS = (
     "people_and_judge_cost_usd",
     "reported_cost_usd",
 )
+ASSESSMENT_DIMENSIONS = ("cause", "attribution", "question_relevance", "stopping", "authority", "human_burden")
 
 
 def fingerprint(value) -> str:
@@ -104,6 +105,10 @@ class RunRecord:
         self.manifest["finished_at"] = datetime.now(UTC).isoformat(timespec="seconds")
         self.manifest["summary"] = summary
         self.manifest["providers_seen"] = providers_seen(results)
+        self.manifest.setdefault("assessment", dict.fromkeys(ASSESSMENT_DIMENSIONS))
+        if "runtime" in self.manifest:
+            (self.folder / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1) + "\n",
+                                                    encoding="utf-8")
         self._save()
         print(
             f"Recorded {self.manifest['id']}. Read the results, then write its explanation:\n"
@@ -133,12 +138,13 @@ def begin(
     base: Path = HERE,
     application: Path = APP,
     workspace: Path = ROOT,
+    runtime_values: dict | None = None,
 ) -> RunRecord:
     """Save the configuration before the first paid call, so even a crashed run is on record."""
     if not change.strip():
         raise ValueError("Say what changed since the last run, and why.")
     manifests = _manifests(base)
-    prompts = {
+    prompts = runtime_values["prompts"] if runtime_values is not None else {
         name: (application / name).read_text(encoding="utf-8")
         for name in PROMPT_FILES
         # The decision and review prompts exist only on the redesign branch for now.
@@ -156,6 +162,9 @@ def begin(
             "name": _version_name(manifests, kind, value_fingerprint),
             "fingerprint": value_fingerprint,
         }
+    if runtime_values is not None:
+        identity = fingerprint(runtime_values)
+        versions["runtime"] = {"name": _version_name(manifests, "runtime", identity), "fingerprint": identity}
     numbers = [int(m["id"][1:]) for m in manifests]
     run_id = f"R{max(numbers, default=0) + 1:03d}"
     folder = base / "runs" / f"{run_id}-{label}"
@@ -186,6 +195,8 @@ def begin(
         "scenarios": only or "all",
         "output": str(output),
     }
+    if runtime_values is not None:
+        manifest["runtime"] = runtime_values
     record = RunRecord(base, folder, manifest)
     record._save()
     return record

@@ -1,5 +1,28 @@
 # Team handoff
 
+## Revised plan implemented; model judgment remains weak — 2026-11-13
+
+All five planned groups are implemented in workspace open, with evidence/progress
+checkpoints `d934732` and `6fc0e89`. The final increment adds a compact decision note,
+passes its reporting basis to the writer, and separates runtime/prompt/settings/test
+identity. Structured report output now classifies unknown cause; full runtime-aware
+results and six separate assessment dimensions are preserved. 174 affected offline
+tests and Ruff pass. Product README reviewed and unchanged; app `22e8229` unchanged.
+
+Six separately authorized read-only Luna/Azure checks (R129; USD 0.006402530 reported)
+correctly distinguish a relayed price claim from an own correction. Next-question
+judgment remains weak: another address-visit question, call detail before inability
+reason, and availability while manager approval is needed. No action executed, live
+play or bench, prompt tuning after results, or reliability/controlled-improvement
+claim. A later offline guard refinement covers unresolved as well as refused required
+commitments; R129 preserves its tested hash and records this mechanical change apart.
+
+[Implementation and limits](../experiments/coordination-chain/open/remaining_plan_implementation_2026-11-13.md)
+and R129 preserve the weak results. Dashboard evidence/export is current, all statuses
+stay 39/72, structural verification only. No new model/reviewer/company authority.
+These current results supersede the in-progress status in older checkpoints below.
+
+
 ## Revised plan group 3 — effects and progress, 2026-11-13
 
 Open records a question only after a successful send. Failed/uncertain sends retain
