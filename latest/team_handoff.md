@@ -1,5 +1,17 @@
 # Team handoff
 
+## R137 live re-check — loop gone, two mechanical defects, 2026-11-13
+
+Owner played `visit-time-disputed` again after the loop fixes (intention `9691baf`) and stopped
+after the manager follow-up: 18 calls, USD 0.0145. It reported right after both accounts
+(cause undetermined, no blame), and on the manager's request asked the driver one question and
+relayed the answer neutrally. No repeat questions. New defects to fix:
+(1) the decider retried a refused report three times while the merchant owed only the details
+confirmation, so the case was flagged agent_stalled;
+(2) `decision_needed` was cut at its 500-character limit;
+(3) "Errors on the record" overstates an unresolved reason;
+(4) the stage stays "investigating" after the report.
+
 ## Four loop fixes applied; question set 12/12 — 2026-11-13
 
 Intention `d01f37c`. Added to `open/prompts/decide.md`, as general rules without case examples:

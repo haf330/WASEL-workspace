@@ -8,6 +8,8 @@ is gone. Owner plays merchant, driver and Branch Manager. Show exact outgoing wo
 reasons after each wake. No code or prompt change during the play; reuse the owner's `.env`
 authorization for this run; usage/diagnostics in scratch. Close the record afterwards.
 
+**Result:** R137 closed: loop gone; four smaller defects recorded in the handoff.
+
 ## Apply four loop fixes to the open decider — intention, 2026-11-13
 
 Owner asks to apply all four fixes explained after R135 (`bd628ae`): a relay cannot settle a
