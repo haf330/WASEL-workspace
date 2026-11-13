@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## Continue remaining revised-plan increments — intention, 2026-11-13
+
+Owner asks to continue the already authorized full plan. Base workspace `40523ce`,
+application redesign `22e8229`; both fetched. Implement remaining groups sequentially:
+evidence/confirmation/source identity, truthful effects/progress, compact decision
+guidance and representative examples, then measurement/runtime identity. Keep open
+experiment changes isolated where possible; preserve split/menu/facts behavior.
+Check actual control paths with focused offline tests. No new live play or bench.
+Earlier four-call authorization is exhausted: prepare exact follow-up model checks
+and obtain authorization before additional calls. `.env` permission was narrowly
+for those four checks; no new credential read unless authorized. Other prohibited
+files remain excluded. No new authority, gates, reviewer or model switch. Record
+verified increments and unresolved limits; commit/push owner-only without stopping
+for another approval of the accepted plan. Update living docs/dashboard and handoff.
+
 ## Implement revised coordination plan — first increment, 2026-11-13
 
 Owner authorizes starting the revised five-part plan after instruction research.
