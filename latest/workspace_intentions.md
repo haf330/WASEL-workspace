@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Apply fixes 1–4 from the R140 list — intention, 2026-11-13
+
+Owner asks to apply, not just draft, items 1–4 of the R140 fix list (`7c3e2b3`): plain words in
+`decide.md`; a report suggestion that does not propose a step already under way; no repeated
+cautions in the report; and clean closing messages after a manager approval (no contradiction,
+no internal steps, no repetition). Base workspace `7c3e2b3`, app `22e8229`. Open experiment only;
+general wording, no case examples. Offline tests and Ruff; docs and dashboard. No model call,
+play or bench without authorization.
+
 ## Replay the phone scenario after the cause-based playbook — intention, 2026-11-13
 
 Owner asks for a replay of `phone-driver-used-old-number` on open after `4046442`. Base workspace
