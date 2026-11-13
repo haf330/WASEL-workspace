@@ -1,5 +1,22 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R140 fixes 1–4 applied, not yet measured — 2026-11-13
+
+On owner request, four changes are applied in the open experiment:
+
+1. **Plain words in `decide.md`.** Take people's words at face value, including their plain
+   meaning; do not ask them to spell out what is already clear.
+2. **Report suggestion.** When the next step is already under way, `write_report.md` suggests no
+   action unless a problem is reported.
+3. **Report wording.** Each point is said once, and WASEL's limits are not restated.
+4. **Closing messages.** A new open-only `prompts/write_message.md` tells each person only their
+   part of the decision, with no internal steps, and states an action once. Code passes
+   `others_must_act` to the writer, and strips "closed" sentences while someone else must still
+   act. The split experiment is unchanged.
+
+192 offline tests and Ruff pass; the question set rebuilds. No model call yet. App `22e8229`
+unchanged; statuses stay 39/72.
+
 ## Cause-based playbook applied, not yet measured — 2026-11-13
 
 On owner approval, the open decider's playbook now comes from `open/playbook.json` instead of the

@@ -9,6 +9,8 @@ no internal steps, no repetition). Base workspace `7c3e2b3`, app `22e8229`. Open
 general wording, no case examples. Offline tests and Ruff; docs and dashboard. No model call,
 play or bench without authorization.
 
+**Result:** applied; 192 tests and Ruff pass; docs and dashboard updated.
+
 ## Replay the phone scenario after the cause-based playbook — intention, 2026-11-13
 
 Owner asks for a replay of `phone-driver-used-old-number` on open after `4046442`. Base workspace

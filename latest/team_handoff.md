@@ -1,5 +1,18 @@
 # Team handoff
 
+## R140 fixes 1–4 applied — awaiting measurement, 2026-11-13
+
+Intention `9181d77`. Applied:
+
+- **Item 1:** a plain-meaning rule in `decide.md`.
+- **Items 2–3:** the suggestion and no-repetition rules in `write_report.md`.
+- **Item 4:** a new open `prompts/write_message.md`, plus `OpenAgent._call` and `_send`, which
+  pass `others_must_act` and strip "closed" sentences while others must act.
+
+Tests: `test_closing_messages_do_not_close_while_someone_else_must_act` and pinned wording. 192
+tests and Ruff pass. Items 5–9 of the R140 list remain open. Next: one live play ending in a real
+manager instruction, then the 36-call question set, pending authorization.
+
 ## R140 replay — good until the suggestion; open fix list, 2026-11-13
 
 Intention `a3fbf3d`. The owner judged the replay of `phone-driver-used-old-number` good up to the

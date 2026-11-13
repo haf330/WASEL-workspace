@@ -259,6 +259,26 @@ class OpenTools(split.SplitTools):
 class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
     prompt_version = "coordination-open-test"
 
+    # Closing messages after a manager decision (owner, 2026-11-13, after R140).
+
+    def _others_must_act(self, tools, role: str) -> list[str]:
+        """Who else the latest manager decision asks to act, so this person is not told the case is closed."""
+        reads = [e.data["result"] for e in self._events(tools, "call") if e.data.get("name") == "read_decision"]
+        acting = (reads[-1] or {}).get("who_must_act") or [] if reads else []
+        return [other for other in acting if other != role]
+
+    async def _call(self, tools, name, content):
+        if name == "write_message" and content.get("kind") == "closing":
+            content = {**content, "others_must_act": self._others_must_act(tools, content["to"])}
+        return await super()._call(tools, name, content)
+
+    async def _send(self, case, tools, role, holder_step, written, kind, asks_to_act=None) -> list[str]:
+        if kind == "closing" and not asks_to_act and self._others_must_act(tools, role.value):
+            # The case is not finished while someone else must still act.
+            written = split.Written(text=split._without_closed(written.text),
+                                    arabic_text=written.arabic_text and split._without_closed(written.arabic_text))
+        return await super()._send(case, tools, role, holder_step, written, kind, asks_to_act)
+
     # The decider reads replies itself; code keeps them word for word.
 
     async def _read_replies(self, tools) -> None:

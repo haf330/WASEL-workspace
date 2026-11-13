@@ -399,3 +399,31 @@ def test_a_manager_task_after_the_report_reaches_the_decider(tmp_path, models):
     seen = models.m["decide"].seen[-1]
     assert seen["manager_instruction"] == "Ask the driver what time he called."
     assert seen["stage"] == "investigating"
+
+
+def test_closing_messages_do_not_close_while_someone_else_must_act(tmp_path, models):
+    # R140: the merchant was told "WASEL will check" and "the case is closed" together (owner, 2026-11-13).
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
+    models.queue("read_decision", {"kind": "approve", "quote": "Perfect", "what_happens": "The driver delivers today.",
+                                   "who_must_act": ["parcel_holder"], "task": None, "question_to_manager": None})
+    models.queue("write_message", {"text": "The branch is handling the next step. The case is closed on our side.",
+                                   "arabic_text": None},
+                 {"text": "The branch decided you deliver it today.", "arabic_text": None})
+    asyncio.run(play.reply("manager", "Perfect"))
+    closings = [seen for seen in models.m["write_message"].seen if seen.get("kind") == "closing"]
+    assert [c["others_must_act"] for c in closings] == [["parcel_holder"], []]
+    merchant = sent_to(play, "Merchant")[-1]
+    assert "handling the next step" in merchant and "closed" not in merchant
+    prompt = open_design.PROMPT["write_message"]
+    assert "If `others_must_act` names someone else, the case is not finished" in prompt
+    assert "Leave out steps between WASEL, the branch and other people" in prompt
+    assert "do not ask it or ask them to reply" in prompt
+    report = open_design.PROMPT["write_report"]
+    assert "do not suggest confirming what someone will report anyway" in report
+    assert "do not repeat a caution in several parts" in report
+    assert "do not ask someone to spell out what their words already make clear" in open_design.PROMPT["decide"]
