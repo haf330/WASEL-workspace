@@ -9,6 +9,8 @@ on its own, starting with "parcel not with the driver"), then run 36 read-only c
 points × 3) with `.env` loading for these calls only. Base workspace `bf63c1e`, app `22e8229`.
 Playbook and rendering only; tests and Ruff; grade against unchanged labels; compare with R141.
 
+**Result:** applied as `1bae3d2`; R142 recorded at 34/36. See the handoff.
+
 ## 36-call question-set baseline — intention, 2026-11-13
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3 samples) on the current open

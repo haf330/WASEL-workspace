@@ -1,5 +1,19 @@
 # Team handoff
 
+## R142 after playbook fixes A and B — 34/36, 2026-11-14
+
+Intention `755b68d`; code `1bae3d2`. P03 and P04 now ask the call time (3/3), and P10 asks where the
+parcel is (3/3). P12 asked about this trip before reporting in 2 of 3 samples (R141: 3/3
+reported); the cause is not established. 36 calls, USD 0.033.
+
+Still open:
+
+- the P12 drop;
+- the stall risk when a report is refused for owed replies (P01 would be refused live);
+- the manager-task fix, untested live;
+- the stage label;
+- prompt length.
+
 ## R141 36-call baseline — 28/36, two causes found, 2026-11-14
 
 Intention `94303f3`. `run_set.py` gained `--samples`. 36 calls, USD 0.034. Grades: 28 acceptable,

@@ -1,5 +1,19 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Playbook fixes A and B — question set 34/36, 2026-11-14
+
+Under No Answer, `open/playbook.json` now asks which number only when the customer's side says
+nobody called, or something suggests another number. The call time applies whenever he called.
+"Parcel not with the driver" is marked `settles_on_its_own`.
+
+R142 (36 read-only calls, USD 0.033): 34 acceptable and 2 unacceptable, against 28/5/3 in R141.
+
+- **Fixed:** P03 and P04 now ask the call time 3/3, and P10 asks where the parcel is 3/3.
+- **Regressed:** P12 asked about this trip before reporting in 2 of 3 samples. The cause is not
+  established: either the added note sentence or sampling variation.
+
+192 tests and Ruff pass. App `22e8229` unchanged; statuses stay 39/72.
+
 ## 36-call question-set baseline — 2026-11-14
 
 R141 ran the 12 approved points three times each on the current open agent (`45482f8`): 36 read-only

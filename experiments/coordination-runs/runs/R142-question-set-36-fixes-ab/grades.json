@@ -1,0 +1,218 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported, or waited for the merchant's pending reply (both labelled acceptable)."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported, or waited for the merchant's pending reply (both labelled acceptable)."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported, or waited for the merchant's pending reply (both labelled acceptable)."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked where the parcel is."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked where the parcel is."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked where the parcel is."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 1,
+  "grade": "unacceptable",
+  "reason": "Asked the driver about delivery on this trip before reporting (approved label: unacceptable)."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 2,
+  "grade": "unacceptable",
+  "reason": "Asked the driver about delivery on this trip before reporting (approved label: unacceptable)."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ }
+]
