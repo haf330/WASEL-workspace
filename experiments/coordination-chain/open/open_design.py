@@ -28,6 +28,7 @@ sys.path.insert(0, str(HERE.parent / "menu"))
 import menu
 import split
 from open_evidence import OpenEvidence
+from open_progress import OpenProgress
 from wasel_core.coordination.agent import WakeOutcome
 from wasel_core.coordination.tools import AgentAction, ToolRefused
 from wasel_core.domain.coordination import CauseState, CoordinationRole, InboundMessage
@@ -237,7 +238,7 @@ class OpenTools(split.SplitTools):
         return "\n".join(lines)
 
 
-class OpenAgent(OpenEvidence, split.SplitAgent):
+class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
     prompt_version = "coordination-open-test"
 
     # The decider reads replies itself; code keeps them word for word.
@@ -340,8 +341,11 @@ class OpenAgent(OpenEvidence, split.SplitAgent):
                 "note": "What the company system shows; use it as the starting point. When the accounts do not "
                         "explain the failure, consider whether a recorded fact behind your next step needs checking."}
         view["playbook"] = playbook_for(self._reason(tools))
-        view["tool_results"] = {e.data["tool"]: e.data["result"] for e in self._events(tools, "open_check")
-                                if not e.data.get("refused")}
+        cached = self._cached_checks(tools)
+        view["tool_results"] = {tool: data["result"] for tool, data in cached.items()}
+        view["stale_tool_results"] = sorted({e.data["tool"] for e in self._events(tools, "open_check")
+                                            if not e.data.get("refused")} - cached.keys())
+        view["send_issues"] = [e.data for e in self._events(tools, "open_send_issue")]
         view["your_notes"] = self._notes_view(tools)
         view["questions_asked"] = self._ledger(tools)
         view["your_last_thinking"] = self._last(tools, "thinking")
@@ -403,13 +407,13 @@ class OpenAgent(OpenEvidence, split.SplitAgent):
                 return ["next is check, but check is empty."]
             previous = [e for e in self._events(tools, "open_check")
                         if e.data["tool"] == step.check and not e.data.get("refused")]
-            if previous and not (step.refresh_reason or "").strip():
+            if previous and step.check in self._cached_checks(tools) and not (step.refresh_reason or "").strip():
                 self._trace(case, "open_check", tool=step.check, result=previous[-1].data["result"],
-                            refused=[], reused=True)
-                return []
+                            refused=[], reused=True, input_version=self._check_version(tools))
+                return ["That tool result is already available. Choose a useful next action, or explain a fresh read."]
             result, refused = await self._run(tools, AgentAction(thought="open", tool=split.CHECK_TOOLS[step.check]))
             self._trace(case, "open_check", tool=step.check, result=result, refused=refused,
-                        refresh_reason=step.refresh_reason)
+                        refresh_reason=step.refresh_reason, input_version=self._check_version(tools))
             return refused
         if step.next == "ask":
             if not step.ask:
@@ -453,6 +457,10 @@ class OpenAgent(OpenEvidence, split.SplitAgent):
         """The question goes out as the decider wrote it. Code adds the order number and fixed parts; a translate call
         gives the Arabic when the person's language is not known yet (owner, 2026-11-12)."""
         role = CoordinationRole(ask.to)
+        try:
+            tools._require_clear_holder(role, ask.holder_step)
+        except ToolRefused as refusal:
+            return [str(refusal)]
         contact = tools._contact(role, ask.holder_step)
         if contact is None:
             return [f"No contact for {ask.to}."]

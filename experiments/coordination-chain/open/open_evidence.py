@@ -11,6 +11,14 @@ def version(values):
 
 
 class OpenEvidence:
+    async def _load_confirm_values(self, tools):
+        details = await tools._details()
+        tools.open_detail_values = details.model_dump(mode="json", exclude={"observed_at"}) if details else None
+        if details:
+            current = details.current
+            tools.confirm_values = {field: getattr(current, field) if getattr(current, field) is not None else "-"
+                                    for field in ("customer_name", "customer_phone", "address", "order_price")}
+
     def _message_numbers(self, tools):
         events = self._events(tools, "open_message_identity")
         numbers = {e.data["message_id"]: e.data["number"] for e in events}
@@ -42,6 +50,7 @@ class OpenEvidence:
             result[numbers[str(message.message_id)]] = {
                 "from" if isinstance(message, InboundMessage) else "to": role,
                 "message_id": str(message.message_id), "thread_id": str(message.thread_id),
+                "who": tools.store.load_thread(message.thread_id).recipient.recipient_reference,
                 "holder_step": steps.get(str(message.thread_id))}
         return result
 

@@ -22,6 +22,13 @@ and source-direction validation implemented. 165 affected offline checks and Ruf
 Confirmation semantics remain pending real model verification. Continue directly with
 progress/effects and remaining approved groups; no new model call or live play/bench.
 
+### Progress increment checkpoint
+
+Send uncertainty no longer becomes an asked question; known input changes invalidate
+cached tools, repeated cached work stops, holder selection is checked before translation,
+and refused follow-through stays open for the manager. 169 offline checks and Ruff pass.
+Continue with decision guidance and measurement; no new model call/play/bench yet.
+
 ## Implement revised coordination plan — first increment, 2026-11-13
 
 Owner authorizes starting the revised five-part plan after instruction research.

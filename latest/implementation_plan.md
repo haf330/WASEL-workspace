@@ -1,5 +1,20 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Revised plan group 3 — effects and progress, 2026-11-13
+
+Open records a question only after a successful send. Failed/uncertain sends retain
+their outbound identity and flag an unresolved outcome for staff; at-most-once sending
+is unchanged. Tool results are bound to observed order/details inputs, excluding read
+timestamps; changed inputs invalidate cache eligibility. Reusing an unchanged result
+returns no-progress feedback, so repeated internal work reaches the existing stop
+limit. Holder selection is validated before translation. Refused follow-through
+cannot close against the original manager decision; an end-to-end regression test
+reproduces and prevents that closure. Split/menu/facts and app `22e8229` are unchanged.
+169 affected offline checks and Ruff pass. Decision guidance and measurement continue.
+No additional model call, live play or bench. External freshness and semantic judgment
+are not guaranteed by input hashes or source checks.
+
+
 ## Revised plan group 2 — evidence mechanics, 2026-11-13
 
 Open now binds confirmations to the values actually sent, reads later corrections,
