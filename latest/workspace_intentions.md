@@ -1,5 +1,17 @@
 # Workspace intentions
 
+## One live check of code gates — intention, 2026-11-13
+
+Owner (haf330): "shall we try on a scenario ?" authorizes one live owner-played scenario.
+Choose `refused-price-disagreement` with `--agent open` to compare the R126 failure
+against code gates `c4298c1`; application redesign `22e8229`. Quote every outgoing
+message exactly, show decider notes/reasons and gate transitions from `play.py trace`
+after replies, give brief feedback, and show sheets on request. No code/prompt edits
+during play, no other scenario or bench, no full reliability claim from one case.
+Credential loading only remains authorized; prohibited workbook/private data paths
+stay unopened. Publish intention before start, reserve run number and close records
+and handoff afterwards. Intent only; gate behavior not yet verified live.
+
 ## Implement code-first investigation gates — intention, 2026-11-13
 
 Owner (haf330) authorized "go on" after accepting evidence-first ordering, code gates now (separate model gate later), and manager referral before feasibility for options outside WASEL authority. Base workspace `bd5f881`, application redesign `22e8229`. Implement only workspace open experiment: code phases for evidence, handling, trip feasibility and authorized corrected-number call; report/handoff available when unresolved. Evidence transition requires driver/customer account citations, obstacle citation and successful current/original order-details check. Handling records a sourced unchanged-delivery or corrected-number path; other/unknown authority goes to manager before feasibility. Record exact transition evidence and invalidation on new replies/record inputs, preserve volunteered availability, use neutral handling and fixed feasibility/request messages, and keep free evidence questions as model judgments (no code guarantee of semantic neutrality). No new price-change/execution authority or parcel-specific rule. Tests exercise actual gates, refusal/restart/source/stale evidence and R126-shaped progression; offline only, no new live play or bench. Prompt/model behavior remains unverified live. Update README, three living documents, dashboard evidence/export and handoff; review product README, no application/menu/facts edits. Publish this intention before implementation; commit verified work in owner name only.
