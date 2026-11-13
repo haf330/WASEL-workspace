@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Frozen question-choice set — intention, 2026-11-13
+
+Owner approves proposal 4 of the question-judgment research (`61a9726`) and asks to
+approve the set too. Base workspace `61a9726`, app `22e8229`. Freeze 8–12 decision
+points from saved open plays as exact decide inputs. Propose acceptable/unacceptable
+next actions per point with reasons, and present them for owner approval before the set
+is final. Offline only: no model call, prompt/runtime change, play or bench until the owner
+approves the labels and a separate run. Keep the set under `experiments/`. Owner-only commits.
+
 ## Research why the model picks weak questions — intention, 2026-11-13
 
 Owner asks why the open agent's model-level judgment is off (R129/R130: questions
