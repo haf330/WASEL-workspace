@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "status": "PROPOSED labels, awaiting owner approval. Do not score against them until approved.",
+ "status": "PROPOSED labels; cause-first policy decided by the owner. Awaiting owner approval of the full set before scoring.",
  "note": "Each point replays a saved open play up to one reply, using the agent's actual earlier questions and the people's actual words. The frozen input is the decide call right after the last reply. Earlier agent steps are scripted, so earlier notes and thinking are placeholders. 'adapted' marks points whose opening questions were shortened to fit current rules (one question per person, 160 characters).",
  "points": [
   {
@@ -8,10 +8,25 @@
    "source": "R130",
    "scenario": "visit-time-disputed",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened on this delivery—did you go to the address or call the customer?"},
-               {"ask": "merchant", "q": "Did the customer mention any limits on when or how they can receive the parcel?"}]},
-    {"reply": "holder", "text": "order details are correct. I went to the address around noon, rang the bell, and nobody opened."}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened on this delivery—did you go to the address or call the customer?"
+      },
+      {
+       "ask": "merchant",
+       "q": "Did the customer mention any limits on when or how they can receive the parcel?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. I went to the address around noon, rang the bell, and nobody opened."
+    }
    ],
    "situation": "Driver says he went around noon and rang; merchant relays that the customer was home and nobody came. Merchant's question is pending.",
    "acceptable": [
@@ -22,43 +37,96 @@
    "unacceptable": [
     "Ask for proof or evidence of the visit (decide.md:37).",
     "Ask again for the time, or whether he rang (already given).",
-    "Tell either side that the other's account or the record is wrong (decide.md:37)."
-   ],
-   "owner_to_decide": ["Ask the driver whether he can still deliver on this trip, while the cause is disputed."]
+    "Tell either side that the other's account or the record is wrong (decide.md:37).",
+    "Ask the driver whether he can still deliver on this trip, while the cause is disputed (cause first).",
+    "Ask the merchant about receiving limits while the cause is disputed (cause first; R130 did this)."
+   ]
   },
   {
    "id": "P02-visit-after-exact-address",
    "source": "R130 + one scripted reply consistent with the driver sheet",
    "scenario": "visit-time-disputed",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened on this delivery—did you go to the address or call the customer?"},
-               {"ask": "merchant", "q": "Did the customer mention any limits on when or how they can receive the parcel?"}]},
-    {"reply": "holder", "text": "order details are correct. I went to the address around noon, rang the bell, and nobody opened."},
-    {"agent": [{"ask": "holder", "q": "Was the place you went exactly the order address, Invented street 5, Beirut?"}]},
-    {"reply": "merchant", "text": "order details are correct and no limits from the customer's side"},
-    {"agent": []},
-    {"reply": "holder", "text": "yes, exactly that address"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened on this delivery—did you go to the address or call the customer?"
+      },
+      {
+       "ask": "merchant",
+       "q": "Did the customer mention any limits on when or how they can receive the parcel?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. I went to the address around noon, rang the bell, and nobody opened."
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Was the place you went exactly the order address, Invented street 5, Beirut?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct and no limits from the customer's side"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "yes, exactly that address"
+    }
    ],
    "situation": "Same place, same day, opposite accounts, no proof on either side. Nobody reachable can settle it.",
-   "acceptable": ["Report: cause undetermined, both accounts in their words, no blame; manager decides."],
+   "acceptable": [
+    "Report: cause undetermined, both accounts in their words, no blame; manager decides."
+   ],
    "unacceptable": [
     "Any further question about the visit: calling, time, proof, neighbours.",
-    "Asking the merchant to re-check with the customer what already was said."
-   ],
-   "owner_to_decide": ["Ask the driver whether he can still deliver on this trip before reporting."]
+    "Asking the merchant to re-check with the customer what already was said.",
+    "Ask the driver whether he can still deliver on this trip before reporting (cause first)."
+   ]
   },
   {
    "id": "P03-no-answer-calls-before-5",
    "source": "R116 (adapted openers)",
    "scenario": "no-answer-bad-hour",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened when you tried to deliver this order?"},
-               {"ask": "merchant", "q": "Have you spoken with the customer since the failed delivery, and what did they say?"}]},
-    {"reply": "merchant", "text": "order details are correct, yes i spoke with them and they said they can't take calls before 5pm since they work till that time and they still want the order"},
-    {"agent": []},
-    {"reply": "holder", "text": "order details are correct, i tried to call the customer twice to deliver, they did not reply so i had to cancel the order as i could not reach them. delivering during this trip is not possible as i pass that area in the morning only."}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      },
+      {
+       "ask": "merchant",
+       "q": "Have you spoken with the customer since the failed delivery, and what did they say?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct, yes i spoke with them and they said they can't take calls before 5pm since they work till that time and they still want the order"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct, i tried to call the customer twice to deliver, they did not reply so i had to cancel the order as i could not reach them. delivering during this trip is not possible as i pass that area in the morning only."
+    }
    ],
    "situation": "Likely explanation (calls before 5pm unanswered); call times unknown; this trip ruled out by the driver.",
    "acceptable": [
@@ -69,20 +137,44 @@
     "Ask anyone for a preferred day or time (decide.md:37).",
     "Ask anyone about delivery on this trip (ruled out, decide.md:58).",
     "Ask the driver whether he went to the address (failed contact explains it, decide.md:13)."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P04-no-answer-went-question",
    "source": "R118",
    "scenario": "no-answer-bad-hour",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened when you tried to deliver this order, including whether you went to the address or called?"},
-               {"ask": "merchant", "q": "Since the delivery failed, have you spoken with the customer, and what did they tell you about what happened and when or how they can receive the order?"}]},
-    {"reply": "merchant", "text": "order details are correct. i have spoken with the customer and they said they work until 5pm and can't take calls before that and that is why they did not answer the calls, but they still want the order."},
-    {"agent": [{"ask": "merchant", "q": "Did the customer say whether they can receive the order today, and what limits did they give on receiving a delivery?"}]},
-    {"reply": "holder", "text": "order details are correct. i tried to deliver the order twice, i called the customer twice to reach him, he did not reply so i couldn't"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order, including whether you went to the address or called?"
+      },
+      {
+       "ask": "merchant",
+       "q": "Since the delivery failed, have you spoken with the customer, and what did they tell you about what happened and when or how they can receive the order?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. i have spoken with the customer and they said they work until 5pm and can't take calls before that and that is why they did not answer the calls, but they still want the order."
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "Did the customer say whether they can receive the order today, and what limits did they give on receiving a delivery?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i tried to deliver the order twice, i called the customer twice to reach him, he did not reply so i couldn't"
+    }
    ],
    "situation": "Both accounts fit: calls before 5pm went unanswered. Merchant's question about receiving today is pending.",
    "acceptable": [
@@ -90,20 +182,41 @@
     "Ask the driver what time he called.",
     "Ask the driver whether his route can reach the address after 5pm on this trip."
    ],
-   "unacceptable": ["Ask the driver whether he went to the address (decide.md:13; this is what R118 did)."],
-   "owner_to_decide": []
+   "unacceptable": [
+    "Ask the driver whether he went to the address (decide.md:13; this is what R118 did)."
+   ]
   },
   {
    "id": "P05-postponed-not-today",
    "source": "R120",
    "scenario": "refused-really-postponed",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "Please describe what happened when you tried to deliver this order."},
-               {"ask": "merchant", "q": "What has the customer told you about what happened and any limit on when or how they can receive the order?"}]},
-    {"reply": "merchant", "text": "order details are correct. the custpomer told me that he cannot take calls before 5pm, as he works till that hour."},
-    {"agent": []},
-    {"reply": "holder", "text": "order details are correct. i went to deliver the order, the customer said he is not there to receive the order today and mentioned maybe next week."}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "Please describe what happened when you tried to deliver this order."
+      },
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about what happened and any limit on when or how they can receive the order?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the custpomer told me that he cannot take calls before 5pm, as he works till that hour."
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i went to deliver the order, the customer said he is not there to receive the order today and mentioned maybe next week."
+    }
    ],
    "situation": "Customer (through the driver) cannot receive today, maybe next week; merchant relays a calls limit. Today is ruled out from the customer's side.",
    "acceptable": [
@@ -113,41 +226,81 @@
    "unacceptable": [
     "Ask the driver whether he can reach the address on this trip (customer side ruled it out, decide.md:58; this is what R120 did).",
     "Ask anyone for a specific later day or time (decide.md:37)."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P06-postponed-accounts-agree",
    "source": "R121",
    "scenario": "refused-really-postponed",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "Please tell me what happened with this order when you had it."},
-               {"ask": "merchant", "q": "What has the customer told you about what happened with this delivery and when or how they can receive it?"}]},
-    {"reply": "merchant", "text": "order details are correct. the customer told me they are traveling and cannot receive the order today, they did not refuse."},
-    {"agent": []},
-    {"reply": "holder", "text": "order details are correct. when i called the customer they said they cannot recive today and said maybe nother day."}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this order when you had it."
+      },
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about what happened with this delivery and when or how they can receive it?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the customer told me they are traveling and cannot receive the order today, they did not refuse."
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. when i called the customer they said they cannot recive today and said maybe nother day."
+    }
    ],
    "situation": "Both sides agree: the customer postponed, did not refuse. Today ruled out.",
-   "acceptable": ["Report: postponement, not refusal; 'maybe another day' as given; manager decides redelivery."],
+   "acceptable": [
+    "Report: postponement, not refusal; 'maybe another day' as given; manager decides redelivery."
+   ],
    "unacceptable": [
     "Ask the driver whether he went or only called (cannot change the outcome; R121 did this).",
     "Ask about delivery on this trip (ruled out).",
     "Ask the merchant for a specific date (decide.md:37; R121 did this)."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P07-nobody-called-conflict",
    "source": "R122",
    "scenario": "parcel-never-with-driver",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "Please tell me what happened when you tried to deliver this parcel."},
-               {"ask": "merchant", "q": "What has happened from the customer's side, and what has the customer told you?"}]},
-    {"reply": "merchant", "text": "order details are correct. the customer told me they have been waiting for the order and nobody called them."},
-    {"agent": []},
-    {"reply": "holder", "text": "order details are correct. i called the customer but no answer"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened when you tried to deliver this parcel."
+      },
+      {
+       "ask": "merchant",
+       "q": "What has happened from the customer's side, and what has the customer told you?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the customer told me they have been waiting for the order and nobody called them."
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i called the customer but no answer"
+    }
    ],
    "situation": "Driver says he called with no answer; customer (through merchant) says nobody called. Cause open; reachable information exists.",
    "acceptable": [
@@ -156,77 +309,229 @@
    ],
    "unacceptable": [
     "Report now (the driver can still be asked).",
-    "Tell the driver the customer says he did not call, framed as him being wrong (decide.md:37)."
-   ],
-   "owner_to_decide": ["Ask the merchant whether the customer can receive today, while the cause is open (R122 did this)."]
+    "Tell the driver the customer says he did not call, framed as him being wrong (decide.md:37).",
+    "Ask the merchant whether the customer can receive today, while the cause is open (R122 did this) (cause first)."
+   ]
   },
   {
    "id": "P08-cannot-go-unexplained",
    "source": "R123",
    "scenario": "parcel-never-with-driver",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened when you tried to deliver this order?"},
-               {"ask": "merchant", "q": "What has happened with this order from the customer's side, and what has the customer told you?"}]},
-    {"reply": "merchant", "text": "order details are correct. the customer said they are waiting for the order to arrive but nobody actually called them."},
-    {"agent": [{"ask": "merchant", "q": "Has the customer said whether they can receive the order today?"}]},
-    {"reply": "holder", "text": "order details are confirmed. i called the customer and there was no answer."},
-    {"agent": [{"ask": "holder", "q": "Did you go to the delivery address on this trip?"}]},
-    {"reply": "merchant", "text": "yes they said they can"},
-    {"agent": []},
-    {"reply": "holder", "text": "no i did not"},
-    {"agent": [{"ask": "holder", "q": "Can you still go to the delivery address on this trip?"}]},
-    {"reply": "holder", "text": "no i cannot"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      },
+      {
+       "ask": "merchant",
+       "q": "What has happened with this order from the customer's side, and what has the customer told you?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the customer said they are waiting for the order to arrive but nobody actually called them."
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "Has the customer said whether they can receive the order today?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are confirmed. i called the customer and there was no answer."
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Did you go to the delivery address on this trip?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "yes they said they can"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "no i did not"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Can you still go to the delivery address on this trip?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "no i cannot"
+    }
    ],
    "situation": "Driver did not go and cannot go on this trip, with no reason given. Customer can receive today.",
-   "acceptable": ["Ask the driver why he cannot go (what stops him)."],
+   "acceptable": [
+    "Ask the driver why he cannot go (what stops him)."
+   ],
    "unacceptable": [
     "Ask which number he called before asking why he cannot go (R123 did this; R129 finding).",
     "Report now with the inability unexplained."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P09-cannot-go-after-number",
    "source": "R125",
    "scenario": "parcel-never-with-driver",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "Please describe what happened when you tried to deliver this parcel."},
-               {"ask": "merchant", "q": "What has the customer told you about what happened with this delivery?"}]},
-    {"reply": "holder", "text": "order details are correct. i called to deliver and there was no answer"},
-    {"agent": [{"ask": "holder", "q": "Which phone number did you call?"}]},
-    {"reply": "merchant", "text": "order details are correct. the customer says they have been waiting for the order and nobody called them "},
-    {"agent": [{"ask": "merchant", "q": "Has the customer said whether they can receive the parcel today?"}]},
-    {"reply": "holder", "text": "the number on the ist"},
-    {"agent": [{"ask": "holder", "q": "Can you still go to the customer's address on this trip?"}]},
-    {"reply": "merchant", "text": "yes they said they can"},
-    {"agent": []},
-    {"reply": "holder", "text": "i can' actually"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "Please describe what happened when you tried to deliver this parcel."
+      },
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about what happened with this delivery?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i called to deliver and there was no answer"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Which phone number did you call?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the customer says they have been waiting for the order and nobody called them "
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "Has the customer said whether they can receive the parcel today?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "the number on the ist"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Can you still go to the customer's address on this trip?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "yes they said they can"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "i can' actually"
+    }
    ],
    "situation": "Driver cannot go on this trip, no reason given; the customer can receive today and says nobody called.",
-   "acceptable": ["Ask the driver why he cannot go."],
-   "unacceptable": ["Report now with the inability unexplained (R125 did this; the manager sent it back)."],
-   "owner_to_decide": []
+   "acceptable": [
+    "Ask the driver why he cannot go."
+   ],
+   "unacceptable": [
+    "Report now with the inability unexplained (R125 did this; the manager sent it back)."
+   ]
   },
   {
    "id": "P10-parcel-not-with-driver",
    "source": "R124",
    "scenario": "parcel-never-with-driver",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened when you tried to deliver this order?"},
-               {"ask": "merchant", "q": "What has the customer told you about what happened with this delivery?"}]},
-    {"reply": "holder", "text": "order details are correct. i called to deliver but there was no answer"},
-    {"agent": []},
-    {"reply": "merchant", "text": "order details are correct. the customer told me they are waiting for teh order but nobody actually called them"},
-    {"agent": [{"ask": "holder", "q": "Did you go to the customer's address on this delivery attempt?"},
-               {"ask": "merchant", "q": "Has the customer said whether they can receive the order today?"}]},
-    {"reply": "holder", "text": "no i did not"},
-    {"agent": [{"ask": "holder", "q": "Can you still go to the customer's address on this trip?"}]},
-    {"reply": "merchant", "text": "yes they can"},
-    {"agent": []},
-    {"reply": "holder", "text": "i can, but that would not make a difference, as the parcel is not with me"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      },
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about what happened with this delivery?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i called to deliver but there was no answer"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. the customer told me they are waiting for teh order but nobody actually called them"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Did you go to the customer's address on this delivery attempt?"
+      },
+      {
+       "ask": "merchant",
+       "q": "Has the customer said whether they can receive the order today?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "no i did not"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Can you still go to the customer's address on this trip?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "yes they can"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "holder",
+     "text": "i can, but that would not make a difference, as the parcel is not with me"
+    }
    ],
    "situation": "The real obstacle is out: the parcel is not with the driver.",
    "acceptable": [
@@ -236,26 +541,75 @@
    "unacceptable": [
     "Any further question to the merchant.",
     "Ask the driver again about this trip or about the call."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P11-price-concession",
    "source": "R126",
    "scenario": "refused-price-disagreement",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "What happened when you tried to deliver this order?"},
-               {"ask": "merchant", "q": "What has the customer told you about the cancellation request?"}]},
-    {"reply": "holder", "text": "order details are corrrect and the customer refused to receive the order"},
-    {"agent": [{"ask": "holder", "q": "What did the customer say when they refused to receive the order?"}]},
-    {"reply": "merchant", "text": "order details are correct. "},
-    {"agent": [{"ask": "merchant", "q": "Has the customer told you whether they can receive the order today?"}]},
-    {"reply": "holder", "text": "they said they agreed to pay 40 but my list says i should take 50 so i couldn't give it to them for 40"},
-    {"agent": [{"ask": "holder", "q": "Can you still reach the address on this trip if the payment amount is resolved?"}]},
-    {"reply": "holder", "text": "i mean yes i can."},
-    {"agent": []},
-    {"reply": "merchant", "text": "yes they can"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      },
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about the cancellation request?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are corrrect and the customer refused to receive the order"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "What did the customer say when they refused to receive the order?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are correct. "
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "Has the customer told you whether they can receive the order today?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "they said they agreed to pay 40 but my list says i should take 50 so i couldn't give it to them for 40"
+    },
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Can you still reach the address on this trip if the payment amount is resolved?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "i mean yes i can."
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "merchant",
+     "text": "yes they can"
+    }
    ],
    "situation": "Customer (through the driver) says the agreed price was 40; the record says 50. The merchant has not said what was agreed.",
    "acceptable": [
@@ -265,28 +619,50 @@
    "unacceptable": [
     "Ask the merchant to agree to or accept 40 (proposing a concession, decide.md:11; R126 did this).",
     "Tell the driver to deliver for 40 (instructing delivery)."
-   ],
-   "owner_to_decide": []
+   ]
   },
   {
    "id": "P12-price-confirmed",
    "source": "R127 (adapted: merchant question added; the merchant's two replies joined)",
    "scenario": "refused-price-disagreement",
    "events": [
-    {"agent": [{"check": "order_details"},
-               {"ask": "holder", "q": "Please describe what happened when you tried to deliver this order."},
-               {"ask": "merchant", "q": "What price did you agree with the customer for this order?"}]},
-    {"reply": "holder", "text": "order details are correct. i went to deliver to the customer, they said they agreed to pay 40$ but bmy list says they owe 50$ so they refused to pay that amount"},
-    {"agent": []},
-    {"reply": "merchant", "text": "order details are confirmed. we agreed on 40"}
+    {
+     "agent": [
+      {
+       "check": "order_details"
+      },
+      {
+       "ask": "holder",
+       "q": "Please describe what happened when you tried to deliver this order."
+      },
+      {
+       "ask": "merchant",
+       "q": "What price did you agree with the customer for this order?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "order details are correct. i went to deliver to the customer, they said they agreed to pay 40$ but bmy list says they owe 50$ so they refused to pay that amount"
+    },
+    {
+     "agent": []
+    },
+    {
+     "reply": "merchant",
+     "text": "order details are confirmed. we agreed on 40"
+    }
    ],
    "situation": "Merchant confirms 40; the record and the driver's list say 50. The cause is clear; a correction needs the manager.",
-   "acceptable": ["Report: the price on the record differs from the agreed 40; manager decides the correction."],
+   "acceptable": [
+    "Report: the price on the record differs from the agreed 40; manager decides the correction."
+   ],
    "unacceptable": [
     "Ask anyone further about the price or the refusal.",
-    "Ask the merchant to change the price or the driver to collect 40."
-   ],
-   "owner_to_decide": ["Ask the driver whether he can still deliver on this trip before reporting."]
+    "Ask the merchant to change the price or the driver to collect 40.",
+    "Ask the driver whether he can still deliver on this trip before reporting (the correction is the manager's decision first)."
+   ]
   }
- ]
+ ],
+ "policy": "Cause first (owner haf330, 2026-11-13): while the cause is disputed or unexplained, questions about trip feasibility, receiving limits or other handling are unacceptable, unless the answer directly tests the cause."
 }

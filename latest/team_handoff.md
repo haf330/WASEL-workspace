@@ -6,8 +6,9 @@ Owner approved building proposal 4 and asked to approve the set. Intention `d030
 `experiments/coordination-chain/open/question_set/` holds 12 decision points from
 R116–R130 with proposed acceptable/unacceptable/owner-to-decide labels and an
 offline builder (scripted models; 12 inputs built, no provider call). Earlier agent
-notes/thinking are placeholders; P02, P03 and P12 are adapted. Labels are not
-approved and nothing is scored. Running needs separate authorization of call count.
+notes/thinking are placeholders; P02, P03 and P12 are adapted. Owner decided
+cause first (2026-11-13): handling questions while the cause is open are unacceptable
+unless they test the cause. Full set not yet approved; nothing is scored. Running needs separate authorization of call count.
 
 ## Question-judgment research — recorded, 2026-11-13
 
