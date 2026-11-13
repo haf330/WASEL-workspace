@@ -1,5 +1,15 @@
 # Team handoff
 
+## Cause-based checklist cleanup — drafted, awaiting owner review, 2026-11-13
+
+[Draft](../experiments/coordination-chain/open/checklist_cleanup_draft_2026-11-13.md). Every item
+in `menu/checklists.json` was audited. Conditions only say "called" or "went", so questions for
+already-settled causes keep showing: K3, P4 and P5 in R139, and H3/H6 in R135. The draft proposes
+an open-only `playbook.json` of causes, each with its test questions and its action once
+established. It narrows K3, N5, P4, P5, R3, R5/R6, E6/C1 and H6; drops C2 and H3 as questions;
+and adds a request rule covering a wrong number dialled. `menu` is unchanged. Not applied; no
+model call.
+
 ## Fix 1 cancelled; R139 replay stopped; checklist cleanup next — 2026-11-13
 
 Intention `9a57da9`. The R139 replay of `phone-driver-used-old-number` (11 calls, USD 0.0081) was
