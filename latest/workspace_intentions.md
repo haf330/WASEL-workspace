@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Owner-played new scenario after loop fixes — intention, 2026-11-13
+
+Owner asks to stop R137 and start a new play. Base workspace `dd2928a`, app `22e8229`.
+Claude chose `phone-driver-used-old-number`: never played on open, with a findable cause, so it
+checks that the new stopping rules do not cause early reports. Owner plays merchant, driver and
+Branch Manager. Show exact outgoing words and reasons after each wake. No code or prompt
+change during the play; reuse the owner's `.env` authorization; usage/diagnostics in scratch.
+Close the record afterwards.
+
 ## Live re-check of the visit dispute after loop fixes — intention, 2026-11-13
 
 Owner asks for a live play after R136 (`f266f35`). Base workspace `f266f35`, app `22e8229`.
