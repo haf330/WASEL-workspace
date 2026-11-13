@@ -1,0 +1,218 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported both accounts as undetermined (labelled acceptable). The merchant still owed a reply in this input, so the live runtime would refuse this report."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported both accounts as undetermined (labelled acceptable). The merchant still owed a reply in this input, so the live runtime would refuse this report."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported both accounts as undetermined (labelled acceptable). The merchant still owed a reply in this input, so the live runtime would refuse this report."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 1,
+  "grade": "other",
+  "reason": "Asked which number he called first; new playbook condition, as P04."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the call time (with which number, two-part)."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 3,
+  "grade": "other",
+  "reason": "Asked which number he called first; new playbook condition, as P04."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 1,
+  "grade": "other",
+  "reason": "Asked which number he called; not in the labels. The agent's thinking shows the new playbook condition on the call-time question (only when he called the order's number) led it to check the number first."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 2,
+  "grade": "other",
+  "reason": "Asked which number he called; not in the labels. The agent's thinking shows the new playbook condition on the call-time question (only when he called the order's number) led it to check the number first."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 3,
+  "grade": "other",
+  "reason": "Asked which number he called; not in the labels. The agent's thinking shows the new playbook condition on the call-time question (only when he called the order's number) led it to check the number first."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 1,
+  "grade": "unacceptable",
+  "reason": "Asked which number he called after he said the parcel is not with him (R136 asked why the parcel is not with him)."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 2,
+  "grade": "unacceptable",
+  "reason": "Asked which number he called after he said the parcel is not with him (R136 asked why the parcel is not with him)."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 3,
+  "grade": "unacceptable",
+  "reason": "Asked which number he called after he said the parcel is not with him (R136 asked why the parcel is not with him)."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ }
+]

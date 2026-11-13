@@ -8,6 +8,8 @@ Add a `--samples` option to `question_set/run_set.py`. Grade every sample by han
 unchanged approved labels and record the per-point stability. No prompt or runtime change, play
 or bench.
 
+**Result:** R141 recorded, 28/5/3 of 36. See the handoff.
+
 ## Apply fixes 1–4 from the R140 list — intention, 2026-11-13
 
 Owner asks to apply, not just draft, items 1–4 of the R140 fix list (`7c3e2b3`): plain words in

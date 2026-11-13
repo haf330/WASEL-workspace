@@ -1,5 +1,18 @@
 # Team handoff
 
+## R141 36-call baseline — 28/36, two causes found, 2026-11-14
+
+Intention `94303f3`. `run_set.py` gained `--samples`. 36 calls, USD 0.034. Grades: 28 acceptable,
+5 other, 3 unacceptable; ten of twelve points gave the same decision in all three samples.
+
+- **P03 and P04:** the agent asks the number before the call time. The cause is the call-time
+  condition added in the cleanup (`N5`: only when he called the order's number).
+- **P10:** it asks the number after the parcel was found missing.
+- **P01:** it reports while the merchant still owes a reply. That report would be refused live
+  (fix 1 is cancelled).
+
+Fixes await owner direction.
+
 ## R140 fixes 1–4 applied — awaiting measurement, 2026-11-13
 
 Intention `9181d77`. Applied:

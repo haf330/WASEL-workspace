@@ -26,7 +26,7 @@ from wasel_runtime.geography.usage import UsageLedger
 open_design = checks.open_design
 
 
-async def run(output, credentials, change, label, only):
+async def run(output, credentials, change, label, only, samples):
     results_path = output / "results.json"
     if results_path.exists():
         raise SystemExit("Results already exist; do not silently repeat paid calls.")
@@ -44,7 +44,7 @@ async def run(output, credentials, change, label, only):
     ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
     record = checks.run_records.begin(
         probe="question-set", label=label, change=change,
-        settings_path=checks.SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=1,
+        settings_path=checks.SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=samples,
         only=[item["id"] for item in snapshots], output=output,
         runtime_values=open_design.runtime_identity())
     record.manifest["fixed_inputs"] = snapshots
@@ -54,10 +54,10 @@ async def run(output, credentials, change, label, only):
     calls = open_design.OpenCalls({"decide": LiveCoordinationModel(
         settings, schema=open_design.SCHEMAS["decide"].model_json_schema(), schema_name="open_decide")})
     results = []
-    for snapshot in snapshots:
+    for snapshot, sample in [(s, n) for s in snapshots for n in range(1, samples + 1)]:
         context = EvaluationContext(settings.limits, ledger)
         trace = []
-        result = {"id": snapshot["id"], "call": "decide", "trace": trace}
+        result = {"id": snapshot["id"], "sample": sample, "call": "decide", "trace": trace}
         try:
             step = await calls.ask("decide", snapshot["content"], context,
                                    lambda kind, trace=trace, **data: trace.append({"kind": kind, "data": data}))
@@ -67,7 +67,7 @@ async def run(output, credentials, change, label, only):
         result["model_events"] = context.events
         results.append(result)
         checks.save(results_path, results)
-        print(json.dumps({k: result[k] for k in ("id", "proposal", "error") if k in result},
+        print(json.dumps({k: result[k] for k in ("id", "sample", "proposal", "error") if k in result},
                          ensure_ascii=False), flush=True)
     record.manifest["read_only_results"] = results
     record.finish({"read_only_checks": len(results)}, results)
@@ -82,5 +82,6 @@ if __name__ == "__main__":
     parser.add_argument("--change", required=True)
     parser.add_argument("--label", required=True, help="Run label in the record, e.g. question-set-faithful.")
     parser.add_argument("--only", nargs="*", default=[], help="Point ids to run; default all.")
+    parser.add_argument("--samples", type=int, default=1, help="Independent decide calls per point.")
     args = parser.parse_args()
-    asyncio.run(run(args.output, args.credentials, args.change, args.label, args.only))
+    asyncio.run(run(args.output, args.credentials, args.change, args.label, args.only, args.samples))

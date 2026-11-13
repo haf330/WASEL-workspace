@@ -1,5 +1,21 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## 36-call question-set baseline — 2026-11-14
+
+R141 ran the 12 approved points three times each on the current open agent (`45482f8`): 36 read-only
+Luna calls, USD 0.034. Hand grades: 28 acceptable, 5 other, 3 unacceptable.
+
+- **Stable:** nine points were acceptable in all three samples, including every reporting point.
+  The agent never reported early. Ten of the twelve points gave the same decision in all three
+  samples, so run-to-run variance is low here.
+- **P03 (1/3) and P04 (0/3):** the agent asked which number was called before the call time. The
+  cleanup's narrowed condition on the call-time question caused this.
+- **P10 (0/3):** it asked which number was called after the parcel was found missing.
+- **P01 caveat:** it reports while the merchant still owes a reply, which the live runtime refuses
+  now that fix 1 is cancelled.
+
+No reliability claim beyond this set. App `22e8229` unchanged; statuses stay 39/72.
+
 ## R140 fixes 1–4 applied, not yet measured — 2026-11-13
 
 On owner request, four changes are applied in the open experiment:
