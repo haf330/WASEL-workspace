@@ -1,12 +1,29 @@
 # Team handoff
 
+## Prior Claude/Astra research review — discussion, 2026-11-13
+
+Owner asks whether every scenario must be predicted. Reviewed
+[Claude round 1](../experiments/coordination-rethink/claude-round1.md) and
+[Claude/Astra research](../experiments/coordination-chain/research_playbook_limits_2026-11-12.md).
+Both warn against brittle scripts and unsupported reliability claims; Astra explicitly
+recommends no fixed investigation sequence/semantic label gates. Recent approved gates
+depart from that advice. R127 observed shortcut: after merchant says agreed 40, decider
+records handling unknown, and code moves directly to manager without a handling question.
+Three evidence records, earlier misattribution of customer's price claim as driver
+correction, and malformed report sentence also observed. Report sent; no manager reply,
+decision or operational result. Separate not-yet-asked from unresolved-after-inquiry is
+an identified design gap, not an approved fix. No evidence that Luna inherently cannot
+do task; no proof a stronger model or reviewer fixes it. Recommended direction remains
+proposal only. Intention `298d893` preceded substantive review. No code/prompt edits,
+new model calls/replies/plays/bench, or external source verification. R127 stays open.
+
 ## Live code-gate check — active, 2026-11-13
 
 haf330 asked to try a scenario after gates `c4298c1`. Reserve one owner-played
 `refused-price-disagreement` run on open, application redesign `22e8229` unchanged.
 No code/prompt edits during it, no other scenario or bench. Show exact messages,
 decider notes/reasons and gate transitions. Outcome pending; publish intention first,
-R127 started and sent both opening questions after checking the current/original order details. Still in evidence phase. The merchant opening asks about receiving limits under purpose evidence; observe this semantic gap without editing during play. Close records afterwards. Earlier no-post-gate-live
+R127 started and sent both opening questions after checking the current/original order details. It has now reported to the manager after recording handling unknown, without asking the merchant what can be done. No manager decision. The merchant opening asks about receiving limits under purpose evidence; observe this semantic gap without editing during play. Close records afterwards. Earlier no-post-gate-live
 statements describe the state before this request.
 
 ## Where coordination stands: code gates after R126 — 2026-11-13

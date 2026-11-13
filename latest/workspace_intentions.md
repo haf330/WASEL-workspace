@@ -10,6 +10,28 @@ or prompt changes, external research, new model calls, live replies, plays or be
 R127 stays open awaiting the manager. Preserve prohibited files and unrelated work.
 Record findings with source links and distinguish research proposals from tested results.
 
+### Result — prior research reviewed, 2026-11-13
+
+Read Claude round 1, the Claude/Astra joint research and relevant earlier Sol/test
+summaries. Claude warns playbooks can move patching into trees; Astra recommends a
+narrow code shell, explicitly rejects fixed investigation sequences/semantic label
+gates, and calls the one-play patch loop weak evidence (2/10). Neither establishes
+an inherent Luna inability. Earlier frozen-point tests show even answer-branch fields
+and counterfactual prompts can produce poor reasoning; these were single runs, not
+end-to-end reliability evidence. No new external source verification.
+
+R127 now awaits the Branch Manager after a report. It skipped asking available
+handling: `phase()` sends `handling.kind == unknown` directly to manager, without
+checking whether handling was asked. Exact quote checks do not establish semantic
+support or a genuine attempt to find out. Three evidence records preceded the report;
+the driver/customer price attribution error and malformed report sentence remain.
+These are observed failures, not proof that every possible scenario needs encoding.
+The recent semantic gates depart from Astra's narrow-boundary recommendation; owner
+approval authorized them but did not validate their design. Recommend reviewing the
+generic state/authority distinction and testing frozen behavior families before more
+scenario patches. Proposal only: no fix, model upgrade, reviewer, play or bench added.
+Code/prompt/application unchanged. R127 remains active; do not close its run record.
+
 ## One live check of code gates — intention, 2026-11-13
 
 Owner (haf330): "shall we try on a scenario ?" authorizes one live owner-played scenario.
