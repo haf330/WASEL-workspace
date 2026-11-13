@@ -6,7 +6,7 @@ haf330 asked to try a scenario after gates `c4298c1`. Reserve one owner-played
 `refused-price-disagreement` run on open, application redesign `22e8229` unchanged.
 No code/prompt edits during it, no other scenario or bench. Show exact messages,
 decider notes/reasons and gate transitions. Outcome pending; publish intention first,
-reserve number after start and close records afterwards. Earlier no-post-gate-live
+R127 started and sent both opening questions after checking the current/original order details. Still in evidence phase. The merchant opening asks about receiving limits under purpose evidence; observe this semantic gap without editing during play. Close records afterwards. Earlier no-post-gate-live
 statements describe the state before this request.
 
 ## Where coordination stands: code gates after R126 — 2026-11-13
