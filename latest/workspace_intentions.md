@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## 36-call question-set baseline — intention, 2026-11-13
+
+Owner authorizes 36 read-only decide calls (12 approved points × 3 samples) on the current open
+agent (`45482f8`), with `.env` loading for these calls only. Base workspace `45482f8`, app `22e8229`.
+Add a `--samples` option to `question_set/run_set.py`. Grade every sample by hand against the
+unchanged approved labels and record the per-point stability. No prompt or runtime change, play
+or bench.
+
 ## Apply fixes 1–4 from the R140 list — intention, 2026-11-13
 
 Owner asks to apply, not just draft, items 1–4 of the R140 fix list (`7c3e2b3`): plain words in
