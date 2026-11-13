@@ -7,6 +7,8 @@ Base workspace `40c3165`, app `22e8229`. Write exact proposed prompt/schema chan
 for owner review, including the cause-first conflict at `decide.md:11`. Draft only:
 no prompt/runtime/schema edit, model call, play or bench until the owner approves.
 
+**Result:** draft written and committed; awaiting owner review.
+
 ## Question-set baseline run — intention, 2026-11-13
 
 Owner authorizes 12 read-only decide calls (one per approved point, set `663f56d`) and

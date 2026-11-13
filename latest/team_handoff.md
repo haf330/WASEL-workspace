@@ -1,5 +1,14 @@
 # Team handoff
 
+## Answer-effect fix — drafted, awaiting owner review, 2026-11-13
+
+Intention `32e2ec7`. [Draft](../experiments/coordination-chain/open/answer_effect_draft_2026-11-13.md)
+replaces `Ask.why` with 2–3 likely answers tagged cause/report/manager_decision/nothing
+and tells the decider to report when none changes anything. Adds cause-first wording and
+deletes `decide.md:11` (ask for handling proposals), which revises the accepted
+instruction increment and needs explicit owner approval. No code gate. Not applied; no
+model call.
+
 ## R131 question-set baseline — never reports, 2026-11-13
 
 Owner authorized 12 read-only decide calls and `.env` loading for them (intention
