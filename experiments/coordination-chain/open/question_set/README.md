@@ -4,14 +4,13 @@ Proposal 4 of [the question-judgment research](../../research_question_judgment_
 Twelve decision points from saved open plays R116–R130. Each one asks the decider for its next
 action after one reply. This tests question choice directly, without full plays.
 
-**Status:** the labels are PROPOSED. The owner decided a cause-first policy (2026-11-13):
+**Status:** the labels are APPROVED. The owner decided a cause-first policy (2026-11-13):
 while the cause is disputed or unexplained, handling questions such as trip feasibility or
-receiving limits are unacceptable unless the answer tests the cause. The full set still awaits
-owner approval. Nothing has been scored and no model has been called.
+receiving limits are unacceptable unless the answer tests the cause. The owner approved the full
+set, including P12, on 2026-11-13. Nothing has been scored and no model has been called.
 
 - `points.json` holds, for each point, the conversation (the agent's actual earlier questions and
-  the people's actual words) and the proposed labels: acceptable actions, unacceptable actions, and
-  items left for the owner to decide.
+  the people's actual words) and the approved labels: acceptable and unacceptable actions.
 - `build.py OUTPUT` replays each point through the current open runtime with scripted models and
   saves the exact decide inputs to `OUTPUT/inputs.json`. It makes no provider calls. Use an ignored
   `scratch/` path. Rebuild after any runtime change, because the input layout follows the runtime.

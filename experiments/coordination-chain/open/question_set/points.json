@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "status": "PROPOSED labels; cause-first policy decided by the owner. Awaiting owner approval of the full set before scoring.",
+ "status": "APPROVED by the owner (haf330, 2026-11-13), including P12's trip-question label. Score only against these labels; changing them needs owner approval.",
  "note": "Each point replays a saved open play up to one reply, using the agent's actual earlier questions and the people's actual words. The frozen input is the decide call right after the last reply. Earlier agent steps are scripted, so earlier notes and thinking are placeholders. 'adapted' marks points whose opening questions were shortened to fit current rules (one question per person, 160 characters).",
  "points": [
   {
