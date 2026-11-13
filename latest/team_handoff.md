@@ -1,5 +1,20 @@
 # Team handoff
 
+## R130 live owner-played dispute — active, 2026-11-13
+
+Owner requests one scenario on the revised open implementation. Intention `6eccab2`
+preceded preparation. R130 is `visit-time-disputed`, workspace code `1a20e8c`, app
+redesign `22e8229`. Owner plays merchant, driver and manager. No code/prompt edits
+during play, other live play or bench. Show exact outgoing words and decider
+notes/reasons after replies; sheets on request. Run prepared and reserved before
+the first model call; initial wake follows publication. Close the record afterwards.
+
+Use ignored `scratch/coordination-play/owner_current_open.py` for this run's commands.
+It uses unchanged open/runtime code and a settings copy that redirects only usage
+and diagnostics to permitted scratch. This avoids WASEL/data. Private `.env` loading
+uses the owner's authorization; no credentials are displayed. Other prohibited paths
+remain unopened. Current play pointer identifies R130. No result yet.
+
 ## Revised plan implemented; model judgment remains weak — 2026-11-13
 
 All five planned groups are implemented in workspace open, with evidence/progress
