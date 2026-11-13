@@ -1,5 +1,20 @@
 # WASEL — Scalable Repository Structure
 
+## Open baseline files restored — 2026-11-13
+
+Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.
+The added gate module/tests are removed; the old gate contract below is superseded
+and retained as history. R127 ended at the manager report, with no manager decision
+or operational result. Play/audit records are preserved. Application redesign remains
+`22e8229`; no product/menu/split/facts change. All 147 affected offline checks and Ruff
+pass. This establishes restoration mechanics, not reliable model reasoning.
+
+Owner removes speed as a quality objective. Replacing the goal/role contradictions,
+repairing evidence/progress mechanics and improving useful next-step selection are
+[proposals](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md),
+not implemented fixes. No new model call, live play or bench. Dashboard evidence is
+updated with item definitions/statuses/counts unchanged at 39/72.
+
 ## Code gate files after R126 — 2026-11-13
 
 `experiments/coordination-chain/open/investigation_gates.py` adds validated evidence shapes, quote/source checks, phase computation and later-question permissions. `test_investigation_gates.py` exercises offline gate integration. `GATES.md` records the accepted contract and limits. `open_design.py`, existing prompts/tests and `coordination-play/play.py` integrate gate records and readable traces. No application schema/module, menu or facts change. See the [gate contract](../experiments/coordination-chain/open/GATES.md).

@@ -1,5 +1,24 @@
 # Team handoff
 
+## Open baseline restored to 72f34e5 — 2026-11-13
+
+Owner authorized restoration and asks for fix proposals. Published intention `3fc2a64`
+preceded work. R127 run record is closed at the Branch Manager report; no manager
+decision or operational result. Saved transcript/trace, audits and published history
+are retained. Open runtime/prompts/tests and play trace formatter match `72f34e5`
+byte-for-byte; added gate runtime/tests removed, gate contract retained as superseded
+history. Current README and living docs/dashboard explain the restoration.
+
+Owner removes speed/few messages as quality objectives. Recorded in the coordination
+ledger; [proposed fixes](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md)
+cover coherent task/roles/playbook, evidence/memory, progress/effects, useful decisions
+and measurement. These fixes, including replacement goal wording, are not implemented
+or approved as a bundle. No scenario scripts, new authority, reviewer or model change.
+147 affected offline checks, Ruff and run-record explanation check pass. Dashboard
+source/export exact, items unchanged at 39/72, no new visual QA. Product README
+reviewed and unchanged. Application redesign `22e8229` unchanged. No new model call,
+reply, play or bench. Completion commit closes restoration reservation on publication.
+
 ## Full coordination reasoning-path audit — complete, 2026-11-13
 
 Owner requested system-wide audit, not fixes or rollback. Intention `11830fa` preceded
@@ -54,7 +73,7 @@ do task; no proof a stronger model or reviewer fixes it. Recommended direction r
 proposal only. Intention `298d893` preceded substantive review. No code/prompt edits,
 new model calls/replies/plays/bench, or external source verification. R127 stays open.
 
-## Live code-gate check — active, 2026-11-13
+## Live code-gate check — closed at report, 2026-11-13
 
 haf330 asked to try a scenario after gates `c4298c1`. Reserve one owner-played
 `refused-price-disagreement` run on open, application redesign `22e8229` unchanged.

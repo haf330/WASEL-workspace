@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## Owner revision — open experiment baseline and speed, 2026-11-13
+
+Owner: "we return to the `72f34e5` commit and we work from there" and "idc about
+solving the problem quickly so that can be removed too". Restore the workspace open
+baseline through a new commit while preserving plays/audits, not a history reset.
+This supersedes using the post-R126 investigation gates as the current experiment.
+Speed/few messages are not quality goals; questions must be useful. Technical
+runaway limits and existing silence deadlines are separate and remain unchanged.
+Goal/role wording changes and other fixes are proposed for discussion, not yet
+implemented beyond baseline restoration. No new authority, live play or bench.
+
 Decision ledger for the Stage 4 coordination agent (rejected cancellations and delays),
 settled by the owner on 2026-11-02. Increments 1 and 2 are built (application `77b63d6`; see "Increment
 results"). Build with invented data, the company simulator and recording messaging. Company

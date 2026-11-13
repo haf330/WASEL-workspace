@@ -1,5 +1,12 @@
 # Open design test copy
 
+Current baseline restored to `72f34e5` on 2026-11-13 at the owner's request.
+The later investigation gates are removed from runtime and tests. R127 is closed
+at the manager report with no decision or operational result. Saved plays/audits
+remain. Speed is no longer a desired quality objective; its prompt revision and
+the other [proposed fixes](../fix_proposal_after_audit_2026-11-13.md) await implementation approval.
+The restored prompts are otherwise unchanged; known R125/R126 weaknesses remain.
+
 Built on 2026-11-12 at the owner's request, then revised the same day with the joint plan worked out with GPT-6 Astra
 ([research and plan](../research_playbook_limits_2026-11-12.md)). Not product code: the application is unchanged. It sits
 next to the split and the menu copy and imports both.
@@ -11,28 +18,13 @@ next to the split and the menu copy and imports both.
 2. The decider (one Luna call per step) sees the case, every message word for word, the playbook for the recorded
    reason (what is often worth finding out, possible causes, what a delivery on this trip needs), its own notes and the
    questions asked. It writes `notes` (its case record, each note citing message numbers), a `ledger` reading of the
-   questions that got replies, `thinking`, then one action: check a tool, record evidence, ask, tell, report, hand off,
-   wait or close. Code gates later capabilities from cited evidence; see [the gate contract](GATES.md).
+   questions that got replies, `thinking`, then one action: check a tool, ask, tell, report, hand off, wait or close.
 3. A question goes out exactly as the decider wrote it. Code adds the order number and fixed parts (the details to
    confirm, a fixed bilingual line asking to confirm them); a translate call only translates, when the person's language
-   is not known yet. The neutral handling question includes one exact obstacle quote with its speaker, so the
-   merchant knows what problem is being discussed.
+   is not known yet.
 4. The report writer fills fixed parts, each with content or "Unknown": the record and rejection, the driver's account,
    the customer's account and who passed it on, why it failed, this trip, requests made and their results, limits for
    the next step, and what the manager needs to decide. Code adds what each person said, word for word.
-
-## Code gates after R126 (owner approved, 2026-11-13)
-
-R126 was stopped when the agent asked the merchant to agree to 40 so delivery could proceed,
-instead of establishing what was agreed and asking what could be done. No manager report,
-decision or operational resolution. Code and prompts stayed unchanged during the play.
-
-Owner approved evidence before handling, handling before trip feasibility, and only an already
-authorized action or a manager report afterwards. Code controls gates now; a separate model
-gate is deferred. Options outside WASEL authority go to the manager before feasibility.
-The implementation, exact entry conditions, failure behavior and limits are in [GATES.md](GATES.md).
-It adds no price-changing authority or parcel-specific question. Current offline checks pass;
-no post-gate live play or bench has run, so model interpretation/question quality is unverified.
 
 ## After R124 (owner approved, 2026-11-13)
 
@@ -82,8 +74,6 @@ Reuse and refresh are traced. All 147 affected offline checks and Ruff pass. Thi
 | Limit | Why |
 |---|---|
 | The right people and case; the case stages; a real manager message before a decision | Who may be contacted and when is not the model's call (split, application) |
-| Later question purposes require the code gate and exact advertised wording; evidence questions remain free text | Blocks early feasibility and negotiation through later capabilities; does not prove an evidence question is neutral |
-| Gate records quote incoming messages from the correct role and are tied to current inputs | Rejects fabricated, outgoing, wrong-role and stale sources; interpretation remains the decider's judgment |
 | The question is sent as written | A rewording changed a question's meaning in R114 |
 | One open question per person | Limits what one person is asked at once, without stopping questions to the other |
 | Notes cite existing message numbers; code adds who sent each | Keeps the record tied to real messages and the right person. It does not check the meaning |

@@ -15,6 +15,25 @@ Run affected offline checks, update current README/living documents/dashboard an
 handoff, publish in owner name. No new model call, live reply, play or bench; prohibited
 files stay unopened. Restoration does not claim the old baseline reasons reliably.
 
+### Result — baseline restored; proposed fixes await approval, 2026-11-13
+
+Published intention `3fc2a64` preceded closure/restoration. Closed R127 run record at
+the manager report, retaining transcript and trace; no decision or operational result.
+Restored five runtime/prompt/test/trace files byte-for-byte to `72f34e5`; removed gate
+runtime/tests. README records the current baseline; GATES.md is superseded history.
+No reset or loss of plays/audits. Proposal groups: consistent task/roles/playbook,
+accurate evidence/confirmation/memory, truthful progress/effects, useful next-step
+selection, and sound measurement. Owner's no-speed objective is recorded in the
+coordination ledger. Only restoration implemented; goal rewrite and other fixes
+remain proposals, with no new authority or model/reviewer change.
+
+147 affected offline checks and Ruff pass. Run records all have explanations. Current
+living docs/product README reviewed; product README unchanged. Dashboard evidence
+updated/export regenerated using existing renderer: exact source embedded and all
+items unchanged at 39/72, no new browser visual QA. No new model call/live play/bench.
+Application redesign stays `22e8229`; unrelated workbook preserved unopened. Review
+complete staged diff before publication. Completion commit closes this reservation.
+
 ## Audit full coordination reasoning path — intention, 2026-11-13
 
 Owner requests a system-wide inspection for contributors to the saved-play failure

@@ -1,5 +1,20 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Open baseline restored; proposed corrections — 2026-11-13
+
+Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.
+The added gate module/tests are removed; the old gate contract below is superseded
+and retained as history. R127 ended at the manager report, with no manager decision
+or operational result. Play/audit records are preserved. Application redesign remains
+`22e8229`; no product/menu/split/facts change. All 147 affected offline checks and Ruff
+pass. This establishes restoration mechanics, not reliable model reasoning.
+
+Owner removes speed as a quality objective. Replacing the goal/role contradictions,
+repairing evidence/progress mechanics and improving useful next-step selection are
+[proposals](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md),
+not implemented fixes. No new model call, live play or bench. Dashboard evidence is
+updated with item definitions/statuses/counts unchanged at 39/72.
+
 ## Code-first investigation gates after R126 — 2026-11-13
 
 The workspace open decider now records cited evidence for code-controlled evidence, handling, trip, manager and ready phases. Later questions require an open capability and exact neutral wording; only the existing sourced corrected-number call may be requested before a decision. Incoming/record/date changes invalidate gates for review. The existing decider still interprets evidence and labels free-text questions; no separate model gate or semantic guarantee. No application change or new company authority. See the [gate contract](../experiments/coordination-chain/open/GATES.md).

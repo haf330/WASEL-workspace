@@ -1,5 +1,20 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Open baseline restored; fixes remain proposals — 2026-11-13
+
+Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.
+The added gate module/tests are removed; the old gate contract below is superseded
+and retained as history. R127 ended at the manager report, with no manager decision
+or operational result. Play/audit records are preserved. Application redesign remains
+`22e8229`; no product/menu/split/facts change. All 147 affected offline checks and Ruff
+pass. This establishes restoration mechanics, not reliable model reasoning.
+
+Owner removes speed as a quality objective. Replacing the goal/role contradictions,
+repairing evidence/progress mechanics and improving useful next-step selection are
+[proposals](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md),
+not implemented fixes. No new model call, live play or bench. Dashboard evidence is
+updated with item definitions/statuses/counts unchanged at 39/72.
+
 ## Code gates implemented offline; live acceptance pending — 2026-11-13
 
 Owner approved code gates now, a model gate later, and manager referral before feasibility for handling outside WASEL authority. The open experiment now blocks later declared capabilities until cited accounts, obstacle and order lookup are recorded; handling precedes trip questions. Neutral handling and fixed later wording replace free-form negotiation in those capabilities. All 167 affected offline checks and Ruff pass; semantic neutrality/interpretation remain unverified. R126 predates the changes and was stopped without a report or operational outcome. No new live play/bench; product README reviewed and unchanged. Dashboard evidence updated; item statuses/counts remain 39/72. See the [gate contract](../experiments/coordination-chain/open/GATES.md).

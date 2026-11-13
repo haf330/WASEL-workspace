@@ -30,8 +30,6 @@ class Script:
             reply = self.default(len(self.seen)) if callable(self.default) else self.default
         else:
             raise AssertionError("No scripted reply left")
-        if callable(reply):
-            reply = reply(self.seen[-1])
         return json.dumps(reply, ensure_ascii=False)
 
 
@@ -58,7 +56,7 @@ def step(next_step, notes=(), ledger=(), **fields):
 
 
 def ask(to, question, kind="question", about="what happened"):
-    return {"to": to, "kind": kind, "purpose": "evidence", "about": about, "question": question, "why": "Because."}
+    return {"to": to, "kind": kind, "about": about, "question": question, "why": "Because."}
 
 
 REPORT = {"problem_clear": True,

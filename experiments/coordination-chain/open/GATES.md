@@ -1,3 +1,7 @@
+> Superseded 2026-11-13: owner restored runtime/tests to `72f34e5`.
+> This is historical documentation of the removed gate experiment, not current behavior.
+> See [the fix proposal](../fix_proposal_after_audit_2026-11-13.md).
+
 # Code-first investigation gates
 
 Owner decisions, 2026-11-13, after R126. Workspace experiment only, not Talabetak
