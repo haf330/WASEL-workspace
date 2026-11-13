@@ -15,6 +15,13 @@ files remain excluded. No new authority, gates, reviewer or model switch. Record
 verified increments and unresolved limits; commit/push owner-only without stopping
 for another approval of the accepted plan. Update living docs/dashboard and handoff.
 
+### Evidence increment checkpoint
+
+Stable source identities, sent-value confirmation snapshots, later correction reading
+and source-direction validation implemented. 165 affected offline checks and Ruff pass.
+Confirmation semantics remain pending real model verification. Continue directly with
+progress/effects and remaining approved groups; no new model call or live play/bench.
+
 ## Implement revised coordination plan — first increment, 2026-11-13
 
 Owner authorizes starting the revised five-part plan after instruction research.

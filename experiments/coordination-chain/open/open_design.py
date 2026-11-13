@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE.parent / "split"))
 sys.path.insert(0, str(HERE.parent / "menu"))
 import menu
 import split
+from open_evidence import OpenEvidence
 from wasel_core.coordination.agent import WakeOutcome
 from wasel_core.coordination.tools import AgentAction, ToolRefused
 from wasel_core.domain.coordination import CauseState, CoordinationRole, InboundMessage
@@ -236,7 +237,7 @@ class OpenTools(split.SplitTools):
         return "\n".join(lines)
 
 
-class OpenAgent(split.SplitAgent):
+class OpenAgent(OpenEvidence, split.SplitAgent):
     prompt_version = "coordination-open-test"
 
     # The decider reads replies itself; code keeps them word for word.
@@ -282,27 +283,24 @@ class OpenAgent(split.SplitAgent):
 
     # Evidence: messages by number, notes citing them, and the question ledger
 
-    def _senders(self, tools) -> dict:
-        """Message number to who sent it or was sent it, from storage."""
-        participants = tools._participants()
-        senders = {}
-        for number, message in enumerate(tools._messages(), start=1):
-            role = participants[message.thread_id].role.value
-            senders[number] = {"from": role} if isinstance(message, InboundMessage) else {"to": role}
-        return senders
-
     def _bad_refs(self, tools, step) -> list[int]:
         known = set(self._senders(tools))
         refs = [ref for note in step.notes for ref in note.refs] + [ref for entry in step.ledger for ref in entry.refs]
         return sorted({ref for ref in refs if ref not in known})
 
-    def _notes_view(self, tools) -> list[dict]:
-        steps = self._events(tools, "open_step")
-        if not steps:
-            return []
-        senders = self._senders(tools)
-        return [{**note, "refs": [{"message": ref, **senders.get(ref, {})} for ref in note["refs"]]}
-                for note in steps[-1].data["step"]["notes"]]
+    def _invalid_evidence(self, tools, step):
+        sources = self._senders(tools)
+        if any("from" not in sources.get(ref, {}) for note in step.notes if note.kind == "said" for ref in note.refs):
+            return ["A said note must cite incoming words or rejection message 0, not an outgoing question."]
+        questions = {q["id"]: q for q in self._ledger(tools)}
+        for entry in step.ledger:
+            question = questions.get(question_id(entry.question))
+            if entry.known and (not entry.addressed or not question or not question["replied"]):
+                return ["A known answer requires an addressed question and an actual reply."]
+            if question and any(sources.get(ref, {}).get("thread_id") != question["thread_id"]
+                                or "from" not in sources.get(ref, {}) for ref in entry.refs):
+                return ["Question evidence must cite an incoming reply from that question's person."]
+        return []
 
     def _ledger(self, tools) -> list[dict]:
         """Every question asked: code says whether a reply came since; the decider's latest reading says the rest."""
@@ -317,14 +315,19 @@ class OpenAgent(split.SplitAgent):
                           and m.received_at >= event.recorded_at for m in tools._messages())
             reading = readings.get(data["id"], {})
             ledger.append({"id": data["id"], "to": data["to"], "about": data["about"], "question": data["question"],
+                           "thread_id": data["thread_id"], "holder_step": data.get("holder_step"),
                            "replied": replied, "addressed": reading.get("addressed"), "known": reading.get("known"),
-                           "part_unknown": reading.get("part_unknown")})
+                           "part_unknown": reading.get("part_unknown"), "refs": reading.get("refs", []),
+                           "state": "waiting" if not replied else "not_interpreted" if not reading else
+                           "known" if reading.get("known") else "partial_or_uncertain" if reading.get("addressed")
+                           else "not_addressed"})
         return ledger
 
     # What the decider sees
 
     def _open_file(self, tools, stage, not_done) -> dict:
         view = self._case_file(tools, stage, [])
+        view["messages"] = self._evidence_messages(tools, view["messages"])
         for key in ("checklist", "your_chain", "facts", "asked", "open_questions", "ways_forward", "your_last_scenarios",
                     "your_last_thinking", "your_last_cause", "messages_to_people_before_report", "held_for_you",
                     "not_done", "questions_to_you"):
@@ -375,6 +378,8 @@ class OpenAgent(split.SplitAgent):
                 # R118: the decider named questions by their text, so its readings never matched (owner, 2026-11-12).
                 not_done = [(f"ledger names {', '.join(unknown)}, which are not question ids. Use the `id` of a "
                              "question in `questions_asked`, such as Q1.")]
+            elif evidence_problems := self._invalid_evidence(tools, step):
+                not_done = evidence_problems
             else:
                 self._trace(case, "open_step", step=step.model_dump(mode="json"), stage=stage)
                 not_done = await self._act(case, tools, step, stage)
@@ -475,7 +480,7 @@ class OpenAgent(split.SplitAgent):
         sent = tools.store.find_thread(contact)
         count = len(self._events(tools, "open_asked"))
         self._trace(case, "open_asked", id=f"Q{count + 1}", to=ask.to, thread_id=str(sent.thread_id), about=ask.about,
-                    question=ask.question, question_kind=ask.kind)
+                    question=ask.question, question_kind=ask.kind, holder_step=ask.holder_step)
         return []
 
     async def _report(self, case, tools):

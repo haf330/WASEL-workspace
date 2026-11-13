@@ -1,5 +1,18 @@
 # WASEL — Scalable Repository Structure
 
+## Revised plan group 2 — evidence mechanics, 2026-11-13
+
+Open now binds confirmations to the values actually sent, reads later corrections,
+and marks confirmations stale when the record changes. References keep stable message
+identities and person/thread metadata; rejection words have source 0. Outgoing questions
+cannot support a `said` note. Ledger states distinguish waiting, unreviewed, partial
+and known, without claiming semantic verification. Legacy references are marked unbound
+rather than silently reassigned. Split/menu/facts and application `22e8229` are unchanged.
+165 affected offline tests and Ruff pass. The new confirmation prompt still needs its
+separately authorized model check; no additional provider call, play or bench yet.
+Remaining approved groups are in progress, not a completed-plan claim.
+
+
 ## Revised-plan increment 1 files — 2026-11-13
 
 Workspace `experiments/coordination-chain/open/roles.json` supplies open-specific role

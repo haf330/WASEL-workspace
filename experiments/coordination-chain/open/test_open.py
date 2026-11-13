@@ -247,7 +247,9 @@ def test_notes_must_cite_real_messages_and_show_who_sent_them(tmp_path, models):
     asyncio.run(play.reply("merchant", "Details are right."))
     # The step after the notes were kept: the note shows who sent the cited message.
     seen = models.m["decide"].seen[-1]
-    assert seen["your_notes"][0]["refs"] == [{"message": number, "from": "parcel_holder"}]
+    [reference] = seen["your_notes"][0]["refs"]
+    assert reference["message"] == number and reference["from"] == "parcel_holder"
+    assert reference["message_id"] and reference["thread_id"]
     first = seen["questions_asked"][0]
     assert first["replied"] is True and first["known"] is True
 
