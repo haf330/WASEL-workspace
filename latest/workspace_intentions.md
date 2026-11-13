@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Compare prior Claude and Astra research — intention, 2026-11-13
+
+Owner asks whether the coordination task requires predicting every scenario, and asks
+what Claude and Astra found. Base workspace `d11b896`, application redesign `22e8229`.
+Read existing research and compare its claims with R127's observed premature referral,
+repeated evidence records and attribution error. Documentation/discussion only; no code
+or prompt changes, external research, new model calls, live replies, plays or bench.
+R127 stays open awaiting the manager. Preserve prohibited files and unrelated work.
+Record findings with source links and distinguish research proposals from tested results.
+
 ## One live check of code gates — intention, 2026-11-13
 
 Owner (haf330): "shall we try on a scenario ?" authorizes one live owner-played scenario.
