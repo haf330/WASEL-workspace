@@ -1,5 +1,19 @@
 # Workspace intentions
 
+## Audit full coordination reasoning path — intention, 2026-11-13
+
+Owner requests a system-wide inspection for contributors to the saved-play failure
+pattern. Base workspace `265a862`, application redesign `22e8229`. Audit active open
+entry point, model setup, prompts/context, reply/confirmation interpretation, state,
+gates, inherited split/menu/chain/application tools, lifecycle, messages/report,
+manager follow-through, and evaluation/version records. Compare relevant behavior
+with `72f34e5` without checking it out. Produce a source-linked inventory distinguishing
+observed defects, code-supported hazards, hypotheses, inactive legacy behavior and
+unresolved limits. Read-only runtime audit; documentation/records only. No rollback,
+code/prompt changes, new model calls, live replies, plays, bench or subagents. R127
+stays open. No prohibited workbook, .env, production data or private scratch reads.
+Use saved evidence and offline inspection only; no claim to prove all possible causes.
+
 ## Diagnose reasoning from saved plays — intention, 2026-11-13
 
 Owner asks to scan existing plays to distinguish misunderstanding, poor next-step
