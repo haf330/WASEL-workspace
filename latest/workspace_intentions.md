@@ -10,6 +10,9 @@ wake. No code or prompt change during the play, no other play or bench. Reuse th
 owner's `.env` authorization for this live run; usage/diagnostics in scratch. Close
 the record afterwards.
 
+**Result:** R135 stopped by the owner at +0.3h while looping; record closed. See
+the handoff.
+
 ## Faithful set notes, then stopping rebalance — intention, 2026-11-13
 
 Owner asks to do diagnosis options 1 and 2 in sequence (`98981d1`) and to weigh their

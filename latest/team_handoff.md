@@ -1,10 +1,16 @@
 # Team handoff
 
-## Live owner-played play after the done rule — active, 2026-11-13
+## R135 owner-played visit dispute — stopped, looping, 2026-11-13
 
-Owner plays `visit-time-disputed` on open at `3c1207f` (merchant, driver, manager).
-No code/prompt edits during the play. Run via ignored `scratch/coordination-play/owner_current_open.py`.
-No result yet.
+Owner played `visit-time-disputed` on the done-rule agent (`3c1207f`) and stopped it at
++0.3h before any report: 18 model calls, USD 0.012920190; only questions sent. The opener
+was better than R130 (driver only), and the exact-address check was sound. Then it asked
+both people further visit questions, and after complete answers asked near-copies again,
+breaking the one-clarification limit and the no-rephrasing rule. New mechanism: the ledger
+`part_unknown` turns any recorded gap into the next question. The done rule did not fire
+because the agent kept judging the merchant could settle the dispute through the customer.
+This confirms P02 live. The launcher's missing credential load was fixed in ignored scratch.
+No code/prompt change; the next fix awaits owner direction.
 
 ## Done rule lifts question-set result to 10/12 — 2026-11-13
 

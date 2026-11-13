@@ -113,3 +113,17 @@ R133 shows the notes alone did not cause reporting. No reliability claim.
    to show only playbook items whose condition is still open and that are not yet answered, then
    measure on the same set. Risk: removing items can also remove the reminders that produced the good
    P08 and P09 behavior. Test it as its own change.
+
+## Live check R135 (owner-played, 2026-11-13)
+
+On `visit-time-disputed` the done-rule agent opened well and made one sound wrong-door check. Then
+it kept asking both sides about the visit, and re-asked near-copies after complete answers. The
+owner stopped it before any report. This confirms that P02 is a real weakness, not an artifact of
+the set. It also exposes a mechanism the set could not show across turns: each ledger
+`part_unknown` becomes the next question, so a partial-looking answer starts a chain of
+questions. Candidate directions, none applied:
+
+- Make the one-clarification limit concrete, counted per open point.
+- Stop treating `part_unknown` as a to-do list.
+- State that a relay of one side's account cannot settle a contradiction between first-hand
+  accounts.
