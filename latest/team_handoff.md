@@ -1,5 +1,9 @@
 # Team handoff
 
+## Code-first investigation gates — implementation reserved, 2026-11-13
+
+haf330 authorized implementation after the accepted gate/authority answers. Workspace open experiment only, base `bd5f881`; application redesign stays `22e8229`. Enforce evidence before handling/trip capabilities using cited incoming accounts/obstacle, order-details result, sourced handling and availability. Code gates now; no separate model gate. Unknown or external-authority handling goes to manager before feasibility; no new price/execution power. Free-text interpretation remains the existing decider's judgment. No new live play or bench; no parcel-specific change. Offline structural checks plus required docs/dashboard, publish intention first and close reservation at verified publication.
+
 ## R126 stopped; discuss non-interference and gates — 2026-11-13
 
 haf330 stopped R126 at the merchant question asking agreement to 40. No manager report, decision or operational resolution. Driver reported customer agreed 40 versus list 50. Agent asked availability before checking original/current order details and then proposed agreement to 40 so delivery could proceed. Code/prompts unchanged during play. R125 and R126 records closed.
