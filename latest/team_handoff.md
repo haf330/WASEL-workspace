@@ -1,5 +1,19 @@
 # Team handoff
 
+## R137–R138 defect fixes — drafted, awaiting owner review, 2026-11-13
+
+Intention `a5ae103`. [Draft](../experiments/coordination-chain/open/defect_fixes_draft_2026-11-13.md)
+traces each defect to its cause:
+
+1. The details check counts as an owed reply (`tools._awaiting_reply`), which blocks merchant
+   questions and reports; refusals then count toward the stall limit.
+2. Report fields have caps that the writer prompt never states.
+3. The writer has no rule to take plain statements at face value.
+4. `manager_instruction` reaches the decider, but `decide.md` never mentions it.
+
+Proposals: 1a/1b, 2a/2b (2c optional), 3a/3b, 4a/4b. 1c (should a details check block the
+report) is held as an owner choice. Not applied; no model call.
+
 ## R138 new phone scenario — cause found, mechanical defects remain, 2026-11-13
 
 Owner played `phone-driver-used-old-number` (never played on open) after the loop fixes and

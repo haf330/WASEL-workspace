@@ -9,6 +9,8 @@ unreliable stage. Base workspace `7e20b35`, app `22e8229`. Read the runtime and 
 each cause, then write exact proposed changes and tests for owner review. Draft only: no code,
 prompt or schema edit, no model call, play or bench.
 
+**Result:** draft written; awaiting owner review.
+
 ## Owner-played new scenario after loop fixes — intention, 2026-11-13
 
 Owner asks to stop R137 and start a new play. Base workspace `dd2928a`, app `22e8229`.
