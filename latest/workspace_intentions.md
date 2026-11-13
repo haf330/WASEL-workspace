@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Replay the phone scenario after the cause-based playbook — intention, 2026-11-13
+
+Owner asks for a replay of `phone-driver-used-old-number` on open after `4046442`. Base workspace
+`4046442`, app `22e8229`. Owner plays merchant, driver and Branch Manager. Show exact outgoing
+words and reasons after each wake. No code or prompt change during the play; reuse the owner's
+`.env` authorization; usage/diagnostics in scratch. Close the record afterwards.
+
 ## Apply the cause-based checklist cleanup — intention, 2026-11-13
 
 Owner approves the checklist cleanup draft (`ab1d0fc`) as written. Base workspace `ab1d0fc`, app
