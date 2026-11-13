@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Question-set baseline run — intention, 2026-11-13
+
+Owner authorizes 12 read-only decide calls (one per approved point, set `663f56d`) and
+loading the private `.env` credentials for these calls only; no credential display.
+Base workspace `663f56d`, app `22e8229`. Add a small runner modeled on
+`check_instructions.py run`; no agent prompt/runtime/settings change. Same model and
+settings; usage/diagnostics in ignored scratch. Proposals are never executed. Show each
+proposal verbatim, grade by hand against the approved labels, record as its own run.
+No retries beyond the existing provider fallback, no tuning, play or bench.
+
 ## Frozen question-choice set — intention, 2026-11-13
 
 Owner approves proposal 4 of the question-judgment research (`61a9726`) and asks to
