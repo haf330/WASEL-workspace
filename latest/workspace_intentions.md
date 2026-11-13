@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Diagnose reasoning from saved plays — intention, 2026-11-13
+
+Owner asks to scan existing plays to distinguish misunderstanding, poor next-step
+selection, and instruction/code distortion. Base workspace `9ae55fa`, application
+redesign `22e8229`. Inventory saved manifests and available synthetic transcripts;
+inspect representative failures and successes across versions, with primary attention
+to open R116–R127 and earlier comparison cases. Record a source-backed diagnosis,
+counterexamples, scope and uncertainty. No rollback to `72f34e5`, code/prompt edits,
+new model calls, live replies, plays or bench. R127 stays open. No prohibited files.
+Diagnosis skill used for evidence discipline; new-run/fix phases excluded by scope.
+
 ## Compare prior Claude and Astra research — intention, 2026-11-13
 
 Owner asks whether the coordination task requires predicting every scenario, and asks
