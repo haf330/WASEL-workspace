@@ -5,6 +5,12 @@ runtime/prompts/tests to `72f34e5` and accepted removing speed as a quality obje
 The restoration is separate from these fixes. R127 ended at the manager report;
 there was no manager decision or operational result. Saved plays and audits remain.
 
+Owner requested retaining all five groups as pending work before deciding the
+instruction approach. [Published-system research](research_agent_instruction_design_2026-11-13.md)
+supports stronger task and judgment guidance alongside the playbook, rather than
+more scenario patches. This refines groups 1 and 4; it does not approve or implement
+them. Evidence/state/effect repairs remain necessary even with better instructions.
+
 ## Accepted direction
 
 Speed and a small number of messages are not quality targets. Useful investigation

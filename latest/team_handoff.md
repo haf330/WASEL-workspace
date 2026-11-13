@@ -1,5 +1,24 @@
 # Team handoff
 
+## Agent instruction research — proposals recorded, 2026-11-13
+
+Owner asks to keep all fixes and research how existing systems instruct agents
+beyond a playbook. Published intention `2351169`. [Research note](../experiments/coordination-chain/research_agent_instruction_design_2026-11-13.md)
+compares actual OpenHands/DeepAgents prompts, Anthropic Research's production account,
+Fin configuration docs, tau2 benchmark policy and official OpenAI guidance/toy routine.
+Recommendation: define the coordination job, authority, evidence-to-decision method,
+completion and varied examples alongside the playbook. Do not grow scenario patches
+or impose a compulsory investigation sequence. DeepAgents' former base prompt is
+deprecated; code sources use moving main links. No controlled WASEL reliability claim.
+
+All [five fix groups](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md)
+remain pending, not approved as a bundle. Baseline restoration is complete; no-speed
+direction accepted but prompt cleanup pending. Research refines task/judgment guidance;
+it does not remove evidence/state/effect defects. Documentation and source review only.
+No runtime/prompt edit, new model call, play or bench. App redesign `22e8229` unchanged;
+product/living architecture/dashboard scope unchanged. Completion commit closes the
+research reservation on publication. Unrelated workbook preserved unopened.
+
 ## Open baseline restored to 72f34e5 — 2026-11-13
 
 Owner authorized restoration and asks for fix proposals. Published intention `3fc2a64`

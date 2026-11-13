@@ -15,6 +15,25 @@ and update pending-work records. No runtime/prompt edits, model/provider experim
 new play/bench, production data or credential reads. Findings are proposals, not proof
 of WASEL reliability. Owner commits only; preserve unrelated workbook unopened.
 
+### Result — instruction research recorded; fixes remain pending, 2026-11-13
+
+Published intention `2351169` preceded substantive comparison. One research agent
+inspected public implementation prompts; root reviewed deployed-product guidance and
+official engineering/docs. Saved the cited research note in
+`experiments/coordination-chain/research_agent_instruction_design_2026-11-13.md`.
+Separated OpenHands/DeepAgents actual code, Anthropic's production account, Fin's
+configuration docs, tau2 benchmark policy and OpenAI guidance/toy routine. Noted that
+DeepAgents' old base prompt is deprecated and source branches are moving references.
+
+Recommendation is a stronger task objective, authority, evidence-to-decision method
+and varied examples alongside the playbook, not more scenario patches. This is a
+design inference, not a demonstrated WASEL improvement. All five earlier fix groups
+are explicitly retained as pending; no-speed direction accepted, prompt cleanup not
+implemented. No runtime/prompt edits, new authority, model/reviewer change, paid call,
+play or bench. Documentation/link/whitespace review only; no runtime tests needed.
+Application `22e8229` unchanged. Product scope/living docs/dashboard unchanged.
+Unrelated workbook preserved unopened. Completion commit closes this reservation.
+
 ## Restore open baseline and propose fixes — intention, 2026-11-13
 
 Owner authorizes returning to `72f34e5` and requests proposed fixes, not broad fix
