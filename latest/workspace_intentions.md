@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Replay the phone scenario after the defect fixes — intention, 2026-11-13
+
+Owner asks to replay `phone-driver-used-old-number` on open after `bd634d2`; if the R138 defects
+are solved, run the 12 question-set calls next (owner authorized both, conditionally). Base
+workspace `bd634d2`, app `22e8229`. Owner plays merchant, driver and Branch Manager. Show exact
+outgoing words and reasons after each wake. No code or prompt change during the play; reuse the
+owner's `.env` authorization; usage/diagnostics in scratch. Close the record afterwards.
+
 ## Apply the R137–R138 defect fixes — intention, 2026-11-13
 
 Owner approves the draft's recommendation (`ce58494`): 1a, 1b, 2a, 2b, 3a, 3b, 4a and 4b; not 2c.
