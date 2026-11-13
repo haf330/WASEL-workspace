@@ -214,7 +214,17 @@ def test_settled_causes_hide_their_neighbours_questions():
     assert "already said the number on the order is correct" in record["P4"]["only_when"]
     assert "reached a stranger or was out of service" in record["P5"]["only_when"]
     hour, _ = tests("No Answer", "C_HOUR")
-    assert hour["N5"]["only_when"] == "he called the number on the order"
+    assert hour["N5"]["only_when"] == "he called"
+    # R141 P03/P04: which number only when there is a reason to doubt it (owner, 2026-11-14).
+    number, _ = tests("No Answer", "C_NUMBER")
+    assert all("says nobody called" in t["only_when"] for t in number.values())
+    phone, _ = tests("No Answer", "C_PHONE")
+    assert "does not already explain the missed call" in phone["K3"]["only_when"]
+    # R141 P10: a missing parcel settles the case on its own.
+    parcel, no_parcel = tests("No Answer", "C_NO_PARCEL")
+    assert no_parcel["settles_on_its_own"] is True and "stop testing the other causes" in no_parcel["when_established"]
+    assert "says the parcel is not with him" in parcel["E4"]["only_when"]
+    assert "settles_on_its_own" in open_design.playbook_for("No Answer")["note"]
     amount, _ = tests("Customer refused", "C_AMOUNT")
     assert all(t["only_when"] == "the refusal mentions price or payment" for t in amount.values())
     heard, cause = tests("Customer not at address", "C_NOT_HEARD")
