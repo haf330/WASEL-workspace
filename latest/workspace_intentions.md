@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## R126 issues and gated access — discussion intention, 2026-11-13
+
+Owner stopped R126 and requests discussion. Accepted direction: WASEL must not propose or negotiate a price agreement; ask the merchant what could be done instead. Availability-before-reason remains required follow-up. Assess phase-gated capabilities so evidence comes first and trip continuation/resolution later; gate boundaries, transition evidence and human authority are proposals to settle, not implementation approval. Base workspace `344d4dc`, application redesign `22e8229`. Scope: close/save R126, inspect current prompt/action boundary, record observations and discuss a concrete gate proposal. No code/prompt changes, no model calls after closure, no new live play/bench. Initial closure and read-only inspection precede this discussion record; publish before further design work.
+
 ## Different scenario: refused-price-disagreement — intention, 2026-11-13
 
 Owner (haf330): "new scenario" after deferring parcel-specific fixes. Select one different category, `refused-price-disagreement`, with `--agent open`; owner plays the people. Base workspace `82a1972`, application redesign `22e8229`. Current prompts/code unchanged. Quote outgoing messages exactly, show decider notes and stated reasons from trace after each reply, brief feedback, sheets on request. No other live scenario or bench. Record the general R125 gap without a new prompt rule: ruling out this trip does not explain the obstacle or establish next handling. Close R125 before starting; publish this intention, reserve new run number and close records afterwards. Keep prohibited files unopened; credential loading only remains authorized. Intent, not verified outcome.
@@ -7,6 +11,8 @@ Owner (haf330): "new scenario" after deferring parcel-specific fixes. Select one
 ### Required follow-up from R126 — owner direction, 2026-11-13
 
 Owner: "the issue with availability before reason should be solved". Record as required follow-up after the play, not an optional observation. Establish what prevented delivery before choosing availability questions; review existing prompt wording to avoid another overlapping rule. R126 continues unchanged: after the driver explained 40 agreed versus 50 on the list, the agent asked conditional driver availability while merchant availability remains pending. No prompt/code fix during the play; exact fix and checks remain to be worked out after it.
+
+R126 stopped by owner on 2026-11-13 before the merchant answered the agent's proposed 40 agreement. No manager report, decision or operational resolution. Observed critical interference: the agent tried to obtain a new price agreement without checking original/current order details or establishing what was agreed. Driver/merchant availability was asked before resolving the reason and available handling. No runtime/prompt change during play. Follow-up discussion is reserved above.
 
 ## Replay with sequence and call/address guidance — intention, 2026-11-13
 

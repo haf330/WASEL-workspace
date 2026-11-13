@@ -1,10 +1,10 @@
 # Team handoff
 
-## Different scenario reserved; R125 closed — 2026-11-13
+## R126 stopped; discuss non-interference and gates — 2026-11-13
 
-haf330 requested a new scenario. One `refused-price-disagreement` play on open is reserved, owner playing the people; no code/prompt changes or bench. Base workspace `82a1972`, application redesign `22e8229` unchanged. Publish intention before starting; outcome pending. R126 is active. Owner explicitly requires fixing availability-before-reason after this play; keep this as a required follow-up, review existing guidance and avoid duplicate rules. No implementation during the play.
+haf330 stopped R126 at the merchant question asking agreement to 40. No manager report, decision or operational resolution. Driver reported customer agreed 40 versus list 50. Agent asked availability before checking original/current order details and then proposed agreement to 40 so delivery could proceed. Code/prompts unchanged during play. R125 and R126 records closed.
 
-R125 ended at the manager-update stage, without manager decision or operational resolution. It skipped the past-address question and checked order details once. It read ambiguous "i can' actually" as cannot, reported, and only asked why after the manager requested it. Driver volunteered no possession; agent relayed that, then attempted a redundant manager update blocked by code. Owner defers parcel-specific work. General gap to watch in other scenarios: a stated inability rules out an option but does not explain the obstacle or next handling. Recorded only; no new prompt rule. Code/prompts stayed unchanged during R125.
+Owner direction: WASEL must not interfere by proposing a price agreement; ask the merchant what could be done instead. Availability-before-reason remains a required fix. Owner proposes gated access, with evidence collection before trip continuation/resolution. Discuss the exact stages, transition evidence and human authority before implementation; no gate design approved yet. Current inspection finds one broad investigating stage, free-form questions and a resolve-now goal beside a no-decisions rule. No code/prompt change or new model/play/bench during this discussion. Workspace base `344d4dc`, application redesign `22e8229` unchanged.
 
 ## Where the coordination agent stands after R124 — 2026-11-13
 
