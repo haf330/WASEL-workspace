@@ -1,5 +1,23 @@
 # Team handoff
 
+## R137–R138 defect fixes applied — awaiting measurement, 2026-11-13
+
+Intention `d5bc1bf`. Applied in the open experiment (no WASEL change):
+
+- **Questions:** `_ask` allows a question when only the details check is owed.
+- **Reports:** `OpenTools._require_replies_in` ignores threads that owe only the details check.
+  An unanswered question defers the report into a wait (trace `open_report_deferred`) instead of
+  a refusal. `decide.md`: wait for the details check only when a detail could change the cause
+  (owner's 1c rule).
+- **Report writer:** `write_report.md` gets length budgets, no message numbers, the details check
+  is not a request, plain words are taken at face value, and record errors require an undisputed
+  account.
+- **After the report:** `decide.md` says to trust the code's stage, carry out
+  `manager_instruction`, or tell the manager why it cannot.
+
+193 tests and Ruff pass; 2c not applied. Next: 12 question-set calls (regression) and one
+replay of `phone-driver-used-old-number`, pending authorization.
+
 ## R137–R138 defect fixes — drafted, awaiting owner review, 2026-11-13
 
 Intention `a5ae103`. [Draft](../experiments/coordination-chain/open/defect_fixes_draft_2026-11-13.md)

@@ -8,6 +8,8 @@ detail matters to solving the case. Base workspace `ce58494`, app `22e8229`. Cha
 experiment runtime and prompts only (no WASEL change), add offline tests, run tests and Ruff,
 and update docs and dashboard. No model call, play or bench without separate authorization.
 
+**Result:** applied; 193 tests and Ruff pass; docs and dashboard updated. Measurement pending.
+
 ## Draft fixes for the R137–R138 defects — intention, 2026-11-13
 
 Owner asks for drafts fixing the four defects recorded after R138 (`7e20b35`): pending

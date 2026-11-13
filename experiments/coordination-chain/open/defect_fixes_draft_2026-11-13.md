@@ -1,6 +1,14 @@
 # Draft: fixes for the R137–R138 defects — 2026-11-13
 
-**Status:** DRAFT for owner review. Nothing applied. No code, prompt or schema change, no model call.
+**Status:** APPLIED 2026-11-13 on owner approval: 1a, 1b, 2a, 2b, 3a, 3b, 4a and 4b. 2c is not
+applied. On 1c the owner ruled that a pending details check holds the report only when that
+detail matters to solving the case. This is implemented as: code lets the report through when only
+a details check is owed, and `decide.md` tells the decider to wait for it only when a detail could
+change the cause. Tests: `test_a_details_check_alone_does_not_block_a_question`,
+`test_a_report_held_by_an_unanswered_question_waits_instead_of_stalling`,
+`test_a_details_check_alone_does_not_hold_the_report`,
+`test_a_manager_task_after_the_report_reaches_the_decider`, plus pinned prompt wording.
+The stall test now uses refused empty `tell` steps. Model behavior is unmeasured.
 
 ## 1. A pending details check blocks the merchant, and refused actions repeat
 

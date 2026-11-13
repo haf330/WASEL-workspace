@@ -1,5 +1,24 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R137–R138 defect fixes applied, not yet measured — 2026-11-13
+
+On owner approval, four fixes are applied in the open experiment (no WASEL change):
+
+1. **A pending details check no longer blocks.** It no longer stops questions to that person.
+   It holds the report only when the decider judges a detail could change the cause (owner's
+   rule). A report held by an unanswered question now becomes a wait instead of a refusal, so
+   it cannot stall.
+2. **The report writer is told the length budgets.** It is also told not to cite message
+   numbers and to leave the details check out of "requests".
+3. **Plain statements are taken at face value.** A recorded reason counts as an error only
+   when an undisputed account shows it is wrong.
+4. **The decider trusts the code's stage.** It carries out `manager_instruction`, or tells the
+   manager why it cannot.
+
+The optional cut-field rewrite (2c) is not applied. 193 offline tests and Ruff pass, including
+four new behavior tests; the question-set inputs rebuild. No model call yet: behavior effects
+are unverified. App `22e8229` unchanged; statuses stay 39/72.
+
 ## Four loop fixes applied; question set 12/12 — 2026-11-13
 
 After the owner stopped R135 while it was looping, four general prompt rules were added to
