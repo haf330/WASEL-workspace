@@ -1,5 +1,9 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Code gates implemented offline; live acceptance pending — 2026-11-13
+
+Owner approved code gates now, a model gate later, and manager referral before feasibility for handling outside WASEL authority. The open experiment now blocks later declared capabilities until cited accounts, obstacle and order lookup are recorded; handling precedes trip questions. Neutral handling and fixed later wording replace free-form negotiation in those capabilities. All 167 affected offline checks and Ruff pass; semantic neutrality/interpretation remain unverified. R126 predates the changes and was stopped without a report or operational outcome. No new live play/bench; product README reviewed and unchanged. Dashboard evidence updated; item statuses/counts remain 39/72. See the [gate contract](../experiments/coordination-chain/open/GATES.md).
+
 ## Sequence and call/address guidance after R124 — 2026-11-13
 
 Owner approved both lines in the workspace open decider: read actions as a sequence,

@@ -1,19 +1,21 @@
 """The open design, as a test copy (owner, 2026-11-12), revised with the joint plan in
 `../research_playbook_limits_2026-11-12.md`.
 
-Not product code. A decider that thinks and chooses freely, with the playbook for the recorded reason in its context.
+Not product code. A decider that reasons within code-gated capabilities, with the playbook in its context.
 Code owns identities and evidence, and keeps a few limits, each for a stated reason:
 - the right people and case, and the case stages (the split and the application);
 - a question goes out as the decider wrote it: code adds the order number and fixed parts, and a translate call only
   translates (R114: a rewording changed a question's meaning);
 - one open question per person, so one person's silence does not stop questions to the other;
 - notes cite messages by number; code checks the numbers exist and attaches who sent them;
+- later capabilities require cited evidence, available handling and the existing narrow authority;
 - the report covers fixed parts, each with content or "unknown";
 - three refused actions in a row stop the wake, and the case goes to staff;
 - no duplicate sends (the split and the application).
 The split supplies confirmations, sending, reminders and everything after the report; the menu copy the checklist file.
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -27,6 +29,15 @@ sys.path.insert(0, str(HERE.parent / "split"))
 sys.path.insert(0, str(HERE.parent / "menu"))
 import menu
 import split
+from investigation_gates import (
+    GateRecord,
+    Investigation,
+    check_question,
+    corrected_number_problem,
+    phase,
+    questions,
+    validate_sources,
+)
 from wasel_core.coordination.agent import WakeOutcome
 from wasel_core.coordination.tools import AgentAction, ToolRefused
 from wasel_core.domain.coordination import CauseState, CoordinationRole, InboundMessage
@@ -71,6 +82,7 @@ class Ask(Record):
     about: str = Field(max_length=160)
     question: str = Field(max_length=400)
     why: str = Field(max_length=400)
+    purpose: Literal["evidence", "handling", "driver_trip", "customer_today", "corrected_number_call"]
 
 
 class Tell(Record):
@@ -91,9 +103,10 @@ class OpenStep(Record):
     notes: tuple[Note, ...]
     ledger: tuple[LedgerUpdate, ...] = ()
     thinking: str
-    next: Literal["check", "ask", "tell", "report", "handoff", "wait", "close"]
+    next: Literal["check", "record_evidence", "ask", "tell", "report", "handoff", "wait", "close"]
     check: Literal["order_steps", "order_details", "earlier_cases"] | None = None
     refresh_reason: str | None = Field(default=None, max_length=400)
+    gate_record: GateRecord | None = None
     ask: tuple[Ask, ...] = Field(default=(), max_length=2)
     tell: Tell | None = None
     handoff: Handoff | None = None
@@ -322,6 +335,7 @@ class OpenAgent(split.SplitAgent):
                                 if not e.data.get("refused")}
         view["your_notes"] = self._notes_view(tools)
         view["questions_asked"] = self._ledger(tools)
+        view["gates"] = self._gates(tools)
         view["your_last_thinking"] = self._last(tools, "thinking")
         if not_done:
             view["not_done"] = not_done
@@ -330,6 +344,71 @@ class OpenAgent(split.SplitAgent):
     def _last(self, tools, key):
         steps = self._events(tools, "open_step")
         return steps[-1].data["step"].get(key) if steps else None
+
+    def _gate_inputs(self, tools):
+        senders = self._senders(tools)
+        current_driver = tools._contact(CoordinationRole.PARCEL_HOLDER, None)
+        sources = {number: {"from": senders[number]["from"], "text": message.text,
+                            "current_holder": tools.store.load_thread(message.thread_id).recipient == current_driver}
+                   for number, message in enumerate(tools._messages(), start=1)
+                   if isinstance(message, InboundMessage)}
+        sources[0] = {"from": "merchant", "text": tools._claims()[0].statement.text}
+        checks = {e.data["tool"]: e.data["result"] for e in self._events(tools, "open_check")
+                  if not e.data.get("refused")}
+        current_values = getattr(tools, "confirm_values", None)
+        details = checks.get("order_details") or {}
+        if current_values and details.get("found") and any(
+            str((details.get("current") or {}).get(key) or "-") != str(value)
+            for key, value in current_values.items()
+        ):
+            checks.pop("order_details", None)
+        # Outgoing messages and seconds passing do not invalidate evidence. Incoming
+        # corrections, company/check changes and the local date do.
+        inputs = {"sources": sources, "steps": tools._order_view()["steps"], "checks": checks,
+                  "current_values": current_values,
+                  "local_date": tools.clock().astimezone(split.LOCAL).date().isoformat()}
+        key = hashlib.sha256(json.dumps(inputs, sort_keys=True, default=str).encode()).hexdigest()
+        return key, sources, checks
+
+    def _gates(self, tools):
+        key, sources, checks = self._gate_inputs(tools)
+        records = self._events(tools, "open_gate_record")
+        saved = GateRecord.model_validate(records[-1].data["record"]) if records else None
+        current = saved is not None and saved.input_key == key
+        evidence = saved.evidence if current else Investigation()
+        current_phase = phase(evidence, "order_details" in checks)
+        return {"input_key": key, "phase": current_phase,
+                "opening_source": {"message": 0, **sources[0]},
+                "order_details_checked": "order_details" in checks,
+                "evidence": evidence.model_dump(mode="json"),
+                "previous_evidence": saved.evidence.model_dump(mode="json") if saved and not current else None,
+                "available_questions": questions(current_phase, evidence),
+                "note": "Code checks sources and sequence, not whether the decider's interpretation is correct."}
+
+    def _record_gate_evidence(self, case, tools, record):
+        if record is None:
+            return ["record_evidence needs gate_record with the current input_key and cited evidence."]
+        key, sources, checks = self._gate_inputs(tools)
+        if record.input_key != key:
+            return ["The gate evidence is stale. Use the current gates.input_key and review all new information."]
+        problems = validate_sources(record.evidence, sources)
+        phone_problem = corrected_number_problem(record.evidence, checks.get("order_details") or {}, sources)
+        if phone_problem:
+            problems.append(phone_problem)
+        if problems:
+            return problems
+        before = self._gates(tools)["phase"]
+        self._trace(case, "open_gate_record", record=record.model_dump(mode="json"),
+                    previous_phase=before, phase=phase(record.evidence, "order_details" in checks))
+        return []
+
+    def _question_gate(self, tools, ask):
+        gates = self._gates(tools)
+        evidence = Investigation.model_validate(gates["evidence"])
+        already_sent = any(e.data.get("purpose") == "corrected_number_call"
+                           and e.data["question"].strip() == ask.question.strip()
+                           for e in self._events(tools, "open_asked"))
+        return check_question(ask, gates["phase"], evidence, already_sent)
 
     def _report_case(self, tools) -> dict:
         view = self._open_file(tools, "investigating", [])
@@ -374,6 +453,8 @@ class OpenAgent(split.SplitAgent):
     async def _act(self, case, tools, step, stage) -> list[str]:
         if stage != "investigating" and step.next not in ("tell", "wait", "handoff"):
             return [f"The report is with the Branch Manager (stage {stage}): only tell, wait or handoff."]
+        if step.next == "record_evidence":
+            return self._record_gate_evidence(case, tools, step.gate_record)
         if step.next == "check":
             if step.check is None:
                 return ["next is check, but check is empty."]
@@ -392,6 +473,10 @@ class OpenAgent(split.SplitAgent):
                 return ["next is ask, but ask is empty."]
             if len({ask.to for ask in step.ask}) < len(step.ask):
                 return ["One question per person: two asks must go to different people."]
+            # Check the whole proposed batch before sending any part of it.
+            gate_problems = [problem for ask in step.ask for problem in self._question_gate(tools, ask)]
+            if gate_problems:
+                return gate_problems
             problems = []
             for ask in step.ask:
                 problems += await self._ask(case, tools, ask)
@@ -399,6 +484,9 @@ class OpenAgent(split.SplitAgent):
         if step.next == "tell":
             if step.tell is None:
                 return ["next is tell, but tell is empty."]
+            if step.tell.to != "branch_manager" and stage != "decided":
+                return [("Before a manager decision, tell may update the Branch Manager only. Use evidence questions "
+                         "for facts; do not deliver a proposed agreement or action through tell.")]
             message = split.Message(role=CoordinationRole(step.tell.to), holder_step=step.tell.holder_step,
                                     kind=step.tell.kind, need=step.tell.note)
             return await self._deliver(case, tools, message, step.tell.note)
@@ -428,6 +516,9 @@ class OpenAgent(split.SplitAgent):
     async def _ask(self, case, tools, ask) -> list[str]:
         """The question goes out as the decider wrote it. Code adds the order number and fixed parts; a translate call
         gives the Arabic when the person's language is not known yet (owner, 2026-11-12)."""
+        problems = self._question_gate(tools, ask)
+        if problems:
+            return problems
         role = CoordinationRole(ask.to)
         contact = tools._contact(role, ask.holder_step)
         if contact is None:
@@ -439,6 +530,16 @@ class OpenAgent(split.SplitAgent):
         if len(text) > MAX_QUESTION_CHARS:
             return [(f"Ask one thing: your question to the {ask.to} is {len(text)} characters; at most "
                      f"{MAX_QUESTION_CHARS}.")]
+        if ask.purpose == "handling":
+            # The merchant may not know the driver's explanation. Relay one exact
+            # excerpt as context without proposing a concession or an outcome.
+            evidence = Investigation.model_validate(self._gates(tools)["evidence"])
+            if evidence.obstacle is None:
+                return ["The gate evidence changed. Review it before asking about handling."]
+            quote = evidence.obstacle.quotes[0]
+            _key, sources, _checks = self._gate_inputs(tools)
+            label = split.ROLE_LABEL[sources[quote.message]["from"]]
+            text = f'{label} said: “{quote.text}”\n\n{text}'
         fixed = thread is not None and self._unconfirmed(tools, thread)
         known = role == CoordinationRole.MERCHANT or (thread is not None and tools._language_known(thread.thread_id))
         arabic = None
@@ -456,7 +557,7 @@ class OpenAgent(split.SplitAgent):
         sent = tools.store.find_thread(contact)
         count = len(self._events(tools, "open_asked"))
         self._trace(case, "open_asked", id=f"Q{count + 1}", to=ask.to, thread_id=str(sent.thread_id), about=ask.about,
-                    question=ask.question, question_kind=ask.kind)
+                    question=ask.question, question_kind=ask.kind, purpose=ask.purpose)
         return []
 
     async def _report(self, case, tools):

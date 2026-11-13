@@ -1,5 +1,9 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Code-first investigation gates after R126 — 2026-11-13
+
+The workspace open decider now records cited evidence for code-controlled evidence, handling, trip, manager and ready phases. Later questions require an open capability and exact neutral wording; only the existing sourced corrected-number call may be requested before a decision. Incoming/record/date changes invalidate gates for review. The existing decider still interprets evidence and labels free-text questions; no separate model gate or semantic guarantee. No application change or new company authority. See the [gate contract](../experiments/coordination-chain/open/GATES.md).
+
 ## Sequence and call/address guidance after R124 — 2026-11-13
 
 Owner approved both lines in the workspace open decider: read actions as a sequence,

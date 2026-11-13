@@ -459,6 +459,11 @@ class Play:
             return "\n".join(lines)
         if event.kind == "open_result":
             return f"RESULT {at}: {data['result']}"
+        if event.kind == "open_gate_record":
+            record = data["record"]
+            return (f"GATE {at}: {data['previous_phase']} -> {data['phase']}\n"
+                    f"Input: {record['input_key']}\n"
+                    f"Evidence: {json.dumps(record['evidence'], ensure_ascii=False)}")
         if event.kind in ("menu_check", "menu_refused", "menu_result", "open_check"):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False, default=str)[:600]}"
         if event.kind == "call":

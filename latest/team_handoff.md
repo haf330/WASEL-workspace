@@ -1,8 +1,32 @@
 # Team handoff
 
-## Code-first investigation gates — implementation reserved, 2026-11-13
+## Where coordination stands: code gates after R126 — 2026-11-13
 
-haf330 authorized implementation after the accepted gate/authority answers. Workspace open experiment only, base `bd5f881`; application redesign stays `22e8229`. Enforce evidence before handling/trip capabilities using cited incoming accounts/obstacle, order-details result, sourced handling and availability. Code gates now; no separate model gate. Unknown or external-authority handling goes to manager before feasibility; no new price/execution power. Free-text interpretation remains the existing decider's judgment. No new live play or bench; no parcel-specific change. Offline structural checks plus required docs/dashboard, publish intention first and close reservation at verified publication.
+haf330 authorized implementation; published intention `230e630` preceded edits. The
+workspace open experiment now has code-controlled evidence, handling, trip, manager
+and ready phases. `open/investigation_gates.py` checks exact source quotes/roles and
+conditions; `OpenAgent` persists records with an input key and exposes later questions
+only when permitted. Later handling/trip/request wording is fixed and neutral. Free
+requests and pre-decision tell-to-person bypasses are blocked, including while a report
+is pending. Only the existing corrected-number exception can request action; no new
+price/execution authority. See [GATES.md](../experiments/coordination-chain/open/GATES.md).
+
+Opening merchant rejection can supply evidence without a repeat question; driver
+availability must be from the current driver. Incoming corrections, current/check data
+and local-date changes invalidate gates until reviewed; old evidence remains visible.
+Volunteered availability can be retained. Unknown or external-authority options go to
+the manager before feasibility. Reporting/handoff remain available for unknowns; existing
+reply deadlines and manager decision/follow-through remain. `play.py trace` shows gates.
+
+All 167 affected offline checks pass (20 new gate cases); Ruff and new-file formatting
+pass. README, living documents, dashboard evidence/export and records updated; product
+README reviewed and unchanged. Item definitions/statuses remain 39/72, exact embedded
+source checked, no new visual QA. Application redesign unchanged at
+`22e82294da790916fadb10ae8e2d1d2d5312406e`. No app/menu/facts changes or new model/play/bench
+calls. Model interpretation and free-text purpose labels remain judgments; a mislabelled
+negotiation is not caught by semantic code analysis. No separate model gate. Live
+acceptance remains incomplete; do not count R126 as post-fix evidence. Completion commit
+closes the implementation reservation on publication.
 
 ## R126 stopped; discuss non-interference and gates — 2026-11-13
 

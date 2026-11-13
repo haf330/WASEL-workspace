@@ -1,5 +1,9 @@
 # WASEL — Scalable Repository Structure
 
+## Code gate files after R126 — 2026-11-13
+
+`experiments/coordination-chain/open/investigation_gates.py` adds validated evidence shapes, quote/source checks, phase computation and later-question permissions. `test_investigation_gates.py` exercises offline gate integration. `GATES.md` records the accepted contract and limits. `open_design.py`, existing prompts/tests and `coordination-play/play.py` integrate gate records and readable traces. No application schema/module, menu or facts change. See the [gate contract](../experiments/coordination-chain/open/GATES.md).
+
 ## Sequence and call/address guidance after R124 — 2026-11-13
 
 Owner approved both lines in the workspace open decider: read actions as a sequence,

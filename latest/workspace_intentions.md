@@ -4,6 +4,30 @@
 
 Owner (haf330) authorized "go on" after accepting evidence-first ordering, code gates now (separate model gate later), and manager referral before feasibility for options outside WASEL authority. Base workspace `bd5f881`, application redesign `22e8229`. Implement only workspace open experiment: code phases for evidence, handling, trip feasibility and authorized corrected-number call; report/handoff available when unresolved. Evidence transition requires driver/customer account citations, obstacle citation and successful current/original order-details check. Handling records a sourced unchanged-delivery or corrected-number path; other/unknown authority goes to manager before feasibility. Record exact transition evidence and invalidation on new replies/record inputs, preserve volunteered availability, use neutral handling and fixed feasibility/request messages, and keep free evidence questions as model judgments (no code guarantee of semantic neutrality). No new price-change/execution authority or parcel-specific rule. Tests exercise actual gates, refusal/restart/source/stale evidence and R126-shaped progression; offline only, no new live play or bench. Prompt/model behavior remains unverified live. Update README, three living documents, dashboard evidence/export and handoff; review product README, no application/menu/facts edits. Publish this intention before implementation; commit verified work in owner name only.
 
+### Result — verified offline; live acceptance pending, 2026-11-13
+
+Published intention `230e630` preceded implementation. Added `open/investigation_gates.py`
+for cited evidence and deterministic phases; integrated required question purposes,
+exact later wording, neutral handling, narrow corrected-number authority and gate traces.
+A completed order-details lookup and incoming accounts/obstacle are required before
+handling. Opening merchant rejection is source 0 for gate quotes, not a required re-ask.
+Current-driver availability is scoped; corrections, current/check data and local-date
+changes require evidence review. Volunteered availability is reusable. Free requests
+and pre-decision tell-to-person bypasses are blocked, including while a report is pending.
+Unknown/external-authority handling goes to manager before feasibility. The existing
+manager decision/follow-through stays separate; no price or other execution power added.
+
+20 new offline cases plus existing open/split/menu/play suites: 167 pass; Ruff and
+new-file formatting checks pass. Gate traces show full evidence and transitions. New
+`GATES.md`, README, all three living documents and dashboard evidence/export updated;
+product README reviewed and unchanged. Dashboard source/export agree structurally;
+all item definitions/statuses remain 39/72, no new visual QA. Application redesign stays
+`22e8229`; no application/menu/facts edit. No new model call, live play or bench. The
+existing decider still interprets evidence and labels free-text questions: source checks
+are not semantic proof, and a mislabelled free-text negotiation can evade that boundary.
+No separate model gate added. Live improvement remains incomplete pending a separately
+authorized check. Completion commit closes this reservation on publication.
+
 ## R126 issues and gated access — discussion intention, 2026-11-13
 
 Owner stopped R126 and requests discussion. Accepted direction: WASEL must not propose or negotiate a price agreement; ask the merchant what could be done instead. Availability-before-reason remains required follow-up. Assess phase-gated capabilities so evidence comes first and trip continuation/resolution later; gate boundaries, transition evidence and human authority are proposals to settle, not implementation approval. Base workspace `344d4dc`, application redesign `22e8229`. Scope: close/save R126, inspect current prompt/action boundary, record observations and discuss a concrete gate proposal. No code/prompt changes, no model calls after closure, no new live play/bench. Initial closure and read-only inspection precede this discussion record; publish before further design work.
