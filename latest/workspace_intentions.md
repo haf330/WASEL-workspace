@@ -4,6 +4,10 @@
 
 Owner (haf330): "new scenario" after deferring parcel-specific fixes. Select one different category, `refused-price-disagreement`, with `--agent open`; owner plays the people. Base workspace `82a1972`, application redesign `22e8229`. Current prompts/code unchanged. Quote outgoing messages exactly, show decider notes and stated reasons from trace after each reply, brief feedback, sheets on request. No other live scenario or bench. Record the general R125 gap without a new prompt rule: ruling out this trip does not explain the obstacle or establish next handling. Close R125 before starting; publish this intention, reserve new run number and close records afterwards. Keep prohibited files unopened; credential loading only remains authorized. Intent, not verified outcome.
 
+### Required follow-up from R126 — owner direction, 2026-11-13
+
+Owner: "the issue with availability before reason should be solved". Record as required follow-up after the play, not an optional observation. Establish what prevented delivery before choosing availability questions; review existing prompt wording to avoid another overlapping rule. R126 continues unchanged: after the driver explained 40 agreed versus 50 on the list, the agent asked conditional driver availability while merchant availability remains pending. No prompt/code fix during the play; exact fix and checks remain to be worked out after it.
+
 ## Replay with sequence and call/address guidance — intention, 2026-11-13
 
 Owner (haf330): "replay now the scenario" authorizes one new live `parcel-never-with-driver` play with `--agent open` after `72f34e5`. Application redesign `22e8229`. Owner plays the people. Quote every outgoing message exactly, show decider notes and stated reasons from `play.py trace` after replies, give brief feedback, and show sheets on request. No code/prompt edits during the play, no other scenario or bench. Credential loading remains authorized without inspection/display; prohibited workbook and private data paths stay unopened. Publish intention before start; reserve run number and close record/handoff afterwards. This is intent, not a result.

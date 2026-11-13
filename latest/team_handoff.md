@@ -2,7 +2,7 @@
 
 ## Different scenario reserved; R125 closed — 2026-11-13
 
-haf330 requested a new scenario. One `refused-price-disagreement` play on open is reserved, owner playing the people; no code/prompt changes or bench. Base workspace `82a1972`, application redesign `22e8229` unchanged. Publish intention before starting; outcome pending.
+haf330 requested a new scenario. One `refused-price-disagreement` play on open is reserved, owner playing the people; no code/prompt changes or bench. Base workspace `82a1972`, application redesign `22e8229` unchanged. Publish intention before starting; outcome pending. R126 is active. Owner explicitly requires fixing availability-before-reason after this play; keep this as a required follow-up, review existing guidance and avoid duplicate rules. No implementation during the play.
 
 R125 ended at the manager-update stage, without manager decision or operational resolution. It skipped the past-address question and checked order details once. It read ambiguous "i can' actually" as cannot, reported, and only asked why after the manager requested it. Driver volunteered no possession; agent relayed that, then attempted a redundant manager update blocked by code. Owner defers parcel-specific work. General gap to watch in other scenarios: a stated inability rules out an option but does not explain the obstacle or next handling. Recorded only; no new prompt rule. Code/prompts stayed unchanged during R125.
 
