@@ -1,5 +1,14 @@
 # Team handoff
 
+## Fix 1 cancelled; R139 replay stopped; checklist cleanup next — 2026-11-13
+
+Intention `9a57da9`. The R139 replay of `phone-driver-used-old-number` (11 calls, USD 0.0081) was
+stopped before any report. Once the driver said he dialled a different number, the agent asked
+what happened on that call, then a near-copy, and asked the merchant which number is correct.
+Those questions follow playbook items K3 and P4. Owner then cancelled fix 1 entirely: reverted in
+`open_design.py`, `decide.md` and tests, superseding the 1c rule. Fixes 2–4 stay. 190 tests and
+Ruff pass. Next: draft a cause-based checklist cleanup for owner review.
+
 ## R137–R138 defect fixes applied — awaiting measurement, 2026-11-13
 
 Intention `d5bc1bf`. Applied in the open experiment (no WASEL change):

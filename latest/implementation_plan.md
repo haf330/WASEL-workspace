@@ -1,6 +1,6 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
-## R137–R138 defect fixes applied, not yet measured — 2026-11-13
+## R137–R138 defect fixes applied (fix 1 later cancelled) — 2026-11-13
 
 On owner approval, four fixes are applied in the open experiment (no WASEL change):
 
@@ -18,6 +18,12 @@ On owner approval, four fixes are applied in the open experiment (no WASEL chang
 The optional cut-field rewrite (2c) is not applied. 193 offline tests and Ruff pass, including
 four new behavior tests; the question-set inputs rebuild. No model call yet: behavior effects
 are unverified. App `22e8229` unchanged; statuses stay 39/72.
+
+**Revision (owner, same day):** fix 1 is cancelled and reverted after the R139 replay. A pending
+details check again blocks questions to that person and holds the report, and a held report is
+refused again. This supersedes the owner's earlier 1c rule. Fixes 2–4 stay; 190 offline tests and
+Ruff pass. R139 itself showed playbook-driven questions (K3, P4) after the cause was settled; a
+checklist cleanup is being drafted.
 
 ## Four loop fixes applied; question set 12/12 — 2026-11-13
 

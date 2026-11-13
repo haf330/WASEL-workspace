@@ -19,7 +19,6 @@ import json
 import re
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Literal
 
 from pydantic import Field, ValidationError, model_validator
@@ -231,18 +230,6 @@ def playbook_for(reason: str | None) -> dict:
 
 class OpenTools(split.SplitTools):
     """The report layout: each covered part, then what each person said, word for word."""
-
-    def _require_replies_in(self) -> None:
-        """A details check still open does not hold the report: the decider waits for it only when a detail
-        matters to the case (owner, 2026-11-13). Unanswered questions still hold it."""
-        if self.wake.reason == "no_answer":
-            return
-        only_details = getattr(self, "only_details_owed", set())
-        waiting = [participant.role.value for thread_id, participant in self._participants().items()
-                   if self._awaiting_reply(thread_id) and str(thread_id) not in only_details]
-        if waiting:
-            raise ToolRefused(f"Still waiting for a reply from {', '.join(waiting)}. Call wait: their reply or "
-                              "the silence deadline will wake you, and you can propose then.")
 
     def _render(self, what, solution, claims, conflicts, unknowns, checked, undetermined=None):
         report = self.report
@@ -504,9 +491,7 @@ class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
         if contact is None:
             return [f"No contact for {ask.to}."]
         thread = tools.store.find_thread(contact)
-        if thread is not None and tools._awaiting_reply(thread.thread_id) and (
-                str(thread.thread_id) not in self._only_details_owed(tools)):
-            # A details check alone is not an open question (owner, 2026-11-13, after R138).
+        if thread is not None and tools._awaiting_reply(thread.thread_id):
             return [f"The {ask.to} has not answered your last question yet: one open question per person."]
         text = ask.question.strip()
         if len(text) > MAX_QUESTION_CHARS:
@@ -532,25 +517,13 @@ class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
                     question=ask.question, question_kind=ask.kind, holder_step=ask.holder_step)
         return []
 
-    def _only_details_owed(self, tools) -> set[str]:
-        """Threads whose only unanswered message is the details check: no question to them is still waiting."""
-        asked = {q["thread_id"] for q in self._ledger(tools) if not q["replied"]}
-        return {str(thread_id) for thread_id in tools._participants()
-                if tools._awaiting_reply(thread_id) and str(thread_id) not in asked
-                and self._unconfirmed(tools, SimpleNamespace(thread_id=thread_id))}
-
     async def _report(self, case, tools):
-        """The report, covering each part. An unanswered question holds it: code then waits for the reply instead
-        of refusing, so the decider is not stalled (owner, 2026-11-13, after R137). A details check alone does not
-        hold it; the decider waits for that only when a detail matters."""
-        tools.only_details_owed = self._only_details_owed(tools)
+        """The report, covering each part. The application refuses it while someone owes a reply, unless their
+        silence deadline passed."""
         try:
-            OpenTools._require_replies_in(tools)
+            tools._require_replies_in()
         except ToolRefused as refusal:
-            self._trace(case, "open_report_deferred", reason=str(refusal))
-            _, refused = await self._run(tools, AgentAction(
-                thought="open", tool="wait", reason="Report deferred until the owed replies arrive."))
-            return None, refused
+            return None, [str(refusal)]
         report = await self._call(tools, "write_report", self._report_case(tools))
         tools.report, tools.state_bundle = report, {"open_questions": []}
         tools.said_lines, tools.not_asked = self._said_lines(tools), ()

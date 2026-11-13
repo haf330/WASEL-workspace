@@ -10,6 +10,8 @@ prompt and tests; run tests and Ruff; close the interrupted R139 replay record. 
 every reason's checklist for items that cannot matter once a cause is settled, and draft the
 cleanup for owner review. Draft only for the checklist: no menu change, model call, play or bench.
 
+**Checkpoint:** fix 1 reverted (190 tests and Ruff pass); R139 closed. Checklist draft next.
+
 ## Replay the phone scenario after the defect fixes — intention, 2026-11-13
 
 Owner asks to replay `phone-driver-used-old-number` on open after `bd634d2`; if the R138 defects

@@ -315,7 +315,7 @@ def test_a_handoff_names_the_issue_and_flags_the_case(tmp_path, models):
 
 
 def test_three_refused_actions_in_a_row_stop_and_go_to_staff(tmp_path, models):
-    play = started(tmp_path, models, step("tell"), step("tell"), step("tell"))
+    play = started(tmp_path, models, step("report"), step("report"), step("report"))
     assert "flagged for a person (agent_stalled)" in play.status()
     # Only the order details to confirm went out; no report and no question.
     assert sent_to(play, "Branch Manager") == []
@@ -349,40 +349,6 @@ def test_the_prompt_carries_the_owners_decisions():
     assert open_design.OpenStep.model_json_schema()["required"][:2] == ["notes", "thinking"]
     for schema in open_design.SCHEMAS.values():
         schema.model_json_schema()
-
-
-def test_a_details_check_alone_does_not_block_a_question(tmp_path, models):
-    # R138: the merchant owed only the details check, and three questions were refused (owner, 2026-11-13).
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]),
-                   step("ask", ask=[ask("merchant", "What did the customer tell you?")]), step("wait"))
-    assert any("What did the customer tell you?" in text for text in sent_to(play, "Merchant"))
-    assert not any(seen.get("not_done") for seen in models.m["decide"].seen)
-    # A question still waiting for its reply blocks a second one.
-    models.queue("decide", step("ask", ask=[ask("merchant", "Anything else?")]), step("wait"))
-    asyncio.run(play.reply("holder", "I called twice, no answer."))
-    assert "one open question per person" in models.m["decide"].seen[-1]["not_done"][0]
-
-
-def test_a_report_held_by_an_unanswered_question_waits_instead_of_stalling(tmp_path, models):
-    # R137: the decider retried a refused report until the case stalled (owner, 2026-11-13).
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("report"))
-    assert "agent_stalled" not in play.status()
-    assert sent_to(play, "Branch Manager") == []
-    events = [e.kind for e in play._trace()]
-    assert "open_report_deferred" in events
-    assert len(models.m["decide"].seen) == 2
-
-
-def test_a_details_check_alone_does_not_hold_the_report(tmp_path, models):
-    # Owner, 2026-11-13: a pending details check holds the report only when the decider judges a detail matters.
-    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
-    models.queue("decide", step("report"))
-    models.queue("write_report", REPORT)
-    asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
-    assert len(sent_to(play, "Branch Manager")) == 1
-    prompt = open_design.PROMPT["decide"]
-    assert "wait for it before reporting only when a detail it asks about could change the cause" in prompt
-
 
 
 def test_a_manager_task_after_the_report_reaches_the_decider(tmp_path, models):

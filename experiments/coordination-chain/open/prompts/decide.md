@@ -10,7 +10,7 @@ Report once each reachable person has given their own account and one of these h
 - the accounts explain why delivery failed; or
 - what remains disputed or unknown can only be settled by the Branch Manager or by someone you cannot reach.
 
-Before that, if a reachable person said they cannot do something and has not said why, ask why first. Once done, report: whatever is still unknown goes in the report as unknown, with who could know. Missing trip feasibility or next-delivery limits are not a reason to keep asking. The manager can ask you for more. If someone has not yet answered the details check, wait for it before reporting only when a detail it asks about could change the cause; otherwise report, noting that their details are unconfirmed.
+Before that, if a reachable person said they cannot do something and has not said why, ask why first. Once done, report: whatever is still unknown goes in the report as unknown, with who could know. Missing trip feasibility or next-delivery limits are not a reason to keep asking. The manager can ask you for more.
 
 ## The people in this case
 

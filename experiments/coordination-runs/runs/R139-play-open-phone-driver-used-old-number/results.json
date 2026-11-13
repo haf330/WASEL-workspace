@@ -1,0 +1,1767 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "59fbc347-0c49-4e91-90a8-bba97e3a1c2c"
+    },
+    "recorded_at": "2026-11-14T02:54:39.329789Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded reason and the merchant's statement do not explain what happened during delivery. The driver's account is the most important missing fact, so I will ask for it first.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened with this delivery.",
+        "question": "Please tell me what happened with this delivery, including any visit or call you made.",
+        "answers": [
+         {
+          "answer": "I called but did not reach the customer.",
+          "changes": "cause",
+          "how": "This would clarify whether a failed call explains why delivery did not occur and help identify what remains to investigate."
+         },
+         {
+          "answer": "I went to the address, but delivery failed for another reason.",
+          "changes": "cause",
+          "how": "This would establish that a visit occurred and clarify whether the recorded wrong-number reason explains the failure."
+         },
+         {
+          "answer": "I did not go or call, and something prevented me.",
+          "changes": "cause",
+          "how": "This would leave the barrier to an attempt unexplained and make its reason important to establish."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.845473249908537,
+       "prompt_tokens": 5551,
+       "completion_tokens": 554,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0009708"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:54:48.226597Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded reason and the merchant's statement do not explain what happened during delivery. The driver's account is the most important missing fact, so I will ask for it first.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened with this delivery.",
+        "question": "Please tell me what happened with this delivery, including any visit or call you made.",
+        "answers": [
+         {
+          "answer": "I called but did not reach the customer.",
+          "changes": "cause",
+          "how": "This would clarify whether a failed call explains why delivery did not occur and help identify what remains to investigate."
+         },
+         {
+          "answer": "I went to the address, but delivery failed for another reason.",
+          "changes": "cause",
+          "how": "This would establish that a visit occurred and clarify whether the recorded wrong-number reason explains the failure."
+         },
+         {
+          "answer": "I did not go or call, and something prevented me.",
+          "changes": "cause",
+          "how": "This would leave the barrier to an attempt unexplained and make its reason important to establish."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:54:48.242056Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "يرجى إخباري بما حدث بخصوص هذا التسليم، بما في ذلك أي زيارة قمت بها أو اتصال أجريته."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.551842625020072,
+       "prompt_tokens": 161,
+       "completion_tokens": 143,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000876"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:54:50.805619Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "c40bf260-e639-40f0-809f-1c59e5ddb6bf",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T02:54:50.827256Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150"
+    },
+    "recorded_at": "2026-11-14T02:54:50.832119Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "message_id": "c40bf260-e639-40f0-809f-1c59e5ddb6bf",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 123456",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "ca0821ac14add17d"
+    },
+    "recorded_at": "2026-11-14T02:54:50.833543Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "about": "The driver's account of what happened with this delivery.",
+     "question": "Please tell me what happened with this delivery, including any visit or call you made.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-14T02:54:50.835633Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:54:50.836662Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "c40bf260-e639-40f0-809f-1c59e5ddb6bf",
+     "number": 1
+    },
+    "recorded_at": "2026-11-14T02:54:50.862632Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver's account and confirmation of the sent details are still pending. The phone detail could change the explanation for the recorded wrong-number reason, so I will wait for the driver's reply before deciding whether to report or ask further.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.086547040962614,
+       "prompt_tokens": 6285,
+       "completion_tokens": 273,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.000539445"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:54:54.963573Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver's account and confirmation of the sent details are still pending. The phone detail could change the explanation for the recorded wrong-number reason, so I will wait for the driver's reply before deciding whether to report or ask further.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:54:54.979328Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "75edccb1-9c6b-4c3b-a0cf-dfb22eda7426",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T02:54:54.986627Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "9391d6b5-107b-4a1b-ad62-9948fc63e822"
+    },
+    "recorded_at": "2026-11-14T02:54:54.990357Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "9391d6b5-107b-4a1b-ad62-9948fc63e822",
+     "message_id": "75edccb1-9c6b-4c3b-a0cf-dfb22eda7426",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 123456",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "ca0821ac14add17d"
+    },
+    "recorded_at": "2026-11-14T02:54:54.991367Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:54:54.996046Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001597845",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 15.667448499938473
+    },
+    "recorded_at": "2026-11-14T02:54:54.997238Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "8bdb4ba0-034a-45ff-934d-6400f7d31b30"
+    },
+    "recorded_at": "2026-11-14T02:54:55.497286Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.3070615829201415,
+       "prompt_tokens": 359,
+       "completion_tokens": 63,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000674"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:54:58.835136Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "message_id": "92b8b8d3-fb01-4446-abd2-eebb8986fa63",
+     "version": "ca0821ac14add17d",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-14T02:54:58.839680Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "75edccb1-9c6b-4c3b-a0cf-dfb22eda7426",
+     "number": 2
+    },
+    "recorded_at": "2026-11-14T02:54:58.876177Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "92b8b8d3-fb01-4446-abd2-eebb8986fa63",
+     "number": 3
+    },
+    "recorded_at": "2026-11-14T02:54:58.877528Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list and described it as the wrong number.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened when the driver called the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver's reply establishes that he called a number different from the listed one, but not what happened on that call. That outcome could change the explanation for the failed delivery, so I will ask the driver once about it.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened on the call to the number different from the one on the list.",
+        "question": "What happened when you called the number different from the one on the list?",
+        "answers": [
+         {
+          "answer": "Someone answered, but it was not the customer.",
+          "changes": "cause",
+          "how": "This would support that the call reached the wrong person."
+         },
+         {
+          "answer": "There was no answer.",
+          "changes": "cause",
+          "how": "This would clarify that the call did not reach the customer, while the wrong number remains the driver's account."
+         },
+         {
+          "answer": "The call did not connect or had another outcome.",
+          "changes": "cause",
+          "how": "This would add a different call outcome to the explanation."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 15.320896874996834,
+       "prompt_tokens": 6823,
+       "completion_tokens": 1617,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.001278695"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:55:14.214345Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows a Request Cancel step with reason “Wrong Number”; the parcel holder is listed as the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list and described it as the wrong number.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened when the driver called the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver's reply establishes that he called a number different from the listed one, but not what happened on that call. That outcome could change the explanation for the failed delivery, so I will ask the driver once about it.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened on the call to the number different from the one on the list.",
+        "question": "What happened when you called the number different from the one on the list?",
+        "answers": [
+         {
+          "answer": "Someone answered, but it was not the customer.",
+          "changes": "cause",
+          "how": "This would support that the call reached the wrong person."
+         },
+         {
+          "answer": "There was no answer.",
+          "changes": "cause",
+          "how": "This would clarify that the call did not reach the customer, while the wrong number remains the driver's account."
+         },
+         {
+          "answer": "The call did not connect or had another outcome.",
+          "changes": "cause",
+          "how": "This would add a different call outcome to the explanation."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:55:14.233928Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "a21c59f1-bfca-4902-80ea-bd547a05c9d5",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T02:55:14.248716Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "parcel_holder",
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "about": "What happened on the call to the number different from the one on the list.",
+     "question": "What happened when you called the number different from the one on the list?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-14T02:55:14.254247Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:55:14.255359Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "a21c59f1-bfca-4902-80ea-bd547a05c9d5",
+     "number": 4
+    },
+    "recorded_at": "2026-11-14T02:55:14.279708Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list; what happened on that call is still awaiting his reply.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's reply to the follow-up about the call is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please tell me what happened with this delivery, including any visit or call",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened on the call to the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver’s account identifies a call to a number different from the listed one, but the call outcome is still unknown and could change the explanation. I will check the recorded phone details while awaiting that reply; comparing the recorded number with the merchant’s account may clarify the cause.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.013618915923871,
+       "prompt_tokens": 7265,
+       "completion_tokens": 680,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.000865445"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:55:25.307687Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list; what happened on that call is still awaiting his reply.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's reply to the follow-up about the call is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please tell me what happened with this delivery, including any visit or call",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened on the call to the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver’s account identifies a call to a number different from the listed one, but the call outcome is still unknown and could change the explanation. I will check the recorded phone details while awaiting that reply; comparing the recorded number with the merchant’s account may clarify the cause.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:55:25.327159Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_check",
+    "data": {
+     "tool": "order_details",
+     "result": {
+      "found": true,
+      "current": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 123456",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "originally_submitted": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 123456",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "differences": {}
+     },
+     "refused": [],
+     "refresh_reason": null,
+     "input_version": "6c92aac772fc87a6"
+    },
+    "recorded_at": "2026-11-14T02:55:25.333098Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:55:25.334373Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "What happened on the call to the different number is still unknown; the driver's reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       },
+       {
+        "text": "The merchant's confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened on the call to the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "What happened on the call; this could clarify the cause.",
+        "refs": []
+       }
+      ],
+      "thinking": "The record confirms the listed number is unchanged from the originally submitted details, while the driver says he called a different number. The call outcome could clarify why delivery failed, and the merchant's details confirmation is pending; because that check concerns a fact that could change the cause, I will wait for the pending replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.544772332999855,
+       "prompt_tokens": 7417,
+       "completion_tokens": 864,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.000976445"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:55:32.920539Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "What happened on the call to the different number is still unknown; the driver's reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       },
+       {
+        "text": "The merchant's confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What happened on the call to the number different from the one on the list; this could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "What happened on the call; this could clarify the cause.",
+        "refs": []
+       }
+      ],
+      "thinking": "The record confirms the listed number is unchanged from the originally submitted details, while the driver says he called a different number. The call outcome could clarify why delivery failed, and the merchant's details confirmation is pending; because that check concerns a fact that could change the cause, I will wait for the pending replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:55:32.937552Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:55:32.943507Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 4,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003187985",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 37.44820866594091
+    },
+    "recorded_at": "2026-11-14T02:55:32.945495Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "06db269c-07ff-4950-a22f-1544a6ac9f77"
+    },
+    "recorded_at": "2026-11-14T02:55:33.800222Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.893095541978255,
+       "prompt_tokens": 341,
+       "completion_tokens": 35,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000516"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:55:36.714949Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "message_id": "ada82e9f-a860-44b1-8c0b-488dea886140",
+     "version": "ca0821ac14add17d",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-14T02:55:36.718318Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "ada82e9f-a860-44b1-8c0b-488dea886140",
+     "number": 5
+    },
+    "recorded_at": "2026-11-14T02:55:36.750539Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to the different number “did not work”; what happened during the call remains unspecified.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant's confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means (for example, no answer or an unavailable number) could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver confirms the call was to a different number and says it did not work, but the call outcome is still unclear and could affect the cause. I will ask one follow-up about that outcome. The merchant's details confirmation remains pending and could also affect the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The specific outcome of the call to the number different from the one on the order list.",
+        "question": "When you say the call did not work, what happened—did it ring without answer, say unavailable, or something else?",
+        "answers": [
+         {
+          "answer": "It rang but nobody answered.",
+          "changes": "cause",
+          "how": "This would establish the call outcome and help assess whether the recorded wrong-number reason fits."
+         },
+         {
+          "answer": "The number was unavailable or out of service.",
+          "changes": "cause",
+          "how": "This would clarify the failed call outcome and may explain why delivery did not proceed."
+         },
+         {
+          "answer": "Something else happened, or the driver does not remember.",
+          "changes": "report",
+          "how": "This would supply a different call outcome or leave that part of the cause unknown."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 14.947227749973536,
+       "prompt_tokens": 7599,
+       "completion_tokens": 1126,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.001130195"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:55:51.719813Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to the different number “did not work”; what happened during the call remains unspecified.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant's confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means (for example, no answer or an unavailable number) could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver confirms the call was to a different number and says it did not work, but the call outcome is still unclear and could affect the cause. I will ask one follow-up about that outcome. The merchant's details confirmation remains pending and could also affect the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The specific outcome of the call to the number different from the one on the order list.",
+        "question": "When you say the call did not work, what happened—did it ring without answer, say unavailable, or something else?",
+        "answers": [
+         {
+          "answer": "It rang but nobody answered.",
+          "changes": "cause",
+          "how": "This would establish the call outcome and help assess whether the recorded wrong-number reason fits."
+         },
+         {
+          "answer": "The number was unavailable or out of service.",
+          "changes": "cause",
+          "how": "This would clarify the failed call outcome and may explain why delivery did not proceed."
+         },
+         {
+          "answer": "Something else happened, or the driver does not remember.",
+          "changes": "report",
+          "how": "This would supply a different call outcome or leave that part of the cause unknown."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:55:51.742317Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "151b2d3c-8dda-4adb-b71e-d0f7ccc4b412",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T02:55:51.756964Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q3",
+     "to": "parcel_holder",
+     "thread_id": "de154845-eebf-4f1e-aa7f-9e9dd6a43150",
+     "about": "The specific outcome of the call to the number different from the one on the order list.",
+     "question": "When you say the call did not work, what happened—did it ring without answer, say unavailable, or something else?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-14T02:55:51.762548Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:55:51.763491Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "151b2d3c-8dda-4adb-b71e-d0f7ccc4b412",
+     "number": 6
+    },
+    "recorded_at": "2026-11-14T02:55:51.789366Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to that different number “did not work”; its specific outcome is still pending clarification.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant’s confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please tell me what happened with this delivery, including any visit or call",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2: What happened when you called the number different from the one on the list?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver says he called a number different from the order-list number, while the merchant says the listed number is correct. The driver’s clarification of the call outcome is pending. The merchant may be able to pass on the customer’s account of which number is correct, which could clarify the cause; the merchant’s details confirmation is also pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "What phone number the customer said is correct, if the customer has told the merchant.",
+        "question": "Has the customer told you which phone number is correct, and if so, what number did they give?",
+        "answers": [
+         {
+          "answer": "The customer said the number on the order is correct.",
+          "changes": "cause",
+          "how": "This supports the listed number being the customer's number, while the driver reported calling a different number."
+         },
+         {
+          "answer": "The customer gave a different number.",
+          "changes": "cause",
+          "how": "This could explain the wrong-number issue and identify a mismatch with the order details."
+         },
+         {
+          "answer": "The customer has not told me, or I cannot find out.",
+          "changes": "report",
+          "how": "The customer's account of the correct number would remain unknown and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.707183124963194,
+       "prompt_tokens": 7998,
+       "completion_tokens": 953,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.00109357"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:56:00.512069Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to that different number “did not work”; its specific outcome is still pending clarification.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant’s confirmation of the order details is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please tell me what happened with this delivery, including any visit or call",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2: What happened when you called the number different from the one on the list?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver says he called a number different from the order-list number, while the merchant says the listed number is correct. The driver’s clarification of the call outcome is pending. The merchant may be able to pass on the customer’s account of which number is correct, which could clarify the cause; the merchant’s details confirmation is also pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "What phone number the customer said is correct, if the customer has told the merchant.",
+        "question": "Has the customer told you which phone number is correct, and if so, what number did they give?",
+        "answers": [
+         {
+          "answer": "The customer said the number on the order is correct.",
+          "changes": "cause",
+          "how": "This supports the listed number being the customer's number, while the driver reported calling a different number."
+         },
+         {
+          "answer": "The customer gave a different number.",
+          "changes": "cause",
+          "how": "This could explain the wrong-number issue and identify a mismatch with the order details."
+         },
+         {
+          "answer": "The customer has not told me, or I cannot find out.",
+          "changes": "report",
+          "how": "The customer's account of the correct number would remain unknown and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:56:00.529570Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "dd9e2791-704a-4e88-8c7f-959891ed2cff",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T02:56:00.552466Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q4",
+     "to": "merchant",
+     "thread_id": "9391d6b5-107b-4a1b-ad62-9948fc63e822",
+     "about": "What phone number the customer said is correct, if the customer has told the merchant.",
+     "question": "Has the customer told you which phone number is correct, and if so, what number did they give?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-14T02:56:00.555364Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:56:00.556245Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "dd9e2791-704a-4e88-8c7f-959891ed2cff",
+     "number": 7
+    },
+    "recorded_at": "2026-11-14T02:56:00.582530Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to that different number “did not work”; the specific outcome remains pending clarification.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant has not yet answered whether the customer told them which number is correct.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver confirms calling a number different from the order-list number, but only says that call did not work; the specific outcome could distinguish causes. The merchant's answer about the customer's correct number could also clarify the cause. Both replies are pending, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.927525624982081,
+       "prompt_tokens": 8281,
+       "completion_tokens": 697,
+       "cached_tokens": 3327,
+       "reported_cost_usd": "0.001000945"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T02:56:08.526720Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a Request Cancel step with reason “Wrong Number”; the parcel is listed with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current and originally submitted phone number are both 03 123456, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant said not to cancel and stated that the number on the order is correct.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he called a number different from the one on the list.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver said the call to that different number “did not work”; the specific outcome remains pending clarification.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant has not yet answered whether the customer told them which number is correct.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call to a number different from the order-list number could clarify the cause.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What “did not work” means could clarify the cause.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver confirms calling a number different from the order-list number, but only says that call did not work; the specific outcome could distinguish causes. The merchant's answer about the customer's correct number could also clarify the cause. Both replies are pending, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T02:56:08.552687Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T02:56:08.559446Z"
+   },
+   {
+    "case_id": "71971b4d-2b0e-42e6-ae29-14e58c8f2150",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 4,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003276310",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 34.76079441700131
+    },
+    "recorded_at": "2026-11-14T02:56:08.561022Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-14T02:54:50.822576+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 123456. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-129466fcd88d4b2d8a89443ef25445d4-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 123456. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: Please tell me what happened with this delivery, including any visit or call you made.\n\nيرجى إخباري بما حدث بخصوص هذا التسليم، بما في ذلك أي زيارة قمت بها أو اتصال أجريته."
+   },
+   {
+    "at": "2026-11-14T02:54:54.983829+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 123456. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-129466fcd88d4b2d8a89443ef25445d4-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 123456. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30."
+   },
+   {
+    "at": "2026-11-14T02:54:55.486418+00:00",
+    "who": "Parcel holder said",
+    "text": "actually now that i am checking, i called a wrong number, it was different from the one in the list"
+   },
+   {
+    "at": "2026-11-14T02:55:14.245220+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: What happened when you called the number different from the one on the list?"
+   },
+   {
+    "at": "2026-11-14T02:55:33.791233+00:00",
+    "who": "Parcel holder said",
+    "text": "it did not work"
+   },
+   {
+    "at": "2026-11-14T02:55:51.753475+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: When you say the call did not work, what happened—did it ring without answer, say unavailable, or something else?"
+   },
+   {
+    "at": "2026-11-14T02:56:00.549416+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-129466fcd88d4b2d8a89443ef25445d4-000001: Has the customer told you which phone number is correct, and if so, what number did they give? Please also confirm the order details we sent you."
+   }
+  ]
+ }
+]
