@@ -9,6 +9,9 @@ next actions per point with reasons, and present them for owner approval before 
 is final. Offline only: no model call, prompt/runtime change, play or bench until the owner
 approves the labels and a separate run. Keep the set under `experiments/`. Owner-only commits.
 
+**Checkpoint:** 12 points and builder committed; 12 inputs built offline. Labels
+proposed, awaiting owner approval.
+
 ## Research why the model picks weak questions — intention, 2026-11-13
 
 Owner asks why the open agent's model-level judgment is off (R129/R130: questions

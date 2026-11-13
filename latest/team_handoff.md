@@ -1,5 +1,14 @@
 # Team handoff
 
+## Frozen question-choice set — labels await owner approval, 2026-11-13
+
+Owner approved building proposal 4 and asked to approve the set. Intention `d030413`.
+`experiments/coordination-chain/open/question_set/` holds 12 decision points from
+R116–R130 with proposed acceptable/unacceptable/owner-to-decide labels and an
+offline builder (scripted models; 12 inputs built, no provider call). Earlier agent
+notes/thinking are placeholders; P02, P03 and P12 are adapted. Labels are not
+approved and nothing is scored. Running needs separate authorization of call count.
+
 ## Question-judgment research — recorded, 2026-11-13
 
 Owner asks why the model's judgment feels off. Intention `85f4e81`. [Research note](../experiments/coordination-chain/research_question_judgment_2026-11-13.md):
