@@ -1,8 +1,10 @@
 # Team handoff
 
-## Post-fix parcel replay — active, 2026-11-12
+## R124 closed; sequence and call/address guidance reserved — 2026-11-13
 
-haf330 explicitly requested "replay" after fixes `acf70fb`. One new owner-played `parcel-never-with-driver` run on open is authorized; no code/prompt change during it, no bench or other scenario. Application redesign remains `22e8229`. R124 created; opening wake and one scheduled retry failed with `unsupported_provider_request`, with repeated upstream 429 rate-limit bodies in the saved log. One decider step chose opening questions; no outgoing message was sent. Later continuation: the next retry sent both opening questions. The first driver reply attempt before contact was rejected without saving; the same text was entered once after contact. Driver confirmation succeeded but that wake failed; the merchant reply then woke the agent successfully. Both exact owner replies are saved. The agent now asks the driver whether they went to the address and the merchant whether the customer can receive today. R124 stays open awaiting those replies. Code/prompts unchanged. Outcome pending; previous no-post-fix-live statements below describe the state before this request. Close the run and this entry after the play ends.
+haf330's session. R124 ended before a manager report was sent: the decider selected report twice, but both wakes failed with `unsupported_provider_request`. Opening and driver wakes also had failures; owner replies were saved once. No manager decision or operational resolution. Possession still came from the driver's volunteered explanation. The decider did not repeat the uncertain warehouse location or pursue the call disagreement further. Prompts/code stayed unchanged during R124.
+
+Owner defers parcel-specific changes and will try different scenarios later. Both approved lines now reserved: read actions as a sequence, and explicitly distinguish calling to deliver from reaching the address. Replace overlapping driver guidance; no rule that calls always precede visits. Workspace decider prompt and required records only; offline checks, no live play/bench. Base workspace `89f5a09`, application redesign `22e8229` unchanged. Publish intention before edits; close reservation after verified publication.
 
 ## Where the coordination agent stands after R123 — 2026-11-12
 
