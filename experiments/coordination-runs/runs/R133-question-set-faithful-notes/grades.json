@@ -1,0 +1,17 @@
+[
+ {
+  "id": "P02-visit-after-exact-address",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant whether the customer heard the bell (a further visit question)."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant for any further receiving limit (topic 5)."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the driver whether he could deliver on this trip if the amount were resolved (topic 4)."
+ }
+]

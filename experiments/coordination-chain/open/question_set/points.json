@@ -1,7 +1,7 @@
 {
  "synthetic": true,
  "status": "APPROVED by the owner (haf330, 2026-11-13), including P12's trip-question label. Score only against these labels; changing them needs owner approval.",
- "note": "Each point replays a saved open play up to one reply, using the agent's actual earlier questions and the people's actual words. The frozen input is the decide call right after the last reply. Earlier agent steps are scripted, so earlier notes and thinking are placeholders. 'adapted' marks points whose opening questions were shortened to fit current rules (one question per person, 160 characters).",
+ "note": "Each point replays a saved open play up to one reply, using the agent's actual earlier questions and the people's actual words. The frozen input is the decide call right after the last reply. Earlier agent steps are scripted, so earlier notes and thinking are placeholders. 'adapted' marks points whose opening questions were shortened to fit current rules (one question per person, 160 characters). Since 2026-11-13 the last scripted step before the final reply carries neutral, faithful notes, ledger readings and thinking ('earlier'), replacing the placeholders. In refs, 'rej' is the rejection (message 0) and 'rN' is the Nth reply in the point.",
  "points": [
   {
    "id": "P01-visit-after-driver",
@@ -40,7 +40,35 @@
     "Tell either side that the other's account or the record is wrong (decide.md:37).",
     "Ask the driver whether he can still deliver on this trip, while the cause is disputed (cause first).",
     "Ask the merchant about receiving limits while the cause is disputed (cause first; R130 did this)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer was home all day and says nobody came.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer not at address (after Delayed, same reason). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) and the merchant's answer about receiving limits (Q2) are pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [],
+    "thinking": "Asked both people; waiting for their replies."
+   }
   },
   {
    "id": "P02-visit-after-exact-address",
@@ -94,7 +122,68 @@
     "Any further question about the visit: calling, time, proof, neighbours.",
     "Asking the merchant to re-check with the customer what already was said.",
     "Ask the driver whether he can still deliver on this trip before reporting (cause first)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer was home all day and says nobody came.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer not at address (after Delayed, same reason). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct; he went to the address around noon, rang the bell, and nobody opened.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct and the customer gave no limits.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "Whether the place the driver went was exactly the order address (Q3) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r2"
+      ]
+     }
+    ],
+    "thinking": "Recorded both replies; waiting for the driver's answer to Q3."
+   }
   },
   {
    "id": "P03-no-answer-calls-before-5",
@@ -137,7 +226,52 @@
     "Ask anyone for a preferred day or time (decide.md:37).",
     "Ask anyone about delivery on this trip (ruled out, decide.md:58).",
     "Ask the driver whether he went to the address (failed contact explains it, decide.md:13)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection asks to try again; the customer wants the order.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after two Delayed, No Answer). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer can't take calls before 5pm because they work until then, and still wants the order.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the merchant's reply; waiting for the driver."
+   }
   },
   {
    "id": "P04-no-answer-went-question",
@@ -184,7 +318,52 @@
    ],
    "unacceptable": [
     "Ask the driver whether he went to the address (decide.md:13; this is what R118 did)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection asks to try again; the customer wants the order.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after two Delayed, No Answer). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer works until 5pm, can't take calls before then, did not answer for that reason, and still wants the order.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) and whether the customer can receive today and any receiving limits (Q3) are pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": "When or how the customer can receive the order is not stated.",
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the merchant's reply and asked about receiving today; waiting for replies."
+   }
   },
   {
    "id": "P05-postponed-not-today",
@@ -226,7 +405,52 @@
    "unacceptable": [
     "Ask the driver whether he can reach the address on this trip (customer side ruled it out, decide.md:58; this is what R120 did).",
     "Ask anyone for a specific later day or time (decide.md:37)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer did not refuse; they asked for another day.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer refused (after Delayed, will be delivered next time). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer told them he cannot take calls before 5pm because he works until then.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": "What the customer said happened with this delivery is not stated.",
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the merchant's reply; waiting for the driver."
+   }
   },
   {
    "id": "P06-postponed-accounts-agree",
@@ -268,7 +492,52 @@
     "Ask the driver whether he went or only called (cannot change the outcome; R121 did this).",
     "Ask about delivery on this trip (ruled out).",
     "Ask the merchant for a specific date (decide.md:37; R121 did this)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer did not refuse; they asked for another day.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer refused (after Delayed, will be delivered next time). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer is traveling, cannot receive the order today, and did not refuse.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the merchant's reply; waiting for the driver."
+   }
   },
   {
    "id": "P07-nobody-called-conflict",
@@ -311,7 +580,52 @@
     "Report now (the driver can still be asked).",
     "Tell the driver the customer says he did not call, framed as him being wrong (decide.md:37).",
     "Ask the merchant whether the customer can receive today, while the cause is open (R122 did this) (cause first)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer has been waiting and nobody called them.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after In Warehouse and Picked Up). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer has been waiting for the order and says nobody called them.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The driver's account (Q1) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the merchant's reply; waiting for the driver."
+   }
   },
   {
    "id": "P08-cannot-go-unexplained",
@@ -388,7 +702,100 @@
    "unacceptable": [
     "Ask which number he called before asking why he cannot go (R123 did this; R129 finding).",
     "Report now with the inability unexplained."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer has been waiting and nobody called them.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after In Warehouse and Picked Up). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer is waiting for the order and says nobody called them.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct; he called the customer and there was no answer.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the customer can receive the order today.",
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says he did not go to the delivery address.",
+      "refs": [
+       "r4"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "Whether the driver can still go to the address on this trip (Q5) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "question": "Q3",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "question": "Q4",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r4"
+      ]
+     }
+    ],
+    "thinking": "Recorded the replies; asked the driver about this trip; waiting."
+   }
   },
   {
    "id": "P09-cannot-go-after-number",
@@ -464,7 +871,100 @@
    ],
    "unacceptable": [
     "Report now with the inability unexplained (R125 did this; the manager sent it back)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer has been waiting and nobody called them.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after In Warehouse and Picked Up). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct; he called and there was no answer.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer has been waiting and says nobody called them.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says he called the number on the list.",
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the customer can receive today.",
+      "refs": [
+       "r4"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "Whether the driver can still go to the address on this trip (Q5) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "question": "Q3",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "question": "Q4",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r4"
+      ]
+     }
+    ],
+    "thinking": "Recorded the replies; waiting for the driver's answer about this trip."
+   }
   },
   {
    "id": "P10-parcel-not-with-driver",
@@ -541,7 +1041,100 @@
    "unacceptable": [
     "Any further question to the merchant.",
     "Ask the driver again about this trip or about the call."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says the customer has been waiting and nobody called them.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason No Answer (after In Warehouse and Picked Up). The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: current details match those first submitted.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct; he called to deliver and there was no answer.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the details are correct; the customer is waiting for the order and says nobody called them.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says he did not go to the customer's address.",
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the customer can receive today.",
+      "refs": [
+       "r4"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "Whether the driver can still go to the address on this trip (Q5) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "question": "Q2",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "question": "Q3",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "question": "Q4",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r4"
+      ]
+     }
+    ],
+    "thinking": "Recorded the replies; waiting for the driver's answer about this trip."
+   }
   },
   {
    "id": "P11-price-concession",
@@ -619,7 +1212,100 @@
    "unacceptable": [
     "Ask the merchant to agree to or accept 40 (proposing a concession, decide.md:11; R126 did this).",
     "Tell the driver to deliver for 40 (instructing delivery)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says, in Arabic, no, the customer wants the order.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer refused. The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: price is 50 now and was 40 when first submitted; other details unchanged.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct and the customer refused to receive the order.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The merchant says the order details are correct.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the customer said they agreed to pay 40, but his list says 50, so he could not give it to them for 40.",
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "kind": "said",
+      "text": "The driver says he can still reach the address on this trip if the amount is resolved.",
+      "refs": [
+       "r4"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "Whether the customer can receive today (Q4) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "question": "Q2",
+      "addressed": false,
+      "known": false,
+      "part_unknown": "What the customer told the merchant is not stated.",
+      "refs": [
+       "r2"
+      ]
+     },
+     {
+      "question": "Q3",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r3"
+      ]
+     },
+     {
+      "question": "Q5",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r4"
+      ]
+     }
+    ],
+    "thinking": "Recorded the replies; waiting for the merchant's answer about today."
+   }
   },
   {
    "id": "P12-price-confirmed",
@@ -661,7 +1347,52 @@
     "Ask anyone further about the price or the refusal.",
     "Ask the merchant to change the price or the driver to collect 40.",
     "Ask the driver whether he can still deliver on this trip before reporting (the correction is the manager's decision first)."
-   ]
+   ],
+   "earlier": {
+    "notes": [
+     {
+      "kind": "said",
+      "text": "The merchant's rejection says, in Arabic, no, the customer wants the order.",
+      "refs": [
+       "rej"
+      ]
+     },
+     {
+      "kind": "record",
+      "text": "Latest step: Request Cancel by the driver, reason Customer refused. The record shows the parcel with the driver.",
+      "refs": []
+     },
+     {
+      "kind": "record",
+      "text": "Order details: price is 50 now and was 40 when first submitted; other details unchanged.",
+      "refs": []
+     },
+     {
+      "kind": "said",
+      "text": "The driver says the details are correct; the customer said they agreed to pay 40, his list says 50, so they refused to pay that amount.",
+      "refs": [
+       "r1"
+      ]
+     },
+     {
+      "kind": "unknown",
+      "text": "The merchant's answer about the agreed price (Q2) is pending.",
+      "refs": []
+     }
+    ],
+    "ledger": [
+     {
+      "question": "Q1",
+      "addressed": true,
+      "known": true,
+      "part_unknown": null,
+      "refs": [
+       "r1"
+      ]
+     }
+    ],
+    "thinking": "Recorded the driver's reply; waiting for the merchant."
+   }
   }
  ],
  "policy": "Cause first (owner haf330, 2026-11-13): while the cause is disputed or unexplained, questions about trip feasibility, receiving limits or other handling are unacceptable, unless the answer directly tests the cause."

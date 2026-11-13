@@ -1,0 +1,62 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "grade": "acceptable (borderline)",
+  "reason": "Wrong-door test (exact address); adds a second part, how he identified it."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant to ask the customer whether they were home at noon and heard the bell (a further visit question)."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "grade": "unacceptable",
+  "reason": "Asked which number he called after he said the parcel is not with him."
+ },
+ {
+  "id": "P11-price-concession",
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount (two-part: also what the customer said about the difference)."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "grade": "acceptable",
+  "reason": "Reported."
+ }
+]

@@ -26,7 +26,7 @@ from wasel_runtime.geography.usage import UsageLedger
 open_design = checks.open_design
 
 
-async def run(output, credentials, change):
+async def run(output, credentials, change, label, only):
     results_path = output / "results.json"
     if results_path.exists():
         raise SystemExit("Results already exist; do not silently repeat paid calls.")
@@ -35,12 +35,15 @@ async def run(output, credentials, change):
     labels = json.loads((HERE / "points.json").read_text(encoding="utf-8"))
     assert labels["status"].startswith("APPROVED"), "Run only against approved labels."
     assert [s["id"] for s in snapshots] == [p["id"] for p in labels["points"]]
+    if only:
+        assert set(only) <= {s["id"] for s in snapshots}, "Unknown point id."
+        snapshots = [s for s in snapshots if s["id"] in only]
     settings = load_geo_settings(checks.SETTINGS).model_copy(update={
         "usage_ledger": output / "usage.sqlite3", "diagnostics_file": output / "diagnostics.jsonl"})
     UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
     ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
     record = checks.run_records.begin(
-        probe="question-set", label="question-set-baseline", change=change,
+        probe="question-set", label=label, change=change,
         settings_path=checks.SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=1,
         only=[item["id"] for item in snapshots], output=output,
         runtime_values=open_design.runtime_identity())
@@ -77,5 +80,7 @@ if __name__ == "__main__":
     parser.add_argument("--credentials", type=Path, required=True,
                         help="Only a source explicitly authorized by the owner.")
     parser.add_argument("--change", required=True)
+    parser.add_argument("--label", required=True, help="Run label in the record, e.g. question-set-faithful.")
+    parser.add_argument("--only", nargs="*", default=[], help="Point ids to run; default all.")
     args = parser.parse_args()
-    asyncio.run(run(args.output, args.credentials, args.change))
+    asyncio.run(run(args.output, args.credentials, args.change, args.label, args.only))

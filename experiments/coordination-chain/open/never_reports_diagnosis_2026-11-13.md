@@ -1,7 +1,6 @@
 # Why the open decider never reports — diagnosis, 2026-11-13
 
-**Status:** offline diagnosis, owner request after R132. No model call, prompt or runtime change.
-These are evidence-based inferences, not measured causes.
+**Status:** diagnosis, then both options applied in sequence on owner request (results at the end).
 
 ## Short answer
 
@@ -70,3 +69,47 @@ no clarification had been asked yet, so one more question looks expected.
    pressure comes from the topics and the stopping balance.
 
 Recommended order: 1, then 2. Option 3 only if 2 fails.
+
+## Results of options 1 and 2 (applied 2026-11-13)
+
+**Option 1, set check (R133, 3 calls, USD 0.0047).** Rebuilt P02, P06 and P12 with neutral,
+faithful earlier notes, ledger readings and thinking. All three still asked: about the bell, further
+limits, and this trip. The placeholder artifact was not the main cause. Each question filled a
+report topic, which supports cause 2. The faithful notes stay in `question_set/points.json`
+(`earlier`), for all 12 points.
+
+**Option 2, stopping rebalance with the owner's "done" rule (R134, 12 calls, USD 0.0154).**
+`decide.md` gains "When you are done":
+
+- Report once each reachable person has given their own account, and either the accounts explain
+  the failure, or what remains can only be settled by the Branch Manager or someone unreachable.
+- First ask why when a reachable person said they cannot do something without a reason.
+- Report topics may be "unknown".
+- "An unknown is not by itself a reason to stop investigating" is removed.
+- One clarification becomes a limit, not a quota.
+
+Hand grades: 10 acceptable (P01 borderline), 2 unacceptable (P02, P10), against 6/2/4 in R131 and
+R132. The agent reported at P05, P06 and P12, all points where reporting is acceptable. It did not
+report early at P07, P08 or P09, and P09 now asks why the driver cannot go.
+
+Remaining failures:
+
+- **P02.** The agent still treats a reachable merchant as able to settle a visit dispute.
+- **P10.** After the parcel is found missing, it still asks about the call number.
+
+One sample per point. The R131/R132 comparison also changed the inputs (placeholder notes before);
+R133 shows the notes alone did not cause reporting. No reliability claim.
+
+## Owner's side research (2026-11-13)
+
+1. **Define "done" plainly. 8/10, now applied.** The old wording asked the model to predict whether
+   more information could matter, and it always predicted yes. The owner's rule gives a checkable
+   condition. It was the main ingredient of R134. Two additions were needed: the R125 protection (ask
+   why for an unexplained inability), and "or the accounts explain the failure", because P12 is not a
+   disagreement.
+2. **Shorter, selectively loaded instructions. 6/10, not yet tried.** The evidence supports it: the
+   playbook items and the report topics act as a checklist, and IFScale finds degradation as rules
+   multiply. `decide.md` is now about 1,900 words, longer than before. The first cheap test would be
+   to show only playbook items whose condition is still open and that are not yet answered, then
+   measure on the same set. Risk: removing items can also remove the reminders that produced the good
+   P08 and P09 behavior. Test it as its own change.

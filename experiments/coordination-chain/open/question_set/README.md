@@ -17,8 +17,9 @@ set, including P12, on 2026-11-13. Nothing has been scored and no model has been
 
 Limits of the frozen inputs:
 
-- Earlier agent steps are scripted. Their notes ("Nothing known yet."), thinking, question `about`
-  text and ledger readings are placeholders, not what the real model wrote.
+- Earlier agent steps are scripted. Since R133 the last scripted step carries neutral, faithful notes,
+  ledger readings and thinking (`earlier` in points.json), written by Claude from the conversation. Question
+  `about` text and older steps' notes are still placeholders.
 - Clock offsets are not reproduced.
 - Three points are adapted: P03 (shortened openers), P12 (an added merchant question and two joined
   merchant replies), and P02 (one scripted driver reply consistent with the R130 sheet).
@@ -27,5 +28,12 @@ Scoring is manual against the approved labels. Grade each sampled action as acce
 unacceptable, or other, and record the reason. Running the inputs needs separate owner
 authorization of the number of calls.
 
-Runs so far: R131 (before the answer-effect step) and R132 (after). Both carry the runner's
-fixed label `question-set-baseline`; R132 is not a baseline.
+Runs so far:
+
+- R131: baseline, placeholder notes.
+- R132: the answer-effect step, placeholder notes.
+- R133: faithful notes, three stop points only.
+- R134: the done rule, faithful notes.
+
+R131 and R132 carry the old fixed label `question-set-baseline`. The runner now takes
+`--label` and `--only`.

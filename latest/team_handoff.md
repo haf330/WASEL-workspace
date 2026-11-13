@@ -1,5 +1,15 @@
 # Team handoff
 
+## Done rule lifts question-set result to 10/12 — 2026-11-13
+
+Intention `19b205a`. R133 (3 calls): faithful earlier notes in the set did not cause
+reporting. R134 (12 calls, USD 0.0154): with the owner's "When you are done" rule and the
+removal of "An unknown is not by itself a reason to stop investigating", 10 acceptable and
+2 unacceptable (P02, P10). It reported at 3 points, all correct, and never early. Two prompt
+tests were updated to the new wording. Owner's research assessed: done rule 8/10 (applied);
+selective/shorter playbook 6/10 (not tried; test separately). Single samples, no live play.
+Docs and dashboard note updated; statuses 39/72.
+
 ## Never-reports diagnosis — recorded, 2026-11-13
 
 Intention `0eef6fb`. [Diagnosis](../experiments/coordination-chain/open/never_reports_diagnosis_2026-11-13.md):

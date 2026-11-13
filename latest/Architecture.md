@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Stopping rebalance works on the question set — 2026-11-13
+
+On owner request, the never-reports diagnosis (`98981d1`) was followed by two steps. First,
+faithful earlier notes in the question set (R133: still no reports, so the placeholders were not
+the cause). Second, the owner's "When you are done" rule in `decide.md`, with removal of "An
+unknown is not by itself a reason to stop investigating". R134 (12 read-only Luna calls, USD
+0.0154): 10 acceptable and 2 unacceptable, against 6/2/4 before. It reported at 3 points, all
+correct, and never early. Remaining failures: P02 (visit dispute) and P10 (call question after
+the missing parcel). 189 offline tests and Ruff pass. One sample per point; no reliability
+claim; no live play. App `22e8229` unchanged; dashboard statuses stay 39/72.
+[Diagnosis and results](../experiments/coordination-chain/open/never_reports_diagnosis_2026-11-13.md).
+
 ## Answer-effect step applied; stopping still fails — 2026-11-13
 
 Owner-approved draft `f065be5` is applied in workspace open. `Ask.why` is replaced by

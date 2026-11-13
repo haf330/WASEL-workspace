@@ -218,7 +218,7 @@ def test_a_long_question_is_refused_with_its_length(tmp_path, models):
     assert "What happened when you tried to deliver this order?" in holder and "including" not in holder
     prompt = open_design.PROMPT["decide"]
     assert "Start with the person's own account if it is missing." in prompt
-    assert "These are report topics, not a list of questions to complete." in prompt
+    assert "These are report topics, not questions to complete before reporting." in prompt
 
 
 def test_one_open_question_per_person_and_the_other_may_still_be_asked(tmp_path, models):
@@ -327,7 +327,8 @@ def test_the_prompt_carries_the_owners_decisions():
     prompt = open_design.PROMPT["decide"]
     for words in ("The only request allowed is: call a corrected number",
                   "you may still ask the other", "passed on by the driver is enough",
-                  "After one useful clarification", "name it in your report",
+                  "Ask at most one clarification about a point that stays open", "name it in your report",
+                  "Report once each reachable person has given their own account",  # owner, 2026-11-13
                   "Never ask them about our trips, routes or drivers", "Calling the customer is part of trying to deliver",
                   "Past against now", "Today against this trip", "Replied against known", "Who sent it against",
                   "when either side has ruled it out, from anyone's account, it is ruled out",

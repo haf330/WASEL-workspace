@@ -11,6 +11,9 @@ owner's done rule; offline tests; 12 read-only calls; grade against approved lab
 `.env` loading for these 15 calls only. The playbook-shortening idea is assessed, not
 applied in this sequence. No code gate, play or bench.
 
+**Result:** R133 (no change from faithful notes) and R134 (10/0/2, reports at 3
+correct points) recorded; docs, dashboard and handoff updated.
+
 ## Diagnose why the decider never reports — intention, 2026-11-13
 
 Owner asks to look at why the open decider chose `report` at 0 of 12 points in R131 and

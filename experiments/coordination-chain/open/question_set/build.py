@@ -21,14 +21,38 @@ POINTS = HERE / "points.json"
 PERSON = {"holder": "parcel_holder", "merchant": "merchant"}
 
 
-def actions(block):
+def reply_numbers(events):
+    """Message numbers of each reply ('rN'): 0 is the rejection, then every sent ask and reply in order."""
+    numbers, number, replies = {"rej": 0}, 0, 0
+    for event in events:
+        for action in event.get("agent", ()):
+            number += "ask" in action
+        if "reply" in event:
+            number, replies = number + 1, replies + 1
+            numbers[f"r{replies}"] = number
+    return numbers
+
+
+def earlier_fields(point):
+    """The faithful notes, ledger and thinking of the last scripted step before the final reply."""
+    earlier, numbers = point.get("earlier"), reply_numbers(point["events"])
+    if not earlier:
+        return {}
+    cite = lambda refs: [numbers[ref] for ref in refs]
+    return {"notes": [{**note, "refs": cite(note["refs"])} for note in earlier["notes"]],
+            "ledger": [{**entry, "refs": cite(entry["refs"])} for entry in earlier["ledger"]],
+            "thinking": earlier["thinking"]}
+
+
+def actions(block, fields=None):
     steps = []
     for action in block:
         if "check" in action:
             steps.append(fixtures.step("check", check=action["check"]))
         else:
             steps.append(fixtures.step("ask", ask=[fixtures.ask(PERSON[action["ask"]], action["q"])]))
-    return steps + [fixtures.step("wait")]
+    steps.append(fixtures.step("wait"))
+    return [{**step, **(fields or {})} for step in steps]
 
 
 def build_point(point, folder):
@@ -38,7 +62,9 @@ def build_point(point, folder):
     play = fixtures.tool.Play.create(
         fixtures.tool.find_case(point["scenario"]), folder / "fixture", "Offline question-set fixture.",
         models.factory, folder / "fixture-records", agent="open")
-    models.queue("decide", *actions(events[0]["agent"]))
+    fields = earlier_fields(point)
+    final_block = max(i for i, event in enumerate(events) if "agent" in event)
+    models.queue("decide", *actions(events[0]["agent"], fields if final_block == 0 else None))
     asyncio.run(play.open_case())
     rest = events[1:]
     for index, event in enumerate(rest):
@@ -49,7 +75,7 @@ def build_point(point, folder):
             before = len(models.m["decide"].seen)
             models.queue("decide", fixtures.step("handoff", handoff={"issue": "Fixture complete.", "next_owner": "fixture"}))
         else:
-            models.queue("decide", *actions(following["agent"]))
+            models.queue("decide", *actions(following["agent"], fields if index + 2 == final_block else None))
         note = asyncio.run(play.reply(event["reply"], event["text"]))
         assert not note, (point["id"], note)
     assert not models.m["decide"].replies, (point["id"], "scripted steps left unused")
@@ -57,6 +83,13 @@ def build_point(point, folder):
     assert not refused, (point["id"], refused)
     content = models.m["decide"].seen[before]
     assert events[-1]["text"].strip() in json.dumps(content, ensure_ascii=False), point["id"]
+    texts = {message["number"]: message["text"] for message in content["messages"]}
+    for event_ref, number in reply_numbers(events).items():
+        if event_ref != "rej":
+            reply = [e for e in events if "reply" in e][int(event_ref[1:]) - 1]
+            assert texts.get(number, "").strip() == reply["text"].strip(), (point["id"], event_ref, number)
+    if fields:
+        assert [note["text"] for note in content["your_notes"]] == [n["text"] for n in fields["notes"]], point["id"]
     return content
 
 

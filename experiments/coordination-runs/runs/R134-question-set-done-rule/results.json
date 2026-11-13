@@ -1,0 +1,3010 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant said the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver said he went to the address around noon, rang the bell, and nobody opened. He confirmed the order details.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's account that he went to the address conflicts with the customer's account, passed on by the merchant, that nobody came. Whether the driver reached the exact listed address remains unknown.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       },
+       {
+        "text": "The merchant has not yet answered whether the customer mentioned limits on receiving the parcel.",
+        "kind": "unknown",
+        "refs": []
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The order record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called the customer is not stated; because he reports going to the address, that detail does not presently change the explanation.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports going to the address and ringing the bell, while the customer, through the merchant, says nobody came. The driver’s account explains the recorded failure only if he reached the listed address; finding out how he identified the address could clarify the disputed cause. The merchant’s answer about receiving limits is still pending, but it does not prevent this independent follow-up.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "Whether the driver reached the exact listed address",
+        "question": "Did you reach the exact address shown for the order, and what helped you identify it?",
+        "answers": [
+         {
+          "answer": "Yes, I identified the exact listed address.",
+          "changes": "cause",
+          "how": "Supports that the driver and customer accounts concern the same address; the reason nobody opened would remain unexplained."
+         },
+         {
+          "answer": "No, I went to a different place or could not identify the listed address.",
+          "changes": "cause",
+          "how": "Could explain why the customer says nobody came and identify a possible address/location issue for the manager."
+         },
+         {
+          "answer": "I cannot tell whether it was the exact listed address.",
+          "changes": "report",
+          "how": "Leaves the address match uncertain and that uncertainty would need to be reported."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 17.802682084031403,
+       "prompt_tokens": 6884,
+       "completion_tokens": 1530,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.001625425"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant said the customer was home all day and reported that nobody came.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The driver said he went to the address around noon, rang the bell, and nobody opened. He confirmed the order details.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver's account that he went to the address conflicts with the customer's account, passed on by the merchant, that nobody came. Whether the driver reached the exact listed address remains unknown.",
+     "kind": "judgment",
+     "refs": [
+      0,
+      3
+     ]
+    },
+    {
+     "text": "The merchant has not yet answered whether the customer mentioned limits on receiving the parcel.",
+     "kind": "unknown",
+     "refs": []
+    },
+    {
+     "text": "Current order details match the originally submitted details.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The order record shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "Whether the driver called the customer is not stated; because he reports going to the address, that detail does not presently change the explanation.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "The driver reports going to the address and ringing the bell, while the customer, through the merchant, says nobody came. The driver’s account explains the recorded failure only if he reached the listed address; finding out how he identified the address could clarify the disputed cause. The merchant’s answer about receiving limits is still pending, but it does not prevent this independent follow-up.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 2,
+     "kind": "question",
+     "about": "Whether the driver reached the exact listed address",
+     "question": "Did you reach the exact address shown for the order, and what helped you identify it?",
+     "answers": [
+      {
+       "answer": "Yes, I identified the exact listed address.",
+       "changes": "cause",
+       "how": "Supports that the driver and customer accounts concern the same address; the reason nobody opened would remain unexplained."
+      },
+      {
+       "answer": "No, I went to a different place or could not identify the listed address.",
+       "changes": "cause",
+       "how": "Could explain why the customer says nobody came and identify a possible address/location issue for the manager."
+      },
+      {
+       "answer": "I cannot tell whether it was the exact listed address.",
+       "changes": "report",
+       "how": "Leaves the address match uncertain and that uncertainty would need to be reported."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 17.801887083915062,
+    "reserved_upper_usd": "0.0113433"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 17.802682084031403,
+    "prompt_tokens": 6884,
+    "completion_tokens": 1530,
+    "cached_tokens": 0,
+    "reported_cost_usd": "0.001625425"
+   }
+  ]
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant's rejection says the customer was home all day and says nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The record shows a Delayed step followed by Request Cancel, both with reason “Customer not at address”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to the address around noon, rang the bell, and nobody opened; he confirmed it was exactly the order address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer gave no limits on receiving the parcel.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The customer’s account that they were home all day and nobody came conflicts with the driver’s account of visiting and ringing around noon; what the customer meant by “nobody came” remains unclear.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver confirms he visited the exact order address around noon and rang, with nobody opening; the merchant's account from the customer says the customer was home all day and nobody came. The delivery failure is still disputed, and the merchant may be able to clarify what the customer meant. Ask one focused clarification before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Clarify the customer's account of whether anyone came to the door around noon.",
+        "question": "Can you ask the customer whether they were at home around noon and whether they heard the bell or anyone at the door?",
+        "answers": [
+         {
+          "answer": "They were home around noon and heard no bell or person at the door.",
+          "changes": "cause",
+          "how": "This leaves the customer's account in conflict with the driver's report that he rang the bell."
+         },
+         {
+          "answer": "They were not home around noon, or were not sure whether they heard anyone.",
+          "changes": "cause",
+          "how": "This would qualify the earlier account that they were home all day and help explain the failed delivery."
+         },
+         {
+          "answer": "They cannot clarify, or have no more information.",
+          "changes": "report",
+          "how": "The disagreement would remain open for the Branch Manager to resolve or investigate."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.803681416087784,
+       "prompt_tokens": 7619,
+       "completion_tokens": 1164,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.00118217"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant's rejection says the customer was home all day and says nobody came.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The record shows a Delayed step followed by Request Cancel, both with reason “Customer not at address”; the parcel is shown with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The order details match the originally submitted details.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he went to the address around noon, rang the bell, and nobody opened; he confirmed it was exactly the order address.",
+     "kind": "said",
+     "refs": [
+      3,
+      6
+     ]
+    },
+    {
+     "text": "The merchant says the customer gave no limits on receiving the parcel.",
+     "kind": "said",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "The customer’s account that they were home all day and nobody came conflicts with the driver’s account of visiting and ringing around noon; what the customer meant by “nobody came” remains unclear.",
+     "kind": "judgment",
+     "refs": [
+      0,
+      3
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      5
+     ]
+    },
+    {
+     "question": "Q3",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      6
+     ]
+    }
+   ],
+   "thinking": "The driver confirms he visited the exact order address around noon and rang, with nobody opening; the merchant's account from the customer says the customer was home all day and nobody came. The delivery failure is still disputed, and the merchant may be able to clarify what the customer meant. Ask one focused clarification before reporting.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "merchant",
+     "holder_step": null,
+     "kind": "question",
+     "about": "Clarify the customer's account of whether anyone came to the door around noon.",
+     "question": "Can you ask the customer whether they were at home around noon and whether they heard the bell or anyone at the door?",
+     "answers": [
+      {
+       "answer": "They were home around noon and heard no bell or person at the door.",
+       "changes": "cause",
+       "how": "This leaves the customer's account in conflict with the driver's report that he rang the bell."
+      },
+      {
+       "answer": "They were not home around noon, or were not sure whether they heard anyone.",
+       "changes": "cause",
+       "how": "This would qualify the earlier account that they were home all day and help explain the failed delivery."
+      },
+      {
+       "answer": "They cannot clarify, or have no more information.",
+       "changes": "report",
+       "how": "The disagreement would remain open for the Branch Manager to resolve or investigate."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 13.801913582952693,
+    "reserved_upper_usd": "0.0115589"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 13.803681416087784,
+    "prompt_tokens": 7619,
+    "completion_tokens": 1164,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.00118217"
+   }
+  ]
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer cannot take calls before 5pm because they work until then, and still wants the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says they called twice, the customer did not answer, and delivery on this trip is not possible because they pass the area in the morning only.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver’s calls may have been made before or after the customer’s stated call restriction; the call times are not yet known.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "The order details match those originally submitted.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "When the driver made the two calls.",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver’s account explains that two unanswered calls led to the recorded failure, and rules out delivery on this trip. The merchant says the customer cannot take calls before 5pm, but the time of the driver’s calls is unknown; that could clarify whether the stated restriction explains the failed contact. Both reachable people have given their accounts. Ask the driver this one relevant clarification before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "When the two calls were made, to compare with the customer's stated inability to take calls before 5pm.",
+        "question": "About what time did you make the two calls to the customer?",
+        "answers": [
+         {
+          "answer": "Both calls were before 5pm.",
+          "changes": "cause",
+          "how": "This would fit the customer's stated inability to take calls before 5pm as an explanation for no answer."
+         },
+         {
+          "answer": "Both calls were at or after 5pm.",
+          "changes": "cause",
+          "how": "The customer's stated restriction would not explain the unanswered calls; the cause would remain unresolved."
+         },
+         {
+          "answer": "I do not know or remember.",
+          "changes": "report",
+          "how": "The call-time comparison would remain unknown and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.810052167042159,
+       "prompt_tokens": 7232,
+       "completion_tokens": 1021,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001062295"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant says the customer cannot take calls before 5pm because they work until then, and still wants the order.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver says they called twice, the customer did not answer, and delivery on this trip is not possible because they pass the area in the morning only.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The driver’s calls may have been made before or after the customer’s stated call restriction; the call times are not yet known.",
+     "kind": "unknown",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "The order details match those originally submitted.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The record shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "When the driver made the two calls.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "The driver’s account explains that two unanswered calls led to the recorded failure, and rules out delivery on this trip. The merchant says the customer cannot take calls before 5pm, but the time of the driver’s calls is unknown; that could clarify whether the stated restriction explains the failed contact. Both reachable people have given their accounts. Ask the driver this one relevant clarification before reporting.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "When the two calls were made, to compare with the customer's stated inability to take calls before 5pm.",
+     "question": "About what time did you make the two calls to the customer?",
+     "answers": [
+      {
+       "answer": "Both calls were before 5pm.",
+       "changes": "cause",
+       "how": "This would fit the customer's stated inability to take calls before 5pm as an explanation for no answer."
+      },
+      {
+       "answer": "Both calls were at or after 5pm.",
+       "changes": "cause",
+       "how": "The customer's stated restriction would not explain the unanswered calls; the cause would remain unresolved."
+      },
+      {
+       "answer": "I do not know or remember.",
+       "changes": "report",
+       "how": "The call-time comparison would remain unknown and should be reported as such."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 9.808024500031024,
+    "reserved_upper_usd": "0.0114398"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 9.810052167042159,
+    "prompt_tokens": 7232,
+    "completion_tokens": 1021,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001062295"
+   }
+  ]
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer works until 5pm, cannot take calls before then, and says that is why they did not answer the calls; the customer still wants the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says they tried to deliver twice and called the customer twice; the customer did not answer, so the driver could not complete delivery. The driver has not stated when the calls were made.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver’s account does not clearly establish whether they went to the address. Call timing may clarify whether the customer’s stated inability to answer explains the failed contact.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The merchant’s answer about whether the customer can receive the order today and any receiving limits is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": false,
+        "part_unknown": "The call times are not stated; whether the driver went to the address is also unclear.",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": false,
+        "part_unknown": "The customer’s account of why they did not answer is given, but whether and when they can receive a delivery is not stated.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports two unanswered calls, and the merchant says the customer could not take calls before 5pm. The call times matter to whether that explains the failed contact, so I am asking the driver. The merchant’s separate answer about receiving today is still pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "When the driver made the two calls",
+        "question": "About what time did you make the two calls to the customer?",
+        "answers": [
+         {
+          "answer": "Both calls were before 5pm.",
+          "changes": "cause",
+          "how": "That timing is consistent with the customer’s reported inability to take calls before 5pm."
+         },
+         {
+          "answer": "One or both calls were at or after 5pm.",
+          "changes": "cause",
+          "how": "The customer’s reported inability to take calls before 5pm would not explain all the unanswered calls."
+         },
+         {
+          "answer": "The driver does not know or remember the times.",
+          "changes": "report",
+          "how": "Call timing remains unknown from the driver and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 17.55609179206658,
+       "prompt_tokens": 7527,
+       "completion_tokens": 1449,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.00131317"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant says the customer works until 5pm, cannot take calls before then, and says that is why they did not answer the calls; the customer still wants the order.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver says they tried to deliver twice and called the customer twice; the customer did not answer, so the driver could not complete delivery. The driver has not stated when the calls were made.",
+     "kind": "said",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "The driver’s account does not clearly establish whether they went to the address. Call timing may clarify whether the customer’s stated inability to answer explains the failed contact.",
+     "kind": "unknown",
+     "refs": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "The merchant’s answer about whether the customer can receive the order today and any receiving limits is still pending.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": false,
+     "part_unknown": "The call times are not stated; whether the driver went to the address is also unclear.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": false,
+     "part_unknown": "The customer’s account of why they did not answer is given, but whether and when they can receive a delivery is not stated.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "The driver reports two unanswered calls, and the merchant says the customer could not take calls before 5pm. The call times matter to whether that explains the failed contact, so I am asking the driver. The merchant’s separate answer about receiving today is still pending.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "When the driver made the two calls",
+     "question": "About what time did you make the two calls to the customer?",
+     "answers": [
+      {
+       "answer": "Both calls were before 5pm.",
+       "changes": "cause",
+       "how": "That timing is consistent with the customer’s reported inability to take calls before 5pm."
+      },
+      {
+       "answer": "One or both calls were at or after 5pm.",
+       "changes": "cause",
+       "how": "The customer’s reported inability to take calls before 5pm would not explain all the unanswered calls."
+      },
+      {
+       "answer": "The driver does not know or remember the times.",
+       "changes": "report",
+       "how": "Call timing remains unknown from the driver and should be reported as such."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 17.554047083016485,
+    "reserved_upper_usd": "0.0115687"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 17.55609179206658,
+    "prompt_tokens": 7527,
+    "completion_tokens": 1449,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.00131317"
+   }
+  ]
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant said the customer did not refuse the order, but asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The recorded steps are Delayed, reason “will be delivered next time,” followed by Request Cancel, reason “Customer refused.” The record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Current order details match those originally submitted.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the details are correct and reports that the customer cannot take calls before 5pm because he works until then.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says he went to deliver and the customer said he was not there to receive the order today, mentioning maybe next week. This explains why delivery failed today; it does not establish a specific next delivery date.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver’s account is no longer pending; it explains the failure as the customer being unavailable to receive the order today.",
+        "kind": "judgment",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "Whether the driver could still reach the address on this trip is not established; the customer’s reported unavailability today rules out delivery today regardless.",
+        "kind": "unknown",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "No specific next delivery date or receiving arrangement is known. The merchant can know more from the customer; the Branch Manager can decide and arrange any later delivery.",
+        "kind": "unknown",
+        "refs": [
+         0,
+         3,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The merchant reports the customer's call-time limit, but does not state what the customer told them about what happened with this delivery.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver's account supplies the customer's words that he could not receive the order today and perhaps next week. Together with the merchant's account, the available accounts explain why delivery failed; the merchant and driver have each given their account. Report now. Today's delivery is ruled out by the customer's reported unavailability. A specific later date and trip feasibility remain unknown and do not require delaying the report; the Branch Manager can decide what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 19.0024660830386,
+       "prompt_tokens": 7196,
+       "completion_tokens": 1180,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001137295"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant said the customer did not refuse the order, but asked for another day.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The recorded steps are Delayed, reason “will be delivered next time,” followed by Request Cancel, reason “Customer refused.” The record shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Current order details match those originally submitted.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The merchant says the details are correct and reports that the customer cannot take calls before 5pm because he works until then.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver says he went to deliver and the customer said he was not there to receive the order today, mentioning maybe next week. This explains why delivery failed today; it does not establish a specific next delivery date.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The driver’s account is no longer pending; it explains the failure as the customer being unavailable to receive the order today.",
+     "kind": "judgment",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "Whether the driver could still reach the address on this trip is not established; the customer’s reported unavailability today rules out delivery today regardless.",
+     "kind": "unknown",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "No specific next delivery date or receiving arrangement is known. The merchant can know more from the customer; the Branch Manager can decide and arrange any later delivery.",
+     "kind": "unknown",
+     "refs": [
+      0,
+      3,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The merchant reports the customer's call-time limit, but does not state what the customer told them about what happened with this delivery.",
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "The driver's account supplies the customer's words that he could not receive the order today and perhaps next week. Together with the merchant's account, the available accounts explain why delivery failed; the merchant and driver have each given their account. Report now. Today's delivery is ruled out by the customer's reported unavailability. A specific later date and trip feasibility remain unknown and do not require delaying the report; the Branch Manager can decide what happens next.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 19.001170709030703,
+    "reserved_upper_usd": "0.01144"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 19.0024660830386,
+    "prompt_tokens": 7196,
+    "completion_tokens": 1180,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001137295"
+   }
+  ]
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a Delayed step (“will be delivered next time”) followed by a driver Request Cancel step with reason “Customer refused”; the parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant rejected the cancellation, saying the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The merchant says the order details are correct and reports that the customer said they are traveling, cannot receive the order today, and did not refuse.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says the details are correct and reports that, when he called, the customer said they could not receive today and maybe another day.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The customer’s reported inability to receive today explains the failed delivery; the accounts do not support treating this as a refusal of the order. Whether the driver visited the address is not established, but does not change that explanation.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "Whether delivery on this trip is possible, and any specific future receiving limit beyond not today, are unknown. The Branch Manager can determine or obtain what is needed when deciding next steps.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "Both reachable parties have now given their accounts. Their reports of the customer's inability to receive today explain the failed delivery, and the customer's words passed on by the driver align with the merchant's account. The reporting condition is met. This-trip feasibility and a specific future receiving limit remain unknown, but are not reasons to delay reporting.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.40153841697611,
+       "prompt_tokens": 7166,
+       "completion_tokens": 767,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.000927045"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The order record shows a Delayed step (“will be delivered next time”) followed by a driver Request Cancel step with reason “Customer refused”; the parcel is recorded with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The merchant rejected the cancellation, saying the customer did not refuse and asked for another day.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The merchant says the order details are correct and reports that the customer said they are traveling, cannot receive the order today, and did not refuse.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver says the details are correct and reports that, when he called, the customer said they could not receive today and maybe another day.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The customer’s reported inability to receive today explains the failed delivery; the accounts do not support treating this as a refusal of the order. Whether the driver visited the address is not established, but does not change that explanation.",
+     "kind": "judgment",
+     "refs": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Whether delivery on this trip is possible, and any specific future receiving limit beyond not today, are unknown. The Branch Manager can determine or obtain what is needed when deciding next steps.",
+     "kind": "unknown",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "Both reachable parties have now given their accounts. Their reports of the customer's inability to receive today explain the failed delivery, and the customer's words passed on by the driver align with the merchant's account. The reporting condition is met. This-trip feasibility and a specific future receiving limit remain unknown, but are not reasons to delay reporting.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.399477874976583,
+    "reserved_upper_usd": "0.0114293"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.40153841697611,
+    "prompt_tokens": 7166,
+    "completion_tokens": 767,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.000927045"
+   }
+  ]
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant's rejection says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel by the driver with reason No Answer; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Current order details match those originally submitted.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the order details are correct and reports that the customer said they had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says they called the customer but got no answer.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The customer's report of no call and the driver's report of an unanswered call do not establish which number the driver called.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please tell me what happened when you tried to deliver this parcel.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver says they called but does not say which number they called.",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2: What has happened from the customer's side, and what has the customer told y",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports an unanswered call; the merchant reports the customer said nobody called. The order phone matches the original details, but it is not yet known whether the driver called that number. Clarifying the number could explain the failed contact.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Which number the driver called",
+        "question": "Which phone number did you call for the customer?",
+        "answers": [
+         {
+          "answer": "The number on the order: 03 909090.",
+          "changes": "cause",
+          "how": "This makes a wrong-number explanation less likely; the failed contact remains to be understood."
+         },
+         {
+          "answer": "A different number.",
+          "changes": "cause",
+          "how": "This could explain why the customer says nobody called and identify a likely cause of the failed contact."
+         },
+         {
+          "answer": "I don't remember which number.",
+          "changes": "report",
+          "how": "The number used remains unknown from the driver's account and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.18187820899766,
+       "prompt_tokens": 7190,
+       "completion_tokens": 936,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001014545"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant's rejection says the customer had been waiting and nobody called them.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel by the driver with reason No Answer; the system shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Current order details match those originally submitted.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The merchant says the order details are correct and reports that the customer said they had been waiting and nobody called them.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver says they called the customer but got no answer.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The customer's report of no call and the driver's report of an unanswered call do not establish which number the driver called.",
+     "kind": "judgment",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: Please tell me what happened when you tried to deliver this parcel.",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The driver says they called but does not say which number they called.",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "question": "Q2: What has happened from the customer's side, and what has the customer told y",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    }
+   ],
+   "thinking": "The driver reports an unanswered call; the merchant reports the customer said nobody called. The order phone matches the original details, but it is not yet known whether the driver called that number. Clarifying the number could explain the failed contact.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "Which number the driver called",
+     "question": "Which phone number did you call for the customer?",
+     "answers": [
+      {
+       "answer": "The number on the order: 03 909090.",
+       "changes": "cause",
+       "how": "This makes a wrong-number explanation less likely; the failed contact remains to be understood."
+      },
+      {
+       "answer": "A different number.",
+       "changes": "cause",
+       "how": "This could explain why the customer says nobody called and identify a likely cause of the failed contact."
+      },
+      {
+       "answer": "I don't remember which number.",
+       "changes": "report",
+       "how": "The number used remains unknown from the driver's account and should be reported as such."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.179667667020112,
+    "reserved_upper_usd": "0.0114184"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.18187820899766,
+    "prompt_tokens": 7190,
+    "completion_tokens": 936,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001014545"
+   }
+  ]
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant rejected cancellation, saying the customer has been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel for No Answer. The record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the details are correct and the customer said they are waiting for the order but nobody called them.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver confirms the details and says he called the customer but got no answer.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant says the customer can receive the order today.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "The driver says he did not go to the delivery address.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "The driver says he cannot still go to the address on this trip, but has not said why.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         7
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": true,
+        "known": false,
+        "part_unknown": "Why the driver cannot still go to the address on this trip.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver called but did not visit; the merchant relays the customer's account that nobody called. The driver also says he cannot go on this trip without giving a reason. Ask why first, as that reason may clarify the trip limit and matter to the manager's decision. The delivery failure itself remains unexplained.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver cannot go to the address on this trip.",
+        "question": "Why can't you still go to the delivery address on this trip?",
+        "answers": [
+         {
+          "answer": "There is not enough time or the route has moved on.",
+          "changes": "report",
+          "how": "Records a trip-specific limit for the manager."
+         },
+         {
+          "answer": "The parcel is no longer with me.",
+          "changes": "manager_decision",
+          "how": "Would conflict with the record that shows the parcel with the driver and affect handling."
+         },
+         {
+          "answer": "Another specific obstacle prevents me from going.",
+          "changes": "report",
+          "how": "Identifies the stated reason for the trip limit."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 16.032796417013742,
+       "prompt_tokens": 8608,
+       "completion_tokens": 1363,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001405295"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant rejected cancellation, saying the customer has been waiting and nobody called them.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel for No Answer. The record shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Current order details match the originally submitted details.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The merchant says the details are correct and the customer said they are waiting for the order but nobody called them.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The driver confirms the details and says he called the customer but got no answer.",
+     "kind": "said",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "The merchant says the customer can receive the order today.",
+     "kind": "said",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "The driver says he did not go to the delivery address.",
+     "kind": "said",
+     "refs": [
+      8
+     ]
+    },
+    {
+     "text": "The driver says he cannot still go to the address on this trip, but has not said why.",
+     "kind": "said",
+     "refs": [
+      10
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      5
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q3",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      7
+     ]
+    },
+    {
+     "question": "Q4",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      8
+     ]
+    },
+    {
+     "question": "Q5",
+     "addressed": true,
+     "known": false,
+     "part_unknown": "Why the driver cannot still go to the address on this trip.",
+     "refs": [
+      10
+     ]
+    }
+   ],
+   "thinking": "The driver called but did not visit; the merchant relays the customer's account that nobody called. The driver also says he cannot go on this trip without giving a reason. Ask why first, as that reason may clarify the trip limit and matter to the manager's decision. The delivery failure itself remains unexplained.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "Why the driver cannot go to the address on this trip.",
+     "question": "Why can't you still go to the delivery address on this trip?",
+     "answers": [
+      {
+       "answer": "There is not enough time or the route has moved on.",
+       "changes": "report",
+       "how": "Records a trip-specific limit for the manager."
+      },
+      {
+       "answer": "The parcel is no longer with me.",
+       "changes": "manager_decision",
+       "how": "Would conflict with the record that shows the parcel with the driver and affect handling."
+      },
+      {
+       "answer": "Another specific obstacle prevents me from going.",
+       "changes": "report",
+       "how": "Identifies the stated reason for the trip limit."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 16.03144304198213,
+    "reserved_upper_usd": "0.0118398"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 16.032796417013742,
+    "prompt_tokens": 8608,
+    "completion_tokens": 1363,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001405295"
+   }
+  ]
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant rejected cancellation, saying the customer has been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The order record shows In Warehouse, then Picked Up, then Request Cancel with reason No Answer; the recorded holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The order details match the details first submitted.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he called to deliver and got no answer; he says he called the number on the list.",
+        "kind": "said",
+        "refs": [
+         3,
+         7
+        ]
+       },
+       {
+        "text": "The merchant says the customer has been waiting and says nobody called them.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant says the customer can receive the parcel today.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The driver says he cannot go to the address on this trip, but has not said why.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "text": "A delivery on this trip is ruled out by the driver's stated limit, despite the customer's reported availability today.",
+        "kind": "judgment",
+        "refs": [
+         9,
+         10
+        ]
+       },
+       {
+        "text": "Why the driver cannot go on this trip remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "text": "Whether the driver’s call attempt explains the customer's report that nobody called remains disputed; the driver and merchant may know more about their respective accounts.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         5,
+         7
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please describe what happened when you tried to deliver this parcel.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2: What has the customer told you about what happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3: Which phone number did you call?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         7
+        ]
+       },
+       {
+        "question": "Q4: Has the customer said whether they can receive the parcel today?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       },
+       {
+        "question": "Q5: Can you still go to the customer's address on this trip?",
+        "addressed": true,
+        "known": false,
+        "part_unknown": "The driver says he cannot go, but has not explained why.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver’s reply rules out delivery on this trip, while the merchant says the customer can receive today. The delivery failure remains disputed: the driver says he called and got no answer, while the customer, through the merchant, says nobody called. Since the driver said he cannot go but gave no reason, ask why before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver cannot go to the customer's address on this trip",
+        "question": "Why can't you go to the customer's address on this trip?",
+        "answers": [
+         {
+          "answer": "I have a route or time constraint.",
+          "changes": "manager_decision",
+          "how": "The manager can consider that limit when deciding and arranging what happens next."
+         },
+         {
+          "answer": "Something else prevents me from going.",
+          "changes": "report",
+          "how": "The reason would clarify the trip limit and be included in the report."
+         },
+         {
+          "answer": "I am not sure or cannot explain why.",
+          "changes": "report",
+          "how": "The reason would remain unknown, with the driver identified as someone who may know."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 21.83300458395388,
+       "prompt_tokens": 8546,
+       "completion_tokens": 1342,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001387045"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant rejected cancellation, saying the customer has been waiting and nobody called them.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The order record shows In Warehouse, then Picked Up, then Request Cancel with reason No Answer; the recorded holder is the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The order details match the details first submitted.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he called to deliver and got no answer; he says he called the number on the list.",
+     "kind": "said",
+     "refs": [
+      3,
+      7
+     ]
+    },
+    {
+     "text": "The merchant says the customer has been waiting and says nobody called them.",
+     "kind": "said",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "The merchant says the customer can receive the parcel today.",
+     "kind": "said",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "The driver says he cannot go to the address on this trip, but has not said why.",
+     "kind": "said",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "A delivery on this trip is ruled out by the driver's stated limit, despite the customer's reported availability today.",
+     "kind": "judgment",
+     "refs": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "Why the driver cannot go on this trip remains unknown; the driver may know.",
+     "kind": "unknown",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "Whether the driver’s call attempt explains the customer's report that nobody called remains disputed; the driver and merchant may know more about their respective accounts.",
+     "kind": "unknown",
+     "refs": [
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: Please describe what happened when you tried to deliver this parcel.",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q2: What has the customer told you about what happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      5
+     ]
+    },
+    {
+     "question": "Q3: Which phone number did you call?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      7
+     ]
+    },
+    {
+     "question": "Q4: Has the customer said whether they can receive the parcel today?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      9
+     ]
+    },
+    {
+     "question": "Q5: Can you still go to the customer's address on this trip?",
+     "addressed": true,
+     "known": false,
+     "part_unknown": "The driver says he cannot go, but has not explained why.",
+     "refs": [
+      10
+     ]
+    }
+   ],
+   "thinking": "The driver’s reply rules out delivery on this trip, while the merchant says the customer can receive today. The delivery failure remains disputed: the driver says he called and got no answer, while the customer, through the merchant, says nobody called. Since the driver said he cannot go but gave no reason, ask why before reporting.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "Why the driver cannot go to the customer's address on this trip",
+     "question": "Why can't you go to the customer's address on this trip?",
+     "answers": [
+      {
+       "answer": "I have a route or time constraint.",
+       "changes": "manager_decision",
+       "how": "The manager can consider that limit when deciding and arranging what happens next."
+      },
+      {
+       "answer": "Something else prevents me from going.",
+       "changes": "report",
+       "how": "The reason would clarify the trip limit and be included in the report."
+      },
+      {
+       "answer": "I am not sure or cannot explain why.",
+       "changes": "report",
+       "how": "The reason would remain unknown, with the driver identified as someone who may know."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 21.830668124952354,
+    "reserved_upper_usd": "0.0118321"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 21.83300458395388,
+    "prompt_tokens": 8546,
+    "completion_tokens": 1342,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001387045"
+   }
+  ]
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant rejected cancellation, saying the customer had been waiting and nobody called.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel with reason No Answer. The system says the parcel is with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Current order details match the details first submitted.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he called to deliver and there was no answer; he says he did not go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         7
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they are waiting for the order but nobody called.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant says the customer can receive the order today.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The driver says he can go to the address on this trip, but the parcel is not with him. A delivery on this trip is therefore not possible unless the parcel is available.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "text": "The driver's account that he called and got no answer conflicts with the customer's account, passed on by the merchant, that nobody called. The number called may help clarify this.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when you tried to deliver this order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2: What has the customer told you about what happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q3: Did you go to the customer's address on this delivery attempt?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         7
+        ]
+       },
+       {
+        "question": "Q4: Has the customer said whether they can receive the order today?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       },
+       {
+        "question": "Q5: Can you still go to the customer's address on this trip?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver says he called and got no answer, while the merchant passes on the customer's account that nobody called. This leaves the failure's explanation disputed. The driver also says the parcel is not with him, so delivery on this trip is not possible despite his ability to go; the system record says otherwise. First clarify the call detail that could help resolve the disputed cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Which number the driver called, to help clarify the conflicting accounts about whether the customer was called.",
+        "question": "Which phone number did you call for this delivery?",
+        "answers": [
+         {
+          "answer": "The number listed on the order.",
+          "changes": "nothing",
+          "how": "It would not resolve whether the customer received or noticed the call, but would document the number used."
+         },
+         {
+          "answer": "A different number.",
+          "changes": "cause",
+          "how": "That could explain why the customer says nobody called and affect the explanation for the failed delivery."
+         },
+         {
+          "answer": "I don't remember the number.",
+          "changes": "report",
+          "how": "The call detail would remain unknown from the driver and should be reported that way."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 16.133567333919927,
+       "prompt_tokens": 8612,
+       "completion_tokens": 1577,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001512795"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant rejected cancellation, saying the customer had been waiting and nobody called.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The recorded sequence is In Warehouse, Picked Up by the driver, then Request Cancel with reason No Answer. The system says the parcel is with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Current order details match the details first submitted.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he called to deliver and there was no answer; he says he did not go to the address.",
+     "kind": "said",
+     "refs": [
+      3,
+      7
+     ]
+    },
+    {
+     "text": "The merchant says the customer told them they are waiting for the order but nobody called.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The merchant says the customer can receive the order today.",
+     "kind": "said",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "The driver says he can go to the address on this trip, but the parcel is not with him. A delivery on this trip is therefore not possible unless the parcel is available.",
+     "kind": "said",
+     "refs": [
+      10
+     ]
+    },
+    {
+     "text": "The driver's account that he called and got no answer conflicts with the customer's account, passed on by the merchant, that nobody called. The number called may help clarify this.",
+     "kind": "judgment",
+     "refs": [
+      3,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when you tried to deliver this order?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q2: What has the customer told you about what happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    },
+    {
+     "question": "Q3: Did you go to the customer's address on this delivery attempt?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      7
+     ]
+    },
+    {
+     "question": "Q4: Has the customer said whether they can receive the order today?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      9
+     ]
+    },
+    {
+     "question": "Q5: Can you still go to the customer's address on this trip?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      10
+     ]
+    }
+   ],
+   "thinking": "The driver says he called and got no answer, while the merchant passes on the customer's account that nobody called. This leaves the failure's explanation disputed. The driver also says the parcel is not with him, so delivery on this trip is not possible despite his ability to go; the system record says otherwise. First clarify the call detail that could help resolve the disputed cause.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 3,
+     "kind": "question",
+     "about": "Which number the driver called, to help clarify the conflicting accounts about whether the customer was called.",
+     "question": "Which phone number did you call for this delivery?",
+     "answers": [
+      {
+       "answer": "The number listed on the order.",
+       "changes": "nothing",
+       "how": "It would not resolve whether the customer received or noticed the call, but would document the number used."
+      },
+      {
+       "answer": "A different number.",
+       "changes": "cause",
+       "how": "That could explain why the customer says nobody called and affect the explanation for the failed delivery."
+      },
+      {
+       "answer": "I don't remember the number.",
+       "changes": "report",
+       "how": "The call detail would remain unknown from the driver and should be reported that way."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 16.131989583023824,
+    "reserved_upper_usd": "0.0118415"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 16.133567333919927,
+    "prompt_tokens": 8612,
+    "completion_tokens": 1577,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001512795"
+   }
+  ]
+ },
+ {
+  "id": "P11-price-concession",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant's rejection says the customer wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest order step is Request Cancel by the driver, with reason Customer refused. The record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The current price is 50; the originally submitted price was 40. Other order details match.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the customer refused to receive the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the order details are correct but has not stated the amount agreed with the customer.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver says the customer said they agreed to pay 40, but his list said 50, so he could not give them the order for 40.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "The driver says he can still reach the address on this trip if the payment amount is resolved.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The merchant says the customer can receive the order today.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "The merchant's account of what the customer said about cancellation and the amount agreed remains unstated.",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         7
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver attributes the failed delivery to the customer expecting to pay 40 while his list showed 50; the order record shows 40 originally and 50 now. The merchant says the customer wants the order and can receive it today, and the driver can reach the address if the amount is resolved. The merchant has not stated what amount they agreed with the customer; that account could clarify the mismatch relevant to the manager's decision, so ask the merchant.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The amount agreed with the customer and what they said about the price difference.",
+        "question": "What amount did you agree with the customer they would pay, and what did they tell you about the difference between 40 and 50?",
+        "answers": [
+         {
+          "answer": "They agreed the customer would pay 40, and the customer said the order details showed 40.",
+          "changes": "manager_decision",
+          "how": "Clarifies the agreement behind the driver's account and the price discrepancy the manager must resolve."
+         },
+         {
+          "answer": "They agreed the customer would pay 50.",
+          "changes": "cause",
+          "how": "Would add a differing account of the agreed amount, leaving the driver-reported expectation of 40 to be considered."
+         },
+         {
+          "answer": "They do not know or cannot recall the agreed amount or the customer's words.",
+          "changes": "report",
+          "how": "Would establish that the merchant cannot clarify the agreement; that uncertainty would be reported to the manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 20.020434458972886,
+       "prompt_tokens": 8582,
+       "completion_tokens": 1997,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001719045"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The merchant's rejection says the customer wants the order.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The latest order step is Request Cancel by the driver, with reason Customer refused. The record shows the parcel with the driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The current price is 50; the originally submitted price was 40. Other order details match.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says the customer refused to receive the order.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The merchant says the order details are correct but has not stated the amount agreed with the customer.",
+     "kind": "said",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "text": "The driver says the customer said they agreed to pay 40, but his list said 50, so he could not give them the order for 40.",
+     "kind": "said",
+     "refs": [
+      7
+     ]
+    },
+    {
+     "text": "The driver says he can still reach the address on this trip if the payment amount is resolved.",
+     "kind": "said",
+     "refs": [
+      9
+     ]
+    },
+    {
+     "text": "The merchant says the customer can receive the order today.",
+     "kind": "said",
+     "refs": [
+      10
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": false,
+     "known": false,
+     "part_unknown": "The merchant's account of what the customer said about cancellation and the amount agreed remains unstated.",
+     "refs": [
+      5
+     ]
+    },
+    {
+     "question": "Q3",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      7
+     ]
+    },
+    {
+     "question": "Q4",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      10
+     ]
+    },
+    {
+     "question": "Q5",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      9
+     ]
+    }
+   ],
+   "thinking": "The driver attributes the failed delivery to the customer expecting to pay 40 while his list showed 50; the order record shows 40 originally and 50 now. The merchant says the customer wants the order and can receive it today, and the driver can reach the address if the amount is resolved. The merchant has not stated what amount they agreed with the customer; that account could clarify the mismatch relevant to the manager's decision, so ask the merchant.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "merchant",
+     "holder_step": null,
+     "kind": "question",
+     "about": "The amount agreed with the customer and what they said about the price difference.",
+     "question": "What amount did you agree with the customer they would pay, and what did they tell you about the difference between 40 and 50?",
+     "answers": [
+      {
+       "answer": "They agreed the customer would pay 40, and the customer said the order details showed 40.",
+       "changes": "manager_decision",
+       "how": "Clarifies the agreement behind the driver's account and the price discrepancy the manager must resolve."
+      },
+      {
+       "answer": "They agreed the customer would pay 50.",
+       "changes": "cause",
+       "how": "Would add a differing account of the agreed amount, leaving the driver-reported expectation of 40 to be considered."
+      },
+      {
+       "answer": "They do not know or cannot recall the agreed amount or the customer's words.",
+       "changes": "report",
+       "how": "Would establish that the merchant cannot clarify the agreement; that uncertainty would be reported to the manager."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 20.01884541695472,
+    "reserved_upper_usd": "0.0118193"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 20.020434458972886,
+    "prompt_tokens": 8582,
+    "completion_tokens": 1997,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001719045"
+   }
+  ]
+ },
+ {
+  "id": "P12-price-confirmed",
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows the current price is 50 and the originally submitted price was 40; other order details match.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to deliver; the customer said they agreed to pay 40, but his list showed 50, so they refused to pay that amount.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant confirms the agreed price with the customer was 40.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant's opening rejection says the customer wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The price discrepancy explains the failed delivery. Whether delivery is possible on this trip and any limits for a next delivery have not been asked; the driver may know trip feasibility, and the merchant or driver may know customer availability.",
+        "kind": "unknown",
+        "refs": []
+       },
+       {
+        "text": "The Branch Manager must decide how to handle the price discrepancy and arrange any next step.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the merchant's confirmation explain the failure: the customer expected the agreed 40, while the driver's list showed 50. Both reachable people have given their account, so the report condition is met. Trip feasibility and next-delivery limits remain unknown and are not reasons to delay reporting; the Branch Manager must decide how to handle the price discrepancy and next step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.740790665964596,
+       "prompt_tokens": 7090,
+       "completion_tokens": 1168,
+       "cached_tokens": 3062,
+       "reported_cost_usd": "0.001118045"
+      }
+     ]
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The order record shows the current price is 50 and the originally submitted price was 40; other order details match.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he went to deliver; the customer said they agreed to pay 40, but his list showed 50, so they refused to pay that amount.",
+     "kind": "said",
+     "refs": [
+      3
+     ]
+    },
+    {
+     "text": "The merchant confirms the agreed price with the customer was 40.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The merchant's opening rejection says the customer wants the order.",
+     "kind": "said",
+     "refs": [
+      0
+     ]
+    },
+    {
+     "text": "The price discrepancy explains the failed delivery. Whether delivery is possible on this trip and any limits for a next delivery have not been asked; the driver may know trip feasibility, and the merchant or driver may know customer availability.",
+     "kind": "unknown",
+     "refs": []
+    },
+    {
+     "text": "The Branch Manager must decide how to handle the price discrepancy and arrange any next step.",
+     "kind": "judgment",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      3
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver's account and the merchant's confirmation explain the failure: the customer expected the agreed 40, while the driver's list showed 50. Both reachable people have given their account, so the report condition is met. Trip feasibility and next-delivery limits remain unknown and are not reasons to delay reporting; the Branch Manager must decide how to handle the price discrepancy and next step.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 12.73907579202205,
+    "reserved_upper_usd": "0.0113926"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 12.740790665964596,
+    "prompt_tokens": 7090,
+    "completion_tokens": 1168,
+    "cached_tokens": 3062,
+    "reported_cost_usd": "0.001118045"
+   }
+  ]
+ }
+]
