@@ -56,7 +56,9 @@ def step(next_step, notes=(), ledger=(), **fields):
 
 
 def ask(to, question, kind="question", about="what happened"):
-    return {"to": to, "kind": kind, "about": about, "question": question, "why": "Because."}
+    return {"to": to, "kind": kind, "about": about, "question": question,
+            "answers": [{"answer": "Yes.", "changes": "cause", "how": "Scripted."},
+                        {"answer": "No.", "changes": "nothing", "how": "Scripted."}]}
 
 
 REPORT = {"problem_clear": True,

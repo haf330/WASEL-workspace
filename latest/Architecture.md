@@ -1,5 +1,21 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Answer-effect step applied; stopping still fails — 2026-11-13
+
+Owner-approved draft `f065be5` is applied in workspace open. `Ask.why` is replaced by
+2–3 likely answers, each tagged cause/report/manager_decision/nothing. The decider is told
+to report when no answer would change anything. Cause-first wording is added. The
+handling-proposal request at `decide.md:11` is deleted, which supersedes that sentence of
+the 2026-11-13 instruction increment. 189 offline tests and Ruff pass.
+
+On the owner-approved 12-point question set (R131 before, R132 after; one read-only Luna
+call per point; USD 0.018 and 0.017), the hand grades were 6 acceptable, 2 other and
+4 unacceptable both times. The agent reported at 0 of 12 points both times. P08 improved;
+P10 regressed. Likely flaw: "changes the report" is true of almost any answer. One sample
+per point; no reliability claim. App `22e8229` unchanged; dashboard statuses stay 39/72.
+[Set](../experiments/coordination-chain/open/question_set/README.md),
+[draft](../experiments/coordination-chain/open/answer_effect_draft_2026-11-13.md).
+
 ## Revised plan implemented; model judgment remains weak — 2026-11-13
 
 All five planned groups are implemented in workspace open, with evidence/progress

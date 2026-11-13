@@ -84,13 +84,21 @@ class LedgerUpdate(Record):
     refs: tuple[int, ...] = ()
 
 
+class LikelyAnswer(Record):
+    """A reply the person could realistically give, and what it would change (owner, 2026-11-13)."""
+
+    answer: str = Field(max_length=160)
+    changes: Literal["cause", "report", "manager_decision", "nothing"]
+    how: str = Field(max_length=200)
+
+
 class Ask(Record):
     to: Literal["merchant", "parcel_holder"]
     holder_step: int | None = None
     kind: Literal["question", "request"]
     about: str = Field(max_length=160)
     question: str = Field(max_length=400)
-    why: str = Field(max_length=400)
+    answers: tuple[LikelyAnswer, ...] = Field(min_length=2, max_length=3)
 
 
 class Tell(Record):

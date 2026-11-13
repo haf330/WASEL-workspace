@@ -1,5 +1,18 @@
 # Team handoff
 
+## Answer-effect step applied; R132 shows no stopping gain — 2026-11-13
+
+Intention `5dd2ff9`. Owner approved the draft and one combined run. Applied in workspace
+open: `Ask.answers` (2–3 tagged likely answers) replaces `why`; report-when-nothing-
+changes rule; cause-first line; `decide.md:11` deleted (supersedes that sentence of the
+2026-11-13 increment). Trace display handles both forms. 189 offline tests and Ruff pass.
+R132 (12 read-only Luna calls, USD 0.0172808, nothing executed): 6/2/4 like R131,
+reported at 0 of 12. P08 fixed, P10 regressed. Likely flaw: the `report` category is
+always true. Living docs and dashboard note updated (statuses 39/72 unchanged; export
+regenerated with visualize 1.0.89, which reproduced the prior export exactly). No tuning
+after results; next fix awaits owner direction. App `22e8229` unchanged; the unrelated
+uncommitted WASEL `agent_instructions.md` change was left untouched.
+
 ## Answer-effect fix — drafted, awaiting owner review, 2026-11-13
 
 Intention `32e2ec7`. [Draft](../experiments/coordination-chain/open/answer_effect_draft_2026-11-13.md)

@@ -10,6 +10,9 @@ rebuild the question-set inputs, then 12 read-only decide calls with `.env` load
 these calls only. Same model/settings; grade by hand against the unchanged approved
 labels; compare with R131. No code gate, play, bench or tuning after results.
 
+**Result:** applied; 189 tests and Ruff pass; R132 recorded (6/2/4, reported at
+0 of 12, same as R131). Docs and dashboard note updated. See the handoff.
+
 ## Draft the answer-effect fix — intention, 2026-11-13
 
 Owner asks for a draft of proposal 1 (answer-effect step) after R131 (`40c3165`).

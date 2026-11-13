@@ -26,3 +26,6 @@ Limits of the frozen inputs:
 Scoring is manual against the approved labels. Grade each sampled action as acceptable,
 unacceptable, or other, and record the reason. Running the inputs needs separate owner
 authorization of the number of calls.
+
+Runs so far: R131 (before the answer-effect step) and R132 (after). Both carry the runner's
+fixed label `question-set-baseline`; R132 is not a baseline.

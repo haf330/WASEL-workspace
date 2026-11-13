@@ -1,7 +1,10 @@
 # Draft: answer-effect step for the open decider — 2026-11-13
 
-**Status:** DRAFT for owner review. Nothing in this file has been applied. No prompt, schema,
-runtime or test change, and no model call.
+**Status:** APPLIED 2026-11-13 after owner approval (one combined run, line 11 deleted).
+Measured as R132 against R131: the totals were unchanged (6 acceptable, 2 other, 4 unacceptable),
+and the agent still reported at 0 of 12 points. P08 improved and P10 regressed. Likely flaw: the
+`report` change category is true of almost any answer, so it does not force stopping. See
+`experiments/coordination-runs/runs/R132-question-set-baseline/grades.json`.
 
 Source: proposal 1 of the [question-judgment research](../research_question_judgment_2026-11-13.md),
 targeting the R131 result. The agent asked at all 12 points and reported at none, and its

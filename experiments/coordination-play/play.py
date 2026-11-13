@@ -452,7 +452,11 @@ class Play:
                      f"Thinking: {step['thinking']}"]
             for ask in step.get("ask") or ():
                 words = ask.get("question") or " | ".join(ask.get("words") or ())
-                lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [why: {ask['why']}]")
+                if "answers" in ask:
+                    reasons = "; ".join(f"{a['answer']} -> {a['changes']}: {a['how']}" for a in ask["answers"])
+                    lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [answers: {reasons}]")
+                else:  # saved traces from before 2026-11-13 carry `why`
+                    lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [why: {ask['why']}]")
             if step.get("handoff"):
                 lines.append(f"Hands off to {step['handoff']['next_owner']}: {step['handoff']['issue']}")
             if step.get("tell"):

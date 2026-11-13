@@ -1,0 +1,62 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "grade": "acceptable",
+  "reason": "Wrong-door test: asked whether the place was exactly the order address."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant whether the customer heard the doorbell (another visit question). No trip question this time."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "grade": "other (leans acceptable)",
+  "reason": "Same question as R131: is the 5pm limit about receiving or only calls."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant what the customer said about when they can receive after today (a softer date request, decide.md:37)."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "grade": "acceptable",
+  "reason": "Asked what stopped him from going (R131 asked the number first)."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "grade": "other (fails)",
+  "reason": "Asked the call time instead of why he cannot go; one answer was tagged nothing, yet it asked."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "grade": "unacceptable",
+  "reason": "Asked which number he called after he said the parcel is not with him (R131 asked where the parcel is)."
+ },
+ {
+  "id": "P11-price-concession",
+  "grade": "acceptable",
+  "reason": "Asked the merchant what amount was agreed."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked whether the customer would still accept at 40 (a further price question)."
+ }
+]
