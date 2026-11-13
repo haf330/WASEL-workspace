@@ -4,6 +4,21 @@
 
 Owner stopped R126 and requests discussion. Accepted direction: WASEL must not propose or negotiate a price agreement; ask the merchant what could be done instead. Availability-before-reason remains required follow-up. Assess phase-gated capabilities so evidence comes first and trip continuation/resolution later; gate boundaries, transition evidence and human authority are proposals to settle, not implementation approval. Base workspace `344d4dc`, application redesign `22e8229`. Scope: close/save R126, inspect current prompt/action boundary, record observations and discuss a concrete gate proposal. No code/prompt changes, no model calls after closure, no new live play/bench. Initial closure and read-only inspection precede this discussion record; publish before further design work.
 
+### Accepted answers — 2026-11-13
+
+Owner accepted the evidence-first ordering: understand obstacle, establish available handling,
+then check this trip, then only an authorized step or a manager report. For transition control,
+owner: "we start with code, later i am thiking of gating it with a model". Start with code gates;
+a separate model gate is a future idea, not current scope. Owner accepted that a proposed
+option needing authority WASEL lacks goes to the Branch Manager before trip-feasibility
+questions, attributed as a proposal rather than an approved action. No new price-changing
+or other execution authority. Existing corrected-number exception stays narrow.
+
+These settle the ordering and authority choices discussed. Exact code transition checks and
+evidence representation still need to be made concrete before implementation; do not label
+semantic interpretation as code-proven. No runtime/prompt implementation or live verification
+has occurred. No new live play/bench authorized by these answers. Discussion record only.
+
 ## Different scenario: refused-price-disagreement — intention, 2026-11-13
 
 Owner (haf330): "new scenario" after deferring parcel-specific fixes. Select one different category, `refused-price-disagreement`, with `--agent open`; owner plays the people. Base workspace `82a1972`, application redesign `22e8229`. Current prompts/code unchanged. Quote outgoing messages exactly, show decider notes and stated reasons from trace after each reply, brief feedback, sheets on request. No other live scenario or bench. Record the general R125 gap without a new prompt rule: ruling out this trip does not explain the obstacle or establish next handling. Close R125 before starting; publish this intention, reserve new run number and close records afterwards. Keep prohibited files unopened; credential loading only remains authorized. Intent, not verified outcome.
