@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Apply answer-effect fix and measure once — intention, 2026-11-13
+
+Owner approved the draft (`f065be5`) as written, including deleting `decide.md:11`
+(supersedes that sentence of the 2026-11-13 instruction increment), and one combined
+run. Base workspace `f065be5`, app `22e8229`. Apply the schema/prompt changes in the
+open experiment, update the trace display and test fixture, run offline tests and Ruff,
+rebuild the question-set inputs, then 12 read-only decide calls with `.env` loading for
+these calls only. Same model/settings; grade by hand against the unchanged approved
+labels; compare with R131. No code gate, play, bench or tuning after results.
+
 ## Draft the answer-effect fix — intention, 2026-11-13
 
 Owner asks for a draft of proposal 1 (answer-effect step) after R131 (`40c3165`).
