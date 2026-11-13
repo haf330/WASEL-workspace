@@ -1,5 +1,21 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Revised plan started: instruction context implemented — 2026-11-13
+
+Owner authorized the research-refined five-part plan. First increment implements a
+coherent task, open-specific role limits and readable playbook links from restored
+`72f34e5`. Speed is not a quality target; existing answers can satisfy the opening
+account and report topics do not mandate questions. Authority is unchanged; no gates,
+reviewer or model switch. All 161 affected offline checks and Ruff pass. Four separately
+authorized read-only Luna checks (R128) show remaining weak question priority and a
+semantic citation error. No baseline comparison, reliability acceptance or new live
+play/bench. See the [increment record](../experiments/coordination-chain/open/instruction_increment_2026-11-13.md).
+
+Next separate increments: evidence/confirmations/memory; actual progress/effects;
+focused decision guidance/examples; measurement. These are authorized, not complete.
+Product README reviewed and unchanged; application `22e8229` unchanged. Dashboard
+evidence is updated; item definitions/statuses/count remain unchanged at 39/72.
+
 ## Open baseline restored; fixes remain proposals — 2026-11-13
 
 Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.

@@ -1,5 +1,31 @@
 # Team handoff
 
+## Revised plan increment 1 — implemented, judgment still weak, 2026-11-13
+
+Owner authorized the research-refined plan; published intention `a377a67` preceded
+implementation. Open task now targets obstacle/handling understanding with no speed
+goal. `open/roles.json` replaces conflicting inherited role data across model calls.
+Playbook preserves IDs, alternate sources and causal links, excludes broader actions
+incompatible with open rules, and no longer treats a missing visit as no real attempt.
+Existing accounts need not be re-requested; report topics are not mandatory questions.
+No new authority/gates/reviewer/model. Split/menu/facts and application `22e8229`
+unchanged. [Increment record](../experiments/coordination-chain/open/instruction_increment_2026-11-13.md).
+
+161 affected offline checks and Ruff pass. Owner separately authorized four read-only
+Luna checks and `.env` credential loading (narrow exception to prior restriction).
+R128 has exact inputs/open context/proposals and explanation: time conflict understood,
+but trip/number questions can still outrank the unresolved handling/inability, and one
+note cites an outgoing message as rejection evidence. Four Azure calls, reported cost
+USD 0.005153970; no proposed actions executed. Scripted fixture/confirmation turns;
+no end-to-end, reliability or controlled improvement claim. No tuning or extra model
+checks afterwards. No new live play/bench. R127 remains closed at its prior report.
+
+The other four plan groups remain authorized for separate increments, starting with
+evidence/confirmation accuracy. Dashboard evidence/export current, all statuses 39/72
+unchanged, structural verification only. Product README reviewed and unchanged.
+Run records all explained; unrelated workbook preserved unopened. Completion commit
+closes this first-increment reservation on publication.
+
 ## Agent instruction research — proposals recorded, 2026-11-13
 
 Owner asks to keep all fixes and research how existing systems instruct agents

@@ -1,5 +1,19 @@
 # WASEL — Scalable Repository Structure
 
+## Revised-plan increment 1 files — 2026-11-13
+
+Workspace `experiments/coordination-chain/open/roles.json` supplies open-specific role
+limits. `open_design.py` uses them throughout named calls and preserves playbook IDs,
+alternate sources and causal links. The decider prompt replaces the on-the-spot goal
+and mandatory opening-account question. Existing tests cover the assembled context.
+`check_instructions.py` prepares four offline fixtures and, only with owner approval,
+asks the live decider for proposals without execution. Inputs/output/usage stay in
+scratch; R128 keeps the exact tested inputs/runtime/proposals in the run record.
+[Increment record](../experiments/coordination-chain/open/instruction_increment_2026-11-13.md)
+documents 161 passing offline checks, Ruff and remaining observed judgment/source
+weaknesses. No application, split/menu/facts or live-play state changes. Later plan
+groups are authorized but unimplemented. Application redesign remains `22e8229`.
+
 ## Open baseline files restored — 2026-11-13
 
 Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.

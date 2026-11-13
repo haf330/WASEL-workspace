@@ -39,6 +39,7 @@ PROMPT = {**{name: text for name, text in split.PROMPT.items() if name not in ("
 MAX_REFUSED_IN_A_ROW = 3
 # Owner, 2026-11-12: a short question asks one thing. Bundles in R116, R117 and R119 ran to about 190 to 220 characters.
 MAX_QUESTION_CHARS = 160
+ROLE_LIMITS = json.loads((HERE / "roles.json").read_text(encoding="utf-8"))["limits"]
 CONFIRM_AGAIN = ("Please also confirm the order details we sent you.",
                  "يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك.")
 
@@ -140,6 +141,10 @@ class OpenCalls(split.Calls):
     """The split's named calls, with this copy's prompts and schemas."""
 
     async def ask(self, name, content, context, trace):
+        # Inherited writers, decision readers and reminders also receive the open
+        # contract. Leave split/menu's role file and their calls unchanged.
+        if "role_limits" in content:
+            content = {**content, "role_limits": ROLE_LIMITS}
         seen = len(context.events)
         messages = [
             {"role": "system", "content": PROMPT[name]},
@@ -170,15 +175,28 @@ def question_id(raw: str) -> str:
 
 def playbook_for(reason: str | None) -> dict:
     """The compact playbook for the recorded reason: help, not a script. Drafts, not company rules (T009)."""
+    # Do not offer broader retry requests or alternative deliveries that conflict
+    # with open's action authority and its stop rule once this trip is ruled out.
+    items = [item for item in menu.items_for(reason) if item["id"] not in ("F3", "F7", "F4")]
+    causes = []
+    for cause in menu.causes_for(reason):
+        text = cause["cause"]
+        if cause["id"] == "C_NO_ATTEMPT":
+            text = "A barrier prevented a delivery attempt; a missing visit alone does not establish this"
+        causes.append({"id": cause["id"], "cause": text, "tested_by": cause["tested_by"]})
     return {
         "recorded_reason": reason,
-        "note": "Help, not a script. The recorded reason may be wrong: follow what people say.",
+        "note": "Draft investigation aids, not company rules or required questions. Use existing answers. "
+                "Conditions suggest relevance, not permission to act. Follow the evidence if the recorded reason "
+                "is wrong. Role limits govern actions; do not exhaust this list before reporting.",
         "worth_finding_out": [
-            {"fact": item["fact"], "who_may_know": item["who"],
+            {"id": item["id"], "fact": item["fact"], "who_may_know": item["who"],
+             **({"also_from": item["also_from"]} if item.get("also_from") else {}),
+             **({"tool": item["tool"]} if item.get("tool") else {}),
              **({"when": menu.when_text(item["when"])} if item.get("when") else {})}
-            for item in menu.items_for(reason) if not item.get("tool")
+            for item in items
         ],
-        "possible_causes": [cause["cause"] for cause in menu.causes_for(reason)],
+        "possible_causes": causes,
         "a_delivery_on_this_trip_needs": [entry["condition"] for entry in menu.CHECKLISTS["trip"]["conditions"]],
     }
 
@@ -312,6 +330,7 @@ class OpenAgent(split.SplitAgent):
                     "not_done", "questions_to_you"):
             view.pop(key, None)
         holder = view.pop("holder_on_record", None)
+        view["role_limits"] = ROLE_LIMITS
         if holder:
             view["record_shows"] = {
                 "parcel_with": holder,

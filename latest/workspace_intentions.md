@@ -16,6 +16,31 @@ proof. No new play or bench. Update decisions, current docs/dashboard and handof
 commit/push owner-only. Application branch stays unchanged. Preserve unrelated
 workbook unopened; never read prohibited credentials or company data paths.
 
+### Result — first increment implemented; judgment still weak, 2026-11-13
+
+Published intention `a377a67` preceded changes. Open now has the investigation and
+permitted-handling goal, no speed target, one open-specific role contract across
+named calls, and a playbook with IDs, alternate sources and causal links. Existing
+accounts can satisfy opening inquiry; report topics are not compulsory questions.
+No new authority, gates, reviewer or model change. Split/menu/facts and application
+`22e8229` unchanged. Remaining four plan groups are authorized, not implemented.
+
+161 affected offline checks and Ruff pass. Owner separately approved four read-only
+Luna checks and then explicitly authorized `.env` for credential loading, narrowly
+superseding that prior restriction. Other prohibited files/data remain unread. R128
+records four Azure calls, USD 0.005153970 reported cost, no executed proposals and
+exact inputs/prompts/roles/playbook/proposals. The fixture and confirmation turns were
+scripted; final decider only was live. Time conflict is recognized, but question
+priority remains weak and one note cites an outgoing message for the rejection.
+No reliability, end-to-end or baseline-improvement claim. No tuning or extra model
+checks after results; helper lint/result-recording fixes only. No live play/bench.
+
+Updated increment record, README, plan status, decision ledger, all three living docs,
+handoff and dashboard evidence. Dashboard source/export regenerated with the existing
+renderer and checked structurally; 39/72 statuses unchanged, no visual QA claim.
+Product README reviewed and unchanged. Run records all explained. Completion commit
+closes this first-increment reservation; evidence/confirmation repairs come next.
+
 ## Research task-specific agent instructions — intention, 2026-11-13
 
 Owner asks to keep all proposed fixes as pending work, and research how existing

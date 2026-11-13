@@ -1,5 +1,19 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Revised-plan increment 1: open task context — 2026-11-13
+
+Owner approved the research-refined plan in separate increments. Workspace open now
+defines investigation and permitted handling as its goal, with no speed target.
+Open-specific role limits replace contradictory inherited role data in all named
+calls, including writers, manager readers and reminders. The playbook retains item
+IDs, alternate sources and causal links; it is guidance, not a compulsory workflow.
+No new authority or gates. Split/menu/facts and application `22e8229` are unchanged.
+161 affected offline checks and Ruff pass. Four authorized read-only Luna checks
+(R128) retain weak question priority and a semantic citation error; no reliability
+or baseline-improvement claim. No new live play/bench. Evidence/progress, focused
+decision guidance and measurement remain later authorized increments. See the
+[increment record](../experiments/coordination-chain/open/instruction_increment_2026-11-13.md).
+
 ## Open baseline restored; proposed corrections — 2026-11-13
 
 Owner restored open runtime/prompts/tests and the play trace formatter to `72f34e5`.

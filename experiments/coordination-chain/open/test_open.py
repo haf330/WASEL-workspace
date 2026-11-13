@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
 import open_design
 import play as tool
 import pytest
-from wasel_core.geography.execution import GeographicLimits
+from wasel_core.geography.execution import EvaluationContext, GeographicLimits
 
 SCENARIO = "no-answer-bad-hour"
 
@@ -169,6 +169,39 @@ def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
     assert seen[0]["playbook"]["recorded_reason"] == "No Answer" and "order_details" in seen[1]["tool_results"]
     assert [q["id"] for q in seen[-1]["questions_asked"]] == ["Q1", "Q2"]
     assert seen[-1]["questions_asked"][0] | {} == {**seen[-1]["questions_asked"][0], "replied": False}
+    assert all(view["role_limits"] == open_design.ROLE_LIMITS for view in seen)
+
+
+@pytest.mark.parametrize("reason", [None, "Unlisted reason", *open_design.menu.CHECKLISTS["reasons"]])
+def test_playbook_keeps_the_references_needed_to_interpret_it(reason):
+    import re
+
+    book = open_design.playbook_for(reason)
+    items = {item["id"]: item for item in book["worth_finding_out"]}
+    assert len(items) == len(book["worth_finding_out"])
+    for item in items.values():
+        assert set(re.findall(r"\b[EFKNC]\d+\b", item.get("when", ""))) <= items.keys()
+    for cause in book["possible_causes"]:
+        assert set(cause["tested_by"]) <= items.keys()
+    assert items["C1"]["also_from"] == ["parcel_holder"]
+    assert items["E1"]["tool"] == "order_details"
+    assert not ({"F3", "F4", "F7"} & items.keys())
+    # The open projection must not silently revise the other experiment.
+    assert "did not go or did not call" in open_design.menu.CHECKLISTS["general_causes"][0]["cause"]
+    assert "missing visit alone does not establish" in book["possible_causes"][0]["cause"]
+
+
+@pytest.mark.parametrize("name,answer", [
+    ("write_message", {"text": "The manager will review this.", "arabic_text": None}),
+    ("read_decision", {"kind": "unclear", "question_to_manager": "What should happen?"}),
+])
+def test_inherited_calls_use_open_role_limits_without_changing_the_original_brief(models, name, answer):
+    brief = {"role_limits": open_design.split.ROLES, "message": "Invented case data."}
+    models.queue(name, answer)
+    context = EvaluationContext(GeographicLimits(model_attempts=5, total_seconds=30), None)
+    asyncio.run(open_design.OpenCalls(models.m).ask(name, brief, context, lambda *args, **kwargs: None))
+    assert models.m[name].seen[-1]["role_limits"] == open_design.ROLE_LIMITS
+    assert brief["role_limits"] is open_design.split.ROLES
 
 
 def test_a_long_question_is_refused_with_its_length(tmp_path, models):
@@ -182,8 +215,8 @@ def test_a_long_question_is_refused_with_its_length(tmp_path, models):
     [holder] = sent_to(play, "Parcel holder")
     assert "What happened when you tried to deliver this order?" in holder and "including" not in holder
     prompt = open_design.PROMPT["decide"]
-    assert "Your first message to each person asks for their own account, in one open question." in prompt
-    assert "is for your report, not for one message" in prompt
+    assert "Start with the person's own account if it is missing." in prompt
+    assert "These are report topics, not a list of questions to complete." in prompt
 
 
 def test_one_open_question_per_person_and_the_other_may_still_be_asked(tmp_path, models):
@@ -246,6 +279,7 @@ def test_the_report_covers_each_part_and_unknowns_reach_the_manager(tmp_path, mo
     models.queue("write_report", REPORT)
     asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
     [report] = sent_to(play, "Branch Manager")
+    assert models.m["write_report"].seen[-1]["role_limits"] == open_design.ROLE_LIMITS
     for title in ("The record and the merchant's rejection:", "The driver's account:", "The customer's account:",
                   "Why it failed:", "This trip:", "Requests made and their results:", "Limits for the next step:",
                   "What you need to decide:", "What each person said:"):

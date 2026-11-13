@@ -1,11 +1,19 @@
 # Open design test copy
 
-Current baseline restored to `72f34e5` on 2026-11-13 at the owner's request.
-The later investigation gates are removed from runtime and tests. R127 is closed
-at the manager report with no decision or operational result. Saved plays/audits
-remain. Speed is no longer a desired quality objective; its prompt revision and
-the other [proposed fixes](../fix_proposal_after_audit_2026-11-13.md) await implementation approval.
-The restored prompts are otherwise unchanged; known R125/R126 weaknesses remain.
+Current baseline: `72f34e5` restored on 2026-11-13, followed by the first owner-approved
+[revised-plan increment](instruction_increment_2026-11-13.md): coherent task, role
+limits and readable playbook links. Speed is removed as a quality goal. Open uses
+its own `roles.json` for decider, writers, manager readers and reminders; split/menu
+are unchanged. Existing accounts need not be requested again. Report topics are
+not a required interview. Handling proposals are not execution authority.
+
+The later investigation gates remain removed. R127 is closed at the manager report
+with no decision or operational result. Saved plays/audits remain. All 161 affected
+offline checks and Ruff pass. Four owner-authorized read-only Luna checks (R128)
+show remaining weaknesses in question priority and source citation; this is not
+reliable-reasoning acceptance. No new live play/bench. Evidence, progress, decision
+guidance and measurement [increments](../fix_proposal_after_audit_2026-11-13.md) are
+authorized but remain to implement separately. Application code is unchanged.
 
 Built on 2026-11-12 at the owner's request, then revised the same day with the joint plan worked out with GPT-6 Astra
 ([research and plan](../research_playbook_limits_2026-11-12.md)). Not product code: the application is unchanged. It sits

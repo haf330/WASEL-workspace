@@ -1,5 +1,28 @@
 # Stage 4 coordination discussion
 
+## Owner approval — revised plan starts with task guidance, 2026-11-13
+
+Owner: "ok let's start implementing the revised plan then". This authorizes the
+[five-part plan](../experiments/coordination-chain/fix_proposal_after_audit_2026-11-13.md)
+refined by published-system research, in separately checked increments. Start with
+coherent task, roles and playbook; then evidence/memory, progress/effects, decision
+guidance and measurement. Earlier "proposal only" status is superseded by this
+authorization, not a statement that all parts are complete.
+
+The task is to understand what prevented delivery and what could make a permitted
+next step workable, then give the manager facts, limits and the decision needed.
+No speed target, negotiation, new execution authority, mandatory investigation
+sequence, reviewer or model switch. A handling proposal is evidence for the manager,
+not permission to execute it. Reuse an account already supplied. Report topics are
+not compulsory questions. Existing single-question, correction and unresolved-point
+rules remain; evidence and progress mechanics will be repaired separately.
+
+Owner separately approved four read-only Luna checks on fixed invented snapshots,
+then "use the .env" for credentials. This narrowly supersedes the earlier `.env`
+read restriction for loading these credentials privately. No real messages, new
+live play or bench; other prohibited files/data remain excluded. Check results
+are diagnostic examples, not a reliability or controlled improvement claim.
+
 ## Owner revision — open experiment baseline and speed, 2026-11-13
 
 Owner: "we return to the `72f34e5` commit and we work from there" and "idc about

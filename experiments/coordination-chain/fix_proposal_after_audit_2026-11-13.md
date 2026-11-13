@@ -1,15 +1,17 @@
 # Proposed fixes from the restored open baseline — 2026-11-13
 
-Status: proposal, not implementation approval. Owner authorized restoring open
-runtime/prompts/tests to `72f34e5` and accepted removing speed as a quality objective.
-The restoration is separate from these fixes. R127 ended at the manager report;
+Status: owner authorized starting the research-refined plan on 2026-11-13. Work is
+split into separately checked increments. The first addresses task/roles/playbook;
+groups 2–5 remain to implement. Owner previously restored open runtime/prompts/tests
+to `72f34e5` and removed speed as a quality objective. R127 ended at the manager report;
 there was no manager decision or operational result. Saved plays and audits remain.
 
 Owner requested retaining all five groups as pending work before deciding the
 instruction approach. [Published-system research](research_agent_instruction_design_2026-11-13.md)
 supports stronger task and judgment guidance alongside the playbook, rather than
-more scenario patches. This refines groups 1 and 4; it does not approve or implement
-them. Evidence/state/effect repairs remain necessary even with better instructions.
+more scenario patches. It refines groups 1 and 4. Subsequent owner authorization is
+"ok let's start implementing the revised plan then". Evidence/state/effect repairs
+remain necessary even with better instructions; authorization is not completion.
 
 ## Accepted direction
 
@@ -112,6 +114,7 @@ audit entries as individual prompt patches. Some entries disappear with the remo
 gates; others are manifestations of the same inconsistency. Each increment should
 have one clear result and be checked before adding the next.
 
-Nothing in this proposal creates new company capabilities, expands WASEL authority,
-or authorizes a live play/bench. The owner has approved the baseline restoration
-and no-speed direction, not this complete implementation plan.
+Nothing in this plan creates new company capabilities or expands WASEL authority.
+No live play or bench is authorized. The owner separately approved four read-only
+Luna checks of fixed invented case snapshots and loading `.env` for their credentials.
+Those checks return proposals without executing them; they do not prove reliability.
