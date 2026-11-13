@@ -1,5 +1,22 @@
 # Team handoff
 
+## R140 replay — good until the suggestion; open fix list, 2026-11-13
+
+Intention `a3fbf3d`. The owner judged the replay of `phone-driver-used-old-number` good up to the
+suggestion: 17 calls, USD 0.0118. The cause-based playbook worked (the call request came straight
+after the cause), and the report fixes held. Still to fix:
+
+1. **Plain words in `decide.md`:** it re-asked "what happened on the call" after "heading to
+   deliver".
+2. **Report suggestion:** it proposed a step already under way (confirm the delivery).
+3. **Report wording:** "not authorization" was repeated across sections.
+4. **Inherited closing path after approval:** the merchant message was contradictory (will check,
+   yet closed) and exposed internal steps; the driver message repeated itself.
+5. **Manager-task fix:** untested live ("Perfect" was read as approval).
+6. **Owed-reply stall:** can recur after fix 1 was cancelled. Owner's call.
+7. **Stage label:** whether it updates after the report is unverified.
+8. **Question set:** not yet run on the playbook change; 3 samples per point pending.
+
 ## Cause-based playbook applied — awaiting measurement, 2026-11-13
 
 Intention `31afab8`. Added `open/playbook.json`; `playbook_for` now returns the first question,
