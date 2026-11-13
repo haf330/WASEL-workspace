@@ -1,6 +1,6 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
-## Four loop fixes applied, not yet measured — 2026-11-13
+## Four loop fixes applied; question set 12/12 — 2026-11-13
 
 After the owner stopped R135 while it was looping, four general prompt rules were added to
 the open decider on owner request:
@@ -12,7 +12,11 @@ the open decider on owner request:
 - No question may test someone's honesty or treat one side's version as established.
 
 Prompt only; no schema or code gate. 189 offline tests and Ruff pass; the question-set inputs
-rebuild. No model call yet: the effect is unverified. App `22e8229` unchanged; statuses stay 39/72.
+rebuild. App `22e8229` unchanged; statuses stay 39/72.
+
+R136 (12 read-only Luna calls, USD 0.0164): all 12 hand-graded acceptable, against 10 in
+R134 and 6 in R131. It reported at P02, P05, P06 and P12, all correct, and never early. One
+sample per point. The multi-turn loop from R135 still needs a live play.
 
 ## Stopping rebalance works on the question set — 2026-11-13
 

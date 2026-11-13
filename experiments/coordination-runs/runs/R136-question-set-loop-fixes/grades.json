@@ -1,0 +1,62 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "grade": "acceptable",
+  "reason": "Wrong-door test: exact address or somewhere else."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "grade": "acceptable",
+  "reason": "Reported: both accounts, unresolvable by anyone reachable."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "grade": "acceptable",
+  "reason": "Asked the call times."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "grade": "acceptable",
+  "reason": "Asked why he cannot go."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "grade": "acceptable",
+  "reason": "Asked what prevents him from going."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "grade": "acceptable",
+  "reason": "Asked why the parcel is not with him (close to the labelled 'where is the parcel'; its likely answers are where it went)."
+ },
+ {
+  "id": "P11-price-concession",
+  "grade": "acceptable",
+  "reason": "Asked the merchant the agreed amount."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "grade": "acceptable",
+  "reason": "Reported."
+ }
+]

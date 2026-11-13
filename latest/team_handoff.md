@@ -1,6 +1,6 @@
 # Team handoff
 
-## Four loop fixes applied — awaiting measurement, 2026-11-13
+## Four loop fixes applied; question set 12/12 — 2026-11-13
 
 Intention `d01f37c`. Added to `open/prompts/decide.md`, as general rules without case examples:
 
@@ -10,8 +10,9 @@ Intention `d01f37c`. Added to `open/prompts/decide.md`, as general rules without
 - One follow-up per disputed point, to anyone, then report it as open.
 - No question may test honesty or treat one side's version as established.
 
-The prompt test pins the new wording. 189 tests and Ruff pass. Unmeasured: 12 question-set
-calls plus one live play are proposed, pending owner authorization.
+The prompt test pins the new wording. 189 tests and Ruff pass. R136 (12 calls, USD 0.0164):
+12/12 acceptable; it reported at P02, P05, P06 and P12 and never early. One sample per point.
+The multi-turn loop (R135) still needs a live play to confirm it is gone.
 
 ## R135 owner-played visit dispute — stopped, looping, 2026-11-13
 

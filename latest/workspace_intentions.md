@@ -14,6 +14,8 @@ Model calls to measure the change need separate owner authorization.
 **Run authorized:** owner authorized 12 read-only question-set calls with `.env`
 loading for these calls only; graded against the unchanged approved labels.
 
+**Result:** R136 recorded, 12/12 acceptable.
+
 ## Owner-played scenario after the done rule — intention, 2026-11-13
 
 Owner asks for one live play after R134 (`3c1207f`). Base workspace `3c1207f`, app
