@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Implement revised coordination plan — first increment, 2026-11-13
+
+Owner authorizes starting the revised five-part plan after instruction research.
+Base workspace `02a1c0e`, application redesign `22e8229`; both fetched and aligned
+with their existing upstreams. First implement the coherent task/roles/playbook
+increment on workspace main: inspect assembled open context, replace conflicting
+instructions, remove speed pressure, preserve playbook references and authority.
+Keep evidence/progress/measurement repairs as later separate increments. Do not
+add scenario scripts, gates, a reviewer, company permission or model changes.
+Run affected offline checks and inspect exact assembled context. Real model checks
+need explicit owner authorization under the retained experiment rule; clarify that
+scope before any provider call, and do not substitute synthetic tests as reasoning
+proof. No new play or bench. Update decisions, current docs/dashboard and handoff;
+commit/push owner-only. Application branch stays unchanged. Preserve unrelated
+workbook unopened; never read prohibited credentials or company data paths.
+
 ## Research task-specific agent instructions — intention, 2026-11-13
 
 Owner asks to keep all proposed fixes as pending work, and research how existing
