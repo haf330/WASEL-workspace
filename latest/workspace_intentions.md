@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## Restore open baseline and propose fixes — intention, 2026-11-13
+
+Owner authorizes returning to `72f34e5` and requests proposed fixes, not broad fix
+implementation. Owner also accepts removing speed/quick resolution as an objective.
+Base workspace `c67137f`, application redesign `22e8229`. First close/save R127's
+run record at the manager report, with no decision or operational result. Then restore
+open runtime/prompts/tests and play trace code to `72f34e5` through a new main commit;
+remove added gate runtime/tests, retain gate documentation as superseded history and
+preserve all plays/audits. No reset/rewrite of published history, no application,
+menu, split or facts edit. Record no-speed direction and propose coherent fixes for
+approval; no additional prompt fix beyond the baseline restoration in this increment.
+Run affected offline checks, update current README/living documents/dashboard and
+handoff, publish in owner name. No new model call, live reply, play or bench; prohibited
+files stay unopened. Restoration does not claim the old baseline reasons reliably.
+
 ## Audit full coordination reasoning path — intention, 2026-11-13
 
 Owner requests a system-wide inspection for contributors to the saved-play failure
