@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Live re-check of the visit dispute after loop fixes — intention, 2026-11-13
+
+Owner asks for a live play after R136 (`f266f35`). Base workspace `f266f35`, app `22e8229`.
+Play `visit-time-disputed` on open, as R135, to check whether the multi-turn question loop
+is gone. Owner plays merchant, driver and Branch Manager. Show exact outgoing words and
+reasons after each wake. No code or prompt change during the play; reuse the owner's `.env`
+authorization for this run; usage/diagnostics in scratch. Close the record afterwards.
+
 ## Apply four loop fixes to the open decider — intention, 2026-11-13
 
 Owner asks to apply all four fixes explained after R135 (`bd628ae`): a relay cannot settle a
