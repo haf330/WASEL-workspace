@@ -1,5 +1,23 @@
 # Team handoff
 
+## R138 new phone scenario — cause found, mechanical defects remain, 2026-11-13
+
+Owner played `phone-driver-used-old-number` (never played on open) after the loop fixes and
+stopped after the manager's reply: 21 calls, USD 0.0175. The agent asked what happened, then
+where the driver got the number, then made the allowed call request, and reported the correct
+cause without blame. No early report, no loop.
+
+Open defects across R137–R138:
+
+1. A pending details confirmation blocks merchant questions, and the decider retries refused
+   actions (one stall).
+2. Report fields are cut at their length limits.
+3. "This trip" was reported unknown despite "going there to deliver now".
+4. After reporting, a manager-approved follow-up becomes a task the decider believes it may not
+   do, so it waits with nobody owing a reply.
+
+Next fix awaits owner direction.
+
 ## R137 live re-check — loop gone, two mechanical defects, 2026-11-13
 
 Owner played `visit-time-disputed` again after the loop fixes (intention `9691baf`) and stopped
