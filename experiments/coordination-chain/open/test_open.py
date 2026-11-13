@@ -327,8 +327,10 @@ def test_the_prompt_carries_the_owners_decisions():
     prompt = open_design.PROMPT["decide"]
     for words in ("The only request allowed is: call a corrected number",
                   "you may still ask the other", "passed on by the driver is enough",
-                  "Ask at most one clarification about a point that stays open", "name it in your report",
+                  "you may ask one follow-up in total, to anyone", "name it in your report",
                   "Report once each reachable person has given their own account",  # owner, 2026-11-13
+                  "A relay cannot settle a contradiction", "it is not a list of next questions",
+                  "test whether someone is telling the truth",  # owner, 2026-11-13 after R135
                   "Never ask them about our trips, routes or drivers", "Calling the customer is part of trying to deliver",
                   "Past against now", "Today against this trip", "Replied against known", "Who sent it against",
                   "when either side has ruled it out, from anyone's account, it is ruled out",

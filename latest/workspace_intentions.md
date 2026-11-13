@@ -9,6 +9,8 @@ honesty or assume one side's version. Base workspace `bd628ae`, app `22e8229`. G
 principles, no case examples. Prompt only (no schema or code gate). Offline tests and Ruff.
 Model calls to measure the change need separate owner authorization.
 
+**Result:** applied; 189 tests and Ruff pass; inputs rebuild. Measurement pending.
+
 ## Owner-played scenario after the done rule — intention, 2026-11-13
 
 Owner asks for one live play after R134 (`3c1207f`). Base workspace `3c1207f`, app

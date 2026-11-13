@@ -1,5 +1,19 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Four loop fixes applied, not yet measured — 2026-11-13
+
+After the owner stopped R135 while it was looping, four general prompt rules were added to
+the open decider on owner request:
+
+- A relay cannot settle a contradiction between first-hand accounts.
+- A reply that answers in substance counts as answered, and `part_unknown` is not a list of
+  next questions.
+- One follow-up per disputed point, then report it as open.
+- No question may test someone's honesty or treat one side's version as established.
+
+Prompt only; no schema or code gate. 189 offline tests and Ruff pass; the question-set inputs
+rebuild. No model call yet: the effect is unverified. App `22e8229` unchanged; statuses stay 39/72.
+
 ## Stopping rebalance works on the question set — 2026-11-13
 
 On owner request, the never-reports diagnosis (`98981d1`) was followed by two steps. First,

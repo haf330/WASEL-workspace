@@ -1,5 +1,18 @@
 # Team handoff
 
+## Four loop fixes applied — awaiting measurement, 2026-11-13
+
+Intention `d01f37c`. Added to `open/prompts/decide.md`, as general rules without case examples:
+
+- A relay cannot settle a contradiction between first-hand accounts; report both.
+- A substantive answer counts as answered; `part_unknown` lists only what changes the cause
+  or the decision, not next questions.
+- One follow-up per disputed point, to anyone, then report it as open.
+- No question may test honesty or treat one side's version as established.
+
+The prompt test pins the new wording. 189 tests and Ruff pass. Unmeasured: 12 question-set
+calls plus one live play are proposed, pending owner authorization.
+
 ## R135 owner-played visit dispute — stopped, looping, 2026-11-13
 
 Owner played `visit-time-disputed` on the done-rule agent (`3c1207f`) and stopped it at
