@@ -10,6 +10,9 @@ settings; usage/diagnostics in ignored scratch. Proposals are never executed. Sh
 proposal verbatim, grade by hand against the approved labels, record as its own run.
 No retries beyond the existing provider fallback, no tuning, play or bench.
 
+**Result:** R131 recorded: 6 acceptable, 2 other, 4 unacceptable; reported at
+none of 12 points. See the handoff.
+
 ## Frozen question-choice set — intention, 2026-11-13
 
 Owner approves proposal 4 of the question-judgment research (`61a9726`) and asks to

@@ -1,0 +1,81 @@
+"""Ask the real decider once per frozen point. Only when the owner authorizes the calls.
+
+`python run_set.py OUTPUT --credentials PATH --change TEXT` reads OUTPUT/inputs.json (from
+build.py), makes one decide call per point, and saves each proposal without executing it.
+It never repeats a run whose results exist. Grading against points.json is manual.
+"""
+
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import check_instructions as checks
+from wasel_core.geography.execution import (
+    DependencyFailure,
+    EvaluationContext,
+    LimitReached,
+)
+from wasel_runtime.coordination_agent import LiveCoordinationModel
+from wasel_runtime.geography.settings import load_credentials_file, load_geo_settings
+from wasel_runtime.geography.usage import UsageLedger
+
+open_design = checks.open_design
+
+
+async def run(output, credentials, change):
+    results_path = output / "results.json"
+    if results_path.exists():
+        raise SystemExit("Results already exist; do not silently repeat paid calls.")
+    load_credentials_file(credentials)
+    snapshots = json.loads((output / "inputs.json").read_text(encoding="utf-8"))
+    labels = json.loads((HERE / "points.json").read_text(encoding="utf-8"))
+    assert labels["status"].startswith("APPROVED"), "Run only against approved labels."
+    assert [s["id"] for s in snapshots] == [p["id"] for p in labels["points"]]
+    settings = load_geo_settings(checks.SETTINGS).model_copy(update={
+        "usage_ledger": output / "usage.sqlite3", "diagnostics_file": output / "diagnostics.jsonl"})
+    UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
+    ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
+    record = checks.run_records.begin(
+        probe="question-set", label="question-set-baseline", change=change,
+        settings_path=checks.SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=1,
+        only=[item["id"] for item in snapshots], output=output,
+        runtime_values=open_design.runtime_identity())
+    record.manifest["fixed_inputs"] = snapshots
+    record.manifest["labels"] = labels
+    record.manifest["effective_usage_ledger"] = str(settings.usage_ledger)
+    record._save()
+    calls = open_design.OpenCalls({"decide": LiveCoordinationModel(
+        settings, schema=open_design.SCHEMAS["decide"].model_json_schema(), schema_name="open_decide")})
+    results = []
+    for snapshot in snapshots:
+        context = EvaluationContext(settings.limits, ledger)
+        trace = []
+        result = {"id": snapshot["id"], "call": "decide", "trace": trace}
+        try:
+            step = await calls.ask("decide", snapshot["content"], context,
+                                   lambda kind, trace=trace, **data: trace.append({"kind": kind, "data": data}))
+            result["proposal"] = step.model_dump(mode="json")
+        except (DependencyFailure, LimitReached) as error:
+            result["error"] = type(error).__name__ + ": " + str(error)
+        result["model_events"] = context.events
+        results.append(result)
+        checks.save(results_path, results)
+        print(json.dumps({k: result[k] for k in ("id", "proposal", "error") if k in result},
+                         ensure_ascii=False), flush=True)
+    record.manifest["read_only_results"] = results
+    record.finish({"read_only_checks": len(results)}, results)
+    print(record.manifest["id"])
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--credentials", type=Path, required=True,
+                        help="Only a source explicitly authorized by the owner.")
+    parser.add_argument("--change", required=True)
+    args = parser.parse_args()
+    asyncio.run(run(args.output, args.credentials, args.change))

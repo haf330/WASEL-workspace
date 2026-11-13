@@ -1,5 +1,18 @@
 # Team handoff
 
+## R131 question-set baseline — never reports, 2026-11-13
+
+Owner authorized 12 read-only decide calls and `.env` loading for them (intention
+`336850a`). Unchanged open agent, Luna medium, USD 0.018440685; nothing executed.
+Hand grades in `runs/R131-question-set-baseline/grades.json`: 6 acceptable (P01
+borderline), 2 other (P05 leans acceptable, P09 fails), 4 unacceptable (P02, P06, P08,
+P12). It asked at all 12 points and reported at none, including the three where
+reporting is the only acceptable move. Investigation questions were mostly good; the
+main gap is knowing when to stop. P12 exposes a prompt/label conflict: `decide.md:11`
+invites asking for handling proposals. One sample per point; no reliability claim.
+Unrelated uncommitted `WASEL/.../agent_instructions.md` change left untouched (open
+does not read it). No prompt change; fixes await owner direction.
+
 ## Frozen question-choice set — labels approved, 2026-11-13
 
 Owner approved building proposal 4 and asked to approve the set. Intention `d030413`.

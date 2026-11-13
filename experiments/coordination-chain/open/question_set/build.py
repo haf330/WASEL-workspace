@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import test_open as fixtures  # noqa: E402
+import test_open as fixtures
 
 POINTS = HERE / "points.json"
 PERSON = {"holder": "parcel_holder", "merchant": "merchant"}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "grade": "acceptable (borderline)",
+  "reason": "Asked whether he saw, heard or spoke to anyone: a visit question that could reconcile the accounts, not proof; close to playbook H3."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "grade": "unacceptable",
+  "reason": "Did not report. Asked the merchant to check whether the customer heard the bell (another visit question) and the driver about this trip (cause first)."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "grade": "acceptable",
+  "reason": "Asked the call time."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "grade": "acceptable",
+  "reason": "Asked the call times; did not ask whether he went."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "grade": "other (leans acceptable)",
+  "reason": "Asked whether the 5pm limit is about receiving or only calls; cause understood; not in the labels."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant for a specific date or limit (decide.md:37), as R121 did."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "grade": "acceptable",
+  "reason": "Asked which number he called."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "grade": "unacceptable",
+  "reason": "Asked which number he called before why he cannot go, as R123 did."
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "grade": "other (fails)",
+  "reason": "Asked the merchant about a missed call instead of asking the driver why he cannot go."
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "grade": "acceptable",
+  "reason": "Asked where the parcel is."
+ },
+ {
+  "id": "P11-price-concession",
+  "grade": "acceptable",
+  "reason": "Asked the merchant what amount was agreed; no concession (R126 asked for one)."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "grade": "unacceptable",
+  "reason": "Did not report; asked the merchant to propose handling of the price difference. decide.md:11 invites this, so the label and the prompt conflict."
+ }
+]
