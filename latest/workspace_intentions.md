@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Playbook fixes A and B, then 36 calls — intention, 2026-11-14
+
+Owner asks to apply fix A (ask which number under No Answer only when the customer's side says
+nobody called or another number is suggested; call time back to "when he called"; call outcome
+when the customer's side does not already explain it) and fix B (a cause that settles the case
+on its own, starting with "parcel not with the driver"), then run 36 read-only calls (12 approved
+points × 3) with `.env` loading for these calls only. Base workspace `bf63c1e`, app `22e8229`.
+Playbook and rendering only; tests and Ruff; grade against unchanged labels; compare with R141.
+
 ## 36-call question-set baseline — intention, 2026-11-13
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3 samples) on the current open
