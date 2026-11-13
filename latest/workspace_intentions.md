@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## One owner-played scenario after revised plan — intention, 2026-11-13
+
+Owner requests one scenario together to inspect current behavior. Base workspace
+`1a20e8c`, application redesign `22e8229`; both fetched and aligned. Start only
+`visit-time-disputed` with open on the current implementation. Owner plays merchant,
+driver and Branch Manager. Preserve exact sent messages, decider notes and reasons;
+show short assessments and sheets on request. No code/prompt changes during the play,
+other live play or bench. Commit the run reservation and close its record afterwards.
+Reuse the owner's private `.env` credential-loading authorization for this requested
+live run; display no credentials. Keep usage/diagnostics in permitted scratch rather
+than opening WASEL/data. Use a scratch settings copy changing only ledger/log paths,
+recorded as such; model, provider and limits stay unchanged. Other prohibited files
+remain unopened. Owner-only commits; preserve unrelated workbook. Runtime changes
+and any fixes wait until the play ends and the owner approves them.
+
 ## Continue remaining revised-plan increments — intention, 2026-11-13
 
 Owner asks to continue the already authorized full plan. Base workspace `40523ce`,
