@@ -12,7 +12,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['visit-time-disputed'] × 1
 - **Changed:** One owner-played dispute scenario after revised plan on 1a20e8c. Model/provider/limits unchanged; usage and diagnostics redirected to permitted scratch.
 - **Scores:** case_runs 1, conclusion_as_expected 0, went_back 0, agent_cost_usd 0.006084945
-- **Result:** Owner stopped the play after three wakes. Strength: no blame assigned; confirmations read correctly. Weakness repeats R129: a merchant question about receiving limits while the cause was disputed, and a second address-visit question after the driver had already confirmed the address and visit; the call, proof and timing gaps were not asked. No conclusion to score.
+- **Result:** Owner stopped the play after three wakes. Strength: no blame assigned; confirmations read correctly. Weakness repeats R129: a merchant question about receiving limits while the cause was disputed, and a second address-visit question after the driver had already confirmed the address and visit; the call, proof and timing gaps were not asked. No conclusion to score. Correction (2026-11-13 research): proof requests are forbidden by decide.md:37, the driver had already given the time and action, and the exact-address question is a defensible wrong-door test; only the receiving-limits question is clearly weak. See experiments/coordination-chain/research_question_judgment_2026-11-13.md.
 
 ## R129 — open-instructions-read-only — 2026-11-13 — finished
 

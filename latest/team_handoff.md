@@ -1,5 +1,18 @@
 # Team handoff
 
+## Question-judgment research — recorded, 2026-11-13
+
+Owner asks why the model's judgment feels off. Intention `85f4e81`. [Research note](../experiments/coordination-chain/research_question_judgment_2026-11-13.md):
+every R130 question maps to a playbook item (C2, E5/E8, H5). The best-supported
+explanation is list completion rather than value-of-information choice (7/10), not
+hallucination (2/10). Literature (MediQ, UoT, VoI, Turpin, GSM-IC, IFScale, OpenAI
+GPT-5 guide) supports explicit answer-effect reasoning, less irrelevant context and
+removing contradictions. It corrects the R130 assessment: proof requests are
+forbidden by `decide.md:37`, the time was already given, and the exact-address
+question is a defensible wrong-door test. Four proposals, starting with a frozen
+question-choice set, await owner approval. No runtime/prompt change, model call,
+play or bench.
+
 ## R130 owner-played dispute — stopped and closed, 2026-11-13
 
 Owner played `visit-time-disputed` on open (workspace `1a20e8c`, app `22e8229`) and
@@ -8,7 +21,7 @@ USD 0.006084945; no actions executed. The agent read both confirmations correctl
 held the conflicting accounts without blaming either. Weakness repeats R129: it asked
 the merchant about receiving limits while the cause was disputed, then asked the driver
 a second address-visit question after he had confirmed the address and visit; call,
-proof and timing were not asked. No conclusion, so the saved
+proof and timing were not asked (corrected in the research entry above). No conclusion, so the saved
 `conclusion_as_expected 0` is not a wrong conclusion. Single run; no reliability claim.
 No code/prompt change. Fixes wait for owner direction. Unrelated workbook unopened.
 

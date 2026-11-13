@@ -11,6 +11,9 @@ Separate evidence from inference. Output: a research note in
 `experiments/coordination-chain/`. No runtime/prompt edit, model call, play or bench.
 Fixes stay proposals until the owner approves. Owner-only commits.
 
+**Result:** research note recorded; four proposals await approval; R130
+assessment corrected in its record. No runtime or prompt change, no model call.
+
 ## One owner-played scenario after revised plan — intention, 2026-11-13
 
 Owner requests one scenario together to inspect current behavior. Base workspace
