@@ -1,19 +1,16 @@
 # Team handoff
 
-## R130 live owner-played dispute — active, 2026-11-13
+## R130 owner-played dispute — stopped and closed, 2026-11-13
 
-Owner requests one scenario on the revised open implementation. Intention `6eccab2`
-preceded preparation. R130 is `visit-time-disputed`, workspace code `1a20e8c`, app
-redesign `22e8229`. Owner plays merchant, driver and manager. No code/prompt edits
-during play, other live play or bench. Show exact outgoing words and decider
-notes/reasons after replies; sheets on request. Run prepared and reserved before
-the first model call; initial wake follows publication. Close the record afterwards.
-
-Use ignored `scratch/coordination-play/owner_current_open.py` for this run's commands.
-It uses unchanged open/runtime code and a settings copy that redirects only usage
-and diagnostics to permitted scratch. This avoids WASEL/data. Private `.env` loading
-uses the owner's authorization; no credentials are displayed. Other prohibited paths
-remain unopened. Current play pointer identifies R130. No result yet.
+Owner played `visit-time-disputed` on open (workspace `1a20e8c`, app `22e8229`) and
+stopped it at +0.0h after three wakes, before any report. 10 model calls, reported
+USD 0.006084945; no actions executed. The agent read both confirmations correctly and
+held the conflicting accounts without blaming either. Weakness repeats R129: it asked
+the merchant about receiving limits while the cause was disputed, then asked the driver
+a second address-visit question after he had confirmed the address and visit; call,
+proof and timing were not asked. No conclusion, so the saved
+`conclusion_as_expected 0` is not a wrong conclusion. Single run; no reliability claim.
+No code/prompt change. Fixes wait for owner direction. Unrelated workbook unopened.
 
 ## Revised plan implemented; model judgment remains weak — 2026-11-13
 

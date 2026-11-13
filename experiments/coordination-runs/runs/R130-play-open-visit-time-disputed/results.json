@@ -1,0 +1,1243 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "6b1863ed-583f-4716-9d6d-3892b4e18572"
+    },
+    "recorded_at": "2026-11-14T05:13:27.443221Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account conflicts with the recorded reason, but the driver's actions and account are missing. Ask for the driver's account first: whether he went or called could change why delivery failed and what investigation is useful next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery.",
+        "question": "What happened on this delivery—did you go to the address or call the customer?",
+        "why": "Whether you went or called changes whether the failure was due to an unsuccessful visit, a barrier to attempting delivery, or another cause."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.971894832910039,
+       "prompt_tokens": 5116,
+       "completion_tokens": 557,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.00059466"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:13:37.454095Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account conflicts with the recorded reason, but the driver's actions and account are missing. Ask for the driver's account first: whether he went or called could change why delivery failed and what investigation is useful next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery.",
+        "question": "What happened on this delivery—did you go to the address or call the customer?",
+        "why": "Whether you went or called changes whether the failure was due to an unsuccessful visit, a barrier to attempting delivery, or another cause."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:13:37.465779Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "ماذا حدث في هذه التوصيلة—هل ذهبت إلى العنوان أم اتصلت بالعميل؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.1045116250170395,
+       "prompt_tokens": 161,
+       "completion_tokens": 106,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000691"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:13:40.581851Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "892d4ebf-03f4-4555-baeb-d3d924ba0ae6",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T05:13:40.595551Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "c59a5807-1d02-4efa-ae4d-94ab6129789a"
+    },
+    "recorded_at": "2026-11-14T05:13:40.598652Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "c59a5807-1d02-4efa-ae4d-94ab6129789a",
+     "message_id": "892d4ebf-03f4-4555-baeb-d3d924ba0ae6",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 737373",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "acd98f93eb4bbbe4"
+    },
+    "recorded_at": "2026-11-14T05:13:40.599421Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "c59a5807-1d02-4efa-ae4d-94ab6129789a",
+     "about": "The driver's own account of what happened on this delivery.",
+     "question": "What happened on this delivery—did you go to the address or call the customer?",
+     "question_kind": "question",
+     "holder_step": 2
+    },
+    "recorded_at": "2026-11-14T05:13:40.601399Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:13:40.602725Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "892d4ebf-03f4-4555-baeb-d3d924ba0ae6",
+     "number": 1
+    },
+    "recorded_at": "2026-11-14T05:13:40.625224Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account conflicts with the recorded reason, and the driver's account is still pending. A customer-side limit on receiving the parcel could affect workable handling, so I can ask the merchant independently while waiting for the driver's reply.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Any customer-stated limit on receiving the parcel that could affect next steps.",
+        "question": "Did the customer mention any limits on when or how they can receive the parcel?",
+        "why": "A stated receiving limit could change what handling is workable; this does not depend on the driver's pending account."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.712444709031843,
+       "prompt_tokens": 5857,
+       "completion_tokens": 1036,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.000926785"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:13:53.350647Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account conflicts with the recorded reason, and the driver's account is still pending. A customer-side limit on receiving the parcel could affect workable handling, so I can ask the merchant independently while waiting for the driver's reply.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Any customer-stated limit on receiving the parcel that could affect next steps.",
+        "question": "Did the customer mention any limits on when or how they can receive the parcel?",
+        "why": "A stated receiving limit could change what handling is workable; this does not depend on the driver's pending account."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:13:53.362846Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "dbd155fd-27a9-4244-99d0-5505290c9cf2",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T05:13:53.376103Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "96306bc1-4884-4d7a-b63a-56e53da6b6bc"
+    },
+    "recorded_at": "2026-11-14T05:13:53.379783Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "96306bc1-4884-4d7a-b63a-56e53da6b6bc",
+     "message_id": "dbd155fd-27a9-4244-99d0-5505290c9cf2",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 737373",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "acd98f93eb4bbbe4"
+    },
+    "recorded_at": "2026-11-14T05:13:53.380753Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "96306bc1-4884-4d7a-b63a-56e53da6b6bc",
+     "about": "Any customer-stated limit on receiving the parcel that could affect next steps.",
+     "question": "Did the customer mention any limits on when or how they can receive the parcel?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-14T05:13:53.382321Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:13:53.383546Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "dbd155fd-27a9-4244-99d0-5505290c9cf2",
+     "number": 2
+    },
+    "recorded_at": "2026-11-14T05:13:53.406031Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened and the merchant's answer about customer-stated receiving limits are still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account does not establish whether the driver went or called, and both relevant questions remain pending. Checking the recorded order details may reveal a discrepancy that helps explain the failure or changes the useful next step.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.640634667011909,
+       "prompt_tokens": 6420,
+       "completion_tokens": 442,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.00070016"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:00.058501Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened and the merchant's answer about customer-stated receiving limits are still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account does not establish whether the driver went or called, and both relevant questions remain pending. Checking the recorded order details may reveal a discrepancy that helps explain the failure or changes the useful next step.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:14:00.065764Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_check",
+    "data": {
+     "tool": "order_details",
+     "result": {
+      "found": true,
+      "current": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 737373",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "originally_submitted": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 737373",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "differences": {}
+     },
+     "refused": [],
+     "refresh_reason": null,
+     "input_version": "674cceba59f20c7a"
+    },
+    "recorded_at": "2026-11-14T05:14:00.068741Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:14:00.069419Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened and the merchant's answer about customer-stated receiving limits are still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "No reply has arrived to either open question. The driver's account is needed to understand what prevented delivery, and the customer's stated receiving limits may affect workable handling. Wait for these independent answers before deciding whether more investigation or a manager report is useful.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.212858207989484,
+       "prompt_tokens": 6563,
+       "completion_tokens": 434,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.000714035"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:06.313350Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The latest recorded step is Request Cancel with reason “Customer not at address”; the system shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened and the merchant's answer about customer-stated receiving limits are still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "No reply has arrived to either open question. The driver's account is needed to understand what prevented delivery, and the customer's stated receiving limits may affect workable handling. Wait for these independent answers before deciding whether more investigation or a manager report is useful.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:14:06.328322Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:14:06.336090Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 5,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003004740",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 38.894356000004336
+    },
+    "recorded_at": "2026-11-14T05:14:06.337522Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "601f5322-0aa0-41f7-b8b7-f01fd4b6ce6a"
+    },
+    "recorded_at": "2026-11-14T05:14:09.907452Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.157817875035107,
+       "prompt_tokens": 358,
+       "completion_tokens": 44,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000578"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:14.101004Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "c59a5807-1d02-4efa-ae4d-94ab6129789a",
+     "message_id": "c730f60c-6113-4407-af11-ed53ef12859d",
+     "version": "acd98f93eb4bbbe4",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-14T05:14:14.106470Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "c730f60c-6113-4407-af11-ed53ef12859d",
+     "number": 3
+    },
+    "recorded_at": "2026-11-14T05:14:14.143041Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact listed address remains unknown; the merchant's answer about customer-stated receiving limits is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on this delivery—did you go to the address or call the cust...",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver did go and rang the bell, but did not say whether he also called the customer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports a visit and no answer, while the merchant relays that the customer was home and says nobody came. Confirming whether the driver went to the exact listed address could distinguish a location problem from no one answering and affect the next handling. The merchant's separate answer about receiving limits is still pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "Whether the driver went to the exact address listed on the order.",
+        "question": "Was the place you went exactly the order address, Invented street 5, Beirut?",
+        "why": "If not, the visit may not explain the failed delivery and the address may need attention; if so, the remaining account is that nobody answered despite the customer's reported presence."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.996346250060014,
+       "prompt_tokens": 6688,
+       "completion_tokens": 1080,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.00105266"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:28.158224Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact listed address remains unknown; the merchant's answer about customer-stated receiving limits is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on this delivery—did you go to the address or call the cust...",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver did go and rang the bell, but did not say whether he also called the customer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports a visit and no answer, while the merchant relays that the customer was home and says nobody came. Confirming whether the driver went to the exact listed address could distinguish a location problem from no one answering and affect the next handling. The merchant's separate answer about receiving limits is still pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "Whether the driver went to the exact address listed on the order.",
+        "question": "Was the place you went exactly the order address, Invented street 5, Beirut?",
+        "why": "If not, the visit may not explain the failed delivery and the address may need attention; if so, the remaining account is that nobody answered despite the customer's reported presence."
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:14:28.179908Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "bf60a9de-403a-4f23-a16d-ebbf2703cbba",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-14T05:14:28.194628Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q3",
+     "to": "parcel_holder",
+     "thread_id": "c59a5807-1d02-4efa-ae4d-94ab6129789a",
+     "about": "Whether the driver went to the exact address listed on the order.",
+     "question": "Was the place you went exactly the order address, Invented street 5, Beirut?",
+     "question_kind": "question",
+     "holder_step": 2
+    },
+    "recorded_at": "2026-11-14T05:14:28.200179Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:14:28.201473Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "bf60a9de-403a-4f23-a16d-ebbf2703cbba",
+     "number": 4
+    },
+    "recorded_at": "2026-11-14T05:14:28.227916Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact listed address remains unknown; the driver's answer is pending. The merchant's answer about customer-stated receiving limits is also pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on this delivery—did you go to the address or call the 3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver says he went around noon, rang the bell, and nobody opened; whether he also called the customer remains unknown.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "No new reply is present. The driver's account of a visit and no answer conflicts with the merchant's report that the customer was home and said nobody came. The exact-address answer could affect the explanation, and the merchant's answer about receiving limits could affect handling; both questions are still pending.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.267990667023696,
+       "prompt_tokens": 7133,
+       "completion_tokens": 567,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.000851785"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:35.511484Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact listed address remains unknown; the driver's answer is pending. The merchant's answer about customer-stated receiving limits is also pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on this delivery—did you go to the address or call the 3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver says he went around noon, rang the bell, and nobody opened; whether he also called the customer remains unknown.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "No new reply is present. The driver's account of a visit and no answer conflicts with the merchant's report that the customer was home and said nobody came. The exact-address answer could affect the explanation, and the merchant's answer about receiving limits could affect handling; both questions are still pending.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:14:35.535404Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:14:35.542671Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001962245",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 25.63812783395406
+    },
+    "recorded_at": "2026-11-14T05:14:35.545580Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "f5203eec-d342-41d9-bfa5-0115716cbfe5"
+    },
+    "recorded_at": "2026-11-14T05:14:36.452357Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.6559862080030143,
+       "prompt_tokens": 348,
+       "completion_tokens": 42,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000558"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:39.134692Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "96306bc1-4884-4d7a-b63a-56e53da6b6bc",
+     "message_id": "338b21aa-ff0e-46b9-bfbc-cc98c27f8c66",
+     "version": "acd98f93eb4bbbe4",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-14T05:14:39.137111Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "338b21aa-ff0e-46b9-bfbc-cc98c27f8c66",
+     "number": 5
+    },
+    "recorded_at": "2026-11-14T05:14:39.165796Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the order details are correct and the customer gave no limits on when or how they can receive the parcel.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact order address remains unknown; the driver's reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver says he went around noon, rang the bell, and nobody opened; whether he also called the customer remains unknown.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant confirms there are no customer-stated receiving limits, so that does not currently constrain handling. The driver's account of a visit and no answer still differs from the customer's reported account that they were home and nobody came. The pending exact-address answer could change the explanation, so wait for it before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.585380082949996,
+       "prompt_tokens": 7256,
+       "completion_tokens": 957,
+       "cached_tokens": 2811,
+       "reported_cost_usd": "0.00106216"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-14T05:14:51.767044Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer was home all day and reported that nobody came.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says he went around noon, rang the bell, and nobody opened; he also says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the order details are correct and the customer gave no limits on when or how they can receive the parcel.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Current order details match the originally submitted details.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver went to the exact order address remains unknown; the driver's reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver says he went around noon, rang the bell, and nobody opened; whether he also called the customer remains unknown.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant confirms there are no customer-stated receiving limits, so that does not currently constrain handling. The driver's account of a visit and no answer still differs from the customer's reported account that they were home and nobody came. The pending exact-address answer could change the explanation, so wait for it before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-14T05:14:51.791964Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-14T05:14:51.798571Z"
+   },
+   {
+    "case_id": "a5104d77-3dde-49e8-b591-d3677517fb4b",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00111796",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 15.348057999974117
+    },
+    "recorded_at": "2026-11-14T05:14:51.800519Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-14T05:13:40.592643+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-986c2a49f791448fb614b8f5932c3ff3-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 737373. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-986c2a49f791448fb614b8f5932c3ff3-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 737373. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-986c2a49f791448fb614b8f5932c3ff3-000001: What happened on this delivery—did you go to the address or call the customer?\n\nماذا حدث في هذه التوصيلة—هل ذهبت إلى العنوان أم اتصلت بالعميل؟"
+   },
+   {
+    "at": "2026-11-14T05:13:53.372860+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-986c2a49f791448fb614b8f5932c3ff3-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 737373. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-986c2a49f791448fb614b8f5932c3ff3-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 737373. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-986c2a49f791448fb614b8f5932c3ff3-000001: Did the customer mention any limits on when or how they can receive the parcel?"
+   },
+   {
+    "at": "2026-11-14T05:14:09.895847+00:00",
+    "who": "Parcel holder said",
+    "text": "order details are correct. I went to the address around noon, rang the bell, and nobody opened."
+   },
+   {
+    "at": "2026-11-14T05:14:28.190527+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-986c2a49f791448fb614b8f5932c3ff3-000001: Was the place you went exactly the order address, Invented street 5, Beirut?"
+   },
+   {
+    "at": "2026-11-14T05:14:36.442292+00:00",
+    "who": "Merchant said",
+    "text": "order details are correct and no limits from the customer's side"
+   }
+  ]
+ }
+]
