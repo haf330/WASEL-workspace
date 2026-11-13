@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Diagnose why the decider never reports — intention, 2026-11-13
+
+Owner asks to look at why the open decider chose `report` at 0 of 12 points in R131 and
+R132 before drafting another fix. Base workspace `eac911e`, app `22e8229`. Offline only:
+read the frozen inputs, saved real-play traces, prompt and runtime. Separate set
+artifacts from agent behavior. No model call, prompt/runtime edit, play or bench.
+Output: a diagnosis note with evidence and options for the owner.
+
 ## Apply answer-effect fix and measure once — intention, 2026-11-13
 
 Owner approved the draft (`f065be5`) as written, including deleting `decide.md:11`
