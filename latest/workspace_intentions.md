@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## Draft the answer-effect fix — intention, 2026-11-13
+
+Owner asks for a draft of proposal 1 (answer-effect step) after R131 (`40c3165`).
+Base workspace `40c3165`, app `22e8229`. Write exact proposed prompt/schema changes
+for owner review, including the cause-first conflict at `decide.md:11`. Draft only:
+no prompt/runtime/schema edit, model call, play or bench until the owner approves.
+
 ## Question-set baseline run — intention, 2026-11-13
 
 Owner authorizes 12 read-only decide calls (one per approved point, set `663f56d`) and
