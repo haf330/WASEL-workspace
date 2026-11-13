@@ -1,8 +1,10 @@
 # Team handoff
 
-## Replay with sequence and call/address guidance — active, 2026-11-13
+## Different scenario reserved; R125 closed — 2026-11-13
 
-haf330 explicitly requested one new owner-played `parcel-never-with-driver` replay on open after `72f34e5`. Application redesign remains `22e8229`. No code/prompt edits during the play, no other scenario or bench. Outcome pending; reserve run number after start and close records afterwards. Earlier no-new-live statements describe the state before this request.
+haf330 requested a new scenario. One `refused-price-disagreement` play on open is reserved, owner playing the people; no code/prompt changes or bench. Base workspace `82a1972`, application redesign `22e8229` unchanged. Publish intention before starting; outcome pending.
+
+R125 ended at the manager-update stage, without manager decision or operational resolution. It skipped the past-address question and checked order details once. It read ambiguous "i can' actually" as cannot, reported, and only asked why after the manager requested it. Driver volunteered no possession; agent relayed that, then attempted a redundant manager update blocked by code. Owner defers parcel-specific work. General gap to watch in other scenarios: a stated inability rules out an option but does not explain the obstacle or next handling. Recorded only; no new prompt rule. Code/prompts stayed unchanged during R125.
 
 ## Where the coordination agent stands after R124 — 2026-11-13
 

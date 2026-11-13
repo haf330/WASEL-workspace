@@ -1,8 +1,14 @@
 # Workspace intentions
 
+## Different scenario: refused-price-disagreement — intention, 2026-11-13
+
+Owner (haf330): "new scenario" after deferring parcel-specific fixes. Select one different category, `refused-price-disagreement`, with `--agent open`; owner plays the people. Base workspace `82a1972`, application redesign `22e8229`. Current prompts/code unchanged. Quote outgoing messages exactly, show decider notes and stated reasons from trace after each reply, brief feedback, sheets on request. No other live scenario or bench. Record the general R125 gap without a new prompt rule: ruling out this trip does not explain the obstacle or establish next handling. Close R125 before starting; publish this intention, reserve new run number and close records afterwards. Keep prohibited files unopened; credential loading only remains authorized. Intent, not verified outcome.
+
 ## Replay with sequence and call/address guidance — intention, 2026-11-13
 
 Owner (haf330): "replay now the scenario" authorizes one new live `parcel-never-with-driver` play with `--agent open` after `72f34e5`. Application redesign `22e8229`. Owner plays the people. Quote every outgoing message exactly, show decider notes and stated reasons from `play.py trace` after replies, give brief feedback, and show sheets on request. No code/prompt edits during the play, no other scenario or bench. Credential loading remains authorized without inspection/display; prohibited workbook and private data paths stay unopened. Publish intention before start; reserve run number and close record/handoff afterwards. This is intent, not a result.
+
+R125 closed on 2026-11-13 at the manager-update stage, without a decision or operational resolution. No past-address question; one order-details check. Ambiguous "i can' actually" was read as cannot. The manager had to ask why delivery was impossible; driver then volunteered no possession. A redundant manager update was attempted and blocked. Parcel-specific fixes deferred; the general obstacle-explanation gap is recorded above without implementation.
 
 ## Keep both sequence and call/address guidance — intention, 2026-11-13
 
