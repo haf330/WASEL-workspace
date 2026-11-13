@@ -8,6 +8,8 @@ when established), render it in `open_design.playbook_for`, update `decide.md` (
 the request rule), add offline tests, keep `menu` unchanged, rebuild the question set, update
 docs and dashboard. Model calls for measurement need separate authorization.
 
+**Result:** applied; 191 tests and Ruff pass; docs and dashboard updated. Measurement pending.
+
 ## Cancel fix 1 and draft a checklist cleanup — intention, 2026-11-13
 
 Owner cancels fix 1 of `bd634d2` (no longer wants it): a person owing only the details check

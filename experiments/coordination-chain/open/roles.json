@@ -17,7 +17,7 @@
         "describe their own actions, information and limits, including where the parcel is as far as they know",
         "pass on what the customer or another person told them, keeping that source clear",
         "say whether a delivery on this trip is workable",
-        "call a corrected number and report the result, when a relevant change could make the call work"
+        "call the number on the order and report the result, when the number they called was not that one or after the number was corrected"
       ],
       "cannot": [
         "arrange or assign a delivery, route, driver or return for WASEL",
@@ -44,7 +44,7 @@
     "wasel": {
       "can": [
         "use its tools and ask the merchant or parcel holders for relevant facts and handling proposals",
-        "request only a call to a corrected number before the manager decides, after something relevant changed",
+        "request only a call to the number on the order before the manager decides, when the driver called another number or after the number was corrected",
         "report facts, limits, uncertainty and the decision needed to the Branch Manager",
         "communicate the manager's decision and obtain follow-through within these role limits"
       ],

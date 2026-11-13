@@ -1,6 +1,6 @@
 # Draft: cause-based checklist cleanup for the open decider — 2026-11-13
 
-**Status:** DRAFT for owner review. Nothing applied. Source: `menu/checklists.json`, which open
+**Status:** APPLIED 2026-11-13 on owner approval, as drafted, plus H1 kept under C_NOT_HEARD as the audit table says. Files: `open/playbook.json`, `open_design.playbook_for`, `decide.md`, `roles.json`, and a wording touch in `write_report.md`. Tests: `test_the_playbook_is_cause_based_and_readable`, `test_settled_causes_hide_their_neighbours_questions`. Not yet measured with the model. Source: `menu/checklists.json`, which open
 turns into its playbook (`open_design.playbook_for`). The menu agent and its tests also read that
 file, so the proposal gives open its own playbook and leaves the menu file unchanged.
 

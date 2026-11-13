@@ -1,5 +1,14 @@
 # Team handoff
 
+## Cause-based playbook applied — awaiting measurement, 2026-11-13
+
+Intention `31afab8`. Added `open/playbook.json`; `playbook_for` now returns the first question,
+checks, customer side, possible causes (each with tests, `only_when` and `when_established`),
+after-the-cause conditions and report-only topics. `decide.md` and `roles.json` change the
+request rule to: call the number on the order when the driver called another number, or after a
+correction. `menu` unchanged. 191 tests and Ruff pass. Next: 36 question-set calls (3 samples per
+point) and a replay of `phone-driver-used-old-number`, pending authorization.
+
 ## Cause-based checklist cleanup — drafted, awaiting owner review, 2026-11-13
 
 [Draft](../experiments/coordination-chain/open/checklist_cleanup_draft_2026-11-13.md). Every item

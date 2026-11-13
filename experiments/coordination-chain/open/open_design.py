@@ -26,7 +26,6 @@ from pydantic import Field, ValidationError, model_validator
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent / "split"))
 sys.path.insert(0, str(HERE.parent / "menu"))
-import menu
 import split
 from open_evidence import OpenEvidence
 from open_progress import OpenProgress
@@ -51,14 +50,15 @@ def runtime_identity():
     """Instruction/schema identity plus explicit dependency hashes, separate from test inputs."""
     root = HERE.parents[2]
     paths = [HERE / name for name in ("open_design.py", "open_evidence.py", "open_progress.py")]
-    paths += [HERE.parent / "split/split.py", HERE.parent / "menu/menu.py", HERE.parent / "menu/checklists.json"]
+    paths += [HERE / "playbook.json", HERE.parent / "split/split.py", HERE.parent / "menu/menu.py",
+              HERE.parent / "menu/checklists.json"]
     paths += [root / "WASEL/src" / name for name in (
         "wasel_core/coordination/agent.py", "wasel_core/coordination/tools.py", "wasel_core/coordination/messages.py",
         "wasel_core/coordination/routing.py", "wasel_core/memory/coordination.py",
         "wasel_runtime/coordination_agent.py", "wasel_runtime/geography/openrouter.py")]
     return {"agent": "open", "prompts": {f"{name}.md": text for name, text in PROMPT.items()},
             "roles": ROLE_LIMITS, "schemas": {name: schema.model_json_schema() for name, schema in SCHEMAS.items()},
-            "playbooks": {reason: playbook_for(reason) for reason in menu.CHECKLISTS["reasons"]},
+            "playbooks": {reason: playbook_for(reason) for reason in PLAYBOOK["reasons"]},
             "unknown_reason": playbook_for(None),
             "source_hashes": {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}}
 
@@ -200,31 +200,24 @@ def question_id(raw: str) -> str:
     return found.group(1) if found else raw.strip()
 
 
+PLAYBOOK = json.loads((HERE / "playbook.json").read_text(encoding="utf-8"))
+
+
 def playbook_for(reason: str | None) -> dict:
-    """The compact playbook for the recorded reason: help, not a script. Drafts, not company rules (T009)."""
-    # Do not offer broader retry requests or alternative deliveries that conflict
-    # with open's action authority and its stop rule once this trip is ruled out.
-    items = [item for item in menu.items_for(reason) if item["id"] not in ("F3", "F7", "F4")]
-    causes = []
-    for cause in menu.causes_for(reason):
-        text = cause["cause"]
-        if cause["id"] == "C_NO_ATTEMPT":
-            text = "A barrier prevented a delivery attempt; a missing visit alone does not establish this"
-        causes.append({"id": cause["id"], "cause": text, "tested_by": cause["tested_by"]})
+    """The cause-based playbook for the recorded reason: possible causes, the questions that test each and when
+    they apply, and what to do once one is established (owner, 2026-11-13). Help, not a script; drafts, not
+    company rules (T009). Built from open/playbook.json; menu/checklists.json is unchanged."""
+    general = PLAYBOOK["general"]
+    specific = PLAYBOOK["reasons"].get(reason, {})
     return {
         "recorded_reason": reason,
-        "note": "Draft investigation aids, not company rules or required questions. Use existing answers. "
-                "Conditions suggest relevance, not permission to act. Follow the evidence if the recorded reason "
-                "is wrong. Role limits govern actions; do not exhaust this list before reporting.",
-        "worth_finding_out": [
-            {"id": item["id"], "fact": item["fact"], "who_may_know": item["who"],
-             **({"also_from": item["also_from"]} if item.get("also_from") else {}),
-             **({"tool": item["tool"]} if item.get("tool") else {}),
-             **({"when": menu.when_text(item["when"])} if item.get("when") else {})}
-            for item in items
-        ],
-        "possible_causes": causes,
-        "a_delivery_on_this_trip_needs": [entry["condition"] for entry in menu.CHECKLISTS["trip"]["conditions"]],
+        "note": PLAYBOOK["note"],
+        "first": general["first"],
+        "checks": general["checks"],
+        "customer_side": general["customer_side"],
+        "possible_causes": general["causes"] + specific.get("causes", []),
+        "after_the_cause": general["after_the_cause"],
+        "report_topics_only": general["report_topics_only"],
     }
 
 

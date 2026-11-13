@@ -174,23 +174,55 @@ def test_questions_go_out_as_the_decider_wrote_them(tmp_path, models):
     assert all(view["role_limits"] == open_design.ROLE_LIMITS for view in seen)
 
 
-@pytest.mark.parametrize("reason", [None, "Unlisted reason", *open_design.menu.CHECKLISTS["reasons"]])
-def test_playbook_keeps_the_references_needed_to_interpret_it(reason):
+@pytest.mark.parametrize("reason", [None, "Unlisted reason", *open_design.PLAYBOOK["reasons"]])
+def test_the_playbook_is_cause_based_and_readable(reason):
+    # Owner, 2026-11-13: causes with their tests and plain-English conditions, after R139.
     import re
 
+    import menu
+
     book = open_design.playbook_for(reason)
-    items = {item["id"]: item for item in book["worth_finding_out"]}
-    assert len(items) == len(book["worth_finding_out"])
-    for item in items.values():
-        assert set(re.findall(r"\b[EFKNC]\d+\b", item.get("when", ""))) <= items.keys()
+    assert book["recorded_reason"] == reason and "Once a cause is established" in book["note"]
+    assert [item["id"] for item in book["first"]] == ["E0"]
+    assert {item["tool"] for item in book["checks"]} == {"order_details", "earlier_cases"}
+    ids = [cause["id"] for cause in book["possible_causes"]]
+    assert len(ids) == len(set(ids)) and {"C_NO_ATTEMPT", "C_NO_PARCEL"} <= set(ids)
     for cause in book["possible_causes"]:
-        assert set(cause["tested_by"]) <= items.keys()
-    assert items["C1"]["also_from"] == ["parcel_holder"]
-    assert items["E1"]["tool"] == "order_details"
-    assert not ({"F3", "F4", "F7"} & items.keys())
-    # The open projection must not silently revise the other experiment.
-    assert "did not go or did not call" in open_design.menu.CHECKLISTS["general_causes"][0]["cause"]
-    assert "missing visit alone does not establish" in book["possible_causes"][0]["cause"]
+        for test in cause["tests"]:
+            assert test["who"] in ("parcel_holder", "merchant")
+            # Conditions are plain words, not item codes such as "E5 is no".
+            assert not re.search(r"\b[A-Z]\d+\b", test.get("only_when", "")), test
+    asked = {test["id"] for cause in book["possible_causes"] for test in cause["tests"]}
+    assert not ({"C2", "H3", "E6", "F1", "F3", "F4", "F5", "F6", "F7"} & asked)
+    assert [topic["id"] for topic in book["report_topics_only"]] == ["C2"]
+    # The menu experiment's checklist is not revised.
+    assert "did not go or did not call" in menu.CHECKLISTS["general_causes"][0]["cause"]
+    assert sorted(open_design.PLAYBOOK["reasons"]) == sorted(menu.CHECKLISTS["reasons"])
+
+
+def test_settled_causes_hide_their_neighbours_questions():
+    # R139: after "I called another number", the call outcome and the merchant's number cannot matter.
+    def tests(reason, cause_id):
+        [cause] = [c for c in open_design.playbook_for(reason)["possible_causes"] if c["id"] == cause_id]
+        return {t["id"]: t for t in cause["tests"]}, cause
+
+    _, called_other = tests("Wrong Number", "C_CALLED_OTHER")
+    assert "call the number on the order" in called_other["when_established"]
+    k3, _ = tests("Wrong Number", "C_MISLABEL")
+    assert k3["K3"]["only_when"] == "he called the number on the order"
+    record, _ = tests("Wrong Number", "C_RECORD_WRONG")
+    assert "already said the number on the order is correct" in record["P4"]["only_when"]
+    assert "reached a stranger or was out of service" in record["P5"]["only_when"]
+    hour, _ = tests("No Answer", "C_HOUR")
+    assert hour["N5"]["only_when"] == "he called the number on the order"
+    amount, _ = tests("Customer refused", "C_AMOUNT")
+    assert all(t["only_when"] == "the refusal mentions price or payment" for t in amount.values())
+    heard, cause = tests("Customer not at address", "C_NOT_HEARD")
+    assert heard["H6"]["only_when"] == "the driver himself says someone was there" and "keep it open" in cause["note"]
+    prompt = open_design.PROMPT["decide"]
+    assert "stop asking questions that only test the other causes" in prompt
+    roles = json.dumps(open_design.ROLE_LIMITS)
+    assert "call the number on the order" in roles and "call a corrected number" not in roles
 
 
 @pytest.mark.parametrize("name,answer", [
@@ -325,7 +357,7 @@ def test_three_refused_actions_in_a_row_stop_and_go_to_staff(tmp_path, models):
 
 def test_the_prompt_carries_the_owners_decisions():
     prompt = open_design.PROMPT["decide"]
-    for words in ("The only request allowed is: call a corrected number",
+    for words in ("The only request allowed is: call the number on the order, when the number he called",
                   "you may still ask the other", "passed on by the driver is enough",
                   "you may ask one follow-up in total, to anyone", "name it in your report",
                   "Report once each reachable person has given their own account",  # owner, 2026-11-13

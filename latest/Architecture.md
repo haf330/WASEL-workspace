@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Cause-based playbook applied, not yet measured — 2026-11-13
+
+On owner approval, the open decider's playbook now comes from `open/playbook.json` instead of the
+menu checklist. It lists possible causes, each with its test questions, a plain-English
+`only_when`, and what to do once the cause is established.
+
+`decide.md` says to stop asking questions for other causes once one is established. The request
+rule now allows calling the number on the order whenever the driver dialled another number.
+
+The audit's narrowings are applied: K3, N5, P4, P5, R3, R5/R6, H6 and C1. C2 and H3 are no longer
+questions. `menu` and its tests are unchanged. 191 offline tests and Ruff pass; the question set
+rebuilds. No model call yet. App `22e8229` unchanged; statuses stay 39/72.
+
 ## R137–R138 defect fixes applied (fix 1 later cancelled) — 2026-11-13
 
 On owner approval, four fixes are applied in the open experiment (no WASEL change):
