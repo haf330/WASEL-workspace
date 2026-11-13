@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## Research task-specific agent instructions — intention, 2026-11-13
+
+Owner asks to keep all proposed fixes as pending work, and research how existing
+systems instruct agents beyond a playbook before choosing our approach. Base
+workspace `0395ccc`, application redesign `22e8229`; open baseline remains `72f34e5`.
+Preserve the five fix groups and no-speed direction; do not implement them. Initial
+official-document search/open followed the OpenAI Docs skill before this checkpoint;
+publish before substantive comparison/delegated research. Use research skill with one
+background source-research agent, then synthesize primary-source instructions from
+public implementations, deployed product guidance, benchmarks and official engineering
+guidance, clearly separating their evidence strength. Save one cited research note
+and update pending-work records. No runtime/prompt edits, model/provider experiment,
+new play/bench, production data or credential reads. Findings are proposals, not proof
+of WASEL reliability. Owner commits only; preserve unrelated workbook unopened.
+
 ## Restore open baseline and propose fixes — intention, 2026-11-13
 
 Owner authorizes returning to `72f34e5` and requests proposed fixes, not broad fix
