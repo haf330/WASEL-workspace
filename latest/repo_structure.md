@@ -1,5 +1,15 @@
 # WASEL — Scalable Repository Structure
 
+## Sequence and call/address guidance after R124 — 2026-11-13
+
+Owner approved both lines in the workspace open decider: read actions as a sequence,
+and distinguish calling to deliver from reaching the address. The specific line replaces
+existing driver guidance; no rule requires calls before visits. Parcel-specific work is
+deferred. R124 closed before any manager report was sent because both report wakes
+failed. No manager decision or operational result. No runtime/schema/application change;
+No new live play or bench, and live model improvement remains unverified. See the
+[open README](../experiments/coordination-chain/open/README.md).
+
 ## Open experiment files after R123 — 2026-11-12
 
 `experiments/coordination-chain/open/` keeps its existing structure. Changes are confined to `open_design.py`, the existing decider/report prompts, offline tests and README. `OpenStep.refresh_reason` permits deliberate tool refresh; successful results otherwise come from the case trace. R123's existing run manifest retains the invented conversation and report, with its closure recorded in the run log. No new runtime package, menu/facts edit or application file.

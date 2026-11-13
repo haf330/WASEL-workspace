@@ -19,6 +19,20 @@ next to the split and the menu copy and imports both.
    the customer's account and who passed it on, why it failed, this trip, requests made and their results, limits for
    the next step, and what the manager needs to decide. Code adds what each person said, word for word.
 
+## After R124 (owner approved, 2026-11-13)
+
+R124 is closed before a manager report was sent: both report wakes failed with
+`unsupported_provider_request`. The decider accepted an uncertain warehouse location
+without repeating the question and left the call disagreement open. Possession still
+came from the owner driver; this is not a pass or an operational result.
+
+The owner defers parcel-specific work. Two approved lines are kept separately in the
+existing decider prompt: read actions as a sequence, and distinguish calling to deliver
+from reaching the address. The latter replaces the previous driver no-assumption sentence.
+Failed contact can explain no visit; a visit question still needs a consequence for the
+explanation or next step. This does not impose a call-before-visit company rule.
+Offline checks only; no new live play or bench. Live improvement remains unverified.
+
 ## After R123 (owner approved, 2026-11-12)
 
 R123 stopped at the Branch Manager report, with no manager decision or operational resolution. It reported no parcel

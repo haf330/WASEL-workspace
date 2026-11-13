@@ -1,5 +1,15 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Sequence and call/address guidance after R124 — 2026-11-13
+
+Owner approved both lines in the workspace open decider: read actions as a sequence,
+and distinguish calling to deliver from reaching the address. The specific line replaces
+existing driver guidance; no rule requires calls before visits. Parcel-specific work is
+deferred. R124 closed before any manager report was sent because both report wakes
+failed. No manager decision or operational result. No runtime/schema/application change;
+No new live play or bench, and live model improvement remains unverified. See the
+[open README](../experiments/coordination-chain/open/README.md).
+
 ## Open experiment after R123 — 2026-11-12
 
 The workspace-only [open design](../experiments/coordination-chain/open/README.md) now replaces existing guidance on record assumptions, question value, uncertain answers, disagreements and when to report. The decider may report unresolved differences; the correction rule stays. Code reuses successful case-trace tool checks unless a refresh reason is stated, across wakes; refused checks remain retryable. This is separate from automatic application reads. No production application change. Prompt quality remains unverified live; R123 predates these changes and ended at the manager report without a decision.

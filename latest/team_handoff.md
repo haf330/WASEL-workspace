@@ -1,10 +1,10 @@
 # Team handoff
 
-## R124 closed; sequence and call/address guidance reserved — 2026-11-13
+## Where the coordination agent stands after R124 — 2026-11-13
 
 haf330's session. R124 ended before a manager report was sent: the decider selected report twice, but both wakes failed with `unsupported_provider_request`. Opening and driver wakes also had failures; owner replies were saved once. No manager decision or operational resolution. Possession still came from the driver's volunteered explanation. The decider did not repeat the uncertain warehouse location or pursue the call disagreement further. Prompts/code stayed unchanged during R124.
 
-Owner defers parcel-specific changes and will try different scenarios later. Both approved lines now reserved: read actions as a sequence, and explicitly distinguish calling to deliver from reaching the address. Replace overlapping driver guidance; no rule that calls always precede visits. Workspace decider prompt and required records only; offline checks, no live play/bench. Base workspace `89f5a09`, application redesign `22e8229` unchanged. Publish intention before edits; close reservation after verified publication.
+Owner defers parcel-specific changes and will try different scenarios later. After published intention `b5ba8f0`, both approved lines are in the existing open decider prompt: read actions as a sequence, and explicitly distinguish calling to deliver from reaching the address. The latter replaces overlapping driver guidance; no rule requires calls before visits. All 16 affected offline checks and Ruff pass; live improvement unverified. No further live play/bench. README, living documents and dashboard evidence updated; item states/counts stay 39/72, source/export checked structurally, no new visual QA. Product README reviewed and unchanged. Application redesign `22e82294da790916fadb10ae8e2d1d2d5312406e` unchanged. Completion commit closes the reservation on publication.
 
 ## Where the coordination agent stands after R123 — 2026-11-12
 

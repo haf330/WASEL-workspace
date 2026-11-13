@@ -4,6 +4,17 @@
 
 Owner (haf330) says both proposed lines are important: read actions as one sequence, and distinguish calling to deliver from reaching the address. Add the general line in case reasoning and replace the existing no-assumption sentence beside driver guidance with the explicit call/address line. No rule that drivers must always call before visiting. Defer parcel-specific work as requested. Base workspace `89f5a09`, application redesign `22e8229`. R124 is closed before prompt edits, with both report attempts failed and no manager report sent. Scope: decider prompt, affected offline checks/documentation and required records/dashboard evidence only. No live play or bench; improvement in model judgment remains unverified. Publish intention before edits.
 
+### Result — offline checks complete, 2026-11-13
+
+Both proposed lines are in the existing decider prompt: sequence guidance in case reasoning,
+explicit call/address guidance replacing the previous driver sentence. No parcel-specific
+change, schema/runtime change or call-before-visit company rule. Existing owner-guidance
+check updated; all 16 open offline checks and Ruff pass. Prompt behavior remains unverified
+live. R124 closure and intention published as `b5ba8f0`; no further live call or bench.
+README, three living documents, dashboard evidence and handoff updated. Product README
+reviewed; supported behavior unchanged. Dashboard item states/counts stay 39/72.
+Application redesign remains `22e8229`. Completion commit closes the reservation on publication.
+
 ## Replay after the R123 fixes — intention, 2026-11-12
 
 Owner (haf330): "replay" authorizes one new live `parcel-never-with-driver` play with `--agent open` after workspace `acf70fb`; application `stage4-agent-redesign` `22e8229`. Owner plays merchant, driver and Branch Manager. Quote every outgoing message exactly, show notes and stated reasons from the trace after each reply, and give brief feedback. Show sheets on request. No code or prompt changes during this play; no other scenario or bench. Loading credentials for the command remains authorized; do not inspect or display them or open the prohibited workbook/private data paths. Commit/publish this intention before starting, reserve the new run number, then close its record and update the handoff afterwards. This is intent, not a live result.

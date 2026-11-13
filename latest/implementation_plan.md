@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Sequence and call/address guidance after R124 — 2026-11-13
+
+Owner approved both lines in the workspace open decider: read actions as a sequence,
+and distinguish calling to deliver from reaching the address. The specific line replaces
+existing driver guidance; no rule requires calls before visits. Parcel-specific work is
+deferred. R124 closed before any manager report was sent because both report wakes
+failed. No manager decision or operational result. No runtime/schema/application change;
+No new live play or bench, and live model improvement remains unverified. See the
+[open README](../experiments/coordination-chain/open/README.md).
+
 ## Open experiment after R123; live acceptance pending — 2026-11-12
 
 R123 closed at the Branch Manager report, without a manager decision or operational resolution. Owner then approved replacing overlapping prompt guidance on assumptions, question value, uncertainty, disagreements and stopping, plus a repeated-tool guard. Changes are workspace-only: 147 affected offline checks and Ruff pass; the new checks establish reuse across wakes, deliberate refresh and retry of refused checks. They do not establish better model judgment. No further live play or bench authorized or run; prompt quality remains incomplete until a separately authorized live check. Product README reviewed and unchanged. Dashboard evidence updated; statuses and counts unchanged.
