@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Apply the cause-based checklist cleanup — intention, 2026-11-13
+
+Owner approves the checklist cleanup draft (`ab1d0fc`) as written. Base workspace `ab1d0fc`, app
+`22e8229`. Add `open/playbook.json` (causes, test questions with plain-English conditions, action
+when established), render it in `open_design.playbook_for`, update `decide.md` (playbook use and
+the request rule), add offline tests, keep `menu` unchanged, rebuild the question set, update
+docs and dashboard. Model calls for measurement need separate authorization.
+
 ## Cancel fix 1 and draft a checklist cleanup — intention, 2026-11-13
 
 Owner cancels fix 1 of `bd634d2` (no longer wants it): a person owing only the details check
