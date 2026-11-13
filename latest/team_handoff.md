@@ -1,5 +1,9 @@
 # Team handoff
 
+## Replay with sequence and call/address guidance — active, 2026-11-13
+
+haf330 explicitly requested one new owner-played `parcel-never-with-driver` replay on open after `72f34e5`. Application redesign remains `22e8229`. No code/prompt edits during the play, no other scenario or bench. Outcome pending; reserve run number after start and close records afterwards. Earlier no-new-live statements describe the state before this request.
+
 ## Where the coordination agent stands after R124 — 2026-11-13
 
 haf330's session. R124 ended before a manager report was sent: the decider selected report twice, but both wakes failed with `unsupported_provider_request`. Opening and driver wakes also had failures; owner replies were saved once. No manager decision or operational resolution. Possession still came from the driver's volunteered explanation. The decider did not repeat the uncertain warehouse location or pursue the call disagreement further. Prompts/code stayed unchanged during R124.

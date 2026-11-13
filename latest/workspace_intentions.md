@@ -1,5 +1,9 @@
 # Workspace intentions
 
+## Replay with sequence and call/address guidance — intention, 2026-11-13
+
+Owner (haf330): "replay now the scenario" authorizes one new live `parcel-never-with-driver` play with `--agent open` after `72f34e5`. Application redesign `22e8229`. Owner plays the people. Quote every outgoing message exactly, show decider notes and stated reasons from `play.py trace` after replies, give brief feedback, and show sheets on request. No code/prompt edits during the play, no other scenario or bench. Credential loading remains authorized without inspection/display; prohibited workbook and private data paths stay unopened. Publish intention before start; reserve run number and close record/handoff afterwards. This is intent, not a result.
+
 ## Keep both sequence and call/address guidance — intention, 2026-11-13
 
 Owner (haf330) says both proposed lines are important: read actions as one sequence, and distinguish calling to deliver from reaching the address. Add the general line in case reasoning and replace the existing no-assumption sentence beside driver guidance with the explicit call/address line. No rule that drivers must always call before visiting. Defer parcel-specific work as requested. Base workspace `89f5a09`, application redesign `22e8229`. R124 is closed before prompt edits, with both report attempts failed and no manager report sent. Scope: decider prompt, affected offline checks/documentation and required records/dashboard evidence only. No live play or bench; improvement in model judgment remains unverified. Publish intention before edits.
