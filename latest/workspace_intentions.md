@@ -11,6 +11,25 @@ counterexamples, scope and uncertainty. No rollback to `72f34e5`, code/prompt ed
 new model calls, live replies, plays or bench. R127 stays open. No prohibited files.
 Diagnosis skill used for evidence discipline; new-run/fix phases excluded by scope.
 
+### Result — saved traces inspected, 2026-11-13
+
+Published intention `3194136` preceded analysis. Inspected decision/action and message
+excerpts from 23 traces: open R116–R127, plus R075/R090/R091/R096/R099/R101/R102/R105/
+R106/R110/R114. Two open runs have opening only. Findings and decisive excerpts are
+in `experiments/coordination-chain/saved_play_diagnosis_2026-11-13.md`. Main pattern:
+recognizing a fact is not consistently followed by using its consequences in the
+next action; question value and stopping remain weak. Reader/writer meaning errors
+and reviewer/code distortions are independently visible. Correct counterexamples
+exist; no inherent model inability or success rate established. Historical diffs
+also weaken earlier same-prompt variation claims for R099/R101 and R107/R108.
+
+Verified open directory unchanged between `72f34e5` and R125/R126 bases: those failures
+already belong to the proposed rollback baseline. No rollback or code/prompt change,
+new model/live call, play or bench. R127 remains active awaiting manager; no manager
+decision or operational result. Application unchanged. Documentation-only checks:
+source/event references and exact excerpts reviewed, Git whitespace/diff inspection.
+No implementation/status change, so product README/living design/dashboard unchanged.
+
 ## Compare prior Claude and Astra research — intention, 2026-11-13
 
 Owner asks whether the coordination task requires predicting every scenario, and asks

@@ -1,5 +1,21 @@
 # Team handoff
 
+## Saved-play reasoning diagnosis — discussion complete, 2026-11-13
+
+Owner requested retrospective inspection, not new experiments or a rollback.
+Published intention `3194136`. [Diagnosis and excerpts](../experiments/coordination-chain/saved_play_diagnosis_2026-11-13.md)
+inspect 23 saved traces (open R116–R127 and 11 older comparison traces). Recurrent
+observed issue: facts are often restated correctly without their consequences
+constraining next-step choice. Information completion, premature delivery/report
+choices, semantic reader/writer errors, and code/reviewer distortion all contribute.
+R118/R121 and older successes show useful reasoning can occur, with residual errors;
+no inherent Luna limit or controlled improvement claim. Prior same-prompt variation
+claims for R099/R101 and R107/R108 are confounded by intervening experiment changes.
+Open code/prompts at `72f34e5` match R125/R126 directory baselines, so rollback alone
+would retain their demonstrated failures. No rollback, fix, reviewer/model change,
+new model/live call/play/bench. R127 stays open awaiting Branch Manager. Application
+redesign `22e8229` unchanged; docs only, dashboard/product scope unchanged.
+
 ## Prior Claude/Astra research review — discussion, 2026-11-13
 
 Owner asks whether every scenario must be predicted. Reviewed
