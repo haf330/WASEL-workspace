@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Draft fixes for the R137–R138 defects — intention, 2026-11-13
+
+Owner asks for drafts fixing the four defects recorded after R138 (`7e20b35`): pending
+confirmation blocking merchant questions plus refused-action retries; report fields cut at
+length limits; "this trip" under-read; after-report manager tasks the decider cannot do and an
+unreliable stage. Base workspace `7e20b35`, app `22e8229`. Read the runtime and prompts to find
+each cause, then write exact proposed changes and tests for owner review. Draft only: no code,
+prompt or schema edit, no model call, play or bench.
+
 ## Owner-played new scenario after loop fixes — intention, 2026-11-13
 
 Owner asks to stop R137 and start a new play. Base workspace `dd2928a`, app `22e8229`.
