@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Faithful set notes, then stopping rebalance — intention, 2026-11-13
+
+Owner asks to do diagnosis options 1 and 2 in sequence (`98981d1`) and to weigh their
+own research: a plain "done" rule and shorter, selectively loaded instructions. Base
+workspace `98981d1`, app `22e8229`. Step 1: replace the set's placeholder earlier notes,
+thinking and ledger readings with neutral faithful ones (labels unchanged); rebuild; 3
+read-only calls on P02, P06, P12. Step 2: rebalance stopping in `decide.md`, using the
+owner's done rule; offline tests; 12 read-only calls; grade against approved labels.
+`.env` loading for these 15 calls only. The playbook-shortening idea is assessed, not
+applied in this sequence. No code gate, play or bench.
+
 ## Diagnose why the decider never reports — intention, 2026-11-13
 
 Owner asks to look at why the open decider chose `report` at 0 of 12 points in R131 and
