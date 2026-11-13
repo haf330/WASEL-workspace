@@ -1,5 +1,15 @@
 # Team handoff
 
+## Never-reports diagnosis — recorded, 2026-11-13
+
+Intention `0eef6fb`. [Diagnosis](../experiments/coordination-chain/open/never_reports_diagnosis_2026-11-13.md):
+no code blocks reporting (only owed replies do). Likely causes: (1) the post-R125 prompt
+additions in `40523ce` tilted toward continuing; (2) report topics act as a checklist
+(failed stop points each asked to fill topic 3, 4 or 5); (3) the frozen set's placeholder
+note "Nothing known yet." and `not_interpreted` ledger likely bias toward asking, so
+R131/R132 may overstate it. Options: verify the set with faithful notes (3 calls), then
+rebalance stopping guidance. Not applied; no model call.
+
 ## Answer-effect step applied; R132 shows no stopping gain — 2026-11-13
 
 Intention `5dd2ff9`. Owner approved the draft and one combined run. Applied in workspace

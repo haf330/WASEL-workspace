@@ -8,6 +8,8 @@ read the frozen inputs, saved real-play traces, prompt and runtime. Separate set
 artifacts from agent behavior. No model call, prompt/runtime edit, play or bench.
 Output: a diagnosis note with evidence and options for the owner.
 
+**Result:** diagnosis recorded; options await owner choice. No model call.
+
 ## Apply answer-effect fix and measure once — intention, 2026-11-13
 
 Owner approved the draft (`f065be5`) as written, including deleting `decide.md:11`
