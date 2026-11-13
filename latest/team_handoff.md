@@ -1,5 +1,11 @@
 # Team handoff
 
+## Live owner-played play after the done rule — active, 2026-11-13
+
+Owner plays `visit-time-disputed` on open at `3c1207f` (merchant, driver, manager).
+No code/prompt edits during the play. Run via ignored `scratch/coordination-play/owner_current_open.py`.
+No result yet.
+
 ## Done rule lifts question-set result to 10/12 — 2026-11-13
 
 Intention `19b205a`. R133 (3 calls): faithful earlier notes in the set did not cause

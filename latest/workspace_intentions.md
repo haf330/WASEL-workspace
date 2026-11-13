@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Owner-played scenario after the done rule — intention, 2026-11-13
+
+Owner asks for one live play after R134 (`3c1207f`). Base workspace `3c1207f`, app
+`22e8229`. Play `visit-time-disputed` on open again, for direct comparison with the
+stopped R130 (it also tests the remaining P02 weakness). Owner plays merchant, driver
+and Branch Manager. Show exact outgoing words and the decider's reasons after each
+wake. No code or prompt change during the play, no other play or bench. Reuse the
+owner's `.env` authorization for this live run; usage/diagnostics in scratch. Close
+the record afterwards.
+
 ## Faithful set notes, then stopping rebalance — intention, 2026-11-13
 
 Owner asks to do diagnosis options 1 and 2 in sequence (`98981d1`) and to weigh their
