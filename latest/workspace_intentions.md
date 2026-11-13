@@ -14,6 +14,29 @@ code/prompt changes, new model calls, live replies, plays, bench or subagents. R
 stays open. No prohibited workbook, .env, production data or private scratch reads.
 Use saved evidence and offline inspection only; no claim to prove all possible causes.
 
+### Result — full path inspected, 2026-11-13
+
+Published intention `11830fa` preceded audit. Source-linked inventory:
+`experiments/coordination-chain/system_reasoning_audit_2026-11-13.md` (48 entries,
+not 48 proven causes). Traced active open factory through inherited split/context,
+roles/playbook, confirmations, gate/loop, storage/routing, sends/report, manager and
+follow-through, model requests and evaluation. Distinguished inactive old deciders,
+reply readers, reviewers and menu ordering from inherited active text/helpers.
+
+Confirmed active contradictory roles; offline existing-function probes expose dangling
+playbook IDs, unknown-handling exit, two-yes readiness without overlap inputs,
+evidence-label bypass, incompatible multi-holder selection, and report/scorer heading
+mismatch. R127 report field is exactly 400 characters, ending mid-word; no claim the
+provider truncated it. Static hazards include confirmation snapshots/staleness,
+failed-send progress, refused-step memory, stale-cache signals, shifted numeric
+refs on late multi-case attachment, and closure after refused follow-through.
+Some effects on reasoning remain hypotheses. No claim every contributor is found,
+no inherent model-capacity verdict, no new tests/model calls/plays/bench, no rollback
+or runtime/prompt edits. AST probes read existing pure functions; synthetic R127 SQLite
+opened read-only. Report/records only; application stays `22e8229`, R127 stays active.
+Reviewed affected living-document/product context; no implementation/scope or dashboard
+status change. Documentation links/source anchors and exact staged content reviewed.
+
 ## Diagnose reasoning from saved plays — intention, 2026-11-13
 
 Owner asks to scan existing plays to distinguish misunderstanding, poor next-step

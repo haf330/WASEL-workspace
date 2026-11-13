@@ -1,5 +1,26 @@
 # Team handoff
 
+## Full coordination reasoning-path audit — complete, 2026-11-13
+
+Owner requested system-wide audit, not fixes or rollback. Intention `11830fa` preceded
+inspection. [Audit](../experiments/coordination-chain/system_reasoning_audit_2026-11-13.md)
+traces active open through split/application/runtime/storage/evaluation, with 48
+observations, mechanical defects, hazards and hypotheses distinguished. Key inherited
+conflicts: role file denies manager extra knowledge and says merchant can agree price
+changes; compact playbook keeps E/F conditions but drops item IDs. Confirmations are
+read against current values, not sent snapshot, and settle without version binding.
+New gates confuse unasked/unknown, omit overlap in ready and conflict with multi-holder
+sender selection. Other hazards: stale generated state/cache, failed sends recorded as
+asks, late-attachment source-number shifts, semantic writer/reader boundaries, and
+follow-through caller can close after WILL_NOT. Play scorer misses unknown open heading;
+scripted checks cannot establish reasoning. See source anchors and qualifications.
+
+Existing-function AST probes and read-only synthetic trace inspection only. No paid
+calls, new play/bench, runtime/prompt fix, model/reviewer change, rollback, or claim to
+prove every cause. Inherited roles/checklists unchanged at `72f34e5`, so rollback alone
+does not remove those issues. Application redesign remains `22e8229`; R127 stays open
+awaiting Branch Manager. Documentation only, product/dashboard scope unchanged.
+
 ## Saved-play reasoning diagnosis — discussion complete, 2026-11-13
 
 Owner requested retrospective inspection, not new experiments or a rollback.
