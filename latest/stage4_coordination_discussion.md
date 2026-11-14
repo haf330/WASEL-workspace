@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M99 — confirmation reader handles stated unknowns, 2026-11-14
+
+Owner: “fix the confirmation reader first”, after R151 (staff) and R153 (driver) both had
+“I do not know / I can't confirm …” read as `confirmed`. Revises M89 for the confirmation
+reader only: its prompt and schema change. The reader gains a `not_confirmed` status with
+the fields the sender says they cannot confirm or do not know; such a statement is never
+`confirmed`. A `not_confirmed` reply is not re-asked like an unanswered check. The other
+shared prompts stay unchanged. Existing rule kept unchanged and out of scope: naming a
+problem without a replacement value still reads as `confirmed`. The prompt/schema change
+is an intentional M83 input difference for owner review; the 12 points' decide inputs are
+expected unchanged. Live verification needs a separate small authorized reader check.
+
 ## M98 — one replay after M94–M97, 2026-11-14
 
 Owner answered “Yes, one replay” to “Authorize one live replay of the branch-holder

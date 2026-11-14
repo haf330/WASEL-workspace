@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Confirmation reader fix M99 — intention, 2026-11-14
+
+Owner: “fix the confirmation reader first”. Bases: application `cf8e757`, workspace
+`39d07ba`, synchronized main. Record M99; add a `not_confirmed` status and unconfirmed
+fields to the reader schema and prompt; keep other shared prompts and the details-check
+flow; offline tests on both triggers; M83 comparison showing only the reader
+prompt/schema difference; docs/dashboard. No live call without separate authorization;
+live reader behavior stays unverified until then. Report labels and the merchant-account
+question are not in scope.
+
 ## M98 branch-holder replay — intention, 2026-11-14
 
 Owner: “Yes, one replay”. Bases: application `ef4f2ef`, workspace `511e1f1` plus a
