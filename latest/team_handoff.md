@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active D3: shared holder/staff routing, privacy and cancellation equivalence; bases workspace `5cf00d2`, app `0d65424`; no paid calls |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D3 complete: app `6e17bf5`; staff routing and cancellation equivalence verified; D4 next, awaiting continuation; no paid calls |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,28 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## Delay D3 complete — 2026-11-14
+
+Application `6e17bf5d4d923acd42d8e475ee977565e33d37cb`; reservation `d1117a6`. Shared holder
+routing now covers cancellations and delays: person contact directly, current-branch
+staff for branch/virtual holders, then current-branch manager. Missing reachability
+is flagged and traced. Staff provide facts, have case-scoped writer/reminder context
+and outgoing privacy checks, and cannot receive execution assignments. Current-branch
+facts do not replace the configured report manager's decision authority. Conditional
+staff limits/schema leave the saved driver-case cancellation inputs unchanged.
+
+All 1,991 application tests (22 new D3 checks) and Ruff pass. All 12 frozen inputs,
+actual scripted calls, prompt/schema registries and one report input exactly match
+`scratch/coordination-delay-d2a/baseline`; final capture is under
+`scratch/coordination-delay-d3/release-after`. Fixture IDs/time controlled, no meaningful
+values masked. Scripted/mocked evidence only; no credentials/provider calls, USD 0.
+Pure delay investigator calls remain disabled until D4. Product/living docs and
+dashboard updated; renderer syntax/static checks, exact source embedding and unchanged
+39/72 tracked states pass; no new visual QA. D4 cards/watch/report rules and D5 live
+verification remain incomplete. Stop at the increment boundary; workbook untouched.
+
+The enclosing workspace commit records the application pairing; verify remote refs.
 
 ## Delay D2a complete — 2026-11-14
 

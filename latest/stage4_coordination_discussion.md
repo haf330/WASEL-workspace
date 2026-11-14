@@ -1,5 +1,25 @@
 # Stage 4 coordination discussion
 
+## Delay D3 implementation result — 2026-11-14
+
+M86 is implemented in the shared contact path for both triggers. Application `6e17bf5d4d923acd42d8e475ee977565e33d37cb`; reservation `d1117a6`. Shared holder
+routing now covers cancellations and delays: person contact directly, current-branch
+staff for branch/virtual holders, then current-branch manager. Missing reachability
+is flagged and traced. Staff provide facts, have case-scoped writer/reminder context
+and outgoing privacy checks, and cannot receive execution assignments. Current-branch
+facts do not replace the configured report manager's decision authority. Conditional
+staff limits/schema leave the saved driver-case cancellation inputs unchanged.
+
+All 1,991 application tests (22 new D3 checks) and Ruff pass. All 12 frozen inputs,
+actual scripted calls, prompt/schema registries and one report input exactly match
+`scratch/coordination-delay-d2a/baseline`; final capture is under
+`scratch/coordination-delay-d3/release-after`. Fixture IDs/time controlled, no meaningful
+values masked. Scripted/mocked evidence only; no credentials/provider calls, USD 0.
+Pure delay investigator calls remain disabled until D4. Product/living docs and
+dashboard updated; renderer syntax/static checks, exact source embedding and unchanged
+39/72 tracked states pass; no new visual QA. D4 cards/watch/report rules and D5 live
+verification remain incomplete. Stop at the increment boundary; workbook untouched.
+
 ## Delay D2a implementation result — 2026-11-14
 
 M78/M80's mixed-case pause fix is built at application

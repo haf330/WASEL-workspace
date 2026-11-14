@@ -1,5 +1,31 @@
 # WASEL — Scalable Repository Structure
 
+## Delay D3 — shared holder and staff routing — 2026-11-14
+
+Application `6e17bf5d4d923acd42d8e475ee977565e33d37cb`.
+
+`coordination/contacts.py` resolves person holders from company timeline contacts;
+current branch/virtual holders use current-branch staff then manager (M86, both
+triggers). Missing contacts flag/trace the case. Staff have a distinct participant,
+claim and message role, with fact-only limits and conditional Ask/Tell targets.
+Staff writer/reminder context is case-scoped and outgoing text is privacy-checked.
+Current-branch manager fact fallback is separate from delivery-branch report and
+decision authority. Staff may receive the relevant decision but cannot be assigned
+execution. Policy/example wording now applies staff settings to both case kinds.
+
+Staff limits appear only for participating staff. An expanded decide schema is
+selected only for branch-holder/staff cases, on a separate per-call model copy.
+The original schemas, cancellation report and trigger-neutral prompts stay intact.
+All 12 frozen cancellation inputs/calls, prompts/schemas and one report exactly
+match the preserved pre-D2a baseline; no meaningful values masked. No owner input
+difference approval is needed because the comparison is identical.
+
+All 1,991 application tests (22 new D3 checks) and Ruff pass. No real credentials
+or provider calls; mocked transport and scripted agents only, USD 0. Pure delay
+model calls remain disabled until D4; routing is verified through core/scripted
+paths, not live reasoning. D4 cards/watch/report rules and owner-authorized D5
+plays remain incomplete. `exception-entry` stays white; dashboard totals stay 39/72.
+
 ## Delay D2a — cancellation priority preserved — 2026-11-14
 
 Application `0d65424`. Owner revisions M78–M89 keep D1/D2 and choose one shared core with a cancellation
