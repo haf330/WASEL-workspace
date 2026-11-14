@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Bounded manager tasks and the stall fix — intention, 2026-11-14
+
+Owner decides that a manager task is handled in a bounded way: ask exactly what was asked of the
+named person; at most one follow-up, only if the reply does not answer the manager's question;
+report back at once in the person's words; if the answer changes the picture, say so and suggest
+the next step rather than taking it; never contact anyone else or take a new action without the
+manager. This revises fix 4a of `bd634d2`. Then the stall fix: when an action is refused with an
+instruction to wait for a reply, choose wait (fix 1 stays cancelled). Base workspace `27cdccd`,
+app `22e8229`. `decide.md` only, general wording; tests pin it; Ruff; docs and dashboard. No model
+call.
+
 ## Playbook fixes A and B, then 36 calls — intention, 2026-11-14
 
 Owner asks to apply fix A (ask which number under No Answer only when the customer's side says
