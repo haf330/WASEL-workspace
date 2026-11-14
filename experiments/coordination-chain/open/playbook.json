@@ -127,7 +127,8 @@
        "who": "merchant",
        "only_when": "the customer's account is not already known"
       }
-     ]
+     ],
+     "when_established": "Ask the driver once whether he can come at a time the customer said they can answer or receive it, judging today from the current time; then report."
     },
     {
      "id": "C_PHONE",

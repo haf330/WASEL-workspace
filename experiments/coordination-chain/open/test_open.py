@@ -375,7 +375,8 @@ def test_the_prompt_carries_the_owners_decisions():
                   "test whether someone is telling the truth",  # owner, 2026-11-13 after R135
                   "If `manager_instruction` is set, the Branch Manager gave you a task",  # owner, 2026-11-13 after R138
                   "Ask at most one follow-up, and only if the reply does not answer the manager's question",  # owner, 2026-11-14
-                  "suggest the next step rather than taking it",
+                  "name the option it opens, combining the limits people gave, rather than taking it",  # R144
+                  "Do not tell the manager what WASEL did not do or may not do",  # R144
                   "If it tells you to wait for a reply, choose `wait`; do not repeat the refused action",  # owner, 2026-11-14
                   "trust it over your memory of having reported",
                   "Never ask them about our trips, routes or drivers", "Calling the customer is part of trying to deliver",
@@ -444,6 +445,11 @@ def test_closing_messages_do_not_close_while_someone_else_must_act(tmp_path, mod
     assert "do not leave one of them as a separate unexplained reason" in report  # R143
     assert "when any of these is ruled out, the trip is ruled out" in report  # R143
     assert "Use the current time (`now_local`) to judge what is still possible today" in report  # owner, 2026-11-14
+    assert 'Never write only "decide" or "arrange the next handling"' in report  # R144
+    assert "Keep each fact with the place, time and person it was about" in report  # R144
+    assert 'Questions are not requests: if WASEL only asked questions, write "None"' in report  # R144
+    [hour] = [c for c in open_design.playbook_for("No Answer")["possible_causes"] if c["id"] == "C_HOUR"]
+    assert "Ask the driver once whether he can come at a time the customer said" in hour["when_established"]
     assert "`now_local` is the current time: use it to judge what is still possible today and on this trip" in open_design.PROMPT["decide"]
     assert "Company steps show when they were recorded, which may be after the attempt itself" in open_design.PROMPT["decide"]
     c1 = open_design.playbook_for(None)["customer_side"][0]

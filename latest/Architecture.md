@@ -1,5 +1,19 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Queued R144 fixes applied, not yet measured — 2026-11-14
+
+- **Report writer:** the suggestion names the option the facts point to by combining people's
+  stated limits, or says which limit blocks it; "decide" or "arrange the next handling" alone is
+  not allowed. Each fact stays with its place, time and person. Questions are not requests.
+- **Decider:** manager updates name the option an answer opens, keep each fact with its place and
+  time, and do not tell the manager what WASEL did not do.
+- **Playbook:** the No Answer "bad hour" cause now has an action. Ask the driver once whether he can
+  come when the customer said they can answer or receive it, judging today from the current time;
+  then report.
+
+208 offline tests and Ruff pass; the question set rebuilds. No model call. Prompts are now about
+2,300 (`decide.md`) and 890 (`write_report.md`) words. App `22e8229` unchanged; statuses stay 39/72.
+
 ## Story-consistent simulator times and the clock — 2026-11-14
 
 **Story times.** All 15 scenarios in `experiments/coordination-investigation/cases.json` now carry

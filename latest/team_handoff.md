@@ -1,5 +1,18 @@
 # Team handoff
 
+## Queued R144 fixes applied — awaiting a model check, 2026-11-14
+
+Intention `87a637f`. Applied:
+
+- **`write_report.md`:** concrete suggestions combining stated limits (never only "decide"), facts
+  kept with their place, time and person, and questions are not requests.
+- **`decide.md`:** manager updates name the option opened and say nothing about what WASEL did not
+  do.
+- **`playbook.json`:** a `when_established` action for C_HOUR.
+
+208 tests and Ruff pass. Next: the 36-call set (now on story times) and one live play. Deferred: P12.
+Later: prompt length (`decide.md` is about 2,300 words).
+
 ## Story times and the clock applied — awaiting a model check, 2026-11-14
 
 Intention `8f65f6d`; simulator `6deb1e7`.
