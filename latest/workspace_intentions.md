@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## 36 calls and a live play after the clock and R144 fixes — intention, 2026-11-14
+
+Owner authorizes 36 read-only decide calls (12 approved points × 3) on `8c9ea43`, then a live play
+of `no-answer-bad-hour` (owner plays merchant, driver and Branch Manager), reusing the owner's
+`.env` authorization for both. Base workspace `8c9ea43`, app `22e8229`. The set now uses story
+times, so it is not strictly comparable with R142. Grade against the unchanged approved labels.
+Show the play's exact outgoing words and reasons after each wake. No code or prompt change during
+either; close both records afterwards.
+
 ## Queued R144 fixes — intention, 2026-11-14
 
 Owner asks to apply the queued fixes (`730e0ae`): concrete suggestions in the report and in
