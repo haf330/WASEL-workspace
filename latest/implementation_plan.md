@@ -1,5 +1,23 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Story-consistent simulator times and the clock — 2026-11-14
+
+**Story times.** All 15 scenarios in `experiments/coordination-investigation/cases.json` now carry
+`times`: a local Beirut time for each company step and for "now" (the merchant's rejection), as
+day offsets from a delivery day. `live_probe.add_order` moves the simulated clock to those times.
+The delivery day is the first Thursday at least two days ahead, so the clock only moves forward.
+Cases without `times` keep the old 6-hour spacing. This is a test-fixture change for every agent.
+Runs before it, including R141/R142 and the question-set inputs, used the old spacing, so
+time-related comparisons with them are not like for like.
+
+**The clock.** `decide.md` now tells the decider to use `now_local` for what is still possible
+today and on this trip. It also says recorded steps may lag the attempt, stated times are
+accounts, and time gaps matter only if they change the cause or the next step. `write_report.md`
+judges "today" from `now_local`.
+
+208 offline tests (15 new, one per case's times) and Ruff pass; the question set rebuilds. No model
+call yet. App `22e8229` unchanged; statuses stay 39/72.
+
 ## R143 small points fixed, not yet measured — 2026-11-14
 
 Four small fixes after the R143 parcel play:

@@ -12,7 +12,7 @@ Fill every part. When something is not known, write "Unknown:" and what is missi
 - `driver_account`: what the driver said happened.
 - `customer_account`: what the customer said, and who passed it on.
 - `cause`: why the delivery failed, as the accounts show it, with any uncertainty. `problem_clear` is false when the cause could not be determined.
-- `this_trip`: whether a delivery on this trip is possible, ruled out or unknown, and why. Give first the reason that settles it. A delivery on this trip needs the parcel with the driver, the driver able to go there, the customer able to receive it, and what stopped it fixed: when any of these is ruled out, the trip is ruled out.
+- `this_trip`: whether a delivery on this trip is possible, ruled out or unknown, and why. Give first the reason that settles it. A delivery on this trip needs the parcel with the driver, the driver able to go there, the customer able to receive it, and what stopped it fixed: when any of these is ruled out, the trip is ruled out. Use the current time (`now_local`) to judge what is still possible today.
 - `requests_and_results`: any request WASEL itself made to someone to do something now, such as calling the number on the order, and what happened; "None" if WASEL made none. What the merchant asked for when rejecting the cancellation is not a request here: it belongs in `record_and_rejection`. The details check is not a request either; leave it out.
 - `limits`: any limit or date people gave for the next delivery, in their words.
 - `decision_needed`: what the Branch Manager needs to decide, and any fact they need to find out because nobody else could give it.

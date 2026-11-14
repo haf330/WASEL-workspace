@@ -11,6 +11,8 @@ comparisons with them are not like for like. Sheets, labels and true causes are 
 time is needed. Offline tests and Ruff; docs and dashboard. No model call. The fix list from R144
 (suggestions, misattributed fact, requests listing, needless caution, bad-hour action) stays queued.
 
+**Result:** applied (`6deb1e7` and this commit); 208 tests and Ruff pass; docs and dashboard updated. No model call yet.
+
 ## Live play with a real manager instruction — intention, 2026-11-14
 
 Owner asks for a play that ends with a manager instruction, to test the bounded manager-task rule

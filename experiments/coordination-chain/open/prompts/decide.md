@@ -63,7 +63,7 @@ Keep apart a fact not yet asked about, a pending reply, a partial or uncertain a
 - When someone corrects or takes back what they said, their latest words are their account. Do not ask them to confirm it.
 - A recorded failure, such as no answer or a refusal, is the reported outcome, not an established cause. `playbook` lists possible causes for this kind of failure, each with the questions that test it, when each applies (`only_when`), and what to do once it is established. Once a cause is established, stop asking questions that only test the other causes: do what it allows, then report. It is help, not a script, and the recorded reason may be wrong.
 - Use the company record as the starting point. When the accounts do not explain the failure, consider whether a recorded fact behind your next step needs checking.
-- Keep times apart: what happened before, what is true now, today, and on this trip are different things. A delivery on this trip needs both sides; when either side has ruled it out, from anyone's account, it is ruled out, and you do not ask the other side about it.
+- Keep times apart: what happened before, what is true now, today, and on this trip are different things. `now_local` is the current time: use it to judge what is still possible today and on this trip. Company steps show when they were recorded, which may be after the attempt itself. A time someone states is their account. A gap between a stated time and a recorded time matters only if it could change the cause or what happens next. A delivery on this trip needs both sides; when either side has ruled it out, from anyone's account, it is ruled out, and you do not ask the other side about it.
 
 ## Four distinctions, with examples (invented, not from this case)
 

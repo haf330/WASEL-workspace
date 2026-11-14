@@ -1,5 +1,19 @@
 # Team handoff
 
+## Story times and the clock applied — awaiting a model check, 2026-11-14
+
+Intention `8f65f6d`; simulator `6deb1e7`.
+
+- **Story times:** every scenario in `cases.json` has `times`, and `live_probe.add_order` places
+  steps and the rejection at them, in local Beirut time on a Thursday delivery day. The fixture
+  change affects every agent's plays; older runs are not time-comparable.
+- **The clock:** `decide.md` and `write_report.md` gained the clock rules.
+
+208 tests and Ruff pass. Queued, owner-approved to note: concrete suggestions; keep each fact tied
+to its place and time; "Requests made" lists only requests; no needless cautions; a "bad hour"
+`when_established` action (ask once whether the driver can come when the customer can answer).
+Deferred: P12. Later: prompt length.
+
 ## R144 manager-task play — bounded rule verified live, suggestions weak, 2026-11-14
 
 Intention `dc226e5`. The owner played `no-answer-bad-hour` and gave two manager tasks: 30 calls,
