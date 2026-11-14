@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M101 — cap the unconfirmed list and rerun the reader check, 2026-11-15
+
+Owner: “Yes, cap and rerun” after the M100 check stopped on `model_input_limit`. Cap the
+reader's `unconfirmed` list at the four detail fields with no duplicates; make the check
+script save every raw model output; rerun the same six cases once on configured Luna
+with private credential loading (upper bound about USD 0.05). No other change or run.
+
 ## M100 — live confirmation reader check, 2026-11-15
 
 Owner: “Yes, run the check” to one small live check of the M99 reader (about 6 calls,

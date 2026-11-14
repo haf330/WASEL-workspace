@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## M101 cap and reader rerun — intention, 2026-11-15
+
+Owner: “Yes, cap and rerun”. Bases: application `fe084f8`, workspace `1bcd21e`. In the
+application: `unconfirmed` max four, unique; offline tests; commit. In the workspace:
+check script saves raw outputs; run the six cases once; record exact reads, raw outputs,
+cost; update docs/handoff/dashboard. No other change or run.
+
 ## M100 live reader check — intention, 2026-11-15
 
 Owner: “Yes, run the check”. Bases: application `fe084f8`, workspace `c0c718e`. Add
