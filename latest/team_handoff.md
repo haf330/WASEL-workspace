@@ -19,6 +19,14 @@ requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
 
+## Delay design revised: shared core with per-trigger rules — 2026-11-14
+
+Planning only. The owner kept D1 and D2 and chose one agent with a shared core plus a
+cancellation card and a delay card, with code enforcing who must report (M78–M89). Branch staff
+contacts now apply to cancellations too (M86). Next for Codex: `latest/delay_handling_codex_plan.md`
+(D2a unpause a rejection joining a delay case; D3 routing; D4 cards, quiet wait and report; D5
+authorized live checks; D6 records). Cancellation inputs must stay identical on the 12 points.
+
 ## Delay D2 complete — 2026-11-14
 
 Reservation `215b977`; application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851` on main.

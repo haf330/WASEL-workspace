@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Revise the delay plan with the owner — intention, 2026-11-14
+
+Owner asked how delays affect cancellations, reviewed research, and answered ten questions in
+chat. Record M78–M89 and write a revised plan for Codex. Workspace `c1db97d`, app `77d0bb5`.
+Planning only; no code.
+
+**Result:** M78–M89 recorded; `latest/delay_handling_codex_plan.md` written.
+
 ## Delay D2 — durable triggers and clocks — intention, 2026-11-14
 
 Owner: “go on” after D1. Bases after fast-forward-only pulls: workspace `c671119`,

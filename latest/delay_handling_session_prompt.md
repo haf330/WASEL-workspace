@@ -1,5 +1,8 @@
 # Session prompt: delay handling on the case investigator
 
+> **Partly superseded 2026-11-14:** D1 and D2 are built (`d01ee4f`, `77d0bb5`). D3–D6 are replaced by
+> `delay_handling_codex_plan.md` (shared core with per-trigger rules, M78–M89).
+
 Written 2026-11-14 for a new coding session, from the session that moved the case investigator into
 WASEL. Workspace `c2fcd35`, application `0b111be`. Paste everything below the line.
 

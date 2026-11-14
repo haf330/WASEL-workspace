@@ -272,6 +272,28 @@ These choices do not verify company capabilities or authorize paid calls.
 | M76 | Clock investigations open with the current holder's account. Branch and virtual holders use current-branch staff, then the manager as fallback. When nobody is reachable, flag and record the gap. | Owner, six explicit yes answers, 2026-11-14 |
 | M77 | Preserve cancellation behavior; compare all 12 saved decide inputs offline, then request separate authorization for the 36-call live regression. No paid run or credential loading is authorized by this decision. | Owner, six explicit yes answers, 2026-11-14 |
 
+## Shared core with per-trigger rules — 2026-11-14
+
+The owner reviewed how delays affect cancellations and chose one agent with a shared core and
+per-trigger rules, after a short research review (OpenAI's single-agent-first and prompt-template
+advice; Anthropic's routing pattern; studies showing rule-following drops as instructions grow).
+Answers given in chat to ten numbered questions, 2026-11-14.
+
+| # | Decision | Source |
+|---|---|---|
+| M78 | Keep D1 and D2 (`d01ee4f`, `77d0bb5`); no revert. Fix one side effect now: a rejected cancellation that joins an open delay case must not stay paused behind the delay latch. | Owner, 2026-11-14 |
+| M79 | One agent: a shared core (case records, triggers, clocks, tools, messaging, reminders, manager decisions, follow-through, the investigation rules and the report writer) plus one short rules section per trigger, a cancellation card and a delay card. Code gives each case only its own card; the model never sees the other. | Owner, 2026-11-14 |
+| M80 | Mixed cases: once a rejected cancellation is part of a case, the cancellation card applies from then on and the case must report to the manager. A delay joining an open cancellation case keeps the cancellation card. | Owner, 2026-11-14 |
+| M81 | Late-limit and no-action clock cases use the delay card; there is no third card. | Owner, 2026-11-14 |
+| M82 | Code, not the prompt, enforces whether the manager hears about a case: a cancellation case cannot use the quiet wait (it reports, or closes only under M28); only delay cases may wait quietly (M71, M74); a waiting delay case woken by a new delay or a clock must report (M68(d)). Judgment calls stay with the model. | Owner, 2026-11-14 |
+| M83 | Proof for cancellations: what the agent receives on cancellation cases stays exactly as today on the 12 question-set points (IDs and times masked): prompt text, case file and schemas. Any unavoidable difference is listed and approved by the owner. Then one 36-call rerun, on the owner's go-ahead. Refines M77. | Owner, 2026-11-14 |
+| M84 | One report format, with a few fields that differ by trigger (the rejection vs the delay and what was agreed). The cancellation report schema stays as today. | Owner, 2026-11-14 |
+| M85 | M68's four report situations are a starting list for delays, to revisit after the first delay plays. | Owner, 2026-11-14 |
+| M86 | Branch staff contacts apply to rejected cancellations too: a branch or virtual holder is asked through the current branch's staff contact, then the manager as fallback. Staff give facts only; the manager still receives every cancellation report. Revises M70's and M73's "rejected cancellations are unchanged". Needs a cancellation scenario with a branch holder. | Owner, 2026-11-14 |
+| M87 | Fixes to the shared core are checked on both triggers: the cancellation question set and a small delay question set, built after the first delay plays, with owner-approved labels. | Owner, 2026-11-14 |
+| M88 | No fixed signal for splitting into two agents now; the owner will judge from results. | Owner, 2026-11-14 |
+| M89 | Prompts that do not mention the trigger stay shared and unchanged: message writer, translator, and the confirmation, decision and follow-through readers. | Owner, 2026-11-14 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
