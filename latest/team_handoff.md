@@ -13,7 +13,7 @@ Remaining:
 
 - After the merchant's "I don't know", the one allowed follow-up is still unused (optional rule
   not applied).
-- P12's note check is deferred.
+- ~~P12's note check~~ closed by the owner (2026-11-14) as not reproduced: P12 reported 3/3 in both R145 and R147 with the note sentence still in place.
 - Prompt length is for later (`decide.md` is about 2,300 words).
 
 ## Decision-after-task fix and inability rule applied — 2026-11-14
@@ -138,7 +138,7 @@ reported); the cause is not established. 36 calls, USD 0.033.
 
 Still open:
 
-- the P12 drop (deferred by the owner, 2026-11-14: run it later as 5 samples with and without the note sentence);
+- ~~the P12 drop~~ closed as not reproduced (R145 and R147 3/3);
 - the stall risk when a report is refused for owed replies (P01 would be refused live);
 - the manager-task fix, untested live;
 - ~~the stage label~~ verified correct by `test_the_stage_the_decider_sees_follows_the_case` (2026-11-14); R137's "investigating" followed a manager task;
