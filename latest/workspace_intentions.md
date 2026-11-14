@@ -1,5 +1,23 @@
 # Workspace intentions
 
+## Delay D3 — shared holder and staff routing — intention, 2026-11-14
+
+Owner: “go on start D3”. Synchronized bases: workspace `5cf00d2`, application
+`0d65424`, both main. Follow M69/M76/M83/M86 and the revised Codex plan. Resolve
+person holders directly and branch/virtual holders through current-branch staff,
+then current-branch manager; flag/trace missing reachability. Staff provide facts
+only. Keep cancellation reports going to their configured manager. Add staff to
+shared contacts, participant/claim/message identity, Ask/Tell, labels and privacy;
+expose staff limits only for participating staff and branch-specific schema targets
+only when needed. Preserve driver-case cancellation prompt, schema, input and
+report equivalence to the saved pre-D2a baseline. Pure delays remain disabled until
+D4; test their routing with scripted agents/core tools. Cover both trigger kinds,
+every contact path, manager privacy and other-order isolation. No paid calls,
+credentials, data/workbook/geography edits. Run full tests and Ruff, rebuild and
+compare baseline inputs/report; list any real differences before proceeding.
+Update product/living docs/dashboard and publish reviewed application/workspace
+commits separately. D4 cards/watch/report rules and live checks remain later work.
+
 ## Delay D2a — cancellation priority and equivalence — intention, 2026-11-14
 
 Owner supplied the revised shared-core plan and M78–M89. Bases after successful
