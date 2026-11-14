@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M104 — asking the merchant stays the agent's judgment, 2026-11-15
+
+Owner answered “Leave it to the agent” to “Should the agent always ask the merchant for the
+customer's account on rejected cancellations?” (R153 did not ask, R154 did, same sheets).
+No fixed rule: the cancellation card's existing report rule decides, unchanged. No product
+change follows. The question is closed.
+
 ## M103 — one replay after M102, 2026-11-15
 
 Owner: “Yes, one replay” to “Authorize one live replay to check the new report wording?”
