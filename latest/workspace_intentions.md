@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Delay D5 preparation — intention, 2026-11-14
+
+Owner: “let's continue”. Synchronized main bases: workspace `a218d76`, application
+`ab0b5c3`. Prepare the concrete D5 review material and offline runner support before
+requesting run approval: three invented delay/clock sheets plus one branch-holder
+cancellation sheet; owner-facing review of the actual D4 delay playbook; extend the
+workspace play tool for delay/clock/rejection starts, staff replies and controlled
+company-step observation. Keep existing cancellation scenarios and application inputs
+unchanged. Script runner entry/restart/timeline/report mechanics without provider calls.
+Review run-record snapshots so a live play remains one recorded owner-played run.
+Do not load credentials, reserve a live R-number, execute paid calls, run the bench,
+or change models/product rules. Live draft/scenario approval and each live run remain
+explicit gates under D5/M75/M77. No workbook, private data, geography or other owner's
+experiment edits. Update relevant docs/dashboard/handoff, commit and publish the
+verified preparation. Present the concrete draft and first single-run request last.
+
 ## Delay D4 — cards, quiet watching and reporting — intention, 2026-11-14
 
 Owner: “strt with D4”. Synchronized main bases: workspace `0144057`, application
