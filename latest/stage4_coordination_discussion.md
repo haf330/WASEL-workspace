@@ -232,6 +232,20 @@ history. This is why M9 exists.
 
 | M71 | When the people in a delay case agree a next step that needs no order change, the case stays open with no messages and no model calls, and closes when the next company step appears. A new delay or a clock limit before then wakes the same case (M41). | Owner, 2026-11-14 |
 
+## Delay build choices accepted — 2026-11-14
+
+The owner answered yes to each of the six takeover questions in this chat.
+These choices do not verify company capabilities or authorize paid calls.
+
+| # | Decision | Source |
+|---|---|---|
+| M72 | Detect delays through merchant-scoped Delayed events after a sequence (`poll_delays`); inspect active-order clock inputs through a separate read and scheduled `check_clocks` sweep. Simulator only; real push/poll support remains T009. | Owner, six explicit yes answers, 2026-11-14 |
+| M73 | Add a separate `branch_staff` role and contacts per branch in settings. Staff report location, actions and limits; they cannot decide or change orders. | Owner, six explicit yes answers, 2026-11-14 |
+| M74 | Close a watched delay case only when a newer company step shows the agreed next step happened. Unrelated movement keeps it open; another Delay or a clock limit wakes it for the manager. This refines M71's next-step closure. | Owner, six explicit yes answers, 2026-11-14 |
+| M75 | Reuse matching reasons and draft postponed / will be delivered next time and no reason / clock only playbook entries. The actual draft causes require owner approval before live use; these remain simulator assumptions. | Owner, six explicit yes answers, 2026-11-14 |
+| M76 | Clock investigations open with the current holder's account. Branch and virtual holders use current-branch staff, then the manager as fallback. When nobody is reachable, flag and record the gap. | Owner, six explicit yes answers, 2026-11-14 |
+| M77 | Preserve cancellation behavior; compare all 12 saved decide inputs offline, then request separate authorization for the 36-call live regression. No paid run or credential loading is authorized by this decision. | Owner, six explicit yes answers, 2026-11-14 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change

@@ -45,10 +45,10 @@ status meanings and clock inputs remain unverified under T009. Geography,
 - The 12-point builder captures decide content with scripted models. Its output
   does not by itself prove shared instructions or schemas are equivalent.
 
-## Six choices awaiting the owner
+## Six choices accepted by the owner
 
-Asked on 2026-11-14; none is accepted by silence. New accepted answers will become
-M72 onward, with their actual source and date.
+Asked and explicitly accepted on 2026-11-14 as M72–M77 in the Stage 4 ledger.
+Draft cause approval and paid-run authorization remain separate.
 
 1. Poll merchant-scoped Delayed events after a sequence; sweep active orders for
    clocks through separate reads. Recommend yes; real push/poll support stays T009.

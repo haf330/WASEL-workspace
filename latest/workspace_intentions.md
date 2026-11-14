@@ -1,5 +1,22 @@
 # Workspace intentions
 
+## Delay D1 — simulated reads and staff settings — intention, 2026-11-14
+
+Owner accepted all six takeover choices (M72–M77). Bases: workspace `dc4c51e`,
+application `0b111be`, both main, synchronized before this increment.
+Implement D1 only: durable merchant-scoped Delayed events derived from recorded
+steps; active-order clock snapshots; read-only port and simulator HTTP/client reads;
+per-branch staff settings validated like managers. No coordinator or prompt change,
+no credentials, model calls or live behavior claim. Preserve geography, private data
+and root workbook exclusions. Simulator assumptions: first In Warehouse is first
+registration; current branch is the latest step's branch (no guessed fallback);
+Delivered, Returned and Canceled are terminal, including later Paid bookkeeping.
+Orders without steps expose missing clock inputs instead of creation timestamps.
+Test cursors, restart, scope/visibility, failures, malformed data, terminal handling,
+settings and HTTP transport. Run full application tests and Ruff; update affected
+product/living docs and dashboard evidence without completing exception-entry.
+Commit/publish application and workspace separately, with explicit staged review.
+
 ## Stage 4 delay handling takeover — intention, 2026-11-14
 
 Owner requests the planning gate in `latest/delay_handling_session_prompt.md`, then
@@ -17,7 +34,7 @@ change is part of this planning checkpoint. Commit and publish verified records
 with explicit paths and the owner's identity.
 
 **Planning result:** code/ledger review recorded in `delay_handling_plan_review.md`;
-six choices asked and awaiting the owner. No product changes or live calls.
+six choices accepted as M72–M77. D1 begins under the new intention above.
 
 ## Record the owner's delay-handling decisions — intention, 2026-11-14
 
