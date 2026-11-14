@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## M103 replay — intention, 2026-11-15
+
+Owner: “Yes, one replay”. Bases: application `13c8511`, workspace `a950b6b`. Start one
+d5-cancellation-branch-holder run with `--played-by claude-from-approved-sheets`, commit the
+reservation before the first reply, answer only from the sheets, quote all agent messages,
+stop at the report. Save transcript/audit/review; update docs/dashboard/handoff. D5 stays
+incomplete. No other run.
+
 ## M102 report labels — intention, 2026-11-15
 
 Owner: “Yes, fix labels”. Bases: application `4da3bb5`, workspace `4465b91`. Custody-based

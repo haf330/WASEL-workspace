@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M103 — one replay after M102, 2026-11-15
+
+Owner: “Yes, one replay” to “Authorize one live replay to check the new report wording?”
+One live d5-cancellation-branch-holder run on application `13c8511`, configured Luna,
+private credential loading for this run. Claude plays the approved sheets, using R153's
+replies where the same questions are asked, so wording can be compared. Checks: earlier
+holder labelled “Person who held the parcel”, no assumed gender, staff still uncontacted,
+reader statuses. Stop at the manager report. No fix mid-run, other run or regression.
+
 ## M102 — report labels, 2026-11-15
 
 Owner: “Yes, fix labels”, after R151–R153 reports called the previous driver “Parcel
