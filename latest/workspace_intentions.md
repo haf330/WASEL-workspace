@@ -10,6 +10,8 @@ closes the case on the manager's words; an unclear reply goes to the decider as 
 before other cause questions. Base workspace `cf4227e`, app `22e8229`. Open experiment only; split
 unchanged; tests; Ruff; docs and dashboard. No model call.
 
+**Result:** applied; 209 tests and Ruff pass; docs and dashboard updated.
+
 ## 36 calls and a live play after the clock and R144 fixes — intention, 2026-11-14
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3) on `8c9ea43`, then a live play

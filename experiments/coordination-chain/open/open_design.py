@@ -408,7 +408,54 @@ class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
 
     # The loop
 
+    async def _decision_after_task(self, case, tools, stage) -> WakeOutcome | None:
+        """A manager message while a manager task is active is read as a decision first (owner, 2026-11-14,
+        after R146): a new task replaces the old one; a decision tells everyone and closes when nobody must
+        act; anything unclear goes to the decider as before."""
+        if stage != "investigating" or not self._manager_task(tools) or \
+                tools.wake.reason != f"reply_from_{CoordinationRole.BRANCH_MANAGER.value}":
+            return None
+        number, message = self._latest_from(tools, CoordinationRole.BRANCH_MANAGER)
+        if message is None:
+            return None
+        proposal = tools._proposal()
+        already = {e.data.get("message_id") for e in self._events(tools, "open_decision_read")}
+        if getattr(proposal, "decision_message_id", None) == message.message_id or str(message.message_id) in already:
+            return None  # this reply was already read as the decision or task
+        self._trace(case, "open_decision_read", message_id=str(message.message_id))
+        read = await self._call(tools, "read_decision", {
+            "report": proposal.text, "manager_reply": message.text, "role_limits": ROLE_LIMITS})
+        if read.kind == "unclear":
+            return None
+        quote = read.quote if read.quote and read.quote in message.text else message.text
+        if read.kind == "task":
+            self._trace(case, "manager_task", proposal_id=str(proposal.proposal_id), task=read.task or quote)
+            return None
+        self._trace(case, "open_decision_after_task", decision=read.kind, quote=quote)
+        people = [(CoordinationRole.MERCHANT, None)]
+        people += [(CoordinationRole.PARCEL_HOLDER, step) for step in self._holder_steps(tools)]
+        acting = False
+        for role, step in people:
+            if tools._contact(role, step) is None:
+                continue
+            asks = role.value in read.who_must_act
+            acting = acting or asks
+            closing = split.Message(role=role, holder_step=step, kind="result",
+                                    need=read.what_happens or "The manager has decided.")
+            problems = await self._deliver(case, tools, closing, "The manager decided.", kind="closing",
+                                           asks_to_act=asks)
+            if problems:
+                self._trace(case, "open_result", result="; ".join(problems))
+        if not acting:
+            await self._run(tools, AgentAction(thought="open", tool="close_case", basis="manager",
+                                               reason="The manager decided and everyone was told.",
+                                               message_number=number, quote=quote))
+        return WakeOutcome(tools.finished or "waiting")
+
     async def _steps(self, case, tools, stage) -> WakeOutcome:
+        decided = await self._decision_after_task(case, tools, stage)
+        if decided is not None:
+            return decided
         not_done: list[str] = []
         refused_in_a_row = 0
         for _ in range(split.MAX_STEPS_PER_WAKE):

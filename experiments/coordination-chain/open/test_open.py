@@ -377,6 +377,7 @@ def test_the_prompt_carries_the_owners_decisions():
                   "Ask at most one follow-up, and only if the reply does not answer the manager's question",  # owner, 2026-11-14
                   "name the option it opens, combining the limits people gave, rather than taking it",  # R144
                   "Do not tell the manager what WASEL did not do or may not do",  # R144
+                  "An unexplained \"I cannot\" from someone reachable is part of the cause",  # R145 P08
                   "If it tells you to wait for a reply, choose `wait`; do not repeat the refused action",  # owner, 2026-11-14
                   "trust it over your memory of having reported",
                   "Never ask them about our trips, routes or drivers", "Calling the customer is part of trying to deliver",
@@ -493,3 +494,31 @@ def test_simulated_times_follow_each_story(tmp_path, models, case):
     assert clock(seen["now_local"]) == case["times"]["now"].split()[1]
     days = {st["recorded_at_local"].split(",")[0] for st in seen["case"]["current_order"]["steps"]}
     assert len(days) == len({spec.split()[0] for spec in case["times"]["steps"]})
+
+
+def test_a_manager_decision_after_a_task_closes_the_case(tmp_path, models):
+    # R146: after a task, the manager's decision went to the decider and nobody was told (owner, 2026-11-14).
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
+    models.queue("read_decision", {"kind": "task", "quote": "ask him", "what_happens": None,
+                                   "who_must_act": ["parcel_holder"], "task": "Ask the driver if he can come at 6pm.",
+                                   "question_to_manager": None})
+    models.queue("decide", step("ask", ask=[ask("parcel_holder", "Can you come at 6pm?")]), step("wait"))
+    asyncio.run(play.reply("manager", "ask him"))
+    models.queue("decide", step("tell", tell={"to": "branch_manager", "kind": "manager_update",
+                                              "note": "The driver said: no, mornings only."}), step("wait"))
+    asyncio.run(play.reply("holder", "no, mornings only"))
+    decides = len(models.m["decide"].seen)
+    models.queue("read_decision", {"kind": "approve", "quote": "the branch will arrange a redelivery",
+                                   "what_happens": "The branch will arrange a redelivery.", "who_must_act": [],
+                                   "task": None, "question_to_manager": None})
+    asyncio.run(play.reply("manager", "fine, the branch will arrange a redelivery"))
+    assert len(models.m["decide"].seen) == decides  # read as a decision, not handed to the decider
+    assert "closed" in play.status().lower()
+    closings = [seen for seen in models.m["write_message"].seen if seen.get("kind") == "closing"]
+    assert [c["to"] for c in closings] == ["merchant", "parcel_holder"]
+    assert "open_decision_after_task" in [e.kind for e in play._trace()]

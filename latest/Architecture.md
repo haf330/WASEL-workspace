@@ -1,5 +1,23 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Manager decisions after a task, and the inability rule — 2026-11-14
+
+**Decisions after a task (fixes the R146 defect).** While a manager task is active,
+`OpenAgent._decision_after_task` reads each new manager message with the decision reader first. A
+message already recorded as the decision is skipped.
+
+- **A new task** replaces the instruction.
+- **A decision** sends closing messages to the merchant and each holder, and closes the case on the
+  manager's words when nobody must act.
+- **An unclear reply** goes to the decider as before.
+
+**Inability rule (R145 P08).** `decide.md` adds: an unexplained "I cannot" from someone reachable is
+part of the cause, so ask why before other cause questions.
+
+Limitation: if a post-task decision asks someone to act, its follow-through still runs through the
+decider rather than the split follow-through path. 209 offline tests and Ruff pass. No model call.
+App `22e8229` unchanged; statuses stay 39/72.
+
 ## Queued R144 fixes applied, not yet measured — 2026-11-14
 
 - **Report writer:** the suggestion names the option the facts point to by combining people's

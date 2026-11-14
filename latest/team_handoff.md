@@ -1,5 +1,15 @@
 # Team handoff
 
+## Decision-after-task fix and inability rule applied — 2026-11-14
+
+Intention `393d915`. `OpenAgent._decision_after_task` (open only) reads manager messages while a
+task is active, skips already-read replies, replaces tasks, and sends closings and closes on
+decisions. Test: `test_a_manager_decision_after_a_task_closes_the_case`. `decide.md` gained the
+inability rule (pinned). 209 tests and Ruff pass.
+
+Not yet measured. Optional and not applied: remind the agent that "I don't know" from the merchant
+is the case for its one follow-up. Deferred: P12 note check. Later: prompt length.
+
 ## R145 (33/36) and R146 Claude-played live check — 2026-11-14
 
 Intention `365ead8`.
