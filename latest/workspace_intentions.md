@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Stage-label check, then a live play with a manager task — intention, 2026-11-14
+
+Owner asks for both. Base workspace `111bb46`, app `22e8229`. (1) Offline: a test that walks a
+case through report, a later reply, and a manager task, and checks the `stage` the decider sees at
+each step; fix only if wrong. (2) Live: play `parcel-never-with-driver` on open (not replayed since
+the playbook changes), ending with a real manager instruction, to test the bounded manager-task
+rule, the stall fix, the closing messages and the playbook. Owner plays merchant, driver and
+Branch Manager. Show exact outgoing words and reasons after each wake. No code or prompt change
+during the play; reuse the owner's `.env` authorization; usage/diagnostics in scratch. Close the
+record afterwards.
+
 ## Bounded manager tasks and the stall fix — intention, 2026-11-14
 
 Owner decides that a manager task is handled in a bounded way: ask exactly what was asked of the
