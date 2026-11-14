@@ -1,5 +1,24 @@
 # Workspace intentions
 
+## Delay D2 — durable triggers and clocks — intention, 2026-11-14
+
+Owner: “go on” after D1. Bases after fast-forward-only pulls: workspace `c671119`,
+application `d01ee4f`, both main. Build D2 under M6–M8, M41–M44, M72 and the
+accepted takeover plan: poll Delayed steps; sweep both branch clocks; defer night
+expiries to 08:00 Beirut; log missing inputs; attach every new trigger to one open
+case per merchant/order; retain trigger evidence, trace and pending wake atomically.
+Preserve cancellation openings, source attribution and merchant isolation. No
+merchant opening claim/participant for delays. Test replay, closure/new trigger,
+concurrent opens, migration and interruption/restart. Clock identity includes its
+basis and configured limit: first registration/delivery branch for late, current
+step/current branch for inactivity. Repeating an unchanged expiry is not a trigger.
+Missing current branch/step means skip/log the no-action clock, without fallback.
+Keep new delay wakes deferred for the current cancellation-only investigator until
+D4; scripted agents validate D2. No prompt/role/routing change, credential loading,
+paid call or geography/private data/workbook access. Run full tests and Ruff, update
+living/product docs and dashboard without changing completion statuses, then publish
+separate reviewed application/workspace commits. Stop at the increment boundary.
+
 ## Delay D1 — simulated reads and staff settings — intention, 2026-11-14
 
 Owner accepted all six takeover choices (M72–M77). Bases: workspace `dc4c51e`,
