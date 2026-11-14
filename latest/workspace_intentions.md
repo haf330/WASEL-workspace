@@ -6,6 +6,14 @@ Owner: “Yes, run it”. Bases: application `f62b2aa`, workspace `ce35a1e`. `bu
 ignored scratch, compare inputs with R149's fixed inputs, `run_set.py --samples 3`, hand
 grades in the run folder, comparison with R149, docs/dashboard/handoff. No label change.
 
+**Result:** M111 regression: the 12 approved cancellation points rebuilt on app `f62b2aa` (inputs
+match R149's apart from random ids/times), three decide calls each. Hand grades: 35
+acceptable, 1 other, 0 unacceptable (R149: 36 acceptable). The other is P04 sample 3,
+which proposed a report while the merchant's question was pending; that action is outside
+P04's labels and the code would refuse it. Same inputs and prompt as R149, so sampling
+variation. 36 calls, no retries, USD 0.033326050. D5 remaining: the delay question set
+(draft after the plays; owner approves labels). Record, grades and review in R157.
+
 ## M109 clock handover play — intention, 2026-11-15
 
 Owner: “Yes, run it”. Bases: application `0a01e7e`, workspace `9f84a85`. Start

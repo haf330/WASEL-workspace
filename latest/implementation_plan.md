@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## R157 — cancellation regression 35/36 + 1 other — 2026-11-15
+
+M111 regression: the 12 approved cancellation points rebuilt on app `f62b2aa` (inputs
+match R149's apart from random ids/times), three decide calls each. Hand grades: 35
+acceptable, 1 other, 0 unacceptable (R149: 36 acceptable). The other is P04 sample 3,
+which proposed a report while the merchant's question was pending; that action is outside
+P04's labels and the code would refuse it. Same inputs and prompt as R149, so sampling
+variation. 36 calls, no retries, USD 0.033326050. D5 remaining: the delay question set
+(draft after the plays; owner approves labels). Record, grades and review in R157.
+
 ## R156 — clock handover play, closed on handover — 2026-11-15
 
 M109 first live clock handover play on app `0a01e7e`, Claude playing the approved sheets.

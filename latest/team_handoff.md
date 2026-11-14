@@ -1,5 +1,15 @@
 # Team handoff
 
+## R157 — cancellation regression 35/36 + 1 other — 2026-11-15
+
+M111 regression: the 12 approved cancellation points rebuilt on app `f62b2aa` (inputs
+match R149's apart from random ids/times), three decide calls each. Hand grades: 35
+acceptable, 1 other, 0 unacceptable (R149: 36 acceptable). The other is P04 sample 3,
+which proposed a report while the merchant's question was pending; that action is outside
+P04's labels and the code would refuse it. Same inputs and prompt as R149, so sampling
+variation. 36 calls, no retries, USD 0.033326050. D5 remaining: the delay question set
+(draft after the plays; owner approves labels). Record, grades and review in R157.
+
 ## R156 — clock handover play, closed on handover — 2026-11-15
 
 M109 first live clock handover play on app `0a01e7e`, Claude playing the approved sheets.
@@ -172,7 +182,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | All four D5 sheets played (R150–R156); D5 left: 36-call regression and delay question set; clock sheet names an unsupported status; no further run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 plays done (R150–R156) and regression R157 (35 acceptable, 1 other); D5 left: delay question set; clock sheet names an unsupported status; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
