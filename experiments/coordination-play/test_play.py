@@ -428,3 +428,18 @@ def test_cli_list_and_company_step_never_load_credentials(
     assert "No agent wake" in capsys.readouterr().out
     assert not any(m.seen for m in models.m.values())
     assert not play.case_ids
+
+
+def test_codex_role_play_is_attributed_without_claiming_owner_replies(folder, models, records):
+    play = tool.Play.create(
+        tool.find_case("d5-first-delay-driver-resolves"),
+        folder,
+        "Offline actor attribution.",
+        models.factory,
+        records,
+        played_by="codex-from-approved-sheets",
+    )
+    play.finish("Offline metadata check; no live run.")
+    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    assert manifest["played_by"] == "codex-from-approved-sheets"
+    assert manifest["summary"]["played_by"] == "codex-from-approved-sheets"

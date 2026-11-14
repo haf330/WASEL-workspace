@@ -187,6 +187,7 @@ class Play:
         records=RECORDS,
         agent="investigation",
         second: dict | None = None,
+        played_by: str = "owner",
     ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
 
@@ -217,16 +218,20 @@ class Play:
         )
         record.manifest["scenario_sheets"] = {"primary": case, "second": second}
         record.manifest["entry"] = d5.entry(case)
+        record.manifest["played_by"] = played_by
         record.manifest["simulation"] = {
             key: [value.model_dump(mode="json") for value in getattr(company.settings, key)]
             for key in ("branch_staff", "branch_managers", "coordination_limits")
         } | {"timings": company.settings.coordination_timings.model_dump(mode="json")}
         record._save()
         run_records.explain(
-            records, record.manifest["id"], "In progress: the owner is playing the people by hand."
+            records,
+            record.manifest["id"],
+            f"In progress: {played_by} is playing the approved role sheets.",
         )
         meta = {
             "scenario": case["id"],
+            "played_by": played_by,
             "scenario_sheet": case,
             "second_sheet": second,
             "company_updates": [],
@@ -792,7 +797,7 @@ class Play:
             "case_runs": 1,
             "entry": d5.entry(self.case),
             "case_state": self._case_state(),
-            "played_by": "owner",
+            "played_by": self.meta.get("played_by", "owner"),
             "conclusion_kind": kind,
             "expected_conclusion": self.case["expected_conclusion"],
             "conclusion_as_expected": int(kind == self.case["expected_conclusion"]),
