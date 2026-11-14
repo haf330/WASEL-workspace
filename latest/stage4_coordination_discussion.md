@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M107 — one home for manager-only unknowns, 2026-11-15
+
+Owner: “Yes, rework it” after M106 showed R154's report still giving “whether a driver can
+deliver today” under limits and again, as a task, under the decision. A fact only the
+Branch Manager can establish is written once, under `decision_needed`; `limits` holds only
+limits people gave and other unknowns. Replaces M105's report sentence. Includes the
+proposed check: one live report-writer call on replayed R154, private credential loading.
+An intentional M83 report-prompt difference. No other change or run.
+
 ## M106 — live check of the M105 prompts, 2026-11-15
 
 Owner: “Yes, run the check” to a small live check of both M105 prompts (about 4 calls),

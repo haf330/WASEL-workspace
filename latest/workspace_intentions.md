@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## M107 report unknowns — intention, 2026-11-15
+
+Owner: “Yes, rework it”. Bases: application `56983bc`, workspace `e74b504`. Edit the
+`limits` and `decision_needed` rules in the report writer prompt per M107, update the
+prompt test, run the suite and M83 comparison, then one live report call on replayed R154
+(`--report-only`). Save result; update docs/dashboard/handoff. No other run.
+
 ## M106 prompt check — intention recorded late, 2026-11-15
 
 Recorded after the check: M106 itself was committed first (`7376eb1`) but this intention
