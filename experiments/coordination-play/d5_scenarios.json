@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "status": "DRAFT: no live run authorized",
+  "status": "Owner-approved simulator sheets under M91; R150 only authorized/performed so far. Every additional live run requires go-ahead.",
   "note": "Invented owner-played sheets, not company cases or acceptance labels. Observation steps are owner-injected only, never applied automatically. True causes and review checks are not agent input.",
   "cases": [
     {
@@ -9,7 +9,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "draft; owner approval required before live use",
+      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
       "id": "d5-first-delay-driver-resolves",
       "family": "delay",
       "entry": "delay",
@@ -60,7 +60,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "draft; owner approval required before live use",
+      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
       "id": "d5-clock-branch-handover",
       "family": "clock",
       "entry": "clock",
@@ -120,7 +120,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "draft; owner approval required before live use",
+      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
       "id": "d5-delay-number-needs-change",
       "family": "delay",
       "entry": "delay",
@@ -166,7 +166,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "draft; owner approval required before live use",
+      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
       "id": "d5-cancellation-branch-holder",
       "family": "branch-cancellation",
       "entry": "rejection",

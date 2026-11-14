@@ -73,3 +73,15 @@ Offline checks (scripted models, temporary records, no credentials):
 uv run --project WASEL pytest experiments/coordination-play/test_play.py experiments/coordination-runs/test_run_records.py -q
 uv run --project WASEL ruff check --config WASEL/pyproject.toml experiments/coordination-play/play.py experiments/coordination-play/d5_fixtures.py experiments/coordination-play/test_play.py
 ```
+
+## First authorized D5 result — R150, 2026-11-14
+
+M91 approves the exact packet and four sheets. For R150 only, the owner asked Codex to play
+roles from the approved sheets; `Play.create(..., played_by="codex-from-approved-sheets")`
+records that truthfully instead of claiming owner replies. The run followed quiet wait to
+matching delivery closure: six live model calls, $0.003546545 reported, no retries/corrections,
+no manager proposal and one holder message. One unchanged simulated hour added no calls.
+A minor source-attribution inference appeared in internal notes. See R150's review/transcript
+under `experiments/coordination-runs/runs/`. This is one easy positive case, not full D5
+acceptance. Other runs/replay/regression remain separately authorized steps. Thirty offline
+runner/record checks pass after the attribution change. No product behavior changed for R150.

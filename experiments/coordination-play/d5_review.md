@@ -1,6 +1,9 @@
-# D5 review packet — draft, 2026-11-14
+# D5 review packet — approved under M91, 2026-11-14
 
-No live run, credential loading or semantic acceptance is recorded by this preparation.
+Prepared before live use; the owner approved this exact draft and these four sheets under M91.
+R150 is the first authorized run: Codex played the approved roles at the owner's request.
+The original preparation text below is retained as the reviewed scope, not a new approval request.
+R150's result is in experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/review.md.
 Application baseline: `ab0b5c3`. Product rules are M68/M74/M79–M90. Real company support remains T009.
 
 ## What needs approval

@@ -1,5 +1,36 @@
 # Stage 4 coordination discussion
 
+## First live delay result — R150, 2026-11-14
+
+Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; no runtime change.
+
+R150 completed at application behavior `ab0b5c3`, runner `66ade73`, reservation
+`4f91879`; owner M91 authorized this one run and Codex role-play. Luna/Azure asked only
+the holder, accepted the exact quoted agreement, watched quietly and closed after the
+conductor explicitly recorded the approved simulated Delivered observation. One outbound
+message and one Codex-played reply; no merchant/manager contact or proposal. Three wakes,
+six model calls, no retries/output corrections; all calls reported cost, USD 0.003546545.
+The one-hour no-change interval added zero calls/messages/cost. No unchanged timeline
+check was due in that hour; D4 offline evidence covers due-but-unchanged checks.
+
+Minor internal attribution ambiguity: the driver stated the phone was silent without
+naming who said it; model notes made that explicitly customer-relayed words. The fact
+matched the sheet, the precise source was inferred; it was not sent to another person.
+No product behavior was fixed or changed, no replay/other scenario/regression executed.
+Codex knew the expected outcome, so this was one easy positive case, not independent
+human evidence or full D5 acceptance. Draft/four-sheet approval is now marked under M91;
+scenario facts/steps/checks are unchanged. The runner records actual role-player identity.
+
+R150 manifest/explanation, raw results, verbatim transcript, phase audit and review are
+saved under `experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/`.
+All recorded runs have explanations. Thirty offline runner/record checks and 2,013
+application tests pass; touched runner files pass Ruff. Runtime prompts/schema/playbook
+unchanged. Credentials loaded only for R150; usage/diagnostics/DBs stay in ignored scratch.
+No secret, workbook, WASEL/data or geography changes. Product/living docs and dashboard
+updated; source/export/static checks and unchanged tracked 39/72 verified, no visual QA.
+Other authorized-scope work is complete; D5 overall remains incomplete pending separately
+authorized plays/regression and later delay labels. Report exact published refs at finish.
+
 ## D5 approval and run mode — 2026-11-14
 
 | ID | Accepted decision | Source |

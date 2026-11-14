@@ -1,0 +1,35 @@
+{
+  "before_quiet_hour": {
+    "model_attempts": 5,
+    "outbound_count": 1,
+    "reported_cost_usd": "0.002778180"
+  },
+  "agreement": {
+    "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+    "sources": [
+      {
+        "message_id": "6e26dbae-b261-472b-a299-14c3c607c7fa",
+        "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01",
+        "actor_reference": "synthetic:driver-7",
+        "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+      }
+    ],
+    "agreed_at_step": 1,
+    "trigger_references": [
+      "sim-delay:SIM-bad20bfc6138424fb4f9e557f012742f-000001:1"
+    ],
+    "agreed_at": "2026-11-19T08:14:52.930169Z"
+  },
+  "after_quiet_hour": {
+    "model_attempts": 5,
+    "outbound_count": 1,
+    "reported_cost_usd": "0.002778180"
+  },
+  "after_delivery_check": {
+    "model_attempts": 6,
+    "outbound_count": 1,
+    "reported_cost_usd": "0.003546545",
+    "is_open": false,
+    "proposals": 0
+  }
+}

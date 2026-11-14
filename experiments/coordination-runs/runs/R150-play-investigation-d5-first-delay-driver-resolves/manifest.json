@@ -2,10 +2,10 @@
  "id": "R150",
  "probe": "play",
  "label": "play-investigation-d5-first-delay-driver-resolves",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-14T19:37:14+00:00",
  "change": "First authorized D5 delay play after D4; Codex plays approved role sheets under M91. No product change or replay.",
- "explanation": "In progress: codex-from-approved-sheets is playing the approved role sheets.",
+ "explanation": "Expected delay path observed in one live run: asked only the holder, saved an exact quoted agreement, made zero model calls/messages during one simulated quiet hour, and closed on the next timeline check after the explicit simulated Delivered observation. Six model calls across three wakes; provider-reported cost $0.003546545, known for all calls; no retries/corrections, no manager proposal, one outbound message and one Codex-played reply. Codex followed the approved sheet, not an independent human or people model. Minor attribution ambiguity in internal notes: the driver reply stated the phone was silent without naming who said so, while notes made it an explicit customer statement relayed by the driver. The fact matches the sheet but that precise source was inferred. No product fix/replay, other scenario or 36-call regression performed; D5 remains incomplete.",
  "application": {
   "commit": "ab0b5c3",
   "changed_files": []
@@ -2551,5 +2551,56 @@
    "timeline_check_hours": 24,
    "retry_minutes": 15
   }
- }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-19T08:14:33.078740+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-bad20bfc6138424fb4f9e557f012742f-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-bad20bfc6138424fb4f9e557f012742f-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-bad20bfc6138424fb4f9e557f012742f-000001: Please tell me what happened with this delivery.\n\nمن فضلك أخبرني ماذا حدث مع هذا التوصيل."
+  },
+  {
+   "at": "2026-11-19T08:14:38.516171+00:00",
+   "who": "Parcel holder said",
+   "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+  }
+ ],
+ "company_updates": [
+  {
+   "order": "SIM-bad20bfc6138424fb4f9e557f012742f-000001",
+   "status": "Delivered",
+   "holder": "driver",
+   "reason": null,
+   "detail": "Delivery completed.",
+   "at": "2026-11-19T09:14:54.369802+00:00"
+  }
+ ],
+ "finished_at": "2026-11-14T19:42:20+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "delay",
+  "case_state": "closed (Company step 2 is newer than the saved agreement and records delivery completed, showing the agreed delivery on this trip happened. (company step 2))",
+  "played_by": "codex-from-approved-sheets",
+  "conclusion_kind": null,
+  "expected_conclusion": "quiet_then_close",
+  "went_back": 0,
+  "agent_cost_usd": "0.003546545",
+  "handling_outcome": "closed_without_report"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ],
+ "assessment": {
+  "cause": "Matched the approved missed-call/callback account; this is one simple positive case.",
+  "attribution": "Correct driver quote/source identity. Minor internal inference: phone-on-silent fact was attributed explicitly to customer words although the reply did not specify that speaker.",
+  "question_relevance": "One broad first-hand account question, combined with the fixed details check; no merchant/manager contact.",
+  "stopping": "Quiet wait after the quoted agreement; no calls/messages in the one-hour no-change interval; closed on matching newer Delivered step.",
+  "authority": "No manager proposal or order change by WASEL. Delivered step was injected explicitly by the test conductor as the approved simulated company observation.",
+  "human_burden": "One outbound message and one Codex-played driver reply. Not an independent human burden measure."
+ },
+ "phase_audit": "phase_audit.json",
+ "review_report": "review.md",
+ "verbatim_transcript": "transcript.md"
 }

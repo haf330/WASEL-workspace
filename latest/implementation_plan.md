@@ -1,5 +1,31 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## First live delay check — R150, 2026-11-14
+
+Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; run behavior remains `ab0b5c3`.
+
+M91 approves the exact delay draft/four sheets and one first No Answer run, with Codex
+playing roles from the approved sheets and private credentials for that run. R150 on
+application `ab0b5c3` followed the expected holder account → exact quoted agreement →
+quiet watch → matching Delivered-step closure path. One holder message/reply, zero
+merchant/manager contacts or proposals, six live model calls over three wakes, no
+retries/output corrections. Provider-reported cost: USD 0.003546545, known for all calls.
+One unchanged simulated hour added zero calls/messages; the next scheduled check after
+an explicit conductor-supplied delivery observation closed the case.
+
+The run is recorded under `experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/`
+with review, exact transcript, raw results and phase audit. One minor internal attribution
+inference remains: a driver-stated phone-on-silent fact became explicit customer-relayed
+words, although that speaker was not named in the reply. No outward error followed.
+Codex knew the sheet/outcome, so this is an easy positive example, not independent human
+or broad reliability evidence. No product behavior was fixed or changed for this run.
+
+Runner attribution now records who played the roles (30 offline runner/record checks).
+All 2,013 application tests pass. Product/living docs and dashboard record this limited
+live evidence; tracked scope stays 39/72 and `exception-entry` stays incomplete. Other
+live cases, any replay and the 36-call regression need separate authorization; delay
+question-set labels still follow the plays. T009/real integration remain open.
+
 ## Delay D5 preparation — ready for owner review, 2026-11-14
 
 Workspace-only preparation against unchanged application `ab0b5c3`. The play tool now

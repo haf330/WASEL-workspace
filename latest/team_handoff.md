@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active D5 first No Answer live run: M91 approves packet, credential loading and Codex role-play for one run; no replay/other run authorized; app `ab0b5c3` |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 authorized R150 only (completed) | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R150 complete: expected quiet-watch/closure path, 6 calls, USD 0.003546545; minor internal attribution inference; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,37 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## R150 complete — 2026-11-14
+
+Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; no runtime change.
+
+R150 completed at application behavior `ab0b5c3`, runner `66ade73`, reservation
+`4f91879`; owner M91 authorized this one run and Codex role-play. Luna/Azure asked only
+the holder, accepted the exact quoted agreement, watched quietly and closed after the
+conductor explicitly recorded the approved simulated Delivered observation. One outbound
+message and one Codex-played reply; no merchant/manager contact or proposal. Three wakes,
+six model calls, no retries/output corrections; all calls reported cost, USD 0.003546545.
+The one-hour no-change interval added zero calls/messages/cost. No unchanged timeline
+check was due in that hour; D4 offline evidence covers due-but-unchanged checks.
+
+Minor internal attribution ambiguity: the driver stated the phone was silent without
+naming who said it; model notes made that explicitly customer-relayed words. The fact
+matched the sheet, the precise source was inferred; it was not sent to another person.
+No product behavior was fixed or changed, no replay/other scenario/regression executed.
+Codex knew the expected outcome, so this was one easy positive case, not independent
+human evidence or full D5 acceptance. Draft/four-sheet approval is now marked under M91;
+scenario facts/steps/checks are unchanged. The runner records actual role-player identity.
+
+R150 manifest/explanation, raw results, verbatim transcript, phase audit and review are
+saved under `experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/`.
+All recorded runs have explanations. Thirty offline runner/record checks and 2,013
+application tests pass; touched runner files pass Ruff. Runtime prompts/schema/playbook
+unchanged. Credentials loaded only for R150; usage/diagnostics/DBs stay in ignored scratch.
+No secret, workbook, WASEL/data or geography changes. Product/living docs and dashboard
+updated; source/export/static checks and unchanged tracked 39/72 verified, no visual QA.
+Other authorized-scope work is complete; D5 overall remains incomplete pending separately
+authorized plays/regression and later delay labels. Report exact published refs at finish.
 
 ## Delay D5 preparation ready — 2026-11-14
 

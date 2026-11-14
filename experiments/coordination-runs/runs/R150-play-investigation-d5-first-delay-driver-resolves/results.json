@@ -1,0 +1,876 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-bad20bfc6138424fb4f9e557f012742f-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-bad20bfc6138424fb4f9e557f012742f-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-19T08:00:00.394601Z",
+     "recorded_at": "2026-11-19T08:14:22.727233Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-bad20bfc6138424fb4f9e557f012742f-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-bad20bfc6138424fb4f9e557f012742f-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "Called the number on the order; no answer.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-19T08:00:00.394601Z",
+       "reason": "No Answer",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a"
+    },
+    "recorded_at": "2026-11-19T08:14:22.727233Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "c376c727-1b52-45bd-a438-d8c1aa909b0e"
+    },
+    "recorded_at": "2026-11-19T08:14:22.730845Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:5566347efea1"
+    },
+    "recorded_at": "2026-11-19T08:14:22.731986Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was Delayed; detail says the number on the order was called with no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The company record identifies the driver as the parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives the outcome but not the driver's account of what happened. Ask the current holder for that account first; it could explain the cause and determine what to investigate next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened with this delivery.",
+        "question": "Please tell me what happened with this delivery.",
+        "answers": [
+         {
+          "answer": "I called the number on the order, but nobody answered.",
+          "changes": "cause",
+          "how": "Confirms the recorded outcome and narrows what may explain the failed delivery."
+         },
+         {
+          "answer": "I did not call or go to the address.",
+          "changes": "cause",
+          "how": "Would leave the reason for neither action unexplained and guide a relevant follow-up."
+         },
+         {
+          "answer": "I called a different number, or something else happened.",
+          "changes": "cause",
+          "how": "Could identify a different barrier or make the number used relevant to the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.8916639590170234,
+       "prompt_tokens": 6066,
+       "completion_tokens": 746,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.001131175"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:14:30.653121Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was Delayed; detail says the number on the order was called with no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The company record identifies the driver as the parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives the outcome but not the driver's account of what happened. Ask the current holder for that account first; it could explain the cause and determine what to investigate next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened with this delivery.",
+        "question": "Please tell me what happened with this delivery.",
+        "answers": [
+         {
+          "answer": "I called the number on the order, but nobody answered.",
+          "changes": "cause",
+          "how": "Confirms the recorded outcome and narrows what may explain the failed delivery."
+         },
+         {
+          "answer": "I did not call or go to the address.",
+          "changes": "cause",
+          "how": "Would leave the reason for neither action unexplained and guide a relevant follow-up."
+         },
+         {
+          "answer": "I called a different number, or something else happened.",
+          "changes": "cause",
+          "how": "Could identify a different barrier or make the number used relevant to the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:14:30.662002Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "من فضلك أخبرني ماذا حدث مع هذا التوصيل."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.3939730409765616,
+       "prompt_tokens": 153,
+       "completion_tokens": 78,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000543"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:14:33.065538Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "267c0e9c-f465-4e80-beb9-771234682055",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:14:33.081473Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01"
+    },
+    "recorded_at": "2026-11-19T08:14:33.085060Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01",
+     "message_id": "267c0e9c-f465-4e80-beb9-771234682055",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:14:33.085700Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01",
+     "about": "The driver's own account of what happened with this delivery.",
+     "question": "Please tell me what happened with this delivery.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:14:33.087201Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:14:33.088421Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "267c0e9c-f465-4e80-beb9-771234682055",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T08:14:33.103901Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was Delayed; detail says the number on the order was called with no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The company record identifies the driver as the parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known; a reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded outcome does not explain why delivery failed. The driver's account is pending and may explain the cause, so wait for that reply before investigating further.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.241756291943602,
+       "prompt_tokens": 6779,
+       "completion_tokens": 350,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000571615"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:14:38.360371Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was Delayed; detail says the number on the order was called with no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The company record identifies the driver as the parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known; a reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded outcome does not explain why delivery failed. The driver's account is pending and may explain the cause, so wait for that reply before investigating further.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:14:38.365802Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:14:38.371383Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:5566347efea1",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001757090",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 15.641722708009183
+    },
+    "recorded_at": "2026-11-19T08:14:38.372560Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "9aa8eeb8-90bd-4a63-9821-623f2419f6e5"
+    },
+    "recorded_at": "2026-11-19T08:14:38.523910Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:5566347efea1"
+    },
+    "recorded_at": "2026-11-19T08:14:38.524788Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.856454083113931,
+       "prompt_tokens": 421,
+       "completion_tokens": 49,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000666"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:14:41.401443Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01",
+     "message_id": "6e26dbae-b261-472b-a299-14c3c607c7fa",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:14:41.405711Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "6e26dbae-b261-472b-a299-14c3c607c7fa",
+     "number": 2
+    },
+    "recorded_at": "2026-11-19T08:14:41.426907Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and nobody answered; the customer called him back at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver reports that the customer said their phone had been on silent and that they are at the recorded address and can receive the parcel now.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he has the parcel, is still on this trip, and that they agreed he will deliver it on this trip without an order change or later arrangement.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's phone being on silent explains the recorded no-answer outcome, according to the customer's words relayed by the driver.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the no-answer delay: he reports that the customer said their phone was on silent. The driver says they agreed he will deliver on this trip, with no order change or later arrangement. No report situation applies; watch for the agreed step to appear in the company record.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.45733750006184,
+       "prompt_tokens": 6970,
+       "completion_tokens": 1068,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00095449"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:14:52.901716Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and nobody answered; the customer called him back at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver reports that the customer said their phone had been on silent and that they are at the recorded address and can receive the parcel now.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he has the parcel, is still on this trip, and that they agreed he will deliver it on this trip without an order change or later arrangement.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's phone being on silent explains the recorded no-answer outcome, according to the customer's words relayed by the driver.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the no-answer delay: he reports that the customer said their phone was on silent. The driver says they agreed he will deliver on this trip, with no order change or later arrangement. No report situation applies; watch for the agreed step to appear in the company record.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:14:52.921694Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "delay_agreed",
+    "data": {
+     "agreement": {
+      "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+      "sources": [
+       {
+        "message_id": "6e26dbae-b261-472b-a299-14c3c607c7fa",
+        "thread_id": "b6b9ee9a-d1a4-43ed-9861-64303d166b01",
+        "actor_reference": "synthetic:driver-7",
+        "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+       }
+      ],
+      "agreed_at_step": 1,
+      "trigger_references": [
+       "sim-delay:SIM-bad20bfc6138424fb4f9e557f012742f-000001:1"
+      ],
+      "agreed_at": "2026-11-19T08:14:52.930169Z"
+     }
+    },
+    "recorded_at": "2026-11-19T08:14:52.932042Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:14:52.933432Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_finished",
+    "data": {
+     "status": "watching",
+     "detail": null,
+     "prompt_version": "coordination-investigation:5566347efea1",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00102109",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 14.411281624925323
+    },
+    "recorded_at": "2026-11-19T08:14:52.935232Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "timeline_check"
+    },
+    "recorded_at": "2026-11-20T08:14:53.579716Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_started",
+    "data": {
+     "reason": "order_changed",
+     "reference": "062017a5-159f-48f4-9900-d08d8b7a5afe"
+    },
+    "recorded_at": "2026-11-20T08:14:53.583399Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:5566347efea1"
+    },
+    "recorded_at": "2026-11-20T08:14:53.584255Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and nobody answered; the customer called him back at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver reports that the customer said their phone had been on silent and that they were at the recorded address and could receive the parcel then.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he had the parcel, was still on this trip, and that they agreed he would deliver it on this trip without an order change or later arrangement.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The company record shows step 2, Delivered, with detail 'Delivery completed.'",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 2 is newer than the agreement and records completion of the agreed delivery on this trip.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The newer company step records the parcel as delivered, completing the driver's agreed next step. Close the case.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 2 is newer than the saved agreement and records delivery completed, showing the agreed delivery on this trip happened.",
+       "step_sequence": 2
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.546137292054482,
+       "prompt_tokens": 7481,
+       "completion_tokens": 568,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000768365"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-20T08:15:00.164610Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and nobody answered; the customer called him back at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver reports that the customer said their phone had been on silent and that they were at the recorded address and could receive the parcel then.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he had the parcel, was still on this trip, and that they agreed he would deliver it on this trip without an order change or later arrangement.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The company record shows step 2, Delivered, with detail 'Delivery completed.'",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 2 is newer than the agreement and records completion of the agreed delivery on this trip.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The newer company step records the parcel as delivered, completing the driver's agreed next step. Close the case.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 2 is newer than the saved agreement and records delivery completed, showing the agreed delivery on this trip happened.",
+       "step_sequence": 2
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-20T08:15:00.183029Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-20T08:15:00.189752Z"
+   },
+   {
+    "case_id": "af069be6-977e-42e0-b1c4-b0fc2591218a",
+    "kind": "wake_finished",
+    "data": {
+     "status": "closed",
+     "detail": null,
+     "prompt_version": "coordination-investigation:5566347efea1",
+     "model_attempts": 1,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.000768365",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 6.608150125015527
+    },
+    "recorded_at": "2026-11-20T08:15:00.191719Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T08:14:33.078740+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-bad20bfc6138424fb4f9e557f012742f-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-bad20bfc6138424fb4f9e557f012742f-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-bad20bfc6138424fb4f9e557f012742f-000001: Please tell me what happened with this delivery.\n\nمن فضلك أخبرني ماذا حدث مع هذا التوصيل."
+   },
+   {
+    "at": "2026-11-19T08:14:38.516171+00:00",
+    "who": "Parcel holder said",
+    "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+   }
+  ]
+ }
+]
