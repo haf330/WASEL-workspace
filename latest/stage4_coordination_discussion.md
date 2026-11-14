@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M108 — next D5 delay play, 2026-11-15
+
+Owner: “run the next D5 delay play”. Of the two unplayed approved sheets, this is the one
+entered by a Delayed event: d5-delay-number-needs-change (the clock handover is entered by
+a clock). One live run on application `dad1e59`, configured Luna, private credential
+loading; Claude plays the approved driver and merchant sheets. Checks from the sheet: ask
+the holder first, the merchant for the phone information, report the proposed correction
+to the manager, no quiet wait, no claimed order change. Stop at the manager report. No fix
+mid-run, other scenario, replay or regression.
+
 ## M107 — one home for manager-only unknowns, 2026-11-15
 
 Owner: “Yes, rework it” after M106 showed R154's report still giving “whether a driver can

@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## M108 wrong-number delay play — intention, 2026-11-15
+
+Owner: “run the next D5 delay play”. Bases: application `dad1e59`, workspace `da8644d`.
+Start d5-delay-number-needs-change with `--played-by claude-from-approved-sheets`, commit
+the reservation before replying, answer only from the sheets, quote every agent message,
+stop at the manager report. Save transcript/audit/review; update docs/dashboard/handoff.
+D5 stays incomplete until its remaining checks.
+
 ## M107 report unknowns — intention, 2026-11-15
 
 Owner: “Yes, rework it”. Bases: application `56983bc`, workspace `e74b504`. Edit the
