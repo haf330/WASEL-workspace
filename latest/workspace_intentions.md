@@ -8,6 +8,14 @@ once on configured Luna with the M99 reader prompt/schema; usage/diagnostics in 
 scratch. Save exact replies, reads, expected statuses and cost; update docs/handoff.
 No product change, repeat or other run.
 
+**Result:** Script `experiments/coordination-reader-check/check.py` on app `fe084f8`, run once.
+The first case failed with `model_input_limit` and no read was returned. The model
+loop appends each unusable output before its two retries; passing the 150,000-byte input
+limit means the outputs were very long. Most likely the unbounded `unconfirmed` list
+repeated until the 16,000-token output cap. Raw outputs were not saved. The ledger
+reserved an upper bound of USD 0.0431826 (about five calls); the actual reported cost
+was not captured. No other case ran. Stopped to ask the owner before spending more.
+
 ## Confirmation reader fix M99 — intention, 2026-11-14
 
 Owner: “fix the confirmation reader first”. Bases: application `cf8e757`, workspace

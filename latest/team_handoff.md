@@ -1,5 +1,15 @@
 # Team handoff
 
+## M100 reader check stopped — 2026-11-15
+
+Script `experiments/coordination-reader-check/check.py` on app `fe084f8`, run once.
+The first case failed with `model_input_limit` and no read was returned. The model
+loop appends each unusable output before its two retries; passing the 150,000-byte input
+limit means the outputs were very long. Most likely the unbounded `unconfirmed` list
+repeated until the 16,000-token output cap. Raw outputs were not saved. The ledger
+reserved an upper bound of USD 0.0431826 (about five calls); the actual reported cost
+was not captured. No other case ran. Stopped to ask the owner before spending more.
+
 ## Confirmation reader fix M99 — 2026-11-14
 
 Application `fe084f8eddf62b07935056a73e180d09648df6c5`; decision M99 at workspace `b908a2c`.
