@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## M100 live reader check — intention, 2026-11-15
+
+Owner: “Yes, run the check”. Bases: application `fe084f8`, workspace `c0c718e`. Add
+`experiments/coordination-reader-check/` (script, six fixed cases, offline-safe), run it
+once on configured Luna with the M99 reader prompt/schema; usage/diagnostics in ignored
+scratch. Save exact replies, reads, expected statuses and cost; update docs/handoff.
+No product change, repeat or other run.
+
 ## Confirmation reader fix M99 — intention, 2026-11-14
 
 Owner: “fix the confirmation reader first”. Bases: application `cf8e757`, workspace

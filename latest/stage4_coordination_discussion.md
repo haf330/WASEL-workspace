@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M100 — live confirmation reader check, 2026-11-15
+
+Owner: “Yes, run the check” to one small live check of the M99 reader (about 6 calls,
+under USD 0.01) on configured Luna, with private credential loading for this check. Six
+fixed replies, read once each: the R151 staff and R153 driver replies, plus confirmed,
+corrected, not-addressed and mixed controls. Result is evidence, not a reliability score;
+no product change, play, regression or repeat is included.
+
 ## M99 — confirmation reader handles stated unknowns, 2026-11-14
 
 Owner: “fix the confirmation reader first”, after R151 (staff) and R153 (driver) both had
