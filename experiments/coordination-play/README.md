@@ -1,50 +1,75 @@
-# Owner plays the people (M66)
+# Owner-played coordination checks
 
-The automated tests are in doubt, so the owner plays the merchant, parcel holder and Branch Manager by hand against the
-rejected-cancellation agent. Scenarios come from `experiments/coordination-investigation/cases.json`. All data is invented.
+The owner plays the merchant, parcel holder, branch staff and Branch Manager in chat.
+`play.py` calls the application's shared case investigator on the settings copied from
+`WASEL/examples/coordination-decision.toml`. The configured model is Luna; there is no reviewer
+or alternate product agent. `open` is only a compatibility name for older saved plays.
+All orders, contacts and sheets are invented. No company connection or WhatsApp send exists.
 
-Needs application branch `stage4-agent-redesign`. Runs `live_coordinator` with `agent_kind="reviewed"`: agent on
-`WASEL/examples/coordination-decision.toml` (Luna), reviewer on `WASEL/examples/coordination-reviewer-haiku.toml` (M65).
-`start`, `reply` and `wait` can make paid calls. A wake can take minutes. `start --agent chain` plays the rough loop in `experiments/coordination-chain/` instead. `start --agent split` plays the split test copy, on Luna only with no reviewer (owner, 2026-11-06).
+D5 review material is in [d5_review.md](d5_review.md). The 15 existing cancellation stories remain
+in `experiments/coordination-investigation/cases.json`; four additional **draft** sheets are in
+[d5_scenarios.json](d5_scenarios.json). Each D5 sheet declares a delay, clock or rejection entry.
+They are single-order plays. Legacy two-order cancellation plays still support `--second`.
 
-The owner replies in chat and the coding agent runs these commands. From the workspace root:
+D5 requires owner approval of the actual draft and scenario sheets before live use, and separate
+authorization for each run. Listing sheets and offline tests use no credentials or paid calls.
+A `start`, `reply`, `wait` or `poll` can call a live model. Do not run them without authorization.
+No 15-story bench is authorized. Quote every agent message verbatim in chat before commenting.
+
+From the workspace root:
 
 ```bash
 uv run --project WASEL python experiments/coordination-play/play.py list
+# Only after approval for this single run:
+uv run --project WASEL python experiments/coordination-play/play.py start d5-first-delay-driver-resolves --change "First D5 owner-played delay check after D4."
 ```
 
+| Command | Behavior |
+| --- | --- |
+| `show` | Scenario, record, story times and private sheets; no model call. |
+| `messages [--all]` | Exact new/all messages per person, including staff; no model call. |
+| `reply merchant\|holder\|staff\|manager "text"` | Owner reply through the real coordinator; can make paid calls. |
+| `wait --hours 2` | Move simulator time and handle scheduled deadlines; can make paid calls. Stops when a message goes out. |
+| `step "Delivered" --holder driver --detail "Observed delivery."` | Record an explicit simulated company observation, **without waking the agent or calling a model**. No expected step is applied automatically. `--second` targets the second legacy order. |
+| `poll` | Explicitly sweep rejections, Delayed events and clocks; fresh triggers can make paid calls. |
+| `status` | Case/watch state, time, deadlines and reported cost. |
+| `trace [--json]` | Saved reasoning and calls; only show it when asked or after the play. |
+| `answer` | The draft's true cause and expected conclusion; hidden by default. |
+| `finish --result "What this run showed."` | Finish the run record with the transcript and company observations; no model call. |
+
+`step` records what the owner says happened. It is a simulator operation, never a WASEL company
+write. A normal movement is seen at the next timeline check during `wait`. A new `Delayed` step
+is detected by `poll`. An unchanged quiet-watch check should send nothing and call no model.
+An observed matching step can close the watch; the model must judge the match. A new delay/clock
+after agreement requires reporting. An injected movement is not proof of real company behavior.
+
+Each play saves databases and metadata under ignored `scratch/coordination-play/`. `current`
+selects a play; starting another leaves old folders intact. Its model settings, usage ledger and
+diagnostics also stay in that play folder. Only the two output paths differ from the application
+settings; model/provider/prices/limits are unchanged. Credentials are loaded only by authorized
+live commands, never by `list`, data-only `step` or an offline test. Do not open `WASEL/data/`.
+
+The simulator clock is held between commands, apart from wake execution time. Story times use
+Asia/Beirut. D5 clock fixtures leave enough future room for their older registration/last step;
+they do not backdate the simulator or change the product's clock rules.
+
+`start` reserves one `R###` record through `experiments/coordination-runs/run_records.py` before
+its first model call. Commit that reservation before continuing the play. It records application
+and workspace versions, exact runtime/cards/schemas/playbook, copied model settings, entry kind,
+scenario sheets and simulator contacts/timings. The play reloads saved sheets/settings. Finish
+with a written explanation; transcript and owner-injected observations remain in the run record.
+Make any general fix between runs, then start a new recorded replay. Do not silently change an
+ongoing run's code or evidence. No live R-number is reserved during D5 preparation.
+
+A D5 finish records a structural handling outcome, such as watching or closed without a report.
+It does **not** automatically grade the draft expectation as a semantic pass. The owner sees
+all sheets and therefore knows more than a real participant. One play shows behavior, not a
+reliability score. Replies are not checked against sheets. The small delay question set is to
+be drafted **after** the first plays, with labels approved by the owner (M87).
+
+Offline checks (scripted models, temporary records, no credentials):
+
 ```bash
-uv run --project WASEL python experiments/coordination-play/play.py start phone-label-wrong-nobody-answers --change "What changed since the last run, and why."
-```
-
-| Command | What it does |
-|---|---|
-| `show` | Scenario, order details and each person's private sheet |
-| `messages` | The agent's new messages per person; `--all` for the whole conversation |
-| `reply merchant\|holder\|manager "text"` | Reply as that person, and wake the agent |
-| `wait --hours 2` | Nobody replies, and the clock moves |
-| `status` | Case state, clock, next deadlines and cost |
-| `trace` | The agent's and reviewer's reasoning; `--json` for all of it |
-| `answer` | The scenario's true cause |
-| `finish --result "What it showed."` | Close the run record, with the conversation in it |
-
-**What stays hidden.** The trace and true cause appear only on request, so they do not bias the replies. Show them at the end,
-or when the owner asks. A failed wake is always reported, because the owner would otherwise wait for nothing.
-
-**Clock.** It moves only with `wait`, plus the seconds a wake takes. `wait` fires deadlines one at a time and stops as soon as the
-agent sends something, so a person can answer that message.
-
-**Saved state.** One folder per play under ignored `scratch/coordination-play/`; `current` names the running one. Starting another
-scenario leaves the old folder in place, but the commands then follow the new one.
-
-**Run record.** `start` opens an `R###` entry in `experiments/coordination-runs/` (M53), with "in progress" as its explanation until
-`finish` replaces it. Commit that entry when starting, so the number is reserved.
-
-Limits: the owner sees every sheet, so they know more than any real person would. One play is one run, so it shows behaviour and is
-not a score. Nothing here checks the owner's replies against the sheets.
-
-Offline checks use a scripted model, with no key or paid calls:
-
-```bash
-uv run --project WASEL pytest experiments/coordination-play/test_play.py -q
+uv run --project WASEL pytest experiments/coordination-play/test_play.py experiments/coordination-runs/test_run_records.py -q
+uv run --project WASEL ruff check --config WASEL/pyproject.toml experiments/coordination-play/play.py experiments/coordination-play/d5_fixtures.py experiments/coordination-play/test_play.py
 ```

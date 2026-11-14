@@ -1,6 +1,6 @@
 """Offline checks of the play tool with the application's case investigator on scripted models.
 
-    uv run --project WASEL pytest experiments/coordination-play/test_play.py -q
+uv run --project WASEL pytest experiments/coordination-play/test_play.py -q
 """
 
 import asyncio
@@ -49,9 +49,15 @@ def folder(tmp_path):
 
 
 def started(folder, models, records):
-    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records)
-    models.queue("decide", step("ask", ask=[ask("parcel_holder", "What happened when you called?")]),
-                 step("ask", ask=[ask("merchant", "What did the customer tell you?")]), step("wait"))
+    play = tool.Play.create(
+        tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records
+    )
+    models.queue(
+        "decide",
+        step("ask", ask=[ask("parcel_holder", "What happened when you called?")]),
+        step("ask", ask=[ask("merchant", "What did the customer tell you?")]),
+        step("wait"),
+    )
     asyncio.run(play.open_case())
     return play
 
@@ -62,8 +68,11 @@ def again(folder, models):
 
 
 def test_every_scenario_is_listed_with_its_sheets_and_no_answer_given_away(folder, models, records):
-    assert len(tool.load_cases()) == 15
-    play = tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records)
+    assert len(tool.load_cases()) == 19
+    assert len(tool.d5.cases()) == 4
+    play = tool.Play.create(
+        tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records
+    )
     text = play.briefing()
     assert "03 765432" in text and "Wrong Number" in text and "night shifts" in text
     assert "Parcel holder" in text and "Branch Manager" in text
@@ -72,8 +81,13 @@ def test_every_scenario_is_listed_with_its_sheets_and_no_answer_given_away(folde
 
 
 def test_silent_person_is_marked_so_the_owner_does_not_reply(folder, models, records):
-    play = tool.Play.create(tool.find_case("phone-record-wrong-silent-driver"), folder, "Offline check.",
-                            models.factory, records)
+    play = tool.Play.create(
+        tool.find_case("phone-record-wrong-silent-driver"),
+        folder,
+        "Offline check.",
+        models.factory,
+        records,
+    )
     assert "Stays silent" in play.briefing()
 
 
@@ -118,8 +132,11 @@ def test_wait_fires_the_reminder_and_stops_so_the_person_can_answer(folder, mode
     play = started(folder, models, records)
     play.new_messages()
     before = play.company.state.now()
-    models.queue("write_message", {"text": "Just checking on our question.", "arabic_text": None},
-                 {"text": "Just checking on our question.", "arabic_text": None})
+    models.queue(
+        "write_message",
+        {"text": "Just checking on our question.", "arabic_text": None},
+        {"text": "Just checking on our question.", "arabic_text": None},
+    )
     note = asyncio.run(play.wait(24))
     assert "Stopped early" in note
     assert "Just checking on our question." in play.new_messages()
@@ -129,8 +146,11 @@ def test_wait_fires_the_reminder_and_stops_so_the_person_can_answer(folder, mode
 
 def test_wait_for_full_silence_wakes_the_agent(folder, models, records):
     play = started(folder, models, records)
-    models.queue("write_message", {"text": "Reminder.", "arabic_text": None},
-                 {"text": "Reminder.", "arabic_text": None})
+    models.queue(
+        "write_message",
+        {"text": "Reminder.", "arabic_text": None},
+        {"text": "Reminder.", "arabic_text": None},
+    )
     asyncio.run(play.wait(24))
     models.queue("decide", step("report"))
     models.queue("write_report", {**REPORT, "driver_account": "Unknown: the driver did not reply."})
@@ -152,7 +172,9 @@ def test_real_time_between_commands_does_not_move_the_clock(folder, models, reco
     assert abs((after - before).total_seconds()) < 5
 
 
-def test_a_failed_wake_is_reported_once_and_retried_without_losing_the_reply(folder, models, records):
+def test_a_failed_wake_is_reported_once_and_retried_without_losing_the_reply(
+    folder, models, records
+):
     play = started(folder, models, records)
     play.new_messages()
     models.m["decide"] = Failing(models.m["decide"])
@@ -186,14 +208,223 @@ def test_finish_keeps_the_owner_replies_in_the_run_record(folder, models, record
     assert (folder / "results.json").is_file()
 
 
-def test_the_live_setup_uses_the_applications_investigator_on_luna(monkeypatch):
+def test_the_live_setup_uses_the_applications_investigator_on_luna(monkeypatch, tmp_path):
     seen = {}
 
     def capture(*args, **kwargs):
         seen.update(kwargs, settings=args[4])
 
     monkeypatch.setattr(tool, "live_coordinator", capture)
-    tool.live_factory("store", "messaging", "company", "policy", "clock")
+    from types import SimpleNamespace
+
+    company = SimpleNamespace(
+        settings=SimpleNamespace(application_database=tmp_path / "application.sqlite3")
+    )
+    tool.live_factory("store", "messaging", company, "policy", "clock")
     assert seen["settings"].name == "coordination-decision.toml"
     assert "gpt-6-luna" in seen["settings"].read_text(encoding="utf-8")
     assert "agent_kind" not in seen and tool.FACTORIES["open"] is tool.live_factory
+
+
+@pytest.mark.parametrize(
+    "scenario,kind,target",
+    [
+        ("d5-first-delay-driver-resolves", "delay", "Parcel holder"),
+        ("d5-clock-branch-handover", "clock", "Branch staff"),
+        ("d5-delay-number-needs-change", "delay", "Parcel holder"),
+        ("d5-cancellation-branch-holder", "rejection", "Branch staff"),
+    ],
+)
+def test_d5_starts_from_the_actual_trigger_and_current_holder(
+    folder, models, records, scenario, kind, target
+):
+    play = tool.Play.create(
+        tool.find_case(scenario), folder, "Offline D5 check.", models.factory, records
+    )
+    models.queue("decide", step("ask", ask=[ask("parcel_holder", "What happened?")]))
+    models.m["decide"].default = step("wait")
+    asyncio.run(play.open_case())
+    assert len(play.case_ids) == 1
+    triggers = play.store.case_triggers(tool.probe.MERCHANT, play.case_id)
+    assert {t.trigger for t in triggers} == (
+        {"late_limit", "no_action_limit"}
+        if kind == "clock"
+        else {"rejected_cancellation"}
+        if kind == "rejection"
+        else {"delay"}
+    )
+    assert f"[To {target}" in play.new_messages()
+    assert bool(play.store.case_claims(tool.probe.MERCHANT, play.case_id)) == (kind == "rejection")
+    seen = models.m["decide"].seen[0]
+    assert seen.get("rules_card", "cancellation") == (
+        "cancellation" if kind == "rejection" else "delay"
+    )
+    assert "True cause:" not in play.briefing()
+    assert "true_cause" not in seen
+    assert play.case["true_cause"] not in json.dumps(seen)
+    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    assert manifest["scenario_sheets"]["primary"] == play.case
+    assert manifest["entry"] == kind
+    assert manifest["runtime"]["rules_cards"] == tool.investigation.CARDS
+    assert "branch_staff" in manifest["simulation"]
+
+
+def test_d5_case_and_settings_snapshots_survive_catalog_changes(
+    folder, models, records, monkeypatch
+):
+    case = tool.find_case("d5-first-delay-driver-resolves")
+    tool.Play.create(case, folder, "Offline D5 check.", models.factory, records)
+    settings = tool.agent_settings_in(folder)
+    before = settings.read_text()
+    monkeypatch.setattr(
+        tool, "find_case", lambda _: (_ for _ in ()).throw(AssertionError("Catalog was read"))
+    )
+    monkeypatch.setattr(tool, "AGENT_SETTINGS", folder / "missing-source.toml")
+    assert again(folder, models).case == case
+    # Reading saved model settings does not overwrite them from a changed source.
+    assert tool.agent_settings_in(folder).read_text() == before
+
+
+def test_d5_staff_reply_is_persisted_and_shown_verbatim(folder, models, records):
+    play = tool.Play.create(
+        tool.find_case("d5-clock-branch-handover"),
+        folder,
+        "Offline D5 check.",
+        models.factory,
+        records,
+    )
+    models.queue("decide", step("ask", ask=[ask("branch_staff", "Where is the parcel?")]))
+    models.m["decide"].default = step("wait")
+    asyncio.run(play.open_case())
+    play.save()
+    resumed = again(folder, models)
+    assert asyncio.run(resumed.reply("staff", "The parcel is on the shelf.")) == ""
+    assert "Branch staff said" in resumed.all_messages()
+    assert "The parcel is on the shelf." in resumed.all_messages()
+    assert any(
+        c.role == "branch_staff"
+        for c in resumed.store.case_claims(tool.probe.MERCHANT, resumed.case_id)
+    )
+
+
+def test_d5_owner_observation_is_not_automatic_and_quiet_close_is_recorded(folder, models, records):
+    play = tool.Play.create(
+        tool.find_case("d5-first-delay-driver-resolves"),
+        folder,
+        "Offline D5 check.",
+        models.factory,
+        records,
+    )
+    models.queue("decide", step("ask", ask=[ask("parcel_holder", "What happened?")]))
+    models.m["decide"].default = step("wait")
+    asyncio.run(play.open_case())
+    quote = "The customer called back. We agreed I will deliver on this trip."
+
+    def agree(_):
+        number = next(
+            m["number"] for m in models.m["decide"].seen[-1]["messages"] if m.get("text") == quote
+        )
+        return step(
+            "quiet_wait",
+            agreement={
+                "next_step": "Delivery on this trip",
+                "sources": [{"message": number, "quote": quote}],
+            },
+        )
+
+    models.m["decide"].default = agree
+    asyncio.run(play.reply("holder", quote))
+    models.m["decide"].default = step("wait")
+    assert "watching agreed next step" in play.status()
+    calls = sum(len(m.seen) for m in models.m.values())
+    asyncio.run(play.wait(24))
+    assert sum(len(m.seen) for m in models.m.values()) == calls
+    note = play.company_step("Delivered", "driver", detail="Explicit owner observation.")
+    assert "No agent wake" in note and sum(len(m.seen) for m in models.m.values()) == calls
+    play.save()
+    resumed = again(folder, models)
+    assert resumed.meta["company_updates"][0]["status"] == "Delivered"
+    models.queue(
+        "decide",
+        step(
+            "close", closing={"step_sequence": 2, "reason": "Delivered shows the agreed delivery."}
+        ),
+    )
+    asyncio.run(resumed.wait(24))
+    assert "closed" in resumed.status()
+    resumed.finish("Offline mechanics only.")
+    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    assert manifest["summary"]["handling_outcome"] == "closed_without_report"
+    assert "conclusion_as_expected" not in manifest["summary"]
+    assert manifest["company_updates"][0]["detail"] == "Explicit owner observation."
+
+
+def test_d5_poll_records_new_delay_in_same_case(folder, models, records):
+    play = tool.Play.create(
+        tool.find_case("d5-first-delay-driver-resolves"),
+        folder,
+        "Offline D5 check.",
+        models.factory,
+        records,
+    )
+    models.queue("decide", step("ask", ask=[ask("parcel_holder", "What happened?")]))
+    models.m["decide"].default = step("wait")
+    asyncio.run(play.open_case())
+    play.company_step("Delayed", "driver", reason="No Answer")
+    before = play.case_ids
+    asyncio.run(play.poll())
+    assert play.case_ids == before
+    assert len(play.store.case_triggers(tool.probe.MERCHANT, play.case_id)) == 2
+
+
+def test_play_settings_keep_usage_in_ignored_play_folder_and_model_unchanged(folder):
+    import tomllib
+
+    folder.mkdir()
+    source = tomllib.loads(tool.AGENT_SETTINGS.read_text())
+    generated = tomllib.loads(tool.agent_settings_in(folder).read_text())
+    for key in ("usage_ledger", "diagnostics_file"):
+        assert Path(generated[key]).parent == folder
+        source.pop(key)
+        generated.pop(key)
+    assert source == generated
+    assert not (folder / "coordination-usage.sqlite3").exists()
+
+
+def test_d5_single_order_limit_does_not_create_run_record(folder, models, records):
+    with pytest.raises(ValueError, match="single-order"):
+        tool.Play.create(
+            tool.find_case("d5-first-delay-driver-resolves"),
+            folder,
+            "Offline D5 check.",
+            models.factory,
+            records,
+            second=tool.find_case(SCENARIO),
+        )
+    assert not folder.exists() and not records.exists()
+
+
+def test_cli_list_and_company_step_never_load_credentials(
+    folder, models, records, monkeypatch, capsys
+):
+    play = tool.Play.create(
+        tool.find_case("d5-first-delay-driver-resolves"),
+        folder,
+        "Offline CLI check.",
+        models.factory,
+        records,
+    )
+
+    def forbidden(*args):
+        raise AssertionError("A data-only command loaded credentials")
+
+    monkeypatch.setattr(tool, "prepare_live", forbidden)
+    monkeypatch.setattr(tool, "current_folder", lambda: folder)
+    monkeypatch.setattr(sys, "argv", ["play.py", "list"])
+    tool.main()
+    assert "d5-clock-branch-handover" in capsys.readouterr().out
+    monkeypatch.setattr(sys, "argv", ["play.py", "step", "Delivered", "--holder", "driver"])
+    tool.main()
+    assert "No agent wake" in capsys.readouterr().out
+    assert not any(m.seen for m in models.m.values())
+    assert not play.case_ids

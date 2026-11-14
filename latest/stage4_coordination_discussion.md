@@ -1,5 +1,33 @@
 # Stage 4 coordination discussion
 
+## Delay D5 preparation result — 2026-11-14
+
+Application remains `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation
+`99d57b0`. Workspace play runner now supports delay/clock/rejection starts, staff replies,
+explicit data-only company steps and event/clock polling. Legacy 15 cancellation stories
+are unchanged. D5 catalog has four draft sheets; review packet includes their private
+facts/checks and exact product draft with SHA-256. Saved plays/records capture sheets,
+entry, runtime/cards/schemas, simulator contacts/timings, transcript and owner observations.
+Per-play copied model settings relocate only usage/diagnostics to ignored scratch; no
+model/provider/price/limit change. Expected company moves never happen automatically;
+D5 structural outcomes are not semantic pass marks. README stale retired-agent text fixed.
+
+All 29 offline runner/record tests pass (23 play tests, six run-record tests), plus 2,013
+application tests. Touched Python files pass Ruff check/format. Exact 12-point inputs,
+scripted calls, prompt/schema registries and one report match pre-D2a baseline; capture
+`scratch/coordination-delay-d5-prep/equivalence`. No real credentials/provider calls,
+no live R-number reserved, USD 0. Product README/guide reviewed; no app edit/commit needed.
+Living docs and dashboard record preparation, not live acceptance. Renderer static/syntax,
+exact source embedding and unchanged tracked 39/72 states verified; no visual QA.
+
+Ready for owner review: `experiments/coordination-play/d5_review.md`. Request approval of
+the actual draft/sheets and authorization for only the first No Answer owner-played run,
+including private credential loading for that run. D5 explicitly requires those approvals;
+continuation alone was not treated as specific live-run authorization. Subsequent replay,
+branch-holder cancellation play and 36-call regression need separate go-ahead. Delay
+question-set labels are drafted after the plays. Keep D5 incomplete until live evidence.
+Workbook untouched/untracked; no private data/geography edits. Both repositories stay main.
+
 ## Delay D4 implementation result — 2026-11-14
 
 Application `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation `6717c53`. D4 mechanics

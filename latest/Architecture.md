@@ -1,5 +1,27 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Delay D5 preparation — ready for owner review, 2026-11-14
+
+Workspace-only preparation against unchanged application `ab0b5c3`. The play tool now
+opens from delay/clock/rejection sources, supports staff replies and explicit simulated
+company observations, and retains the 15 cancellation stories unchanged. Four separate
+D5 drafts (three delay/clock plus branch-holder cancellation) and the exact hashed delay
+playbook are presented in `experiments/coordination-play/d5_review.md`. None is approved
+or played by this preparation; first request is one owner-played No Answer run only.
+
+New plays keep copied model settings, usage and diagnostics in their ignored play folder.
+Only output paths differ; configured Luna/providers/prices/limits stay unchanged. Runtime,
+scenario sheets, contacts/timings, transcript and owner observations are captured through
+run records. No expected company movement is applied automatically, and draft handling
+outcomes are not semantic scores. Read/data-only commands do not load credentials.
+
+29 offline runner/record checks, application suite (2,013 tests), Ruff and exact 12-point
+cancellation/call/prompt/schema plus report equivalence pass. Output is ignored under
+`scratch/coordination-delay-d5-prep/equivalence`. Product README and coordination guide
+reviewed; no product behavior change or application commit needed. No credentials, live
+R-number, provider calls or cost. D5 live plays/regression and later approved delay labels
+remain incomplete. Dashboard scope stays 39/72; `exception-entry` stays incomplete.
+
 ## Delay D4 — cards, quiet watching and reporting — 2026-11-14
 
 Application `ab0b5c3aac37d1a385527223932cd101d727208c`.
