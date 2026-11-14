@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Stage 4 delay handling takeover — intention, 2026-11-14
+
+Owner requests the planning gate in `latest/delay_handling_session_prompt.md`, then
+small verified increments D1–D6 after the open behavior choices are answered.
+Bases after successful fast-forward-only pulls: workspace
+`29bccbb4cf1b692540712995c461cff8201c911e`; application
+`0b111be4672777491ff3fbc3e9ee15e544f439d9`, both `main`.
+This session owns coordination delay planning and, once settled, its implementation.
+Read the current decisions and code, check the proposed reads, roles, closure,
+playbook and cancellation regression plan, and ask the owner the unresolved choices.
+Record answers before product changes. Preserve geography ownership and files,
+the root workbook and `WASEL/data/`; do not open those data sources. No credentials
+or paid calls without authorization for the specific run. No model or product
+change is part of this planning checkpoint. Commit and publish verified records
+with explicit paths and the owner's identity.
+
 ## Record the owner's delay-handling decisions — intention, 2026-11-14
 
 Owner answered the delay-handling questions after the investigator move (workspace `a85c4b1`, app
