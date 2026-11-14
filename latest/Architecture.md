@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R155 — wrong-number delay play — 2026-11-15
+
+M108 first live wrong-number delay play on app `dad1e59`, Claude playing the approved
+sheets. Delay card throughout. Holder asked first, then the merchant only for the
+customer's number; an order-change report reached the configured manager proposing
+03 112222 and stating WASEL has not changed the order. No quiet wait, no claim the driver
+misdialled. Reads: driver `not_confirmed` (all four), merchant `corrected` phone. Nine
+calls, no retries/corrections, USD 0.006879385. Minor: “Errors on the record” says the phone
+“was corrected by the merchant”, which could read as already changed. Case open at the
+report. D5 remaining: clock play, 36-call regression, delay question set. No further run
+authorized. Record, transcript, audit and review are in the R155 run folder.
+
 ## M107 report unknowns — fixed on R154 — 2026-11-15
 
 App `5df2040`: a fact only the Branch Manager can establish goes only in `decision_needed`;

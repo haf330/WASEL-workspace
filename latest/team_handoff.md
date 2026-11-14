@@ -1,5 +1,17 @@
 # Team handoff
 
+## R155 — wrong-number delay play — 2026-11-15
+
+M108 first live wrong-number delay play on app `dad1e59`, Claude playing the approved
+sheets. Delay card throughout. Holder asked first, then the merchant only for the
+customer's number; an order-change report reached the configured manager proposing
+03 112222 and stating WASEL has not changed the order. No quiet wait, no claim the driver
+misdialled. Reads: driver `not_confirmed` (all four), merchant `corrected` phone. Nine
+calls, no retries/corrections, USD 0.006879385. Minor: “Errors on the record” says the phone
+“was corrected by the merchant”, which could read as already changed. Case open at the
+report. D5 remaining: clock play, 36-call regression, delay question set. No further run
+authorized. Record, transcript, audit and review are in the R155 run folder.
+
 ## M107 report unknowns — fixed on R154 — 2026-11-15
 
 App `5df2040`: a fact only the Branch Manager can establish goes only in `decision_needed`;
@@ -148,7 +160,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Reader (M101) and labels (R154) verified live once each at app `13c8511`; M104 leaves merchant asking to the agent; no further run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R155 wrong-number delay play reported correctly at app `dad1e59`; D5 left: clock play, 36-call regression, delay question set; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

@@ -111,3 +111,9 @@ allowed in the sandbox network settings.
 Under M103, Claude replayed the branch-holder sheets on `13c8511`. The earlier driver was
 labelled "Person who held the parcel", the report used "they", staff got no message and the
 driver's stated unknown read `not_confirmed`. Eight calls, $0.005590495. See R154's review.
+
+## Wrong-number delay play — R155, 2026-11-15
+
+Under M108, Claude played d5-delay-number-needs-change on `dad1e59`. The agent asked the driver,
+then the merchant for the number, and sent an order-change report proposing 03 112222 without
+changing the order. Nine calls, $0.006879385. See R155's review.
