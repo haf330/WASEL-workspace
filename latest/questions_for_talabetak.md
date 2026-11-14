@@ -181,6 +181,9 @@ WhatsApp CRM automatically asks the merchant; the deck says the Branch Manager e
 request after the driver returns and the merchant approves through CS. Which is current,
 per branch? When a merchant rejects, who changes the order back, and where is the
 merchant's reason stored? Can a request come before any delivery attempt?
+The owner says branch- and merchant-requested cancellations are handled directly and do not
+need WASEL (M97, 2026-11-14). Does the order record show who requested a cancellation (driver,
+branch or merchant), so WASEL can take only driver requests?
 
 **WhatsApp CRM.** Which product is it? Can WASEL read merchant replies and send through it,
 or does it need its own number? What is the plan for moving work from CS, and who owns a

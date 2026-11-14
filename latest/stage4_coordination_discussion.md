@@ -1,5 +1,25 @@
 # Stage 4 coordination discussion
 
+## M94–M97 — branch staff scope revised, 2026-11-14
+
+Owner, after reviewing how D3 added staff to cancellations (R151/R152): on a rejected
+cancellation staff hold the parcel but did not see the failed delivery; the driver and
+the merchant are the people to ask. Staff stay in the case in case they hold a fact
+nobody else can give. Answered “yes to all three” to the proposals below, plus a note.
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M94 | Rejected cancellations: branch staff get no opening message (no details check). The agent may ask staff only for a specific fact about where the parcel is or its condition that the record and the people who held it cannot give, and must name that fact. Code enforces it: staff are asked only after every reachable person who held the parcel was asked and either answered or was reminded, and the question must name the missing custody or condition fact. Revises M86 for cancellations; M86 routing (staff then manager fallback) stays for delays. | Owner, 2026-11-14 |
+| M95 | Branch staff never receive the customer-details check, on either trigger: they can only read the label or record that the check repeats. Delays keep staff as the first contact for a branch holder (M86). | Owner, 2026-11-14 |
+| M96 | When the parcel is at a branch with a staff contact, staff are still told the manager's decision (facts only, never assigned execution), even if they were never asked anything. Keeps M86's decision telling. | Owner, 2026-11-14 |
+| M97 | Cancellations requested by the branch or the merchant do not need WASEL: those responsible handle them directly. WASEL's cancellation cases are driver-requested cancellations that the merchant rejected. The current company record read does not say who requested a cancellation, so WASEL cannot yet filter on it; that field is a T009 question. | Owner, 2026-11-14 |
+
+M94 changes what the agent receives only on cancellation cases with a branch-holder
+staff contact. The 12 frozen M83 points have no staff, so they are expected to stay
+identical; any difference goes to the owner under M83/M89. The confirmation reader's
+false `confirmed` (R151) and the report's staff attribution (`AccountSide.source`)
+are separate open findings, not part of M94–M97.
+
 ## M93 — owner-played replay, 2026-11-14
 
 Owner: “tell em what is the scenario and play it with me”. Authorize one live

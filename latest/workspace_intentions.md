@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Branch staff scope M94–M97 — intention, 2026-11-14
+
+Owner reviewed how D3 put staff into cancellations and answered “yes to all three”,
+adding that branch/merchant-requested cancellations do not need WASEL; “you implement
+not codex” (this Claude session implements). Bases: workspace `0bf843c`, application
+`1f97528`, synchronized main. Record M94–M97 and the T009 requester question first.
+Then, in the application: no details check to staff on either trigger; on rejected
+cancellations no opening staff message and staff questions only for a named custody or
+condition fact after reachable previous holders were asked and answered or reminded;
+staff still told the manager's decision. Delay staff routing otherwise unchanged. Add
+offline tests, run the full suite and the M83 cancellation input comparison; report any
+input difference for owner review. No live model run is authorized; live behavior stays
+unverified. Not in scope: R151 confirmation-reader error, report `AccountSide` staff
+source, requester filtering (no record field). Update product/living docs, dashboard
+and handoff; preserve workbook, WASEL/data and geography ownership.
+
 ## R152 stopped by owner — 2026-11-14
 
 M93 owner-played replay on unchanged application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`;
