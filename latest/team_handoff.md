@@ -8,7 +8,7 @@ reported); the cause is not established. 36 calls, USD 0.033.
 
 Still open:
 
-- the P12 drop;
+- the P12 drop (deferred by the owner, 2026-11-14: run it later as 5 samples with and without the note sentence);
 - the stall risk when a report is refused for owed replies (P01 would be refused live);
 - the manager-task fix, untested live;
 - the stage label;
