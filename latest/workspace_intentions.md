@@ -1,5 +1,22 @@
 # Workspace intentions
 
+## Move the open coordination agent into the application — intention, 2026-11-14
+
+Owner asks to move the working open agent (workspace `dc8ee12`) into WASEL and report back. Owner
+decisions, 2026-11-14:
+
+1. Merge `stage4-agent-redesign` (`22e8229`, 20 commits) into WASEL `main`, keeping Moustafa's
+   `3660ed6`, then build on main.
+2. Replace the older coordination agents (tool-loop, reviewed) now; the open agent is the agent.
+3. Bring into the app only what the open agent uses, and remove anything unused, including the old
+   agent's prompt, the reviewer and their tests. The uncommitted local edit to
+   `agent_instructions.md` belongs to the old agent and goes with it.
+
+Keep the core the agent builds on (case store, tools, routing, messaging, simulator). Verify with
+the full application suite, ported open tests, and a 36-call question-set rerun on the app agent
+(owner-authorized `.env` use for those calls). Update the product README, living docs and dashboard,
+then commit and push both repositories. Questions go to the owner as they arise.
+
 ## 36 calls and an R146 replay after the decision fix — intention, 2026-11-14
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3) on `5ecb5ed` and a replay of
