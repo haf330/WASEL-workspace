@@ -11,6 +11,8 @@ instruction to wait for a reply, choose wait (fix 1 stays cancelled). Base works
 app `22e8229`. `decide.md` only, general wording; tests pin it; Ruff; docs and dashboard. No model
 call.
 
+**Result:** applied; 192 tests and Ruff pass; docs and dashboard updated.
+
 ## Playbook fixes A and B, then 36 calls — intention, 2026-11-14
 
 Owner asks to apply fix A (ask which number under No Answer only when the customer's side says

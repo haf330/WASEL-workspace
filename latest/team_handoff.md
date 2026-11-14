@@ -1,5 +1,13 @@
 # Team handoff
 
+## Bounded manager tasks and stall fix applied — awaiting a live play, 2026-11-14
+
+Intention `d6db083`. `decide.md` Stage section: the owner's bounded manager-task rule (exact ask;
+at most one follow-up only if unanswered; report at once; suggest, don't take, further steps; no
+one else contacted without the manager). The `not_done` paragraph: when told to wait for a reply,
+choose `wait`; do not repeat. The prompt test pins both. 192 tests and Ruff pass. Next: the
+offline stage-label check, then a live play ending in a real manager instruction.
+
 ## R142 after playbook fixes A and B — 34/36, 2026-11-14
 
 Intention `755b68d`; code `1bae3d2`. P03 and P04 now ask the call time (3/3), and P10 asks where the

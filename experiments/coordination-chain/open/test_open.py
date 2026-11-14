@@ -374,6 +374,9 @@ def test_the_prompt_carries_the_owners_decisions():
                   "A relay cannot settle a contradiction", "it is not a list of next questions",
                   "test whether someone is telling the truth",  # owner, 2026-11-13 after R135
                   "If `manager_instruction` is set, the Branch Manager gave you a task",  # owner, 2026-11-13 after R138
+                  "Ask at most one follow-up, and only if the reply does not answer the manager's question",  # owner, 2026-11-14
+                  "suggest the next step rather than taking it",
+                  "If it tells you to wait for a reply, choose `wait`; do not repeat the refused action",  # owner, 2026-11-14
                   "trust it over your memory of having reported",
                   "Never ask them about our trips, routes or drivers", "Calling the customer is part of trying to deliver",
                   "Past against now", "Today against this trip", "Replied against known", "Who sent it against",

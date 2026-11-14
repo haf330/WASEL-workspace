@@ -1,5 +1,23 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Bounded manager tasks and the stall fix — 2026-11-14
+
+Owner decision: a manager task after the report is handled in a bounded way. `decide.md` now says:
+
+- ask exactly what the manager asked, of the person they named;
+- ask at most one follow-up, and only if the reply does not answer the question;
+- tell the manager at once, in the person's words;
+- if the answer changes the picture, say so and suggest the next step rather than taking it;
+- contact nobody else and take no other action unless the manager asks.
+
+This revises fix 4a of `bd634d2`.
+
+Stall fix: when a refused action says to wait for a reply, the decider chooses `wait` instead of
+repeating the action. Fix 1 stays cancelled.
+
+Prompt only (about 2,200 words now). 192 tests and Ruff pass. Not yet measured with the model. App
+`22e8229` unchanged; statuses stay 39/72.
+
 ## Playbook fixes A and B — question set 34/36, 2026-11-14
 
 Under No Answer, `open/playbook.json` now asks which number only when the customer's side says

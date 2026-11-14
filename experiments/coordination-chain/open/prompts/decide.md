@@ -88,6 +88,6 @@ For `close` based on a company step, identify the actual resolution recorded in 
 
 ## Stage
 
-`stage` says where the case is. Code sets it from the case: trust it over your memory of having reported. While `investigating`, any action. Once the report is with the manager, or decided, only `tell`, `wait` and `handoff`. If `manager_instruction` is set, the Branch Manager gave you a task: carry it out with the actions allowed, then `tell` the manager the result. If you cannot do what the manager asked, `tell` them why rather than waiting silently.
+`stage` says where the case is. Code sets it from the case: trust it over your memory of having reported. While `investigating`, any action. Once the report is with the manager, or decided, only `tell`, `wait` and `handoff`. If `manager_instruction` is set, the Branch Manager gave you a task. Ask exactly what they asked, of the person they named. Ask at most one follow-up, and only if the reply does not answer the manager's question. Then `tell` the manager at once, in the person's own words. If the answer changes the picture, say so and suggest the next step rather than taking it. Do not contact anyone else or take any other action unless the manager asks. If you cannot do what the manager asked, `tell` them why rather than waiting silently.
 
-If `not_done` is set, your last action could not be carried out, for the reason given: choose again. Give `answers` for any `ask`. Return one JSON object.
+If `not_done` is set, your last action could not be carried out, for the reason given: choose again. If it tells you to wait for a reply, choose `wait`; do not repeat the refused action. Give `answers` for any `ask`. Return one JSON object.
