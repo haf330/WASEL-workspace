@@ -1,0 +1,65 @@
+{
+  "scenario": "d5-cancellation-branch-holder",
+  "run_id": "R151",
+  "played_by": "codex-from-approved-sheets",
+  "cards": [
+    "cancellation",
+    "cancellation",
+    "cancellation",
+    "cancellation",
+    "cancellation"
+  ],
+  "wake_count": 5,
+  "model_attempts": 15,
+  "model_retries": 0,
+  "output_corrections": 0,
+  "reported_cost_usd": "0.011808890",
+  "cost_known_for_all_calls": true,
+  "outbound_count": 5,
+  "inbound_count": 4,
+  "case_open": true,
+  "proposal_count": 1,
+  "proposal_state": "pending",
+  "quiet_watch": null,
+  "confirmation_reads": [
+    {
+      "message_id": "d8aa0c7c-328e-4a62-b600-31b48609f6cb",
+      "role": "merchant",
+      "text": "The phone, address and amount are correct. Yesterday the customer told me they were away that day, still wanted the order, and can receive it today. I have no information about the driver trips or branch handling.",
+      "read": {
+        "status": "confirmed",
+        "corrections": []
+      }
+    },
+    {
+      "message_id": "2a4c8f6b-3482-4f7d-a321-b9a3ed2e05fe",
+      "role": "parcel_holder",
+      "text": "Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I have no independent information to add about the customer name or amount.",
+      "read": {
+        "status": "not_addressed",
+        "corrections": []
+      }
+    },
+    {
+      "message_id": "55accef8-dfa9-40d3-a3c4-b05f702d5e68",
+      "role": "branch_staff",
+      "text": "I do not know whether the customer phone, address or amount are correct.",
+      "read": {
+        "status": "confirmed",
+        "corrections": []
+      }
+    },
+    {
+      "message_id": "346001d4-c107-4b5b-92dc-dbb8b538c8fb",
+      "role": "branch_staff",
+      "text": "I received the parcel back at the branch yesterday afternoon. It is on the shelf. The note from the driver says the customer was away on that attempt; I did not witness it. I do not know why the parcel is still here. Arranging delivery and changing the order are not my role.",
+      "read": {
+        "status": "not_addressed",
+        "corrections": []
+      }
+    }
+  ],
+  "refusals": [
+    "The branch_staff has not answered your last question yet: one open question per person."
+  ]
+}

@@ -4,6 +4,9 @@ Prepared before live use; the owner approved this exact draft and these four she
 R150 is the first authorized run: Codex played the approved roles at the owner's request.
 The original preparation text below is retained as the reviewed scope, not a new approval request.
 R150's result is in experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/review.md.
+M92 then authorized R151, the Codex-played branch-holder cancellation check. It reached the manager
+report but exposed a false confirmation reading and staff-question blocking; see
+experiments/coordination-runs/runs/R151-play-investigation-d5-cancellation-branch-holder/review.md.
 Application baseline: `ab0b5c3`. Product rules are M68/M74/M79–M90. Real company support remains T009.
 
 ## What needs approval

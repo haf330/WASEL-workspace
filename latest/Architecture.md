@@ -1,5 +1,31 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Branch-holder cancellation live check — R151, 2026-11-14
+
+Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; run behavior remains `1f0c5e4`.
+
+M92 authorized one Codex-played approved-sheet run on application `1f0c5e4`, with
+unchanged runtime. The cancellation card stayed active on all five wakes. Merchant,
+previous driver and branch staff supplied separate accounts; one report reached the
+configured Branch Manager. Staff were not assigned execution. The case remains open
+with a pending manager proposal, not a quiet watch or an inferred manager decision.
+
+Result is partial. The fixed staff customer-details check blocked the first parcel-facts
+question until staff replied. The shared confirmation reader then labelled “I do not
+know whether the customer phone, address or amount are correct.” as `confirmed`.
+That is a clear semantic failure; valid JSON and a correct final uncertainty statement
+do not repair the wrong internal confirmation. No product fix or paid replay occurred.
+These findings should be addressed generally, with both-trigger checks and reviewed
+cancellation input/schema differences under M83/M89 before a separately authorized replay.
+
+R151 cost: USD 0.011808890 reported for all 15 calls (9 decide, 1 translate, 4 confirmation
+reads, 1 report), zero model retries/output corrections; one action was refused by the
+pending-question guard. Five outbound messages and four Codex-played replies. Full
+review/transcript/trace/audit are under the workspace R151 run record. Thirty offline
+runner/record checks and 2,013 application tests pass, which does not establish correct
+live confirmation semantics. D5 remains incomplete; dashboard stays 39/72, exception-entry
+incomplete. Further fixes/runs/regression and real integration are not completed here.
+
 ## First live delay check — R150, 2026-11-14
 
 Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; run behavior remains `ab0b5c3`.

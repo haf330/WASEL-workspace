@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "status": "Owner-approved simulator sheets under M91; R150 only authorized/performed so far. Every additional live run requires go-ahead.",
+  "status": "Owner-approved simulator sheets under M91. R150 and R151 performed under separate M91/M92 authorizations; R151 partial with open confirmation/flow issues. Every additional live run requires go-ahead.",
   "note": "Invented owner-played sheets, not company cases or acceptance labels. Observation steps are owner-injected only, never applied automatically. True causes and review checks are not agent input.",
   "cases": [
     {

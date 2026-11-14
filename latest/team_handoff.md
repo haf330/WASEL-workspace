@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 completed; M92 authorizes one branch-holder cancellation run | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active M92 branch-holder cancellation run; Codex role-play and credential loading for one run only; bases workspace `4c5b975`, app `1f0c5e4` |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; no further live run authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R151 partial: manager report reached; false confirmation read and staff-question blocking unresolved; 15 calls, USD 0.011808890; no replay/fix |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,35 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## R151 partial result — 2026-11-14
+
+Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; no runtime change.
+
+R151 completed the report boundary under M92. Run application `1f0c5e4`, runner
+`1b8ba64`, reservation `f764cf1`; configured Luna/Azure, unchanged runtime. Cancellation
+card on all five wakes; staff supplied receipt/location facts and a labelled driver relay,
+without execution authority. One report reached the configured manager. The case is open
+with one pending proposal and no quiet watch; no manager decision or closure was invented.
+
+Partial result: the generic customer-details check to staff blocked the first attempted
+parcel-facts question until staff replied. The confirmation reader falsely labelled the
+explicit staff statement “I do not know whether the customer phone, address or amount are
+correct.” as confirmed. The final report retained that uncertainty; the internal read is
+wrong. See exact message/result and refusal in R151 audit.json. No product fix/replay,
+other scenario or 36-call regression was performed. Next work should address these findings
+generally, preserving both-trigger checks and M83/M89 review of intentional input changes.
+
+Fifteen calls (9 decide, 1 translate, 4 confirmation reads, 1 report), five wakes, no model
+retries/output corrections; one code action refusal. All calls reported cost, USD 0.011808890.
+Five outbound messages and four Codex-played replies. Codex knew the sheets/outcome; this
+is not an independent human test or full D5 acceptance. Runtime snapshots, results, exact
+transcript, audit and written assessment are under the workspace R151 run folder. All run
+records have explanations. Thirty offline runner/record checks and 2,013 app tests pass;
+that does not validate the observed live semantics. Credentials used only for R151; all
+usage/diagnostics/databases remain in ignored scratch. No secret, workbook, WASEL/data or
+geography changes. Product/living docs and dashboard updated; source/export/static checks
+and tracked 39/72 verified, no visual QA. D5 stays incomplete; no further run authorized.
 
 ## R150 complete — 2026-11-14
 

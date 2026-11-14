@@ -1,6 +1,7 @@
 # Owner-played coordination checks
 
-The owner plays the merchant, parcel holder, branch staff and Branch Manager in chat.
+The owner, or a coding agent explicitly authorized for that run, plays the merchant, parcel
+holder, branch staff and Branch Manager.
 `play.py` calls the application's shared case investigator on the settings copied from
 `WASEL/examples/coordination-decision.toml`. The configured model is Luna; there is no reviewer
 or alternate product agent. `open` is only a compatibility name for older saved plays.
@@ -85,3 +86,14 @@ A minor source-attribution inference appeared in internal notes. See R150's revi
 under `experiments/coordination-runs/runs/`. This is one easy positive case, not full D5
 acceptance. Other runs/replay/regression remain separately authorized steps. Thirty offline
 runner/record checks pass after the attribution change. No product behavior changed for R150.
+
+## Branch-holder cancellation result — R151, 2026-11-14
+
+Under M92, Codex played the approved sheets in one run. Cancellation handling and the manager
+report worked; staff supplied their own facts without execution authority. The result is
+partial: a generic details check blocked the first staff parcel-facts question, and the
+confirmation reader falsely marked the staff's explicit unknown-details reply `confirmed`.
+The report retained the uncertainty, but that internal result is wrong. Fifteen calls,
+$0.011808890 reported, no retries/output corrections; case open with one pending manager report.
+R151's full review/transcript/audit are under `experiments/coordination-runs/runs/`. No fix or
+replay was performed. Further live runs and the 36-call regression need separate go-ahead.

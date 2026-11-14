@@ -16,6 +16,33 @@ Finish the run record, cost/assessment/transcript and relevant product/living do
 dashboard and handoff; publish reviewed paired commits. Preserve workbook, WASEL/data
 and geography. Overall D5 stays incomplete until its remaining approved checks.
 
+**R151 result:** Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; no runtime change.
+
+R151 completed the report boundary under M92. Run application `1f0c5e4`, runner
+`1b8ba64`, reservation `f764cf1`; configured Luna/Azure, unchanged runtime. Cancellation
+card on all five wakes; staff supplied receipt/location facts and a labelled driver relay,
+without execution authority. One report reached the configured manager. The case is open
+with one pending proposal and no quiet watch; no manager decision or closure was invented.
+
+Partial result: the generic customer-details check to staff blocked the first attempted
+parcel-facts question until staff replied. The confirmation reader falsely labelled the
+explicit staff statement “I do not know whether the customer phone, address or amount are
+correct.” as confirmed. The final report retained that uncertainty; the internal read is
+wrong. See exact message/result and refusal in R151 audit.json. No product fix/replay,
+other scenario or 36-call regression was performed. Next work should address these findings
+generally, preserving both-trigger checks and M83/M89 review of intentional input changes.
+
+Fifteen calls (9 decide, 1 translate, 4 confirmation reads, 1 report), five wakes, no model
+retries/output corrections; one code action refusal. All calls reported cost, USD 0.011808890.
+Five outbound messages and four Codex-played replies. Codex knew the sheets/outcome; this
+is not an independent human test or full D5 acceptance. Runtime snapshots, results, exact
+transcript, audit and written assessment are under the workspace R151 run folder. All run
+records have explanations. Thirty offline runner/record checks and 2,013 app tests pass;
+that does not validate the observed live semantics. Credentials used only for R151; all
+usage/diagnostics/databases remain in ignored scratch. No secret, workbook, WASEL/data or
+geography changes. Product/living docs and dashboard updated; source/export/static checks
+and tracked 39/72 verified, no visual QA. D5 stays incomplete; no further run authorized.
+
 ## D5 first live delay run — intention, 2026-11-14
 
 Owner approved the review packet and first No Answer live run, including credential
