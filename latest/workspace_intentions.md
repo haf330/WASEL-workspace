@@ -19,6 +19,17 @@ paid call or geography/private data/workbook access. Run full tests and Ruff, up
 living/product docs and dashboard without changing completion statuses, then publish
 separate reviewed application/workspace commits. Stop at the increment boundary.
 
+**D2 result:** application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851`. Delay polling and both
+clock checks attach durable source records and a pending wake to one open case per
+merchant/order. Schema 12 preserves legacy trigger identities; duplicate-open-case
+upgrades refuse without changing the old cases. Delay support remains disabled in
+the current investigator, with affected work pending until D4. No prompts or roles
+changed. All 1,966 tests and Ruff pass, including 29 new D2 checks. Two old fixtures
+were updated for M41 and the new table inventory. The 12 cancellation inputs rebuild
+offline (not a before/after equivalence check). Dashboard source/export match, syntax
+checks pass and tracked totals remain 39/72; no new visual QA. No credentials, model
+calls or cost. Next D3: holder/staff routing; D4 and D5 acceptance remain incomplete.
+
 ## Delay D1 — simulated reads and staff settings — intention, 2026-11-14
 
 Owner accepted all six takeover choices (M72–M77). Bases: workspace `dc4c51e`,

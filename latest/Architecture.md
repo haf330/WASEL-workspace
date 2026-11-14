@@ -1,5 +1,30 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Delay D2 — durable triggers and clocks — 2026-11-14
+
+Application `77d0bb5`. `CaseCoordinator.poll_delays` and `check_clocks` now detect Delayed steps and both
+per-branch clocks. `coordination/clocks.py` computes crossing identities and the
+21:00–08:00 Beirut deferral. Missing clock inputs are logged and skipped separately.
+`CoordinationTrigger` and `CaseTriggerRecord` retain event/clock evidence. Store
+`accept_trigger` commits source evidence, trace, cancellation claims where applicable,
+and pending wake together. Schema 12 enforces one open case per merchant/order and
+keeps replay identities after closure; a new trigger wakes the open case. Legacy
+upgrade preserves opening identities and refuses duplicate open orders without
+changing their cases. Existing local runtime databases were not opened/upgraded.
+
+29 new scripted D2 checks and all 1,966 application tests pass; Ruff check/format
+pass. Frozen cancellation inputs rebuild on all 12 points offline; equivalence and
+live reasoning are not established by the rebuild. No prompts, roles, geography,
+model settings or company integration changed; no credentials or paid calls.
+
+The cancellation-only investigator has delay support disabled: affected cases retain
+pending work, including mixed rejection/delay cases, with no model or silence sends.
+D3 staff routing and D4 trigger-aware investigation/watch behavior remain unbuilt.
+A scheduled caller for polling/sweeping is still absent. Concurrent trigger intake
+is protected, not distributed execution of agents. D5 needs actual draft/scenario
+approval and separate run authorization. `exception-entry` remains incomplete;
+dashboard totals stay 39/72.
+
 ## Delay D1 — simulator reads and staff settings — 2026-11-14
 
 Application `d01ee4f`. Owner accepted the six build choices as M72–M77. D1 adds `list_delay_events` and

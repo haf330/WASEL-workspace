@@ -1,5 +1,21 @@
 # Stage 4 coordination discussion
 
+## Delay D2 implementation result — 2026-11-14
+
+Application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851` implements delay polling, branch
+clocks and missing-input logging; M41's one-open-case/trigger-attachment rule and
+M42's Beirut night clock deferral. Trigger evidence and pending wake are atomic.
+M44 skips only the clock lacking inputs. No agent prompts/roles changed; delay
+model calls stay deferred until D4. 1,966 tests (29 new) and Ruff pass; all 12
+cancellation inputs rebuild offline. No paid calls or credential loading.
+
+Implementation choices, not company rules: clock identity includes its configured
+limit and basis; unchanged expiry stays consumed after closure; a new inactivity
+step, or changed clock basis/limit, is a distinct crossing. Missing current branch
+or last step skips/logs inactivity without guessing. Schema 12 refuses legacy
+duplicate-open-order upgrades without choosing or closing a case. D3–D5 remain
+unimplemented/unverified and T009 stays open.
+
 ## Delay D1 implementation result — 2026-11-14
 
 M72–M77 are accepted below. Application `d01ee4f6eb6d34579b1ad6c7b41daca202ef07c9` implements
@@ -186,12 +202,12 @@ history. This is why M9 exists.
 
 | M39 | A manager's reply to a refusal notice, giving a new plan, is recorded as a changed decision with their exact words. No second approval. Supersedes the extra round recorded in the increment 2 revision. Not built yet. | Owner, 2026-11-03 |
 | M40 | If someone said they will act and no company change appears, the agent follows up with that person. One fixed follow-up 24 hours after their yes; if there is still no company change 24 hours later, the manager is told and the case is flagged. Not built yet. | Owner, 2026-11-03 |
-| M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Not built yet. | Owner, 2026-11-03 |
+| M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 
-| M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. Late at night is 21:00–08:00 Lebanon time for now, a starting value to tune. Not built yet. | Owner, 2026-11-03 |
+| M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. Late at night is 21:00–08:00 Lebanon time for now, a starting value to tune. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 
 | M43 | When the manager's decision names nobody, the agent looks for the person to contact. If it cannot identify a reliable person, it asks the manager instead of inferring one. Replaces the "current person holder" prompt rule from the holder label fix. Not built yet. | Owner, 2026-11-03 |
-| M44 | If the company record lacks the first registration time or the delivery branch, the late clock is skipped for that order and logged. The no-action clock still runs. Not built yet. | Owner, 2026-11-03 |
+| M44 | If the company record lacks the first registration time or the delivery branch, the late clock is skipped for that order and logged. The no-action clock still runs. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 | M45 | The agent must investigate, not just relay: on a dispute it finds out where the problem lies, for example whether a wrong phone number is with the driver, the merchant or the company. The new behaviour is being designed with the owner. Not built yet. | Owner, 2026-11-03 |
 
 | M46 | Investigation starts with order details, the original order and earlier cases on this order. The driver's other orders and merchant history come after those work. All simulated first (T009). Not built yet. | Owner, 2026-11-03 |

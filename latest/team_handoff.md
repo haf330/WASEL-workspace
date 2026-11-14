@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active D2: durable triggers/clocks; workspace base `c671119`, app `d01ee4f`; scripted verification only; no paid calls |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D2 complete at app `77d0bb5`; 1,966 tests/Ruff pass; awaiting next increment; delay models deferred; no paid calls |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,32 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## Delay D2 complete — 2026-11-14
+
+Reservation `215b977`; application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851` on main.
+Built `poll_delays`, `check_clocks`, per-branch clock crossings/night deferral and
+missing-input audit codes; atomic trigger/evidence/claim/wake intake; one open case
+per merchant/order; replay deduplication after closure. New schema 12 backfills old
+opening identities and refuses duplicate-open-order upgrades without discarding
+cases. Existing runtime databases and private data were not opened or upgraded.
+
+All 1,966 application tests and Ruff check/format pass (29 new D2 checks). Two old
+fixtures changed: close the first case before a second one on the same order, and
+remove the trigger table when constructing an old-schema test copy. The 12 frozen
+cancellation inputs rebuild offline; no input equivalence or model-quality claim
+is made from that rebuild. Output stays ignored under scratch/coordination-delay-d2.
+Living docs, README, coordination guide and dashboard updated. Source/export exact
+match, unchanged 39/72 tracked states and renderer syntax checks pass; no visual QA.
+
+No prompts/roles/model changes, credentials or paid calls; cost USD 0. Current
+`CaseAgentBase.supports_delay_triggers` is false: any case containing delay/clock
+triggers keeps pending work and makes no model/silence sends until D4 enables it.
+Ordinary cancellation cases still run. Scripted agents tested D2 wakes and restart.
+Next D3: holder/staff routing. D4: trigger-aware investigator/watch state; D5: actual
+playbook/scenario approval and separately authorized live checks. Stop at the
+increment boundary under the Stage 4 build brief. No 15-scenario bench authorized.
+The enclosing workspace commit records the pairing; verify actual remote refs.
 
 ## Delay D1 complete — 2026-11-14
 
