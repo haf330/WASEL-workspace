@@ -1,5 +1,23 @@
 # Workspace intentions
 
+## Delay D2a — cancellation priority and equivalence — intention, 2026-11-14
+
+Owner supplied the revised shared-core plan and M78–M89. Bases after successful
+fast-forward-only pulls: workspace `8f315c5`, application `77d0bb5`, both main.
+Keep D1/D2 and implement D2a first: a rejection in any case enables cancellation
+processing; delay-only cases remain deferred. Hide delay trigger records from the
+current cancellation model inputs; retain ordinary order timeline steps. Preserve
+the cancellation prompt, schema, playbook and report format exactly. Before edits,
+capture the 12-point inputs, prompt/schema payloads and a scripted report input
+under ignored scratch; rebuild and compare after D2a with IDs/times controlled or
+masked, retaining meaningful values. Keep reusable offline equivalence tooling in
+experiments/coordination-play. Test both mixed-trigger arrival orders with the real
+investigator and scripted models, plus delay-only deferral and restart. Record any
+input differences before further increments. No live calls, credentials, private
+company data, workbook or geography work. Run full application tests/Ruff, update
+product/living docs/dashboard and publish separate reviewed commits. D3/D4 remain
+later increments; the actual delay drafts and each live run still need approval.
+
 ## Revise the delay plan with the owner — intention, 2026-11-14
 
 Owner asked how delays affect cancellations, reviewed research, and answered ten questions in
