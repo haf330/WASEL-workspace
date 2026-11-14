@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## Delay D1 implementation result — 2026-11-14
+
+M72–M77 are accepted below. Application `d01ee4f6eb6d34579b1ad6c7b41daca202ef07c9` implements
+D1 only: simulated Delayed events and active-order clock snapshots, validated port
+records and HTTP/client reads, and per-branch staff settings. It does not open delay
+cases, run clocks or contact staff. 1,937 tests (27 new) and Ruff pass; no model
+calls, credentials or cost. Definitions of registration/active orders remain explicit
+simulator assumptions under M21/T009, documented in `WASEL/docs/coordination.md`.
+D2–D5 remain pending; actual playbook drafts and paid runs need separate approval.
+
 ## Revised-plan implementation result — 2026-11-13
 
 Owner's continuation request confirms the full plan remains authorized across

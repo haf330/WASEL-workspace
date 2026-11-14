@@ -1,5 +1,22 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Delay D1 — simulator reads and staff settings — 2026-11-14
+
+Application `d01ee4f`. Owner accepted the six build choices as M72–M77. D1 adds `list_delay_events` and
+`list_active_coordination_orders` to the coordination port, simulator company and
+loopback HTTP/client. `domain/coordination_reads.py` holds validated events and
+clock-input records. Persisted step IDs supply delay cursors without a migration.
+Policy/runtime settings accept unique `branch_staff` mappings; the example supplies
+an invented contact. No coordinator, prompt, staff role/routing or case-opening
+behavior changed. Clocks and watched-case behavior remain D2–D4 work.
+
+Simulator assumptions are explicit: first In Warehouse is registration; current
+branch comes only from the latest step; latest non-Paid Delivered/Returned/Canceled
+is terminal; missing inputs stay missing. T009 remains open. Tests:
+1,937 application tests including 27 new D1 checks; Ruff check/format pass.
+No model calls or credential loading. `exception-entry` stays incomplete and totals
+stay 39/72. D5 still needs draft/scenario approval and separately authorized runs.
+
 ## Delay handling decisions recorded — 2026-11-14
 
 Planning only; no code changed. Owner decisions M67–M71 in `stage4_coordination_discussion.md`:

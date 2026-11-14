@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Planning gate for D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active: six choices accepted as M72–M77; D1 simulated reads/staff settings starting at workspace `dc4c51e`, app `0b111be`; no paid calls |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D1 verified at app `d01ee4f`; 1,937 tests and Ruff pass; M72–M77 accepted; awaiting next increment; no paid calls |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -19,6 +19,27 @@ requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
 
+## Delay D1 complete — 2026-11-14
+
+Reservation `7a4a0c1`; application `d01ee4f6eb6d34579b1ad6c7b41daca202ef07c9` on main. Added
+validated merchant-scoped delay events and active-order clock inputs, both simulator
+and loopback HTTP/client; staff-contact settings and duplicate rejection. Existing
+step rows supply delay identities/cursors, with no simulator schema migration.
+No agent, coordinator or prompt change. First In Warehouse registration, current
+step branch and terminal-status handling are explicit simulator assumptions (T009).
+
+1,937 application tests pass (27 new); Ruff check/format pass. Living docs, README,
+coordination guide and dashboard updated. Renderer static/syntax checks, exact
+source embedding and unchanged 39/72 tracked states verified; no new visual QA.
+No model calls or credentials; cost USD 0. Original workbook remains untracked and
+untouched. The enclosing workspace commit records the pairing; verify remote refs.
+
+Next: D2 durable trigger attachment, one open case per order and the two clocks.
+Respect the incremental build brief: wait for owner go-ahead before the next
+increment. D3 staff routing and D4 investigator/watch changes remain unbuilt. D5
+requires owner-approved actual playbook/scenario drafts and separately authorized
+runs, including the cancellation regression. No 15-scenario bench is authorized.
+
 ## Delay handling decisions M67–M71 — 2026-11-14
 
 Planning only. The agent acts on every `Delay` at once; only an order change, an unsettled
@@ -28,8 +49,8 @@ a per-branch staff contact (manager as fallback); an agreed next step closes the
 next company step appears. Next: settle the delay reasons and playbook causes and the simulator's
 delay steps and clocks, then build.
 
-Session prompt for the build: `latest/delay_handling_session_prompt.md` (plan D1–D6 and six open
-choices to settle with the owner first). Not started.
+Session prompt for the build: `latest/delay_handling_session_prompt.md` (plan D1–D6).
+The six choices are now accepted as M72–M77; D1 is complete as recorded above.
 
 ## The case investigator replaces the old agents in WASEL — 2026-11-14
 

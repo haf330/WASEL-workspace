@@ -17,6 +17,16 @@ settings and HTTP transport. Run full application tests and Ruff; update affecte
 product/living docs and dashboard evidence without completing exception-entry.
 Commit/publish application and workspace separately, with explicit staged review.
 
+**D1 result:** application `d01ee4f6eb6d34579b1ad6c7b41daca202ef07c9`. Added the two simulated reads,
+validated domain records, loopback transport and unique staff settings. 1,937 tests
+pass (27 new), Ruff check/format pass. Initial restricted run passed 90 tests but
+could not bind two loopback fixtures; the full run with loopback enabled passed.
+Three living docs, product README/coordination guide and dashboard reviewed and
+updated; exact source/export embedding and unchanged 39/72 tracked states checked.
+Renderer syntax/static checks pass; no new browser visual QA. No credentials or
+model calls; cost USD 0. D2–D5 remain unimplemented/unverified. Stop after this
+increment under the Stage 4 build brief; next is D2, with no paid-run authorization.
+
 ## Stage 4 delay handling takeover — intention, 2026-11-14
 
 Owner requests the planning gate in `latest/delay_handling_session_prompt.md`, then
