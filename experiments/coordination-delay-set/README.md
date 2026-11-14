@@ -1,13 +1,13 @@
-# Delay question set (DRAFT)
+# Delay question set
 
 The small delay question set required by M87, drafted after the delay plays R150, R155 and
 R156. Eight frozen decision points; each asks the decider for its next action at one moment of
-a saved play. Labels are **DRAFT** until the owner approves them. Nothing has been run against a
-model and nothing is scored.
+a saved play. Labels were **APPROVED** by the owner on 2026-11-15 (M112). Nothing has been run against a model
+and nothing is scored; running needs its own go-ahead.
 
 - `points.json`: for each point, the events up to that moment (the agent's actual questions and
   the people's actual words), the situation, and draft acceptable/unacceptable actions.
-  SHA-256 `5bd9c6bdb512a1e3431d99f7ab076652c9bc499a96b1d4fae68529029ce55361`.
+  SHA-256 `3749a1614fd91ca22f36cf0515322dffd6c97e3d1cd4cd698e1808da91bc4f61`.
 - `build.py OUTPUT` replays each point through the application's investigator with scripted
   models and saves the decide input right after the last event to `OUTPUT/inputs.json`. No
   provider calls; use an ignored `scratch/` path. Rebuild after any runtime change.

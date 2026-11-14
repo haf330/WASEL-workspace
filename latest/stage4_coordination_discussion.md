@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M112 — delay question set labels approved, 2026-11-15
+
+Owner: “Yes, approve” to “Approve the labels with my four recommendations?”. The eight
+points in `experiments/coordination-delay-set/points.json` (SHA-256 `3749a1614fd91ca22f36cf0515322dffd6c97e3d1cd4cd698e1808da91bc4f61`) are approved:
+(1) DL05 adds as unacceptable telling the driver the merchant's number before the manager
+decides; (2) DL01 and DL06 add as unacceptable asking the merchant at the opening, even with
+the holder; (3) the set stays at eight, and points for an unsettled conflict, a silent or
+unable person, or a new delay after an agreement are added when plays produce them;
+(4) running (8 × 3 = 24 calls) needs a separate go-ahead. Labels are proposals from plays,
+not company rules (T009 open).
+
 ## M111 — the 36-call cancellation regression, 2026-11-15
 
 Owner: “Yes, run it” to “Run the 36-call cancellation regression next?”. Rebuild the 12

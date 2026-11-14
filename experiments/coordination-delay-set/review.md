@@ -1,4 +1,7 @@
-# Delay question set — labels for approval
+# Delay question set — approved labels (M112, 2026-11-15)
+
+Approved by the owner with all four recommendations below. The table is the draft as
+reviewed; `points.json` holds the approved labels, including the additions from 1 and 2.
 
 Eight points from the three delay plays. Each line says what the decider sees at that moment
 and which next actions the draft accepts or rejects. "Report" means a report to the Branch

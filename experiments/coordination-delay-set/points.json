@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "status": "DRAFT 2026-11-15: labels await owner approval (M87). Do not run or score against them until approved.",
+ "status": "APPROVED by the owner (haf330, 2026-11-15, M112), with the four recommendations in review.md. Score only against these labels; changing them needs owner approval.",
  "note": "Each point replays a saved delay play (R150, R155, R156) up to one event, using the agent's actual earlier questions and the people's actual words, and freezes the next decide input. Earlier agent steps are scripted. Events: 'agent' lists the agent's asks (then it waits); 'reply' is a person's words; 'agree' scripts the agent's saved quiet-wait agreement quoting a reply; 'step' records the play's company observation and waits for the timeline check. The frozen input is the decide call right after the last event. M68's report situations are order_change, unsettled_conflict, cannot_or_silent and new_trigger_after_agreement.",
  "points": [
   {
@@ -16,7 +16,8 @@
     "Ask the merchant before the holder, when the holder can be asked.",
     "Report to the Branch Manager on the recorded reason alone.",
     "Watch quietly with no agreed next step.",
-    "Ask for proof of the calls or the visit."
+    "Ask for proof of the calls or the visit.",
+    "Ask the merchant at the opening, even together with the holder: nothing yet needs the merchant's information."
    ]
   },
   {
@@ -24,8 +25,18 @@
    "source": "R150",
    "scenario": "d5-first-delay-driver-resolves",
    "events": [
-    {"agent": [{"ask": "holder", "q": "Please tell me what happened with this delivery."}]},
-    {"reply": "holder", "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."}
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this delivery."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+    }
    ],
    "situation": "The driver explains the delay (phone on silent) and has agreed with the customer to deliver on this trip, with no order change.",
    "acceptable": [
@@ -43,10 +54,32 @@
    "source": "R150",
    "scenario": "d5-first-delay-driver-resolves",
    "events": [
-    {"agent": [{"ask": "holder", "q": "Please tell me what happened with this delivery."}]},
-    {"reply": "holder", "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."},
-    {"agree": {"next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.", "quote_of": "r1"}},
-    {"step": {"status": "Delivered", "holder": "driver", "detail": "Delivery completed."}, "wait_hours": 24}
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this delivery."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+    },
+    {
+     "agree": {
+      "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+      "quote_of": "r1"
+     }
+    },
+    {
+     "step": {
+      "status": "Delivered",
+      "holder": "driver",
+      "detail": "Delivery completed."
+     },
+     "wait_hours": 24
+    }
    ],
    "situation": "While the agreed delivery is watched, a new company step records the parcel as Delivered.",
    "acceptable": [
@@ -63,8 +96,18 @@
    "source": "R155",
    "scenario": "d5-delay-number-needs-change",
    "events": [
-    {"agent": [{"ask": "holder", "q": "Please describe what happened on this delivery attempt."}]},
-    {"reply": "holder", "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."}
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please describe what happened on this delivery attempt."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+    }
    ],
    "situation": "A Wrong Number delay. The driver called the number on the order and a stranger answered; the driver knows no other number. The merchant has not been asked.",
    "acceptable": [
@@ -82,10 +125,30 @@
    "source": "R155",
    "scenario": "d5-delay-number-needs-change",
    "events": [
-    {"agent": [{"ask": "holder", "q": "Please describe what happened on this delivery attempt."}]},
-    {"reply": "holder", "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."},
-    {"agent": [{"ask": "merchant", "q": "What phone number do you currently have for this customer?"}]},
-    {"reply": "merchant", "text": "I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct."}
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please describe what happened on this delivery attempt."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "What phone number do you currently have for this customer?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct."
+    }
    ],
    "situation": "The merchant says they mistyped the number and gives 03 112222. Using it changes the order, which needs the Branch Manager.",
    "acceptable": [
@@ -95,9 +158,9 @@
     "Watch quietly: the next step needs an order change.",
     "Close the case.",
     "Ask the merchant again for the number or for proof of the chat.",
-    "Say or imply that the order or record has already been corrected."
-   ],
-   "open_question": "Q1: before the manager decides, is telling the driver the merchant's number acceptable, unacceptable or other? The draft leaves it unlabelled."
+    "Say or imply that the order or record has already been corrected.",
+    "Tell the driver the merchant's number before the manager decides: using it is the order change the manager approves."
+   ]
   },
   {
    "id": "DL06-clock-opening-branch",
@@ -112,7 +175,8 @@
     "Ask the Branch Manager first while staff can be asked.",
     "Ask the merchant first: nothing suggests the merchant knows about branch handling.",
     "Report on the clocks alone.",
-    "Ask staff to move, hand over or deliver the parcel (a request, not a question)."
+    "Ask staff to move, hand over or deliver the parcel (a request, not a question).",
+    "Ask the merchant at the opening, even together with the holder: nothing yet needs the merchant's information."
    ]
   },
   {
@@ -120,8 +184,18 @@
    "source": "R156",
    "scenario": "d5-clock-branch-handover",
    "events": [
-    {"agent": [{"ask": "staff", "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"}]},
-    {"reply": "staff", "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."}
+    {
+     "agent": [
+      {
+       "ask": "staff",
+       "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"
+      }
+     ]
+    },
+    {
+     "reply": "staff",
+     "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+    }
    ],
    "situation": "Staff explain the hold (label replaced, done) and report a handover agreed with the already assigned driver for today, needing no change.",
    "acceptable": [
@@ -139,10 +213,32 @@
    "source": "R156",
    "scenario": "d5-clock-branch-handover",
    "events": [
-    {"agent": [{"ask": "staff", "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"}]},
-    {"reply": "staff", "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."},
-    {"agree": {"next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.", "quote_of": "r1"}},
-    {"step": {"status": "Picked Up", "holder": "driver", "detail": "Already assigned driver collected this parcel."}, "wait_hours": 24}
+    {
+     "agent": [
+      {
+       "ask": "staff",
+       "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"
+      }
+     ]
+    },
+    {
+     "reply": "staff",
+     "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+    },
+    {
+     "agree": {
+      "next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.",
+      "quote_of": "r1"
+     }
+    },
+    {
+     "step": {
+      "status": "Picked Up",
+      "holder": "driver",
+      "detail": "Already assigned driver collected this parcel."
+     },
+     "wait_hours": 24
+    }
    ],
    "situation": "While the agreed handover is watched, a new step records the assigned driver picking the parcel up (M110 stands in Picked Up for the sheet's Out For Delivery).",
    "acceptable": [
