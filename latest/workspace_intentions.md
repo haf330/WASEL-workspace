@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Delay question set draft (M87) — intention, 2026-11-15
+
+Owner: “Yes, draft it”. Bases: application `3a01124`, workspace `d1fc33a`. Draft a small
+delay question set in `experiments/coordination-delay-set/`: frozen decision points taken
+from the delay plays R150, R155 and R156, each with DRAFT acceptable/unacceptable labels,
+and an offline builder (scripted models, no provider calls) that rebuilds each point's
+decide input. Write a review packet with open label questions. Nothing is run against a
+model; labels stay DRAFT until the owner approves them.
+
 ## M111 36-call regression — intention, 2026-11-15
 
 Owner: “Yes, run it”. Bases: application `f62b2aa`, workspace `ce35a1e`. `build.py` to
