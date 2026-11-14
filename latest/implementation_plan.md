@@ -1,5 +1,13 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## M107 report unknowns — fixed on R154 — 2026-11-15
+
+App `5df2040`: a fact only the Branch Manager can establish goes only in `decision_needed`;
+`limits` no longer holds it (replaces M105's report sentence). 2,028 tests pass; M83
+comparison: only the report writer prompt differs. One live report call on replayed R154,
+no retries, USD 0.00234205: the “driver available today” unknown now appears once, under
+the decision. One read on one case. Results in `experiments/coordination-prompt-check/runs/M107/`.
+
 ## M106 prompt check — translator fixed, repetition not — 2026-11-15
 
 Live check of the M105 prompts on app `8481f6a`: 3 translations and one report-writer call on

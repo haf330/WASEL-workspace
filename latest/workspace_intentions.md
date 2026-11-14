@@ -7,6 +7,12 @@ Owner: “Yes, rework it”. Bases: application `56983bc`, workspace `e74b504`. 
 prompt test, run the suite and M83 comparison, then one live report call on replayed R154
 (`--report-only`). Save result; update docs/dashboard/handoff. No other run.
 
+**Result:** App `5df2040`: a fact only the Branch Manager can establish goes only in `decision_needed`;
+`limits` no longer holds it (replaces M105's report sentence). 2,028 tests pass; M83
+comparison: only the report writer prompt differs. One live report call on replayed R154,
+no retries, USD 0.00234205: the “driver available today” unknown now appears once, under
+the decision. One read on one case. Results in `experiments/coordination-prompt-check/runs/M107/`.
+
 ## M106 prompt check — intention recorded late, 2026-11-15
 
 Recorded after the check: M106 itself was committed first (`7376eb1`) but this intention

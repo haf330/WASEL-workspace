@@ -1,0 +1,63 @@
+{
+ "prompt_version": "coordination-investigation:c2d5423daf9d",
+ "translations": [],
+ "report": "SIMULATED - no real delivery\nWASEL report for order SIM-92ea081aa8014b9b902fa19ebb1199e1-000001\nCase: 3aa3f921-57e0-4dde-807d-93cc9ef95e4e\n\nThe record and the merchant's rejection:\nThe record lists a 18 November delay (“Customer not at address”) and a 19 November “Request Cancel,” with reason “Numerous Postpone”; it shows the parcel at the branch. The merchant rejected cancellation: “Do not cancel. The customer still wants this order.”\n\nThe driver's account:\nThe driver says that on 18 November at 11:00 they went to the recorded address and called the number on the order; the customer said they were away that day and still wanted the parcel. The driver says they returned it to the branch that afternoon, no longer hold it, and cannot confirm the customer name or amount.\n\nThe customer's account:\nThe merchant reports that the customer said they were away on 18 November, still wanted the order, and could receive it today, 19 November.\n\nWhy it failed:\nBoth the driver and the merchant report that the customer said they were away on 18 November. Their accounts explain why the delivery failed that day.\n\nThis trip:\nA delivery on this trip is ruled out: the driver says they no longer hold the parcel. The merchant relays that the customer can receive it today, but that does not make this trip possible.\n\nRequests made and their results:\nNone. WASEL asked questions and requested a details check, but made no request for someone to take an action now.\n\nLimits for the next step:\nThe merchant relays that the customer can receive the order today, 19 November. No other delivery date limit was reported.\n\nWhat you need to decide:\nThe Branch Manager must decide whether to arrange a new delivery. Unknown: whether a driver can collect the parcel at the branch and deliver today; the Branch Manager can establish this.\n\nSuggested next move:\nArrange a new delivery from the branch today, within the customer's stated availability.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"Do not cancel. The customer still wants this order.\"\n- Merchant, asked \"What has the customer told you about what happened with the delivery?\": \"The phone, address and amount are correct. Yesterday the customer told me they were away that day, still want the order, and can receive it today. I don't know anything about the driver's trips or the branch.\"\n- Person who held the parcel, asked \"Please tell me what happened with this delivery on 18 November.\": \"Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount.\"\n\nReply with what should happen.",
+ "wake_diagnostics": [
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "3580463a-a199-4d4f-b513-c9543196dc33",
+   "case_id": "3aa3f921-57e0-4dde-807d-93cc9ef95e4e",
+   "prompt_version": "coordination-investigation:c2d5423daf9d",
+   "reason": "case_opened",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 3,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": []
+  },
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "1816b838-695b-459a-8671-cbfbeaf35e6d",
+   "case_id": "3aa3f921-57e0-4dde-807d-93cc9ef95e4e",
+   "prompt_version": "coordination-investigation:c2d5423daf9d",
+   "reason": "reply_from_merchant",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 2,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": []
+  },
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "1b6519b9-c319-41de-aca8-b4e824e8ee3b",
+   "case_id": "3aa3f921-57e0-4dde-807d-93cc9ef95e4e",
+   "prompt_version": "coordination-investigation:c2d5423daf9d",
+   "reason": "reply_from_parcel_holder",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 3,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 29.89368049998302,
+     "reserved_upper_usd": "0.0106015"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 29.894492916064337,
+     "prompt_tokens": 5329,
+     "completion_tokens": 3352,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.00234205"
+    }
+   ]
+  }
+ ]
+}

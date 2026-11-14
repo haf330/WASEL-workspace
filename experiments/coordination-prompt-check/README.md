@@ -9,6 +9,7 @@ go-ahead; keep output under ignored `scratch/`.
 ```bash
 uv run --project WASEL python experiments/coordination-prompt-check/check.py scratch/coordination-prompt-check/<name> --offline
 uv run --project WASEL python experiments/coordination-prompt-check/check.py scratch/coordination-prompt-check/<name>
+uv run --project WASEL python experiments/coordination-prompt-check/check.py scratch/coordination-prompt-check/<name> --report-only
 ```
 
 ## M106, 2026-11-15
@@ -24,3 +25,11 @@ App `8481f6a`. Four live calls, no retries, USD 0.001748175 (translations 0.0002
   itself asks for "any fact they need to find out because nobody else could give it", which
   invites the repeat.
 One read each; results and raw outputs are in `runs/M106/`.
+
+## M107, 2026-11-15 — repetition fixed on R154's case
+
+App `5df2040`: `limits` no longer holds a fact only the Branch Manager can establish, and
+`decision_needed` writes each such fact once. One live report-writer call (`--report-only`),
+no retries, USD 0.00234205. "Whether a driver can collect the parcel at the branch and
+deliver today" now appears only under "What you need to decide"; `limits` gives the customer's
+availability and "No other delivery date limit was reported." One read; results in `runs/M107/`.

@@ -79,7 +79,7 @@ def costs(events) -> list:
     return [e.get("reported_cost_usd") for e in events if "reported_cost_usd" in e]
 
 
-async def run(folder: Path, offline: bool = False) -> dict:
+async def run(folder: Path, offline: bool = False, report_only: bool = False) -> dict:
     import play
     from wasel_core.coordination.investigation import agent as inv
     from wasel_core.geography.execution import EvaluationContext
@@ -104,7 +104,7 @@ async def run(folder: Path, offline: bool = False) -> dict:
 
     translations = []
     calls = inv.ModelCalls({"translate": live("translate")})
-    for text in [] if offline else TRANSLATIONS:
+    for text in [] if offline or report_only else TRANSLATIONS:
         context = EvaluationContext(settings.limits, ledger)
         result = await calls.ask("translate", {"text": text}, context, lambda *a, **k: None)
         translations.append(
@@ -167,7 +167,11 @@ def main() -> None:
     folder = Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=False)
     # --offline replays every call, including R154's report, to test this harness for free.
-    outcome = asyncio.run(run(folder, offline="--offline" in sys.argv[2:]))
+    # --report-only skips the translations: one live call, the report writer (M107).
+    flags = sys.argv[2:]
+    outcome = asyncio.run(
+        run(folder, offline="--offline" in flags, report_only="--report-only" in flags)
+    )
     (folder / "results.json").write_text(
         json.dumps(outcome, indent=1, ensure_ascii=False, default=str), encoding="utf-8"
     )
