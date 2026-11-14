@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## D5 first live delay run — intention, 2026-11-14
+
+Owner approved the review packet and first No Answer live run, including credential
+loading, then explicitly said “do the run urself and report back to me”. Bases:
+workspace `9108cae`, app `ab0b5c3`, synchronized main. Record M91: draft/sheet approval
+and one run only; Codex plays the roles from the approved sheets instead of the owner.
+No automatic people/judge model, replay, other scenario or 36-call run is authorized.
+Make run attribution truthful in the workspace runner, verify it offline, reserve and
+publish one run record before calls. Load credentials only for this run; keep ledger,
+diagnostics and databases in its ignored scratch folder. Quote every agent message
+verbatim. Answer only from each contacted role's approved facts. Observe quiet waiting
+if reached, inject the approved delivery observation only as a simulated company event,
+and examine closure. Record deviations/failures honestly; do not fix product behavior
+mid-run or spend on a replay. Publish transcript, costs, assessment and current docs/
+dashboard. Preserve workbook, private data and geography; no WASEL/data access.
+
 ## Delay D5 preparation — intention, 2026-11-14
 
 Owner: “let's continue”. Synchronized main bases: workspace `a218d76`, application

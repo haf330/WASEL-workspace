@@ -1,5 +1,11 @@
 # Stage 4 coordination discussion
 
+## D5 approval and run mode — 2026-11-14
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M91 | Approve the exact draft and four sheets in coordination-play/d5_review.md at workspace 9108cae (draft SHA-256 0055e1cabb483c9de6c951d4e7f7e4c4f43221b669002460301600e594a1a2de). Authorize the first d5-first-delay-driver-resolves live play on configured Luna and private credential loading for that run. Codex plays the contacted people from those sheets and reports back. This replaces owner role-play for this run; it does not authorize an automatic people/judge model, replay, other scenario or 36-call regression. | Owner: “yes go on, do the run urself and report back to me”, 2026-11-14 |
+
 ## Delay D5 preparation result — 2026-11-14
 
 Application remains `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation
