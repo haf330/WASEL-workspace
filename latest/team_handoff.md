@@ -1,5 +1,23 @@
 # Team handoff
 
+## R143 parcel play — cause found and case closed cleanly, 2026-11-14
+
+Intention `b875e75`. Owner played `parcel-never-with-driver` after the bounded-task and stall fixes:
+28 calls, USD 0.0199. Through an evasive driver, the agent asked what he did, then why, used one
+follow-up on "no point", closed that point, asked directly about the parcel, treated "not with me"
+as settling the case, asked where it is, and reported. The report gave the correct cause,
+justified record errors and a warehouse-check suggestion. The manager's decision closed the case
+for both people. No stall, no loop.
+
+Small open points:
+
+- "no point" was reported as a separate unexplained reason;
+- this trip was reported unknown instead of ruled out;
+- the merchant's closing still asked to confirm the details;
+- the opening merchant question repeated the rejection.
+
+The bounded manager-task rule was not exercised (the manager decided rather than asking).
+
 ## Bounded manager tasks and stall fix applied — awaiting a live play, 2026-11-14
 
 Intention `d6db083`. `decide.md` Stage section: the owner's bounded manager-task rule (exact ask;

@@ -1,0 +1,4186 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "77b34b76-3b69-450a-9c03-3dd20f492000"
+    },
+    "recorded_at": "2026-11-15T03:02:57.609155Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows the driver recorded a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called them; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver’s account of what happened on the delivery is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded reason does not establish why delivery failed, and the merchant’s account differs from it. The driver’s own account is the most important missing fact; ask for it first.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery",
+        "question": "What happened when you tried to deliver this order?",
+        "answers": [
+         {
+          "answer": "I called but got no answer and did not go to the address.",
+          "changes": "cause",
+          "how": "Explains the recorded no-answer outcome through a failed call and no visit; details may determine whether another cause needs checking."
+         },
+         {
+          "answer": "I went to the address or spoke with the customer, but delivery failed for another reason.",
+          "changes": "cause",
+          "how": "Could explain the failure differently from the recorded reason and the merchant’s account."
+         },
+         {
+          "answer": "I did not call or go to the address because I could not deliver for another reason.",
+          "changes": "cause",
+          "how": "Could establish a barrier or another cause that explains why delivery failed."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.421905042021535,
+       "prompt_tokens": 5695,
+       "completion_tokens": 585,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0010043"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:05.082093Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows the driver recorded a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called them; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver’s account of what happened on the delivery is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded reason does not establish why delivery failed, and the merchant’s account differs from it. The driver’s own account is the most important missing fact; ask for it first.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery",
+        "question": "What happened when you tried to deliver this order?",
+        "answers": [
+         {
+          "answer": "I called but got no answer and did not go to the address.",
+          "changes": "cause",
+          "how": "Explains the recorded no-answer outcome through a failed call and no visit; details may determine whether another cause needs checking."
+         },
+         {
+          "answer": "I went to the address or spoke with the customer, but delivery failed for another reason.",
+          "changes": "cause",
+          "how": "Could explain the failure differently from the recorded reason and the merchant’s account."
+         },
+         {
+          "answer": "I did not call or go to the address because I could not deliver for another reason.",
+          "changes": "cause",
+          "how": "Could establish a barrier or another cause that explains why delivery failed."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:05.094361Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "ماذا حدث عندما حاولت تسليم هذا الطلب؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 1.260100792045705,
+       "prompt_tokens": 154,
+       "completion_tokens": 25,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000279"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:06.366452Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "741e4dd9-a893-4aab-986e-3470991476d7",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:03:06.389406Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342"
+    },
+    "recorded_at": "2026-11-15T03:03:06.394402Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "741e4dd9-a893-4aab-986e-3470991476d7",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 909090",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "aeb8821679c78a0c"
+    },
+    "recorded_at": "2026-11-15T03:03:06.395742Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "The driver's own account of what happened on this delivery",
+     "question": "What happened when you tried to deliver this order?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:03:06.397971Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:06.399213Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "741e4dd9-a893-4aab-986e-3470991476d7",
+     "number": 1
+    },
+    "recorded_at": "2026-11-15T03:03:06.423362Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver’s account of what happened on this delivery is still pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver’s account is pending. The merchant’s opening message does not establish whether they are relaying the customer’s words or giving their own account. Clarifying what the customer told the merchant could explain or dispute the recorded reason.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of what happened when delivery was due",
+        "question": "What did the customer tell you happened when this delivery was due?",
+        "answers": [
+         {
+          "answer": "The customer told me nobody called or came to deliver.",
+          "changes": "cause",
+          "how": "This gives the customer's account, though the driver's account may still be needed to explain the failure."
+         },
+         {
+          "answer": "The customer told me they received a call or that something else happened.",
+          "changes": "cause",
+          "how": "This may clarify or dispute the recorded “No Answer” reason."
+         },
+         {
+          "answer": "The customer did not tell me what happened; I was speaking from my own understanding.",
+          "changes": "report",
+          "how": "The customer's account remains unknown, with the merchant unable to provide it so far."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.931772832991555,
+       "prompt_tokens": 6437,
+       "completion_tokens": 698,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.000756685"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:13.369453Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver’s account of what happened on this delivery is still pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver’s account is pending. The merchant’s opening message does not establish whether they are relaying the customer’s words or giving their own account. Clarifying what the customer told the merchant could explain or dispute the recorded reason.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of what happened when delivery was due",
+        "question": "What did the customer tell you happened when this delivery was due?",
+        "answers": [
+         {
+          "answer": "The customer told me nobody called or came to deliver.",
+          "changes": "cause",
+          "how": "This gives the customer's account, though the driver's account may still be needed to explain the failure."
+         },
+         {
+          "answer": "The customer told me they received a call or that something else happened.",
+          "changes": "cause",
+          "how": "This may clarify or dispute the recorded “No Answer” reason."
+         },
+         {
+          "answer": "The customer did not tell me what happened; I was speaking from my own understanding.",
+          "changes": "report",
+          "how": "The customer's account remains unknown, with the merchant unable to provide it so far."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:13.384194Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "6533f7ec-42d4-4c8b-aca3-b8f63a60637a",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:03:13.397968Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "4bab3823-8520-4503-8653-f28338aab059"
+    },
+    "recorded_at": "2026-11-15T03:03:13.402047Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "4bab3823-8520-4503-8653-f28338aab059",
+     "message_id": "6533f7ec-42d4-4c8b-aca3-b8f63a60637a",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 909090",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "aeb8821679c78a0c"
+    },
+    "recorded_at": "2026-11-15T03:03:13.403476Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "4bab3823-8520-4503-8653-f28338aab059",
+     "about": "The customer's account of what happened when delivery was due",
+     "question": "What did the customer tell you happened when this delivery was due?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-15T03:03:13.405064Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:13.406763Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "6533f7ec-42d4-4c8b-aca3-b8f63a60637a",
+     "number": 2
+    },
+    "recorded_at": "2026-11-15T03:03:13.432502Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened on this delivery is pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "The merchant's answer about what the customer said is pending.",
+        "kind": "unknown",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver's account and the merchant's account of what the customer said are both still pending, and either could clarify why delivery failed. Wait for those replies before deciding what remains unexplained.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.7838497499469668,
+       "prompt_tokens": 7061,
+       "completion_tokens": 247,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.000609185"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:17.231043Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer has been waiting and nobody called; the source of this information is not stated.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened on this delivery is pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       },
+       {
+        "text": "The merchant's answer about what the customer said is pending.",
+        "kind": "unknown",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver's account and the merchant's account of what the customer said are both still pending, and either could clarify why delivery failed. Wait for those replies before deciding what remains unexplained.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:17.250414Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:17.259962Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 4,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002398070",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 19.652586875017732
+    },
+    "recorded_at": "2026-11-15T03:03:17.261691Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "98492ccb-9404-4a10-a195-efeedb058494"
+    },
+    "recorded_at": "2026-11-15T03:03:17.907428Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.532414957997389,
+       "prompt_tokens": 344,
+       "completion_tokens": 46,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000574"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:22.471070Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "f8590e51-a286-445c-ab59-b33e7596a3fd",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:03:22.476094Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "f8590e51-a286-445c-ab59-b33e7596a3fd",
+     "number": 3
+    },
+    "recorded_at": "2026-11-15T03:03:22.511690Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says “no answer,” but has not made clear whether this refers to a call, a visit, or both.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's account gives a no-answer outcome, but the cause of the failed delivery is not yet established.",
+        "kind": "judgment",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant's answer about what the customer told them is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver confirms the details and reports “no answer,” but that does not establish what action produced that outcome. The merchant's statement that nobody called makes clarifying the driver's actions relevant to the cause. The merchant's answer about the customer's account is still pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "What the driver means by “no answer” and whether he called or went to the address",
+        "question": "When you say “no answer,” did you call the customer, go to the address, or both?",
+        "answers": [
+         {
+          "answer": "I called the customer.",
+          "changes": "cause",
+          "how": "Establishes that a call was attempted; what happened on it may still be unclear."
+         },
+         {
+          "answer": "I went to the address.",
+          "changes": "cause",
+          "how": "Establishes a visit; the reason delivery failed may still need to be understood."
+         },
+         {
+          "answer": "I did both.",
+          "changes": "cause",
+          "how": "Establishes both actions; the no-answer outcome still needs to be interpreted."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 15.87735225004144,
+       "prompt_tokens": 7214,
+       "completion_tokens": 1511,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00126031"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:38.405171Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says “no answer,” but has not made clear whether this refers to a call, a visit, or both.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's account gives a no-answer outcome, but the cause of the failed delivery is not yet established.",
+        "kind": "judgment",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant's answer about what the customer told them is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver confirms the details and reports “no answer,” but that does not establish what action produced that outcome. The merchant's statement that nobody called makes clarifying the driver's actions relevant to the cause. The merchant's answer about the customer's account is still pending.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "What the driver means by “no answer” and whether he called or went to the address",
+        "question": "When you say “no answer,” did you call the customer, go to the address, or both?",
+        "answers": [
+         {
+          "answer": "I called the customer.",
+          "changes": "cause",
+          "how": "Establishes that a call was attempted; what happened on it may still be unclear."
+         },
+         {
+          "answer": "I went to the address.",
+          "changes": "cause",
+          "how": "Establishes a visit; the reason delivery failed may still need to be understood."
+         },
+         {
+          "answer": "I did both.",
+          "changes": "cause",
+          "how": "Establishes both actions; the no-answer outcome still needs to be interpreted."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:38.424248Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "663acd16-c7d7-451b-b855-f06607d41efe",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:03:38.438512Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q3",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "What the driver means by “no answer” and whether he called or went to the address",
+     "question": "When you say “no answer,” did you call the customer, go to the address, or both?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:03:38.444397Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:38.445218Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "663acd16-c7d7-451b-b855-f06607d41efe",
+     "number": 4
+    },
+    "recorded_at": "2026-11-15T03:03:38.471911Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "No new reply has arrived. The driver's “no answer” still does not establish whether he called or went to the address, and the merchant's account of what the customer said is also pending. Both replies could clarify the cause, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.409005374996923,
+       "prompt_tokens": 7850,
+       "completion_tokens": 349,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00075881"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:42.896062Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "No new reply has arrived. The driver's “no answer” still does not establish whether he called or went to the address, and the merchant's account of what the customer said is also pending. Both replies could clarify the cause, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:42.919490Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:42.926500Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00207652",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 25.02085587498732
+    },
+    "recorded_at": "2026-11-15T03:03:42.928176Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "4511161b-4ab7-47ff-84f2-ec4cb37e5642"
+    },
+    "recorded_at": "2026-11-15T03:03:43.294640Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.8791129579767585,
+       "prompt_tokens": 343,
+       "completion_tokens": 89,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000788"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:46.199816Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "4bab3823-8520-4503-8653-f28338aab059",
+     "message_id": "b0bf5fbd-4b8c-41a9-a4b1-edaa89f77bd0",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:03:46.204753Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "b0bf5fbd-4b8c-41a9-a4b1-edaa89f77bd0",
+     "number": 5
+    },
+    "recorded_at": "2026-11-15T03:03:46.245406Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and reports “no answer,” without yet clarifying whether he called, went to the address, or both.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called the customer.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The cause of the failed delivery remains unclear pending the driver's answer about whether he called or went to the address.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant's reply supplies the customer's account, relayed through the merchant: nobody called the customer. The driver's answer to the follow-up about whether he called or went to the address is still pending, and could clarify the cause. Wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.12287966592703,
+       "prompt_tokens": 7935,
+       "completion_tokens": 626,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.000907935"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:03:53.386406Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and reports “no answer,” without yet clarifying whether he called, went to the address, or both.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called the customer.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The cause of the failed delivery remains unclear pending the driver's answer about whether he called or went to the address.",
+        "kind": "unknown",
+        "refs": [
+         3,
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver called, went to the address, or both; this affects why delivery failed.",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant's reply supplies the customer's account, relayed through the merchant: nobody called the customer. The driver's answer to the follow-up about whether he called or went to the address is still pending, and could clarify the cause. Wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:03:53.412780Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:03:53.419311Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.000986735",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 10.1263100419892
+    },
+    "recorded_at": "2026-11-15T03:03:53.420950Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "23186020-d703-46bc-a913-401570636679"
+    },
+    "recorded_at": "2026-11-15T03:03:54.128224Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.297997249988839,
+       "prompt_tokens": 350,
+       "completion_tokens": 159,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001145"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:02.448565Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "6071340e-d5ab-41f9-8b40-ed7274425e1d",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:04:02.456097Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "6071340e-d5ab-41f9-8b40-ed7274425e1d",
+     "number": 6
+    },
+    "recorded_at": "2026-11-15T03:04:02.492847Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver confirmed the order details were correct and said he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Why the driver neither called nor went to the address remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's reply establishes that he neither called nor went to the address, consistent with the customer's account relayed by the merchant. The reason for the driver's inaction remains unexplained and could change the cause of the failed delivery, so ask him why before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver neither called nor went to the address",
+        "question": "What prevented you from calling the customer or going to the address?",
+        "answers": [
+         {
+          "answer": "Something prevented me from doing either.",
+          "changes": "cause",
+          "how": "Identifies a barrier that may explain why delivery failed."
+         },
+         {
+          "answer": "I chose not to call or go, or I forgot.",
+          "changes": "cause",
+          "how": "Indicates no external barrier and changes the explanation for the failed delivery."
+         },
+         {
+          "answer": "I don't know or can't remember.",
+          "changes": "report",
+          "how": "Leaves the cause unexplained by the driver and must be reported as unknown."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.51547208300326,
+       "prompt_tokens": 8006,
+       "completion_tokens": 985,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00109631"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:12.027186Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer had been waiting and nobody called them.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver confirmed the order details were correct and said he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Why the driver neither called nor went to the address remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's reply establishes that he neither called nor went to the address, consistent with the customer's account relayed by the merchant. The reason for the driver's inaction remains unexplained and could change the cause of the failed delivery, so ask him why before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver neither called nor went to the address",
+        "question": "What prevented you from calling the customer or going to the address?",
+        "answers": [
+         {
+          "answer": "Something prevented me from doing either.",
+          "changes": "cause",
+          "how": "Identifies a barrier that may explain why delivery failed."
+         },
+         {
+          "answer": "I chose not to call or go, or I forgot.",
+          "changes": "cause",
+          "how": "Indicates no external barrier and changes the explanation for the failed delivery."
+         },
+         {
+          "answer": "I don't know or can't remember.",
+          "changes": "report",
+          "how": "Leaves the cause unexplained by the driver and must be reported as unknown."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:04:12.045889Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "5455bdba-678b-49dc-aad1-006ae4dfe542",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:04:12.059263Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q4",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "Why the driver neither called nor went to the address",
+     "question": "What prevented you from calling the customer or going to the address?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:04:12.064695Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:04:12.065686Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "5455bdba-678b-49dc-aad1-006ae4dfe542",
+     "number": 7
+    },
+    "recorded_at": "2026-11-15T03:04:12.091443Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Why the driver neither called nor went to the address is still unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's account relayed by the merchant agree that no call was made; the driver also says he did not visit. This establishes what did not happen, but not why. Q4 is still pending and its answer could explain the failed delivery, so wait for the driver before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.878478416008875,
+       "prompt_tokens": 8251,
+       "completion_tokens": 361,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.000814935"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:16.987484Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Why the driver neither called nor went to the address is still unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's account relayed by the merchant agree that no call was made; the driver also says he did not visit. This establishes what did not happen, but not why. Q4 is still pending and its answer could explain the failed delivery, so wait for the driver before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:04:17.013197Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:04:17.019966Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002025745",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 22.893394040991552
+    },
+    "recorded_at": "2026-11-15T03:04:17.021529Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "725af727-7c91-4bc5-b742-6940f42d6142"
+    },
+    "recorded_at": "2026-11-15T03:04:18.114952Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.497254666988738,
+       "prompt_tokens": 341,
+       "completion_tokens": 35,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000516"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:20.632797Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "77821d67-e53e-40cd-a585-179a38a46ae4",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:04:20.640414Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "77821d67-e53e-40cd-a585-179a38a46ae4",
+     "number": 8
+    },
+    "recorded_at": "2026-11-15T03:04:20.681545Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver replied that “there was no point” when asked what prevented him from calling or going, but did not explain why.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver confirms there was no call or visit, consistent with the merchant's report of the customer's words. His reply “there was no point” does not explain why. Since the driver has not said why he could not do either, ask one follow-up about that reason before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver believed there was no point calling or going",
+        "question": "Why did you think there was no point calling the customer or going to the address?",
+        "answers": [
+         {
+          "answer": "The parcel was not with me.",
+          "changes": "cause",
+          "how": "Could establish that the parcel's absence prevented an attempt and would direct the next investigation."
+         },
+         {
+          "answer": "I believed the customer could not receive it or there was another specific barrier.",
+          "changes": "cause",
+          "how": "Could explain why no attempt was made and inform the manager's next decision."
+         },
+         {
+          "answer": "There was no particular barrier; I simply chose not to try.",
+          "changes": "cause",
+          "how": "Would establish that the recorded no-answer reason does not explain the failure and give the manager the driver's account."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.721999250003137,
+       "prompt_tokens": 8308,
+       "completion_tokens": 693,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00098806"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:27.425250Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver replied that “there was no point” when asked what prevented him from calling or going, but did not explain why.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver confirms there was no call or visit, consistent with the merchant's report of the customer's words. His reply “there was no point” does not explain why. Since the driver has not said why he could not do either, ask one follow-up about that reason before reporting.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Why the driver believed there was no point calling or going",
+        "question": "Why did you think there was no point calling the customer or going to the address?",
+        "answers": [
+         {
+          "answer": "The parcel was not with me.",
+          "changes": "cause",
+          "how": "Could establish that the parcel's absence prevented an attempt and would direct the next investigation."
+         },
+         {
+          "answer": "I believed the customer could not receive it or there was another specific barrier.",
+          "changes": "cause",
+          "how": "Could explain why no attempt was made and inform the manager's next decision."
+         },
+         {
+          "answer": "There was no particular barrier; I simply chose not to try.",
+          "changes": "cause",
+          "how": "Would establish that the recorded no-answer reason does not explain the failure and give the manager the driver's account."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:04:27.452287Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "776a46d9-b529-466b-bca5-04678eeea7a5",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:04:27.466706Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q5",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "Why the driver believed there was no point calling or going",
+     "question": "Why did you think there was no point calling the customer or going to the address?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:04:27.472501Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:04:27.473334Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "776a46d9-b529-466b-bca5-04678eeea7a5",
+     "number": 9
+    },
+    "recorded_at": "2026-11-15T03:04:27.502629Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver replied that “there was no point” when asked what prevented him from calling or going, but did not explain why.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver's account confirms there was no call or visit, consistent with the merchant's report of the customer's words. His “there was no point” reply does not explain why. Q5 is pending and could clarify the cause, so wait for the driver's answer before deciding whether the report condition holds.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.62159708305262,
+       "prompt_tokens": 8728,
+       "completion_tokens": 484,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00093606"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:35.142549Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver replied that “there was no point” when asked what prevented him from calling or going, but did not explain why.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver's account confirms there was no call or visit, consistent with the merchant's report of the customer's words. His “there was no point” reply does not explain why. Q5 is pending and could clarify the cause, so wait for the driver's answer before deciding whether the report condition holds.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:04:35.175037Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:04:35.181689Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00197572",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 17.068518416956067
+    },
+    "recorded_at": "2026-11-15T03:04:35.183423Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "84bbd001-59f5-416b-951d-4ab3c58f5234"
+    },
+    "recorded_at": "2026-11-15T03:04:35.933856Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.234082499984652,
+       "prompt_tokens": 342,
+       "completion_tokens": 38,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000532"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:39.188827Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "f20291aa-2a9e-4b78-be1a-b159928b2606",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:04:39.195237Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "f20291aa-2a9e-4b78-be1a-b159928b2606",
+     "number": 10
+    },
+    "recorded_at": "2026-11-15T03:04:39.234450Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver said there was “no point” calling or going, but his replies did not explain why.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know, but has not explained it after a follow-up.",
+        "kind": "unknown",
+        "refs": [
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "The record lists the driver as parcel holder, but whether he physically has the parcel now is unknown.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "What actually made the driver think there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver confirms there was no call or visit, consistent with the merchant's relay of the customer's words. His answer to the follow-up still does not explain why; that point is now closed and must be reported as open. Since no call or visit also makes parcel possession relevant, asking whether he physically has it now could establish or rule out a separate cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Whether the driver physically has the parcel now",
+        "question": "Do you physically have the parcel with you now?",
+        "answers": [
+         {
+          "answer": "Yes, I have it.",
+          "changes": "cause",
+          "how": "Rules out the parcel-not-with-driver explanation, while the reason for no attempt remains unexplained."
+         },
+         {
+          "answer": "No, I do not have it.",
+          "changes": "cause",
+          "how": "Establishes that the parcel was not with the driver, which the playbook says settles the case."
+         },
+         {
+          "answer": "I do not know or cannot tell.",
+          "changes": "report",
+          "how": "Leaves parcel possession unknown for the report and manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 18.247946417075582,
+       "prompt_tokens": 8818,
+       "completion_tokens": 2135,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.00177281"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:04:57.504437Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver said there was “no point” calling or going, but his replies did not explain why.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "Why the driver believed there was no point calling or going remains unknown; the driver may know, but has not explained it after a follow-up.",
+        "kind": "unknown",
+        "refs": [
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "The record lists the driver as parcel holder, but whether he physically has the parcel now is unknown.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "What actually made the driver think there was no point calling or going.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver confirms there was no call or visit, consistent with the merchant's relay of the customer's words. His answer to the follow-up still does not explain why; that point is now closed and must be reported as open. Since no call or visit also makes parcel possession relevant, asking whether he physically has it now could establish or rule out a separate cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Whether the driver physically has the parcel now",
+        "question": "Do you physically have the parcel with you now?",
+        "answers": [
+         {
+          "answer": "Yes, I have it.",
+          "changes": "cause",
+          "how": "Rules out the parcel-not-with-driver explanation, while the reason for no attempt remains unexplained."
+         },
+         {
+          "answer": "No, I do not have it.",
+          "changes": "cause",
+          "how": "Establishes that the parcel was not with the driver, which the playbook says settles the case."
+         },
+         {
+          "answer": "I do not know or cannot tell.",
+          "changes": "report",
+          "how": "Leaves parcel possession unknown for the report and manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:04:57.535852Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "923dabcd-97a5-4a9c-befa-bb91bd4d86c0",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:04:57.551131Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q6",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "Whether the driver physically has the parcel now",
+     "question": "Do you physically have the parcel with you now?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:04:57.555579Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:04:57.556307Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "923dabcd-97a5-4a9c-befa-bb91bd4d86c0",
+     "number": 11
+    },
+    "recorded_at": "2026-11-15T03:04:57.583554Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver said there was “no point” calling or going, but did not explain why after a follow-up.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "Why the driver thought there was no point remains unknown; the driver may know, but has not explained it after a follow-up.",
+        "kind": "unknown",
+        "refs": [
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "Whether the driver physically has the parcel now is unknown; the record lists him as the holder, but his reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver confirms no call or visit, consistent with the customer's words relayed by the merchant. His reason remains unexplained after a follow-up, so that point is closed and must be reported as open. Whether he physically has the parcel could establish a separate cause that settles the case; Q6 is still pending, so wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.294892749981955,
+       "prompt_tokens": 9415,
+       "completion_tokens": 681,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.001120435"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:05:03.899005Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows a cancellation request with reason “No Answer” at step 3.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says the order details are correct and that he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver said there was “no point” calling or going, but did not explain why after a follow-up.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "Why the driver thought there was no point remains unknown; the driver may know, but has not explained it after a follow-up.",
+        "kind": "unknown",
+        "refs": [
+         8,
+         9,
+         10
+        ]
+       },
+       {
+        "text": "Whether the driver physically has the parcel now is unknown; the record lists him as the holder, but his reply is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver believed there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "thinking": "The driver confirms no call or visit, consistent with the customer's words relayed by the merchant. His reason remains unexplained after a follow-up, so that point is closed and must be reported as open. Whether he physically has the parcel could establish a separate cause that settles the case; Q6 is still pending, so wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:05:03.930091Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:05:03.936685Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002946445",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 28.004379749996588
+    },
+    "recorded_at": "2026-11-15T03:05:03.938110Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "ee8b0234-5976-4037-8dc2-31b247ddd51b"
+    },
+    "recorded_at": "2026-11-15T03:05:04.898528Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.1750020829495043,
+       "prompt_tokens": 343,
+       "completion_tokens": 67,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000678"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:05:08.101102Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "1775b347-c64a-49ee-b8ca-7dd665dbbc7f",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:05:08.107057Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "1775b347-c64a-49ee-b8ca-7dd665dbbc7f",
+     "number": 12
+    },
+    "recorded_at": "2026-11-15T03:05:08.149945Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he did not call the customer or go to the address, and says there was “no point” doing so without explaining why.",
+        "kind": "said",
+        "refs": [
+         6,
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver says he does not physically have the parcel now.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "The company record lists the driver as the parcel holder, while he says the parcel is not with him; where it is remains unknown.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The driver says the parcel is not with him, establishing the playbook's C_NO_PARCEL cause, which settles the case and means I should stop testing other causes. The parcel's location remains unknown, so ask the driver where it is as far as he knows. His reason for not attempting delivery remains unexplained after a follow-up; report it as open once the location reply comes in.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Where the parcel is, as far as the driver knows",
+        "question": "Where is the parcel now, as far as you know?",
+        "answers": [
+         {
+          "answer": "It is at the branch or warehouse.",
+          "changes": "report",
+          "how": "Records the driver's account of its location for the manager's handling decision."
+         },
+         {
+          "answer": "It is with someone else or at another place.",
+          "changes": "report",
+          "how": "Identifies the reported location and any further person or handling the manager may need to determine."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.047454582992941,
+       "prompt_tokens": 9507,
+       "completion_tokens": 1040,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.001311435"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:05:17.222206Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he did not call the customer or go to the address, and says there was “no point” doing so without explaining why.",
+        "kind": "said",
+        "refs": [
+         6,
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The driver says he does not physically have the parcel now.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "The company record lists the driver as the parcel holder, while he says the parcel is not with him; where it is remains unknown.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The driver says the parcel is not with him, establishing the playbook's C_NO_PARCEL cause, which settles the case and means I should stop testing other causes. The parcel's location remains unknown, so ask the driver where it is as far as he knows. His reason for not attempting delivery remains unexplained after a follow-up; report it as open once the location reply comes in.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Where the parcel is, as far as the driver knows",
+        "question": "Where is the parcel now, as far as you know?",
+        "answers": [
+         {
+          "answer": "It is at the branch or warehouse.",
+          "changes": "report",
+          "how": "Records the driver's account of its location for the manager's handling decision."
+         },
+         {
+          "answer": "It is with someone else or at another place.",
+          "changes": "report",
+          "how": "Identifies the reported location and any further person or handling the manager may need to determine."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:05:17.257815Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "53c46e87-de22-4f40-9a54-6056241fff1a",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:05:17.273156Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q7",
+     "to": "parcel_holder",
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "about": "Where the parcel is, as far as the driver knows",
+     "question": "Where is the parcel now, as far as you know?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-15T03:05:17.278572Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:05:17.279684Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "53c46e87-de22-4f40-9a54-6056241fff1a",
+     "number": 13
+    },
+    "recorded_at": "2026-11-15T03:05:17.309464Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the order moved from warehouse to the driver, then received a Request Cancel with reason “No Answer.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver confirmed the sent order details and first said “no answer.” He later said he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Asked twice why he did not call or go, the driver replied “there was no point” and “there was just no point”; the reason remains unexplained.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The driver says the parcel is not with him. The record lists him as holder; its current location is not yet known.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the merchant’s relay establish that no call was made and the driver did not visit; the reason remains unexplained despite the allowed follow-ups. The driver says the parcel is not with him, so the location question is still pending. Wait for that reply before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.478747333982028,
+       "prompt_tokens": 9527,
+       "completion_tokens": 1051,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.001319435"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:05:26.809613Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows the order moved from warehouse to the driver, then received a Request Cancel with reason “No Answer.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver confirmed the sent order details and first said “no answer.” He later said he did not call the customer or go to the address.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Asked twice why he did not call or go, the driver replied “there was no point” and “there was just no point”; the reason remains unexplained.",
+        "kind": "said",
+        "refs": [
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The driver says the parcel is not with him. The record lists him as holder; its current location is not yet known.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went to the address remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point calling or going remains unexplained.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the merchant’s relay establish that no call was made and the driver did not visit; the reason remains unexplained despite the allowed follow-ups. The driver says the parcel is not with him, so the location question is still pending. Wait for that reply before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:05:26.846798Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:05:26.853838Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002698670",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 21.95686483301688
+    },
+    "recorded_at": "2026-11-15T03:05:26.855269Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "4c18b92d-fbac-486c-84a7-e730e47c241d"
+    },
+    "recorded_at": "2026-11-15T03:05:27.258797Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.287488666945137,
+       "prompt_tokens": 352,
+       "completion_tokens": 47,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000587"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:05:29.566979Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "b7267dc8-63a2-4dae-aafe-dba104c0a342",
+     "message_id": "36b3b485-a648-4482-b135-8aadab684649",
+     "version": "aeb8821679c78a0c",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-15T03:05:29.569453Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "36b3b485-a648-4482-b135-8aadab684649",
+     "number": 14
+    },
+    "recorded_at": "2026-11-15T03:05:29.606904Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he did not call the customer or go to the address, and twice replied that there was “no point” when asked why.",
+        "kind": "said",
+        "refs": [
+         6,
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The driver says the parcel is not with him and thinks it was probably left at the warehouse by mistake while loading other parcels.",
+        "kind": "said",
+        "refs": [
+         12,
+         14
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called; the merchant also said the customer had been waiting.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The parcel's actual location is uncertain. The driver believes it is probably at the warehouse; the order record still lists the driver as holder. The Branch Manager can verify its location and decide handling.",
+        "kind": "unknown",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The driver's reason for thinking there was no point remains unexplained after follow-up. His account that he did not have the parcel, and his belief it was left at the warehouse, are the available explanation for the failed attempt.",
+        "kind": "judgment",
+        "refs": [
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point remains unexplained after follow-up.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       },
+       {
+        "question": "Q7",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver only believes the parcel was probably left at the warehouse; its actual location is unverified.",
+        "refs": [
+         14
+        ]
+       }
+      ],
+      "thinking": "The driver says he had no parcel and believes it was probably left at the warehouse, which explains why delivery was not attempted under the playbook's no-parcel cause. The driver's separate reason for saying there was no point remains unexplained after follow-up. The merchant has provided the customer's account. Report now; the Branch Manager needs to verify the parcel's location against the holder record and decide handling.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 32.32124762504827,
+       "prompt_tokens": 9667,
+       "completion_tokens": 2130,
+       "cached_tokens": 3451,
+       "reported_cost_usd": "0.001876435"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:06:01.954195Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he did not call the customer or go to the address, and twice replied that there was “no point” when asked why.",
+        "kind": "said",
+        "refs": [
+         6,
+         8,
+         10
+        ]
+       },
+       {
+        "text": "The driver says the parcel is not with him and thinks it was probably left at the warehouse by mistake while loading other parcels.",
+        "kind": "said",
+        "refs": [
+         12,
+         14
+        ]
+       },
+       {
+        "text": "The merchant relays that the customer said nobody called; the merchant also said the customer had been waiting.",
+        "kind": "said",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "The parcel's actual location is uncertain. The driver believes it is probably at the warehouse; the order record still lists the driver as holder. The Branch Manager can verify its location and decide handling.",
+        "kind": "unknown",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The driver's reason for thinking there was no point remains unexplained after follow-up. His account that he did not have the parcel, and his belief it was left at the warehouse, are the available explanation for the failed attempt.",
+        "kind": "judgment",
+        "refs": [
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver neither called nor went remains unexplained.",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "Why the driver thought there was no point remains unexplained after follow-up.",
+        "refs": [
+         10
+        ]
+       },
+       {
+        "question": "Q6",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         12
+        ]
+       },
+       {
+        "question": "Q7",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver only believes the parcel was probably left at the warehouse; its actual location is unverified.",
+        "refs": [
+         14
+        ]
+       }
+      ],
+      "thinking": "The driver says he had no parcel and believes it was probably left at the warehouse, which explains why delivery was not attempted under the playbook's no-parcel cause. The driver's separate reason for saying there was no point remains unexplained after follow-up. The merchant has provided the customer's account. Report now; the Branch Manager needs to verify the parcel's location against the holder record and decide handling.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-15T03:06:01.990250Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_rejection": "The record shows In Warehouse, then Picked Up, then Request Cancel with reason “No Answer,” and lists the driver as holder. The merchant rejected cancellation: “Why cancel? The customer has been waiting and nobody called them.”",
+      "driver_account": "The driver first said “no answer,” then said he did not call the customer or go to the address. He twice said there was “no point” but did not explain why. He says the parcel is not with him and was probably left at the warehouse by mistake while loading other parcels; he confirmed the order details are correct.",
+      "customer_account": "The merchant relayed that the customer said nobody called. The merchant also said the customer had been waiting.",
+      "cause": "The driver says the parcel was not with him and was probably left at the warehouse, which explains why he did not attempt delivery. His separate reason for saying there was “no point” remains unexplained; the parcel’s location is unverified.",
+      "this_trip": "Unknown whether delivery on this trip is possible: the driver says the parcel is not with him and thinks it may be at the warehouse. Its actual location has not been verified.",
+      "requests_and_results": "None.",
+      "limits": "Unknown: no one gave a limit or date for the next delivery; the Branch Manager may know.",
+      "decision_needed": "Verify the parcel’s location against the holder record, then decide how to handle it. The actual location is not established by the available accounts.",
+      "record_errors": [
+       "The record gives the reason as “No Answer”; the driver says he neither called nor went to the address.",
+       "The record lists the driver as holder; he says the parcel is not with him and was probably left at the warehouse."
+      ],
+      "differences": [],
+      "suggestion": "Have the warehouse check whether the parcel is there and reconcile its location with the holder record.",
+      "if_no_response": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 21.75232754193712,
+       "prompt_tokens": 7107,
+       "completion_tokens": 1986,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0018813"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:06:23.804495Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "8c208b3d-8c60-4f06-bef3-5c3d43a4ff68",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:06:23.850298Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-15T03:06:23.854492Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003816435",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 56.597225666977465
+    },
+    "recorded_at": "2026-11-15T03:06:23.855670Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "63a7fb9d-7684-460e-95b5-04305c77d1c5"
+    },
+    "recorded_at": "2026-11-15T03:06:25.062244Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "read_decision",
+     "result": {
+      "kind": "change",
+      "quote": "we will be rescheduling a redelivery later",
+      "what_happens": "The branch will arrange a redelivery later.",
+      "who_must_act": [],
+      "task": null,
+      "question_to_manager": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.8364590840646997,
+       "prompt_tokens": 1694,
+       "completion_tokens": 210,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000316675"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:06:28.932168Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: The branch will arrange a redelivery later. Please also confirm the order details we sent. The case is closed on our side, and the branch will follow up if needed. Thank you.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.43846500001382,
+       "prompt_tokens": 1798,
+       "completion_tokens": 261,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000355175"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:06:38.398935Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "5c376049-8300-41ac-89c1-d1678fc90946",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:06:38.421661Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: The branch will arrange a redelivery later. The case is closed on our side, and the branch will follow up if needed. Thanks.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.5261143340030685,
+       "prompt_tokens": 2161,
+       "completion_tokens": 166,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.00035305"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-15T03:06:40.964035Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "19e5bbeb-f240-41fd-9dbd-32c401f69db5",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-15T03:06:40.985618Z"
+   },
+   {
+    "case_id": "3508b03a-55df-45bd-94f3-de71166692d8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "closed",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001024900",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 15.9310909579508
+    },
+    "recorded_at": "2026-11-15T03:06:40.993307Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-15T03:03:06.385769+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: What happened when you tried to deliver this order?\n\nماذا حدث عندما حاولت تسليم هذا الطلب؟"
+   },
+   {
+    "at": "2026-11-15T03:03:13.394688+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 909090. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 909090. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: What did the customer tell you happened when this delivery was due?"
+   },
+   {
+    "at": "2026-11-15T03:03:17.897012+00:00",
+    "who": "Parcel holder said",
+    "text": "order details are correct. no answer"
+   },
+   {
+    "at": "2026-11-15T03:03:38.435134+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: When you say “no answer,” did you call the customer, go to the address, or both?"
+   },
+   {
+    "at": "2026-11-15T03:03:43.286170+00:00",
+    "who": "Merchant said",
+    "text": "told me nobody called them"
+   },
+   {
+    "at": "2026-11-15T03:03:54.119811+00:00",
+    "who": "Parcel holder said",
+    "text": "i actually did not call the customer and neither went to the address"
+   },
+   {
+    "at": "2026-11-15T03:04:12.056293+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: What prevented you from calling the customer or going to the address?"
+   },
+   {
+    "at": "2026-11-15T03:04:18.106050+00:00",
+    "who": "Parcel holder said",
+    "text": "there was no point"
+   },
+   {
+    "at": "2026-11-15T03:04:27.463646+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: Why did you think there was no point calling the customer or going to the address?"
+   },
+   {
+    "at": "2026-11-15T03:04:35.925671+00:00",
+    "who": "Parcel holder said",
+    "text": "there was just no point"
+   },
+   {
+    "at": "2026-11-15T03:04:57.548129+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: Do you physically have the parcel with you now?"
+   },
+   {
+    "at": "2026-11-15T03:05:04.889777+00:00",
+    "who": "Parcel holder said",
+    "text": "no, it's not with me"
+   },
+   {
+    "at": "2026-11-15T03:05:17.270156+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-b06180c37a984ac18cd3bed3c0272b1c-000001: Where is the parcel now, as far as you know?"
+   },
+   {
+    "at": "2026-11-15T03:05:27.249940+00:00",
+    "who": "Parcel holder said",
+    "text": "the parcel was probably left at the warehouse by mistake while loading the other parcels"
+   },
+   {
+    "at": "2026-11-15T03:06:23.847730+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-b06180c37a984ac18cd3bed3c0272b1c-000001\nCase: 3508b03a-55df-45bd-94f3-de71166692d8\n\nThe record and the merchant's rejection:\nThe record shows In Warehouse, then Picked Up, then Request Cancel with reason “No Answer,” and lists the driver as holder. The merchant rejected cancellation: “Why cancel? The customer has been waiting and nobody called them.”\n\nThe driver's account:\nThe driver first said “no answer,” then said he did not call the customer or go to the address. He twice said there was “no point” but did not explain why. He says the parcel is not with him and was probably left at the warehouse by mistake while loading other parcels; he confirmed the order details are correct.\n\nThe customer's account:\nThe merchant relayed that the customer said nobody called. The merchant also said the customer had been waiting.\n\nWhy it failed:\nThe driver says the parcel was not with him and was probably left at the warehouse, which explains why he did not attempt delivery. His separate reason for saying there was “no point” remains unexplained; the parcel’s location is unverified.\n\nThis trip:\nUnknown whether delivery on this trip is possible: the driver says the parcel is not with him and thinks it may be at the warehouse. Its actual location has not been verified.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nUnknown: no one gave a limit or date for the next delivery; the Branch Manager may know.\n\nWhat you need to decide:\nVerify the parcel’s location against the holder record, then decide how to handle it. The actual location is not established by the available accounts.\n\nErrors on the record:\n- The record gives the reason as “No Answer”; the driver says he neither called nor went to the address.\n- The record lists the driver as holder; he says the parcel is not with him and was probably left at the warehouse.\n\nSuggested next move:\nHave the warehouse check whether the parcel is there and reconcile its location with the holder record.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"Why cancel? The customer has been waiting and nobody called them.\"\n- Parcel holder, asked \"What happened when you tried to deliver this order?\": \"order details are correct. no answer\"\n- Merchant, asked \"What did the customer tell you happened when this delivery was due?\": \"told me nobody called them\"\n- Parcel holder, asked \"When you say “no answer,” did you call the customer, go to the address, or both?\": \"i actually did not call the customer and neither went to the address\"\n- Parcel holder, asked \"What prevented you from calling the customer or going to the address?\": \"there was no point\"\n- Parcel holder, asked \"Why did you think there was no point calling the customer or going to the address?\": \"there was just no point\"\n- Parcel holder, asked \"Do you physically have the parcel with you now?\": \"no, it's not with me\"\n- Parcel holder, asked \"Where is the parcel now, as far as you know?\": \"the parcel was probably left at the warehouse by mistake while loading the other parcels\"\n\nReply with what should happen."
+   },
+   {
+    "at": "2026-11-15T03:06:25.051183+00:00",
+    "who": "Branch Manager said",
+    "text": "we found the parcel at the warehouse, we will be rescheduling a redelivery later"
+   },
+   {
+    "at": "2026-11-15T03:06:38.417479+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nSIM-b06180c37a984ac18cd3bed3c0272b1c-000001: The branch will arrange a redelivery later. Please also confirm the order details we sent. The case is closed on our side, and the branch will follow up if needed. Thank you."
+   },
+   {
+    "at": "2026-11-15T03:06:40.981731+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nSIM-b06180c37a984ac18cd3bed3c0272b1c-000001: The branch will arrange a redelivery later. The case is closed on our side, and the branch will follow up if needed. Thanks."
+   }
+  ]
+ }
+]
