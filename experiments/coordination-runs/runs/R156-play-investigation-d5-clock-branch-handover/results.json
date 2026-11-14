@@ -1,0 +1,934 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-79a6d4fce16845fca720651d1964495e-000001",
+     "trigger": "late_limit",
+     "trigger_reference": "clock:ddebb0f0277b8ed396ccd0035bf0080e02062e21a5c42058897ac4faa2ba7241",
+     "step_sequence": 2,
+     "occurred_at": "2026-11-25T07:00:00.290203Z",
+     "recorded_at": "2026-11-26T08:05:00.510941Z",
+     "data": {
+      "clock": {
+       "merchant_id": "fixture-merchant",
+       "order": "SIM-79a6d4fce16845fca720651d1964495e-000001",
+       "trigger": "late_limit",
+       "start": "2026-11-22T07:00:00.290203+00:00",
+       "branch": "fixture-branch",
+       "limit_hours": 72
+      },
+      "fire_at": "2026-11-25T07:00:00.290203+00:00",
+      "current_step": {
+       "sequence": 2,
+       "status": "In Warehouse",
+       "detail": "Parcel on the branch shelf.",
+       "holder": {
+        "kind": "branch",
+        "reference": "fixture-branch",
+        "display_name": "Invented Branch"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-23T08:00:00.291124Z",
+       "reason": null,
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "05705a54-d80d-4449-9100-b88db1fba660"
+    },
+    "recorded_at": "2026-11-26T08:05:00.510941Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-79a6d4fce16845fca720651d1964495e-000001",
+     "trigger": "no_action_limit",
+     "trigger_reference": "clock:07b9c83ce1ebc1be61a38c9228edc777563ec5d31405c7c7698f71c56dc5acfb",
+     "step_sequence": 2,
+     "occurred_at": "2026-11-26T08:00:00.291124Z",
+     "recorded_at": "2026-11-26T08:05:00.510941Z",
+     "data": {
+      "clock": {
+       "merchant_id": "fixture-merchant",
+       "order": "SIM-79a6d4fce16845fca720651d1964495e-000001",
+       "trigger": "no_action_limit",
+       "start": "2026-11-23T08:00:00.291124+00:00",
+       "branch": "fixture-branch",
+       "limit_hours": 72,
+       "step_sequence": 2
+      },
+      "fire_at": "2026-11-26T08:00:00.291124+00:00",
+      "current_step": {
+       "sequence": 2,
+       "status": "In Warehouse",
+       "detail": "Parcel on the branch shelf.",
+       "holder": {
+        "kind": "branch",
+        "reference": "fixture-branch",
+        "display_name": "Invented Branch"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-23T08:00:00.291124Z",
+       "reason": null,
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "05705a54-d80d-4449-9100-b88db1fba660"
+    },
+    "recorded_at": "2026-11-26T08:05:00.510941Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "5e4f9fdc-b36d-4547-8f31-71cd6a320530"
+    },
+    "recorded_at": "2026-11-26T08:05:00.516469Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-26T08:05:00.517405Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The order record shows the parcel on the branch shelf at step 2, recorded Monday 23 November, 10:00.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "A 72-hour late limit triggered on 25 November; no cause for the delay is recorded.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The clock trigger and shelf record do not explain why the parcel has not moved. The current branch holder's account is the next fact needed to establish what happened and what is preventing the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "branch_staff",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "What happened to the parcel after it was placed on the shelf, and what has prevented its next step?",
+        "question": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?",
+        "answers": [
+         {
+          "answer": "It is still on the shelf, and staff can explain what has prevented it moving.",
+          "changes": "cause",
+          "how": "Identifies the barrier to the parcel's next step."
+         },
+         {
+          "answer": "It was moved or handed over, and staff can say where it is now.",
+          "changes": "cause",
+          "how": "Updates the parcel's location and may identify what step is needed."
+         },
+         {
+          "answer": "They do not know what happened or why it has not moved.",
+          "changes": "report",
+          "how": "Leaves the cause and current location unresolved for the manager to investigate."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.49313550000079,
+       "prompt_tokens": 6017,
+       "completion_tokens": 686,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000644365"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:05:07.041951Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The order record shows the parcel on the branch shelf at step 2, recorded Monday 23 November, 10:00.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "A 72-hour late limit triggered on 25 November; no cause for the delay is recorded.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The clock trigger and shelf record do not explain why the parcel has not moved. The current branch holder's account is the next fact needed to establish what happened and what is preventing the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "branch_staff",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "What happened to the parcel after it was placed on the shelf, and what has prevented its next step?",
+        "question": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?",
+        "answers": [
+         {
+          "answer": "It is still on the shelf, and staff can explain what has prevented it moving.",
+          "changes": "cause",
+          "how": "Identifies the barrier to the parcel's next step."
+         },
+         {
+          "answer": "It was moved or handed over, and staff can say where it is now.",
+          "changes": "cause",
+          "how": "Updates the parcel's location and may identify what step is needed."
+         },
+         {
+          "answer": "They do not know what happened or why it has not moved.",
+          "changes": "report",
+          "how": "Leaves the cause and current location unresolved for the manager to investigate."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:05:07.052991Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "ماذا حدث للطرد منذ وضعه على الرف، وما الذي حال دون اتخاذه الخطوة التالية؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.9860646669985726,
+       "prompt_tokens": 184,
+       "completion_tokens": 189,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001129"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:05:10.054210Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "message",
+    "data": {
+     "role": "branch_staff",
+     "message_id": "08927621-699c-4398-918d-542a3b81623b",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:05:10.069998Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "branch_staff",
+     "thread_id": "7099e7a9-785e-4737-a4f2-fe1ab4a456c2",
+     "about": "What happened to the parcel after it was placed on the shelf, and what has prevented its next step?",
+     "question": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?",
+     "question_kind": "question",
+     "holder_step": 2
+    },
+    "recorded_at": "2026-11-26T08:05:10.076895Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:05:10.078246Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "08927621-699c-4398-918d-542a3b81623b",
+     "number": 1
+    },
+    "recorded_at": "2026-11-26T08:05:10.096928Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the 72-hour late limit triggered, but no cause is recorded.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The branch staff member who holds the parcel has not replied to the question about what happened and what prevented its next step. Their account could establish the cause, so wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.958343540900387,
+       "prompt_tokens": 6482,
+       "completion_tokens": 193,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00045599"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:05:13.074117Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the 72-hour late limit triggered, but no cause is recorded.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The branch staff member who holds the parcel has not replied to the question about what happened and what prevented its next step. Their account could establish the cause, so wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:05:13.089644Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:05:13.099293Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001213255",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 12.5846694590291
+    },
+    "recorded_at": "2026-11-26T08:05:13.101216Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_started",
+    "data": {
+     "reason": "trigger_received",
+     "reference": "34de3227-7f42-4356-a1b3-2e1e1cbe9a7e"
+    },
+    "recorded_at": "2026-11-26T08:05:13.111751Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-26T08:05:13.113221Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the 72-hour late limit triggered, but no cause is recorded.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Branch staff has not yet replied about what happened to the parcel or what prevented its next step.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The branch holder's account is still pending and could explain the delay and affect the next step. Wait for that reply; the clock trigger alone does not establish a cause or decision.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.4425065830582753,
+       "prompt_tokens": 6840,
+       "completion_tokens": 256,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00053224"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:05:16.590343Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the 72-hour late limit triggered, but no cause is recorded.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Branch staff has not yet replied about what happened to the parcel or what prevented its next step.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The branch holder's account is still pending and could explain the delay and affect the next step. Wait for that reply; the clock trigger alone does not establish a cause or decision.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:05:16.610014Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:05:16.618802Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 1,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00053224",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 3.5087801250629127
+    },
+    "recorded_at": "2026-11-26T08:05:16.620531Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_staff",
+     "reference": "176bbf0c-a8a5-4f64-937d-e6c576c640d4"
+    },
+    "recorded_at": "2026-11-26T08:05:17.535684Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-26T08:05:17.536801Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "3c320a04-3581-470b-a658-07a346f9e1a4",
+     "number": 2
+    },
+    "recorded_at": "2026-11-26T08:05:17.552316Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the late-limit and no-action-limit clocks triggered before the branch staff's reply.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Branch staff said the parcel was held while its packing label was replaced, and that work finished this morning.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said the assigned driver told them today they are coming to collect the parcel, and they agreed to hand it over when the driver arrives today.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said they can hand over the parcel under the existing assignment; no order or assignment change is needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The cause of the delay is explained by the branch staff's account. The agreed handover is still pending.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened with the parcel since it was placed on the shelf, and what has",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The branch staff's reply explains the hold and reports that the label work finished this morning. They and the assigned driver have agreed on a handover today under the existing assignment, so no order change or report situation applies. Watch for the agreed handover.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.8621356660733,
+       "prompt_tokens": 7138,
+       "completion_tokens": 801,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00084199"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:05:24.440134Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; the late-limit and no-action-limit clocks triggered before the branch staff's reply.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Branch staff said the parcel was held while its packing label was replaced, and that work finished this morning.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said the assigned driver told them today they are coming to collect the parcel, and they agreed to hand it over when the driver arrives today.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said they can hand over the parcel under the existing assignment; no order or assignment change is needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The cause of the delay is explained by the branch staff's account. The agreed handover is still pending.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened with the parcel since it was placed on the shelf, and what has",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The branch staff's reply explains the hold and reports that the label work finished this morning. They and the assigned driver have agreed on a handover today under the existing assignment, so no order change or report situation applies. Watch for the agreed handover.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:05:24.458067Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "delay_agreed",
+    "data": {
+     "agreement": {
+      "next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.",
+      "sources": [
+       {
+        "message_id": "3c320a04-3581-470b-a658-07a346f9e1a4",
+        "thread_id": "7099e7a9-785e-4737-a4f2-fe1ab4a456c2",
+        "actor_reference": "synthetic:branch-staff",
+        "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today."
+       }
+      ],
+      "agreed_at_step": 2,
+      "trigger_references": [
+       "clock:ddebb0f0277b8ed396ccd0035bf0080e02062e21a5c42058897ac4faa2ba7241",
+       "clock:07b9c83ce1ebc1be61a38c9228edc777563ec5d31405c7c7698f71c56dc5acfb"
+      ],
+      "agreed_at": "2026-11-26T08:05:24.465409Z"
+     }
+    },
+    "recorded_at": "2026-11-26T08:05:24.467693Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:05:24.469041Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_finished",
+    "data": {
+     "status": "watching",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 1,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00084199",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 6.93505654099863
+    },
+    "recorded_at": "2026-11-26T08:05:24.470791Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "timeline_check"
+    },
+    "recorded_at": "2026-11-27T08:05:24.917423Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "timeline_check"
+    },
+    "recorded_at": "2026-11-28T08:05:25.296714Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_started",
+    "data": {
+     "reason": "order_changed",
+     "reference": "dcfa7b5a-dccd-4c0b-9f31-4a91803bc7f0"
+    },
+    "recorded_at": "2026-11-28T08:05:25.301189Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-28T08:05:25.302248Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record now shows step 3, Picked Up by the assigned driver, after the agreed handover step.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 3 shows the agreed handover from branch staff to the assigned driver happened; the agreement is complete.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened to the parcel after it was placed on the shelf, and what has 5",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The newer step 3 records the parcel as picked up by the assigned driver, showing the agreed branch handover happened. Close the completed agreement.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 3 records the parcel as picked up by the assigned driver, completing the agreed handover.",
+       "step_sequence": 3
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.01926920900587,
+       "prompt_tokens": 7945,
+       "completion_tokens": 425,
+       "cached_tokens": 7942,
+       "reported_cost_usd": "0.00029222"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-28T08:07:32.362842Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record now shows step 3, Picked Up by the assigned driver, after the agreed handover step.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 3 shows the agreed handover from branch staff to the assigned driver happened; the agreement is complete.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened to the parcel after it was placed on the shelf, and what has 5",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The newer step 3 records the parcel as picked up by the assigned driver, showing the agreed branch handover happened. Close the completed agreement.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 3 records the parcel as picked up by the assigned driver, completing the agreed handover.",
+       "step_sequence": 3
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-28T08:07:32.382710Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-28T08:07:32.392123Z"
+   },
+   {
+    "case_id": "05705a54-d80d-4449-9100-b88db1fba660",
+    "kind": "wake_finished",
+    "data": {
+     "status": "closed",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 2,
+     "model_retries": 1,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00029222",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 127.09374820895027
+    },
+    "recorded_at": "2026-11-28T08:07:32.394726Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-26T08:05:10.065830+00:00",
+    "who": "To Branch staff",
+    "text": "SIMULATED - no real delivery\nOrder SIM-79a6d4fce16845fca720651d1964495e-000001: What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي حال دون اتخاذه الخطوة التالية؟"
+   },
+   {
+    "at": "2026-11-26T08:05:17.525633+00:00",
+    "who": "Branch staff said",
+    "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+   }
+  ]
+ }
+]

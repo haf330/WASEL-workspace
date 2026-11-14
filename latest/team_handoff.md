@@ -1,13 +1,16 @@
 # Team handoff
 
-## R156 paused — sheet status not in the simulator — 2026-11-15
+## R156 — clock handover play, closed on handover — 2026-11-15
 
-M109 clock handover play on app `0a01e7e`, played by Claude. The agent asked current-branch
-staff first (no details check), accepted the staff-reported handover and watched quietly.
-A one-hour wait sent nothing and called no model; a later unchanged timeline check also
-cost nothing. Reported cost so far USD 0.002587485. The approved company observation
-“Out For Delivery” is not a simulator step status, so it could not be recorded; the
-nearest is “Picked Up”. Paused for the owner's choice; case still watching at +24.1h.
+M109 first live clock handover play on app `0a01e7e`, Claude playing the approved sheets.
+Late and no-action clocks opened one case (delay card). Staff asked first with no details
+check; the staff-reported handover to the assigned driver was saved as the agreed next step
+and watched quietly; no merchant or manager contact. A one-hour wait and an unchanged
+timeline check cost nothing. The sheet's “Out For Delivery” is not a simulator status; under
+M110 “Picked Up” was recorded, and the next check closed the case as the completed handover
+without claiming delivery. 7 attempts (1 transport retry), USD 0.002879705. All four D5
+sheets have now been played. D5 remaining: the 36-call cancellation regression and the
+delay question set. The clock sheet still names the unsupported status.
 
 ## R155 — wrong-number delay play — 2026-11-15
 
@@ -169,7 +172,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R155 wrong-number delay play reported correctly at app `dad1e59`; D5 left: clock play, 36-call regression, delay question set; no further run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | All four D5 sheets played (R150–R156); D5 left: 36-call regression and delay question set; clock sheet names an unsupported status; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

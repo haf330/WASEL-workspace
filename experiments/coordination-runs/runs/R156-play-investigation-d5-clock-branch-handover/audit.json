@@ -1,0 +1,61 @@
+{
+ "run_id": "R156",
+ "played_by": "claude-from-approved-sheets",
+ "authorization": "M109, M110",
+ "application": "0a01e7e",
+ "scenario": "d5-clock-branch-handover",
+ "triggers": [
+  "late_limit",
+  "no_action_limit"
+ ],
+ "rules_card": "delay (all wakes)",
+ "wakes": [
+  {
+   "reason": "case_opened",
+   "calls": 3
+  },
+  {
+   "reason": "trigger_received",
+   "calls": 1
+  },
+  {
+   "reason": "reply_from_branch_staff",
+   "calls": 1,
+   "outcome": "watching"
+  },
+  {
+   "reason": "order_changed",
+   "attempts": 2,
+   "retries": 1,
+   "outcome": "closed"
+  }
+ ],
+ "model_attempts": 7,
+ "successful_calls": {
+  "decide": 5,
+  "translate": 1
+ },
+ "model_retries": 1,
+ "output_corrections": 0,
+ "reported_cost_usd": "0.002879705",
+ "cost_known_for_all_calls": true,
+ "silence_checks": {
+  "one_hour_wait": "no messages, no calls",
+  "unchanged_timeline_check_at_24h": "no messages, no calls"
+ },
+ "company_observation": {
+  "sheet": "Out For Delivery",
+  "recorded": "Picked Up",
+  "reason": "sheet status not in simulator; M110",
+  "detail": "Already assigned driver collected this parcel."
+ },
+ "contacts": {
+  "branch_staff": 1,
+  "merchant": 0,
+  "branch_manager": 0
+ },
+ "outbound_count": 1,
+ "inbound_count": 1,
+ "process_note": "the first step command was refused but the same command still ran a 23.1h wait",
+ "case_state": "closed: completed agreed handover (company step 3)"
+}

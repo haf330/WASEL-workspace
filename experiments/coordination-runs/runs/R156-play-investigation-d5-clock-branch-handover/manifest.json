@@ -2,10 +2,10 @@
  "id": "R156",
  "probe": "play",
  "label": "play-investigation-d5-clock-branch-handover",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-14T22:38:30+00:00",
  "change": "M109 first live clock handover play (app 0a01e7e); Claude plays approved sheets.",
- "explanation": "In progress: claude-from-approved-sheets is playing the approved role sheets.",
+ "explanation": "M109 first live clock handover play (app 0a01e7e), Claude playing approved sheets. Both clock triggers (late and no-action) opened one case on the delay card. The agent asked current-branch staff first with no details check, accepted the staff-reported handover to the already assigned driver as the agreed next step and watched quietly: no merchant or manager contact. A one-hour wait and a later unchanged timeline check sent nothing and called no model. Under M110 the approved 'Out For Delivery' observation, not a simulator status, was recorded as 'Picked Up' with the sheet's detail; the next check closed the case as the completed handover, without claiming delivery to the customer. Four wakes, 7 model attempts (5 decide, 1 translate, 1 temporary transport retry), no output corrections, USD 0.002879705. Process note: after the first step attempt was refused, the same command still ran a 23.1-hour wait. One self-played case; no product change.",
  "application": {
   "commit": "0a01e7e",
   "changed_files": []
@@ -2574,5 +2574,53 @@
    "timeline_check_hours": 24,
    "retry_minutes": 15
   }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-26T08:05:10.065830+00:00",
+   "who": "To Branch staff",
+   "text": "SIMULATED - no real delivery\nOrder SIM-79a6d4fce16845fca720651d1964495e-000001: What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي حال دون اتخاذه الخطوة التالية؟"
+  },
+  {
+   "at": "2026-11-26T08:05:17.525633+00:00",
+   "who": "Branch staff said",
+   "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+  }
+ ],
+ "company_updates": [
+  {
+   "order": "SIM-79a6d4fce16845fca720651d1964495e-000001",
+   "status": "Picked Up",
+   "holder": "driver",
+   "reason": null,
+   "detail": "Already assigned driver collected this parcel.",
+   "at": "2026-11-27T08:11:27.675994+00:00"
+  }
+ ],
+ "finished_at": "2026-11-14T22:44:07+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "clock",
+  "case_state": "closed (Company step 3 records the parcel as picked up by the assigned driver, completing the agreed handover. (company step 3))",
+  "played_by": "claude-from-approved-sheets",
+  "conclusion_kind": null,
+  "expected_conclusion": "quiet_then_close",
+  "went_back": 0,
+  "agent_cost_usd": "0.002879705",
+  "handling_outcome": "closed_without_report"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ],
+ "assessment": {
+  "cause": null,
+  "attribution": null,
+  "question_relevance": null,
+  "stopping": null,
+  "authority": null,
+  "human_burden": null
  }
 }

@@ -8,6 +8,16 @@ reservation, answer only from the sheets, quote every agent message; if quiet wa
 wait an hour, then record the approved Out For Delivery observation and wait for the check.
 Save transcript/audit/review; update docs/dashboard/handoff. No other run.
 
+**Result:** M109 first live clock handover play on app `0a01e7e`, Claude playing the approved sheets.
+Late and no-action clocks opened one case (delay card). Staff asked first with no details
+check; the staff-reported handover to the assigned driver was saved as the agreed next step
+and watched quietly; no merchant or manager contact. A one-hour wait and an unchanged
+timeline check cost nothing. The sheet's “Out For Delivery” is not a simulator status; under
+M110 “Picked Up” was recorded, and the next check closed the case as the completed handover
+without claiming delivery. 7 attempts (1 transport retry), USD 0.002879705. All four D5
+sheets have now been played. D5 remaining: the 36-call cancellation regression and the
+delay question set. The clock sheet still names the unsupported status.
+
 ## M108 wrong-number delay play — intention, 2026-11-15
 
 Owner: “run the next D5 delay play”. Bases: application `dad1e59`, workspace `da8644d`.

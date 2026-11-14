@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## R156 — clock handover play, closed on handover — 2026-11-15
+
+M109 first live clock handover play on app `0a01e7e`, Claude playing the approved sheets.
+Late and no-action clocks opened one case (delay card). Staff asked first with no details
+check; the staff-reported handover to the assigned driver was saved as the agreed next step
+and watched quietly; no merchant or manager contact. A one-hour wait and an unchanged
+timeline check cost nothing. The sheet's “Out For Delivery” is not a simulator status; under
+M110 “Picked Up” was recorded, and the next check closed the case as the completed handover
+without claiming delivery. 7 attempts (1 transport retry), USD 0.002879705. All four D5
+sheets have now been played. D5 remaining: the 36-call cancellation regression and the
+delay question set. The clock sheet still names the unsupported status.
+
 ## R155 — wrong-number delay play — 2026-11-15
 
 M108 first live wrong-number delay play on app `dad1e59`, Claude playing the approved

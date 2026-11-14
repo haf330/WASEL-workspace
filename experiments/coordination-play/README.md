@@ -117,3 +117,10 @@ driver's stated unknown read `not_confirmed`. Eight calls, $0.005590495. See R15
 Under M108, Claude played d5-delay-number-needs-change on `dad1e59`. The agent asked the driver,
 then the merchant for the number, and sent an order-change report proposing 03 112222 without
 changing the order. Nine calls, $0.006879385. See R155's review.
+
+## Clock handover play — R156, 2026-11-15
+
+Under M109, Claude played d5-clock-branch-handover on `0a01e7e`. Staff were asked first; the agent
+watched the agreed handover quietly and closed when the company step showed the driver collected
+the parcel. The sheet's "Out For Delivery" is not a simulator status, so "Picked Up" was recorded
+(M110). $0.002879705. See R156's review. Check sheet statuses against the simulator before a play.
