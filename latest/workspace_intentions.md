@@ -16,6 +16,35 @@ calls, credential loading, geography, workbook or private data access. Draft del
 causes still require owner approval before live use. Update README, living docs,
 ledger, dashboard and handoff; publish reviewed paired commits. Stop after D4.
 
+**D4 result:** Application `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation `6717c53`. D4 mechanics
+are built on one shared investigator with per-trigger cards. Cancellation assembly,
+12 frozen inputs/calls, prompt/schema registries and one report input are identical
+to the preserved pre-D2a baseline. Final capture/comparison:
+`scratch/coordination-delay-d4/published-candidate`; controlled fixture IDs/time,
+no meaningful values masked. Neutral prompts, cancellation playbook/schema unchanged.
+
+Quiet watches persist the agreed action, exact attributed incoming quotes, company
+sequence/time and trigger references. Silence deadlines are cancelled atomically;
+timeline checks run without models/messages until movement. Restart repairs missing
+checks. New delay/clock after agreement and silence expiry require reporting in code;
+cancellation cannot quiet-wait. Other M68 report situations stay model judgments.
+Delay reports share parts with trigger/agreement fields. Silent delays need not invent
+person claims. M90 adds optional company-history merchant contact from configured fake
+merchant fixtures, asked only when needed; missing contact is flagged/traced/reported.
+Mixed cases select the rejection opening by source identity even after holder claims.
+
+All 2,013 application tests and Ruff pass, including 22 new scripted/mocked/loopback
+D4 checks. After the final staff-account prompt clarification, all 22 D4 checks and
+exact cancellation equivalence pass again. No credentials/provider calls; USD 0.
+Living/product docs and dashboard updated; source embedding, renderer syntax/static
+checks and unchanged tracked 39/72 states pass; no visual QA. Delay support is enabled
+but live reasoning remains unverified. Draft causes are in
+`WASEL/src/wasel_core/coordination/investigation/delay_playbook.json` and described in
+`WASEL/docs/coordination.md`; owner approval is required before live use. D5 still needs
+scenario approval, authorized delay and branch-holder cancellation plays, and the
+36-call regression. No scheduler, real company or messaging integration; T009 open.
+Stop at the D4 boundary. Workbook untouched/untracked; no geography or private data edits.
+
 ## Delay D3 — shared holder and staff routing — intention, 2026-11-14
 
 Owner: “go on start D3”. Synchronized bases: workspace `5cf00d2`, application

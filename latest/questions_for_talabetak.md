@@ -232,3 +232,9 @@ asks whether such a way exists and passes the answer to the Branch Manager; it n
 
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?
+
+### T009 follow-up from D4 — 2026-11-14
+
+Can authorized order-history reads return the merchant's contact for a delay/clock investigation,
+without waiting for a cancellation rejection? M90 accepts an optional field in our contract; the
+simulator uses a configured fake contact. Real availability and access remain unverified.

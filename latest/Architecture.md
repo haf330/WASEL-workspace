@@ -1,5 +1,41 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Delay D4 — cards, quiet watching and reporting — 2026-11-14
+
+Application `ab0b5c3aac37d1a385527223932cd101d727208c`.
+
+D4 mechanics are implemented on the shared investigator. One selected rules card fills
+slots in the shared decide/report cores; cancellation assembly, the 12 frozen inputs,
+actual scripted calls, prompt/schema registries and one report input remain identical
+to the pre-D2a baseline. Neutral prompts and the cancellation playbook/schema are
+unchanged. Prompt version hashes core/both cards/playbooks/roles; traces record the
+selected card. Delay/clock inputs carry trigger evidence rather than a rejection.
+
+`DelayWatch` saves agreed action, exact incoming quotes with actor/message/thread IDs,
+company sequence, time and trigger references in the case payload. Quiet-wait save and
+silence cancellation are atomic; the recoverable wake schedules timeline checks.
+Unchanged checks send nothing and call no model; movement wakes the decider. Closure
+needs a newer matching step; unrelated movement stays open. Cancellation priority is
+permanent, cancellation quiet wait is refused, and new delay/clock intake after agreement
+atomically requires a report. Silence expiry also requires reporting; the model judges
+order-change/conflict/inability situations from M68's starting list. Reports share parts
+with delay opening/agreement fields; a silent delay can report without person claims.
+
+Owner M90 adds optional company-history merchant contact, configured in simulator
+merchant fixtures; delay contact happens only when needed. Missing contact is flagged,
+traced and reported as a gap. Mixed-case opening lookup now selects the actual merchant
+rejection by source identity even when holder claims came first. No company capability
+was established; the history-contact question is tracked under T009.
+
+All 2,013 application tests (22 new D4 checks) and Ruff pass. Two old pause assertions
+now check a pre-D4 backlog and enabled delay handling. Final equivalence output is
+`scratch/coordination-delay-d4/published-candidate`; controlled IDs/time, no meaningful masking.
+No credentials/provider calls; scripted/mocked/loopback checks only, USD 0. Delay support
+is enabled, but live reasoning remains unverified. Separate draft delay causes (postponed,
+matching Numerous Postpone; no reason/clock only) await owner approval before live use.
+D5 live plays, branch-holder cancellation play and the 36-call regression remain pending.
+No scheduler/integration is supplied; `exception-entry` stays incomplete and totals 39/72.
+
 ## Delay D3 — shared holder and staff routing — 2026-11-14
 
 Application `6e17bf5d4d923acd42d8e475ee977565e33d37cb`.

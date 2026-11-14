@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active D4: cards, quiet watching and report enforcement; bases workspace `0144057`, app `6e17bf5`; no paid calls |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D4 mechanics complete: app `ab0b5c3`; 2,013 tests and cancellation equivalence pass; D5 draft approval/live runs pending; no paid calls |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,39 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## Delay D4 mechanics complete — 2026-11-14
+
+Application `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation `6717c53`. D4 mechanics
+are built on one shared investigator with per-trigger cards. Cancellation assembly,
+12 frozen inputs/calls, prompt/schema registries and one report input are identical
+to the preserved pre-D2a baseline. Final capture/comparison:
+`scratch/coordination-delay-d4/published-candidate`; controlled fixture IDs/time,
+no meaningful values masked. Neutral prompts, cancellation playbook/schema unchanged.
+
+Quiet watches persist the agreed action, exact attributed incoming quotes, company
+sequence/time and trigger references. Silence deadlines are cancelled atomically;
+timeline checks run without models/messages until movement. Restart repairs missing
+checks. New delay/clock after agreement and silence expiry require reporting in code;
+cancellation cannot quiet-wait. Other M68 report situations stay model judgments.
+Delay reports share parts with trigger/agreement fields. Silent delays need not invent
+person claims. M90 adds optional company-history merchant contact from configured fake
+merchant fixtures, asked only when needed; missing contact is flagged/traced/reported.
+Mixed cases select the rejection opening by source identity even after holder claims.
+
+All 2,013 application tests and Ruff pass, including 22 new scripted/mocked/loopback
+D4 checks. After the final staff-account prompt clarification, all 22 D4 checks and
+exact cancellation equivalence pass again. No credentials/provider calls; USD 0.
+Living/product docs and dashboard updated; source embedding, renderer syntax/static
+checks and unchanged tracked 39/72 states pass; no visual QA. Delay support is enabled
+but live reasoning remains unverified. Draft causes are in
+`WASEL/src/wasel_core/coordination/investigation/delay_playbook.json` and described in
+`WASEL/docs/coordination.md`; owner approval is required before live use. D5 still needs
+scenario approval, authorized delay and branch-holder cancellation plays, and the
+36-call regression. No scheduler, real company or messaging integration; T009 open.
+Stop at the D4 boundary. Workbook untouched/untracked; no geography or private data edits.
+
+The enclosing workspace commit records the application pairing; verify remote refs.
 
 ## Delay D3 complete — 2026-11-14
 
