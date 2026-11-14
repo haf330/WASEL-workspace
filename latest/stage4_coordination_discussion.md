@@ -1,5 +1,11 @@
 # Stage 4 coordination discussion
 
+## D5 branch-holder run authorization — 2026-11-14
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M92 | Authorize one d5-cancellation-branch-holder live run on configured Luna, Codex playing the already approved sheets, with private credential loading for that run. Check current staff facts, cancellation handling and manager report. No replay, other scenario, automatic people/judge model or 36-call regression is included. | Owner “go on” answering the explicit one-run request, 2026-11-14 |
+
 ## First live delay result — R150, 2026-11-14
 
 Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; no runtime change.

@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## D5 branch-holder cancellation live run — intention, 2026-11-14
+
+Owner answered “go on” to the specific request for one branch-holder cancellation run,
+Codex playing the approved sheets and private credential loading for that run. Bases:
+workspace `4c5b975`, app `1f0c5e4`, synchronized main. Record M92 and reserve one R-number
+before live calls. Use d5-cancellation-branch-holder on unchanged runtime, one order;
+staff report their own branch facts, merchant/previous driver answer only from sheets.
+Quote all agent messages verbatim and verify cancellation card, source attribution,
+staff authority and manager reporting. End at report or an observed blocking outcome;
+do not invent a manager decision absent from the sheet. No other scenario, replay,
+36-call regression, product fix or automatic people/judge model is authorized. Keep
+usage/diagnostics/DBs in ignored scratch and credentials out of outputs/version control.
+Finish the run record, cost/assessment/transcript and relevant product/living docs,
+dashboard and handoff; publish reviewed paired commits. Preserve workbook, WASEL/data
+and geography. Overall D5 stays incomplete until its remaining approved checks.
+
 ## D5 first live delay run — intention, 2026-11-14
 
 Owner approved the review packet and first No Answer live run, including credential
