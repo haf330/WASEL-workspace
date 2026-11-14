@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M113 — run the delay question set, 2026-11-15
+
+Owner: “Yes, run them” to “Run the 24 delay calls (8 points × 3, about $0.02)?”. Build the
+eight approved delay points on application `3a01124`, then three decide calls each on
+configured Luna with private credential loading. Grade by hand only against the M112
+labels. Nothing is executed. No label change, fix or rerun.
+
 ## M112 — delay question set labels approved, 2026-11-15
 
 Owner: “Yes, approve” to “Approve the labels with my four recommendations?”. The eight

@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## M113 delay question set run — intention, 2026-11-15
+
+Owner: “Yes, run them”. Bases: application `3a01124`, workspace `85fe527`. Add a `--points`
+option to `question_set/run_set.py` (default unchanged), build the delay inputs in ignored
+scratch, run 3 samples per point, write hand grades and review in the run folder, update
+docs/dashboard/handoff. No label change or rerun.
+
 ## Delay question set draft (M87) — intention, 2026-11-15
 
 Owner: “Yes, draft it”. Bases: application `3a01124`, workspace `d1fc33a`. Draft a small
