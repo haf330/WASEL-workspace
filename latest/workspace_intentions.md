@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Fix the four small R143 points — intention, 2026-11-14
+
+Owner asks to fix the small points from R143 (`4f3a684`). (1) No details-check reminder in closing
+messages (code). (2) The report states once that a cause explains several things, rather than
+leaving a symptom as a separate unexplained reason. (3) "This trip" is ruled out when any needed
+condition is ruled out. (4) Playbook: the merchant passing on what the customer experienced counts
+as the customer's account. Base workspace `4f3a684`, app `22e8229`. Open experiment only, general
+wording; tests; Ruff; docs and dashboard. No model call.
+
 ## Stage-label check, then a live play with a manager task — intention, 2026-11-14
 
 Owner asks for both. Base workspace `111bb46`, app `22e8229`. (1) Offline: a test that walks a
