@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Manager decisions after a task, and the P08 inability rule — intention, 2026-11-14
+
+Owner asks to fix the R146 defect and the P08 rule (`cf4227e`). (1) In the open experiment, when a
+manager message arrives while a manager task is active, read it with the decision reader first: a
+new task replaces the old one; a decision sends closing messages and, when nobody must act,
+closes the case on the manager's words; an unclear reply goes to the decider as now. (2)
+`decide.md`: an unexplained "I cannot" from someone reachable is part of the cause; ask why
+before other cause questions. Base workspace `cf4227e`, app `22e8229`. Open experiment only; split
+unchanged; tests; Ruff; docs and dashboard. No model call.
+
 ## 36 calls and a live play after the clock and R144 fixes — intention, 2026-11-14
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3) on `8c9ea43`, then a live play
