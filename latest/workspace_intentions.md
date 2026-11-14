@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## Story-consistent simulator times, then teach the clock — intention, 2026-11-14
+
+Owner asks to fix the simulated step and current times for all 15 scenarios so they match each
+scenario's sheets, then teach the open decider to use the clock (`now_local` for what is still
+possible today and on this trip; recorded step times are when steps were logged; stated times are
+accounts). Base workspace `286772e`, app `22e8229`. The simulator change affects every agent's
+plays (fixture only, not agent behavior); older runs used the old spacing, so timing-related
+comparisons with them are not like for like. Sheets, labels and true causes are unchanged unless a
+time is needed. Offline tests and Ruff; docs and dashboard. No model call. The fix list from R144
+(suggestions, misattributed fact, requests listing, needless caution, bad-hour action) stays queued.
+
 ## Live play with a real manager instruction — intention, 2026-11-14
 
 Owner asks for a play that ends with a manager instruction, to test the bounded manager-task rule
