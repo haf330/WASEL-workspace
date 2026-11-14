@@ -11,15 +11,17 @@ WASEL/examples/coordination-luna.toml. Outputs go to scratch/coordination-invest
 import argparse
 import asyncio
 import json
+import math
 import os
 import re
 import sys
 import tempfile
 from collections import Counter
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time, timedelta
 from decimal import Decimal
 from pathlib import Path
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import httpx
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
@@ -233,12 +235,42 @@ def prepare_order(case, folder: Path):
     return settings, company, number
 
 
+LOCAL = ZoneInfo("Asia/Beirut")
+
+
+def story_day(now: datetime):
+    """The delivery day for story times: the first Thursday at least two days after the simulator's now, so the
+    day before is still in the future and the clock only moves forward (owner, 2026-11-14)."""
+    day = now.astimezone(LOCAL).date() + timedelta(days=2)
+    return day + timedelta(days=(3 - day.weekday()) % 7)
+
+
+def story_moment(day, spec: str) -> datetime:
+    """'day HH:MM' relative to the delivery day, in local Beirut time."""
+    offset, clock = spec.split()
+    hours, minutes = (int(part) for part in clock.split(":"))
+    return datetime.combine(day + timedelta(days=int(offset)), time(hours, minutes), LOCAL)
+
+
+def move_to(company, moment: datetime) -> None:
+    seconds = math.ceil((moment - company.state.now()).total_seconds())
+    if seconds < 0:
+        raise ValueError(f"Story time {moment.isoformat()} is before the simulator's now.")
+    company.state.advance(seconds)
+
+
 def add_order(company, case) -> str:
     """Add the scenario's rejected order to an existing simulator. No model calls."""
     number = company.state.add_portal_order(MERCHANT)
-    for step in case["steps"]:
-        # Hours apart, so simulator timestamps do not look like evidence of a bulk entry.
-        company.state.advance(6 * 3600)
+    times = case.get("times")
+    day = story_day(company.state.now()) if times else None
+    for index, step in enumerate(case["steps"]):
+        if times:
+            # Each step at the time its story implies (owner, 2026-11-14).
+            move_to(company, story_moment(day, times["steps"][index]))
+        else:
+            # Hours apart, so simulator timestamps do not look like evidence of a bulk entry.
+            company.state.advance(6 * 3600)
         company.coordination.add_step(
             number,
             step["status"],
@@ -251,6 +283,8 @@ def add_order(company, case) -> str:
     company.coordination.set_order_details(
         number, BASE_DETAILS | case["current"], BASE_DETAILS | case["submitted"]
     )
+    if times:
+        move_to(company, story_moment(day, times["now"]))
     company.coordination.reject_cancellation(
         number, case["rejection"], CONTACTS["merchant"]
     )

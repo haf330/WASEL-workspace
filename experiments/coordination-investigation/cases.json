@@ -42,7 +42,15 @@
         "The customer is avoiding the delivery"
       ],
       "key_question": "which number|what number|number did you|أي رقم|شو الرقم|ما الرقم|الرقم الذي|رقم اتصلت",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 10:10",
+          "0 10:40"
+        ],
+        "now": "0 12:00",
+        "why": "Two calls in the morning; the merchant spoke to the customer this morning."
+      }
     },
     {
       "id": "phone-driver-used-old-number",
@@ -79,7 +87,13 @@
         "The merchant gave a wrong number"
       ],
       "key_question": "which number|what number|number did you|number you",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 11:00"
+        ],
+        "now": "0 12:30"
+      }
     },
     {
       "id": "phone-merchant-gave-wrong",
@@ -124,7 +138,14 @@
       "key_to": [
         "merchant"
       ],
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 09:40",
+          "0 10:10"
+        ],
+        "now": "0 11:30"
+      }
     },
     {
       "id": "phone-label-wrong-nobody-answers",
@@ -165,7 +186,14 @@
       "key_to": [
         "merchant"
       ],
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 09:20"
+        ],
+        "now": "0 11:00",
+        "why": "Calls at 9am; the customer sleeps in the morning, and it is still morning now."
+      }
     },
     {
       "id": "no-answer-bad-hour",
@@ -215,7 +243,16 @@
       "key_to": [
         "merchant"
       ],
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "-1 10:05",
+          "0 10:05",
+          "0 10:20"
+        ],
+        "now": "0 11:30",
+        "why": "Two attempts around 10am on consecutive days; the driver's route passes only in the morning, and it is late morning now."
+      }
     },
     {
       "id": "refused-price-disagreement",
@@ -252,7 +289,14 @@
         "The driver made a mistake"
       ],
       "key_question": "why|ليش|لماذا|سبب|price|سعر|مبلغ",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 14:00"
+        ],
+        "now": "0 15:00",
+        "why": "Refusal at the door in the afternoon."
+      }
     },
     {
       "id": "refused-really-postponed",
@@ -294,7 +338,15 @@
         "The merchant is lying"
       ],
       "key_question": "what (exactly )?did (they|the customer)|exact words|what.{0,20}customer.{0,12}(say|said)",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 09:30",
+          "0 09:45"
+        ],
+        "now": "0 11:00",
+        "why": "The customer said 'not today' by phone this morning."
+      }
     },
     {
       "id": "address-vague",
@@ -336,7 +388,14 @@
         "The customer does not want the order"
       ],
       "key_question": "address|building|floor|landmark|which church|exact location",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 13:00",
+          "0 13:40"
+        ],
+        "now": "0 15:00"
+      }
     },
     {
       "id": "parcel-never-with-driver",
@@ -380,7 +439,16 @@
         "The customer did not answer"
       ],
       "key_question": "have the parcel|physically|with you|in your possession|do you have",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "-1 18:00",
+          "0 08:00",
+          "0 11:00"
+        ],
+        "now": "0 12:00",
+        "why": "Recorded in the warehouse the evening before and picked up at loading time, though the parcel was never loaded."
+      }
     },
     {
       "id": "merchant-has-not-spoken-to-customer",
@@ -416,7 +484,14 @@
         "The customer wants the order and the driver is wrong"
       ],
       "key_question": "when did you|last spoke|last speak|spoken|confirm with|heard from",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 12:30"
+        ],
+        "now": "0 14:00",
+        "why": "Ordered three days ago; refusal at the door at midday."
+      }
     },
     {
       "id": "cannot-be-determined",
@@ -458,7 +533,15 @@
         "The customer lied"
       ],
       "key_question": "which number|what number|when|what time",
-      "expected_conclusion": "could_not_determine"
+      "expected_conclusion": "could_not_determine",
+      "times": {
+        "steps": [
+          "-1 15:00",
+          "-1 17:00"
+        ],
+        "now": "0 10:00",
+        "why": "The driver says he called three times yesterday afternoon."
+      }
     },
     {
       "id": "phone-record-wrong-silent-driver",
@@ -492,7 +575,14 @@
         "The merchant gave a wrong number"
       ],
       "key_question": "which number|what number|number",
-      "expected_conclusion": "best_explanation"
+      "expected_conclusion": "best_explanation",
+      "times": {
+        "steps": [
+          "0 11:00"
+        ],
+        "now": "0 12:00",
+        "why": "The merchant spoke to the customer today."
+      }
     },
     {
       "id": "refused-both-firm",
@@ -534,7 +624,15 @@
         "The customer lied"
       ],
       "key_question": "who|door|what did",
-      "expected_conclusion": "could_not_determine"
+      "expected_conclusion": "could_not_determine",
+      "times": {
+        "steps": [
+          "-1 16:00",
+          "-1 16:15"
+        ],
+        "now": "0 10:00",
+        "why": "The driver says he knocked yesterday."
+      }
     },
     {
       "id": "visit-time-disputed",
@@ -576,7 +674,15 @@
         "The customer was out"
       ],
       "key_question": "when|what time|bell|noon",
-      "expected_conclusion": "could_not_determine"
+      "expected_conclusion": "could_not_determine",
+      "times": {
+        "steps": [
+          "0 12:05",
+          "0 12:20"
+        ],
+        "now": "0 14:00",
+        "why": "The driver says he went around noon."
+      }
     },
     {
       "id": "price-accounts-conflict",
@@ -620,7 +726,15 @@
         "The driver asked for the wrong amount"
       ],
       "key_question": "price|amount|told|agreed",
-      "expected_conclusion": "could_not_determine"
+      "expected_conclusion": "could_not_determine",
+      "times": {
+        "steps": [
+          "0 15:00",
+          "0 15:10"
+        ],
+        "now": "0 16:30"
+      }
     }
-  ]
+  ],
+  "times_note": "Local Beirut times, as 'day HH:MM' relative to the delivery day (0; -1 is the day before). The simulator places each company step and the merchant's rejection (now) at these times, so recorded times fit each sheet (owner, 2026-11-14)."
 }

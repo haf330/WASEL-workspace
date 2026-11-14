@@ -469,3 +469,18 @@ def test_the_stage_the_decider_sees_follows_the_case(tmp_path, models):
     asyncio.run(play.reply("manager", "ask him the time"))
     assert models.m["decide"].seen[-1]["stage"] == "investigating"
     assert models.m["decide"].seen[-1]["manager_instruction"] == "Ask the driver what time he called."
+
+
+@pytest.mark.parametrize("case", tool.load_cases(), ids=lambda case: case["id"])
+def test_simulated_times_follow_each_story(tmp_path, models, case):
+    # Owner, 2026-11-14: recorded step times and the current time fit each scenario's sheets.
+    play = tool.Play.create(case, tmp_path / "state", "Offline check.", models.factory, tmp_path / "records", agent="open")
+    models.queue("decide", step("wait"))
+    asyncio.run(play.open_case())
+    seen = models.m["decide"].seen[0]
+    clock = lambda text: text.rsplit(", ", 1)[1]
+    recorded = [clock(st["recorded_at_local"]) for st in seen["case"]["current_order"]["steps"]]
+    assert recorded == [spec.split()[1] for spec in case["times"]["steps"]]
+    assert clock(seen["now_local"]) == case["times"]["now"].split()[1]
+    days = {st["recorded_at_local"].split(",")[0] for st in seen["case"]["current_order"]["steps"]}
+    assert len(days) == len({spec.split()[0] for spec in case["times"]["steps"]})
