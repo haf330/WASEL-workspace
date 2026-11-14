@@ -16,6 +16,9 @@ or paid calls without authorization for the specific run. No model or product
 change is part of this planning checkpoint. Commit and publish verified records
 with explicit paths and the owner's identity.
 
+**Planning result:** code/ledger review recorded in `delay_handling_plan_review.md`;
+six choices asked and awaiting the owner. No product changes or live calls.
+
 ## Record the owner's delay-handling decisions — intention, 2026-11-14
 
 Owner answered the delay-handling questions after the investigator move (workspace `a85c4b1`, app
