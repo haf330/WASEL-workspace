@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## M105 translator dates and report repetition — intention, 2026-11-15
+
+Owner: “fix the two small issues from R154”. Bases: application `15bc153`, workspace
+`18d7785`. Edit the translate and write_report prompts as recorded in M105, add offline
+prompt tests, run the suite and M83 comparison, update docs/dashboard. No live run.
+
 ## M103 replay — intention, 2026-11-15
 
 Owner: “Yes, one replay”. Bases: application `13c8511`, workspace `a950b6b`. Start one

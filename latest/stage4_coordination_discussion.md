@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M105 — translator dates and one-place unknowns, 2026-11-15
+
+Owner: “fix the two small issues from R154”.
+- Translator: dates, days and month names are translated into Arabic (numbers kept);
+  names, order and phone numbers, addresses and places stay exactly as written. R154 left
+  “18 November” in English. Revises M89 for the translator prompt only.
+- Report writer: `decision_needed` does not repeat a fact another part already marks
+  unknown. R154 repeated one unknown under limits and the decision.
+Both are intentional prompt differences (M83 review). No live run is included.
+
 ## M104 — asking the merchant stays the agent's judgment, 2026-11-15
 
 Owner answered “Leave it to the agent” to “Should the agent always ask the merchant for the
