@@ -10,6 +10,16 @@ prompt/schema difference; docs/dashboard. No live call without separate authoriz
 live reader behavior stays unverified until then. Report labels and the merchant-account
 question are not in scope.
 
+**Result:** Application `fe084f8eddf62b07935056a73e180d09648df6c5`; decision M99 at workspace `b908a2c`.
+The details-check reader gains `not_confirmed` with an `unconfirmed` field list for
+“I don't know / can't confirm …” replies; such a reply is never `confirmed` and is not
+re-asked. The decider sees `unconfirmed` only when present. 2,024 application tests
+(4 new, both triggers) pass; Ruff clean. M83 comparison: the 12 cancellation decide inputs
+and the report input are identical; only the reader's prompt and schema differ (36 scripted
+reader calls), the intended M99 change, saved in `scratch/coordination-reader-m99/after`.
+Offline only: no live reader call yet, so whether Luna now reads R151/R153's replies as
+`not_confirmed` is unverified. Report labels and the merchant-account question remain open.
+
 ## M98 branch-holder replay — intention, 2026-11-14
 
 Owner: “Yes, one replay”. Bases: application `ef4f2ef`, workspace `511e1f1` plus a

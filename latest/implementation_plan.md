@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Confirmation reader fix M99 — 2026-11-14
+
+Application `fe084f8eddf62b07935056a73e180d09648df6c5`; decision M99 at workspace `b908a2c`.
+The details-check reader gains `not_confirmed` with an `unconfirmed` field list for
+“I don't know / can't confirm …” replies; such a reply is never `confirmed` and is not
+re-asked. The decider sees `unconfirmed` only when present. 2,024 application tests
+(4 new, both triggers) pass; Ruff clean. M83 comparison: the 12 cancellation decide inputs
+and the report input are identical; only the reader's prompt and schema differ (36 scripted
+reader calls), the intended M99 change, saved in `scratch/coordination-reader-m99/after`.
+Offline only: no live reader call yet, so whether Luna now reads R151/R153's replies as
+`not_confirmed` is unverified. Report labels and the merchant-account question remain open.
+
 ## R153 — branch-holder replay after M94–M97 — 2026-11-14
 
 M98 replay on app `ef4f2ef`, runner `ddf8e63`, Claude playing the approved sheets.
