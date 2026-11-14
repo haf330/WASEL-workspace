@@ -4,7 +4,7 @@
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | Active D2a under M78–M89: cancellation priority and frozen-input equivalence; bases workspace `8f315c5`, app `77d0bb5`; no paid calls |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; no paid calls authorized | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D2a verified at app `0d65424`; 1,969 tests/Ruff and exact cancellation equivalence pass; next D3 under M78–M89; no paid calls |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
@@ -18,6 +18,33 @@ The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
 requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
+
+## Delay D2a complete — 2026-11-14
+
+Reservation `6169225`; application `0d654241620c19c81478abfbe212cfb80d778e9a`. Rejections now
+select cancellation handling in both mixed arrival orders. The shared case's saved
+opening and trigger records remain unchanged; agent/router snapshots use the
+cancellation handling trigger. Delay evidence is ordinary company timeline data,
+with no delay trigger records or card in model inputs. Pure delay/clock cases stay
+asleep. No prompt, playbook, schema, model or D1/D2 behavior was reverted.
+
+All 1,969 application tests and Ruff pass (three new investigator tests). Before
+product edits, saved the 12-point baseline, actual scripted call prompts/schemas,
+prompt/schema registries and one reached report input. Final comparison is identical
+with fixture IDs and simulator time controlled; no meaningful values are masked. A
+changed merchant opening fails the comparator. Tool and usage guide:
+`experiments/coordination-play/cancellation_equivalence.py` and `.md`. Preserve
+`scratch/coordination-delay-d2a/baseline` for D3/D4; payload SHA-256
+`a5ff213aa0145c93da70e14d5559528665b546b1f7668f4b3fa843d24b1eb47f`.
+Final comparison output: `scratch/coordination-delay-d2a/verified-after`.
+
+Living docs, product README/coordination guide and dashboard updated. Renderer
+syntax/static checks, exact source embedding and unchanged tracked 39/72 verified;
+no new visual QA. No credentials/provider calls; USD 0. D3 staff routing now covers
+both triggers (M86); D4 adds cards, delay watching and report enforcement. D5 needs
+actual draft/scenario approval and separately authorized live runs. Stop at the
+increment boundary. The enclosing workspace commit records the application pairing;
+verify actual remote refs. Workbook remains untouched/untracked.
 
 ## Delay design revised: shared core with per-trigger rules — 2026-11-14
 

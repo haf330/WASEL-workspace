@@ -18,6 +18,20 @@ company data, workbook or geography work. Run full application tests/Ruff, updat
 product/living docs/dashboard and publish separate reviewed commits. D3/D4 remain
 later increments; the actual delay drafts and each live run still need approval.
 
+**D2a result:** application `0d654241620c19c81478abfbe212cfb80d778e9a`. The coordinator selects
+cancellation handling from saved rejection triggers for agent/router snapshots,
+without replacing the stored opening or exposing delay trigger records. Three new
+scripted investigator tests cover both arrival orders, restart via a new coordinator,
+and pure delay deferral. All 1,969 application tests and Ruff pass. Baseline captured
+before product edits; all 12 point contents, actual scripted calls, prompts/schemas
+and one report input match exactly afterward. Controlled fixture IDs/time; no
+meaningful values masked. Negative control changed merchant words and was rejected.
+Reusable capture/compare tooling and instructions are under coordination-play;
+outputs remain ignored in scratch/coordination-delay-d2a. Product/living docs and
+dashboard updated; exact source/export embedding, renderer syntax and unchanged
+39/72 tracked states verified; no visual QA. No paid calls/credentials, cost USD 0.
+Next D3/D4 follow the revised plan; stop at this increment boundary.
+
 ## Revise the delay plan with the owner — intention, 2026-11-14
 
 Owner asked how delays affect cancellations, reviewed research, and answered ten questions in

@@ -1,5 +1,20 @@
 # Stage 4 coordination discussion
 
+## Delay D2a implementation result — 2026-11-14
+
+M78/M80's mixed-case pause fix is built at application
+`0d654241620c19c81478abfbe212cfb80d778e9a`. Saved trigger records determine cancellation
+priority for agent and reply-router inputs; the original case opening stays stored.
+Pure delay cases remain deferred. No delay cards, trigger records, prompt or schema
+changes reach the cancellation model. D1/D2 are retained; D3/D4 remain pending.
+
+M83 offline proof: pre-edit baseline exactly matches all 12 point inputs, captured
+scripted prompts/schemas, registries and one reached write_report input. Fixture IDs
+and simulator time are controlled; no meaningful fields masked. A changed merchant
+opening is detected by the comparator. All 1,969 tests (three new) and Ruff pass.
+No credentials, provider calls or cost. This is input/mechanics evidence; the owner
+still must authorize the 36-call regression and each live play.
+
 ## Delay D2 implementation result — 2026-11-14
 
 Application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851` implements delay polling, branch

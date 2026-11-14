@@ -1,5 +1,28 @@
 # WASEL — Scalable Repository Structure
 
+## Delay D2a — cancellation priority preserved — 2026-11-14
+
+Application `0d65424`. Owner revisions M78–M89 keep D1/D2 and choose one shared core with a cancellation
+card and a delay card; clocks use delay. Code will select only one card, with a
+rejection taking permanent priority. Branch staff now apply to cancellations too
+in planned D3. Reporting/quiet-wait enforcement and cards remain planned D4 work.
+
+D2a fixes the current pause: the coordinator derives cancellation handling for
+agent and reply-router snapshots once a rejection is recorded. The stored case
+opening and all trigger records stay intact. Delay steps remain ordinary timeline
+evidence; no delay card or trigger record is exposed to the cancellation model.
+Pure delay and clock cases still wait for D4. No prompt, playbook or schema changed.
+
+All 1,969 application tests (three new investigator checks) and Ruff pass. A
+pre-edit baseline exactly matches all 12 cancellation point inputs and scripted
+calls, prompts/schemas and one reached report input. Fixture IDs and simulator
+time are controlled; meaningful values are not masked. The comparison rejects a
+changed merchant opening. Reusable tooling lives in
+`experiments/coordination-play/cancellation_equivalence.py`; generated baseline and
+reports remain ignored under scratch/coordination-delay-d2a. No paid call or
+credential loading. This does not establish model quality. D3/D4 and authorized
+D5 remain; `exception-entry` stays incomplete and dashboard totals stay 39/72.
+
 ## Delay D2 — durable triggers and clocks — 2026-11-14
 
 Application `77d0bb5`. `CaseCoordinator.poll_delays` and `check_clocks` now detect Delayed steps and both
