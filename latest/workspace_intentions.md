@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## 36 calls and an R146 replay after the decision fix — intention, 2026-11-14
+
+Owner authorizes 36 read-only decide calls (12 approved points × 3) on `5ecb5ed` and a replay of
+`no-answer-bad-hour` following the R146 sequence (ending in a manager decision after a manager
+task), with `.env` loading for both. Base workspace `5ecb5ed`, app `22e8229`. Claude plays every role
+from the sheets, as the owner asked for R146. Grade against the unchanged approved labels; compare
+with R145. No code or prompt change during either; close both records afterwards.
+
 ## Manager decisions after a task, and the P08 inability rule — intention, 2026-11-14
 
 Owner asks to fix the R146 defect and the P08 rule (`cf4227e`). (1) In the open experiment, when a
