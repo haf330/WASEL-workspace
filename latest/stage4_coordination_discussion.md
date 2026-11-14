@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M109 — clock handover play, 2026-11-15
+
+Owner: “Yes, run it” to “Run the clock handover play next?”. One live run of
+d5-clock-branch-handover on application `0a01e7e`, configured Luna, private credential
+loading; Claude plays the approved staff and merchant sheets. If the agent watches quietly,
+wait one hour to check silence, then record the sheet's approved company observation (Out
+For Delivery, already assigned driver collected it) as a simulated step and wait for the
+timeline check. Stop at closure, a report, or a blocking outcome. No fix mid-run, other
+scenario, replay or regression.
+
 ## M108 — next D5 delay play, 2026-11-15
 
 Owner: “run the next D5 delay play”. Of the two unplayed approved sheets, this is the one

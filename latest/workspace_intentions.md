@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## M109 clock handover play — intention, 2026-11-15
+
+Owner: “Yes, run it”. Bases: application `0a01e7e`, workspace `9f84a85`. Start
+d5-clock-branch-handover with `--played-by claude-from-approved-sheets`, commit the
+reservation, answer only from the sheets, quote every agent message; if quiet watching,
+wait an hour, then record the approved Out For Delivery observation and wait for the check.
+Save transcript/audit/review; update docs/dashboard/handoff. No other run.
+
 ## M108 wrong-number delay play — intention, 2026-11-15
 
 Owner: “run the next D5 delay play”. Bases: application `dad1e59`, workspace `da8644d`.
