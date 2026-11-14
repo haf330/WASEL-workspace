@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## M102 report labels — intention, 2026-11-15
+
+Owner: “Yes, fix labels”. Bases: application `4da3bb5`, workspace `4465b91`. Custody-based
+holder labels in the report (said lines and differences), a `branch_staff` difference
+source, and a no-assumed-gender rule in the report writer. Offline tests on both
+triggers; M83 comparison reported for owner review; docs/dashboard. No live run.
+
 ## M101 cap and reader rerun — intention, 2026-11-15
 
 Owner: “Yes, cap and rerun”. Bases: application `fe084f8`, workspace `1bcd21e`. In the

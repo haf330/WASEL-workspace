@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M102 — report labels, 2026-11-15
+
+Owner: “Yes, fix labels”, after R151–R153 reports called the previous driver “Parcel
+holder” while saying the parcel was at the branch, wrote staff accounts as “Parcel
+holder” (no staff source existed), and called the driver “he” without basis.
+- Report labels follow current custody: a person who holds the parcel now is “Parcel
+  holder”; a person who held it earlier is “Person who held the parcel”. Both triggers.
+- The report's differences may name branch staff as a source. Revises M84's “the
+  cancellation report schema stays as today” for this one enum value.
+- The report writer refers to people by role and as “they”, never assuming gender.
+These change the report writer's prompt/schema (an intentional M83 difference for owner
+review). No live run is included; live report wording stays unverified until authorized.
+
 ## M101 — cap the unconfirmed list and rerun the reader check, 2026-11-15
 
 Owner: “Yes, cap and rerun” after the M100 check stopped on `model_input_limit`. Cap the
