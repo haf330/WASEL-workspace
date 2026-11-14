@@ -1,5 +1,14 @@
 # Team handoff
 
+## R153 reserved, paused on no network — 2026-11-14
+
+M98 replay on app `ef4f2ef`, runner `ddf8e63`, played by Claude from the approved sheets.
+`start` reserved R153 and opened the case; the opening wake failed twice with
+`temporarily_unavailable`: this machine cannot resolve any host (DNS to 192.168.0.1
+fails, also outside the sandbox). No model reply was received; reported cost USD 0, no
+messages sent. Simulator clock +0.25h from one `wait`. Resume with `play.py wait --hours
+0.25` once the network works; the case and record are intact. Do not start a new run.
+
 ## Branch staff scope M94–M97 — 2026-11-14
 
 Application `ef4f2efcead621c66d1bc65113533937c4101f91`; decisions M94–M97 recorded at workspace `25187fc`.
