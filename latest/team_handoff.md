@@ -27,6 +27,8 @@ a per-branch staff contact (manager as fallback); an agreed next step closes the
 next company step appears. Next: settle the delay reasons and playbook causes and the simulator's
 delay steps and clocks, then build.
 
+Session prompt for the build: `latest/delay_handling_session_prompt.md` (plan D1–D6 and six open
+choices to settle with the owner first). Not started.
 
 ## The case investigator replaces the old agents in WASEL — 2026-11-14
 
