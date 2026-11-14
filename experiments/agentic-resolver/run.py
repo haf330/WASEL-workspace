@@ -62,6 +62,41 @@ LOOP_LIMITS = GeographicLimits(
 )
 
 
+def safe_trace(event):
+    """Keep decisions and tool feedback without persisting Google place content."""
+    fields = (
+        "kind",
+        "action",
+        "thought",
+        "query",
+        "locality",
+        "status",
+        "area",
+        "partial_area",
+        "unresolved_because",
+        "reason",
+        "code",
+    )
+    record = {key: event[key] for key in fields if key in event}
+    if "observation" in event:
+        allowed = {
+            "results",
+            "scope",
+            "error",
+            "hint",
+            "truncated",
+            "query",
+            "locality_context",
+            "locality_results",
+            "locality_truncated",
+            "company_context",
+        }
+        record["observation"] = {
+            key: value for key, value in event["observation"].items() if key in allowed
+        }
+    return record
+
+
 def select(cases, which):
     if which == "all":
         return cases
@@ -94,7 +129,9 @@ def google_tool(client, key):
         for place in response.json().get("places", []):
             areas = []
             for component in place.get("addressComponents", []):
-                kind = next((t for t in AREA_TYPES if t in component.get("types", [])), None)
+                kind = next(
+                    (t for t in AREA_TYPES if t in component.get("types", [])), None
+                )
                 if kind:
                     areas.append(f"{kind}: {component.get('longText')}")
             places.append(
@@ -113,9 +150,13 @@ async def run_loop(cases, runs, allowance, write):
     model_key, google_key = credentials()
     settings = load_geo_settings(ROOT / "WASEL/examples/geography-luna.toml")
     endpoint = settings.candidates[0]
-    search = CompanySearch.from_reference(json.loads(REFERENCE.read_text(encoding="utf-8")))
+    search = CompanySearch.from_reference(
+        json.loads(REFERENCE.read_text(encoding="utf-8"))
+    )
     gate = asyncio.Semaphore(PARALLEL)
-    async with httpx.AsyncClient(trust_env=False, follow_redirects=False, timeout=60) as client:
+    async with httpx.AsyncClient(
+        trust_env=False, follow_redirects=False, timeout=60
+    ) as client:
         model = OpenRouterModel(
             JsonHTTP(client), model_key, endpoint, schema=Action.model_json_schema()
         )
@@ -158,7 +199,9 @@ async def run_loop(cases, runs, allowance, write):
                         "run": run,
                         "reference": case["reference"],
                         "result": result,
-                        "model_calls": sum(e.get("kind") == "model" for e in context.events),
+                        "model_calls": sum(
+                            e.get("kind") == "model" for e in context.events
+                        ),
                         "model_cost_usd": str(cost),
                         "elapsed_seconds": round(time.monotonic() - started, 1),
                     }
@@ -167,9 +210,12 @@ async def run_loop(cases, runs, allowance, write):
         await asyncio.gather(*(one(run, case) for run in range(runs) for case in cases))
 
 
-async def run_current(cases, runs, allowance, write, parallel=False):
+async def run_current(
+    cases, runs, allowance, write, parallel=False, *, google_enabled=True
+):
     runtime = IntakeGeography(
-        IntakeGeographySettings.load(ROOT / "WASEL/examples/routing-intake.toml")
+        IntakeGeographySettings.load(ROOT / "WASEL/examples/routing-intake.toml"),
+        google_places_enabled=google_enabled,
     )
     runtime.ledger = allowance
     # The original product resolver ran one address at a time (it had no throttling
@@ -227,6 +273,16 @@ async def run_current(cases, runs, allowance, write, parallel=False):
             write(
                 {
                     "system": "current",
+                    "google_enabled": google_enabled,
+                    "specificity_guard_rejections": sum(
+                        e.get("kind") == "specificity_guard" for e in events
+                    ),
+                    "road_conflict_guard_rejections": sum(
+                        e.get("kind") == "road_conflict_guard" for e in events
+                    ),
+                    "google_request_upper_usd": str(
+                        runtime.geography_settings.google_request_upper_usd
+                    ),
                     "run": run,
                     "reference": case["reference"],
                     "result": summary,
@@ -242,7 +298,8 @@ async def run_current(cases, runs, allowance, write, parallel=False):
                         )
                     ),
                     "elapsed_seconds": round(time.monotonic() - started, 1),
-                    "trace": [{k: e.get(k) for k in ("kind", "action") if k in e} for e in trace],
+                    # Retain tool scope and company matches, never raw Google findings.
+                    "trace": [safe_trace(event) for event in trace],
                 }
             )
 
@@ -257,9 +314,18 @@ def main():
     parser.add_argument("--label", default=None)
     parser.add_argument("--safety-usd", default="25")
     parser.add_argument(
-        "--parallel", action="store_true", help="current system: two addresses at a time"
+        "--no-google",
+        action="store_true",
+        help="current system: disable the Google Places tool for a paired ablation",
+    )
+    parser.add_argument(
+        "--parallel",
+        action="store_true",
+        help="current system: two addresses at a time",
     )
     args = parser.parse_args()
+    if args.no_google and args.system != "current":
+        parser.error("--no-google is supported only for current (IntakeGeography)")
     load_credentials_file(ROOT / "WASEL/.env")
     cases = select(json.loads(KEY.read_text(encoding="utf-8"))["cases"], args.cases)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -282,7 +348,16 @@ def main():
         if args.system == "loop":
             asyncio.run(run_loop(cases, args.runs, allowance, write))
         else:
-            asyncio.run(run_current(cases, args.runs, allowance, write, args.parallel))
+            asyncio.run(
+                run_current(
+                    cases,
+                    args.runs,
+                    allowance,
+                    write,
+                    args.parallel,
+                    google_enabled=not args.no_google,
+                )
+            )
     print("RESULTS", path)
     print("UPPER-BOUND RESERVED USD", allowance.reserved_usd)
 

@@ -1,5 +1,35 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Geography acceptance and Google-off comparison — verified and integrated, 2026-11-15
+
+The geography session owns `geo-engine` and `geo-providers`, now cleanly
+integrated onto application `origin/main` (`0b111be`) with zero conflicts in
+excluded shared files (`openrouter.py`, `settings.py`, `execution.py`). Changes
+cover precision `CompanySearch` fixes (preserving Latin vowels, excluding
+standalone digits, fuzzy sub-window hits, and short-consonant Latin context
+fragments, and fixing whole-name group matching for towns like `Aley`/`Alley`),
+service-aware specificity enforcement, model-selected Google locality context,
+separate `search_company` `locality` comparisons, refined five-rule judgment
+guidance without brittle `_road_conflict` blocks, deterministic unit regressions
+(100 focused geography tests pass), and the resolver-only `current --no-google`
+ablation switch. Production Google stays enabled by default.
+
+Frozen paired 150-run comparison (`tool-loop:57765a8f57ad`) vs preserved `3660ed6`
+baseline (`143/150`, `78/84 = 92.86%` resolvable final, 3 wrong routes, 4 misses):
+- **Google-on**: **148/150** overall (**60/60 dev**, **82/84 = 97.62% resolvable final**,
+  **0 wrong routes**, 2 misses, 0 failed, 115 Google requests, `$0.0950` reported model cost).
+- **Google-off**: **146/150** overall (**59/60 dev**, **81/84 = 96.43% resolvable final**,
+  **0 wrong routes**, 4 misses, 0 failed, 0 Google requests, `$0.0657` reported model cost).
+
+Post-`0b111be` offline verification passed (`1,989` application tests with host
+`tzdata` on `PYTHONPATH` for `0b111be`'s coordination `ZoneInfo("Asia/Beirut")`;
+`18` experiment/answer-key tests; Ruff check and format on 206 files; `11` README
+examples). Full evidence, SHA-256 freezes, and remaining review caveats (including all
+33 unchanged pending answer-key cases) are in
+[the geography review](geography_acceptance_2026-11-14.md). No geography dashboard
+status or `cases.json` review status was changed, and coordination records remain
+with `haf330`.
+
 ## The case investigator moves into the application — 2026-11-14
 
 On owner direction, the working open agent now runs in WASEL. The old agents are removed.

@@ -91,6 +91,56 @@ started, so not measured here).
 
 Deferred by owner: a run with Google disabled, to measure what Google adds.
 
+## Google-off comparison — 2026-11-14
+
+`current --no-google` disables the product loop's Google Places tool while keeping
+the same `IntakeGeography` composition, model, limits, reference and startup
+validation. Google remains enabled by default. The legacy `loop` experiment rejects
+this flag. Pair runs by case reference and repetition ID, with distinct labels:
+
+```powershell
+$env:PYTHONUTF8=1
+# Clear an inherited override so the existing .env loader can use the local key.
+Remove-Item Env:OPENROUTER_API_KEY -ErrorAction SilentlyContinue
+uv --project WASEL run --no-sync python experiments/agentic-resolver/run.py current --cases all --runs 3 --parallel --label google-on
+uv --project WASEL run --no-sync python experiments/agentic-resolver/run.py current --cases all --runs 3 --parallel --no-google --label google-off
+```
+
+Each record includes `google_enabled`, actual Google HTTP request count, the
+configured request cost upper bound, and reported model cost. Their product is a
+Google cost upper bound, not an invoice or measured Google billing. Saved traces
+contain model actions, locality arguments, company matches and tool-scope feedback,
+with raw Google place findings omitted; thoughts
+can summarize evidence and remain local. Outputs remain under
+ignored `scratch/agentic-resolver/`. Pending answer-key reviews remain unchanged;
+this comparison does not make the reused final cases a fresh independent holdout.
+
+Current candidate (`tool-loop:57765a8f57ad` over `0b111be`): exact name mentions in a
+typed query stay visible as such (`name_mention`), while fuzzy sub-window hits,
+standalone digits, and short-consonant Latin context fragments are excluded and
+whole-name group aliases recognize group towns. The model interprets road names and
+remote namesakes using company context and Google without a comma parser or `_road_conflict`
+hard block. `google_place` accepts a separate model-selected locality; `search_company`
+compares clue and `locality` separately when provided, and Google observations also
+show independent service-aware company matches.
+
+Frozen paired 150-run comparison (retained in `scratch/agentic-resolver/comparison.json`,
+reusing the preserved `3660ed6` baseline at 143/150 overall, 78/84 = 92.86% held-out
+resolvable, 3 wrong routes, 4 misses, 29 Google requests, `$0.0459` reported model
+cost):
+
+- **Google enabled** (`final-google-on-20261114T220014Z.jsonl`): **148/150 overall**
+  (`dev` 60/60, held-out `final` 88/90, held-out resolvable **82/84 = 97.62%**),
+  **0 wrong routes**, 2 misses, 0 technical failures, 115 Google requests
+  (`$1.955` Google configured upper bound), `$0.0950` reported model cost.
+- **Google disabled** (`final-google-off-20261114T222521Z.jsonl`): **146/150 overall**
+  (`dev` 59/60, held-out `final` 87/90, held-out resolvable **81/84 = 96.43%**),
+  **0 wrong routes**, 4 misses, 0 technical failures, 0 Google requests, `$0.0657`
+  reported model cost (saving 115 Google requests / `$1.955` configured upper bound).
+
+See [the current acceptance record](../../latest/geography_acceptance_2026-11-14.md)
+for measured results, source freezes, integration notes, and acceptance limits.
+
 ## Commands
 
 From the workspace root:

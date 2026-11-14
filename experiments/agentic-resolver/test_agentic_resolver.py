@@ -2,10 +2,127 @@
 
 import asyncio
 import json
+from decimal import Decimal
+from types import SimpleNamespace
 
+import pytest
 from company_search import Area, CompanySearch, skeleton, tokens
 from loop import resolve
 from score import classify
+
+
+@pytest.mark.parametrize("google_enabled", [True, False])
+def test_current_runner_records_ablation_mode_and_excludes_google_findings(
+    monkeypatch, google_enabled
+):
+    import run
+    from wasel_core.domain.geographic_resolution import CompanyGeoSnapshot
+    from wasel_core.geography.execution import UsageAllowance
+
+    instances = []
+
+    class Runtime:
+        def __init__(self, settings, *, google_places_enabled):
+            instances.append(google_places_enabled)
+            self.reference = SimpleNamespace(
+                snapshot_for=lambda order: CompanyGeoSnapshot(
+                    source_references=("fixture",),
+                    scope_description="Synthetic",
+                    coverage_complete=False,
+                    mapping_version="fixture",
+                )
+            )
+            self.geography_settings = SimpleNamespace(
+                google_request_upper_usd=Decimal(".017")
+            )
+
+        async def resolve_with_context(self, request, *, diagnostics, trace):
+            diagnostics(
+                {
+                    "model_attempts": 1,
+                    "evidence_http_requests": 0,
+                    "events": [{"kind": "road_conflict_guard"}],
+                }
+            )
+            trace(
+                {
+                    "kind": "tool_loop_step",
+                    "action": "google_place",
+                    "query": "Synthetic",
+                    "observation": {"places": ["must not persist"]},
+                }
+            )
+            result = SimpleNamespace(
+                status=SimpleNamespace(value="unresolved"),
+                locality=None,
+                route_id=None,
+                reasons=[],
+            )
+            return result, request.company_geography
+
+    monkeypatch.setattr(run, "IntakeGeography", Runtime)
+    monkeypatch.setattr(run.IntakeGeographySettings, "load", lambda path: None)
+    records = []
+    asyncio.run(
+        run.run_current(
+            [{"reference": "fixture", "original_address": "Synthetic"}],
+            1,
+            UsageAllowance(),
+            records.append,
+            google_enabled=google_enabled,
+        )
+    )
+    assert instances == [google_enabled]
+    assert records[0]["google_enabled"] is google_enabled
+    assert records[0]["google_http_requests"] == 0
+    assert records[0]["road_conflict_guard_rejections"] == 1
+    assert records[0]["google_request_upper_usd"] == "0.017"
+    assert "must not persist" not in json.dumps(records)
+
+
+def test_google_off_is_rejected_for_the_legacy_experiment_before_credentials(
+    monkeypatch,
+):
+    import run
+
+    monkeypatch.setattr("sys.argv", ["run.py", "loop", "--no-google"])
+    monkeypatch.setattr(
+        run, "load_credentials_file", lambda path: pytest.fail("no credentials read")
+    )
+    with pytest.raises(SystemExit, match="2"):
+        run.main()
+
+
+def test_saved_trace_keeps_locality_and_scope_but_excludes_google_findings():
+    from run import safe_trace
+
+    record = safe_trace(
+        {
+            "kind": "tool_loop_step",
+            "action": "google_place",
+            "query": "Local landmark",
+            "locality": "Stated town",
+            "observation": {
+                "places": [{"name": "private Google content"}],
+                "query": "Local landmark",
+                "locality_context": "Stated town",
+                "scope": "Interpret against the stated locality",
+            },
+        }
+    )
+    assert (
+        record["locality"] == record["observation"]["locality_context"] == "Stated town"
+    )
+    assert record["observation"]["scope"] == "Interpret against the stated locality"
+    assert "private Google content" not in json.dumps(record)
+    company = safe_trace(
+        {
+            "action": "search_company",
+            "observation": {"results": [{"area": "Fixture", "match": "name_mention"}]},
+        }
+    )
+    assert company["observation"]["results"][0]["match"] == "name_mention"
+
 
 AREAS = [
     Area("Achrafiye - الاشرفية", "Beirut", "R1", "East", "row-1"),
