@@ -1,0 +1,6 @@
+{"case": "r151-staff-unknown", "chars": 100, "raw": "{\"status\":\"not_confirmed\",\"corrections\":[],\"unconfirmed\":[\"customer_phone\",\"address\",\"order_price\"]}"}
+{"case": "r153-driver-cannot-confirm", "chars": 89, "raw": "{\"status\":\"not_confirmed\",\"corrections\":[],\"unconfirmed\":[\"customer_name\",\"order_price\"]}"}
+{"case": "control-confirmed", "chars": 56, "raw": "{\"status\":\"confirmed\",\"corrections\":[],\"unconfirmed\":[]}"}
+{"case": "control-corrected", "chars": 108, "raw": "{\"status\":\"corrected\",\"corrections\":[{\"field\":\"customer_phone\",\"their_value\":\"03 555666\"}],\"unconfirmed\":[]}"}
+{"case": "control-not-addressed", "chars": 61, "raw": "{\"status\":\"not_addressed\",\"corrections\":[], \"unconfirmed\":[]}"}
+{"case": "mixed-price-unknown", "chars": 73, "raw": "{\"status\":\"not_confirmed\",\"corrections\":[],\"unconfirmed\":[\"order_price\"]}"}

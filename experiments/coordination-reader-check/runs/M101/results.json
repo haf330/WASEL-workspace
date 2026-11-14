@@ -1,0 +1,385 @@
+{
+ "prompt_sha": "coordination-investigation:5b6f6a3cdfa7",
+ "model": "openai/gpt-6-luna",
+ "results": [
+  {
+   "id": "r151-staff-unknown",
+   "reply": "I do not know whether the customer phone, address or amount are correct.",
+   "expected": "not_confirmed",
+   "expected_unconfirmed": [
+    "customer_phone",
+    "address",
+    "order_price"
+   ],
+   "read": {
+    "status": "not_confirmed",
+    "corrections": [],
+    "unconfirmed": [
+     "customer_phone",
+     "address",
+     "order_price"
+    ]
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0000845"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 3.2626517500029877,
+     "reserved_upper_usd": "0.0086356"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 3.2635644999099895,
+     "prompt_tokens": 445,
+     "completion_tokens": 80,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0000845"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_phone",
+       "address",
+       "order_price"
+      ]
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.2635644999099895,
+       "prompt_tokens": 445,
+       "completion_tokens": 80,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000845"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  },
+  {
+   "id": "r153-driver-cannot-confirm",
+   "reply": "Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount.",
+   "expected": "not_confirmed",
+   "expected_unconfirmed": [
+    "customer_name",
+    "order_price"
+   ],
+   "read": {
+    "status": "not_confirmed",
+    "corrections": [],
+    "unconfirmed": [
+     "customer_name",
+     "order_price"
+    ]
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0001144"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 2.7660946659743786,
+     "reserved_upper_usd": "0.0086554"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 2.7685185419395566,
+     "prompt_tokens": 489,
+     "completion_tokens": 131,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0001144"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_name",
+       "order_price"
+      ]
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.7685185419395566,
+       "prompt_tokens": 489,
+       "completion_tokens": 131,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001144"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  },
+  {
+   "id": "control-confirmed",
+   "reply": "The phone, address and amount are correct.",
+   "expected": "confirmed",
+   "expected_unconfirmed": [],
+   "read": {
+    "status": "confirmed",
+    "corrections": [],
+    "unconfirmed": []
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0001319"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 3.565449917106889,
+     "reserved_upper_usd": "0.0086326"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 3.5678154999623075,
+     "prompt_tokens": 439,
+     "completion_tokens": 176,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0001319"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.5678154999623075,
+       "prompt_tokens": 439,
+       "completion_tokens": 176,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001319"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  },
+  {
+   "id": "control-corrected",
+   "reply": "The phone is wrong. The right number is 03 555666.",
+   "expected": "corrected",
+   "expected_unconfirmed": [],
+   "read": {
+    "status": "corrected",
+    "corrections": [
+     {
+      "field": "customer_phone",
+      "their_value": "03 555666"
+     }
+    ],
+    "unconfirmed": []
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0000855"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 2.278864375082776,
+     "reserved_upper_usd": "0.0086334"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 2.2816986250691116,
+     "prompt_tokens": 445,
+     "completion_tokens": 82,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0000855"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "corrected",
+      "corrections": [
+       {
+        "field": "customer_phone",
+        "their_value": "03 555666"
+       }
+      ],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.2816986250691116,
+       "prompt_tokens": 445,
+       "completion_tokens": 82,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000855"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  },
+  {
+   "id": "control-not-addressed",
+   "reply": "I went at 11 and called twice, nobody answered.",
+   "expected": "not_addressed",
+   "expected_unconfirmed": [],
+   "read": {
+    "status": "not_addressed",
+    "corrections": [],
+    "unconfirmed": []
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0000852"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 2.670924332924187,
+     "reserved_upper_usd": "0.0086331"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 2.6737137919990346,
+     "prompt_tokens": 442,
+     "completion_tokens": 82,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0000852"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.6737137919990346,
+       "prompt_tokens": 442,
+       "completion_tokens": 82,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000852"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  },
+  {
+   "id": "mixed-price-unknown",
+   "reply": "Name, phone and address are right. I don't know the amount.",
+   "expected": "not_confirmed",
+   "expected_unconfirmed": [
+    "order_price"
+   ],
+   "read": {
+    "status": "not_confirmed",
+    "corrections": [],
+    "unconfirmed": [
+     "order_price"
+    ]
+   },
+   "matches_expected": true,
+   "reported_cost_usd": [
+    "0.0000969"
+   ],
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 2.7371942499885336,
+     "reserved_upper_usd": "0.0086343"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 2.7386910419445485,
+     "prompt_tokens": 444,
+     "completion_tokens": 105,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.0000969"
+    }
+   ],
+   "trace": [
+    {
+     "kind": "call",
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "order_price"
+      ]
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.7386910419445485,
+       "prompt_tokens": 444,
+       "completion_tokens": 105,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000969"
+      }
+     ],
+     "rules_card": "shared"
+    }
+   ]
+  }
+ ]
+}

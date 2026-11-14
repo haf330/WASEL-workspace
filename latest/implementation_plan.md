@@ -1,5 +1,16 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Confirmation reader verified live — M101, 2026-11-15
+
+App `7529e109b8219cbed9c0178d05f1f3c55cc41d78` caps `unconfirmed` at four distinct fields
+(2,024 tests pass). The M101 live check read six fixed replies once each on Luna: all six
+matched. R151's staff reply and R153's driver reply now read `not_confirmed` with the right
+fields; the confirmed, corrected, not-addressed and mixed controls were also right. One call
+each, no retries, USD 0.0005984. The stopped M100 attempt had reserved up to USD 0.0431826
+(actual cost not captured), most likely from a repeating uncapped list. Results and raw outputs
+are in `experiments/coordination-reader-check/runs/M101/`. Six single reads, not a reliability
+score. Report labels and the merchant-account question remain open.
+
 ## Confirmation reader fix M99 — 2026-11-14
 
 Application `fe084f8eddf62b07935056a73e180d09648df6c5`; decision M99 at workspace `b908a2c`.

@@ -1,5 +1,16 @@
 # Team handoff
 
+## Confirmation reader verified live — M101, 2026-11-15
+
+App `7529e109b8219cbed9c0178d05f1f3c55cc41d78` caps `unconfirmed` at four distinct fields
+(2,024 tests pass). The M101 live check read six fixed replies once each on Luna: all six
+matched. R151's staff reply and R153's driver reply now read `not_confirmed` with the right
+fields; the confirmed, corrected, not-addressed and mixed controls were also right. One call
+each, no retries, USD 0.0005984. The stopped M100 attempt had reserved up to USD 0.0431826
+(actual cost not captured), most likely from a repeating uncapped list. Results and raw outputs
+are in `experiments/coordination-reader-check/runs/M101/`. Six single reads, not a reliability
+score. Report labels and the merchant-account question remain open.
+
 ## M100 reader check stopped — 2026-11-15
 
 Script `experiments/coordination-reader-check/check.py` on app `fe084f8`, run once.
@@ -81,7 +92,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | M99 reader fix at app `fe084f8` (offline verified; live reader check not yet authorized); report-label and merchant-account findings remain |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | M99/M101 reader fix at app `7529e10`, verified live on six fixed replies (6/6); report-label and merchant-account findings remain; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

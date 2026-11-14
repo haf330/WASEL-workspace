@@ -111,29 +111,50 @@ async def run(folder: Path) -> dict:
         schema=inv.SCHEMAS["read_confirmation"].model_json_schema(),
         schema_name="investigation_read_confirmation",
     )
-    calls = inv.ModelCalls({"read_confirmation": model})
+    raw_log = folder / "raw_outputs.jsonl"
+    current = {"id": None}
+
+    class Recording:
+        """Saves every raw model output as it arrives (M101), so a failure can be read."""
+
+        async def complete(self, messages, context):
+            raw = await model.complete(messages, context)
+            with raw_log.open("a", encoding="utf-8") as log:
+                log.write(
+                    json.dumps(
+                        {"case": current["id"], "chars": len(raw), "raw": raw[:4000]},
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+            return raw
+
+    calls = inv.ModelCalls({"read_confirmation": Recording()})
     results = []
     for case in CASES:
+        current["id"] = case["id"]
         context = EvaluationContext(settings.limits, ledger)
         traced = []
-        read = await calls.ask(
-            "read_confirmation",
-            {"details_sent": DETAILS, "reply": case["reply"]},
-            context,
-            lambda kind, _traced=traced, **data: _traced.append({"kind": kind, **data}),
-        )
-        read = read.model_dump(mode="json")
-        costs = [e.get("reported_cost_usd") for e in context.events if "reported_cost_usd" in e]
-        results.append(
-            {
-                **case,
-                "read": read,
-                "matches_expected": judge(case, read),
-                "reported_cost_usd": costs,
-                "events": json.loads(json.dumps(context.events, default=str)),
-                "trace": traced,
-            }
-        )
+        row = {**case}
+        try:
+            read = await calls.ask(
+                "read_confirmation",
+                {"details_sent": DETAILS, "reply": case["reply"]},
+                context,
+                lambda kind, _traced=traced, **data: _traced.append({"kind": kind, **data}),
+            )
+            read = read.model_dump(mode="json")
+            row |= {"read": read, "matches_expected": judge(case, read)}
+        except Exception as error:  # Record and go on: one failure must not hide the rest.
+            row |= {"read": None, "matches_expected": False, "error": repr(error)}
+        row |= {
+            "reported_cost_usd": [
+                e.get("reported_cost_usd") for e in context.events if "reported_cost_usd" in e
+            ],
+            "events": json.loads(json.dumps(context.events, default=str)),
+            "trace": traced,
+        }
+        results.append(row)
     return {
         "prompt_sha": inv.PROMPT_VERSION,
         "model": settings.candidates[0].model,
@@ -149,9 +170,10 @@ def main() -> None:
         json.dumps(outcome, indent=1, ensure_ascii=False), encoding="utf-8"
     )
     for row in outcome["results"]:
+        read = row["read"] or {}
         print(
-            f"{row['id']}: {row['read']['status']} {row['read'].get('unconfirmed')} "
-            f"{'OK' if row['matches_expected'] else 'DIFFERS'}"
+            f"{row['id']}: {read.get('status', row.get('error'))} {read.get('unconfirmed')} "
+            f"{'OK' if row['matches_expected'] else 'DIFFERS'} cost={row['reported_cost_usd']}"
         )
 
 
