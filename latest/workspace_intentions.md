@@ -1,5 +1,18 @@
 # Workspace intentions
 
+## M106 prompt check — intention recorded late, 2026-11-15
+
+Recorded after the check: M106 itself was committed first (`7376eb1`) but this intention
+entry was not. Scope was the M106 ledger entry: three live translations and one live report
+writer call on replayed R154, with an offline dry run first; no product change.
+
+**Result:** Live check of the M105 prompts on app `8481f6a`: 3 translations and one report-writer call on
+R154's replayed case; 4 live calls, no retries, USD 0.001748175. Translator fixed: month and
+day names came out in Arabic, phone and address unchanged. Report repetition not fixed: the
+“driver available today” unknown appears under limits and again as a task under the decision;
+the decision rule's “any fact they need to find out” invites it. Results/raw outputs are in
+`experiments/coordination-prompt-check/runs/M106/`. No product change after the check.
+
 ## M105 translator dates and report repetition — intention, 2026-11-15
 
 Owner: “fix the two small issues from R154”. Bases: application `15bc153`, workspace

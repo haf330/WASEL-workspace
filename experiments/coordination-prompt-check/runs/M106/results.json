@@ -1,0 +1,85 @@
+{
+ "prompt_version": "coordination-investigation:39d85707f030",
+ "translations": [
+  {
+   "english": "Please tell me what happened with this delivery on 18 November.",
+   "arabic": "من فضلك أخبرني ماذا حدث مع هذا التوصيل في 18 نوفمبر.",
+   "cost": [
+    "0.0000555"
+   ]
+  },
+  {
+   "english": "Can the customer receive it on Monday 23 November after 5pm?",
+   "arabic": "هل يمكن للعميل استلامه يوم الاثنين 23 نوفمبر بعد الساعة 5 مساءً؟",
+   "cost": [
+    "0.0000692"
+   ]
+  },
+  {
+   "english": "Did you call 03 000111 at Invented street 5, Beirut on 18 November?",
+   "arabic": "هل اتصلت بـ 03 000111 في Invented street 5, Beirut في 18 نوفمبر؟",
+   "cost": [
+    "0.0000903"
+   ]
+  }
+ ],
+ "report": "SIMULATED - no real delivery\nWASEL report for order SIM-402a41923ee94f9d8adfd156f2988dc6-000001\nCase: e68ff694-37ff-4b22-8960-ade4d0a12a7f\n\nThe record and the merchant's rejection:\nCompany record shows a 18 Nov delay (“Customer not at address”), then a cancellation request with “Numerous Postpone” and “Parcel is now at the branch.” Merchant rejected: “Do not cancel. The customer still wants this order.”\n\nThe driver's account:\nThe driver says they went to the recorded address at 11:00 on 18 Nov and called the number on the order. The customer said they were away and still wanted the parcel; the driver says they returned it to the branch that afternoon and no longer hold it. They cannot confirm the customer name or amount.\n\nThe customer's account:\nThe merchant relays that on 18 Nov the customer said they were away, still wanted the order, and could receive it today. The driver also says the customer told them they were away and still wanted the parcel.\n\nWhy it failed:\nThe driver says the customer told them they were away during the 18 Nov delivery attempt; the merchant relays the customer was away that day. Their accounts agree this explains the failed delivery.\n\nThis trip:\nRuled out: the driver says they no longer hold the parcel, and the record shows it at the branch. The merchant relays that the customer can receive it today.\n\nRequests made and their results:\nNone. WASEL asked questions only; it made no request for someone to act.\n\nLimits for the next step:\nThe merchant relays that the customer can receive the parcel today. Unknown: whether a driver can deliver today; the Branch Manager can establish this.\n\nWhat you need to decide:\nThe Branch Manager needs to decide and arrange the next handling. They need to establish whether a driver can deliver from the branch today.\n\nSuggested next move:\nArrange delivery today from the branch if a driver can take the parcel; the merchant relays that the customer can receive it today.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"Do not cancel. The customer still wants this order.\"\n- Merchant, asked \"What has the customer told you about what happened with the delivery?\": \"The phone, address and amount are correct. Yesterday the customer told me they were away that day, still want the order, and can receive it today. I don't know anything about the driver's trips or the branch.\"\n- Person who held the parcel, asked \"Please tell me what happened with this delivery on 18 November.\": \"Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount.\"\n\nReply with what should happen.",
+ "wake_diagnostics": [
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "663185d7-716a-40be-a535-db09b9aaeaf0",
+   "case_id": "e68ff694-37ff-4b22-8960-ade4d0a12a7f",
+   "prompt_version": "coordination-investigation:39d85707f030",
+   "reason": "case_opened",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 3,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": []
+  },
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "77aba263-ddbe-46ef-86af-073fa6e8a464",
+   "case_id": "e68ff694-37ff-4b22-8960-ade4d0a12a7f",
+   "prompt_version": "coordination-investigation:39d85707f030",
+   "reason": "reply_from_merchant",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 2,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": []
+  },
+  {
+   "operation": "coordination_wake",
+   "evaluation_reference": "863bed40-688e-4633-9192-c56a0a3525d8",
+   "case_id": "e68ff694-37ff-4b22-8960-ade4d0a12a7f",
+   "prompt_version": "coordination-investigation:39d85707f030",
+   "reason": "reply_from_parcel_holder",
+   "status": "waiting",
+   "detail": null,
+   "model_attempts": 3,
+   "model_retries": 0,
+   "output_corrections": 0,
+   "events": [
+    {
+     "kind": "http",
+     "provider": "openrouter.ai",
+     "elapsed_seconds": 16.176781959016807,
+     "reserved_upper_usd": "0.0105887"
+    },
+    {
+     "kind": "model",
+     "model": "openai/gpt-6-luna",
+     "provider": "Azure",
+     "elapsed_seconds": 16.17768199997954,
+     "prompt_tokens": 5398,
+     "completion_tokens": 1717,
+     "cached_tokens": 0,
+     "reported_cost_usd": "0.001533175"
+    }
+   ]
+  }
+ ]
+}

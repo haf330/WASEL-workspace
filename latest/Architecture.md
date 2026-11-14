@@ -1,5 +1,14 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## M106 prompt check — translator fixed, repetition not — 2026-11-15
+
+Live check of the M105 prompts on app `8481f6a`: 3 translations and one report-writer call on
+R154's replayed case; 4 live calls, no retries, USD 0.001748175. Translator fixed: month and
+day names came out in Arabic, phone and address unchanged. Report repetition not fixed: the
+“driver available today” unknown appears under limits and again as a task under the decision;
+the decision rule's “any fact they need to find out” invites it. Results/raw outputs are in
+`experiments/coordination-prompt-check/runs/M106/`. No product change after the check.
+
 ## Translator dates and report repetition M105 — 2026-11-15
 
 Application `8481f6ab33c9808776a02a6fe1d58ea532df026e`; decision M105 at workspace `331aa7a`. The translator now
