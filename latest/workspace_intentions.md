@@ -8,6 +8,8 @@ task), with `.env` loading for both. Base workspace `5ecb5ed`, app `22e8229`. Cl
 from the sheets, as the owner asked for R146. Grade against the unchanged approved labels; compare
 with R145. No code or prompt change during either; close both records afterwards.
 
+**Result:** R147 36/36 and R148 closed cleanly. See the handoff.
+
 ## Manager decisions after a task, and the P08 inability rule — intention, 2026-11-14
 
 Owner asks to fix the R146 defect and the P08 rule (`cf4227e`). (1) In the open experiment, when a

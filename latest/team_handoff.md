@@ -1,5 +1,21 @@
 # Team handoff
 
+## R147 36/36 and R148 replay — decision after a task now closes, 2026-11-14
+
+Intention `34617a2`.
+
+- **R147** (36 calls on story times, USD 0.033): 36/36 acceptable. P08 recovered to 3/3; P02
+  reported 3/3.
+- **R148** (Claude-played replay of the R146 sequence, USD 0.017): the post-task manager decision was
+  read as a decision. Closings went to the merchant and driver, and the case closed.
+
+Remaining:
+
+- After the merchant's "I don't know", the one allowed follow-up is still unused (optional rule
+  not applied).
+- P12's note check is deferred.
+- Prompt length is for later (`decide.md` is about 2,300 words).
+
 ## Decision-after-task fix and inability rule applied — 2026-11-14
 
 Intention `393d915`. `OpenAgent._decision_after_task` (open only) reads manager messages while a

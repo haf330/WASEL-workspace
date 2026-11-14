@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## Question set 36/36 and a clean post-task close — 2026-11-14
+
+R147 ran 36 read-only calls on story times: all 36 acceptable, against 33 in R145. In R148, a replay
+of the R146 sequence, the manager's decision after a task closed the case and told both people. No
+reliability claim beyond this set. App `22e8229` unchanged; statuses stay 39/72.
+
 ## Manager decisions after a task, and the inability rule — 2026-11-14
 
 **Decisions after a task (fixes the R146 defect).** While a manager task is active,
