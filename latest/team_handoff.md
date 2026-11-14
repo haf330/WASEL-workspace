@@ -18,6 +18,16 @@ requires zero wrong routes and at least 90% held-out resolvable accuracy over
 150 runs, plus paired Google-on/off scoring and the full required offline checks.
 Pending answer-key cases remain unmodified and questionable cases need owner review.
 
+## Delay handling decisions M67–M71 — 2026-11-14
+
+Planning only. The agent acts on every `Delay` at once; only an order change, an unsettled
+conflict, a refusal or silence, or a case stuck after an agreed step goes to the manager; cases
+open with the holder's own account; branch, warehouse and transfer-line holders are asked through
+a per-branch staff contact (manager as fallback); an agreed next step closes the case only when the
+next company step appears. Next: settle the delay reasons and playbook causes and the simulator's
+delay steps and clocks, then build.
+
+
 ## The case investigator replaces the old agents in WASEL — 2026-11-14
 
 Intention `869fe83`. Application `main`: merge `f0ac3c3` (`stage4-agent-redesign`, Moustafa's

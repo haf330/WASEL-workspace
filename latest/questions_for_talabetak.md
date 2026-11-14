@@ -208,7 +208,9 @@ cases and anonymized CS and merchant conversations. How many orders does CS foll
 day, and which cases take the most effort?
 
 **Reaching people.** Is one manager responsible per branch, and for an order in transfer, is that the
-delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable?
+delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable? When a
+parcel is stuck at a branch, warehouse or transfer line, is there a staff member per branch (other than
+the manager) who can say where it is and why it has not moved, and how are they reached?
 
 **What each role may do.** The test copy assumes a draft of role limits
 (`experiments/coordination-chain/split/roles.json`, 2026-11-07): merchants speak for and contact the customer and accept or refuse

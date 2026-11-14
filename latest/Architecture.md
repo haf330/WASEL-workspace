@@ -1,5 +1,16 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Delay handling decisions recorded — 2026-11-14
+
+Planning only; no code changed. Owner decisions M67–M71 in `stage4_coordination_discussion.md`:
+the agent acts on every `Delay` at once, including the first; only four kinds of delay case reach
+the Branch Manager (an order change, an unsettled conflict, a refusal or silence, or a case stuck
+after an agreed next step); a case opens with the holder's own account; a branch, warehouse or
+transfer-line holder is asked through a per-branch staff contact, falling back to the manager; and
+an agreed next step closes the case only when the next company step appears. A staff-contact
+question was added to T009. Still to settle before building: the delay reasons and their playbook
+causes, and the simulator's delay steps and clocks. Statuses stay 39/72.
+
 ## The case investigator moves into the application — 2026-11-14
 
 On owner direction, the working open agent now runs in WASEL. The old agents are removed.

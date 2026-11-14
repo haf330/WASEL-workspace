@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Record the owner's delay-handling decisions — intention, 2026-11-14
+
+Owner answered the delay-handling questions after the investigator move (workspace `a85c4b1`, app
+`0b111be`). Record them as M67–M71 in the Stage 4 ledger, add the staff-contact question to T009,
+and note them in the plan, architecture and handoff. Planning only; no code.
+
+**Result:** recorded in the same commit.
+
 ## Geography acceptance and Google-off comparison — active reservation, 2026-11-14
 
 Owner: Moustafa's Codex geography session, owning `geo-engine` and `geo-providers`
@@ -22,6 +30,7 @@ and pushed now. Application edits, experiment implementation, the review report 
 `implementation-progress-source.html` remain uncommitted until the full diff,
 offline results, before/after scores, ablation costs and questionable pending cases
 are presented for final review. The dashboard remains untouched meanwhile.
+
 
 ## Move the open coordination agent into the application — intention, 2026-11-14
 

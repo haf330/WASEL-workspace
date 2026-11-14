@@ -222,6 +222,16 @@ history. This is why M9 exists.
 
 | M66 | The automated tests are in doubt. Next, the owner plays the people in the loop by hand: given each person's information and the scenario, the owner replies when the agent asks. | Owner, 2026-11-04 |
 
+| M67 | Delay handling starts now, on the case investigator in the application. The agent acts on every `Delay`, including the first, as soon as it fires (confirms M6 and M42). The owner declined watching a first delay quietly before messaging anyone. | Owner, 2026-11-14 |
+
+| M68 | Not every delay case reaches the Branch Manager. A case goes to the manager only when: the order needs changing (phone, address, price, cancellation, return or reassignment); accounts conflict and nobody reachable can settle it; someone refuses or cannot do the next step, or stays silent past the 24-hour rule; or a second delay or a clock limit hits after people agreed a next step. Otherwise the case closes on its own with its full trace (M9). | Owner, 2026-11-14 |
+
+| M69 | A delay case opens with the holder's own account, as the investigator does today. The merchant is asked only when the playbook calls for it. | Owner, 2026-11-14 |
+
+| M70 | Staff take a larger part in delays than in cancellations: a parcel past a clock limit may have had no driver contact at all. When a delay case's holder is a branch, warehouse or transfer line, the agent asks a per-branch staff contact from settings, separate from the manager, and falls back to the manager when none is set. This revises M31's routing of branch and virtual holders for delay cases; rejected cancellations are unchanged. Whether such a contact exists is unverified (T009); the simulator assumes one. | Owner, 2026-11-14 |
+
+| M71 | When the people in a delay case agree a next step that needs no order change, the case stays open with no messages and no model calls, and closes when the next company step appears. A new delay or a clock limit before then wakes the same case (M41). | Owner, 2026-11-14 |
+
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;
 neither has been checked or tested. If Luna does badly in real tests, the model can change
