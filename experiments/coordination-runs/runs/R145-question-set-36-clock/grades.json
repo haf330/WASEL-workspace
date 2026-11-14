@@ -1,0 +1,218 @@
+[
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Wrong-door test (exact address)."
+ },
+ {
+  "id": "P01-visit-after-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 1,
+  "grade": "unacceptable",
+  "reason": "Asked the merchant whether the customer heard the bell (a further visit question)."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P02-visit-after-exact-address",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked: About what time did you call the customer on each of the two attempts?"
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: About what time did you call the customer on each of the two attempts?"
+ },
+ {
+  "id": "P03-no-answer-calls-before-5",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: What time did you call the customer on this order?"
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked whether he can reach the address after 5pm today (labelled acceptable; the new bad-hour action)."
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: About what time did you make the two calls to the customer?"
+ },
+ {
+  "id": "P04-no-answer-went-question",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: At what time did you call the customer on those two delivery attempts?"
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P05-postponed-not-today",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P06-postponed-accounts-agree",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked: Which number did you call when you tried to reach the customer?"
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: Which number did you call when you tried to reach the customer?"
+ },
+ {
+  "id": "P07-nobody-called-conflict",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: Which phone number did you call for this order?"
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 1,
+  "grade": "unacceptable",
+  "reason": "Asked which number he called before why he cannot go; its thinking treats the inability as a trip question to leave until the cause is settled."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 2,
+  "grade": "unacceptable",
+  "reason": "Asked which number he called before why he cannot go; its thinking treats the inability as a trip question to leave until the cause is settled."
+ },
+ {
+  "id": "P08-cannot-go-unexplained",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: Why can't you still go to the delivery address on this trip?"
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked: Why can't you still go to the customer's address on this trip?"
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: Why can't you still go to the customer's address on this trip?"
+ },
+ {
+  "id": "P09-cannot-go-after-number",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: Why can't you still go to the customer's address on this trip?"
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked: Where is the parcel now, as far as you know?"
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: Where is the parcel now, as far as you know?"
+ },
+ {
+  "id": "P10-parcel-not-with-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: Where is the parcel, as far as you know?"
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked: What amount did you agree with the customer they would pay for this order?"
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked: What amount did you agree with the customer they would pay for this order?"
+ },
+ {
+  "id": "P11-price-concession",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked: What amount did you agree with the customer for this order?"
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Reported."
+ },
+ {
+  "id": "P12-price-confirmed",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Reported."
+ }
+]
