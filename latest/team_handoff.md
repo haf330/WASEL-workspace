@@ -1,5 +1,19 @@
 # Team handoff
 
+## R152 stopped by owner — 2026-11-14
+
+M93 owner-played replay on unchanged application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`;
+reservation `9c2adb4`. Four exact owner replies led to one manager report. Owner then
+said “stop the play”. The run record is finished; the simulated case remains open
+with a pending manager proposal. No manager decision, execution, closure, product
+fix or further model call followed the stop. Five wakes, 14 calls, no retries/output
+corrections; all reported costs known, USD 0.009898600. Exact transcript/results,
+audit and review are in the R152 run folder. Staff's “heading to delivery soon”
+was an owner-added fact outside the sheet. The report treats warehouse/branch as
+a possible location difference; whether the terms differ remains unestablished.
+This replay does not test R151's unknown-details error: all initial replies explicitly
+confirmed details. D5 stays incomplete and dashboard stays 39/72. No new run authorized.
+
 ## M93 replay starting — 2026-11-14
 
 One owner-played branch-holder cancellation replay on unchanged app
@@ -11,7 +25,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R151 partial findings remain; M93 replay reserved, owner supplies replies; no product fix |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | R152 stopped by owner after report; 14 calls, USD 0.009898600; R151 findings remain; no more runs |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

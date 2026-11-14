@@ -1,5 +1,19 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R152 stopped by owner — 2026-11-14
+
+M93 owner-played replay on unchanged application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`;
+reservation `9c2adb4`. Four exact owner replies led to one manager report. Owner then
+said “stop the play”. The run record is finished; the simulated case remains open
+with a pending manager proposal. No manager decision, execution, closure, product
+fix or further model call followed the stop. Five wakes, 14 calls, no retries/output
+corrections; all reported costs known, USD 0.009898600. Exact transcript/results,
+audit and review are in the R152 run folder. Staff's “heading to delivery soon”
+was an owner-added fact outside the sheet. The report treats warehouse/branch as
+a possible location difference; whether the terms differ remains unestablished.
+This replay does not test R151's unknown-details error: all initial replies explicitly
+confirmed details. D5 stays incomplete and dashboard stays 39/72. No new run authorized.
+
 ## Branch-holder cancellation live check — R151, 2026-11-14
 
 Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; run behavior remains `1f0c5e4`.
