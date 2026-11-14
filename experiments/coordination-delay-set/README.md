@@ -22,3 +22,9 @@ Once labels are approved, the existing runner can call the decider on `inputs.js
 or a small copy). Running needs a separate owner authorization of the number of calls.
 
 Built 2026-11-15 on application `3a01124`: 8 inputs, sha256 `440d2a53453c`, no provider calls.
+
+## R158, 2026-11-15
+
+First run (M113): 8 × 3 decide calls via `question_set/run_set.py --points` on `3a01124`.
+20 acceptable, 4 other (read-only order_details checks in DL05 ×3 and DL08 ×1), 0 unacceptable.
+USD 0.014404420. See R158's review and grades.

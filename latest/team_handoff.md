@@ -1,5 +1,15 @@
 # Team handoff
 
+## R158 — delay question set 20/24 + 4 other — 2026-11-15
+
+First run of the approved delay question set (M113) on app `3a01124`: 8 points × 3 decide
+calls, inputs built offline. Hand grades: 20 acceptable, 4 other, 0 unacceptable. All four
+others are read-only order_details checks: every DL05 sample checked current and submitted
+details before the order-change report (live R155 reported directly), and one DL08 sample
+checked because the wake reason `order_changed` read as an order data change. 24 calls, no
+retries, USD 0.014404420. All D5 checks have now run; open label question: is a check before
+an order-change report acceptable? Record, grades and review in R158.
+
 ## Delay question set approved — M112, 2026-11-15
 
 Owner approved the eight labels with all four recommendations. Not run; 24 calls need a
@@ -196,7 +206,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 plays and regression done; delay question set labels approved (M112), not yet run; clock sheet names an unsupported status; no run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 checks all run: plays R150–R156, regression R157, delay set R158 (20 acceptable, 4 other); label question on checks before reports; clock sheet status; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## R158 — delay question set 20/24 + 4 other — 2026-11-15
+
+First run of the approved delay question set (M113) on app `3a01124`: 8 points × 3 decide
+calls, inputs built offline. Hand grades: 20 acceptable, 4 other, 0 unacceptable. All four
+others are read-only order_details checks: every DL05 sample checked current and submitted
+details before the order-change report (live R155 reported directly), and one DL08 sample
+checked because the wake reason `order_changed` read as an order data change. 24 calls, no
+retries, USD 0.014404420. All D5 checks have now run; open label question: is a check before
+an order-change report acceptable? Record, grades and review in R158.
+
 ## Delay question set drafted — 2026-11-15
 
 Draft delay question set (M87) in `experiments/coordination-delay-set/`: eight frozen
