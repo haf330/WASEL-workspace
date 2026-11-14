@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M106 — live check of the M105 prompts, 2026-11-15
+
+Owner: “Yes, run the check” to a small live check of both M105 prompts (about 4 calls),
+with private credential loading. Three translations containing dates, names and numbers,
+and one report writer call on R154's case. R154's recorded decide, translate and
+confirmation-read results are replayed without model calls, so the report writer receives
+the same case as R154 under the current prompt. No R-number, product change or other run.
+
 ## M105 — translator dates and one-place unknowns, 2026-11-15
 
 Owner: “fix the two small issues from R154”.
