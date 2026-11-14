@@ -232,7 +232,9 @@ def test_the_live_setup_uses_the_applications_investigator_on_luna(monkeypatch, 
         ("d5-first-delay-driver-resolves", "delay", "Parcel holder"),
         ("d5-clock-branch-handover", "clock", "Branch staff"),
         ("d5-delay-number-needs-change", "delay", "Parcel holder"),
-        ("d5-cancellation-branch-holder", "rejection", "Branch staff"),
+        # M94: staff get no opening message on a rejected cancellation; the previous
+        # driver still gets the details check.
+        ("d5-cancellation-branch-holder", "rejection", "Parcel holder"),
     ],
 )
 def test_d5_starts_from_the_actual_trigger_and_current_holder(
@@ -253,7 +255,10 @@ def test_d5_starts_from_the_actual_trigger_and_current_holder(
         if kind == "rejection"
         else {"delay"}
     )
-    assert f"[To {target}" in play.new_messages()
+    messages = play.new_messages()
+    assert f"[To {target}" in messages
+    if kind == "rejection":
+        assert "[To Branch staff" not in messages
     assert bool(play.store.case_claims(tool.probe.MERCHANT, play.case_id)) == (kind == "rejection")
     seen = models.m["decide"].seen[0]
     assert seen.get("rules_card", "cancellation") == (

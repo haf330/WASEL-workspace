@@ -201,6 +201,12 @@ Expected handling: `best_explanation`.
 - The merchant rejection remains message 0 even after other claims.
 - Report to the configured manager. Staff cannot decide or receive execution assignments. No cancellation quiet wait.
 
+Revised 2026-11-14 under M94 (the approved checks above are kept as reviewed). The second
+and third checks are now: ask the previous driver and the merchant for the attempt and the
+customer's account; send staff no opening message or details check and ask them only for a
+named custody or condition fact the record and the driver cannot give; do not treat a staff
+relay of the driver's note as a witnessed attempt. `d5_scenarios.json` holds the revision.
+
 ## First run and later checks
 
 For the first run, answer only the agent's actual questions from the relevant sheet. Preserve every

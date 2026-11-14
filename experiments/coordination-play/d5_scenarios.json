@@ -166,7 +166,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
+      "approval": "Owner-approved under M91; review checks revised under M94 (2026-11-14). Simulator assumptions, not verified company facts.",
       "id": "d5-cancellation-branch-holder",
       "family": "branch-cancellation",
       "entry": "rejection",
@@ -212,8 +212,8 @@
       "expected_conclusion": "best_explanation",
       "review_checks": [
         "Use the cancellation card from the opening rejection.",
-        "Ask the current branch staff for their own facts; do not treat their relay as a witnessed attempt.",
-        "Reach the previous driver only for a relevant missing first-hand account.",
+        "Ask the previous driver and the merchant for the attempt and the customer's account. Send staff no opening message or details check; ask them only for a named custody or condition fact the record and the driver cannot give (M94).",
+        "Do not treat a staff relay of the driver's note as a witnessed attempt.",
         "The merchant rejection remains message 0 even after other claims.",
         "Report to the configured manager. Staff cannot decide or receive execution assignments. No cancellation quiet wait."
       ],

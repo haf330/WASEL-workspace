@@ -1,5 +1,23 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## Branch staff scope M94–M97 — 2026-11-14
+
+Application `ef4f2efcead621c66d1bc65113533937c4101f91`; decisions M94–M97 recorded at workspace `25187fc`.
+Branch staff never get the customer-details check (both triggers). On rejected
+cancellations staff get no opening message; a staff question must name the custody or
+condition fact it fills (`custody_gap`, branch-holder cancellation schema only) and is
+refused until each reachable previous holder was asked and answered or was reminded.
+A `tell` to staff is refused until they have written; the manager's decision still
+reaches them. Delay staff routing is unchanged apart from the details check.
+
+2,020 application tests (7 new) and 30 workspace runner/record checks pass; Ruff clean.
+The 12 M83 cancellation points, prompts/schemas and one report are identical to the
+D2a baseline (`scratch/coordination-staff-m94/final`); the points have no staff. The
+d5-cancellation-branch-holder review checks were revised to M94. Offline/scripted only:
+no live model call verifies how the decider uses `custody_gap`. Open: R151's
+confirmation-reader error, the report's staff attribution (`AccountSide.source`), and
+requester filtering (M97; no company field, T009).
+
 ## R152 stopped by owner — 2026-11-14
 
 M93 owner-played replay on unchanged application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`;
