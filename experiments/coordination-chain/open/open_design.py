@@ -269,7 +269,9 @@ class OpenAgent(OpenProgress, OpenEvidence, split.SplitAgent):
 
     async def _call(self, tools, name, content):
         if name == "write_message" and content.get("kind") == "closing":
-            content = {**content, "others_must_act": self._others_must_act(tools, content["to"])}
+            # A closing message does not ask for the details check (owner, 2026-11-14, after R143).
+            content = {**content, "others_must_act": self._others_must_act(tools, content["to"]),
+                       "also_ask_to_confirm": False}
         return await super()._call(tools, name, content)
 
     async def _send(self, case, tools, role, holder_step, written, kind, asks_to_act=None) -> list[str]:

@@ -1,5 +1,18 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R143 small points fixed, not yet measured — 2026-11-14
+
+Four small fixes after the R143 parcel play:
+
+1. Closing messages no longer ask for the details check (code).
+2. The report says once when one cause explains several things.
+3. "This trip" is ruled out when any needed condition is ruled out.
+4. In the playbook, the merchant passing on what the customer experienced counts as the customer's
+   account.
+
+193 offline tests and Ruff pass; the question set rebuilds. No model call. App `22e8229` unchanged;
+statuses stay 39/72.
+
 ## Bounded manager tasks and the stall fix — 2026-11-14
 
 Owner decision: a manager task after the report is handled in a bounded way. `decide.md` now says:

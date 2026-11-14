@@ -1,5 +1,17 @@
 # Team handoff
 
+## R143 small points fixed — 2026-11-14
+
+Intention `a2c560f`. Fixes:
+
+- **Closings:** `OpenAgent._call` sets `also_ask_to_confirm` false for closing messages.
+- **Report writer:** `write_report.md` says once when one cause explains several things, and
+  rules out "this trip" when any needed condition is ruled out.
+- **Playbook:** C1's condition counts the merchant's relay of what the customer experienced.
+
+193 tests and Ruff pass. Still untested live: the bounded manager-task rule. Deferred: P12. Later:
+prompt length.
+
 ## R143 parcel play — cause found and case closed cleanly, 2026-11-14
 
 Intention `b875e75`. Owner played `parcel-never-with-driver` after the bounded-task and stall fixes:

@@ -9,6 +9,8 @@ condition is ruled out. (4) Playbook: the merchant passing on what the customer 
 as the customer's account. Base workspace `4f3a684`, app `22e8229`. Open experiment only, general
 wording; tests; Ruff; docs and dashboard. No model call.
 
+**Result:** applied; 193 tests and Ruff pass; docs and dashboard updated.
+
 ## Stage-label check, then a live play with a manager task — intention, 2026-11-14
 
 Owner asks for both. Base workspace `111bb46`, app `22e8229`. (1) Offline: a test that walks a

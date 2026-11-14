@@ -430,6 +430,8 @@ def test_closing_messages_do_not_close_while_someone_else_must_act(tmp_path, mod
     asyncio.run(play.reply("manager", "Perfect"))
     closings = [seen for seen in models.m["write_message"].seen if seen.get("kind") == "closing"]
     assert [c["others_must_act"] for c in closings] == [["parcel_holder"], []]
+    # R143: a closing message does not ask for the details check.
+    assert all(c["also_ask_to_confirm"] is False for c in closings)
     merchant = sent_to(play, "Merchant")[-1]
     assert "handling the next step" in merchant and "closed" not in merchant
     prompt = open_design.PROMPT["write_message"]
@@ -439,6 +441,10 @@ def test_closing_messages_do_not_close_while_someone_else_must_act(tmp_path, mod
     report = open_design.PROMPT["write_report"]
     assert "do not suggest confirming what someone will report anyway" in report
     assert "do not repeat a caution in several parts" in report
+    assert "do not leave one of them as a separate unexplained reason" in report  # R143
+    assert "when any of these is ruled out, the trip is ruled out" in report  # R143
+    c1 = open_design.playbook_for(None)["customer_side"][0]
+    assert "what the merchant passes on about what the customer experienced" in c1["only_when"]  # R143
     assert "do not ask someone to spell out what their words already make clear" in open_design.PROMPT["decide"]
 
 

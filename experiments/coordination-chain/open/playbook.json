@@ -29,7 +29,7 @@
     "also_from": [
      "parcel_holder"
     ],
-    "only_when": "the merchant's rejection or an earlier reply does not already give the customer's account"
+    "only_when": "the customer's account is not already known: what the merchant passes on about what the customer experienced, in the rejection or a reply, counts as known"
    }
   ],
   "causes": [
