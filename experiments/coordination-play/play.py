@@ -849,6 +849,11 @@ def main() -> None:
     )
     starting.add_argument("--agent", choices=sorted(FACTORIES), default="investigation")
     starting.add_argument("--second", help="Also open this scenario's order for the same merchant.")
+    starting.add_argument(
+        "--played-by",
+        default="owner",
+        help="Who supplies the role replies, recorded truthfully in the run record.",
+    )
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
     every.add_argument("--all", action="store_true", help="The whole conversation.")
@@ -886,7 +891,13 @@ def main() -> None:
         name = f"{stamp}-{case['id']}"
         second = find_case(args.second) if args.second else None
         play = Play.create(
-            case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent, second=second
+            case,
+            STATE / name,
+            args.change,
+            FACTORIES[args.agent],
+            agent=args.agent,
+            second=second,
+            played_by=args.played_by,
         )
         prepare_live(STATE / name)
         log_model_errors(STATE / name)

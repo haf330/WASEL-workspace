@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M98 — one replay after M94–M97, 2026-11-14
+
+Owner answered “Yes, one replay” to “Authorize one live replay of the branch-holder
+cancellation?” after M94–M97 were implemented at application `ef4f2ef`. One live
+d5-cancellation-branch-holder run on configured Luna, with private credential loading
+for this run. The owner did not ask to play; Claude plays the approved sheets (as Codex
+did for R151) and the run records that. Checks: no staff opening message or details
+check, staff asked only for a named custody/condition fact after the driver, report and
+the R151 findings as observed. No product fix mid-run, other scenario, regression or
+automatic people/judge model. Stop at the manager report; no manager decision is invented.
+
 ## M94–M97 — branch staff scope revised, 2026-11-14
 
 Owner, after reviewing how D3 added staff to cancellations (R151/R152): on a rejected

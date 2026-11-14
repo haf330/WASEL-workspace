@@ -1,5 +1,16 @@
 # Workspace intentions
 
+## M98 branch-holder replay — intention, 2026-11-14
+
+Owner: “Yes, one replay”. Bases: application `ef4f2ef`, workspace `511e1f1` plus a
+runner `--played-by` option (offline 30 checks pass). Record M98; start one
+d5-cancellation-branch-holder run with `--played-by claude-from-approved-sheets`;
+commit/push the R-number reservation before the first reply. Answer each contacted
+role only from its approved sheet; quote every agent message verbatim. Stop at the
+manager report. No fix, other run or regression. Credentials loaded only for this run;
+usage/diagnostics/databases stay in ignored scratch. Then save transcript/audit/review,
+update docs/dashboard/handoff and publish. D5 stays incomplete.
+
 ## Branch staff scope M94–M97 — intention, 2026-11-14
 
 Owner reviewed how D3 put staff into cancellations and answered “yes to all three”,
