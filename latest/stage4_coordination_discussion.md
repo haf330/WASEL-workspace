@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M110 — R156 closing step as Picked Up, 2026-11-15
+
+Owner: “Yes, use Picked Up”. The approved d5-clock-branch-handover observation “Out For
+Delivery” is not a simulator status. For R156 only, record “Picked Up”, holder driver, with
+the sheet's detail “Already assigned driver collected this parcel.” The sheet itself is not
+edited here; the run record states the substitution.
+
 ## M109 — clock handover play, 2026-11-15
 
 Owner: “Yes, run it” to “Run the clock handover play next?”. One live run of
