@@ -1,5 +1,21 @@
 # Workspace intentions
 
+## Delay D4 — cards, quiet watching and reporting — intention, 2026-11-14
+
+Owner: “strt with D4”. Synchronized main bases: workspace `0144057`, application
+`6e17bf5`. Implement the accepted D4 plan under M79–M85/M89: shared prompt cores
+with per-trigger cards, byte-identical cancellation assembly and unchanged neutral
+prompts/schema; trigger-specific delay evidence/report fields and separate draft
+playbook; durable quiet watching with attributed agreement, company sequence and
+timeline checks; code refusal of cancellation quiet wait and mandatory reporting
+on a new delay/clock after agreement. Preserve D1–D3 and permanent cancellation
+priority. Script every D4 completion path and compare the 12 frozen cancellation
+inputs plus reached report against the preserved baseline. Enable delay support
+only after mechanical checks pass; do not claim live reasoning acceptance. No paid
+calls, credential loading, geography, workbook or private data access. Draft delay
+causes still require owner approval before live use. Update README, living docs,
+ledger, dashboard and handoff; publish reviewed paired commits. Stop after D4.
+
 ## Delay D3 — shared holder and staff routing — intention, 2026-11-14
 
 Owner: “go on start D3”. Synchronized bases: workspace `5cf00d2`, application
