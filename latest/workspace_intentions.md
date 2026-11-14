@@ -1,5 +1,11 @@
 # Workspace intentions
 
+## M111 36-call regression — intention, 2026-11-15
+
+Owner: “Yes, run it”. Bases: application `f62b2aa`, workspace `ce35a1e`. `build.py` to
+ignored scratch, compare inputs with R149's fixed inputs, `run_set.py --samples 3`, hand
+grades in the run folder, comparison with R149, docs/dashboard/handoff. No label change.
+
 ## M109 clock handover play — intention, 2026-11-15
 
 Owner: “Yes, run it”. Bases: application `0a01e7e`, workspace `9f84a85`. Start

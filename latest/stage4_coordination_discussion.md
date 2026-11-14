@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M111 — the 36-call cancellation regression, 2026-11-15
+
+Owner: “Yes, run it” to “Run the 36-call cancellation regression next?”. Rebuild the 12
+approved question-set points on application `f62b2aa`, check their decide inputs against
+R149's, then run 3 decide calls per point (36) on configured Luna with private credential
+loading (R149 cost USD 0.031777). Grade by hand only against the approved labels and
+compare with R149 (36 acceptable). Nothing is executed. No label change, fix or rerun.
+
 ## M110 — R156 closing step as Picked Up, 2026-11-15
 
 Owner: “Yes, use Picked Up”. The approved d5-clock-branch-handover observation “Out For
