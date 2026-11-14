@@ -1,7 +1,7 @@
 {
  "synthetic": true,
- "status": "APPROVED by the owner (haf330, 2026-11-15, M112), with the four recommendations in review.md. Score only against these labels; changing them needs owner approval.",
- "note": "Each point replays a saved delay play (R150, R155, R156) up to one event, using the agent's actual earlier questions and the people's actual words, and freezes the next decide input. Earlier agent steps are scripted. Events: 'agent' lists the agent's asks (then it waits); 'reply' is a person's words; 'agree' scripts the agent's saved quiet-wait agreement quoting a reply; 'step' records the play's company observation and waits for the timeline check. The frozen input is the decide call right after the last event. M68's report situations are order_change, unsettled_conflict, cannot_or_silent and new_trigger_after_agreement.",
+ "status": "APPROVED by the owner (haf330, 2026-11-15, M112; M114 adds harmless read-only checks). Score only against these labels; changing them needs owner approval.",
+ "note": "Each point replays a saved delay play (R150, R155, R156) up to one event, using the agent's actual earlier questions and the people's actual words, and freezes the next decide input. Earlier agent steps are scripted. Events: 'agent' lists the agent's asks (then it waits); 'reply' is a person's words; 'agree' scripts the agent's saved quiet-wait agreement quoting a reply; 'step' records the play's company observation and waits for the timeline check. The frozen input is the decide call right after the last event. M68's report situations are order_change, unsettled_conflict, cannot_or_silent and new_trigger_after_agreement. M114 (owner, 2026-11-15): a read-only check (order steps, order details or earlier cases) that sends and changes nothing is acceptable at any point unless a label lists it as unacceptable.",
  "points": [
   {
    "id": "DL01-no-answer-opening",

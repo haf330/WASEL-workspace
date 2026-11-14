@@ -7,7 +7,7 @@ and nothing is scored; running needs its own go-ahead.
 
 - `points.json`: for each point, the events up to that moment (the agent's actual questions and
   the people's actual words), the situation, and draft acceptable/unacceptable actions.
-  SHA-256 `3749a1614fd91ca22f36cf0515322dffd6c97e3d1cd4cd698e1808da91bc4f61`.
+  SHA-256 `4f60c10ee9c52066b8575163f6f7b7e5b46e1153f04fc1c728335dabd978d942`.
 - `build.py OUTPUT` replays each point through the application's investigator with scripted
   models and saves the decide input right after the last event to `OUTPUT/inputs.json`. No
   provider calls; use an ignored `scratch/` path. Rebuild after any runtime change.
@@ -28,3 +28,9 @@ Built 2026-11-15 on application `3a01124`: 8 inputs, sha256 `440d2a53453c`, no p
 First run (M113): 8 × 3 decide calls via `question_set/run_set.py --points` on `3a01124`.
 20 acceptable, 4 other (read-only order_details checks in DL05 ×3 and DL08 ×1), 0 unacceptable.
 USD 0.014404420. See R158's review and grades.
+
+## M114 regrade of R158, 2026-11-15
+
+The owner accepted harmless read-only checks (M114). Under the updated labels the four R158
+"other" decisions (read-only order_details checks) are acceptable: 24 of 24. The original
+grades stay in `grades.json`; the regrade is `grades_m114.json`.

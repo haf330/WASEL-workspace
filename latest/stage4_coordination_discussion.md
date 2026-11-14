@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M114 — harmless read-only checks are acceptable, 2026-11-15
+
+Owner: “if not harmful that is okay”, answering whether a read-only check before an
+order-change report counts as acceptable. In the delay question set a read-only check
+(order steps, order details, earlier cases) that sends and changes nothing is acceptable at
+any point unless a label lists it as unacceptable. Labels file SHA-256 `4f60c10ee9c52066b8575163f6f7b7e5b46e1153f04fc1c728335dabd978d942`. R158 regrades
+to 24 acceptable of 24 (`grades_m114.json`; original grades kept). The cancellation set's
+labels are unchanged. No product change.
+
 ## M113 — run the delay question set, 2026-11-15
 
 Owner: “Yes, run them” to “Run the 24 delay calls (8 points × 3, about $0.02)?”. Build the

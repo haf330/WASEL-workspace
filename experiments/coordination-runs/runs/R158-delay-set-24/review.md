@@ -38,3 +38,9 @@ report should count as acceptable is a label question for the owner.
 
 Three samples per point, eight points from three plays. No point covers an unsettled conflict,
 a silent or unable person, or a new delay after an agreement (M112).
+
+## M114 regrade
+
+The owner answered "if not harmful that is okay": a read-only check that sends and changes
+nothing is acceptable. Under that label the four "other" decisions are acceptable, so R158 is
+24 acceptable of 24. `grades.json` keeps the original grades; `grades_m114.json` has the regrade.
