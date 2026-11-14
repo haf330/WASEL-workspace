@@ -1,5 +1,14 @@
 # Team handoff
 
+## R156 paused — sheet status not in the simulator — 2026-11-15
+
+M109 clock handover play on app `0a01e7e`, played by Claude. The agent asked current-branch
+staff first (no details check), accepted the staff-reported handover and watched quietly.
+A one-hour wait sent nothing and called no model; a later unchanged timeline check also
+cost nothing. Reported cost so far USD 0.002587485. The approved company observation
+“Out For Delivery” is not a simulator step status, so it could not be recorded; the
+nearest is “Picked Up”. Paused for the owner's choice; case still watching at +24.1h.
+
 ## R155 — wrong-number delay play — 2026-11-15
 
 M108 first live wrong-number delay play on app `dad1e59`, Claude playing the approved
