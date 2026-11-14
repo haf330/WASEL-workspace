@@ -1,5 +1,24 @@
 # Team handoff
 
+## R144 manager-task play — bounded rule verified live, suggestions weak, 2026-11-14
+
+Intention `dc226e5`. The owner played `no-answer-bad-hour` and gave two manager tasks: 30 calls,
+USD 0.0193. One wake failed on an upstream 429 rate limit for Luna; the play continued normally.
+
+The investigation took three questions, then a correct report. Both manager tasks were asked word
+for word of the named person only and relayed at once in that person's words. A duplicate update
+was refused, and the agent then waited.
+
+Open:
+
+- **Suggestions are generic:** in the report and both updates. The last update also misattributed
+  the driver's limit to the work address and missed that a before-5pm work delivery fits his
+  morning route.
+- **"Requests made"** listed questions.
+- **An unneeded caution** about not changing the address.
+
+Next fix awaits owner direction. Deferred: P12. Later: prompt length.
+
 ## R143 small points fixed — 2026-11-14
 
 Intention `a2c560f`. Fixes:
