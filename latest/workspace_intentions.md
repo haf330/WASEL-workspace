@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Live play with a real manager instruction — intention, 2026-11-14
+
+Owner asks for a play that ends with a manager instruction, to test the bounded manager-task rule
+live. Base workspace `4f9de2f`, app `22e8229`. Claude chose `no-answer-bad-hour` on open (not
+played since the playbook changes). Owner plays merchant, driver and Branch Manager; the manager
+gives an instruction, not a decision. Show exact outgoing words and reasons after each wake. No
+code or prompt change during the play; reuse the owner's `.env` authorization; usage/diagnostics
+in scratch. Close the record afterwards.
+
 ## Fix the four small R143 points — intention, 2026-11-14
 
 Owner asks to fix the small points from R143 (`4f3a684`). (1) No details-check reminder in closing
