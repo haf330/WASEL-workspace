@@ -97,3 +97,11 @@ The report retained the uncertainty, but that internal result is wrong. Fifteen 
 $0.011808890 reported, no retries/output corrections; case open with one pending manager report.
 R151's full review/transcript/audit are under `experiments/coordination-runs/runs/`. No fix or
 replay was performed. Further live runs and the 36-call regression need separate go-ahead.
+
+## Replay after M94–M97 — R153, 2026-11-14
+
+Under M98, Claude played the approved branch-holder sheets on application `ef4f2ef`, started
+with the new `--played-by` option. Staff received no message; the driver's account led to one
+manager report. Eight calls, $0.005178945. The confirmation reader again read a stated unknown
+(from the driver) as `confirmed`. See R153's review. Live provider calls need `openrouter.ai`
+allowed in the sandbox network settings.

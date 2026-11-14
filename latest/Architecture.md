@@ -1,5 +1,21 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R153 — branch-holder replay after M94–M97 — 2026-11-14
+
+M98 replay on app `ef4f2ef`, runner `ddf8e63`, Claude playing the approved sheets.
+Staff received no message: no opening message, no details check, no question (the
+decider never tried to ask them). The previous driver was asked about the attempt; after
+two replies one report reached the configured manager; case open awaiting the decision.
+Two opening wakes first failed because the sandbox blocked openrouter.ai (USD 0; now
+allowed in the ignored `.claude/settings.local.json`). Then 8 calls (4 decide, 1
+translate, 2 confirmation reads, 1 report), no retries/corrections, USD 0.005178945.
+Findings: the confirmation reader marked the driver's “I can't confirm the customer name
+or the amount” as confirmed (R151's error on another role, so general); the report still
+labels the driver “Parcel holder” and uses “he”; the merchant was never asked for the
+customer's account, so today's availability stayed unknown. `custody_gap` was not
+exercised. No product change; D5 incomplete; no further run authorized. Record, verbatim
+transcript, audit and review are in the R153 run folder.
+
 ## Branch staff scope M94–M97 — 2026-11-14
 
 Application `ef4f2efcead621c66d1bc65113533937c4101f91`; decisions M94–M97 recorded at workspace `25187fc`.

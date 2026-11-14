@@ -1,13 +1,20 @@
 # Team handoff
 
-## R153 reserved, paused on no network — 2026-11-14
+## R153 — branch-holder replay after M94–M97 — 2026-11-14
 
-M98 replay on app `ef4f2ef`, runner `ddf8e63`, played by Claude from the approved sheets.
-`start` reserved R153 and opened the case; the opening wake failed twice with
-`temporarily_unavailable`: this machine cannot resolve any host (DNS to 192.168.0.1
-fails, also outside the sandbox). No model reply was received; reported cost USD 0, no
-messages sent. Simulator clock +0.25h from one `wait`. Resume with `play.py wait --hours
-0.25` once the network works; the case and record are intact. Do not start a new run.
+M98 replay on app `ef4f2ef`, runner `ddf8e63`, Claude playing the approved sheets.
+Staff received no message: no opening message, no details check, no question (the
+decider never tried to ask them). The previous driver was asked about the attempt; after
+two replies one report reached the configured manager; case open awaiting the decision.
+Two opening wakes first failed because the sandbox blocked openrouter.ai (USD 0; now
+allowed in the ignored `.claude/settings.local.json`). Then 8 calls (4 decide, 1
+translate, 2 confirmation reads, 1 report), no retries/corrections, USD 0.005178945.
+Findings: the confirmation reader marked the driver's “I can't confirm the customer name
+or the amount” as confirmed (R151's error on another role, so general); the report still
+labels the driver “Parcel holder” and uses “he”; the merchant was never asked for the
+customer's account, so today's availability stayed unknown. `custody_gap` was not
+exercised. No product change; D5 incomplete; no further run authorized. Record, verbatim
+transcript, audit and review are in the R153 run folder.
 
 ## Branch staff scope M94–M97 — 2026-11-14
 
@@ -52,7 +59,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | M94–M97 staff scope implemented offline at app `ef4f2ef`; R151 confirmation-reader and report staff-attribution findings remain; no live run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | M94–M97 at app `ef4f2ef`; R153 replay left staff uncontacted and reported; confirmation-reader (now seen on a driver) and report-label findings remain; no further run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

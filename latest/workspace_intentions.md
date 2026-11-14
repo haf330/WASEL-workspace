@@ -11,6 +11,20 @@ manager report. No fix, other run or regression. Credentials loaded only for thi
 usage/diagnostics/databases stay in ignored scratch. Then save transcript/audit/review,
 update docs/dashboard/handoff and publish. D5 stays incomplete.
 
+**R153 result:** M98 replay on app `ef4f2ef`, runner `ddf8e63`, Claude playing the approved sheets.
+Staff received no message: no opening message, no details check, no question (the
+decider never tried to ask them). The previous driver was asked about the attempt; after
+two replies one report reached the configured manager; case open awaiting the decision.
+Two opening wakes first failed because the sandbox blocked openrouter.ai (USD 0; now
+allowed in the ignored `.claude/settings.local.json`). Then 8 calls (4 decide, 1
+translate, 2 confirmation reads, 1 report), no retries/corrections, USD 0.005178945.
+Findings: the confirmation reader marked the driver's “I can't confirm the customer name
+or the amount” as confirmed (R151's error on another role, so general); the report still
+labels the driver “Parcel holder” and uses “he”; the merchant was never asked for the
+customer's account, so today's availability stayed unknown. `custody_gap` was not
+exercised. No product change; D5 incomplete; no further run authorized. Record, verbatim
+transcript, audit and review are in the R153 run folder.
+
 ## Branch staff scope M94–M97 — intention, 2026-11-14
 
 Owner reviewed how D3 put staff into cancellations and answered “yes to all three”,

@@ -1,0 +1,49 @@
+{
+ "run_id": "R153",
+ "played_by": "claude-from-approved-sheets",
+ "authorization": "M98",
+ "application": "ef4f2ef",
+ "runner": "ddf8e63",
+ "failed_wakes_before_network": {
+  "count": 2,
+  "model_attempts": 8,
+  "cause": "sandbox blocked openrouter.ai; no provider response",
+  "reported_cost_usd": "0"
+ },
+ "successful_wakes": 3,
+ "model_calls": 8,
+ "call_kinds": {
+  "decide": 4,
+  "translate": 1,
+  "read_confirmation": 2,
+  "write_report": 1
+ },
+ "model_retries": 0,
+ "output_corrections": 0,
+ "reported_cost_usd": "0.005178945",
+ "cost_known_for_all_calls": true,
+ "wake_costs_usd": [
+  "0.00155974",
+  "0.000667265",
+  "0.002951940"
+ ],
+ "outbound_count": 3,
+ "inbound_count": 2,
+ "messages_to_or_from_staff": 0,
+ "staff_ask_attempts": 0,
+ "confirmation_reads": [
+  {
+   "from": "merchant",
+   "text": "The phone, address and amount are correct.",
+   "read": "confirmed",
+   "correct": true
+  },
+  {
+   "from": "previous driver",
+   "text": "... I can't confirm the customer name or the amount.",
+   "read": "confirmed",
+   "correct": false
+  }
+ ],
+ "case_state": "open, report pending with the Branch Manager"
+}
