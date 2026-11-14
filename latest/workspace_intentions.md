@@ -1,5 +1,20 @@
 # Workspace intentions
 
+## D5 owner-played branch cancellation replay — intention, 2026-11-14
+
+Owner asks “tell em what is the scenario and play it with me”. M93 authorizes one
+owner-played replay of d5-cancellation-branch-holder, including private credential
+loading for this run. Bases: workspace `5b6129f8eaae43abede66aa9d8fa00c65dcb777e`,
+application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`, synchronized main.
+Reserve and publish one run record before calls. Explain the setup and role facts;
+quote every agent message verbatim. The owner supplies all person replies. Keep
+true cause and reasoning hidden during play. Save between turns and stop at the
+report boundary unless the owner continues. Runtime and known R151 issues remain
+unchanged. No fixes, other scenario, automatic people/judge model or regression.
+Keep credentials, databases, usage and diagnostics in ignored scratch; preserve
+workbook, WASEL/data, geography and other ownership. Record actual result and cost
+and update affected documentation/dashboard at completion. D5 remains incomplete.
+
 ## D5 branch-holder cancellation live run — intention, 2026-11-14
 
 Owner answered “go on” to the specific request for one branch-holder cancellation run,

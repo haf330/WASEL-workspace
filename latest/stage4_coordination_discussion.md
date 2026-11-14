@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M93 — owner-played replay, 2026-11-14
+
+Owner: “tell em what is the scenario and play it with me”. Authorize one live
+d5-cancellation-branch-holder replay with the owner supplying role replies and
+private credential loading for this run. Same runtime; no prior R151 fix. Show
+setup/role facts and verbatim agent messages; hide true cause/reasoning during play.
+No other run, product fix, automatic role player/judge or regression is included.
+
 ## Branch-holder live result — R151, 2026-11-14
 
 Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; no runtime change.
