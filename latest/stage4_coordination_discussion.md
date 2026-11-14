@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M115 — clock sheet uses Picked Up, 2026-11-15
+
+Owner: “fix the clock sheet status”. d5-clock-branch-handover's company observation and its
+last review check now name `Picked Up` (the status R156 used under M110) instead of the
+unsupported `Out For Delivery`. A runner test now checks every D5 sheet's steps and
+observation against the simulator's statuses. No product change.
+
 ## M114 — harmless read-only checks are acceptable, 2026-11-15
 
 Owner: “if not harmful that is okay”, answering whether a read-only check before an

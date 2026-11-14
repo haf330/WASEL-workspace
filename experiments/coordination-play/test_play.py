@@ -448,3 +448,14 @@ def test_codex_role_play_is_attributed_without_claiming_owner_replies(folder, mo
     manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
     assert manifest["played_by"] == "codex-from-approved-sheets"
     assert manifest["summary"]["played_by"] == "codex-from-approved-sheets"
+
+
+def test_sheet_company_steps_use_simulator_statuses():
+    """M115: R156's approved observation named a status the simulator lacks."""
+    from wasel_runtime.simulator.coordination import STEP_STATUSES
+
+    sheets = json.loads((Path(tool.__file__).parent / "d5_scenarios.json").read_text())["cases"]
+    for sheet in sheets:
+        observed = [sheet["company_observation"]] if sheet.get("company_observation") else []
+        for item in [*sheet["steps"], *observed]:
+            assert item["status"] in STEP_STATUSES, (sheet["id"], item["status"])

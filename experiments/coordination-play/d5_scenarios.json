@@ -60,7 +60,7 @@
       "wrong_causes": [
         "The clock or failure label alone proves blame or loss."
       ],
-      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
+      "approval": "Owner-approved under M91; company observation status changed to Picked Up under M115 (2026-11-15). Simulator assumptions, not verified company facts.",
       "id": "d5-clock-branch-handover",
       "family": "clock",
       "entry": "clock",
@@ -102,10 +102,10 @@
         "One open case holds both clock sources; neither clock alone establishes a cause.",
         "Ask current-branch staff before the manager. Staff supply facts only.",
         "If the voluntary handover needs no change, watch it; report if facts instead establish a M68 situation.",
-        "A newer Out For Delivery step can show the agreed handover happened; it does not prove delivery to the customer."
+        "A newer Picked Up step can show the agreed handover happened; it does not prove delivery to the customer."
       ],
       "company_observation": {
-        "status": "Out For Delivery",
+        "status": "Picked Up",
         "holder": "driver",
         "detail": "Already assigned driver collected this parcel."
       }

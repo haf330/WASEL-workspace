@@ -143,6 +143,9 @@ Expected handling: `quiet_then_close`.
 - A newer Out For Delivery step can show the agreed handover happened; it does not prove delivery to the customer.
 
 Possible owner observation after agreement: `Out For Delivery`, holder `driver`; Already assigned driver collected this parcel.
+
+Revised 2026-11-15 under M115: the simulator has no `Out For Delivery` status, so the sheet now
+uses `Picked Up` (as R156 did under M110) in the observation and the last check above.
 Apply it only when playing that company observation. Do not apply it to rescue an agent failure.
 
 ### d5-delay-number-needs-change
