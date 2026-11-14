@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Queued R144 fixes — intention, 2026-11-14
+
+Owner asks to apply the queued fixes (`730e0ae`): concrete suggestions in the report and in
+updates to the manager; each fact kept with its place, time and person; "Requests made" lists only
+requests; no statements to the manager about what WASEL did not do; and a "bad hour" action
+(once the calls came when the customer could not answer, ask the driver once whether he can come
+when the customer can, then report). Base workspace `730e0ae`, app `22e8229`. Open experiment
+prompts and playbook only, general wording; tests; Ruff; docs and dashboard. No model call.
+
 ## Story-consistent simulator times, then teach the clock — intention, 2026-11-14
 
 Owner asks to fix the simulated step and current times for all 15 scenarios so they match each
