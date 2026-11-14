@@ -12,8 +12,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-import check_instructions as checks
+sys.path.insert(0, str(HERE.parents[3] / "experiments/coordination-play"))
+import play
+from wasel_core.coordination.investigation import agent as investigation
 from wasel_core.geography.execution import (
     DependencyFailure,
     EvaluationContext,
@@ -23,7 +24,11 @@ from wasel_runtime.coordination_agent import LiveCoordinationModel
 from wasel_runtime.geography.settings import load_credentials_file, load_geo_settings
 from wasel_runtime.geography.usage import UsageLedger
 
-open_design = checks.open_design
+SETTINGS = play.AGENT_SETTINGS
+
+
+def save(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 async def run(output, credentials, change, label, only, samples):
@@ -38,21 +43,21 @@ async def run(output, credentials, change, label, only, samples):
     if only:
         assert set(only) <= {s["id"] for s in snapshots}, "Unknown point id."
         snapshots = [s for s in snapshots if s["id"] in only]
-    settings = load_geo_settings(checks.SETTINGS).model_copy(update={
+    settings = load_geo_settings(SETTINGS).model_copy(update={
         "usage_ledger": output / "usage.sqlite3", "diagnostics_file": output / "diagnostics.jsonl"})
     UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
     ledger = UsageLedger(settings.usage_ledger, settings.total_usage_usd)
-    record = checks.run_records.begin(
+    record = play.run_records.begin(
         probe="question-set", label=label, change=change,
-        settings_path=checks.SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=samples,
+        settings_path=SETTINGS, test_values={"snapshots": snapshots, "labels": labels}, runs=samples,
         only=[item["id"] for item in snapshots], output=output,
-        runtime_values=open_design.runtime_identity())
+        runtime_values=investigation.runtime_identity())
     record.manifest["fixed_inputs"] = snapshots
     record.manifest["labels"] = labels
     record.manifest["effective_usage_ledger"] = str(settings.usage_ledger)
     record._save()
-    calls = open_design.OpenCalls({"decide": LiveCoordinationModel(
-        settings, schema=open_design.SCHEMAS["decide"].model_json_schema(), schema_name="open_decide")})
+    calls = investigation.ModelCalls({"decide": LiveCoordinationModel(
+        settings, schema=investigation.SCHEMAS["decide"].model_json_schema(), schema_name="investigation_decide")})
     results = []
     for snapshot, sample in [(s, n) for s in snapshots for n in range(1, samples + 1)]:
         context = EvaluationContext(settings.limits, ledger)
@@ -66,7 +71,7 @@ async def run(output, credentials, change, label, only, samples):
             result["error"] = type(error).__name__ + ": " + str(error)
         result["model_events"] = context.events
         results.append(result)
-        checks.save(results_path, results)
+        save(results_path, results)
         print(json.dumps({k: result[k] for k in ("id", "sample", "proposal", "error") if k in result},
                          ensure_ascii=False), flush=True)
     record.manifest["read_only_results"] = results

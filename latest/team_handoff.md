@@ -1,5 +1,25 @@
 # Team handoff
 
+## The case investigator replaces the old agents in WASEL — 2026-11-14
+
+Intention `869fe83`. Application `main`: merge `f0ac3c3` (`stage4-agent-redesign`, Moustafa's
+`3660ed6` kept), then `0b111be` "Replace the coordination agents with the case investigator".
+
+- **New:** `wasel_core.coordination.investigation` (`CaseInvestigator`, `investigation_coordinator`,
+  prompts, playbook, roles). `live_coordinator` builds it. `ToolLoopAgent` is now `CaseAgentBase`
+  (shared wake and record logic only). `LiveCoordinationModel` now needs `schema` and `schema_name`.
+- **Removed:** the old tool-loop agent and its prompts, the decision agent, the reviewers,
+  `compare_phones` and its helpers, the reviewer example settings and their tests. The uncommitted
+  local edit to `agent_instructions.md` went with the old agent, as the owner decided.
+- **Checks:** decide inputs byte-identical to the experiment on 12/12 points; 1,910 application
+  tests; Ruff clean; 12 play tests; R149 36/36 on the app agent (USD 0.032).
+- **Workspace:** `coordination-play` and the question set run the app agent (`--agent investigation`).
+  `coordination-chain/open/` is now a historical copy and no longer runs.
+
+Remaining: follow-through after a post-task decision still runs through the decider; the optional
+"I don't know" follow-up rule is not applied; prompt length is for later. Next: owner discussion
+of delay handling.
+
 ## R147 36/36 and R148 replay — decision after a task now closes, 2026-11-14
 
 Intention `34617a2`.

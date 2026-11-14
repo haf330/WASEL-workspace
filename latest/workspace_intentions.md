@@ -17,6 +17,8 @@ the full application suite, ported open tests, and a 36-call question-set rerun 
 (owner-authorized `.env` use for those calls). Update the product README, living docs and dashboard,
 then commit and push both repositories. Questions go to the owner as they arise.
 
+**Result:** done. App `0b111be` on merged main `f0ac3c3`; 1,910 tests; R149 36/36. See the handoff.
+
 ## 36 calls and an R146 replay after the decision fix — intention, 2026-11-14
 
 Owner authorizes 36 read-only decide calls (12 approved points × 3) on `5ecb5ed` and a replay of

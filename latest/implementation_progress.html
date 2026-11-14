@@ -102,7 +102,7 @@
   --red: light-dark(rgb(224 46 42), rgb(255 103 100));
   --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
   --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
-  --viz-series-1: var(--primary);
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
   --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
   --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
   --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
@@ -1677,20 +1677,66 @@ html&gt;body{padding:0}&lt;/style&gt;
       postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
     });
   };
+  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
   const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
   const connectorGlobals = {};
-  if (mockElement != null) {
-    const values = new Map(Object.entries(parse(mockElement.textContent)));
-    mockElement.remove();
-    connectorGlobals.visualizationData = {
-      updates: Array.from(values, ([name, value]) =&gt; ({
-        name,
-        revision: 1,
-        state: &quot;ready&quot;,
-        value: { type: &quot;json&quot;, value },
-      })),
-    };
+  if (bindingElement != null || mockElement != null || fileElement != null) {
+    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
+    bindingElement?.remove();
+    const values = new Map();
+    for (const [name, binding] of Object.entries(bindings)) {
+      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
+    }
+    const pending = [bindings];
+    while (pending.length) {
+      const object = pending.pop();
+      Object.freeze(object);
+      for (const child of Object.values(object)) {
+        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
+      }
+    }
+    const updates = [];
+    if (mockElement != null) {
+      const mocks = Object.entries(parse(mockElement.textContent));
+      mockElement.remove();
+      for (const [name, value] of mocks) {
+        values.set(name, value);
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
+      }
+    }
+    if (fileElement != null) {
+      const files = parse(fileElement.textContent);
+      fileElement.remove();
+      const blobs = new Map();
+      const urls = [];
+      for (const [name, binding] of Object.entries(bindings)) {
+        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
+        const file = files[binding.path];
+        let blob = blobs.get(binding.path);
+        if (blob == null) {
+          const bytes = Uint8Array.fromBase64?.(file.base64) ??
+            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
+          blob = new Blob([bytes], { type: file.mimeType });
+          blobs.set(binding.path, blob);
+        }
+        const url = URL.createObjectURL(blob);
+        urls.push(url);
+        values.set(name, { name: file.name, blob, url });
+        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
+      }
+      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
+        // A persisted pagehide can restore this same document and its subscriptions.
+        if (event.persisted) return;
+        for (const url of urls) URL.revokeObjectURL(url);
+        urls.length = 0;
+      });
+    }
+    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
     connectorGlobals.visualization = {
+      get bindings() {
+        return bindings;
+      },
       /** @param {string} name @param {(value: unknown) =&gt; void} callback */
       onData(name, callback) {
         if (typeof callback !== &quot;function&quot;) {
@@ -1702,7 +1748,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           // oxlint-disable-next-line no-console -- Keep authored callback failures local.
           console.error(&quot;Live visualization data callback failed&quot;, error);
         }
-        // A static preview delivers the current fixture once per subscription.
+        // A static preview delivers the current value once per subscription.
         return () =&gt; {};
       },
     };
@@ -1898,9 +1944,16 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/style&gt;
   &lt;div class=&quot;map-header&quot;&gt;
     &lt;h2&gt;WASEL implementation map&lt;/h2&gt;
-    &lt;span class=&quot;text-small text-muted&quot;&gt;13 Nov 2026 · maintained progress snapshot&lt;/span&gt;
+    &lt;span class=&quot;text-small text-muted&quot;&gt;14 Nov 2026 · maintained progress snapshot&lt;/span&gt;
   &lt;/div&gt;
   &lt;p class=&quot;map-browser-link text-small&quot;&gt;For the full browser view, &lt;a href=&quot;./implementation_progress.html&quot;&gt;open the progress overview&lt;/a&gt;.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: the working open agent now runs in the application as the case investigator, replacing the old coordination, decision and review agents. Its inputs matched the experiment on all 12 question-set points, 1,910 application tests pass, and a 36-call run on the application graded 36 of 36. Item wording updated; no item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: the 36-call question set graded 36 of 36 acceptable, and a replay confirmed that a manager decision after a task now closes the case and tells everyone. No item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: a manager&#x27;s decision that follows a manager task now closes the case and tells everyone; before, it was ignored. An unexplained &quot;I can&#x27;t&quot; is now asked about before other cause questions. Offline checks only; no item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: suggestions to the manager must now name the option the facts point to, and a missed-call-hour case asks once whether the driver can come when the customer can answer. Offline checks only; no item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: the coordination simulator now places each scenario&#x27;s steps and current time where its story says. The open decider is told to use the current time when judging what is still possible today. A live manager-task play (R144) verified the bounded task rule. Offline checks for the time changes; no item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: a live parcel play (R143) found the true cause through an evasive driver and closed cleanly after the manager&#x27;s decision. Four small wording and closing-message fixes followed; offline checks only. No item status changes.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;14 Nov: manager tasks after a report are now bounded: ask what was asked, allow one follow-up only if needed, report back, and suggest further steps rather than taking them. A refused action that says to wait now leads to waiting instead of retrying. Prompt only, not yet measured; no item status changes.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;14 Nov: two playbook fixes raised the 36-call question-set result from 28 to 34 acceptable. One point that had been stable now asks one question too many in 2 of 3 samples; the cause is not established. Read-only calls; no item status changes.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;14 Nov: a 36-call baseline (12 question-set points, three samples each) graded 28 acceptable, 5 other and 3 unacceptable. Most points were stable across samples. Two remaining weak spots trace to one playbook condition and to a missing-parcel case. Read-only calls; no item status changes.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;13 Nov: a replay (R140) on the cause-based playbook went straight from the cause to the call request, and the report fixes held. Four smaller fixes followed: plain words when choosing questions, a suggestion that does not repeat a step already under way, no repeated cautions, and clean closing messages. Offline checks only; no item status changes.&lt;/p&gt;
@@ -2012,10 +2065,10 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;pickup-conversation&#x27;, label:&#x27;Merchant pickup confirmation (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;S3-2: after the menu choice, WASEL shows company-record orders and pickup address; a model reads each merchant reply and code accepts confirm, cancel, notes, unclear or off-topic only when it cites the latest merchant message, quotes the deciding words and takes notes as exact excerpts. The branch is notified only after confirmation, with labelled merchant notes. Replies follow the merchant\&#x27;s language.&#x27;, evidence:&#x27;Application 5f962f2: 16 new scripted-model tests, 1,720 total pass at that commit; Ruff and README examples pass. Reply fixes ef89be7 (conditional yes kept as a note; unanswerable questions pointed to customer service) and owner revision a75cee1 (reply language is a preference, never a rejection; fixed replies in Arabic for Arabic-letter messages): 1,724 tests pass. Final live check (openai/gpt-6-luna) on 14 invented conversations in English, Arabic and Arabizi x 3 runs: 0 critical sends, 50/51 actions correct (one provider outage), $0.0099 reported. Simulated company and recording messaging only; unconfirmed conversations live in memory; menu and expiry not implemented (playground try-out: S3-3).&#x27;},
       {id:&#x27;pickup-playground&#x27;, label:&#x27;Try pickup in the playground&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;S3-3: a Request pickup button in the intake playground stands in for the company menu and runs the S3-2 pickup conversation against the playground\&#x27;s simulated company, with test controls (website order, mark collected) and an inspector for the request, notes, branch notice and per-turn cost.&#x27;, evidence:&#x27;Workspace only (application code unchanged; doc line 0c5c3c8). 7 new scripted host tests; 85 playground tests and 54 offline checks pass. Live smoke run in the browser: intake order created, pickup requested, two merchant notes, confirmed; exactly one notice to the invented branch manager, about $0.0004 reported. Simulated company and recording messaging only; the real menu/router and repeat-request policy remain open.&#x27;},
       {id:&#x27;coordination-records&#x27;, label:&#x27;Simulated coordination reads + durable records&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 1: order step history and CRM cancellation rejections through a company port, implemented only by the simulator with invented statuses; virtual holders; per-branch late and no-action limits, default 72 hours; SQLite schema 7 with cases, one thread per person, attributed claims, messages and deadlines; messages claimed before sending and never repeated. No agent, model call or trigger.&#x27;, evidence:&#x27;Application 4978c0e: 58 new tests and 1,782 total pass, covering restart, repeated keys, concurrent callers, an interrupted send and a killed process, merchant and thread scoping, and invalid data; Ruff and README examples pass. Simulated company and recording messaging only (T009 open).&#x27;},
-      {id:&#x27;coordination-agent&#x27;, label:&#x27;Coordination agent on rejected cancellations (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 2: a model-driven tool loop behind one interface, woken by a rejection, a reply or a deadline, re-reading the order each time. The model names roles, never addresses. Code requires exact attributed quotes, a cited claim to propose, the manager\&#x27;s own words to decide, and a newer company step or the manager\&#x27;s words to close. Reaches anyone named as a holder and tracks whether those asked to act will apply a decision (refusal or silence goes to the manager). Fixed-section English proposal, fixed reminders, manager silence flags the case, and outages and crashes resume without repeating a message.&#x27;, evidence:&#x27;Application 4439ff5: 1,845 total tests pass; Ruff and README examples pass. Live (openai/gpt-6-luna) on 17 invented scenarios modelled on patterns C and D x 3 runs: 0 critical failures, 49/51 expected outcomes then 9/9 on the affected scenarios after a fix, $0.1608 reported, on scenarios written by the builder and not an accuracy measure. Reply language is a preference and can be English. Simulated company and recording messaging only (T009 open).&#x27;},
+      {id:&#x27;coordination-agent&#x27;, label:&#x27;Coordination agent on rejected cancellations (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4: since 2026-11-14 the application runs one agent, the case investigator (wasel_core.coordination.investigation), behind the same coordinator; the old tool-loop agent and the decision and review agents were removed. Woken by a rejection, a reply or a deadline, it re-reads the order each time and names roles, never addresses. Code keeps the shared guards: attributed quotes, the manager\&#x27;s own words to decide, a newer company step or the manager\&#x27;s words to close, fixed reminders, manager silence flags the case, and outages and crashes resume without repeating a message.&#x27;, evidence:&#x27;Application 0b111be on merged main (f0ac3c3): 1,910 tests pass, Ruff check and format clean. Decide inputs byte-identical to the experiment on all 12 question-set points (IDs and times masked). Live R149 on the app agent: 36 of 36 acceptable on the 12 approved points x 3, $0.0318, matching R147. Earlier 17-scenario regression evidence (4439ff5) was for the removed agent. Invented scenarios and simulated company and messaging only (T009 open).&#x27;},
       {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 implementation: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Model-quality acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Local application commit 6deda8a, schema 10 and bounded router; remote publication pending. Full 1,861 application tests, Ruff and 11 README examples pass. Current Luna: 17/24 pass^1, 4/8 pass^3, seven unnecessary holds, zero final wrong assignments, $0.0020009 reported. One inexpensive GPT-5.6 Luna comparison: 20/24, 6/8 pass^3, four unnecessary holds, zero final wrong assignments, $0.0045252 reported; all three Arabic split replies held. No model change. Model-quality acceptance pending.&#x27;},
-      {id:&#x27;coordination-order-data&#x27;, label:&#x27;Simulated order details + phone comparison&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Redesign step 1: current and first-submitted order values through the coordination port, implemented only by the simulator; exact phone comparison; earlier cases on an order. Not connected to the agent.&#x27;, evidence:&#x27;Application 70b4515: new tests, full suite, Ruff and README examples pass. Hidden-cause probe baseline of today\&#x27;s agent: true cause found in 7 of 35 scored runs, on scenarios written by the builder. Real company data unverified (T009).&#x27;},
-      {id:&#x27;coordination-investigation&#x27;, label:&#x27;Agent investigates where the problem lies&#x27;, kind:&#x27;LLM workflow&#x27;, done:true, detail:&#x27;The agent reads order data, compares values, keeps a working theory, asks questions that change the outcome, and proposes a conclusion with evidence (owner M45-M50). Rejected cancellations only, invented data and simulator.&#x27;, evidence:&#x27;Live on 12 invented hidden-cause scenarios x 3: true cause found in 26 of 36, old agent 7 of 35. Regression 17 of 17, no critical failure. Scenarios and judge are our own, and parcel-never-loaded and bad-hour calls remain weak; not a pass mark.&#x27;},
+      {id:&#x27;coordination-order-data&#x27;, label:&#x27;Simulated order details for the investigator&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Current and first-submitted order values through the coordination port, implemented only by the simulator, and earlier cases on an order. The investigator reads them through its order_details and earlier_cases checks. The separate phone-comparison tool was removed with the old agent on 2026-11-14.&#x27;, evidence:&#x27;Application 70b4515, then 0b111be: tests, full suite and Ruff pass. Real company data unverified (T009).&#x27;},
+      {id:&#x27;coordination-investigation&#x27;, label:&#x27;Agent investigates where the problem lies&#x27;, kind:&#x27;LLM workflow&#x27;, done:true, detail:&#x27;The case investigator asks each person\&#x27;s own account first, tests the possible causes in a cause-based playbook, stops asking once a cause is established, does what that cause allows, then reports to the Branch Manager with a fixed-section report, carries out bounded manager tasks and follows through (owner M45-M50 and 2026-11-13/14 decisions). Moved from the workspace experiment into the application on 2026-11-14. Rejected cancellations only, invented data and simulator.&#x27;, evidence:&#x27;Live on 12 invented hidden-cause scenarios x 3 (experiment): true cause found in 26 of 36, old agent 7 of 35. Frozen 12-point question set: R147 36/36 on the experiment, R149 36/36 on the application. Owner-played R143-R148 informed the fixes. Scenarios and grading are our own; not a pass mark or reliability claim.&#x27;},
       {id:&#x27;exception-entry&#x27;, label:&#x27;Rejected cancellation / delay event&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;Open a case on a rejected cancellation, any Delay, or a per-branch late or no-action limit (default 72 hours, owner M6-M8). The 72-hour rule is not a confirmed company policy.&#x27;, evidence:&#x27;Simulated rejected cancellations open cases (separate green item). Delay and limit triggers and their clocks are unimplemented. Real event schemas, statuses and clock rules unverified (T009).&#x27;},
       {&quot;id&quot;: &quot;exception-case&quot;, &quot;label&quot;: &quot;Load case + current parcel holder&quot;, &quot;kind&quot;: &quot;Future workflow&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;Retrieve the case, relevant conversations, step history and current holder, then re-read before each action. A holder can be virtual and is not proof of physical location.&quot;, &quot;evidence&quot;: &quot;The agent re-reads simulated step history and saved cases on each wake (separate green item). No real company read exists (T009).&quot;},
       {id:&#x27;interviews&#x27;, label:&#x27;Gather merchant + holder facts&#x27;, kind:&#x27;Future workflow&#x27;, done:false, detail:&#x27;The evidence decides who to contact next (merchant, person who held the parcel, Branch Manager) on one thread per person; replies are saved as attributed claims (owner M2, M14-M17).&#x27;, evidence:&#x27;Works against simulated company and recording messaging (separate green item). Case-level reply routing is a separate pending item. Real messaging integration unimplemented (T009).&#x27;},
@@ -2163,15 +2216,42 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/script&gt;
 &lt;/div&gt;
 
-&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
-&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
 (() =&gt; {
-  if (window.FloatingUIDOM == null) {
-    return;
-  }
-  const { autoUpdate, computePosition, flip, offset, shift, size } =
-    window.FloatingUIDOM;
+  let positioningReady = window.FloatingUIDOM
+    ? Promise.resolve(window.FloatingUIDOM)
+    : null;
+  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
+    const script = document.createElement(&quot;script&quot;);
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () =&gt; {
+      script.remove();
+      reject(new Error(&quot;Could not load tooltip positioning&quot;));
+    };
+    document.head.appendChild(script);
+  });
+  const loadPositioning = async () =&gt; {
+    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
+    const preload = document.createElement(&quot;link&quot;);
+    preload.rel = &quot;preload&quot;;
+    preload.as = &quot;script&quot;;
+    preload.href = domUrl;
+    document.head.appendChild(preload);
+    try {
+      if (window.FloatingUICore == null) {
+        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
+      }
+      await loadScript(domUrl);
+      return window.FloatingUIDOM;
+    } finally {
+      preload.remove();
+    }
+  };
+  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
+    positioningReady = null;
+    throw error;
+  });
   const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
   const tooltipId = `codex-visualization-tooltip-${
     window.crypto?.randomUUID?.() ?? Date.now().toString(36)
@@ -2255,7 +2335,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       skipDelayUntil = Date.now() + skipDelay;
     }
   };
-  const updatePosition = (trigger, floating) =&gt; {
+  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
     const request = ++positionRequest;
     void computePosition(trigger, floating, {
       middleware: [
@@ -2310,8 +2390,14 @@ html&gt;body{padding:0}&lt;/style&gt;
     document.body.appendChild(floating);
     activeTrigger = trigger;
     setDescribedBy(trigger, true);
-    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
-      updatePosition(trigger, floating);
+    const request = positionRequest;
+    void getPositioning().then((positioning) =&gt; {
+      if (request !== positionRequest || !trigger.isConnected) return;
+      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
+        updatePosition(trigger, floating, positioning);
+      });
+    }).catch(() =&gt; {
+      if (request === positionRequest) closeTooltip(false);
     });
   };
   const requestOpen = (trigger, immediate = false) =&gt; {

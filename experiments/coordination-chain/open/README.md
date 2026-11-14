@@ -1,5 +1,11 @@
 # Open design test copy
 
+> **Historical since 2026-11-14.** The open design now lives in the application as the case investigator
+> (`WASEL/src/wasel_core/coordination/investigation/`, owner decision). The old application agents this code
+> builds on were removed, so this copy and its tests no longer run. It is kept as a record. The question set
+> (`open/question_set/`) and the play tool (`experiments/coordination-play/`) now use the application's
+> investigator.
+
 ## Revised plan implemented; model judgment remains weak — 2026-11-13
 
 All five planned groups are implemented in workspace open, with evidence/progress

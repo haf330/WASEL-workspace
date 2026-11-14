@@ -11,7 +11,7 @@ set, including P12, on 2026-11-13. Nothing has been scored and no model has been
 
 - `points.json` holds, for each point, the conversation (the agent's actual earlier questions and
   the people's actual words) and the approved labels: acceptable and unacceptable actions.
-- `build.py OUTPUT` replays each point through the current open runtime with scripted models and
+- `build.py OUTPUT` replays each point through the application's case investigator with scripted models and
   saves the exact decide inputs to `OUTPUT/inputs.json`. It makes no provider calls. Use an ignored
   `scratch/` path. Rebuild after any runtime change, because the input layout follows the runtime.
 

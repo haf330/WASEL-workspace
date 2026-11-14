@@ -1,5 +1,40 @@
 # WASEL — Scalable Repository Structure
 
+## The case investigator moves into the application — 2026-11-14
+
+On owner direction, the working open agent now runs in WASEL. The old agents are removed.
+
+- **Merge.** `stage4-agent-redesign` is merged into application `main` (`f0ac3c3`). The move is
+  `0b111be`, "Replace the coordination agents with the case investigator".
+- **What runs now.** `wasel_core.coordination.investigation` holds `CaseInvestigator`, its tools,
+  the coordinator factory `investigation_coordinator`, the prompts, `playbook.json` and
+  `roles.json`. `wasel_runtime.coordination_agent.live_coordinator` builds it from settings.
+  `CaseCoordinator`, `CaseTools`, the reply router, the store and the simulator are unchanged in
+  role. `CaseAgentBase` (renamed from `ToolLoopAgent`) keeps only the shared wake and record logic.
+- **What was removed** (owner: "anything unused should be removed"): the old tool-loop agent and
+  its instructions, the decision agent, the reviewers, `compare_phones` and the phone-comparison
+  helpers, the old cause hints, the reviewer example settings and their tests.
+- **Equivalence.** The decide input on all 12 question-set points is byte-identical to the
+  experiment's after masking IDs and timestamps. Prompts, playbook, roles and schemas are copied
+  unchanged.
+- **Tests.** The key old tests were rewritten for the investigator: 55 ported agent, evidence and
+  progress tests and 24 new coordinator tests (opening, reminders, silence, declines, outages,
+  closed cases, two orders, prompt version and cost, database upgrades, settings). 1,910
+  application tests pass; Ruff check and format are clean.
+- **Live check.** R149: 36 calls on the application agent (12 points x 3), 36 acceptable, $0.0318,
+  matching R147 on the experiment. No reliability claim beyond this set.
+- **Application layout.** `WASEL/src/wasel_core/coordination/investigation/` (`agent.py`, `base.py`,
+  `evidence.py`, `progress.py`, `prompts/`, `playbook.json`, `roles.json`); tests in
+  `WASEL/tests/integration/test_investigation_*.py` with `investigation_support.py` and
+  `tests/fixtures/coordination_scenarios.json`.
+- **Workspace tools.** `coordination-play` and the question set now run the application agent.
+  `experiments/coordination-chain/open/` and the older experiment agents are historical copies and
+  no longer run.
+
+Limitations: if a decision after a manager task asks someone to act, its follow-through still runs
+through the decider. Invented scenarios, simulated company and recording messaging only (T009
+open). Statuses stay 39/72. Next: owner discussion of delay handling.
+
 ## Question set 36/36 and a clean post-task close — 2026-11-14
 
 R147 ran 36 read-only calls on story times: all 36 acceptable, against 33 in R145. In R148, a replay

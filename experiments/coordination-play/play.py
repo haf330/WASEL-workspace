@@ -1,8 +1,8 @@
-"""The owner plays the people in the loop for the rejected-cancellation agent (M66).
+"""The owner plays the people in the loop for the application's case investigator (M66).
 
 Each command is a separate process. The case lives in databases under the ignored
 scratch/coordination-play/ folder, so nothing is lost between replies, and the clock only moves
-when `wait` says so. The agent and reviewer run live: start, reply and wait can make paid calls.
+when `wait` says so. The agent runs live: start, reply and wait can make paid calls.
 
     uv run --project WASEL python experiments/coordination-play/play.py list
     uv run --project WASEL python experiments/coordination-play/play.py start CASE --change "Why."
@@ -24,17 +24,10 @@ from uuid import UUID, uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
-sys.path.insert(0, str(ROOT / "experiments/coordination-chain"))
-sys.path.insert(0, str(ROOT / "experiments/coordination-chain/split"))
-sys.path.insert(0, str(ROOT / "experiments/coordination-chain/menu"))
-sys.path.insert(0, str(ROOT / "experiments/coordination-chain/open"))
-import chain
 import live_probe as probe
-import menu
-import open_design
-import split
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
+from wasel_core.coordination.investigation import agent as investigation
 from wasel_core.domain.coordination import DeadlineState, InboundMessage
 from wasel_core.memory.coordination import SQLiteCoordinationStore
 from wasel_core.memory.database import SQLiteDatabase
@@ -51,7 +44,6 @@ STATE = ROOT / "scratch/coordination-play"
 RECORDS = ROOT / "experiments/coordination-runs"
 CASES = ROOT / "experiments/coordination-investigation/cases.json"
 AGENT_SETTINGS = probe.APP / "examples/coordination-decision.toml"
-REVIEWER_SETTINGS = probe.APP / "examples/coordination-reviewer-haiku.toml"
 # What the owner types, and the probe's name for that person.
 PEOPLE = {"merchant": "merchant", "holder": "driver", "manager": "branch_manager"}
 LABELS = {"merchant": "Merchant", "driver": "Parcel holder", "branch_manager": "Branch Manager"}
@@ -72,7 +64,7 @@ def find_case(case_id: str) -> dict:
 
 
 def live_factory(store, messaging, company, policy, clock):
-    """Agent on Luna and reviewer on Haiku (M65), with the reviewer's audit on."""
+    """The application's case investigator on Luna, with its own ledger and diagnostics."""
     return live_coordinator(
         store,
         messaging,
@@ -81,41 +73,12 @@ def live_factory(store, messaging, company, policy, clock):
         AGENT_SETTINGS,
         actor_reference=probe.ACTOR,
         clock=clock,
-        agent_kind="reviewed",
-        reviewer_settings_path=REVIEWER_SETTINGS,
     )
 
 
-def chain_factory(store, messaging, company, policy, clock):
-    """The rough chain loop: agent on Luna, no reviewer."""
-    return chain.chain_coordinator(
-        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
-    )
-
-
-def split_factory(store, messaging, company, policy, clock):
-    """The split design: Luna decides, writes and reads; no reviewers (owner, 2026-11-06)."""
-    return split.live_split_coordinator(
-        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
-    )
-
-
-def menu_factory(store, messaging, company, policy, clock):
-    """The menu design: code lists the allowed moves and Luna picks (owner, 2026-11-11)."""
-    return menu.live_menu_coordinator(
-        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
-    )
-
-
-def open_factory(store, messaging, company, policy, clock):
-    """The open design: a decider with tools and the checklist as help, no steering in code (owner, 2026-11-12)."""
-    return open_design.live_open_coordinator(
-        AGENT_SETTINGS, store, messaging, company, policy, clock, probe.ACTOR
-    )
-
-
-FACTORIES = {"reviewed": live_factory, "chain": chain_factory, "split": split_factory, "menu": menu_factory,
-             "open": open_factory}
+# Saved plays from before 2026-11-14 name the workspace "open" agent; it is now the application's investigator.
+open_factory = live_factory
+FACTORIES = {"investigation": live_factory, "open": live_factory}
 
 
 def log_model_errors(folder: Path) -> None:
@@ -165,7 +128,7 @@ class Play:
     @classmethod
     def create(
         cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS,
-        agent="reviewed", second: dict | None = None,
+        agent="investigation", second: dict | None = None,
     ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
 
@@ -183,23 +146,12 @@ class Play:
             label=f"play-{agent}-{case['id']}" + (f"-and-{second['id']}" if second else ""),
             change=change,
             settings_path=AGENT_SETTINGS,
-            test_values={"case": case, "manager_sheet": probe.MANAGER_SHEET, "second_case": second} if agent == "open" else {
-                "case": case,
-                "manager_sheet": probe.MANAGER_SHEET,
-                "agent": agent,
-                "reviewer_settings": REVIEWER_SETTINGS.read_text(encoding="utf-8") if agent == "reviewed" else None,
-                "chain_instructions": chain.CHAIN_INSTRUCTIONS if agent == "chain" else None,
-                "split_prompts": split.PROMPT if agent == "split" else None,
-                "menu_prompts": menu.PROMPT if agent == "menu" else None,
-                "menu_checklists": menu.CHECKLISTS if agent in ("menu", "open") else None,
-                "open_prompts": open_design.PROMPT if agent == "open" else None,
-                "second_case": second,
-            },
+            test_values={"case": case, "manager_sheet": probe.MANAGER_SHEET, "second_case": second},
             runs=1,
             only=[case["id"], *([second["id"]] if second else [])],
             output=output,
             base=records,
-            runtime_values=open_design.runtime_identity() if agent == "open" else None,
+            runtime_values=investigation.runtime_identity(),
         )
         run_records.explain(
             records, record.manifest["id"], "In progress: the owner is playing the people by hand."
@@ -624,7 +576,7 @@ class Play:
         )
         kind = None
         if proposals:
-            if self.meta["agent"] == "open":
+            if self.meta["agent"] in ("open", "investigation"):
                 reports = [e["data"]["result"] for e in trace if e["kind"] == "call"
                            and e["data"].get("name") == "write_report"
                            and isinstance(e["data"].get("result", {}).get("problem_clear"), bool)]
@@ -667,7 +619,7 @@ def main() -> None:
     starting = commands.add_parser("start", help="Start a scenario. The first wake is paid.")
     starting.add_argument("scenario")
     starting.add_argument("--change", required=True, help="What changed since the last run, and why.")
-    starting.add_argument("--agent", choices=sorted(FACTORIES), default="reviewed")
+    starting.add_argument("--agent", choices=sorted(FACTORIES), default="investigation")
     starting.add_argument("--second", help="Also open this scenario's order for the same merchant.")
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
@@ -708,7 +660,7 @@ def main() -> None:
             play.save()
         return
     folder = current_folder()
-    agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get("agent", "reviewed")
+    agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get("agent", "investigation")
     play = Play(folder, FACTORIES[agent])
     try:
         if args.command == "show":

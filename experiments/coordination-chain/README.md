@@ -1,5 +1,11 @@
 # Chain loop test copy
 
+> **Historical since 2026-11-14.** The open design now lives in the application as the case investigator
+> (`WASEL/src/wasel_core/coordination/investigation/`, owner decision). The old application agents this code
+> builds on were removed, so this copy and its tests no longer run. It is kept as a record. The question set
+> (`open/question_set/`) and the play tool (`experiments/coordination-play/`) now use the application's
+> investigator.
+
 A rough test of the owner's idea, 2026-11-04: the agent works like support staff, and chains its reasoning. Not product code. The application is unchanged.
 
 **The loop.** Start from the order and two messages, one from whoever asked to cancel and one from the merchant. Then repeat: analyze, take one action, read the result. One action is a tool, a message to one person, or the report to the Branch Manager. The manager decides, and the agent passes that on.

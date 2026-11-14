@@ -14,8 +14,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
-import test_open as fixtures
+ROOT = HERE.parents[3]
+sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
+sys.path.insert(0, str(ROOT / "WASEL/tests/integration"))
+import play as tool
+from test_investigation_agent import Models, ask, step
 
 POINTS = HERE / "points.json"
 PERSON = {"holder": "parcel_holder", "merchant": "merchant"}
@@ -48,20 +51,20 @@ def actions(block, fields=None):
     steps = []
     for action in block:
         if "check" in action:
-            steps.append(fixtures.step("check", check=action["check"]))
+            steps.append(step("check", check=action["check"]))
         else:
-            steps.append(fixtures.step("ask", ask=[fixtures.ask(PERSON[action["ask"]], action["q"])]))
-    steps.append(fixtures.step("wait"))
+            steps.append(step("ask", ask=[ask(PERSON[action["ask"]], action["q"])]))
+    steps.append(step("wait"))
     return [{**step, **(fields or {})} for step in steps]
 
 
 def build_point(point, folder):
     events = point["events"]
     assert "agent" in events[0] and events[-1].get("reply"), point["id"]
-    models = fixtures.Models()
-    play = fixtures.tool.Play.create(
-        fixtures.tool.find_case(point["scenario"]), folder / "fixture", "Offline question-set fixture.",
-        models.factory, folder / "fixture-records", agent="open")
+    models = Models()
+    play = tool.Play.create(
+        tool.find_case(point["scenario"]), folder / "fixture", "Offline question-set fixture.",
+        models.factory, folder / "fixture-records", agent="investigation")
     fields = earlier_fields(point)
     final_block = max(i for i, event in enumerate(events) if "agent" in event)
     models.queue("decide", *actions(events[0]["agent"], fields if final_block == 0 else None))
@@ -73,7 +76,7 @@ def build_point(point, folder):
         following = rest[index + 1] if index + 1 < len(rest) else None
         if following is None:
             before = len(models.m["decide"].seen)
-            models.queue("decide", fixtures.step("handoff", handoff={"issue": "Fixture complete.", "next_owner": "fixture"}))
+            models.queue("decide", step("handoff", handoff={"issue": "Fixture complete.", "next_owner": "fixture"}))
         else:
             models.queue("decide", *actions(following["agent"], fields if index + 2 == final_block else None))
         note = asyncio.run(play.reply(event["reply"], event["text"]))
