@@ -105,3 +105,9 @@ with the new `--played-by` option. Staff received no message; the driver's accou
 manager report. Eight calls, $0.005178945. The confirmation reader again read a stated unknown
 (from the driver) as `confirmed`. See R153's review. Live provider calls need `openrouter.ai`
 allowed in the sandbox network settings.
+
+## Replay after M102 labels — R154, 2026-11-15
+
+Under M103, Claude replayed the branch-holder sheets on `13c8511`. The earlier driver was
+labelled "Person who held the parcel", the report used "they", staff got no message and the
+driver's stated unknown read `not_confirmed`. Eight calls, $0.005590495. See R154's review.

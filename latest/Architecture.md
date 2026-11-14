@@ -1,5 +1,17 @@
 # WASEL — Portable Agentic Logistics Brain Architecture
 
+## R154 — replay after M102 labels — 2026-11-15
+
+M103 replay on app `13c8511`, Claude playing the approved sheets with R153's driver
+reply. The earlier driver is “Person who held the parcel” and the report uses “they” for
+everyone; staff got no message; the reader marked the merchant `confirmed` and the driver's
+“I can't confirm the customer name or the amount” `not_confirmed` (both fields). The agent
+asked the merchant for the customer's account this time (R153 did not), so today's
+availability reached the report. Three wakes, 8 calls, no retries/corrections, USD
+0.005590495. Minor: Arabic question kept “18 November” in English; one unknown repeated in
+two report parts. One self-played case; no product change; D5 incomplete; no further run
+authorized. Record, transcript, audit and review are in the R154 run folder.
+
 ## Report labels M102 — 2026-11-15
 
 Application `13c8511b7f08c399cd55670ae3be1bc868c7f6d6`; decision M102 at workspace `b082f7b`.

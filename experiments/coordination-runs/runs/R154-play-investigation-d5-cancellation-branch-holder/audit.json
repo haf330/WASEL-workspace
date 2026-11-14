@@ -1,0 +1,47 @@
+{
+ "run_id": "R154",
+ "played_by": "claude-from-approved-sheets",
+ "authorization": "M103",
+ "application": "13c8511",
+ "wakes": 3,
+ "model_calls": 8,
+ "call_kinds": {
+  "decide": 4,
+  "translate": 1,
+  "read_confirmation": 2,
+  "write_report": 1
+ },
+ "model_retries": 0,
+ "output_corrections": 0,
+ "reported_cost_usd": "0.005590495",
+ "cost_known_for_all_calls": true,
+ "wake_costs_usd": [
+  "0.001823040",
+  "0.00092009",
+  "0.002847365"
+ ],
+ "outbound_count": 3,
+ "inbound_count": 2,
+ "messages_to_or_from_staff": 0,
+ "confirmation_reads": [
+  {
+   "from": "merchant",
+   "read": "confirmed",
+   "correct": true
+  },
+  {
+   "from": "previous driver",
+   "read": "not_confirmed",
+   "unconfirmed": [
+    "customer_name",
+    "order_price"
+   ],
+   "correct": true
+  }
+ ],
+ "report_labels": {
+  "earlier_holder_label": "Person who held the parcel",
+  "gendered_pronouns_for_people": false
+ },
+ "case_state": "open, report pending with the Branch Manager"
+}
