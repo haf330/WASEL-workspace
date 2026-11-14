@@ -1,5 +1,15 @@
 # Team handoff
 
+## Translator dates and report repetition M105 — 2026-11-15
+
+Application `8481f6ab33c9808776a02a6fe1d58ea532df026e`; decision M105 at workspace `331aa7a`. The translator now
+translates dates, days and month names (numbers kept; names, order/phone numbers,
+addresses and places unchanged). The report writer's `decision_needed` does not repeat a
+fact another part marks unknown. 2,028 application tests pass; Ruff clean. M83 comparison:
+the 12 cancellation decide inputs are identical; only the translator prompt (12 scripted
+calls) and the report writer prompt differ, saved in `scratch/coordination-m105/after`.
+Offline only: live wording unverified.
+
 ## M104 merchant question closed — 2026-11-15
 
 Owner: “Leave it to the agent”. No rule forces asking the merchant for the customer's

@@ -1,5 +1,15 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Translator dates and report repetition M105 — 2026-11-15
+
+Application `8481f6ab33c9808776a02a6fe1d58ea532df026e`; decision M105 at workspace `331aa7a`. The translator now
+translates dates, days and month names (numbers kept; names, order/phone numbers,
+addresses and places unchanged). The report writer's `decision_needed` does not repeat a
+fact another part marks unknown. 2,028 application tests pass; Ruff clean. M83 comparison:
+the 12 cancellation decide inputs are identical; only the translator prompt (12 scripted
+calls) and the report writer prompt differ, saved in `scratch/coordination-m105/after`.
+Offline only: live wording unverified.
+
 ## R154 — replay after M102 labels — 2026-11-15
 
 M103 replay on app `13c8511`, Claude playing the approved sheets with R153's driver

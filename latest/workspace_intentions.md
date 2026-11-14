@@ -6,6 +6,14 @@ Owner: “fix the two small issues from R154”. Bases: application `15bc153`, w
 `18d7785`. Edit the translate and write_report prompts as recorded in M105, add offline
 prompt tests, run the suite and M83 comparison, update docs/dashboard. No live run.
 
+**Result:** Application `8481f6ab33c9808776a02a6fe1d58ea532df026e`; decision M105 at workspace `331aa7a`. The translator now
+translates dates, days and month names (numbers kept; names, order/phone numbers,
+addresses and places unchanged). The report writer's `decision_needed` does not repeat a
+fact another part marks unknown. 2,028 application tests pass; Ruff clean. M83 comparison:
+the 12 cancellation decide inputs are identical; only the translator prompt (12 scripted
+calls) and the report writer prompt differ, saved in `scratch/coordination-m105/after`.
+Offline only: live wording unverified.
+
 ## M103 replay — intention, 2026-11-15
 
 Owner: “Yes, one replay”. Bases: application `13c8511`, workspace `a950b6b`. Start one
