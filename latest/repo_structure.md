@@ -1,5 +1,11 @@
 # WASEL — Scalable Repository Structure
 
+## New experiment folder — 2026-11-15
+
+`experiments/coordination-delay-set/` holds the DRAFT delay question set (points.json, offline
+`build.py`, README, review.md). `experiments/coordination-reader-check/` and
+`experiments/coordination-prompt-check/` hold the M100/M101 and M106/M107 live prompt checks.
+
 ## R152 stopped by owner — 2026-11-14
 
 M93 owner-played replay on unchanged application `1f975287c9e665b260c42f20fe3f4e2b1d24b208`;

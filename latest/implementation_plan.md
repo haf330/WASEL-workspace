@@ -1,5 +1,14 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Delay question set drafted — 2026-11-15
+
+Draft delay question set (M87) in `experiments/coordination-delay-set/`: eight frozen
+points from R150, R155 and R156 (openings, replies and watched steps), with DRAFT labels
+and four open questions in `review.md`. `build.py` rebuilds all eight decide inputs
+offline on app `3a01124` (sha256 440d2a53453c, no provider calls); DL03/DL08 carry the
+saved agreement and DL06 offers branch staff. Nothing run or scored. Awaiting owner
+approval of the labels and a separate go-ahead for 24 calls (8 × 3).
+
 ## R157 — cancellation regression 35/36 + 1 other — 2026-11-15
 
 M111 regression: the 12 approved cancellation points rebuilt on app `f62b2aa` (inputs

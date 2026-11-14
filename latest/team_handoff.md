@@ -1,5 +1,14 @@
 # Team handoff
 
+## Delay question set drafted — 2026-11-15
+
+Draft delay question set (M87) in `experiments/coordination-delay-set/`: eight frozen
+points from R150, R155 and R156 (openings, replies and watched steps), with DRAFT labels
+and four open questions in `review.md`. `build.py` rebuilds all eight decide inputs
+offline on app `3a01124` (sha256 440d2a53453c, no provider calls); DL03/DL08 carry the
+saved agreement and DL06 offers branch staff. Nothing run or scored. Awaiting owner
+approval of the labels and a separate go-ahead for 24 calls (8 × 3).
+
 ## R157 — cancellation regression 35/36 + 1 other — 2026-11-15
 
 M111 regression: the 12 approved cancellation points rebuilt on app `f62b2aa` (inputs
@@ -182,7 +191,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 plays done (R150–R156) and regression R157 (35 acceptable, 1 other); D5 left: delay question set; clock sheet names an unsupported status; no further run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 plays and regression done; delay question set drafted (8 points, labels await owner approval); clock sheet names an unsupported status; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |

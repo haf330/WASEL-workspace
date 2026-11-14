@@ -9,6 +9,13 @@ and an offline builder (scripted models, no provider calls) that rebuilds each p
 decide input. Write a review packet with open label questions. Nothing is run against a
 model; labels stay DRAFT until the owner approves them.
 
+**Result:** Draft delay question set (M87) in `experiments/coordination-delay-set/`: eight frozen
+points from R150, R155 and R156 (openings, replies and watched steps), with DRAFT labels
+and four open questions in `review.md`. `build.py` rebuilds all eight decide inputs
+offline on app `3a01124` (sha256 440d2a53453c, no provider calls); DL03/DL08 carry the
+saved agreement and DL06 offers branch staff. Nothing run or scored. Awaiting owner
+approval of the labels and a separate go-ahead for 24 calls (8 × 3).
+
 ## M111 36-call regression — intention, 2026-11-15
 
 Owner: “Yes, run it”. Bases: application `f62b2aa`, workspace `ce35a1e`. `build.py` to
