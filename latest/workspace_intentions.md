@@ -1,5 +1,28 @@
 # Workspace intentions
 
+## Geography acceptance and Google-off comparison — active reservation, 2026-11-14
+
+Owner: Moustafa's Codex geography session, owning `geo-engine` and `geo-providers`
+on application `main` at `3660ed6a0224097705c3e80379610f975476b498`.
+Starting workspace base: `9741747`; workflow records synchronized to `a85c4b1`
+before this reservation publication. Reproduce the raw-source retrieval failures,
+capture a fresh live baseline, fix bounded company search and tool-loop defects,
+and compare paired Google-on/off campaigns through `IntakeGeography` with
+deterministic tests and all required offline checks. Keep production Google enabled.
+
+Preserve haf330's coordination ownership and all Stage 3/4, `open/`, `menu/`,
+intake-playground and explicitly excluded shared geography modules. Keep private
+reference data, credentials and generated runs local and ignored; leave pending
+answer-key reviews unchanged. The unchanged 150-run baseline is captured; fixes
+are in progress and final acceptance/ablation validation remains outstanding.
+
+This reservation is published after work began, not claimed as a pre-work checkpoint.
+Owner clarified on 2026-11-14 that only these two workflow records may be committed
+and pushed now. Application edits, experiment implementation, the review report and
+`implementation-progress-source.html` remain uncommitted until the full diff,
+offline results, before/after scores, ablation costs and questionable pending cases
+are presented for final review. The dashboard remains untouched meanwhile.
+
 ## Move the open coordination agent into the application — intention, 2026-11-14
 
 Owner asks to move the working open agent (workspace `dc8ee12`) into WASEL and report back. Owner

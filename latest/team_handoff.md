@@ -1,5 +1,23 @@
 # Team handoff
 
+## Active tasks — reservation update, 2026-11-14
+
+| Task | Owner | Scope and exclusions | Branches / bases | State |
+| --- | --- | --- | --- | --- |
+| `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
+| `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
+| Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
+
+The geography reservation is published late, after read-only reproduction and
+implementation began; it is not a retrospective pre-work checkpoint. Owner's
+2026-11-14 clarification authorizes committing/pushing only this handoff and
+`workspace_intentions.md` now. All application and experiment changes and the
+acceptance report await final review; the progress dashboard stays untouched.
+The fresh baseline is 143/150 correct, with three wrong routes. Final acceptance
+requires zero wrong routes and at least 90% held-out resolvable accuracy over
+150 runs, plus paired Google-on/off scoring and the full required offline checks.
+Pending answer-key cases remain unmodified and questionable cases need owner review.
+
 ## The case investigator replaces the old agents in WASEL — 2026-11-14
 
 Intention `869fe83`. Application `main`: merge `f0ac3c3` (`stage4-agent-redesign`, Moustafa's
