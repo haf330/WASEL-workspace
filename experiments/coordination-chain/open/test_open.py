@@ -440,3 +440,26 @@ def test_closing_messages_do_not_close_while_someone_else_must_act(tmp_path, mod
     assert "do not suggest confirming what someone will report anyway" in report
     assert "do not repeat a caution in several parts" in report
     assert "do not ask someone to spell out what their words already make clear" in open_design.PROMPT["decide"]
+
+
+def test_the_stage_the_decider_sees_follows_the_case(tmp_path, models):
+    # R137 showed "investigating" after the report; check each stage the decider is shown (owner, 2026-11-14).
+    play = started(tmp_path, models, step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    assert models.m["decide"].seen[-1]["stage"] == "investigating"
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("merchant", "Details are right."))
+    models.queue("decide", step("report"))
+    models.queue("write_report", REPORT)
+    asyncio.run(play.reply("holder", "I called twice around 10am, no answer."))
+    # A later reply while the report is with the manager.
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("holder", "Also, I can try again tomorrow."))
+    assert models.m["decide"].seen[-1]["stage"] == "report_with_manager"
+    # A manager task reopens the investigation, with the task shown.
+    models.queue("read_decision", {"kind": "task", "quote": "ask him the time", "what_happens": None,
+                                   "who_must_act": ["parcel_holder"], "task": "Ask the driver what time he called.",
+                                   "question_to_manager": None})
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("manager", "ask him the time"))
+    assert models.m["decide"].seen[-1]["stage"] == "investigating"
+    assert models.m["decide"].seen[-1]["manager_instruction"] == "Ask the driver what time he called."

@@ -19,7 +19,7 @@ Still open:
 - the P12 drop (deferred by the owner, 2026-11-14: run it later as 5 samples with and without the note sentence);
 - the stall risk when a report is refused for owed replies (P01 would be refused live);
 - the manager-task fix, untested live;
-- the stage label;
+- ~~the stage label~~ verified correct by `test_the_stage_the_decider_sees_follows_the_case` (2026-11-14); R137's "investigating" followed a manager task;
 - prompt length.
 
 ## R141 36-call baseline — 28/36, two causes found, 2026-11-14
