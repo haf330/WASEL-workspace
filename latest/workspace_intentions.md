@@ -9,6 +9,8 @@ times, so it is not strictly comparable with R142. Grade against the unchanged a
 Show the play's exact outgoing words and reasons after each wake. No code or prompt change during
 either; close both records afterwards.
 
+**Result:** R145 (33/36) and R146 recorded; the owner asked Claude to play R146 from the sheets. See the handoff.
+
 ## Queued R144 fixes — intention, 2026-11-14
 
 Owner asks to apply the queued fixes (`730e0ae`): concrete suggestions in the report and in

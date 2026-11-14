@@ -1,5 +1,25 @@
 # Team handoff
 
+## R145 (33/36) and R146 Claude-played live check — 2026-11-14
+
+Intention `365ead8`.
+
+**R145.** 36 calls on story times, USD 0.031: 33/36. P12 recovered (3/3), and P04 used the bad-hour
+action once. P08 dropped to 1/3: it treats "why can't you go" as a trip question deferred by
+cause-first. Proposed rule: an unexplained "I can't" is part of the cause; ask why before other
+cause questions.
+
+**R146.** At the owner's request Claude played every role from the sheets: USD 0.016.
+
+- **Worked:** the bad-hour action ("after 5pm today on this trip?"); a report that used the clock
+  and gave a concrete suggestion; a manager task asked word for word.
+- **Weak:** after the merchant's "I don't know", the agent did not use its one allowed follow-up.
+- **Defect:** once a manager task reopens the case (`split._loop` sees `_manager_task` and routes
+  to investigating), a later manager decision goes to the decider instead of the decision reader.
+  It waits, no closings are sent, and the case stays open with nobody owing a reply.
+
+Fixes await owner direction.
+
 ## Queued R144 fixes applied — awaiting a model check, 2026-11-14
 
 Intention `87a637f`. Applied:

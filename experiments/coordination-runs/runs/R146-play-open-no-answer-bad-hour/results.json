@@ -1,0 +1,2859 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "1f76b32f-cad2-4830-a336-c21ce2e0705b"
+    },
+    "recorded_at": "2026-11-19T09:30:01.154045Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's message establishes that the customer still wants the order, but does not explain why delivery failed. The driver's own account is missing, and the customer's account of the delivery may also clarify the cause. Ask both independently.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The driver's account of what happened on the delivery.",
+        "question": "What happened when you tried to deliver this order, including what you did and what the customer told you?",
+        "answers": [
+         {
+          "answer": "He describes an event or barrier that explains why delivery failed.",
+          "changes": "cause",
+          "how": "This could establish the reason for the recorded no-answer outcome and guide what the manager needs to decide."
+         },
+         {
+          "answer": "He says he did not go or call and explains why.",
+          "changes": "cause",
+          "how": "This could identify a barrier that prevented a delivery attempt."
+         },
+         {
+          "answer": "He cannot recall or does not know what happened.",
+          "changes": "report",
+          "how": "The cause would remain unknown from the driver's account and should be reported as such."
+         }
+        ]
+       },
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of the delivery experience.",
+        "question": "What has the customer told you about what happened when they expected this delivery?",
+        "answers": [
+         {
+          "answer": "The customer describes why they did not answer or receive the delivery.",
+          "changes": "cause",
+          "how": "This may explain the recorded no-answer outcome."
+         },
+         {
+          "answer": "The customer describes a different experience from the driver's account.",
+          "changes": "report",
+          "how": "The accounts may leave the cause disputed; the manager will need both accounts."
+         },
+         {
+          "answer": "The customer has not told the merchant what happened, or the merchant cannot find out.",
+          "changes": "report",
+          "how": "The customer's account would remain unknown and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.537254915921949,
+       "prompt_tokens": 5870,
+       "completion_tokens": 1032,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.000840275"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:11.741457Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's message establishes that the customer still wants the order, but does not explain why delivery failed. The driver's own account is missing, and the customer's account of the delivery may also clarify the cause. Ask both independently.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The driver's account of what happened on the delivery.",
+        "question": "What happened when you tried to deliver this order, including what you did and what the customer told you?",
+        "answers": [
+         {
+          "answer": "He describes an event or barrier that explains why delivery failed.",
+          "changes": "cause",
+          "how": "This could establish the reason for the recorded no-answer outcome and guide what the manager needs to decide."
+         },
+         {
+          "answer": "He says he did not go or call and explains why.",
+          "changes": "cause",
+          "how": "This could identify a barrier that prevented a delivery attempt."
+         },
+         {
+          "answer": "He cannot recall or does not know what happened.",
+          "changes": "report",
+          "how": "The cause would remain unknown from the driver's account and should be reported as such."
+         }
+        ]
+       },
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of the delivery experience.",
+        "question": "What has the customer told you about what happened when they expected this delivery?",
+        "answers": [
+         {
+          "answer": "The customer describes why they did not answer or receive the delivery.",
+          "changes": "cause",
+          "how": "This may explain the recorded no-answer outcome."
+         },
+         {
+          "answer": "The customer describes a different experience from the driver's account.",
+          "changes": "report",
+          "how": "The accounts may leave the cause disputed; the manager will need both accounts."
+         },
+         {
+          "answer": "The customer has not told the merchant what happened, or the merchant cannot find out.",
+          "changes": "report",
+          "how": "The customer's account would remain unknown and should be reported as such."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:30:11.755236Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "ماذا حدث عندما حاولت توصيل هذا الطلب، بما في ذلك ما فعلته وما أخبرك به العميل؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.9394158329814672,
+       "prompt_tokens": 165,
+       "completion_tokens": 180,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001065"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:15.706704Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "7c1141aa-8807-4e05-8c0c-1b3f503865d6",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:30:15.729200Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2"
+    },
+    "recorded_at": "2026-11-19T09:30:15.734388Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "message_id": "7c1141aa-8807-4e05-8c0c-1b3f503865d6",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 222333",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "892b7b855a586ddd"
+    },
+    "recorded_at": "2026-11-19T09:30:15.736011Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "about": "The driver's account of what happened on the delivery.",
+     "question": "What happened when you tried to deliver this order, including what you did and what the customer told you?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-19T09:30:15.738478Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "cf806852-992d-43d5-947a-1b6ea2597220",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:30:15.749664Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe"
+    },
+    "recorded_at": "2026-11-19T09:30:15.753595Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe",
+     "message_id": "cf806852-992d-43d5-947a-1b6ea2597220",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 222333",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "892b7b855a586ddd"
+    },
+    "recorded_at": "2026-11-19T09:30:15.754545Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe",
+     "about": "The customer's account of the delivery experience.",
+     "question": "What has the customer told you about what happened when they expected this delivery?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-19T09:30:15.756870Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:30:15.757793Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "7c1141aa-8807-4e05-8c0c-1b3f503865d6",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T09:30:15.779575Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "cf806852-992d-43d5-947a-1b6ea2597220",
+     "number": 2
+    },
+    "recorded_at": "2026-11-19T09:30:15.780581Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The cause of the failed delivery remains unexplained. The driver and merchant each owe an independent account that could clarify what happened, so wait for their replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.861841292004101,
+       "prompt_tokens": 7178,
+       "completion_tokens": 190,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.000582775"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:19.655018Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The cause of the failed delivery remains unexplained. The driver and merchant each owe an independent account that could clarify what happened, so wait for their replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:30:19.671771Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:30:19.682281Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001529550",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 18.53009733289946
+    },
+    "recorded_at": "2026-11-19T09:30:19.684066Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "511cb3d7-bd27-4830-a483-fe17bbeaeaa6"
+    },
+    "recorded_at": "2026-11-19T09:30:20.254364Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.37250595795922,
+       "prompt_tokens": 353,
+       "completion_tokens": 37,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000538"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:22.659731Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "message_id": "e5962a28-34ee-442b-abfe-cfc7bb9423fc",
+     "version": "892b7b855a586ddd",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T09:30:22.661633Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "e5962a28-34ee-442b-abfe-cfc7bb9423fc",
+     "number": 3
+    },
+    "recorded_at": "2026-11-19T09:30:22.686090Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and that he called the customer twice; both calls rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The time of the calls, which may help explain why the customer did not answer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports two calls that rang without an answer, but that does not yet explain why delivery failed. The call time could help establish whether the calls came at a time the customer could not answer; the merchant's customer account is also still pending. Ask the driver for the call time while awaiting that independent account.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The time of the driver's calls to the customer.",
+        "question": "About what time did you make the two calls to the customer?",
+        "answers": [
+         {
+          "answer": "Both calls were around the time the delivery was attempted.",
+          "changes": "report",
+          "how": "Records the timing of the calls for the case report."
+         },
+         {
+          "answer": "The calls were at a particular time of day.",
+          "changes": "cause",
+          "how": "Could explain the missed contact if the customer's account says they could not answer then."
+         },
+         {
+          "answer": "I don't remember the time.",
+          "changes": "report",
+          "how": "Leaves the call timing unknown for the Branch Manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.107996292063035,
+       "prompt_tokens": 7283,
+       "completion_tokens": 1141,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.0010714"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:33.810891Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and that he called the customer twice; both calls rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The time of the calls, which may help explain why the customer did not answer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver reports two calls that rang without an answer, but that does not yet explain why delivery failed. The call time could help establish whether the calls came at a time the customer could not answer; the merchant's customer account is also still pending. Ask the driver for the call time while awaiting that independent account.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "The time of the driver's calls to the customer.",
+        "question": "About what time did you make the two calls to the customer?",
+        "answers": [
+         {
+          "answer": "Both calls were around the time the delivery was attempted.",
+          "changes": "report",
+          "how": "Records the timing of the calls for the case report."
+         },
+         {
+          "answer": "The calls were at a particular time of day.",
+          "changes": "cause",
+          "how": "Could explain the missed contact if the customer's account says they could not answer then."
+         },
+         {
+          "answer": "I don't remember the time.",
+          "changes": "report",
+          "how": "Leaves the call timing unknown for the Branch Manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:30:33.829816Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "0abed4bb-8b95-4c17-a1d4-6bed372d5ca7",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:30:33.843837Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q3",
+     "to": "parcel_holder",
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "about": "The time of the driver's calls to the customer.",
+     "question": "About what time did you make the two calls to the customer?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-19T09:30:33.850317Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:30:33.851403Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0abed4bb-8b95-4c17-a1d4-6bed372d5ca7",
+     "number": 4
+    },
+    "recorded_at": "2026-11-19T09:30:33.875526Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and that he called the customer twice; both calls rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The time of the calls, which may help explain why the customer did not answer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver's account establishes two calls that rang without an answer, but the reason delivery failed remains unexplained. The driver's call-time reply and the merchant's account of what the customer experienced are both still pending; either could help explain the failure. Wait for those replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.224400584003888,
+       "prompt_tokens": 7749,
+       "completion_tokens": 389,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.00075365"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:43.114965Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows two delays and a cancellation request, each recorded with reason “No Answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer wants the order and asks for another delivery attempt.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the order details are correct and that he called the customer twice; both calls rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The time of the calls, which may help explain why the customer did not answer.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver's account establishes two calls that rang without an answer, but the reason delivery failed remains unexplained. The driver's call-time reply and the merchant's account of what the customer experienced are both still pending; either could help explain the failure. Wait for those replies.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:30:43.133087Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:30:43.139073Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00187885",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 22.886372750042938
+    },
+    "recorded_at": "2026-11-19T09:30:43.140725Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "9881fcc8-f4ad-445a-a743-b326f9a44b2d"
+    },
+    "recorded_at": "2026-11-19T09:30:43.465581Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.013092332985252,
+       "prompt_tokens": 358,
+       "completion_tokens": 41,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000563"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:45.499253Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe",
+     "message_id": "6a974911-6650-4d17-b2bf-ce93103b372b",
+     "version": "892b7b855a586ddd",
+     "read": {
+      "status": "confirmed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T09:30:45.503104Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "6a974911-6650-4d17-b2bf-ce93103b372b",
+     "number": 5
+    },
+    "recorded_at": "2026-11-19T09:30:45.532233Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The customer's stated call-time limit may explain the missed calls if they were made before 5pm; the driver's call-time answer is still pending.",
+        "kind": "judgment",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver's calls were made before 5pm, which could establish whether the customer's stated call limit explains the missed calls.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant has passed on the customer's limit: they work until 5pm and cannot take calls before then. This could explain the missed calls, but the driver's call-time reply is still pending and could change whether that explanation fits. Wait for it.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.198679666034877,
+       "prompt_tokens": 7855,
+       "completion_tokens": 484,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.0008144"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:51.748104Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The customer's stated call-time limit may explain the missed calls if they were made before 5pm; the driver's call-time answer is still pending.",
+        "kind": "judgment",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver's calls were made before 5pm, which could establish whether the customer's stated call limit explains the missed calls.",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The merchant has passed on the customer's limit: they work until 5pm and cannot take calls before then. This could explain the missed calls, but the driver's call-time reply is still pending and could change whether that explanation fits. Wait for it.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:30:51.768499Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:30:51.773432Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.0008707",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 8.30950183304958
+    },
+    "recorded_at": "2026-11-19T09:30:51.775086Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "b095b4d0-7132-48e0-a643-30bc37b5e288"
+    },
+    "recorded_at": "2026-11-19T09:30:52.702103Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 1.9090499159647152,
+       "prompt_tokens": 343,
+       "completion_tokens": 43,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000558"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:30:54.631710Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "message_id": "d79d29f9-d702-4268-9f76-f51a31cbfdf9",
+     "version": "892b7b855a586ddd",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T09:30:54.635433Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "d79d29f9-d702-4268-9f76-f51a31cbfdf9",
+     "number": 6
+    },
+    "recorded_at": "2026-11-19T09:30:54.660699Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice; the phone rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant both confirmed the sent order details are correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The calls were made around 10am, before the customer's stated time for taking calls. The customer's call-time limit explains why the calls were unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account establishes two unanswered calls around 10am, before the customer's stated time for taking calls. This explains the missed contact. The next relevant fact is whether the driver can still deliver after 5pm today on this trip; that affects whether delivery this trip is possible and the manager's decision.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Whether the driver can still deliver after 5pm today on this trip.",
+        "question": "Can you still deliver to the address after 5pm today on this trip?",
+        "answers": [
+         {
+          "answer": "Yes, I can still deliver after 5pm today.",
+          "changes": "manager_decision",
+          "how": "Shows this trip may be feasible at the time the customer can take calls."
+         },
+         {
+          "answer": "No, I cannot deliver after 5pm today.",
+          "changes": "manager_decision",
+          "how": "Rules out delivery on this trip and informs the manager's next-step decision."
+         },
+         {
+          "answer": "I am unsure whether I can deliver after 5pm today.",
+          "changes": "report",
+          "how": "Leaves this-trip feasibility unknown for the manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.356050625094213,
+       "prompt_tokens": 7981,
+       "completion_tokens": 1051,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.00111365"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:04.033697Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice; the phone rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant both confirmed the sent order details are correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The calls were made around 10am, before the customer's stated time for taking calls. The customer's call-time limit explains why the calls were unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account establishes two unanswered calls around 10am, before the customer's stated time for taking calls. This explains the missed contact. The next relevant fact is whether the driver can still deliver after 5pm today on this trip; that affects whether delivery this trip is possible and the manager's decision.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 3,
+        "kind": "question",
+        "about": "Whether the driver can still deliver after 5pm today on this trip.",
+        "question": "Can you still deliver to the address after 5pm today on this trip?",
+        "answers": [
+         {
+          "answer": "Yes, I can still deliver after 5pm today.",
+          "changes": "manager_decision",
+          "how": "Shows this trip may be feasible at the time the customer can take calls."
+         },
+         {
+          "answer": "No, I cannot deliver after 5pm today.",
+          "changes": "manager_decision",
+          "how": "Rules out delivery on this trip and informs the manager's next-step decision."
+         },
+         {
+          "answer": "I am unsure whether I can deliver after 5pm today.",
+          "changes": "report",
+          "how": "Leaves this-trip feasibility unknown for the manager."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:31:04.051171Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "a44d9f83-c682-4cb4-887b-00d5f5ea8610",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:31:04.063361Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q4",
+     "to": "parcel_holder",
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "about": "Whether the driver can still deliver after 5pm today on this trip.",
+     "question": "Can you still deliver to the address after 5pm today on this trip?",
+     "question_kind": "question",
+     "holder_step": 3
+    },
+    "recorded_at": "2026-11-19T09:31:04.068369Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:31:04.069158Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "a44d9f83-c682-4cb4-887b-00d5f5ea8610",
+     "number": 7
+    },
+    "recorded_at": "2026-11-19T09:31:04.093392Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice; the phone rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant both confirmed the sent order details are correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The calls around 10am were before the customer's stated time for taking calls, explaining why the calls went unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's relayed call-time limit explain the unanswered calls. The driver's answer to Q4 about whether delivery is possible after 5pm today on this trip is still pending and could affect the manager's decision.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.275662667001598,
+       "prompt_tokens": 8880,
+       "completion_tokens": 466,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.000933525"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:11.385467Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice; the phone rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant both confirmed the sent order details are correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The calls around 10am were before the customer's stated time for taking calls, explaining why the calls went unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's relayed call-time limit explain the unanswered calls. The driver's answer to Q4 about whether delivery is possible after 5pm today on this trip is still pending and could affect the manager's decision.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:31:11.403011Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:31:11.408164Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002102975",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 18.707423500018194
+    },
+    "recorded_at": "2026-11-19T09:31:11.409536Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "a474b800-772e-467f-b955-662a8f84c52c"
+    },
+    "recorded_at": "2026-11-19T09:31:12.164494Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.5797450840473175,
+       "prompt_tokens": 348,
+       "completion_tokens": 113,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000913"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:14.765502Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "a23f52a1-5ff3-4ebf-97c8-b4599e709ea2",
+     "message_id": "b56e26dc-2e00-4a29-ad9e-ec019a86c33e",
+     "version": "892b7b855a586ddd",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T09:31:14.770563Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "b56e26dc-2e00-4a29-ad9e-ec019a86c33e",
+     "number": 8
+    },
+    "recorded_at": "2026-11-19T09:31:14.805383Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice, the phone rang and nobody answered; he says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver says he cannot deliver after 5pm today on this trip because his route passes the area only in the morning.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "The merchant asked to try again, saying the customer wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's calls around 10am were before the time the customer could take calls, which explains why the calls went unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "text": "The accounts do not establish whether the customer can receive a delivery after 5pm; the merchant's relay specifies work and call availability.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver and merchant have each given their account. The calls around 10am, before the customer's stated call availability, explain the unanswered calls. The driver says this trip cannot reach the area after 5pm because the route passes only in the morning. The investigation is ready to report because the accounts explain the failure; the manager must decide and arrange any next delivery, with the customer's delivery-receiving availability after 5pm still unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.353023124975152,
+       "prompt_tokens": 8958,
+       "completion_tokens": 1005,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.001212775"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:28.177306Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer twice, the phone rang and nobody answered; he says both calls were around 10am.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they work until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver says he cannot deliver after 5pm today on this trip because his route passes the area only in the morning.",
+        "kind": "said",
+        "refs": [
+         8
+        ]
+       },
+       {
+        "text": "The merchant asked to try again, saying the customer wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's calls around 10am were before the time the customer could take calls, which explains why the calls went unanswered.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         5,
+         6
+        ]
+       },
+       {
+        "text": "The accounts do not establish whether the customer can receive a delivery after 5pm; the merchant's relay specifies work and call availability.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The driver and merchant have each given their account. The calls around 10am, before the customer's stated call availability, explain the unanswered calls. The driver says this trip cannot reach the area after 5pm because the route passes only in the morning. The investigation is ready to report because the accounts explain the failure; the manager must decide and arrange any next delivery, with the customer's delivery-receiving availability after 5pm still unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:31:28.202306Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_rejection": "The company record shows two delays and a cancellation request, each marked “No Answer,” with the parcel held by the driver. The merchant rejected cancellation, asking WASEL to try again because the customer wants the order; both merchant and driver confirmed the checked details.",
+      "driver_account": "The driver says he called twice around 10am; the phone rang and nobody answered. He says his route passes the area only in the morning.",
+      "customer_account": "The merchant reports that the customer said they work until 5pm and cannot take calls before then. This is the customer's account relayed by the merchant, not a direct statement to WASEL.",
+      "cause": "The driver’s calls went unanswered around 10am, and the merchant says the customer could not take calls then. This explains the unanswered calls; whether the customer could receive a delivery at that time is unknown.",
+      "this_trip": "Unknown whether the driver can still reach the address on this trip: he says his route passes only in the morning, but the remaining route timing is unknown at 11:31. Delivery after 5pm today is ruled out by his account.",
+      "requests_and_results": "None. WASEL asked questions and received answers; it made no request for someone to take an action.",
+      "limits": "The driver says his route passes the area only in the morning. No date for a next delivery was given.",
+      "decision_needed": "The manager needs to decide and arrange any next delivery. Unknown whether the customer can receive a morning delivery; the merchant may be able to establish this with the customer.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Have the merchant establish whether the customer can receive a morning delivery; if so, arrange a morning route. The driver's stated route limit points to morning, but whether the customer can receive then is not established.",
+      "if_no_response": "If the merchant does not reply, morning delivery availability remains unknown; the manager must decide how to proceed with that uncertainty."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 24.373465207987465,
+       "prompt_tokens": 5970,
+       "completion_tokens": 2520,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.002006175"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:52.628048Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "7a8055dd-ed93-4276-8e48-99f23a8ee07f",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:31:52.668515Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:31:52.672970Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003310250",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 40.50984570803121
+    },
+    "recorded_at": "2026-11-19T09:31:52.674239Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "79df30e9-808f-42ba-93ca-3d368bd1eb4d"
+    },
+    "recorded_at": "2026-11-19T09:31:53.799963Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_decision",
+     "result": {
+      "kind": "task",
+      "quote": "ok, ask the merchant if the customer can receive it in the morning",
+      "what_happens": null,
+      "who_must_act": [
+       "merchant"
+      ],
+      "task": "Ask the merchant if the customer can receive a morning delivery.",
+      "question_to_manager": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.5844989160541445,
+       "prompt_tokens": 1645,
+       "completion_tokens": 254,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.00033255"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:31:57.416010Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "manager_task",
+    "data": {
+     "proposal_id": "cd92b6b2-9ffb-4b7e-af8c-7e8a22f9dbd9",
+     "task": "Ask the merchant if the customer can receive a morning delivery."
+    },
+    "recorded_at": "2026-11-19T09:31:57.423300Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "7a8055dd-ed93-4276-8e48-99f23a8ee07f",
+     "number": 9
+    },
+    "recorded_at": "2026-11-19T09:31:57.451694Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "abc4a98c-b5bd-4051-9bbb-5b5b44e3703e",
+     "number": 10
+    },
+    "recorded_at": "2026-11-19T09:31:57.453078Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The manager instructed WASEL to ask whether the customer can receive a morning delivery.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The Branch Manager asked me to find out whether the customer can receive a morning delivery. The merchant may relay the customer's answer; that information could affect the manager's next-delivery decision.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Whether the customer can receive a morning delivery.",
+        "question": "Can the customer receive a delivery in the morning?",
+        "answers": [
+         {
+          "answer": "Yes, the customer can receive it in the morning.",
+          "changes": "manager_decision",
+          "how": "The manager can consider arranging a morning delivery, subject to the driver's route limits."
+         },
+         {
+          "answer": "No, the customer cannot receive it in the morning.",
+          "changes": "manager_decision",
+          "how": "The manager will know that the customer's availability does not fit the driver's stated morning route."
+         },
+         {
+          "answer": "The merchant does not know or cannot find out.",
+          "changes": "manager_decision",
+          "how": "Morning availability remains unknown for the manager's decision."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.672024582978338,
+       "prompt_tokens": 10034,
+       "completion_tokens": 899,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.001294275"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:06.144442Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The manager instructed WASEL to ask whether the customer can receive a morning delivery.",
+        "kind": "said",
+        "refs": [
+         10
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "thinking": "The Branch Manager asked me to find out whether the customer can receive a morning delivery. The merchant may relay the customer's answer; that information could affect the manager's next-delivery decision.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Whether the customer can receive a morning delivery.",
+        "question": "Can the customer receive a delivery in the morning?",
+        "answers": [
+         {
+          "answer": "Yes, the customer can receive it in the morning.",
+          "changes": "manager_decision",
+          "how": "The manager can consider arranging a morning delivery, subject to the driver's route limits."
+         },
+         {
+          "answer": "No, the customer cannot receive it in the morning.",
+          "changes": "manager_decision",
+          "how": "The manager will know that the customer's availability does not fit the driver's stated morning route."
+         },
+         {
+          "answer": "The merchant does not know or cannot find out.",
+          "changes": "manager_decision",
+          "how": "Morning availability remains unknown for the manager's decision."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:32:06.173332Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "e8be41ae-0aef-4595-95fe-83b316c6d649",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:32:06.188173Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q5",
+     "to": "merchant",
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe",
+     "about": "Whether the customer can receive a morning delivery.",
+     "question": "Can the customer receive a delivery in the morning?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-19T09:32:06.193903Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:32:06.195014Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "e8be41ae-0aef-4595-95fe-83b316c6d649",
+     "number": 11
+    },
+    "recorded_at": "2026-11-19T09:32:06.225102Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [],
+      "ledger": [],
+      "thinking": "The manager asked whether the customer can receive a morning delivery. That question is pending with the merchant, whose answer could affect the manager's decision. Wait for the reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.0245136660523713,
+       "prompt_tokens": 9389,
+       "completion_tokens": 160,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.00084415"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:09.269248Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [],
+      "ledger": [],
+      "thinking": "The manager asked whether the customer can receive a morning delivery. That question is pending with the merchant, whose answer could affect the manager's decision. Wait for the reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:32:09.297206Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:32:09.302026Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002470975",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 15.503906166995876
+    },
+    "recorded_at": "2026-11-19T09:32:09.303831Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "b774fbd8-248d-41a3-9df0-b6ecf3e05e33"
+    },
+    "recorded_at": "2026-11-19T09:32:09.800353Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 1.5927018329966813,
+       "prompt_tokens": 357,
+       "completion_tokens": 35,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000532"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:11.426622Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "76f606ba-d23c-4365-ae87-27eab241b6fe",
+     "message_id": "70ac9c40-4a01-4779-b9a9-3e7f723b7d8a",
+     "version": "892b7b855a586ddd",
+     "read": {
+      "status": "not_addressed",
+      "corrections": []
+     }
+    },
+    "recorded_at": "2026-11-19T09:32:11.431541Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "70ac9c40-4a01-4779-b9a9-3e7f723b7d8a",
+     "number": 12
+    },
+    "recorded_at": "2026-11-19T09:32:11.466002Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "Whether the customer can receive a morning delivery remains unknown; the merchant does not know from what the customer has told them.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q5: Whether the customer can receive a morning delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery; the merchant says they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant answered the manager's question by saying they do not know. This does not establish whether the customer can receive a morning delivery; tell the manager the answer and preserve that uncertainty.",
+      "next": "tell",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": {
+       "to": "branch_manager",
+       "holder_step": null,
+       "kind": "manager_update",
+       "note": "In reply to your question about morning delivery, the merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”. Whether the customer can receive a morning delivery remains unknown."
+      },
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.086986790993251,
+       "prompt_tokens": 9492,
+       "completion_tokens": 597,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.001075525"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:17.573314Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "Whether the customer can receive a morning delivery remains unknown; the merchant does not know from what the customer has told them.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q5: Whether the customer can receive a morning delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery; the merchant says they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant answered the manager's question by saying they do not know. This does not establish whether the customer can receive a morning delivery; tell the manager the answer and preserve that uncertainty.",
+      "next": "tell",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": {
+       "to": "branch_manager",
+       "holder_step": null,
+       "kind": "manager_update",
+       "note": "In reply to your question about morning delivery, the merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”. Whether the customer can receive a morning delivery remains unknown."
+      },
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:32:17.604959Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "SIM-d749024cba8046158f9f7c6f2c1bf76b-000001 — The merchant said, “i don't know, they only told me they work until 5pm and can't take calls before then.” Whether the customer can receive a morning delivery remains unknown.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.3554366250755265,
+       "prompt_tokens": 2376,
+       "completion_tokens": 161,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000377425"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:20.974299Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "ef8d73a2-d0e6-4ce8-84ab-dafc83806dd0",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T09:32:20.988566Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:32:20.990070Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "ef8d73a2-d0e6-4ce8-84ab-dafc83806dd0",
+     "number": 13
+    },
+    "recorded_at": "2026-11-19T09:32:21.024575Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "Whether the customer can receive a morning delivery remains unknown; the merchant does not know from what the customer has told them.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery; the merchant says they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant answered the Branch Manager's question but cannot establish whether the customer can receive a morning delivery. That uncertainty was already passed to the manager in message 13; wait for further direction.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.03572433302179,
+       "prompt_tokens": 9824,
+       "completion_tokens": 1260,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.001448525"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:33.081854Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant said: “i don't know, they only told me they work until 5pm and can't take calls before then”.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "Whether the customer can receive a morning delivery remains unknown; the merchant does not know from what the customer has told them.",
+        "kind": "unknown",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         6
+        ]
+       },
+       {
+        "question": "Q4",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         8
+        ]
+       },
+       {
+        "question": "Q5",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery; the merchant says they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant answered the Branch Manager's question but cannot establish whether the customer can receive a morning delivery. That uncertainty was already passed to the manager in message 13; wait for further direction.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:32:33.116070Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:32:33.122597Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 4,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002954675",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 23.323879125062376
+    },
+    "recorded_at": "2026-11-19T09:32:33.124176Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "ce799ff9-6ed7-45df-b0de-ab32c75db18e"
+    },
+    "recorded_at": "2026-11-19T09:32:33.862188Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "faabe51d-a583-48a0-aee7-a5687675fc4c",
+     "number": 14
+    },
+    "recorded_at": "2026-11-19T09:32:33.893641Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant said they do not know whether the customer can receive a morning delivery; they only know the customer works until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "The manager said the branch will contact the customer and arrange a redelivery.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q5: Whether the customer can receive a morning delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery remains unknown; the merchant said they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant's reply was already relayed to the manager. The manager has now said the branch will contact the customer and arrange a redelivery. No further WASEL action is requested; wait for a resolution or new direction.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.967384624993429,
+       "prompt_tokens": 9940,
+       "completion_tokens": 588,
+       "cached_tokens": 3560,
+       "reported_cost_usd": "0.001127025"
+      }
+     ]
+    },
+    "recorded_at": "2026-11-19T09:32:39.890721Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant said they do not know whether the customer can receive a morning delivery; they only know the customer works until 5pm and cannot take calls before then.",
+        "kind": "said",
+        "refs": [
+         12
+        ]
+       },
+       {
+        "text": "The manager said the branch will contact the customer and arrange a redelivery.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q5: Whether the customer can receive a morning delivery.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer can receive a morning delivery remains unknown; the merchant said they do not know.",
+        "refs": [
+         12
+        ]
+       }
+      ],
+      "thinking": "The merchant's reply was already relayed to the manager. The manager has now said the branch will contact the customer and arrange a redelivery. No further WASEL action is requested; wait for a resolution or new direction.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T09:32:39.924741Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T09:32:39.931523Z"
+   },
+   {
+    "case_id": "600d2431-28aa-4244-a5ce-649452861da8",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-open-test",
+     "model_attempts": 1,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001127025",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 6.0709911660524085
+    },
+    "recorded_at": "2026-11-19T09:32:39.933182Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T09:30:15.724783+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 222333. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 222333. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: What happened when you tried to deliver this order, including what you did and what the customer told you?\n\nماذا حدث عندما حاولت توصيل هذا الطلب، بما في ذلك ما فعلته وما أخبرك به العميل؟"
+   },
+   {
+    "at": "2026-11-19T09:30:15.747092+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 222333. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 222333. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: What has the customer told you about what happened when they expected this delivery?"
+   },
+   {
+    "at": "2026-11-19T09:30:20.243694+00:00",
+    "who": "Parcel holder said",
+    "text": "order details are correct. i called the customer twice, it rang and nobody answered"
+   },
+   {
+    "at": "2026-11-19T09:30:33.840014+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: About what time did you make the two calls to the customer?"
+   },
+   {
+    "at": "2026-11-19T09:30:43.456446+00:00",
+    "who": "Merchant said",
+    "text": "order details are correct. the customer told me they work until 5pm and cannot take calls before then"
+   },
+   {
+    "at": "2026-11-19T09:30:52.692884+00:00",
+    "who": "Parcel holder said",
+    "text": "both were around 10am"
+   },
+   {
+    "at": "2026-11-19T09:31:04.060577+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: Can you still deliver to the address after 5pm today on this trip?"
+   },
+   {
+    "at": "2026-11-19T09:31:12.155987+00:00",
+    "who": "Parcel holder said",
+    "text": "no, my route passes that area only in the morning"
+   },
+   {
+    "at": "2026-11-19T09:31:52.665310+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-d749024cba8046158f9f7c6f2c1bf76b-000001\nCase: 600d2431-28aa-4244-a5ce-649452861da8\n\nThe record and the merchant's rejection:\nThe company record shows two delays and a cancellation request, each marked “No Answer,” with the parcel held by the driver. The merchant rejected cancellation, asking WASEL to try again because the customer wants the order; both merchant and driver confirmed the checked details.\n\nThe driver's account:\nThe driver says he called twice around 10am; the phone rang and nobody answered. He says his route passes the area only in the morning.\n\nThe customer's account:\nThe merchant reports that the customer said they work until 5pm and cannot take calls before then. This is the customer's account relayed by the merchant, not a direct statement to WASEL.\n\nWhy it failed:\nThe driver’s calls went unanswered around 10am, and the merchant says the customer could not take calls then. This explains the unanswered calls; whether the customer could receive a delivery at that time is unknown.\n\nThis trip:\nUnknown whether the driver can still reach the address on this trip: he says his route passes only in the morning, but the remaining route timing is unknown at 11:31. Delivery after 5pm today is ruled out by his account.\n\nRequests made and their results:\nNone. WASEL asked questions and received answers; it made no request for someone to take an action.\n\nLimits for the next step:\nThe driver says his route passes the area only in the morning. No date for a next delivery was given.\n\nWhat you need to decide:\nThe manager needs to decide and arrange any next delivery. Unknown whether the customer can receive a morning delivery; the merchant may be able to establish this with the customer.\n\nSuggested next move:\nHave the merchant establish whether the customer can receive a morning delivery; if so, arrange a morning route. The driver's stated route limit points to morning, but whether the customer can receive then is not established.\n\nIf they stay silent:\nIf the merchant does not reply, morning delivery availability remains unknown; the manager must decide how to proceed with that uncertainty.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"Please try again, the customer wants the order.\"\n- Parcel holder, asked \"What happened when you tried to deliver this order, including what you did and what the customer told you?\": \"order details are correct. i called the customer twice, it rang and nobody answered\"\n- Merchant, asked \"What has the customer told you about what happened when they expected this delivery?\": \"order details are correct. the customer told me they work until 5pm and cannot take calls before then\"\n- Parcel holder, asked \"About what time did you make the two calls to the customer?\": \"both were around 10am\"\n- Parcel holder, asked \"Can you still deliver to the address after 5pm today on this trip?\": \"no, my route passes that area only in the morning\"\n\nReply with what should happen."
+   },
+   {
+    "at": "2026-11-19T09:31:53.786894+00:00",
+    "who": "Branch Manager said",
+    "text": "ok, ask the merchant if the customer can receive it in the morning"
+   },
+   {
+    "at": "2026-11-19T09:32:06.184837+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-d749024cba8046158f9f7c6f2c1bf76b-000001: Can the customer receive a delivery in the morning?"
+   },
+   {
+    "at": "2026-11-19T09:32:09.790315+00:00",
+    "who": "Merchant said",
+    "text": "i don't know, they only told me they work until 5pm and can't take calls before then"
+   },
+   {
+    "at": "2026-11-19T09:32:20.984700+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nSIM-d749024cba8046158f9f7c6f2c1bf76b-000001 — The merchant said, “i don't know, they only told me they work until 5pm and can't take calls before then.” Whether the customer can receive a morning delivery remains unknown."
+   },
+   {
+    "at": "2026-11-19T09:32:33.854197+00:00",
+    "who": "Branch Manager said",
+    "text": "fine, the branch will contact the customer and arrange a redelivery"
+   }
+  ]
+ }
+]
