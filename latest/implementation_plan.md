@@ -1,5 +1,17 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## Report labels M102 — 2026-11-15
+
+Application `13c8511b7f08c399cd55670ae3be1bc868c7f6d6`; decision M102 at workspace `b082f7b`.
+Report labels follow current custody: “Parcel holder” only for a person holding the parcel
+now, “Person who held the parcel” for earlier holders (said lines and differences, both
+triggers). Differences can name `branch_staff`. The report writer refers to people by role
+and as “they”. 2,027 application tests (3 new) pass; Ruff clean. M83 comparison: the 12
+cancellation decide inputs are identical; only the report writer's prompt and the
+difference-source enum differ (registry and the one report call), saved in
+`scratch/coordination-labels-m102/after`. Offline only: live report wording unverified.
+The merchant-account question remains open.
+
 ## Confirmation reader verified live — M101, 2026-11-15
 
 App `7529e109b8219cbed9c0178d05f1f3c55cc41d78` caps `unconfirmed` at four distinct fields

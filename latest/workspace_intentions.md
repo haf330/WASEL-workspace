@@ -7,6 +7,16 @@ holder labels in the report (said lines and differences), a `branch_staff` diffe
 source, and a no-assumed-gender rule in the report writer. Offline tests on both
 triggers; M83 comparison reported for owner review; docs/dashboard. No live run.
 
+**Result:** Application `13c8511b7f08c399cd55670ae3be1bc868c7f6d6`; decision M102 at workspace `b082f7b`.
+Report labels follow current custody: “Parcel holder” only for a person holding the parcel
+now, “Person who held the parcel” for earlier holders (said lines and differences, both
+triggers). Differences can name `branch_staff`. The report writer refers to people by role
+and as “they”. 2,027 application tests (3 new) pass; Ruff clean. M83 comparison: the 12
+cancellation decide inputs are identical; only the report writer's prompt and the
+difference-source enum differ (registry and the one report call), saved in
+`scratch/coordination-labels-m102/after`. Offline only: live report wording unverified.
+The merchant-account question remains open.
+
 ## M101 cap and reader rerun — intention, 2026-11-15
 
 Owner: “Yes, cap and rerun”. Bases: application `fe084f8`, workspace `1bcd21e`. In the
