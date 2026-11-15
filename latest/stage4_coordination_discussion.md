@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M127 — routing matches the question a reply answers, 2026-11-15
+
+Owner: “Yes, change and test”, after the M126 baseline (held-out: 8 of 12 right, 4 held, 0
+wrong; “I'm sick today” attached on 2 of 3 tries). Replace the router's “could not answer
+another case's” rule with: attach a reply naming no order to the case whose latest question it
+actually answers (the kind of information asked for); hold when it answers two or more, or
+none; a loose link does not count; news about the person's own situation answers no order's
+question unless tied to one. All three tries must still agree (M125). One live test: held-out
+set and the original 21, 3 tries each, 117 calls, about USD 0.014, private credential loading.
+Caveat: the held-out misses were seen before the change; no test wording is in the prompt.
+
 ## M126 — held-out router set approved, baseline run, 2026-11-15
 
 Owner: “Approve and run”. The 18 labels in `experiments/coordination-router-set/heldout.json`
