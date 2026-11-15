@@ -1063,3 +1063,8 @@ Run 1 result 2026-11-16: 24 calls, USD 0.0199. Real mistakes caught 5 of 6 in bo
 the compact format flagged `parcel_service` on 5 of 6 clean orders (old: 2 of 6), so the bar is
 not met. Likely the compact reviewer lacks the intake rule that an unknown parcel category is
 acceptable. Details: `experiments/review-context/runs/2026-11-16-live-1/review.md`.
+
+Owner 2026-11-16: “Yes, fix and rerun”. Add to the reviewer's instructions, in general terms,
+that an unmentioned or unknown parcel category is acceptable and never a finding by itself;
+save the reviewer's explanations in the runner; rerun only the compact format on the same six
+cases (12 calls, about USD 0.01).
