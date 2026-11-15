@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M118 — hybrid router model, 2026-11-15
+
+Owner: “use hybrid”. A reply that names at most one order is routed with OpenAI's Decisions
+API through OpenRouter (`openai/gpt-6-luna-decisions`, alpha endpoint `/api/alpha/decisions`):
+one choice question over the person's open cases plus “unclear”, attached only above a
+probability threshold set from the new test set. A reply naming two or more orders uses the
+Luna structured call for exact spans, with its own capped output tokens and low reasoning.
+Like every current model call, Decisions requests must be sent with `zdr: true` and
+`data_collection: deny`; a short live check confirms a zero-data-retention endpoint serves
+it before relying on it. Revises M117's three-run agreement for the single-order path.
+
 ## M117 — layered reply attribution approved, 2026-11-15
 
 Owner approved the layered design from `reply_attribution_research_2026-11-15.md`:
