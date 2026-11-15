@@ -19,6 +19,13 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## Front door and topic memory (CR-1) — intention, 2026-11-15
+
+Owner: “Yes, build CR-1”. Bases: application `afca764`, workspace current main. One entry for
+every incoming message with a per-person topic memory in SQLite; rules per CR1/CR5/CR8; intake,
+pickup and coordination behind small ports with test stand-ins. Code only, no model calls,
+offline tests, docs and dashboard. CR-2 to CR-4 are later steps.
+
 ## Park coordination, start routing and memory (M135) — intention, 2026-11-15
 
 Bases: application `98483fc`. Record M135, write the parked note, update the living documents;

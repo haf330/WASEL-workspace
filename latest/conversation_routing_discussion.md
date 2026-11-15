@@ -85,7 +85,7 @@ drafts) is an implementation detail settled from the code.
 6. ~~Labels~~ — settled by CR8.
 7. Topic memory contents — implementation detail (see CR8).
 
-## Proposed build order (not yet approved)
+## Build order (CR-1 approved by the owner, 2026-11-15: “Yes, build CR-1”)
 
 What exists: coordination has its own entry (`receive`, with reply-to and taps) and threads;
 pickup has its own conversation; intake state is transient (in memory); `SQLiteOperationMemory`
