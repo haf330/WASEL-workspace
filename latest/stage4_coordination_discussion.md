@@ -1,5 +1,22 @@
 # Stage 4 coordination discussion
 
+## M117 — layered reply attribution approved, 2026-11-15
+
+Owner approved the layered design from `reply_attribution_research_2026-11-15.md`:
+(1) a channel signal first — a tap or a reply pointing at one of our messages attaches to
+that message's open case; (2) a code shortcut when exactly one of the person's cases awaits
+their reply, the reply names no other order, and it arrives within 24 hours of our question;
+(3) a model call with each case's own conversation with this person, attached only on
+agreement and the M17 checks (words present, case open on the thread, no other order named;
+hold when two cases claim the same words); (4) otherwise one-tap buttons or a list of order
+numbers with neutral labels and “Something else”, plain text when the channel cannot;
+(5) a new test set centred on drivers and staff, bar zero wrong attachments and at most one
+unnecessary question in ten. Choices: (a) three-run agreement accepted; (b) 24-hour limit;
+(c) add tap and reply-to support to the messaging interface and simulator now. Revises M17
+and M51's strict order-number gate. Owner also asked to cap the router's output tokens to
+suit the task, and asked whether OpenAI's Decisions API or the controlled Luna call fits
+better; that choice is open.
+
 ## M116 — coordination agent is the priority, 2026-11-15
 
 Owner: “our priority is the coordination agent, the other parts are important but easier to
