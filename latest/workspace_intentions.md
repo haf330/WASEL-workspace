@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CR-4b final live runtime test — intention, 2026-11-15
+
+Owner: “go on then do the live test” (CR14). Bases: application `3d9477b`, workspace
+`a1b547a` (fetched, unchanged). One invented-data run across real process restarts:
+prepare an order, restart and confirm through the simulator; start another unfinished
+order, use the automatic timer with an accelerated test clock to save it, restart/reopen
+it, then check reminder/deletion. Real intake and semantic-review models, supplied
+unresolved geography (no Google), recording channel only. At most four merchant model
+turns / 24 calls; expected below USD 0.15, conservative reservations at most USD 1.44.
+No retry run. Record each exact reply, actual costs and failed checks. Publish evidence
+and update affected docs/dashboard; no model-instruction or company-policy changes.
+
 ## CR-4b step 3: application task and timer — intention, 2026-11-15
 
 Owner CR12 and “go on”. Bases: app `e562f9a`, workspace `c2e3386`. Add an application

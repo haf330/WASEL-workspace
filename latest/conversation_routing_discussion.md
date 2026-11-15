@@ -107,6 +107,11 @@ recording. No real company/channel or geography calls. Step 3 follows under CR12
 Result: summary, confirmation, one background job and closed topic in 2 calls,
 USD 0.000603715; intake-only mode, no semantic-review call.
 
+**CR14 — final task/timer live test authorized (owner, 2026-11-15: “go on then do the live
+test”).** One invented-data run of the final application task through real process restarts,
+confirmation, saved-draft reopen and automatic timings (accelerated test clock). Real
+intake/review model, local simulator and recording channel; no Google or real company.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 
