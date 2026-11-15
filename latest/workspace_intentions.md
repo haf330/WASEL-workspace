@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Untested delay plays — intention, 2026-11-15
+
+Bases: application `487ab1d`, workspace `3083da5`. Draft four invented delay sheets in
+`experiments/coordination-play/d5_scenarios.json`: accounts conflict, driver silent past 24
+hours, a new delay after an agreed next step, and a driver who cannot act followed by a manager
+decision and its follow-through. Owner approves sheets first; then play each once with its own
+go-ahead, quoting every agent message. No product change unless a play shows a need and the
+owner approves it.
+
 ## Router misses, held-out set — intention, 2026-11-15
 
 Bases: application `f8f00c1`, workspace `c215471`. Write a new held-out set of invented
