@@ -8,6 +8,7 @@ Owner: “Approve, play first”. Approved sheets in `experiments/coordination-p
 test). Authorized now: one play of the conflict sheet on app `487ab1d`, Claude playing the
 approved sheets, private credential loading, about 8–15 calls. The other three need their own
 go-ahead. Every agent message is quoted word for word.
+Owner: “Yes, play 2” after R159: one play of `d5-delay-holder-silent`, same terms.
 
 ## M127 — routing matches the question a reply answers, 2026-11-15
 
