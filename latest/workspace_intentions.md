@@ -20,6 +20,16 @@ two or more orders, and held clarifications, keep the Luna span call, now with i
 cap (2,000 tokens) and low reasoning. Offline tests with mocked transport; docs. No live call;
 R3 sets the threshold from the new test set.
 
+**Result:** App `71776a927d9e00b4c98c0179e86a55bd4e9725a6`. Hybrid router: a reply naming at most one
+order (and not clarifying a held reply) goes to OpenAI's Decisions API through OpenRouter's
+alpha endpoint (`openai/gpt-6-luna-decisions`, OpenAI pinned, no fallbacks, data collection
+denied, no zero retention per M120); the whole reply attaches only at probability ≥ 0.9
+(provisional) and through the same code gate. Replies naming two or more orders and held
+clarifications use the Luna span call, now capped at 2,000 output tokens with low
+reasoning. 2,052 application tests (12 new, mocked transport) and 31 runner checks pass;
+frozen cancellation inputs identical. Offline only: whether the live endpoint accepts
+`data_collection: deny` is unverified. Next: R3 test set, threshold, authorized live check.
+
 ## Reply router build, increment R1 — intention, 2026-11-15
 
 Owner-approved design M117/M118/M120. Bases: application `00559df`, workspace `4188bf2`.

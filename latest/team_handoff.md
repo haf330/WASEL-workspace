@@ -27,6 +27,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `00559df`; workspace `main` (read the SHA from Git).
 
+## Reply router R2 — 2026-11-15
+
+App `71776a927d9e00b4c98c0179e86a55bd4e9725a6`. Hybrid router: a reply naming at most one
+order (and not clarifying a held reply) goes to OpenAI's Decisions API through OpenRouter's
+alpha endpoint (`openai/gpt-6-luna-decisions`, OpenAI pinned, no fallbacks, data collection
+denied, no zero retention per M120); the whole reply attaches only at probability ≥ 0.9
+(provisional) and through the same code gate. Replies naming two or more orders and held
+clarifications use the Luna span call, now capped at 2,000 output tokens with low
+reasoning. 2,052 application tests (12 new, mocked transport) and 31 runner checks pass;
+frozen cancellation inputs identical. Offline only: whether the live endpoint accepts
+`data_collection: deny` is unverified. Next: R3 test set, threshold, authorized live check.
+
 ## Reply router R1 — 2026-11-15
 
 App `10a65860e0372972e246cbeaed4d6c3353a236f3`. Inbound messages carry optional `reply_to`
