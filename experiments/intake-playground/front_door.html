@@ -110,6 +110,7 @@ function render(view) {
   const rows = [
     ["Current topic", view.current_topic || "none"],
     ["Saved drafts", view.drafts.length],
+    ["Draft timer error", view.timer_error || "none"],
     ["Held coordination messages", view.held],
     ["Simulated cases open", view.coordination.open.join(", ") || "none"],
     ["Coordination replies recorded", view.coordination.replies.length],

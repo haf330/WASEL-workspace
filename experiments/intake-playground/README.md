@@ -43,6 +43,8 @@ no scripted fallback conversation.
 | `--synthetic-submission` | After the merchant confirms, create the order in the local company simulator. Never a real company or recipient. |
 | `--intake-only --background-directory scratch/intake-playground/<name>` | Confirm without geographic questions; a background worker resolves geography and submits later. Needs `--synthetic-submission`. |
 | `--model`, `--provider`, `--backup-model`, `--backup-provider` | Replace the default `openai/gpt-6-luna` on `azure` (main and backup). Price and data-policy checks still apply. |
+| `--front-door-directory PATH` | Keep the same topic database across restarts. |
+| `--upgrade-front-door` | Explicitly upgrade that topic database to schema 16. |
 | `--port` | Loopback port (default 8766). |
 
 `--synthetic-submission` with `--live` also enables **Request pickup** (below).
@@ -128,7 +130,29 @@ buttons move the front door's clock and run the draft timings. Order drafts stor
 `SingleOrderConversation.save()` state and restore it after restart (CR-4b step 1); use the
 same `--front-door-directory` to reopen them. Topic memory goes to
 `--front-door-directory` (default a new folder under `scratch/front-door-playground/`).
-Offline checks: `test_front_door_host.py` (6, stand-in turns).
+The application's `OrderTask` checkpoints unfinished orders after every turn, so active
+orders as well as saved drafts survive a restart. `FrontDoorRuntime` runs the CR7 draft
+rules at startup and every 60 seconds, serialized with incoming messages; clock buttons
+still run them immediately. The timer stops on a failure; `timer_error` in the state shows
+the error type. The server stops its timer on shutdown.
 
-CR-4a was live-checked before the move. A short replay of the moved turn awaits its own
-CR12 go-ahead. The application order task and automatic draft timer are step 3.
+For an existing front-door database, start once with `--upgrade-front-door` and the same
+`--front-door-directory`. The upgrade preserves saved drafts from the old single-account
+playground format; an old unsaved in-memory order cannot be recovered. Existing synthetic
+background application databases also require their own explicit upgrade before reopening:
+
+```python
+from pathlib import Path
+from wasel_core.memory.database import SQLiteDatabase
+
+SQLiteDatabase.upgrade(
+    Path("scratch/intake-playground/background-orders/application.sqlite3"),
+    dataset="synthetic",
+)
+```
+
+CR-4a was live-checked before the move. The post-move intake-only replay passed (2 calls,
+USD 0.000603715); exact messages are in [the replay record](cr4b_replay_2026-11-15.md).
+Step 3's application task, active-state restore and automatic timer are checked offline,
+including the moved turn across a restart and simulated submission. A real-model check
+of the final composition has not run; CR12 still requires its own go-ahead.

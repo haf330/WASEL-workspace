@@ -26,17 +26,22 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 43 of 76.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 44 of 77.
 
-**Bases:** application `main` `e562f9a`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `3d9477b`; workspace `main` (read the SHA from Git).
 
-## CR-4b step 3 — active, 2026-11-15
+## CR-4b step 3 — implemented offline, 2026-11-15
 
-haf330's Codex session owns application order task, active-state persistence, front-door
-runtime timer and playground wiring on both `main` branches (app base `e562f9a`, workspace
-base `c2e3386`). No geography, coordination behavior or private data changes. CR13 replay
-passed: 2 calls, USD 0.000603715; exact record in the playground. Further live runs need their
-own go-ahead.
+App `3d9477b`: `OrderTask` checkpoints active order state (schema 16), restores real drafts
+with account/recipient checks, and clears task payloads on close/delete. `FrontDoorRuntime`
+serializes turns and automatic CR7 ticks (startup/every 60 s); timer failure stops the timer
+and is exposed to the host. Playground uses both; explicit `--upgrade-front-door` preserves
+old saved drafts. Checks: 2,192 app tests, 97 playground tests, 55 harness checks, Ruff and
+11 README examples. Dashboard 44/77, regenerated and structurally checked; no browser QA.
+CR13's earlier post-move intake-only replay passed in 2 calls (USD 0.000603715); no further
+paid calls. Final step-3 composition live check still needs its own go-ahead (CR12). Host
+account/integration wiring remains explicit; real channel and crash-proof channel delivery
+are not implemented. Reservation closed; geography, coordination behavior and workbook untouched.
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -55,8 +60,8 @@ Playground live startup now supplies an unlimited application `UsageLedger` (def
 assertions in `verify.py` now check unlimited usage. Checks: 95 playground tests,
 2,181 app tests, 55 offline harness checks, 11 README examples; scoped Ruff passes
 (existing playground E501 exceptions excluded). Dashboard regenerated, source/export
-and 43/76 totals checked structurally; no browser QA or model calls. Pending: separate
-CR12 approval for one short post-move live replay, then step 3 (application task/timer).
+and 43/76 totals checked structurally; no browser QA or model calls in that continuation.
+Later CR13 replay and step-3 results are recorded above.
 
 ## CR-4b step 1: order state save and restore — 2026-11-16
 

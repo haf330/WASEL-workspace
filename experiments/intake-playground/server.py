@@ -355,20 +355,21 @@ def front_door_action(server, path, body):
             ROOT / "scratch/front-door-playground" / time.strftime("%Y%m%dT%H%M%S")
         )
         host = server.front_door = FrontDoorHost(server.app, directory)
-    action = path.removeprefix("/api/fd/")
-    if action == "view":
-        return host.view()
-    if action == "message":
-        return host.message(str(body.get("text", ""))[:6000], body.get("reply_to"))
-    if action == "menu":
-        return host.menu(body.get("kind"))
-    if action == "tap":
-        return host.tap(str(body.get("choice", "")), str(body.get("title", "")))
-    if action == "coordination-asks":
-        return host.coordination_asks()
-    if action == "advance":
-        return host.advance(body.get("hours", 0))
-    raise ValueError("Unknown front-door action.")
+    with host.lock:
+        action = path.removeprefix("/api/fd/")
+        if action == "view":
+            return host.view()
+        if action == "message":
+            return host.message(str(body.get("text", ""))[:6000], body.get("reply_to"))
+        if action == "menu":
+            return host.menu(body.get("kind"))
+        if action == "tap":
+            return host.tap(str(body.get("choice", "")), str(body.get("title", "")))
+        if action == "coordination-asks":
+            return host.coordination_asks()
+        if action == "advance":
+            return host.advance(body.get("hours", 0))
+        raise ValueError("Unknown front-door action.")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -585,6 +586,11 @@ def main():
         help="Where the /front-door page keeps its topic memory (default under scratch/).",
     )
     parser.add_argument(
+        "--upgrade-front-door",
+        action="store_true",
+        help="Explicitly upgrade the selected front-door database to the current schema.",
+    )
+    parser.add_argument(
         "--routing-settings",
         type=Path,
         help="Explicit approved local reference/geographic settings; requires --live.",
@@ -663,6 +669,14 @@ def main():
         pickup=pickup,
     )
     server.front_door_directory = args.front_door_directory
+    from front_door_host import FrontDoorHost
+
+    server.front_door = FrontDoorHost(
+        server.app,
+        args.front_door_directory or ROOT / "scratch/front-door-playground" / uuid4().hex,
+        upgrade=args.upgrade_front_door,
+    )
+    server.front_door.runtime.start_timer()
     if background:
 
         def process():
@@ -685,7 +699,10 @@ def main():
         else "Offline UI only; live model disabled.",
         flush=True,
     )
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    finally:
+        server.front_door.runtime.close()
 
 
 if __name__ == "__main__":

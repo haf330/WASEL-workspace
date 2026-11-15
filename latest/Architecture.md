@@ -13,7 +13,7 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 12, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 16, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
@@ -42,8 +42,11 @@ CR7 timings run by `FrontDoor.run_due()` (CR-3, schema 15). The workspace playgr
 real intake and pickup through this front door (CR-4a, live-checked). Order drafts save and restore
 real conversation state (CR-4b step 1); `wasel_runtime/intake_turn.py` now owns the model/tool
 loop and per-call usage records (step 2), with an unlimited application reservation ledger
-supplied by playground startup. Post-move live replay is pending; the application order task
-and automatic draft timer are step 3. See `conversation_routing_discussion.md`.
+supplied by playground startup. One post-move intake-only replay passed (CR13).
+`wasel_runtime/order_task.py` now checkpoints active orders (`topic_order_state`, schema 16)
+and restores real drafts; `wasel_runtime/front_door.py` serializes entry and runs a stoppable
+CR7 timer. The playground uses both. Step 3 is verified offline; its final composition has
+not been live-checked. Hosts still supply trusted accounts and integrations. See `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action

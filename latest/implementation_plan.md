@@ -25,8 +25,10 @@ messages for busy merchants behind one notice; CR-3 keeps, reopens, reminds abou
 drafts. CR-4a connects real intake and pickup behind the playground front door and was
 live-checked. CR-4b step 1 saves/restores the real order state; step 2 moves the order turn
 into the application and supplies an unlimited application ledger from playground startup.
-Next: a separately authorized post-move live replay, then step 3 (application order task and
-automatic draft timer). See `conversation_routing_discussion.md`.
+CR13's post-move intake-only live replay passed (2 calls, USD 0.000603715). Step 3 adds the
+application order task with active-state checkpoints (schema 16) and a serialized automatic
+draft timer, used by the playground and verified offline. A live check of the final composition
+still needs its own go-ahead; real channel integration remains open. See `conversation_routing_discussion.md`.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.
@@ -38,7 +40,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 43 of 76 tracked items. Item counts are not estimates of effort or production
+count is 44 of 77 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

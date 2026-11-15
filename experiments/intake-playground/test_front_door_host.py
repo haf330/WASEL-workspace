@@ -1,9 +1,11 @@
 """CR-4a playground front door with stand-in intake and pickup turns (no model calls)."""
 
 from types import SimpleNamespace
+from uuid import uuid4
 
 import front_door_host as fd
 import pytest
+from core import simulated_account
 
 
 class FakeApp:
@@ -13,9 +15,14 @@ class FakeApp:
         self.sessions, self.pickup = {}, FakePickup()
 
     def new_session(self):
-        session = SimpleNamespace(id=f"s{len(self.sessions) + 1}", transcript=[], done=False)
+        session = SimpleNamespace(
+            id=str(uuid4()), transcript=[], done=False, account=simulated_account(), cancelled=False
+        )
         self.sessions[session.id] = session
         return session
+
+    def conversation(self, session):
+        return FakeFlow(session)
 
     def turn(self, session, text):
         n = len(session.transcript)
@@ -48,6 +55,13 @@ class FakeFlow:
     def __init__(self, session):
         self.session = session
 
+    recipient = fd.MERCHANT
+    confirmed_saved = False
+
+    @property
+    def submission_started(self):
+        return self.session.done
+
     def save(self):
         return {"id": self.session.id, "transcript": self.session.transcript}
 
@@ -59,9 +73,7 @@ class FakeFlow:
 
 @pytest.fixture
 def host(tmp_path):
-    return fd.FrontDoorHost(
-        FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
-    )
+    return fd.FrontDoorHost(FakeApp(), tmp_path / "fd")
 
 
 def wasel(view):
@@ -134,15 +146,11 @@ def test_the_server_actions_reach_the_host(tmp_path):
 
 def test_a_draft_reopens_after_a_server_restart(tmp_path):
     app = FakeApp()
-    first = fd.FrontDoorHost(
-        app, tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
-    )
+    first = fd.FrontDoorHost(app, tmp_path / "fd")
     first.menu("order")
     first.message("Ahmad, Hamra")
     first.advance(25)  # idle: saved as a draft
-    restarted = fd.FrontDoorHost(
-        FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
-    )
+    restarted = fd.FrontDoorHost(FakeApp(), tmp_path / "fd")
     restarted.clock.offset = first.clock.offset
     draft = restarted.view()["drafts"][0]["id"]
     view = restarted.tap(f"topic:open:{draft}", "Open draft")
@@ -151,3 +159,19 @@ def test_a_draft_reopens_after_a_server_restart(tmp_path):
     # The next message reaches the restored order, not a lost session.
     view = restarted.message("phone 03 111222")
     assert wasel(view)[-1]["text"].endswith("Noted: phone 03 111222")
+
+
+def test_old_single_account_draft_is_bound_and_rewritten_on_resume(host):
+    import json
+
+    host.menu("order")
+    host.message("Invented name")
+    host.advance(25)
+    topic = host.memory.saved_drafts(fd.MERCHANT)[0]
+    row = host.memory.draft(topic.topic_id)
+    old_format = {"conversation": json.loads(row["payload"])["conversation"]}
+    host.memory.save_draft(topic.topic_id, json.dumps(old_format), host.clock())
+    host.tap(f"topic:open:{topic.topic_id}")
+    current = json.loads(host.memory.order_state(topic.topic_id))
+    assert current["merchant_id"] == simulated_account().merchant_id
+    assert "Here is where you left off" in wasel(host.view())[-1]["text"]

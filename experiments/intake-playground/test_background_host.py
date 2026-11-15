@@ -74,7 +74,11 @@ def test_cli_reopens_explicit_background_directory(tmp_path, monkeypatch):
 
     monkeypatch.setattr(server, "ThreadingHTTPServer", LocalServer)
     monkeypatch.setattr(
-        server.threading, "Thread", lambda **kwargs: SimpleNamespace(start=lambda: None)
+        server.threading,
+        "Thread",
+        lambda **kwargs: SimpleNamespace(
+            start=lambda: None, join=lambda: None, is_alive=lambda: False
+        ),
     )
     monkeypatch.setattr(
         sys,
@@ -85,6 +89,8 @@ def test_cli_reopens_explicit_background_directory(tmp_path, monkeypatch):
             "--synthetic-submission",
             "--background-directory",
             str(tmp_path / "persistent"),
+            "--front-door-directory",
+            str(tmp_path / "topics"),
         ],
     )
     server.main()
@@ -216,11 +222,10 @@ def test_background_claim_without_result_keeps_attempt_uncertain(tmp_path):
 def test_background_trace_is_order_bound_and_export_omits_provider_text(tmp_path):
     from types import SimpleNamespace
 
+    from server import sanitize_geographic_export
     from wasel_core.domain.geo import GeoResolution
     from wasel_core.domain.geographic_resolution import CompanyGeoSnapshot
     from wasel_core.domain.records import utc_now
-
-    from server import sanitize_geographic_export
 
     snapshot = CompanyGeoSnapshot(
         source_references=("synthetic:mapping",),

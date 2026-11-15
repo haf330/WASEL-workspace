@@ -17,6 +17,11 @@ reasoning. A host supplies trusted merchant context and integrations. Verify rea
 restart, draft reopen/expiry, completion cleanup and timer serialization offline. No further
 paid run is authorized by the single CR13 replay.
 
+**Result:** app `3d9477b`, application task + serialized automatic timer, schema 16 and
+playground wiring complete offline. 2,192 app tests, 97 playground tests, 55 harness checks,
+Ruff and 11 README examples pass; dashboard 44/77 regenerated and structurally checked.
+Final composition live check remains pending, no further calls made.
+
 ## CR-4b post-move live replay — intention, 2026-11-15
 
 Owner: “go on”, following the separate live-replay gate. Bases: app `e562f9a`, workspace

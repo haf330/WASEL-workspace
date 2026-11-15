@@ -3,14 +3,11 @@
 Order entry runs this playground's real intake turn (`App.turn`) and pickup its real pickup
 conversation, both live only with `--live`. Coordination is SIMULATED here: a test control
 injects an invented question through the merchant outbox; the real coordinator is covered by
-the application's offline tests (CR-2). Drafts hold a pointer to the in-memory intake session,
-Drafts hold the order's saved state (CR-4b step 1), so they survive a restart of this server
-when the same front-door directory is used. Invented data only.
+the application's offline tests (CR-2). The application order task saves active order state
+and real drafts, so they survive a restart with the same front-door directory. Invented data only.
 """
 
 import asyncio
-import json
-import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -22,10 +19,10 @@ from wasel_core.conversation.topics import TaskReply, TopicKind
 from wasel_core.domain.messaging import MessageRecipient, TextMessage
 from wasel_core.memory.database import SQLiteDatabase
 from wasel_core.memory.topics import SQLiteTopicMemory
+from wasel_runtime.front_door import FrontDoorRuntime
+from wasel_runtime.order_task import OrderTask
 
 MERCHANT = MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant")
-ORDER_PROMPT = "Please send the order details: customer, phone, address and price."
-GONE = "This draft could not be reopened. Please start a new order."
 
 
 class Clock:
@@ -57,73 +54,6 @@ class Log:
             }
         )
         return result
-
-
-class OrderTask:
-    """The playground's real intake conversation behind the front door."""
-
-    def __init__(self, app, finished=None, conversation_for=None):
-        self.app, self.sessions, self.shown = app, {}, {}
-        self.finished = finished or _order_finished
-        self.conversation_for = conversation_for or _conversation
-
-    async def start(self, topic):
-        session = self.app.new_session()
-        self.sessions[topic.topic_id] = session.id
-        return TaskReply(texts=(ORDER_PROMPT,))
-
-    async def receive(self, topic, text):
-        session = self.app.sessions.get(self.sessions.get(topic.topic_id))
-        if session is None:
-            return TaskReply(texts=(GONE,), finished=True)
-        shown = self.shown.setdefault(session.id, {e["id"] for e in session.transcript})
-        try:
-            # App.turn runs its own event loop; keep it off the front door's. Its returned
-            # view also carries derived lines (the submission outcome), so read that.
-            view = await asyncio.to_thread(self.app.turn, session, text)
-        except ValueError as refusal:
-            return TaskReply(texts=(str(refusal),))
-        entries = (view or {}).get("transcript") or session.transcript
-        new = [e for e in entries if e.get("role") in ("agent", "system") and e["id"] not in shown]
-        shown.update(e["id"] for e in entries)
-        replies = tuple(e["text"] for e in new)
-        return TaskReply(texts=replies, finished=self.finished(session))
-
-    async def save_draft(self, topic):
-        """The real order state (CR-4b step 1), so a draft survives a server restart."""
-        session = self.app.sessions.get(self.sessions.get(topic.topic_id))
-        if session is None:
-            return json.dumps({})
-        return json.dumps({"conversation": self.conversation_for(session).save()})
-
-    async def resume(self, topic, draft):
-        saved = json.loads(draft or "{}").get("conversation")
-        if saved is None:
-            return TaskReply(texts=(GONE,), finished=True)
-        session = self.app.new_session()
-        temporary = session.id
-        self.conversation_for(session).load(saved)
-        # Loading restores the order's own id; file the session under it.
-        self.app.sessions.pop(temporary, None)
-        self.app.sessions[session.id] = session
-        self.sessions[topic.topic_id] = session.id
-        self.shown[session.id] = {e["id"] for e in session.transcript}
-        last = next((e["text"] for e in reversed(session.transcript) if e["role"] == "agent"), None)
-        return TaskReply(texts=("Here is where you left off:\n" + last if last else ORDER_PROMPT,))
-
-
-def _conversation(session):
-    from workflow import conversation
-
-    return conversation(session)
-
-
-def _order_finished(session):
-    """Confirmed, submitted or cancelled: the order task is over."""
-    from workflow import conversation
-
-    flow = conversation(session)
-    return bool(flow.submission_started or flow.confirmed_saved or session.cancelled)
 
 
 class PickupTask:
@@ -178,11 +108,13 @@ class SimulatedCoordination:
 
 
 class FrontDoorHost:
-    def __init__(self, app, directory: Path, order_finished=None, conversation_for=None):
+    def __init__(self, app, directory: Path, *, upgrade=False):
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / "front-door.sqlite3"
         if not path.exists():
             SQLiteDatabase.initialize(path, dataset="synthetic")
+        elif upgrade:
+            SQLiteDatabase.upgrade(path, dataset="synthetic")
         self.memory = SQLiteTopicMemory(SQLiteDatabase(path, dataset="synthetic"))
         self.clock, self.log = Clock(), Log()
         self.coordination = SimulatedCoordination()
@@ -192,17 +124,29 @@ class FrontDoorHost:
             self.clock,
             count_cases=lambda person: len(self.coordination.open),
         )
-        handlers = {TopicKind.ORDER: OrderTask(app, order_finished, conversation_for)}
+        # The old playground format carried no account envelope; it only ever used this
+        # invented account. The application task binds it explicitly and rewrites on resume.
+        from core import simulated_account
+
+        account = simulated_account()
+        handlers = {
+            TopicKind.ORDER: OrderTask(
+                lambda topic: app,
+                self.memory,
+                legacy_account=(account.merchant_id, account.actor_id),
+            )
+        }
         if getattr(app, "pickup", None) is not None:
             handlers[TopicKind.PICKUP] = PickupTask(app.pickup)
         self.door = FrontDoor(
             self.memory, self.log, handlers, self.coordination, self.clock, outbox=self.outbox
         )
-        self.lock = threading.Lock()
+        self.runtime = FrontDoorRuntime(self.door)
+        self.lock = self.runtime.lock
         self.routes = []
 
     def _run(self, event):
-        routed = asyncio.run(self.door.receive(event))
+        routed = self.runtime.receive(event)
         self.routes.append(routed.route)
         return self.view()
 
@@ -245,7 +189,7 @@ class FrontDoorHost:
     def advance(self, hours):
         """Test control: move the front door's clock and run the draft timings."""
         self.clock.offset += timedelta(hours=float(hours))
-        handled = asyncio.run(self.door.run_due())
+        handled = self.runtime.run_due()
         self.routes.append(f"advanced {hours} h, {handled} timed actions")
         return self.view()
 
@@ -268,4 +212,7 @@ class FrontDoorHost:
             "clock_offset_hours": self.clock.offset.total_seconds() / 3600,
             "routes": self.routes[-10:],
             "pickup_available": TopicKind.PICKUP in self.door.handlers,
+            "timer_error": type(self.runtime.timer_error).__name__
+            if self.runtime.timer_error
+            else None,
         }

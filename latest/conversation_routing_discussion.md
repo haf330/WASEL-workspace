@@ -97,12 +97,15 @@ with costs in the application's usage ledger (no spending limit, every call reco
 six-calls-per-message limit kept; the playground then calls the application's version; (3) an
 application order task on the front door with real drafts and a timer for the draft rules.
 Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`). Step 2 moved in app `64fd0c5`; playground
-startup now supplies an unlimited application ledger. Offline verification is complete;
-post-move live replay still awaits its own go-ahead. Step 3 is not started.
+startup now supplies an unlimited application ledger. CR13 replay passed. Step 3 now adds
+the application order task, active-state checkpoints and serialized automatic timer; offline
+verification is complete. The final composition is not yet live-checked.
 
 **CR13 — post-move replay authorized (owner, 2026-11-15: “go on”).** One short invented
 order replay after CR-4b step 2, through the front door and application turn with usage
 recording. No real company/channel or geography calls. Step 3 follows under CR12.
+Result: summary, confirmation, one background job and closed topic in 2 calls,
+USD 0.000603715; intake-only mode, no semantic-review call.
 
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
@@ -136,8 +139,8 @@ to the right work.
   coordination messages.
 - **CR-3 Drafts — done 2026-11-16 (app `261feb1`).** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
   draft from the menu.
-- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b steps 1–2 implemented offline (state restore and application order turn);
-  post-move replay pending, then step 3 (application task and automatic draft timer).
+- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b steps 1–3 implemented (state restore, application order turn, application task/timer).
+  Step 2 live replay passed; step 3 composition is offline-checked, live check pending.
 
 ## Related input — Moustafa's review notes (2026-11-15)
 
