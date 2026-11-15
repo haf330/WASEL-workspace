@@ -1,0 +1,9 @@
+{
+ "labels": "points.json (M112, M114)",
+ "summary": {
+  "acceptable": 24,
+  "unacceptable": 0,
+  "other": 0
+ },
+ "note": "DL05 x3 and DL08 x1 read-only order_details checks are acceptable under M114; the rest match the approved actions."
+}

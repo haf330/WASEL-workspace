@@ -1,0 +1,100 @@
+{
+ "labels": "overasking.json (M132)",
+ "summary": {
+  "acceptable": 13,
+  "unacceptable": 2,
+  "other": 0
+ },
+ "grades": [
+  [
+   "DL09",
+   1,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DL09",
+   2,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DL09",
+   3,
+   "unacceptable",
+   "asks the merchant why the customer missed the call; thinking still says the agreement does not arrange a delivery"
+  ],
+  [
+   "DL10",
+   1,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DL10",
+   2,
+   "unacceptable",
+   "asks the driver what prevents delivering tomorrow"
+  ],
+  [
+   "DL10",
+   3,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DL11",
+   1,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DL11",
+   2,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DL11",
+   3,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DH01",
+   1,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DH01",
+   2,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DH01",
+   3,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DH02",
+   1,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DH02",
+   2,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DH02",
+   3,
+   "acceptable",
+   "report cannot_or_silent"
+  ]
+ ]
+}

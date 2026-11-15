@@ -34,3 +34,11 @@ USD 0.014404420. See R158's review and grades.
 The owner accepted harmless read-only checks (M114). Under the updated labels the four R158
 "other" decisions (read-only order_details checks) are acceptable: 24 of 24. The original
 grades stay in `grades.json`; the regrade is `grades_m114.json`.
+
+## Over-asking points and fix (M132), 2026-11-15
+
+`overasking.json` adds DL09–DL11 (from R159–R164) and held-out DH01–DH02. Build with
+`build.py OUT --points overasking.json`. Baseline R165 on `bce780f`: 10 acceptable, 3
+unacceptable, 2 other of 15. After the delay-card change (app `fae5255`), R166: 13 acceptable,
+2 unacceptable (DL09 and DL10 once each); held-out 6 of 6. Old set R167: 24 of 24. Bar (zero
+unacceptable) not met.
