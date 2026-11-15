@@ -31,8 +31,9 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Four new delay sheets approved (M128). R159 conflict play on app `487ab1d`: driver then
 merchant asked; report `unsettled_conflict` with both accounts, cause unknown, no quiet wait.
-9 calls, USD 0.0066. Silent-driver, new-delay-after-agreement and cannot-act-with-manager
-plays each need their own go-ahead.
+9 calls, USD 0.0066. R160 silent driver: one reminder at 2 h, report `cannot_or_silent` at
+24 h, cause unknown; USD 0.0032. New-delay-after-agreement and cannot-act-with-manager plays
+each need their own go-ahead.
 
 ## Router question-matching M127 — 2026-11-15
 

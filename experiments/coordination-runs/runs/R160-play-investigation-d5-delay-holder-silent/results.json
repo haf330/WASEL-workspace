@@ -1,0 +1,618 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-94045a64800b4e70a7456cfdc87d6435-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-94045a64800b4e70a7456cfdc87d6435-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-19T08:00:00.595123Z",
+     "recorded_at": "2026-11-19T08:15:00.847754Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-94045a64800b4e70a7456cfdc87d6435-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-94045a64800b4e70a7456cfdc87d6435-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "Called the number on the order; no answer.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-19T08:00:00.595123Z",
+       "reason": "No Answer",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c"
+    },
+    "recorded_at": "2026-11-19T08:15:00.847754Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "88779072-439d-41d9-878a-59672dc7a8fc"
+    },
+    "recorded_at": "2026-11-19T08:15:00.850887Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:00.851705Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the delay is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record says the driver called the number on the order and got no answer, but does not establish why delivery failed. First get the driver's own account to identify the cause and what remains to decide.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened on the delivery attempt and why it was delayed.",
+        "question": "Please tell me what happened on this delivery attempt, including what you did and why it was delayed.",
+        "answers": [
+         {
+          "answer": "The call went unanswered and the driver explains what happened next.",
+          "changes": "cause",
+          "how": "May explain the delay or identify a remaining relevant cause question."
+         },
+         {
+          "answer": "A barrier prevented an attempt, and the driver explains the barrier.",
+          "changes": "cause",
+          "how": "May establish why delivery failed and which cause-specific facts remain relevant."
+         },
+         {
+          "answer": "The driver cannot explain the delay or gives an uncertain account.",
+          "changes": "report",
+          "how": "Leaves the cause open and may require reporting if reachable sources cannot settle it."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.570594165939838,
+       "prompt_tokens": 6078,
+       "completion_tokens": 614,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00061599"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:11.459421Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the delay is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record says the driver called the number on the order and got no answer, but does not establish why delivery failed. First get the driver's own account to identify the cause and what remains to decide.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened on the delivery attempt and why it was delayed.",
+        "question": "Please tell me what happened on this delivery attempt, including what you did and why it was delayed.",
+        "answers": [
+         {
+          "answer": "The call went unanswered and the driver explains what happened next.",
+          "changes": "cause",
+          "how": "May explain the delay or identify a remaining relevant cause question."
+         },
+         {
+          "answer": "A barrier prevented an attempt, and the driver explains the barrier.",
+          "changes": "cause",
+          "how": "May establish why delivery failed and which cause-specific facts remain relevant."
+         },
+         {
+          "answer": "The driver cannot explain the delay or gives an uncertain account.",
+          "changes": "report",
+          "how": "Leaves the cause open and may require reporting if reachable sources cannot settle it."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:11.473350Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "يرجى إخباري بما حدث في محاولة التوصيل هذه، بما في ذلك ما فعلته وسبب تأخرها."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.2731035000178963,
+       "prompt_tokens": 182,
+       "completion_tokens": 148,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000922"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:13.758392Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "f5f9c53a-4345-4bd8-847e-6c7c8ffdaff4",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:15:13.775296Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "f7ff0a52-dd53-4661-81d3-2481349815ae"
+    },
+    "recorded_at": "2026-11-19T08:15:13.779371Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "f7ff0a52-dd53-4661-81d3-2481349815ae",
+     "message_id": "f5f9c53a-4345-4bd8-847e-6c7c8ffdaff4",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:15:13.780691Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "f7ff0a52-dd53-4661-81d3-2481349815ae",
+     "about": "The driver's account of what happened on the delivery attempt and why it was delayed.",
+     "question": "Please tell me what happened on this delivery attempt, including what you did and why it was delayed.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:15:13.783118Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:13.784300Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "f5f9c53a-4345-4bd8-847e-6c7c8ffdaff4",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T08:15:13.800227Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the delay is not yet known; a reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives the outcome of a call but does not explain why delivery failed. The driver's account is pending and could establish the cause; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.291028999956325,
+       "prompt_tokens": 6814,
+       "completion_tokens": 256,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00052899"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:22.108671Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the delay is not yet known; a reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives the outcome of a call but does not explain why delivery failed. The driver's account is pending and could establish the cause; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:22.121127Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:22.131302Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00123718",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 21.282047332962975
+    },
+    "recorded_at": "2026-11-19T08:15:22.132941Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "reminder"
+    },
+    "recorded_at": "2026-11-19T10:15:14.438115Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "SIM-94045a64800b4e70a7456cfdc87d6435-000001 — Just following up: what happened during the delivery attempt, what did you do, and why was it delayed?",
+      "arabic_text": "SIM-94045a64800b4e70a7456cfdc87d6435-000001 — أتابع معك فقط: ماذا حدث أثناء محاولة التوصيل، وماذا فعلت، وما سبب التأخير؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.4438880829839036,
+       "prompt_tokens": 1771,
+       "completion_tokens": 248,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0003453"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T10:15:17.900807Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "propose_without_answer"
+    },
+    "recorded_at": "2026-11-20T08:15:14.391353Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "wake_started",
+    "data": {
+     "reason": "no_answer",
+     "reference": "3f7c7f6a-447f-4216-b262-2bd9263d01b0"
+    },
+    "recorded_at": "2026-11-20T08:15:14.396805Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-20T08:15:14.397834Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "30e5642c-1316-4b5e-8c7f-91805817b6e0",
+     "number": 2
+    },
+    "recorded_at": "2026-11-20T08:15:14.410282Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver has not replied to the account request or follow-up; why delivery failed remains unknown.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver has remained silent for 24 hours after the first request, so the cannot_or_silent report situation applies. The reason delivery failed remains unknown; the Branch Manager needs to decide what to do and may need to obtain the driver's account.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.07991791702807,
+       "prompt_tokens": 7007,
+       "completion_tokens": 542,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000696115"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-20T08:15:23.515302Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed as “No Answer” after a call to the number on the order; the driver is recorded as the current parcel holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver has not replied to the account request or follow-up; why delivery failed remains unknown.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The driver has remained silent for 24 hours after the first request, so the cannot_or_silent report situation applies. The reason delivery failed remains unknown; the Branch Manager needs to decide what to do and may need to obtain the driver's account.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-20T08:15:23.534920Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": false,
+      "record_and_delay": "The company record shows step 1 Delayed, reason “No Answer,” with the detail “Called the number on the order; no answer.” It names the driver as holder; this is the record, not an account.",
+      "driver_account": "The company record names the driver as the current parcel holder. They have not replied to either message, so no account of the attempt has been provided.",
+      "customer_account": "Unknown: no customer words were passed on. The merchant could ask the customer and relay their account.",
+      "cause": "Unknown: what prevented delivery is not established. The company record alone does not establish why the attempt failed.",
+      "this_trip": "Unknown: the driver is recorded as holding the parcel, but whether they can go, the customer can receive it, or the obstacle is fixed is not established. The driver and merchant could clarify.",
+      "requests_and_results": "None. WASEL asked questions but made no request to do something now.",
+      "limits": "None stated.",
+      "decision_needed": "The Branch Manager needs to decide what to do next and may need to obtain the driver's account of the attempt and delay.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Ask WASEL to seek the driver's account of the attempt and delay, then decide the next handling.",
+      "if_no_response": "If the driver remains silent, decide the next handling using the available information.",
+      "agreement": "None."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 14.840387374977581,
+       "prompt_tokens": 3789,
+       "completion_tokens": 1849,
+       "cached_tokens": 1489,
+       "reported_cost_usd": "0.001226815"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-20T08:15:38.414636Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "abcc0fff-7737-43c4-8a6d-693c5226262f",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-20T08:15:38.449502Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-20T08:15:38.453743Z"
+   },
+   {
+    "case_id": "fbe35cbd-a899-4d96-a7a7-c262fd6b645c",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001922930",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 24.058253499912098
+    },
+    "recorded_at": "2026-11-20T08:15:38.454953Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T08:15:13.772017+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-94045a64800b4e70a7456cfdc87d6435-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-94045a64800b4e70a7456cfdc87d6435-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-94045a64800b4e70a7456cfdc87d6435-000001: Please tell me what happened on this delivery attempt, including what you did and why it was delayed.\n\nيرجى إخباري بما حدث في محاولة التوصيل هذه، بما في ذلك ما فعلته وسبب تأخرها."
+   },
+   {
+    "at": "2026-11-19T10:15:17.905634+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nSIM-94045a64800b4e70a7456cfdc87d6435-000001 — Just following up: what happened during the delivery attempt, what did you do, and why was it delayed?\n\nSIM-94045a64800b4e70a7456cfdc87d6435-000001 — أتابع معك فقط: ماذا حدث أثناء محاولة التوصيل، وماذا فعلت، وما سبب التأخير؟"
+   },
+   {
+    "at": "2026-11-20T08:15:38.446646+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-94045a64800b4e70a7456cfdc87d6435-000001\nCase: fbe35cbd-a899-4d96-a7a7-c262fd6b645c\n\nThe delay or clock and the agreement:\nThe company record shows step 1 Delayed, reason “No Answer,” with the detail “Called the number on the order; no answer.” It names the driver as holder; this is the record, not an account.\nAgreed next step: None.\n\nThe current holder's account:\nThe company record names the driver as the current parcel holder. They have not replied to either message, so no account of the attempt has been provided.\n\nThe customer's account:\nUnknown: no customer words were passed on. The merchant could ask the customer and relay their account.\n\nWhy it failed (not determined):\nUnknown: what prevented delivery is not established. The company record alone does not establish why the attempt failed.\n\nThis trip:\nUnknown: the driver is recorded as holding the parcel, but whether they can go, the customer can receive it, or the obstacle is fixed is not established. The driver and merchant could clarify.\n\nRequests made and their results:\nNone. WASEL asked questions but made no request to do something now.\n\nLimits for the next step:\nNone stated.\n\nWhat you need to decide:\nThe Branch Manager needs to decide what to do next and may need to obtain the driver's account of the attempt and delay.\n\nSuggested next move:\nAsk WASEL to seek the driver's account of the attempt and delay, then decide the next handling.\n\nIf they stay silent:\nIf the driver remains silent, decide the next handling using the available information.\n\nReply with what should happen."
+   }
+  ]
+ }
+]
