@@ -107,7 +107,7 @@ to the right work.
 - **CR-2 Holding coordination for busy merchants — done 2026-11-16 (app `d44816e`); coordination labels per CR9 in app `2d90ccd`.** CR4 notice with Answer now / After this
   order, held messages released as one numbered message, CR3 clock start, CR8 labels on
   coordination messages.
-- **CR-3 Drafts.** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
+- **CR-3 Drafts — done 2026-11-16 (app `261feb1`).** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
   draft from the menu.
 - **CR-4 Connect the real intake and pickup conversations and the playground**, then a live
   check of the whole path.

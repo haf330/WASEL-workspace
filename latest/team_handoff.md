@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `2d90ccd`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `261feb1`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -36,6 +36,14 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 `experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
+
+## Drafts CR-3 — 2026-11-16
+
+App `261feb1` (CI green): saved orders keep their task data (schema 15) and reopen from the menu
+offer, an Open draft button or Back to my task, labelled “Draft order from <date>”;
+`FrontDoor.run_due()` applies `DraftTimings` (idle order 24 h → draft, idle pickup → closed,
+day-6 reminder, day-7 deletion of the data). 9 new offline checks, 2,175 tests pass. The
+runtime does not yet call `run_due`, and the real intake state connects in CR-4.
 
 ## Merchant outbox CR-2 — 2026-11-16
 

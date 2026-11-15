@@ -28,6 +28,8 @@ day 6 with Open draft / Delete now, deletion of the draft data after 7 days (a r
 customer data stays). Drafts are labelled “Draft order from <date>”. Timings are settings.
 The real intake state is connected in CR-4; tests use stand-ins. Offline tests only.
 
+**Result:** app `261feb1`, CI green; 9 new checks, 2,175 tests pass; dashboard 43 of 76.
+
 ## Hold coordination for busy merchants (CR-2) — intention, 2026-11-16
 
 Owner: “Yes, build CR-2”. Bases: application `2161687`. A merchant outbox in front of the

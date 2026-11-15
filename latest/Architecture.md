@@ -37,7 +37,8 @@ to their topic, the active order or pickup, open coordination cases (through
 (`memory/topics.py`, schema 13) keeps the current topic for restarts; messages carry topic
 labels. A merchant outbox (`conversation/outbox.py`, schema 14) holds coordination messages to a
 merchant busy in an order or pickup behind one notice and releases them as one numbered message,
-restarting that merchant's timers (CR-2). Intake and pickup are not yet connected; design and
+restarting that merchant's timers (CR-2). Saved orders keep their task data as drafts with the
+CR7 timings run by `FrontDoor.run_due()` (CR-3, schema 15). Intake and pickup are not yet connected; design and
 next steps in `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
