@@ -96,7 +96,7 @@ def score(expected, attached):
     return "correct" if set(attached) == set(expected) else "partial"
 
 
-async def run(output, samples, offline):
+async def run(output, samples, offline, luna_only=False):
     from wasel_core.coordination.routing import ReplyRouter, RoutingDecision
     from wasel_core.geography.execution import GeographicLimits
 
@@ -172,7 +172,7 @@ async def run(output, samples, offline):
                 }
             router = ReplyRouter(
                 Recording(spans, log),
-                chooser=Recording(chooser, log),
+                chooser=None if luna_only else Recording(chooser, log),
                 limits=limits,
                 allowance=allowance,
                 diagnostics=reports.append,
@@ -242,15 +242,30 @@ def summarize(rows):
     }
 
 
+def agreement(rows):
+    """M117's rule: attach only when every sample of an item attached the same cases."""
+    by_item = {}
+    for row in rows:
+        by_item.setdefault(row["id"], (row["expected"], []))[1].append(tuple(row["attached"]))
+    grades = {}
+    for expected, results in by_item.values():
+        attached = list(results[0]) if len(set(results)) == 1 else []
+        grade = score(expected, attached)
+        grades[grade] = grades.get(grade, 0) + 1
+    return grades
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--luna-only", action="store_true", help="No Decisions call (M123).")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    rows = asyncio.run(run(args.output, args.samples, args.offline))
+    rows = asyncio.run(run(args.output, args.samples, args.offline, args.luna_only))
     summary = summarize(rows)
+    summary["all_samples_agree"] = agreement(rows)
     (args.output / "results.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, indent=1, ensure_ascii=False, default=str),
         encoding="utf-8",

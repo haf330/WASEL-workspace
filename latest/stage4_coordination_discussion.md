@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M123 — test Luna-only routing, 2026-11-15
+
+Owner: “Yes, test Luna”. Run the 21 approved router items with the Luna span call for every
+reply (no Decisions call), 3 samples each, about USD 0.03, with private credential loading.
+Score each sample and also the M117 rule of attaching only when all three samples agree.
+Same labels and pass bar. No product change in this run.
+
 ## M122 — rework the Decisions question and rerun, 2026-11-15
 
 Owner: “go for it”, after M121 failed on holds. Replace the one choice-with-“unclear” question
