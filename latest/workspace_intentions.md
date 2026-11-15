@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Resume CR-4b step 2 after Claude's limit — intention, 2026-11-15
+
+Owner asks to continue Claude's interrupted work. Bases: application `64fd0c5`, workspace
+`ddc99f5` (both fetched and match origin/main). Finish the playground startup wiring to
+an unlimited application usage ledger; preserve existing per-call records. Update the
+application docs and affected workspace status/dashboard. Verify offline and publish both
+repositories. No paid replay without its separate CR12 go-ahead; step 3 stays separate.
+
 ## Independent held-out geography set — intention, 2026-11-15
 
 Bases: application `98483fc`, workspace `de50569`. M136. Write 30–50 new addresses (not reused
