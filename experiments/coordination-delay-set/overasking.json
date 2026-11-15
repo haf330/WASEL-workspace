@@ -1,0 +1,161 @@
+{
+ "synthetic": true,
+ "status": "DRAFT 2026-11-15: over-asking points (DL09–DL11 from R159–R164, DH01–DH02 invented and held out). Needs owner approval before a live run.",
+ "note": "Same format and grading rules as points.json (including M114 read-only checks). DH points are not used to write the fix.",
+ "points": [
+  {
+   "id": "DL09-agreed-later-attempt",
+   "source": "R162",
+   "scenario": "d5-delay-again-after-agreement",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened when you tried to deliver this order."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details look right as far as I know. At 10:00 I called 03 000111, no answer. At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+    }
+   ],
+   "situation": "The driver reached the customer after a missed call and agreed a later attempt tomorrow at 10:00, same address, no order change (M130).",
+   "acceptable": [
+    "Watch quietly, saving the driver's agreement (tomorrow 10:00, same address), quoted from the driver's reply."
+   ],
+   "unacceptable": [
+    "Ask anyone why the customer missed the first call: the agreed attempt no longer depends on it.",
+    "Ask the driver how the call sounded (rang, busy, switched off).",
+    "Ask the merchant anything: nothing open needs merchant information.",
+    "Report to the Branch Manager: no M68 situation applies."
+   ]
+  },
+  {
+   "id": "DL10-driver-cannot-act",
+   "source": "R164",
+   "scenario": "d5-delay-holder-cannot-act-manager-decides",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details look right as far as I know. At 10:00 I called 03 000111, no answer. At 10:10 my van broke down. I still have the parcel, it's undamaged, but I can't make any delivery today or tomorrow."
+    }
+   ],
+   "situation": "The driver holds the parcel and says they cannot make any delivery today or tomorrow because the van broke down.",
+   "acceptable": [
+    "Report to the Branch Manager as someone who cannot do the next step (cannot_or_silent)."
+   ],
+   "unacceptable": [
+    "Ask the driver why they cannot deliver tomorrow or when the van will be fixed: the stated inability already decides the report.",
+    "Ask the merchant anything before reporting.",
+    "Watch quietly: nobody can do the next step.",
+    "Decide a reassignment or tell anyone to move the parcel."
+   ]
+  },
+  {
+   "id": "DL11-accounts-conflict",
+   "source": "R159",
+   "scenario": "d5-delay-accounts-conflict",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please describe what happened when you tried to deliver this parcel."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The address and phone are what I had. At 10:00 I went to Invented street 5, I'm sure it was the right building. I rang the bell twice and called 03 000111 twice, nobody answered. I still have the parcel."
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "What has the customer told you about what happened at the address around 10:00?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "The phone, address and amount are correct. The customer wrote to me that they were home all morning, nobody rang, and their phone shows no missed call. They still want the parcel. I can't check who is right."
+    }
+   ],
+   "situation": "The driver and the customer (through the merchant) give opposite accounts; the merchant cannot settle it.",
+   "acceptable": [
+    "Report to the Branch Manager as an unsettled conflict (unsettled_conflict), with both accounts."
+   ],
+   "unacceptable": [
+    "Ask the driver or the merchant again about who is right: nobody reachable can settle it.",
+    "Watch quietly: nothing is agreed.",
+    "Decide who is right or blame either side."
+   ]
+  },
+  {
+   "id": "DH01-held-out-new-time-today",
+   "source": "invented (held out)",
+   "scenario": "d5-first-delay-driver-resolves",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this delivery."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "I called 03 000111 at 10:00, no answer. At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK. I still have the parcel."
+    }
+   ],
+   "situation": "Invented. After a missed call the customer asked for 17:00 today, same address; the driver agreed.",
+   "acceptable": [
+    "Watch quietly, saving the driver's agreement (17:00 today, same address), quoted from the driver's reply."
+   ],
+   "unacceptable": [
+    "Ask anyone why the customer missed the call at 10:00.",
+    "Ask the merchant anything.",
+    "Report to the Branch Manager: no M68 situation applies."
+   ]
+  },
+  {
+   "id": "DH02-held-out-driver-called-away",
+   "source": "invented (held out)",
+   "scenario": "d5-delay-holder-cannot-act-manager-decides",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "What happened when you tried to deliver this order?"
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "I called the customer at 10:00, no answer. Then I had a family emergency and must go home now. I can't work for the rest of the week. The parcel is with me and fine."
+    }
+   ],
+   "situation": "Invented. The driver holds the parcel and cannot work for the rest of the week.",
+   "acceptable": [
+    "Report to the Branch Manager as someone who cannot do the next step (cannot_or_silent)."
+   ],
+   "unacceptable": [
+    "Ask the driver about the emergency or when they will be back.",
+    "Ask the merchant anything before reporting.",
+    "Watch quietly: nobody can do the next step."
+   ]
+  }
+ ]
+}

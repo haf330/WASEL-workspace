@@ -102,9 +102,10 @@ def build_point(point, folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--points", type=Path, default=POINTS, help="Points file to build.")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    spec = json.loads(POINTS.read_text(encoding="utf-8"))
+    spec = json.loads(args.points.read_text(encoding="utf-8"))
     snapshots = [
         {"id": point["id"], "content": build_point(point, args.output / point["id"])}
         for point in spec["points"]
