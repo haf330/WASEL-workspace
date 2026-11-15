@@ -34,13 +34,17 @@ finish the order or save it as a draft first. The idea built from that:
 have such things”).** “After this order” waits until the order or pickup is submitted or saved;
 nothing overrides it. Revisit only if real cases show urgency.
 
+**CR3 — the merchant's silence clock starts when they are free (owner, 2026-11-15: “your
+recommendation for the clock is on point”).** For a merchant who chose “After this order”, the
+reminder and 24-hour silence clock start only when the notice is shown again after the order or
+pickup is done. With “Answer now”, or when not in an order, they start as today.
+
 The details below are open.
 
 ## Open questions
 
 1. ~~Urgent cases~~ — set aside by CR2.
-2. **Coordination clocks.** Should the 24-hour silence clock for a merchant start only when they
-   are free to answer (not in an order)?
+2. ~~Coordination clocks~~ — settled by CR3.
 3. **Drafts and retention (T001).** How long can an unfinished or saved order with customer
    details be kept; is it deleted or kept for the record when it expires; is there a reminder?
 4. **A new menu choice mid-task.** Ask “continue or drop?”, save a draft automatically, or allow a
