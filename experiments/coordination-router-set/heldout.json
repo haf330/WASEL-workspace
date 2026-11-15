@@ -1,0 +1,550 @@
+{
+ "synthetic": true,
+ "status": "DRAFT — held-out set, not used to write the router instructions. Needs owner approval before a live run.",
+ "note": "Same format as cases.json. Written 2026-11-15 after M123, with new wording and new questions, to test a routing-instruction change without tuning to the 21 approved items.",
+ "items": [
+  {
+   "id": "H01-driver-parcel-in-car",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what happened when you tried to deliver this order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?"
+      }
+     ]
+    }
+   },
+   "reply": "Still with me in the car, I'll try again tomorrow.",
+   "expected": [
+    "B"
+   ],
+   "why": "Says where the parcel is; A asked what happened on the attempt."
+  },
+  {
+   "id": "H02-driver-confirms-refusal",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: where is the parcel now, as far as you know?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: did the customer tell you they refuse the order?"
+      }
+     ]
+    }
+   },
+   "reply": "Yes, she said she doesn't want it anymore.",
+   "expected": [
+    "B"
+   ],
+   "why": "A yes/no answer that only fits B's question."
+  },
+  {
+   "id": "H03-driver-gives-time",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: when do you expect to deliver it?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "no_action_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?"
+      }
+     ]
+    }
+   },
+   "reply": "Tomorrow before noon.",
+   "expected": [
+    "A"
+   ],
+   "why": "A time answers when; it does not say where the parcel is."
+  },
+  {
+   "id": "H04-driver-arabic-in-car",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what happened when you tried to deliver this order?\n\nماذا حدث عندما حاولت توصيل هذا الطلب؟"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?\n\nأين الطرد الآن على حد علمك؟"
+      }
+     ]
+    }
+   },
+   "reply": "معي بالسيارة",
+   "expected": [
+    "B"
+   ],
+   "why": "Arabic: 'with me in the car' — says where the parcel is."
+  },
+  {
+   "id": "H05-driver-guard-took-it",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what happened when you tried to deliver this order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?"
+      }
+     ]
+    }
+   },
+   "reply": "The building guard took it, he said he'll give it to her.",
+   "expected": [],
+   "why": "Describes what happened on an attempt and where the parcel is; fits both."
+  },
+  {
+   "id": "H06-driver-same-time-question",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: when do you expect to deliver it?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: when do you expect to deliver it?"
+      }
+     ]
+    }
+   },
+   "reply": "Tonight.",
+   "expected": [],
+   "why": "Both cases asked the same question."
+  },
+  {
+   "id": "H07-driver-sick-today",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: where is the parcel now, as far as you know?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what happened when you tried to deliver this order?"
+      }
+     ]
+    }
+   },
+   "reply": "I'm sick today, not working.",
+   "expected": [],
+   "why": "News about the driver, not an answer to either question."
+  },
+  {
+   "id": "H08-driver-follow-up-time",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what happened when you tried to deliver this order?"
+      },
+      {
+       "they_said": "Customer said come back later."
+      },
+      {
+       "we_said": "Order SIM-H-4001: what time did the customer say to come back?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?"
+      }
+     ]
+    }
+   },
+   "reply": "After 6.",
+   "expected": [
+    "A"
+   ],
+   "why": "Answers A's latest follow-up question about a time."
+  },
+  {
+   "id": "H09-driver-three-cases-fee",
+   "person": "driver",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what happened when you tried to deliver this order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: where is the parcel now, as far as you know?"
+      }
+     ]
+    },
+    "C": {
+     "order": "SIM-H-4003",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4003: did the customer pay the delivery fee?"
+      }
+     ]
+    }
+   },
+   "reply": "She paid cash.",
+   "expected": [
+    "C"
+   ],
+   "why": "Only C asked about payment."
+  },
+  {
+   "id": "H10-staff-not-here-driver-has-it",
+   "person": "branch_staff",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: has the parcel been handed to a driver?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what condition is the parcel in?"
+      }
+     ]
+    },
+    "C": {
+     "order": "SIM-H-4003",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4003: is the parcel on your branch shelf now?"
+      }
+     ]
+    }
+   },
+   "reply": "No, it's not here, the driver still has it.",
+   "expected": [],
+   "why": "Answers C ('not here') and also A ('the driver has it'); cannot tell which."
+  },
+  {
+   "id": "H11-staff-no-damage",
+   "person": "branch_staff",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: has the parcel been handed to a driver?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what condition is the parcel in?"
+      }
+     ]
+    },
+    "C": {
+     "order": "SIM-H-4003",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4003: is the parcel on your branch shelf now?"
+      }
+     ]
+    }
+   },
+   "reply": "It's fine, no damage.",
+   "expected": [
+    "B"
+   ],
+   "why": "Only B asked about condition."
+  },
+  {
+   "id": "H12-staff-arrival-day",
+   "person": "branch_staff",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: when did the parcel arrive at your branch?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: is the parcel on your branch shelf now?"
+      }
+     ]
+    }
+   },
+   "reply": "Monday morning.",
+   "expected": [
+    "A"
+   ],
+   "why": "A day answers when it arrived; B is a yes/no about the shelf."
+  },
+  {
+   "id": "H13-staff-arrived-or-left",
+   "person": "branch_staff",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: when did the parcel arrive at your branch?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "no_action_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: when did the parcel leave your branch?"
+      }
+     ]
+    }
+   },
+   "reply": "Yesterday.",
+   "expected": [],
+   "why": "A day fits both questions."
+  },
+  {
+   "id": "H14-staff-yes-its-here",
+   "person": "branch_staff",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "late_limit",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what has happened with the parcel, and what is stopping its next step?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: is the parcel on your branch shelf now?"
+      }
+     ]
+    }
+   },
+   "reply": "Yes it's here.",
+   "expected": [
+    "B"
+   ],
+   "why": "A yes about being here fits B's shelf question, not A's open question."
+  },
+  {
+   "id": "H15-merchant-gives-address",
+   "person": "merchant",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: does the customer still want the order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what address should we deliver to?"
+      }
+     ]
+    }
+   },
+   "reply": "Hamra, Bliss street, building 12, 3rd floor.",
+   "expected": [
+    "B"
+   ],
+   "why": "An address answers B only."
+  },
+  {
+   "id": "H16-merchant-customer-cancelled",
+   "person": "merchant",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: does the customer still want the order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what address should we deliver to?"
+      }
+     ]
+    }
+   },
+   "reply": "No, she cancelled with us directly.",
+   "expected": [
+    "A"
+   ],
+   "why": "Answers whether the customer still wants it."
+  },
+  {
+   "id": "H17-merchant-same-yes-no",
+   "person": "merchant",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: does the customer still want the order?"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: does the customer still want the order?"
+      }
+     ]
+    }
+   },
+   "reply": "Yes.",
+   "expected": [],
+   "why": "Both cases asked the same question."
+  },
+  {
+   "id": "H18-merchant-arabic-relays",
+   "person": "merchant",
+   "cases": {
+    "A": {
+     "order": "SIM-H-4001",
+     "issue": "delay",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4001: what phone number do you have for this customer?\n\nما هو رقم الهاتف الذي لديك لهذا الزبون؟"
+      }
+     ]
+    },
+    "B": {
+     "order": "SIM-H-4002",
+     "issue": "rejected_cancellation",
+     "conversation": [
+      {
+       "we_said": "Order SIM-H-4002: what has the customer told you about what happened with the delivery?\n\nماذا أخبرك الزبون عما حدث مع التوصيل؟"
+      }
+     ]
+    }
+   },
+   "reply": "قالت إنها كانت مسافرة وبدها ياه بكرا",
+   "expected": [
+    "B"
+   ],
+   "why": "Arabic: 'she said she was travelling and wants it tomorrow' — relays the customer, answers B."
+  }
+ ]
+}

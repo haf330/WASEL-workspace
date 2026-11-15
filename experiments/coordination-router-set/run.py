@@ -96,11 +96,11 @@ def score(expected, attached):
     return "correct" if set(attached) == set(expected) else "partial"
 
 
-async def run(output, samples, offline, luna_only=False):
+async def run(output, samples, offline, luna_only=False, cases_file="cases.json"):
     from wasel_core.coordination.routing import ReplyRouter, RoutingDecision
     from wasel_core.geography.execution import GeographicLimits
 
-    spec = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
+    spec = json.loads((HERE / cases_file).read_text(encoding="utf-8"))
     if not offline:
         assert spec["status"].startswith("APPROVED"), "Live runs need approved labels."
     if offline:
@@ -261,9 +261,10 @@ def main():
     parser.add_argument("--samples", type=int, default=3)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--luna-only", action="store_true", help="No Decisions call (M123).")
+    parser.add_argument("--set", default="cases.json", help="Labelled set in this folder.")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    rows = asyncio.run(run(args.output, args.samples, args.offline, args.luna_only))
+    rows = asyncio.run(run(args.output, args.samples, args.offline, args.luna_only, args.set))
     summary = summarize(rows)
     summary["all_samples_agree"] = agreement(rows)
     (args.output / "results.json").write_text(
