@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "status": "DRAFT 2026-11-15: over-asking points (DL09–DL11 from R159–R164, DH01–DH02 invented and held out). Needs owner approval before a live run.",
+ "status": "APPROVED by the owner (haf330, 2026-11-15, M132). DH01–DH02 are held out. Score only against these labels; changing them needs owner approval.",
  "note": "Same format and grading rules as points.json (including M114 read-only checks). DH points are not used to write the fix.",
  "points": [
   {

@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M132 — over-asking points approved, baseline and fix authorized, 2026-11-15
+
+Owner: “Approve and run”. Labels in `experiments/coordination-delay-set/overasking.json` (SHA-256
+`6dc1aca542f77d5eb7ba6624e0bc5387ae42788001b8478962b86519dc17f7fe`): DL09–DL11 from R159–R164, DH01–DH02 invented and held out.
+Authorized: a baseline of the 5 points × 3 decide calls on the current app; then add to the delay
+card's decide guidance: ask only for a fact whose likely answers would change the next step
+(watchable agreement, report situation, or the manager's decision); once a no-report agreement or
+a report situation is established, do not ask about the earlier failure's cause. Cancellation
+guidance unchanged. Then 13 points (these 5 and the 8 approved) × 3. Bar: zero unacceptable.
+About USD 0.05 in all, private credential loading.
+
 ## M131 — watch a manager decision until the company record shows it, 2026-11-15
 
 Owner: “Yes, as proposed”, after R163 closed on the driver's promise. (1) When a manager decision
