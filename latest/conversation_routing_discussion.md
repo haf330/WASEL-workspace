@@ -122,7 +122,7 @@ to the right work.
   coordination messages.
 - **CR-3 Drafts — done 2026-11-16 (app `261feb1`).** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
   draft from the menu.
-- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built 2026-11-16, live check pending; CR-4b (order turn in the application) next, then a live
+- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b (order turn in the application) next, then a live
   check of the whole path.
 
 ## Related input — Moustafa's review notes (2026-11-15)

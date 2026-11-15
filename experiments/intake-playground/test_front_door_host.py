@@ -18,9 +18,16 @@ class FakeApp:
         return session
 
     def turn(self, session, text):
-        session.transcript.append({"role": "merchant", "text": text})
-        session.transcript.append({"role": "agent", "text": f"Noted: {text}"})
+        n = len(session.transcript)
+        session.transcript.append({"id": f"m{n}", "role": "merchant", "text": text})
+        session.transcript.append({"id": f"a{n}", "role": "agent", "text": f"Noted: {text}"})
         session.done = text == "confirm"
+        derived = (
+            [{"id": "submission-outcome", "role": "agent", "text": "SYNTHETIC COMPANY · Created."}]
+            if session.done
+            else []
+        )
+        return {"transcript": [*session.transcript, *derived]}
 
 
 class FakePickup:
@@ -52,6 +59,8 @@ def test_an_order_runs_the_intake_turn_behind_the_front_door(host):
     assert wasel(view)[-1]["text"].endswith("Noted: Ahmad, Hamra, 03 111222, 20 USD")
     view = host.message("confirm")
     assert view["current_topic"] is None
+    # The outcome line exists only in the returned view; it must still reach the merchant.
+    assert wasel(view)[-1]["text"].endswith("SYNTHETIC COMPANY · Created.")
 
 
 def test_a_coordination_question_waits_and_answer_now_saves_a_draft(host):

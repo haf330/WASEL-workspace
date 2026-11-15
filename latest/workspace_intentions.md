@@ -31,7 +31,8 @@ while the server runs. Offline tests with stand-in turns; the live check needs i
 
 **Result:** page and host built; 6 host checks and 91 playground tests pass; offline preview
 showed the notice, Answer now, release and back button working, and found mixed-language task
-names (fixed in app `8551ac3`). Live check pending a go-ahead.
+names (fixed in app `8551ac3`). Live check done (CR11): see
+`experiments/intake-playground/front_door_live_2026-11-16.md`.
 
 ## Drafts (CR-3) — intention, 2026-11-16
 

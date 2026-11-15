@@ -43,8 +43,11 @@ Workspace: `experiments/intake-playground/` gains `/front-door` (`front_door_hos
 `front_door.html`): one merchant chat through the application's `FrontDoor` with the real intake
 turn and pickup conversation behind it; coordination simulated by a test button; clock buttons
 for draft timings. App `8551ac3` (CI green) fixes mixed-language task names found in the
-offline preview. 6 host checks, 91 playground tests, 2,176 app tests pass. No live run yet; it
-needs the owner's go-ahead.
+offline preview. 6 host checks, 91 playground tests, 2,176 app tests pass. Live check (CR11):
+routing worked throughout (menu, labels, held question, Answer now, draft reopen, continue-or-
+save, pickup); a wrapper bug that dropped the order confirmation was fixed mid-run; a
+three-message order hit the playground's 51 KB conversation limit. Intake 28 calls, USD 0.0157.
+Record: `experiments/intake-playground/front_door_live_2026-11-16.md`.
 
 ## Drafts CR-3 — 2026-11-16
 

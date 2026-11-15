@@ -62,7 +62,7 @@ class OrderTask:
     """The playground's real intake conversation behind the front door."""
 
     def __init__(self, app, finished=None):
-        self.app, self.sessions = app, {}
+        self.app, self.sessions, self.shown = app, {}, {}
         self.finished = finished or _order_finished
 
     async def start(self, topic):
@@ -74,17 +74,17 @@ class OrderTask:
         session = self.app.sessions.get(self.sessions.get(topic.topic_id))
         if session is None:
             return TaskReply(texts=(GONE,), finished=True)
-        before = len(session.transcript)
+        shown = self.shown.setdefault(session.id, {e["id"] for e in session.transcript})
         try:
-            # App.turn runs its own event loop; keep it off the front door's.
-            await asyncio.to_thread(self.app.turn, session, text)
+            # App.turn runs its own event loop; keep it off the front door's. Its returned
+            # view also carries derived lines (the submission outcome), so read that.
+            view = await asyncio.to_thread(self.app.turn, session, text)
         except ValueError as refusal:
             return TaskReply(texts=(str(refusal),))
-        replies = tuple(
-            entry["text"]
-            for entry in session.transcript[before:]
-            if entry["role"] in ("agent", "system")
-        )
+        entries = (view or {}).get("transcript") or session.transcript
+        new = [e for e in entries if e.get("role") in ("agent", "system") and e["id"] not in shown]
+        shown.update(e["id"] for e in entries)
+        replies = tuple(e["text"] for e in new)
         return TaskReply(texts=replies, finished=self.finished(session))
 
     async def save_draft(self, topic):
