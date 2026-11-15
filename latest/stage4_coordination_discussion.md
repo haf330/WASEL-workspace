@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M129 — a delay that must report may still wait for an owed reply, 2026-11-15
+
+Owner: “Yes, fix it”, after R161. There a delay case saved a report reason while a question to
+the driver was unanswered; reporting was refused (reply owed) and waiting was refused (report
+due), so three refusals flagged it `agent_stalled`. Fix: while someone still owes a reply,
+`wait` is allowed even when a delay report is required; quiet wait and close stay refused, and
+the report is still required once the reply or the silence deadline arrives. Revises M82's
+code gate only for this case. Still open: whether a customer-requested later attempt needs the
+manager (R161), and R161's sheet times.
+
 ## M128 — four delay play sheets approved, first play authorized, 2026-11-15
 
 Owner: “Approve, play first”. Approved sheets in `experiments/coordination-play/d5_scenarios.json`:
