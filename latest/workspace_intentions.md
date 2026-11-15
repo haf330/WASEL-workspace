@@ -26,6 +26,8 @@ every incoming message with a per-person topic memory in SQLite; rules per CR1/C
 pickup and coordination behind small ports with test stand-ins. Code only, no model calls,
 offline tests, docs and dashboard. CR-2 to CR-4 are later steps.
 
+**Result:** app `2161687`, CI green; 12 new offline checks, 2,158 tests pass; dashboard 41 of 74.
+
 ## Park coordination, start routing and memory (M135) — intention, 2026-11-15
 
 Bases: application `98483fc`. Record M135, write the parked note, update the living documents;

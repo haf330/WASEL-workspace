@@ -30,6 +30,14 @@ regression comparison and its limits are in [the geography review](geography_acc
 **Pickup (Stage 3), synthetic.** Company pickup port, branch routing, merchant pickup
 confirmation conversation (live-checked) and a playground button.
 
+**Conversation routing (CR-1), synthetic.** `conversation/front_door.py` is one entry for every
+incoming message, by code rules: the continue-or-save question, menu choices, replies and taps
+to their topic, the active order or pickup, open coordination cases (through
+`coordination/entry.py`), else a fixed menu reply. A per-person topic memory
+(`memory/topics.py`, schema 13) keeps the current topic for restarts; messages carry topic
+labels. Intake and pickup are not yet connected; design and next steps in
+`conversation_routing_discussion.md`.
+
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action
   clocks record triggers atomically into one open case per order (`coordination/agent.py`,

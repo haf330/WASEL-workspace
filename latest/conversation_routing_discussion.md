@@ -92,7 +92,7 @@ pickup has its own conversation; intake state is transient (in memory); `SQLiteO
 stores conversations and messages but no workflow uses it. Nothing routes one incoming message
 to the right work.
 
-- **CR-1 Front door and topic memory.** One entry for every incoming message. A per-person topic
+- **CR-1 Front door and topic memory — done 2026-11-16 (app `2161687`).** One entry for every incoming message. A per-person topic
   memory in SQLite (current topic, waiting notice). Rules in order: a menu choice (CR5 question
   when a task is unfinished); reply-to or tap → that message's topic; current order or pickup →
   that task; open coordination cases → the existing coordination entry; otherwise a fixed menu

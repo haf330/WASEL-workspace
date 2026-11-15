@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `afca764`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `2161687`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -36,6 +36,14 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 `experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
+
+## Front door and topic memory CR-1 — 2026-11-16
+
+App `2161687` (CI green): `wasel_core/conversation/front_door.py` routes every incoming message
+by code rules (CR5 question, menu choice, reply/tap to its topic, active order or pickup, open
+coordination cases via `coordination/entry.py`, else a fixed menu reply) with a per-person
+topic memory in SQLite (schema 13, `memory/topics.py`) and CR8 labels. 12 new offline checks,
+2,158 tests pass; no model calls. Intake and pickup not yet connected. Next: CR-2.
 
 ## GitHub checks fixed — 2026-11-15
 

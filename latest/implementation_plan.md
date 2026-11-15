@@ -19,6 +19,11 @@ as accepted. Add new entries as short sections under this one.
 message routing and conversation memory (design with the owner first), then batch intake,
 change history, deployment. The three small M116 items were done under M134.
 
+**Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
+code rules and keeps each person's current topic in SQLite; offline checks only. Next: CR-2
+(holding coordination for busy merchants), CR-3 (drafts), CR-4 (connect real intake and pickup,
+then a live check). See `conversation_routing_discussion.md`.
+
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.
 
@@ -29,7 +34,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 40 of 73 tracked items. Item counts are not estimates of effort or production
+count is 41 of 74 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model
