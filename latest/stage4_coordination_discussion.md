@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M136 — independent held-out geography set, 2026-11-15
+
+Owner (Moustafa): write 30–50 new Lebanese WhatsApp-style addresses (Arabic, English, Arabizi,
+mixed-script landmarks, hard edge cases) for production readiness, not reused or paraphrased from
+the 50 in `cases.json`; separate file, same schema; check offline against the curated reference;
+no live model or Google call; do not touch haf330's files or the app. Drafts await owner review.
+
 ## M135 — park coordination and build the rest, 2026-11-15
 
 Owner: “Yes, park and move on”, after asking whether coordination is done enough. Revises M116:

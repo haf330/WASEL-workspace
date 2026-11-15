@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Independent held-out geography set — intention, 2026-11-15
+
+Bases: application `98483fc`, workspace `de50569`. M136. Write 30–50 new addresses (not reused
+or paraphrased from `cases.json`) in `experiments/geography-answer-key/heldout_cases.json`, same
+schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
+`scratch/routing-data/wasel-routing-test-v1.json` and write `heldout_review.md`; run
+`retrieval_baseline.py` and the tests. Offline only; haf330's files and the app untouched.
+
 ## Park coordination, start routing and memory (M135) — intention, 2026-11-15
 
 Bases: application `98483fc`. Record M135, write the parked note, update the living documents;
