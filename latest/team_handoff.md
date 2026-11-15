@@ -25,7 +25,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `908e99b`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `bce780f`; workspace `main` (read the SHA from Git).
 
 ## Delay plays M128 — 2026-11-15
 
@@ -40,7 +40,11 @@ M130: a customer-agreed later attempt may be watched (app `908e99b`). R162 repla
 watched quietly, new delay reported as `new_trigger_after_agreement`, no stall; the agent
 over-asked why the first call was missed. USD 0.0163. R163 cannot-act: report
 `cannot_or_silent`, manager decision passed on, driver said yes, case closed on that promise
-before the company step (owner decision pending). USD 0.0054. All four M128 situations played.
+before the company step. USD 0.0054. All four M128 situations played. M131 (app `bce780f`): a
+promised decision is watched until a newer company step shows it (`read_decision_step`); after
+24 h with none the manager gets a fixed notice and the case is flagged. 2,144 tests pass. R164
+replay closed on the In Warehouse step; USD 0.0077. Open patterns: over-asking, reports naming
+questions the agent could ask itself, English-only follow-ups.
 
 ## Router question-matching M127 — 2026-11-15
 

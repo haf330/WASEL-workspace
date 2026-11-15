@@ -13,6 +13,9 @@ Bases: application `908e99b`, workspace `d6a34b9`+. Keep a case open after a man
 that someone promised to carry out; close on a matching newer company step; after 24 hours with
 none, tell the manager (fixed text) and flag. Offline tests, docs, then one live R163 replay.
 
+**Result:** app `13c8993` and `bce780f`; 2,144 tests pass (4 new). R164 replay: the promise
+started a watch and the case closed on the In Warehouse step. USD 0.0077.
+
 ## Untested delay plays — intention, 2026-11-15
 
 Bases: application `487ab1d`, workspace `3083da5`. Draft four invented delay sheets in
