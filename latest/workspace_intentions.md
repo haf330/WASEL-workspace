@@ -14,6 +14,10 @@ Bases: application `00559df`, workspace `0559a8e`. Add
 `zdr: true`, `data_collection: deny`, no fallbacks, invented text; save responses (no key)
 in ignored scratch and a short result in the folder README. No product change.
 
+**Result:** Both refused before any model ran. Azure: BYOK-only. OpenAI: no endpoint matching zero
+data retention. Nothing charged. Under M118 the single-order path falls back to the Luna
+structured call. Result in `experiments/coordination-decisions-check/README.md`.
+
 ## Reply attribution research — intention, 2026-11-15
 
 Owner agreed to give the router each case's own conversation and relax the gate to M17,

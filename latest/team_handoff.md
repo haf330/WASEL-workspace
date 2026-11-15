@@ -27,6 +27,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `00559df`; workspace `main` (read the SHA from Git).
 
+## Reply attribution design — 2026-11-15
+
+M117 approved the layered router (channel signal, one-waiting shortcut, model with per-case
+conversation, one-tap choice, new test set). M118 chose a hybrid with OpenAI's Decisions
+API, but the M119 check found no zero-retention route for it on OpenRouter (Azure BYOK-only,
+OpenAI not zero-retention), so the Luna structured path with three-run agreement applies
+until a zero-retention Decisions route exists. Research: `reply_attribution_research_2026-11-15.md`.
+
 ## Active tasks — 2026-11-15
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |

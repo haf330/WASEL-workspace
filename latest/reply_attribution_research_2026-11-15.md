@@ -266,4 +266,6 @@ attachment is costly.
 - OpenRouter's guide says decision models return "calibrated probability distributions" but
   gives no method or metrics; OpenAI's guide recommends setting thresholds from your own
   labelled examples. https://openrouter.ai/docs/guides/features/decisions
-
+- Checked live on 2026-11-15 (M119): with `zdr: true`, `data_collection: deny` and no fallbacks,
+  the Azure endpoint is BYOK-only and the OpenAI endpoint has no zero-retention route, so both
+  requests were refused before any model ran. See `experiments/coordination-decisions-check/`.
