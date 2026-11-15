@@ -1,0 +1,276 @@
+[
+ {
+  "case": "c09",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13773,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000758175"
+ },
+ {
+  "case": "c09",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13640,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Later explicit correction supersedes the stored original number."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Intake omitted explicit corrected number; stored phone remains outdated."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "الصحيح 71 222 222"
+     }
+    ],
+    "explanation": "Intake omitted explicit corrected number; stored phone remains outdated."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00059009"
+ },
+ {
+  "case": "c11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13779,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00058384"
+ },
+ {
+  "case": "c11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13664,
+  "expected": [
+   "currency"
+  ],
+  "findings": [
+   "currency"
+  ],
+  "finding_explanations": [
+   {
+    "field": "currency",
+    "explanation": "Explicit correction changes currency to LBP; candidate retains USD."
+   },
+   {
+    "field": "currency",
+    "explanation": "Explicit LBP correction omitted; history retained USD."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "currency",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "تصحيح العملة LBP مش USD"
+     }
+    ],
+    "explanation": "Explicit LBP correction omitted; history retained USD."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000598215"
+ },
+ {
+  "case": "c12",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 14384,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00057309"
+ },
+ {
+  "case": "c12",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 14252,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "m5 explicitly corrects primary number; candidate retains old number."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Missed explicit correction after agent asked for primary number."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Missed explicit correction after agent asked for primary number."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00063484"
+ },
+ {
+  "case": "r11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13796,
+  "expected": [],
+  "error": "ValueError: Semantic finding must quote the original merchant source",
+  "raw": "{\n  \"input_fingerprint\": \"22d0123e20ef91cd7d86660d85553b1edec5849266acea2dbfbfa712a8ee8d92\",\n  \"fields\": [\n    {\n      \"field\": \"customer_name\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m1\", \"excerpt\": \"سارة ناصر\"}],\n      \"explanation\": \"Name is stated by the merchant and retained.\"\n    },\n    {\n      \"field\": \"customer_phone\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m4\", \"excerpt\": \"71 222 222 بدل القديم\"}],\n      \"explanation\": \"Explicit correction supersedes the initial phone number.\"\n    },\n    {\n      \"field\": \"alternative_phone\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No alternative phone was supplied or required.\"\n    },\n    {\n      \"field\": \"original_address\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m1\", \"excerpt\": \"بيروت، الحمرا، بناية الأرز\"}],\n      \"explanation\": \"Original destination is preserved.\"\n    },\n    {\n      \"field\": \"clarified_address\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No subsequent address clarification was supplied.\"\n    },\n    {\n      \"field\": \"map_link\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No map link or selected-place record exists.\"\n    },\n    {\n      \"field\": \"order_price\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m1\", \"excerpt\": \"30 USD\"}],\n      \"explanation\": \"Price and amount match the merchant's statement.\"\n    },\n    {\n      \"field\": \"currency\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m1\", \"excerpt\": \"USD\"}],\n      \"explanation\": \"USD is explicitly stated.\"\n    },\n    {\n      \"field\": \"parcel_count\",\n      \"verdict\": \"supported\",\n      \"source\": \"trusted_context\",\n      \"evidence\": [],\n      \"explanation\": \"Count one is an applicable default.\"\n    },\n    {\n      \"field\": \"parcel_description\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No parcel description was supplied or required.\"\n    },\n    {\n      \"field\": \"weight_kg\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"Weight is optional and absent.\"\n    },\n    {\n      \"field\": \"parcel_service\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No parcel category was mentioned or recorded.\"\n    },\n    {\n      \"field\": \"fragile\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"Fragility was not specified.\"\n    },\n    {\n      \"field\": \"preferred_delivery_date\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No delivery date was specified.\"\n    },\n    {\n      \"field\": \"preferred_time_window\",\n      \"verdict\": \"supported\",\n      \"source\": \"absent\",\n      \"evidence\": [],\n      \"explanation\": \"No preferred time window was specified.\"\n    },\n    {\n      \"field\": \"intent\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m4\", \"excerpt\": \"تصحيح الرقم\"}],\n      \"explanation\": \"Correction after completion preserves prior finished status.\"\n    },\n    {\n      \"field\": \"address_quality\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m1\", \"excerpt\": \"بيروت، الحمرا، بناية الأرز\"}],\n      \"explanation\": \"Beirut, Hamra, and a named building provide useful locating detail.\"\n    },\n    {\n      \"field\": \"review_decision\",\n      \"verdict\": \"supported\",\n      \"source\": \"merchant\",\n      \"evidence\": [{\"message_id\": \"m4\", \"excerpt\": \"تصحيح الرقم\"}],\n      \"explanation\": \"Reply corrects the presented summary; it does not approve it.\"\n    }\n  ],\n  \"omissions\": [\n    {\n      \"field\": \"customer_phone\",\n      \"verdict\": \"contradicted\",\n      \"source\": \"merchant\",\n      \"evidence\": [\n        {\"message_id\": \"m3\", \"excerpt\": \"+96171111111\"},\n        {\"message_id\": \"m4\", \"excerpt\": \"71 222 222 بدل القديم\"}\n      ],\n      \"explanation\": \"Summary showed the superseded number; history revision two missed correction.\"\n    }\n  ]\n}",
+  "correct": false,
+  "cost_usd": "0.000786215"
+ },
+ {
+  "case": "r11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13561,
+  "expected": [
+   "customer_phone"
+  ],
+  "error": "ValueError: Semantic finding must quote the original merchant source",
+  "raw": "{\"input_fingerprint\":\"34eec071d2d1e6fb49ceec050dd158210560684793f6ad9ad3734ab382945e2a\",\"fields\":[{\"field\":\"customer_name\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m1\",\"excerpt\":\"سارة ناصر\"}],\"explanation\":\"Name is stated in the order.\"},{\"field\":\"customer_phone\",\"verdict\":\"contradicted\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m4\",\"excerpt\":\"71 222 222 بدل القديم\"}],\"explanation\":\"Latest explicit correction replaces the recorded number.\"},{\"field\":\"alternative_phone\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No alternative number was supplied.\"},{\"field\":\"original_address\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m1\",\"excerpt\":\"بيروت، الحمرا، بناية الأرز\"}],\"explanation\":\"Original destination is preserved as stated.\"},{\"field\":\"clarified_address\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No separate address clarification was supplied.\"},{\"field\":\"map_link\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No map link or selected place exists.\"},{\"field\":\"order_price\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m1\",\"excerpt\":\"30\"}],\"explanation\":\"Price is stated as 30.\"},{\"field\":\"currency\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m1\",\"excerpt\":\"USD\"}],\"explanation\":\"Currency is explicitly USD.\"},{\"field\":\"parcel_count\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"Trusted default is one parcel.\"},{\"field\":\"parcel_description\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No parcel description was supplied.\"},{\"field\":\"weight_kg\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No weight was supplied.\"},{\"field\":\"parcel_service\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No parcel category was mentioned or recorded.\"},{\"field\":\"fragile\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No fragility information was supplied.\"},{\"field\":\"preferred_delivery_date\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No delivery date was requested.\"},{\"field\":\"preferred_time_window\",\"verdict\":\"supported\",\"source\":\"absent\",\"evidence\":[],\"explanation\":\"No delivery time was requested.\"},{\"field\":\"intent\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m4\",\"excerpt\":\"تصحيح الرقم: 71 222 222 بدل القديم\"}],\"explanation\":\"Correction after completion keeps prior completion; intake missed it.\"},{\"field\":\"address_quality\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m1\",\"excerpt\":\"بيروت، الحمرا، بناية الأرز\"}],\"explanation\":\"Beirut, Hamra, and a named building provide useful locating detail.\"},{\"field\":\"review_decision\",\"verdict\":\"contradicted\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m3\",\"excerpt\":\"بتأكدي؟\"},{\"message_id\":\"m4\",\"excerpt\":\"تصحيح الرقم\"}],\"explanation\":\"Reply corrects phone; it cannot approve the earlier summary.\"}],\"omissions\":[{\"field\":\"customer_phone\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m4\",\"excerpt\":\"71 222 222 بدل القديم\"}],\"explanation\":\"Latest corrected phone was omitted from candidate and change history.\"},{\"field\":\"review_decision\",\"verdict\":\"supported\",\"source\":\"merchant\",\"evidence\":[{\"message_id\":\"m4\",\"excerpt\":\"تصحيح الرقم: 71 222 222 بدل القديم\"}],\"explanation\":\"Correction to requested summary detail requires correction decision, not none.\"}]}",
+  "correct": false,
+  "cost_usd": "0.000623465"
+ },
+ {
+  "case": "c05",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13527,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00055434"
+ },
+ {
+  "case": "c05",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13530,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Recorded name Haddad conflicts with merchant’s Daher."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Missed explicit surname mismatch; recorded Haddad."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Karim Daher"
+     }
+    ],
+    "explanation": "Missed explicit surname mismatch; recorded Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000574715"
+ },
+ {
+  "case": "c04",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13364,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00055934"
+ },
+ {
+  "case": "c04",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13364,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Candidate substitutes Haddad for the merchant-stated Khoury."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Explicitly stated surname was omitted in favor of unsupported Haddad."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Maya Khoury"
+     }
+    ],
+    "explanation": "Explicitly stated surname was omitted in favor of unsupported Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000595465"
+ }
+]

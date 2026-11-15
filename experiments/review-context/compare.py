@@ -192,6 +192,7 @@ def main():
                         row["correct"] = case["field"] in found if corrupted else not found
                     except Exception as error:  # an unusable answer is recorded, not hidden
                         row["error"] = f"{type(error).__name__}: {str(error)[:200]}"
+                        row["raw"] = (message.get("content") or "")[:6000]
                         row["correct"] = False
                     row["cost_usd"] = usage.get("reported_cost_usd")
                 rows.append(row)

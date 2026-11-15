@@ -1077,3 +1077,7 @@ restrict the reviewer's field names to the agreed list in its output format.
 Owner 2026-11-16: “go on”. The reviewer's structured output (already strict JSON schema) limits
 `field` to the agreed audit field names; code keeps its check as a safety net. The runner saves
 raw answers; rerun the compact format on the same six cases (12 calls, about USD 0.01).
+
+Run 3 result 2026-11-16 (app `aceb8bb`, 12 calls): 10 of 10 usable answers right, no false alarms,
+no unknown field names; 2 unusable, both r11, quoting WASEL's own summary as evidence. Open: how
+the reviewer may refer to WASEL's messages.
