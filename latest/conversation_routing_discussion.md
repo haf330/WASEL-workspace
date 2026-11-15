@@ -39,6 +39,14 @@ recommendation for the clock is on point”).** For a merchant who chose “Afte
 reminder and 24-hour silence clock start only when the notice is shown again after the order or
 pickup is done. With “Answer now”, or when not in an order, they start as today.
 
+**CR4 — hold coordination messages while a merchant is in an order or pickup (owner, 2026-11-15:
+“Yes, hold them”).** Questions and other messages to that merchant are held; one short notice
+says how many orders need them (“2 orders need your answer”) with **Answer now** and **After this
+order**. A case that comes up while the notice waits joins the same notice. On “Answer now” or
+when the order is done, the held questions go out as one numbered message with real-world anchors
+(order number, area, customer name), and replies use the existing reply router. Drivers, staff
+and managers are unaffected.
+
 The details below are open.
 
 ## Open questions
@@ -49,8 +57,7 @@ The details below are open.
    details be kept; is it deleted or kept for the record when it expires; is there a reminder?
 4. **A new menu choice mid-task.** Ask “continue or drop?”, save a draft automatically, or allow a
    short pickup alongside an unfinished order?
-5. **Coordination messages while the topic is elsewhere.** Hold every new coordination question
-   until the merchant switches, or only the notice?
+5. ~~Coordination messages while the topic is elsewhere~~ — settled by CR4.
 6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
 7. **What the topic memory keeps** so a restart resumes: current topic, waiting notices, drafts.
 
