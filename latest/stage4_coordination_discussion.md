@@ -1,5 +1,11 @@
 # Stage 4 coordination discussion
 
+## M125 — keep all three tries agreeing, 2026-11-15
+
+Owner asked about majority vote instead. On M123's results a 2-of-3 majority would have fixed no
+misses and added one wrong attachment (D10, “my car broke down”, two tries chose case A). Owner:
+“ok we stay with the all 3.” Asking less often should come from better routing, not a looser rule.
+
 ## M124 — switch reply routing to Luna with three agreeing tries, 2026-11-15
 
 Owner: “Yes, switch”, after M123 (Luna with all three tries agreeing: 11 of 14 right, 3 held,

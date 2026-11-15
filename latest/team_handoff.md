@@ -42,6 +42,12 @@ Google stays enabled, 33 labels remain pending, and the geography dashboard is u
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
 
+## Next session — 2026-11-15
+
+Owner kept the all-three-agree rule (M125). The next-session prompt is
+`latest/next_session_prompt_2026-11-15.md`: improve the router's misses with new held-out
+test replies, then play the untested delay situations and a delay manager decision.
+
 ## Router switched to Luna (M124) — 2026-11-15
 
 App `f8f00c1`: the live router no longer calls the Decisions API. Every reply reaching a
