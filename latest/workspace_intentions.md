@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Publish reviewed geography changes — intention, 2026-11-15
+
+Owner explicitly requests pushing the reviewed local application `d1e2fe2` and
+workspace `c8c5fda` to GitHub. Preserve newer published coordination work at
+application `71776a9` and workspace `62430cd`; merge without rewriting history,
+keep the shortened living documents, verify the combined application offline,
+and push application then workspace main. No model/API evaluations, provider
+changes, deployment or unrelated untracked files are included.
+
 ## Geography acceptance and Google-off comparison — active reservation, 2026-11-14
 
 Owner: Moustafa's Codex geography session, owning `geo-engine` and `geo-providers`
