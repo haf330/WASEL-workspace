@@ -21,7 +21,8 @@ cancellation question set, `coordination-delay-set/` delay question set,
 (front door, topic records and merchant outbox, CR-1/CR-2), `coordination/` (coordinator, clocks, contacts, reply
 routing, tools, watching, `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
 role limits). `src/wasel_runtime/`: settings, composition modules for each workflow,
-`coordination_agent.py` (live models), `geography/` (OpenRouter, Google, usage ledger) and
+`coordination_agent.py` (live models), `intake_turn.py` (order-message loop, model client
+and usage records; imported by the playground), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
 ## Geography review artifacts — 2026-11-15

@@ -174,8 +174,8 @@ with tempfile.TemporaryDirectory() as tmp:
     settlement = Budget(Path(tmp) / "settlement.sqlite3")
     attempt = settlement.reserve()
     settlement.finish(attempt, {"usage": {"cost": "0.001"}})
-    check(settlement.view()["reserved_usd"] == "0.001")
-    check(Budget(Path(tmp) / "settlement.sqlite3").view()["reserved_usd"] == "0.001")
+    check(settlement.view()["reported_usd"] == "0.001")
+    check(Budget(Path(tmp) / "settlement.sqlite3").view()["reported_usd"] == "0.001")
     try:
         settlement.finish(attempt, {"usage": {"cost": "0.001"}})
     except ValueError:
@@ -185,14 +185,10 @@ with tempfile.TemporaryDirectory() as tmp:
     check(settlement.view()["reported_usd"] == "0.001")
     for _ in range(33):
         budget.reserve()
-    try:
-        budget.reserve()
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("Budget limit exceeded")
-    check(budget.view()["calls"] == 33)
-    check(Budget(Path(tmp) / "usage.sqlite3").view()["reserved_usd"] == "1.98")
+    budget.reserve()  # CR12 removed the USD 2 ceiling.
+    check(budget.view()["calls"] == 34)
+    check(Budget(Path(tmp) / "usage.sqlite3").view()["limit_usd"] == "none")
+    check(budget.view()["unknown_cost_calls"] == 34)
     check("transcript" not in Path(tmp, "usage.sqlite3").read_bytes().decode(errors="ignore"))
     # Release unreachable sqlite connection cycles before Windows fixture cleanup.
     gc.collect()

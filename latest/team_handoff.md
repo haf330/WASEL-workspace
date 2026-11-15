@@ -26,9 +26,9 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 43 of 76.
 
-**Bases:** application `main` `f023415`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `e562f9a`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -37,13 +37,18 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
 
-## CR-4b step 2: order turn in the application — 2026-11-16 (in progress)
+## CR-4b step 2 continuation — 2026-11-15
 
-App: `wasel_runtime/intake_turn.py` holds the order turn, model client and `IntakeUsage` (no
-spending limit, per-call records, optional reservation in the app usage ledger), moved from the
-playground; the playground re-exports it and its USD 2 headroom check is gone. 92 playground and
-2,181 app tests pass. Not done: README/docs, the playground start-up wiring to an app ledger, and
-the short live replay (needs a go-ahead). Step 3 not started.
+Claude moved the turn in app `64fd0c5`; app docs are `e562f9a`. This continuation finishes
+offline wiring/docs.
+Playground live startup now supplies an unlimited application `UsageLedger` (default
+`WASEL/data/intake-usage.sqlite3`); `--init-usage-ledger` creates it explicitly once,
+`--usage-ledger` selects it. Existing per-call history stays intact. The old budget
+assertions in `verify.py` now check unlimited usage. Checks: 95 playground tests,
+2,181 app tests, 55 offline harness checks, 11 README examples; scoped Ruff passes
+(existing playground E501 exceptions excluded). Dashboard regenerated, source/export
+and 43/76 totals checked structurally; no browser QA or model calls. Pending: separate
+CR12 approval for one short post-move live replay, then step 3 (application task/timer).
 
 ## CR-4b step 1: order state save and restore — 2026-11-16
 

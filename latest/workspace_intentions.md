@@ -15,6 +15,10 @@ an unlimited application usage ledger; preserve existing per-call records. Updat
 application docs and affected workspace status/dashboard. Verify offline and publish both
 repositories. No paid replay without its separate CR12 go-ahead; step 3 stays separate.
 
+**Result:** startup wiring, documentation and dashboard complete. 95 playground tests,
+2,181 app tests, 55 harness checks and 11 README examples pass. Added startup/restart
+coverage; preserved previous usage. No paid calls; replay and step 3 remain pending.
+
 ## Independent held-out geography set — intention, 2026-11-15
 
 Bases: application `98483fc`, workspace `de50569`. M136. Write 30–50 new addresses (not reused
@@ -33,8 +37,10 @@ Owner: “Yes, step 2” (CR12). Bases: application `f023415`. Move the playgrou
 (the model client with tool calls, its checks and the turn loop) into
 `wasel_runtime/intake_turn.py` unchanged; replace the playground's USD 2 budget with per-call
 records plus reservations in the application's usage ledger (no spending limit; six calls per
-message kept); the playground re-exports and calls the application's version. Proof: the
-existing playground tests unchanged, app tests, then one short live replay with its own go-ahead.
+message kept); the playground re-exports and calls the application's version. Proof: playground and app tests, then one short live replay with its own go-ahead.
+
+**Result:** app move `64fd0c5`, workspace re-exports `ddc99f5`; continuation above completes
+startup wiring/docs. Offline checks pass; post-move replay still pending.
 
 ## CR-4b step 1: save and restore order state — intention, 2026-11-16
 

@@ -22,9 +22,11 @@ change history, deployment. The three small M116 items were done under M134.
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
 messages for busy merchants behind one notice; CR-3 keeps, reopens, reminds about and deletes
-drafts. CR-4a puts the playground chat behind the front door (`/front-door`). Offline checks
-only so far. Next: CR-4 (connect real intake and pickup,
-then a live check). See `conversation_routing_discussion.md`.
+drafts. CR-4a connects real intake and pickup behind the playground front door and was
+live-checked. CR-4b step 1 saves/restores the real order state; step 2 moves the order turn
+into the application and supplies an unlimited application ledger from playground startup.
+Next: a separately authorized post-move live replay, then step 3 (application order task and
+automatic draft timer). See `conversation_routing_discussion.md`.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.

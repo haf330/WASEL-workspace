@@ -15,12 +15,18 @@ Dated notes from earlier previews (old ports, models, budgets and evidence) are 
 From the workspace root, with the application's environment (`uv sync` in `WASEL/`):
 
 ```bash
-uv run --project WASEL python experiments/intake-playground/server.py --live --port 8800
+uv run --project WASEL python experiments/intake-playground/server.py --live --init-usage-ledger --port 8800
 ```
+
+Use `--init-usage-ledger` once to create the unlimited application reservation ledger.
+Omit it on later starts; it refuses to overwrite an existing file. `--usage-ledger PATH`
+selects another ledger (default `WASEL/data/intake-usage.sqlite3`). Existing reported
+cost history stays in `scratch/intake-playground/usage.sqlite3`; no history is reset.
 
 Open http://127.0.0.1:8800/. Any free port works; a running server keeps its own
 code and sessions, so start a new port after code changes instead of reusing an old
-process. Ctrl+C stops it and loses its in-memory conversations.
+process. Ctrl+C stops it and loses ordinary in-memory conversations; front-door order drafts
+can reopen after restart when the same topic-memory directory is used.
 
 The key `OPENROUTER_API_KEY` comes from the environment or the ignored `WASEL/.env`
 (`--credentials-file PATH` for another ignored file). It never reaches the browser
@@ -31,7 +37,8 @@ no scripted fallback conversation.
 
 | Option | Effect |
 | --- | --- |
-| `--live` | Allow paid model calls (intake usage ledger). |
+| `--live` | Allow paid model calls; requires an initialized unlimited intake ledger. |
+| `--usage-ledger PATH`, `--init-usage-ledger` | Select the application reservation ledger, or explicitly create it once. |
 | `--routing-settings WASEL/examples/routing-intake.toml` | Use the real geographic resolver (Luna plus Google Places, Lebanon only) on the ignored private routing reference. Needs `--live`. Separate geographic usage ledger. |
 | `--synthetic-submission` | After the merchant confirms, create the order in the local company simulator. Never a real company or recipient. |
 | `--intake-only --background-directory scratch/intake-playground/<name>` | Confirm without geographic questions; a background worker resolves geography and submits later. Needs `--synthetic-submission`. |
@@ -74,20 +81,20 @@ order** and **Mark collected** change only the simulated company. Each new reque
 lists every order still awaiting pickup, even ones in an earlier request; that is
 playground behaviour, not the real rule (open). Pickup uses
 `WASEL/examples/pickup-luna.toml` and its own ledger `WASEL/data/pickup-usage.sqlite3`
-(run its `budget-init` once; see `WASEL/docs/pickup-coordination.md`), not the intake
-allowance. Unconfirmed pickup conversations live only in server memory.
+(run its `budget-init` once; see `WASEL/docs/pickup-coordination.md`), separate from intake usage. Unconfirmed pickup conversations live only in server memory.
 
 ## Limits and data
 
 - Invented data only. Real customer data needs answers that are still open (T001).
-- Conversations live in server memory; nothing is saved except explicit exports
-  and, with submission, the per-process SQLite files under ignored
-  `scratch/intake-playground/`.
+- Ordinary conversations live in server memory. Front-door order drafts persist in
+  its topic-memory directory. Explicit exports and synthetic submission files are
+  saved separately under ignored `scratch/`.
 - Intake spending is recorded in ignored `scratch/intake-playground/usage.sqlite3`
-  (US$2 intake allowance; keep this file). Geographic calls use the geographic
-  ledger from the routing settings, which has no spending limit but records every
-  call.
-- Per merchant turn: at most six intake model calls (US$0.36 headroom required) and,
+  with reported cost and token counts. Each new intake call also reserves US$0.06 in
+  `WASEL/data/intake-usage.sqlite3` (or `--usage-ledger`). No spending limit applies.
+  Reservations are cumulative bounds, not billed totals. Old call history stays as recorded;
+  it is not retroactively reserved. Geographic calls keep their separate ledger.
+- Per merchant turn: at most six intake model calls and,
   separately, twelve geographic model calls. 2,400 output tokens and 48 KB of
   request context per call; messages up to 6,000 bytes; 80 visible entries.
 - The server listens on loopback only with a same-origin token check. It is not an
@@ -113,11 +120,15 @@ in ignored `scratch/`.
 
 `/front-door` (same server, same options) is one merchant chat routed by the application's
 `FrontDoor`: company menu buttons (New order, Request pickup), labelled messages, tap buttons and
-a "reply to this" link. **New order** runs this playground's real intake turn and **Request
-pickup** its real pickup conversation (live only with `--live`; pickup also needs
+a "reply to this" link. **New order** runs the application's real intake turn
+(`wasel_runtime.intake_turn`, CR-4b step 2) and **Request pickup** its real pickup conversation (live only with `--live`; pickup also needs
 `--synthetic-submission`). **Coordination is simulated**: "Coordination asks (simulated)" injects
 an invented question through the merchant outbox, and replies are only recorded. The clock
-buttons move the front door's clock and run the draft timings. Drafts point at the in-memory
-intake session, so they are lost when the server stops. Topic memory goes to
+buttons move the front door's clock and run the draft timings. Order drafts store the real
+`SingleOrderConversation.save()` state and restore it after restart (CR-4b step 1); use the
+same `--front-door-directory` to reopen them. Topic memory goes to
 `--front-door-directory` (default a new folder under `scratch/front-door-playground/`).
 Offline checks: `test_front_door_host.py` (6, stand-in turns).
+
+CR-4a was live-checked before the move. A short replay of the moved turn awaits its own
+CR12 go-ahead. The application order task and automatic draft timer are step 3.

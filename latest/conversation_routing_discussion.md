@@ -96,7 +96,9 @@ application unchanged, tool calls included (a later step may convert it to struc
 with costs in the application's usage ledger (no spending limit, every call recorded) and the
 six-calls-per-message limit kept; the playground then calls the application's version; (3) an
 application order task on the front door with real drafts and a timer for the draft rules.
-Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`).
+Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`). Step 2 moved in app `64fd0c5`; playground
+startup now supplies an unlimited application ledger. Offline verification is complete;
+post-move live replay still awaits its own go-ahead. Step 3 is not started.
 
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
@@ -130,8 +132,8 @@ to the right work.
   coordination messages.
 - **CR-3 Drafts — done 2026-11-16 (app `261feb1`).** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
   draft from the menu.
-- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b (order turn in the application) next, then a live
-  check of the whole path.
+- **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b steps 1–2 implemented offline (state restore and application order turn);
+  post-move replay pending, then step 3 (application task and automatic draft timer).
 
 ## Related input — Moustafa's review notes (2026-11-15)
 

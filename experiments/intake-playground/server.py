@@ -22,6 +22,7 @@ from pydantic import ValidationError
 from wasel_core.domain.submission import SubmissionOutcome
 from wasel_core.intake.replies import submission_reply
 from wasel_runtime.geography.settings import load_credentials_file
+from wasel_runtime.geography.usage import UsageLedger
 from wasel_runtime.intake_geography import IntakeGeography, IntakeGeographySettings
 
 # CR-4b step 2: the order turn and its model client live in the application now; these names
@@ -558,7 +559,20 @@ def main():
         help="Opt in to local synthetic company creation after confirmation; never real delivery.",
     )
     parser.add_argument(
-        "--live", action="store_true", help="Allow paid model calls under separate intake budget."
+        "--live",
+        action="store_true",
+        help="Allow paid model calls with recorded intake usage; no spending limit.",
+    )
+    parser.add_argument(
+        "--usage-ledger",
+        type=Path,
+        default=ROOT / "WASEL" / "data" / "intake-usage.sqlite3",
+        help="Application reservation ledger for intake calls (no spending limit).",
+    )
+    parser.add_argument(
+        "--init-usage-ledger",
+        action="store_true",
+        help="Explicitly create a new unlimited intake ledger; refuses an existing file.",
     )
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--provider", default=PROVIDER)
@@ -589,7 +603,10 @@ def main():
             name, sep, value = line.partition("=")
             if sep and name.strip() == "OPENROUTER_API_KEY":
                 key = value.strip().strip("\"'")
-    budget = Budget(ROOT / "scratch" / "intake-playground" / "usage.sqlite3")
+    if args.init_usage_ledger:
+        UsageLedger.initialize(args.usage_ledger, None)
+    ledger = UsageLedger(args.usage_ledger, None) if args.live or args.init_usage_ledger else None
+    budget = Budget(ROOT / "scratch" / "intake-playground" / "usage.sqlite3", ledger)
     endpoint = Endpoint(
         key,
         budget,
