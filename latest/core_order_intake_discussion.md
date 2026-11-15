@@ -1073,3 +1073,7 @@ Run 2 result 2026-11-16 (app `7c0509b`, compact only, 12 calls, USD 0.0073): no 
 every usable answer right (9 of 9), 3 of 12 unusable (two unknown field names, one quote not
 from the merchant). Unusable answers also occurred in the old format (3 of 12). Proposed next:
 restrict the reviewer's field names to the agreed list in its output format.
+
+Owner 2026-11-16: “go on”. The reviewer's structured output (already strict JSON schema) limits
+`field` to the agreed audit field names; code keeps its check as a safety net. The runner saves
+raw answers; rerun the compact format on the same six cases (12 calls, about USD 0.01).
