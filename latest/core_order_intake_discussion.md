@@ -1081,3 +1081,7 @@ raw answers; rerun the compact format on the same six cases (12 calls, about USD
 Run 3 result 2026-11-16 (app `aceb8bb`, 12 calls): 10 of 10 usable answers right, no false alarms,
 no unknown field names; 2 unusable, both r11, quoting WASEL's own summary as evidence. Open: how
 the reviewer may refer to WASEL's messages.
+
+Owner 2026-11-16: “Yes, do that”. Evidence stays merchant-only: the reviewer's instructions say
+evidence quotes come only from the merchant's messages, and WASEL's own messages (such as a
+summary) are referred to in the explanation. Rerun the same 12 calls.
