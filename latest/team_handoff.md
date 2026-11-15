@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `e562f9a`; workspace `main` (read the SHA from Git).
 
+## CR-4b step 3 — active, 2026-11-15
+
+haf330's Codex session owns application order task, active-state persistence, front-door
+runtime timer and playground wiring on both `main` branches (app base `e562f9a`, workspace
+base `c2e3386`). No geography, coordination behavior or private data changes. CR13 replay
+passed: 2 calls, USD 0.000603715; exact record in the playground. Further live runs need their
+own go-ahead.
+
 ## Held-out geography set (M136) — 2026-11-15
 
 Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md`) in

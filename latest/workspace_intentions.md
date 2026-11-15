@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CR-4b step 3: application task and timer — intention, 2026-11-15
+
+Owner CR12 and “go on”. Bases: app `e562f9a`, workspace `c2e3386`. Add an application
+order-task adapter around the existing turn, with durable active-state checkpoints and real
+draft restore. Add a serialized runtime receive/timer loop; connect the playground to those
+application components. Keep existing routing, confirmation, retention timings and model
+reasoning. A host supplies trusted merchant context and integrations. Verify real-state
+restart, draft reopen/expiry, completion cleanup and timer serialization offline. No further
+paid run is authorized by the single CR13 replay.
+
 ## CR-4b post-move live replay — intention, 2026-11-15
 
 Owner: “go on”, following the separate live-replay gate. Bases: app `e562f9a`, workspace
@@ -15,6 +25,10 @@ the application's moved turn and a fresh unlimited usage ledger. At most three m
 messages / 18 intake calls, expected cost below USD 0.15 (conservative reservations at most
 USD 1.08); no Google or real company/channel. Quote every WASEL message and record actual
 usage and failures. No automatic retry run. Then continue accepted CR12 step 3 separately.
+
+**Result:** passed in 2 calls, USD 0.000603715 reported / USD 0.12 reserved; one confirmed
+background job, topic closed. Exact messages in `experiments/intake-playground/cr4b_replay_2026-11-15.md`.
+Intake-only wiring check, not a semantic-review quality test.
 
 ## Resume CR-4b step 2 after Claude's limit — intention, 2026-11-15
 
