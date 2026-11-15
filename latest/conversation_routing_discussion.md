@@ -96,7 +96,7 @@ application unchanged, tool calls included (a later step may convert it to struc
 with costs in the application's usage ledger (no spending limit, every call recorded) and the
 six-calls-per-message limit kept; the playground then calls the application's version; (3) an
 application order task on the front door with real drafts and a timer for the draft rules.
-Live checks each need their own go-ahead.
+Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`).
 
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.

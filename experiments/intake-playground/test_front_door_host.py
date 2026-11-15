@@ -42,9 +42,26 @@ class FakePickup:
         holder.pickup["conversation"].status = "confirmed"
 
 
+class FakeFlow:
+    """Stands in for the order conversation's save and load."""
+
+    def __init__(self, session):
+        self.session = session
+
+    def save(self):
+        return {"id": self.session.id, "transcript": self.session.transcript}
+
+    def load(self, saved):
+        # Like the real conversation, loading restores the order's original id.
+        self.session.id = saved["id"]
+        self.session.transcript = list(saved["transcript"])
+
+
 @pytest.fixture
 def host(tmp_path):
-    return fd.FrontDoorHost(FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done)
+    return fd.FrontDoorHost(
+        FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
+    )
 
 
 def wasel(view):
@@ -113,3 +130,24 @@ def test_the_server_actions_reach_the_host(tmp_path):
     assert view["current_topic"] == "order"
     with pytest.raises(ValueError):
         front_door_action(server, "/api/fd/nothing", {})
+
+
+def test_a_draft_reopens_after_a_server_restart(tmp_path):
+    app = FakeApp()
+    first = fd.FrontDoorHost(
+        app, tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
+    )
+    first.menu("order")
+    first.message("Ahmad, Hamra")
+    first.advance(25)  # idle: saved as a draft
+    restarted = fd.FrontDoorHost(
+        FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done, conversation_for=FakeFlow
+    )
+    restarted.clock.offset = first.clock.offset
+    draft = restarted.view()["drafts"][0]["id"]
+    view = restarted.tap(f"topic:open:{draft}", "Open draft")
+    assert view["current_topic"] == "order"
+    assert "Here is where you left off:\nNoted: Ahmad, Hamra" in wasel(view)[-1]["text"]
+    # The next message reaches the restored order, not a lost session.
+    view = restarted.message("phone 03 111222")
+    assert wasel(view)[-1]["text"].endswith("Noted: phone 03 111222")

@@ -4,7 +4,8 @@ Order entry runs this playground's real intake turn (`App.turn`) and pickup its 
 conversation, both live only with `--live`. Coordination is SIMULATED here: a test control
 injects an invented question through the merchant outbox; the real coordinator is covered by
 the application's offline tests (CR-2). Drafts hold a pointer to the in-memory intake session,
-so they last only while this server runs (CR-4b adds durable restore). Invented data only.
+Drafts hold the order's saved state (CR-4b step 1), so they survive a restart of this server
+when the same front-door directory is used. Invented data only.
 """
 
 import asyncio
@@ -24,7 +25,7 @@ from wasel_core.memory.topics import SQLiteTopicMemory
 
 MERCHANT = MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant")
 ORDER_PROMPT = "Please send the order details: customer, phone, address and price."
-GONE = "This draft is no longer available because the playground restarted. Please start again."
+GONE = "This draft could not be reopened. Please start a new order."
 
 
 class Clock:
@@ -61,9 +62,10 @@ class Log:
 class OrderTask:
     """The playground's real intake conversation behind the front door."""
 
-    def __init__(self, app, finished=None):
+    def __init__(self, app, finished=None, conversation_for=None):
         self.app, self.sessions, self.shown = app, {}, {}
         self.finished = finished or _order_finished
+        self.conversation_for = conversation_for or _conversation
 
     async def start(self, topic):
         session = self.app.new_session()
@@ -88,16 +90,32 @@ class OrderTask:
         return TaskReply(texts=replies, finished=self.finished(session))
 
     async def save_draft(self, topic):
-        return json.dumps({"session": self.sessions.get(topic.topic_id)})
+        """The real order state (CR-4b step 1), so a draft survives a server restart."""
+        session = self.app.sessions.get(self.sessions.get(topic.topic_id))
+        if session is None:
+            return json.dumps({})
+        return json.dumps({"conversation": self.conversation_for(session).save()})
 
     async def resume(self, topic, draft):
-        session_id = json.loads(draft or "{}").get("session")
-        session = self.app.sessions.get(session_id)
-        if session is None:
+        saved = json.loads(draft or "{}").get("conversation")
+        if saved is None:
             return TaskReply(texts=(GONE,), finished=True)
-        self.sessions[topic.topic_id] = session_id
+        session = self.app.new_session()
+        temporary = session.id
+        self.conversation_for(session).load(saved)
+        # Loading restores the order's own id; file the session under it.
+        self.app.sessions.pop(temporary, None)
+        self.app.sessions[session.id] = session
+        self.sessions[topic.topic_id] = session.id
+        self.shown[session.id] = {e["id"] for e in session.transcript}
         last = next((e["text"] for e in reversed(session.transcript) if e["role"] == "agent"), None)
         return TaskReply(texts=("Here is where you left off:\n" + last if last else ORDER_PROMPT,))
+
+
+def _conversation(session):
+    from workflow import conversation
+
+    return conversation(session)
 
 
 def _order_finished(session):
@@ -160,7 +178,7 @@ class SimulatedCoordination:
 
 
 class FrontDoorHost:
-    def __init__(self, app, directory: Path, order_finished=None):
+    def __init__(self, app, directory: Path, order_finished=None, conversation_for=None):
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / "front-door.sqlite3"
         if not path.exists():
@@ -174,7 +192,7 @@ class FrontDoorHost:
             self.clock,
             count_cases=lambda person: len(self.coordination.open),
         )
-        handlers = {TopicKind.ORDER: OrderTask(app, order_finished)}
+        handlers = {TopicKind.ORDER: OrderTask(app, order_finished, conversation_for)}
         if getattr(app, "pickup", None) is not None:
             handlers[TopicKind.PICKUP] = PickupTask(app.pickup)
         self.door = FrontDoor(

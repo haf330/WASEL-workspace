@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `3384668`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `f023415`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -36,6 +36,12 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 `experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
+
+## CR-4b step 1: order state save and restore — 2026-11-16
+
+App `f023415` (CI green): `SingleOrderConversation.save()/load()` (with `Intake.save()/load()`)
+keep an unfinished order between turns; 2,181 tests. The playground's front-door drafts now store
+that state and reopen after a server restart. Next: step 2, moving the order turn into the app.
 
 ## Compact semantic review request — 2026-11-16
 

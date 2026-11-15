@@ -25,6 +25,11 @@ Owner CR12. Bases: application `3384668`. Add saving and restoring of an order c
 state (Intake and the conversation's review state) in the application; the playground's order
 drafts store that state instead of a session pointer. Offline tests only.
 
+**Result:** app `f023415` (CI green), 4 new checks, 2,181 tests; playground drafts store the
+real state and reopen after a server restart (92 playground tests). An offline check with the
+real session type found that a restored order keeps its own id; the playground now files it
+under that id.
+
 ## Compact semantic review request — intention, 2026-11-16
 
 Owner: “Yes, build it” (direction in `core_order_intake_discussion.md`, 2026-11-16). Bases:
