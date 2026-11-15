@@ -47,6 +47,16 @@ when the order is done, the held questions go out as one numbered message with r
 (order number, area, customer name), and replies use the existing reply router. Drivers, staff
 and managers are unaffected.
 
+**CR5 — a new menu choice mid-task asks first (owner, 2026-11-15: “yes that works”).** When a
+merchant picks a task from the menu while one is unfinished, one question offers **Continue** or
+**Save and start new**; the unfinished one is kept as a draft they can reopen from the menu.
+Nothing is dropped silently and no two tasks run at once; no pickup exception.
+
+**CR6 — WASEL sets its own retention defaults (owner, 2026-11-15).** The owner: we do not need to
+wait for Talabetak on how long a draft is stored and similar points; we can handle them
+ourselves. WASEL chooses its own defaults as settings, labelled as our choices; the company may
+change them later. T001 no longer blocks this design.
+
 The details below are open.
 
 ## Open questions
@@ -55,8 +65,7 @@ The details below are open.
 2. ~~Coordination clocks~~ — settled by CR3.
 3. **Drafts and retention (T001).** How long can an unfinished or saved order with customer
    details be kept; is it deleted or kept for the record when it expires; is there a reminder?
-4. **A new menu choice mid-task.** Ask “continue or drop?”, save a draft automatically, or allow a
-   short pickup alongside an unfinished order?
+4. ~~A new menu choice mid-task~~ — settled by CR5.
 5. ~~Coordination messages while the topic is elsewhere~~ — settled by CR4.
 6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
 7. **What the topic memory keeps** so a restart resumes: current topic, waiting notices, drafts.
