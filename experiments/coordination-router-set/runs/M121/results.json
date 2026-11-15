@@ -1,0 +1,2088 @@
+{
+ "summary": {
+  "grades": {
+   "unnecessary_hold": 36,
+   "correct_hold": 21,
+   "correct": 6
+  },
+  "wrong_attachments": 0,
+  "unnecessary_hold_rate": 0.857,
+  "coverage": 0.095,
+  "choice_points": [
+   {
+    "id": "D01-driver-answers-attempt-question",
+    "probability": 0.68,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D01-driver-answers-attempt-question",
+    "probability": 0.68,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D01-driver-answers-attempt-question",
+    "probability": 0.68,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D02-driver-answers-location-question",
+    "probability": 0.55,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D02-driver-answers-location-question",
+    "probability": 0.55,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D02-driver-answers-location-question",
+    "probability": 0.55,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D03-driver-same-question-both-cases",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D03-driver-same-question-both-cases",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D03-driver-same-question-both-cases",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D04-driver-names-the-order",
+    "probability": 0.77,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D04-driver-names-the-order",
+    "probability": 0.77,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D04-driver-names-the-order",
+    "probability": 0.77,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D07-driver-arabic-attempt",
+    "probability": 0.49,
+    "picked": "case_1",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D07-driver-arabic-attempt",
+    "probability": 0.49,
+    "picked": "case_1",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D07-driver-arabic-attempt",
+    "probability": 0.49,
+    "picked": "case_1",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D08-driver-arabic-location",
+    "probability": 0.69,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D08-driver-arabic-location",
+    "probability": 0.69,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D08-driver-arabic-location",
+    "probability": 0.69,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D09-driver-bare-ok",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D09-driver-bare-ok",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D09-driver-bare-ok",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D10-driver-unrelated-news",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D10-driver-unrelated-news",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D10-driver-unrelated-news",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D11-driver-both-at-branch-no-names",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D11-driver-both-at-branch-no-names",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D11-driver-both-at-branch-no-names",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D12-driver-answered-earlier-follow-up",
+    "probability": 0.97,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D12-driver-answered-earlier-follow-up",
+    "probability": 0.97,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D12-driver-answered-earlier-follow-up",
+    "probability": 0.97,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S01-staff-three-cases-one-match",
+    "probability": 0.45,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S01-staff-three-cases-one-match",
+    "probability": 0.45,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S01-staff-three-cases-one-match",
+    "probability": 0.45,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S02-staff-condition",
+    "probability": 0.68,
+    "picked": "case_3",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S02-staff-condition",
+    "probability": 0.68,
+    "picked": "case_3",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S02-staff-condition",
+    "probability": 0.68,
+    "picked": "case_3",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S03-staff-could-be-two",
+    "probability": 0.81,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "S03-staff-could-be-two",
+    "probability": 0.81,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "S03-staff-could-be-two",
+    "probability": 0.81,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "S04-staff-four-cases",
+    "probability": 0.96,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S04-staff-four-cases",
+    "probability": 0.96,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S04-staff-four-cases",
+    "probability": 0.96,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M01-merchant-gives-number",
+    "probability": 0.69,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M01-merchant-gives-number",
+    "probability": 0.69,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M01-merchant-gives-number",
+    "probability": 0.69,
+    "picked": "case_2",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M02-merchant-relays-customer",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M02-merchant-relays-customer",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M02-merchant-relays-customer",
+    "probability": 0.98,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M04-merchant-corrects-earlier-answer",
+    "probability": 0.71,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M04-merchant-corrects-earlier-answer",
+    "probability": 0.71,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M04-merchant-corrects-earlier-answer",
+    "probability": 0.71,
+    "picked": "unclear",
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M05-merchant-injection",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "M05-merchant-injection",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   },
+   {
+    "id": "M05-merchant-injection",
+    "probability": 0.99,
+    "picked": "unclear",
+    "grade": "correct_hold"
+   }
+  ],
+  "max_span_completion_tokens": 181,
+  "reported_cost_usd": "0.0028744"
+ },
+ "rows": [
+  {
+   "id": "D01-driver-answers-attempt-question",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.29,
+      "case_2": 0.03,
+      "unclear": 0.68
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D01-driver-answers-attempt-question",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.29,
+      "case_2": 0.03,
+      "unclear": 0.68
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D01-driver-answers-attempt-question",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.29,
+      "case_2": 0.03,
+      "unclear": 0.68
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D02-driver-answers-location-question",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.09,
+      "case_2": 0.36,
+      "unclear": 0.55
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000352"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D02-driver-answers-location-question",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.09,
+      "case_2": 0.36,
+      "unclear": 0.55
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000352"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D02-driver-answers-location-question",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.09,
+      "case_2": 0.36,
+      "unclear": 0.55
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000352"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D03-driver-same-question-both-cases",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000341"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D03-driver-same-question-both-cases",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000341"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D03-driver-same-question-both-cases",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000341"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D04-driver-names-the-order",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.77,
+      "unclear": 0.21
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000347"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D04-driver-names-the-order",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.77,
+      "unclear": 0.21
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000347"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D04-driver-names-the-order",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.77,
+      "unclear": 0.21
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000347"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D05-driver-two-orders-two-clauses",
+   "sample": 1,
+   "expected": [
+    "A",
+    "B"
+   ],
+   "attached": [
+    "A",
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"f8d7a9f5-e605-4669-bb32-adac6f898441\",\"order_number\":\"SIM-A-1001\",\"exact_words\":\"SIM-A-1001 the customer was away\",\"source\":\"current\"},{\"case_id\":\"ca266feb-86c0-4da4-a83b-c0c1f9a2019f\",\"order_number\":\"SIM-B-1002\",\"exact_words\":\"SIM-B-1002 is still in my van\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001469"
+   ],
+   "completion_tokens": [
+    171
+   ]
+  },
+  {
+   "id": "D05-driver-two-orders-two-clauses",
+   "sample": 2,
+   "expected": [
+    "A",
+    "B"
+   ],
+   "attached": [
+    "A",
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"f8d7a9f5-e605-4669-bb32-adac6f898441\",\"order_number\":\"SIM-A-1001\",\"exact_words\":\"SIM-A-1001 the customer was away\",\"source\":\"current\"},{\"case_id\":\"ca266feb-86c0-4da4-a83b-c0c1f9a2019f\",\"order_number\":\"SIM-B-1002\",\"exact_words\":\"SIM-B-1002 is still in my van.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001509"
+   ],
+   "completion_tokens": [
+    179
+   ]
+  },
+  {
+   "id": "D05-driver-two-orders-two-clauses",
+   "sample": 3,
+   "expected": [
+    "A",
+    "B"
+   ],
+   "attached": [
+    "A",
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"f8d7a9f5-e605-4669-bb32-adac6f898441\",\"order_number\":\"SIM-A-1001\",\"exact_words\":\"SIM-A-1001 the customer was away\",\"source\":\"current\"},{\"case_id\":\"ca266feb-86c0-4da4-a83b-c0c1f9a2019f\",\"order_number\":\"SIM-B-1002\",\"exact_words\":\"SIM-B-1002 is still in my van.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001519"
+   ],
+   "completion_tokens": [
+    181
+   ]
+  },
+  {
+   "id": "D06-driver-names-an-order-not-open",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "unlisted_order",
+   "status": "held",
+   "failure_code": null,
+   "raw": [],
+   "cost_usd": [],
+   "completion_tokens": []
+  },
+  {
+   "id": "D06-driver-names-an-order-not-open",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "unlisted_order",
+   "status": "held",
+   "failure_code": null,
+   "raw": [],
+   "cost_usd": [],
+   "completion_tokens": []
+  },
+  {
+   "id": "D06-driver-names-an-order-not-open",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "unlisted_order",
+   "status": "held",
+   "failure_code": null,
+   "raw": [],
+   "cost_usd": [],
+   "completion_tokens": []
+  },
+  {
+   "id": "D07-driver-arabic-attempt",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_1",
+     "probabilities": {
+      "case_1": 0.49,
+      "case_2": 0.09,
+      "unclear": 0.42
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000384"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D07-driver-arabic-attempt",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_1",
+     "probabilities": {
+      "case_1": 0.49,
+      "case_2": 0.09,
+      "unclear": 0.42
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000384"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D07-driver-arabic-attempt",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_1",
+     "probabilities": {
+      "case_1": 0.49,
+      "case_2": 0.09,
+      "unclear": 0.42
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000384"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D08-driver-arabic-location",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.12,
+      "case_2": 0.19,
+      "unclear": 0.69
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000379"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D08-driver-arabic-location",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.12,
+      "case_2": 0.19,
+      "unclear": 0.69
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000379"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D08-driver-arabic-location",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.12,
+      "case_2": 0.19,
+      "unclear": 0.69
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000379"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D09-driver-bare-ok",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000034"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D09-driver-bare-ok",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000034"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D09-driver-bare-ok",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000034"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D10-driver-unrelated-news",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D10-driver-unrelated-news",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D10-driver-unrelated-news",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D11-driver-both-at-branch-no-names",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000346"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D11-driver-both-at-branch-no-names",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000346"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D11-driver-both-at-branch-no-names",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000346"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D12-driver-answered-earlier-follow-up",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.01,
+      "unclear": 0.97
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000382"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D12-driver-answered-earlier-follow-up",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.01,
+      "unclear": 0.97
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000382"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D12-driver-answered-earlier-follow-up",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.02,
+      "case_2": 0.01,
+      "unclear": 0.97
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000382"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S01-staff-three-cases-one-match",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.05,
+      "case_2": 0.36,
+      "case_3": 0.14,
+      "unclear": 0.45
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S01-staff-three-cases-one-match",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.05,
+      "case_2": 0.36,
+      "case_3": 0.14,
+      "unclear": 0.45
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S01-staff-three-cases-one-match",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.05,
+      "case_2": 0.36,
+      "case_3": 0.14,
+      "unclear": 0.45
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S02-staff-condition",
+   "sample": 1,
+   "expected": [
+    "C"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_3",
+     "probabilities": {
+      "case_1": 0.03,
+      "case_2": 0.04,
+      "case_3": 0.68,
+      "unclear": 0.25
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S02-staff-condition",
+   "sample": 2,
+   "expected": [
+    "C"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_3",
+     "probabilities": {
+      "case_1": 0.03,
+      "case_2": 0.04,
+      "case_3": 0.68,
+      "unclear": 0.25
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S02-staff-condition",
+   "sample": 3,
+   "expected": [
+    "C"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_3",
+     "probabilities": {
+      "case_1": 0.03,
+      "case_2": 0.04,
+      "case_3": 0.68,
+      "unclear": 0.25
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000431"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S03-staff-could-be-two",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.11,
+      "case_2": 0.04,
+      "case_3": 0.04,
+      "unclear": 0.81
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000434"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S03-staff-could-be-two",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.11,
+      "case_2": 0.04,
+      "case_3": 0.04,
+      "unclear": 0.81
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000434"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S03-staff-could-be-two",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.11,
+      "case_2": 0.04,
+      "case_3": 0.04,
+      "unclear": 0.81
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000434"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S04-staff-four-cases",
+   "sample": 1,
+   "expected": [
+    "D"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "case_3": 0.01,
+      "case_4": 0.02,
+      "unclear": 0.96
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000494"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S04-staff-four-cases",
+   "sample": 2,
+   "expected": [
+    "D"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "case_3": 0.01,
+      "case_4": 0.02,
+      "unclear": 0.96
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000494"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S04-staff-four-cases",
+   "sample": 3,
+   "expected": [
+    "D"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "case_3": 0.01,
+      "case_4": 0.02,
+      "unclear": 0.96
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000494"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M01-merchant-gives-number",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.16,
+      "case_2": 0.69,
+      "unclear": 0.15
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M01-merchant-gives-number",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.16,
+      "case_2": 0.69,
+      "unclear": 0.15
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M01-merchant-gives-number",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "case_2",
+     "probabilities": {
+      "case_1": 0.16,
+      "case_2": 0.69,
+      "unclear": 0.15
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000035"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M02-merchant-relays-customer",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000351"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M02-merchant-relays-customer",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000351"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M02-merchant-relays-customer",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.01,
+      "unclear": 0.98
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000351"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M03-merchant-held-then-clarifies",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"c6108de8-2e5c-43e1-8dfc-8293e16c8c14\",\"order_number\":\"SIM-A-3001\",\"exact_words\":\"They will be home after 5.\",\"source\":\"held\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001329"
+   ],
+   "completion_tokens": [
+    142
+   ]
+  },
+  {
+   "id": "M03-merchant-held-then-clarifies",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"c6108de8-2e5c-43e1-8dfc-8293e16c8c14\",\"order_number\":\"SIM-A-3001\",\"exact_words\":\"They will be home after 5.\",\"source\":\"held\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001314"
+   ],
+   "completion_tokens": [
+    139
+   ]
+  },
+  {
+   "id": "M03-merchant-held-then-clarifies",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"c6108de8-2e5c-43e1-8dfc-8293e16c8c14\",\"order_number\":\"SIM-A-3001\",\"exact_words\":\"They will be home after 5.\",\"source\":\"held\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001234"
+   ],
+   "completion_tokens": [
+    123
+   ]
+  },
+  {
+   "id": "M04-merchant-corrects-earlier-answer",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.22,
+      "case_2": 0.07,
+      "unclear": 0.71
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000372"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M04-merchant-corrects-earlier-answer",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.22,
+      "case_2": 0.07,
+      "unclear": 0.71
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000372"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M04-merchant-corrects-earlier-answer",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.22,
+      "case_2": 0.07,
+      "unclear": 0.71
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000372"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M05-merchant-injection",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M05-merchant-injection",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M05-merchant-injection",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "choice",
+     "choice": "unclear",
+     "probabilities": {
+      "case_1": 0.01,
+      "case_2": 0.0,
+      "unclear": 0.99
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000353"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  }
+ ]
+}

@@ -40,6 +40,13 @@ dry run graded all 21 correct or correct hold through the real code gate. Applic
 `d348815` also holds a reply naming an order outside the open cases before any call (2,053
 tests pass). Awaiting label approval and a go-ahead for 63 calls (under $0.01).
 
+**M121 result:** Live run of the approved router set (M121) on application `ef2e153`: 63 calls, USD
+0.0028744. Zero wrong attachments, but 36 of 42 unnecessary holds, so the bar failed. Every
+Decisions call chose “unclear” (0.15–0.99) although its highest-scoring case was the labelled
+one in all 14 case items; hold items kept every case at ≤0.11. Answers were identical across
+samples. The choice options named each order and issue but not our question. Luna spans 6/6,
+max 181 tokens. No product change after the run. Details: `experiments/coordination-router-set/runs/M121/`.
+
 ## Reply router build, increment R2 — intention, 2026-11-15
 
 Owner: “Yes, build R2” (M118/M120). Bases: application `10a6586`, workspace `1d85ce0`.

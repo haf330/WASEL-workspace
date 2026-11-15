@@ -42,6 +42,15 @@ Google stays enabled, 33 labels remain pending, and the geography dashboard is u
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
 
+## Reply router live run M121 — 2026-11-15
+
+Live run of the approved router set (M121) on application `ef2e153`: 63 calls, USD
+0.0028744. Zero wrong attachments, but 36 of 42 unnecessary holds, so the bar failed. Every
+Decisions call chose “unclear” (0.15–0.99) although its highest-scoring case was the labelled
+one in all 14 case items; hold items kept every case at ≤0.11. Answers were identical across
+samples. The choice options named each order and issue but not our question. Luna spans 6/6,
+max 181 tokens. No product change after the run. Details: `experiments/coordination-router-set/runs/M121/`.
+
 ## Reply router R3 drafted — 2026-11-15
 
 Draft test set in `experiments/coordination-router-set/` (21 items: 12 driver, 4 staff, 5

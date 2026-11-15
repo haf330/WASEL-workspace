@@ -21,3 +21,9 @@ waiting case) are covered by the application's tests, not here.
 
 Offline dry run on application `d348815`, 2026-11-15: all 21 items graded correct or correct
 hold through the real code gate; D06 was held before any model call.
+
+## M121 live run, 2026-11-15 — failed on holds
+
+Zero wrong attachments, but 36 of 42 unnecessary holds: every Decisions call chose "unclear",
+although its highest-scoring case was always the right one. Luna spans 6/6 (max 181 tokens).
+USD 0.0028744. See `runs/M121/review.md`.
