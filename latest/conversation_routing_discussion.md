@@ -30,12 +30,15 @@ finish the order or save it as a draft first. The idea built from that:
   topic is. Several open coordination cases keep using the existing reply router.
 - Without buttons on the channel, numbered text choices stand in.
 
+**CR2 — no urgent cases for now (owner, 2026-11-15: “ignore urgent cases for now, say we do not
+have such things”).** “After this order” waits until the order or pickup is submitted or saved;
+nothing overrides it. Revisit only if real cases show urgency.
+
 The details below are open.
 
 ## Open questions
 
-1. **Urgent cases.** If the merchant keeps choosing “After this order”, when does the notice come
-   back, and can anything override it?
+1. ~~Urgent cases~~ — set aside by CR2.
 2. **Coordination clocks.** Should the 24-hour silence clock for a merchant start only when they
    are free to answer (not in an order)?
 3. **Drafts and retention (T001).** How long can an unfinished or saved order with customer
