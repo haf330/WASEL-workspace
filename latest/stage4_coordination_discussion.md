@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M124 — switch reply routing to Luna with three agreeing tries, 2026-11-15
+
+Owner: “Yes, switch”, after M123 (Luna with all three tries agreeing: 11 of 14 right, 3 held,
+0 wrong; Decisions 2 of 14 in M122). The live router no longer calls the Decisions API: every
+reply that reaches a model goes to the Luna span call, run three times, and attaches only when
+all three pass the code checks with the same cases. Its output cap drops from 2,000 to 900
+tokens (largest seen 299). Revises M118's hybrid; with no Decisions call, routing calls are back
+under zero retention (the M120 exception is no longer used). The 1-in-10 hold bar is not yet
+met (about 1 in 5), so the dashboard item stays white.
+
 ## M123 — test Luna-only routing, 2026-11-15
 
 Owner: “Yes, test Luna”. Run the 21 approved router items with the Luna span call for every

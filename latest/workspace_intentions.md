@@ -22,6 +22,12 @@ publication handoff. Application main is pushed; workspace includes newer `3b6a8
 The later routing safeguard passes 22 routing checks and scoped Ruff checks.
 Unrelated files stay local.
 
+## Router switch to Luna (M124) — intention, 2026-11-15
+
+Bases: application `dfd70c2`, workspace `a5d029a`. Live router: no Decisions chooser, Luna span
+call three times with agreement on cases, output cap 900, low reasoning. Keep the Decisions
+adapter code unused for now. Offline tests, docs, records. No live run.
+
 ## Reply router rework M122 — intention, 2026-11-15
 
 Bases: application `6274ec0`, workspace `8974dd1`. Change the router's Decisions call to one
