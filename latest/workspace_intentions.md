@@ -16,6 +16,11 @@ reads primary sources (WhatsApp Cloud API, helpdesk docs, email threading specs,
 abstention and clarifying questions) and writes `latest/reply_attribution_research_2026-11-15.md`.
 No product change; the router design follows after the owner reads the findings.
 
+**Result:** `latest/reply_attribution_research_2026-11-15.md` (background agent, primary
+sources). Spot-checked against Meta: interactive replies carry `context.id` of the message
+holding the button/list; list rows 10, title 24, description 72, ID 200 characters. Not
+verified from Meta: `context.id` on a free-text swipe reply. No product change.
+
 ## Living-document cleanup and Talabetak list — intention, 2026-11-15
 
 Owner approved (M116). Bases: application `00559df`, workspace `15a239a`. Move the dated
