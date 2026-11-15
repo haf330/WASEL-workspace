@@ -247,3 +247,23 @@ attachment is costly.
    outside the window with a template, give its quick-reply buttons case-specific
    payloads if per-send payloads prove possible (unverified, §1). Otherwise rely
    on `context.id` from the template's button tap.
+
+## Addendum — Decisions API through OpenRouter (2026-11-15)
+
+- OpenAI's Decisions API (`POST /v1/decisions`) returns typed answers: a predicate
+  probability, a choice from a fixed set with per-option probabilities and a confidence,
+  or a score. It runs only `gpt-6-luna`, charges $0.10 per million input tokens and nothing
+  for output, and cannot return free text or quoted spans.
+  https://developers.openai.com/api/docs/guides/decisions.md
+- OpenRouter serves it as `openai/gpt-6-luna-decisions` through its own alpha endpoint
+  `POST https://openrouter.ai/api/alpha/decisions` (fields `model`, `state`, `questions`;
+  answer types `noul`, `choice`, `score`; the shape "may change"). Its public endpoint list
+  showed two providers on 2026-11-15, Azure and OpenAI, both $0.0000001 per input token and
+  $0 output. The request accepts the standard `provider` preferences, including `zdr` and
+  `data_collection`; whether a zero-data-retention endpoint serves this model was not shown.
+  https://openrouter.ai/docs/api/api-reference/alphadecisions/submit-a-decisions-request.md
+  https://openrouter.ai/api/v1/models/openai/gpt-6-luna-decisions/endpoints
+- OpenRouter's guide says decision models return "calibrated probability distributions" but
+  gives no method or metrics; OpenAI's guide recommends setting thresholds from your own
+  labelled examples. https://openrouter.ai/docs/guides/features/decisions
+
