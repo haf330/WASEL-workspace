@@ -1,5 +1,15 @@
 # WASEL workspace instructions
 
+## Read first: living documents shortened on 2026-11-15
+
+haf330 moved every dated entry of `latest/team_handoff.md`, `workspace_intentions.md`,
+`Architecture.md`, `implementation_plan.md` and `repo_structure.md` unchanged into
+`latest/history/` (`*-2026-10-31-to-2026-11-15.md` and `*-log-to-2026-11-15.md`). Each
+document now starts with a short current-state section. The coordination agent is the
+priority (M116). If your local edits to these files conflict on pull, keep the new short
+files, put your new entry under the current-state section, and do not restore the moved
+entries. Keep new entries short and do not copy one paragraph into several documents.
+
 ## Read first: changes on 2026-11-01 (for Moustafa's agent and any returning session)
 
 haf330 changed both repositories on 2026-11-01. Read this before pulling, editing
