@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `3d9477b`; workspace `main` (read the SHA from Git).
 
+## CR14 deadline correction — active, 2026-11-15
+
+haf330's Codex session owns the small `conversation/front_door.py` / `memory/topics.py`
+draft-deadline correction found in the live test, on both `main` branches (app base
+`3d9477b`, workspace `f7fb38e`). Existing CR7 only; no model, geography, coordination or
+company rule changes. Live run is over; remaining checks are offline.
+
 ## CR-4b step 3 — implemented offline, 2026-11-15
 
 App `3d9477b`: `OrderTask` checkpoints active order state (schema 16), restores real drafts

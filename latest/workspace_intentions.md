@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Correct draft deadline text found in CR14 — intention, 2026-11-15
+
+Bases: app `3d9477b`, workspace `f7fb38e`. CR14 live run completed its state/timer paths
+(9 calls, USD 0.004708780), but a reopened draft's idle-save notice said 24 Nov while its
+stored deletion/reminder deadline was 23 Nov. Apply existing CR7: initial idle saving must
+retain the topic's last activity time, and the notice must use the stored last-change time
+plus keep_days, just as reminder/deletion do. Verify first-save and reopen timelines offline.
+No policy/model-instruction changes or additional paid run. Separately record the reply
+that exposed internal routing; do not claim that wording issue fixed.
+
 ## CR-4b final live runtime test — intention, 2026-11-15
 
 Owner: “go on then do the live test” (CR14). Bases: application `3d9477b`, workspace
