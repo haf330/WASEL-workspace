@@ -15,6 +15,10 @@ router replies (`experiments/coordination-router-set/heldout.json`, labels DRAFT
 change Luna's routing instructions in a general way (keep all three tries agreeing) and test
 once. Record the decision (M126) before the code change. No product change in this step.
 
+**Result:** held-out set approved (M126), baseline 8 of 12, 4 asked, 0 wrong. M127 change in
+app `2da25d1`: no wrong tries on either set, held-out holds per try halved, but with all three
+agreeing still 8 of 12 and 11 of 14. Bar not met. See the M127 handoff entry.
+
 ## Publish reviewed geography changes — intention, 2026-11-15
 
 Owner explicitly requests pushing reviewed application `d1e2fe2` and workspace

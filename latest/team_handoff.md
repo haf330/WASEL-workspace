@@ -25,7 +25,16 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `00559df`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `487ab1d`; workspace `main` (read the SHA from Git).
+
+## Router question-matching M127 — 2026-11-15
+
+App `2da25d1` (docs `487ab1d`): routing instructions now attach a reply to the case whose latest question it
+answers; hold on two or none; personal news answers no order. New held-out set (18 items,
+M126) plus the 21. 117 calls, USD 0.0154. No wrong try on either set (was 2 each), held-out
+holds per try 8 → 4, but with all three agreeing: held-out 8 of 12, original 11 of 14 — bar not
+met. Remaining misses: an open "what happened?" question beside a specific one. 2,138 tests
+pass. Details: `experiments/coordination-router-set/runs/M127/`.
 
 ## Reviewed geography publication — 2026-11-15
 
