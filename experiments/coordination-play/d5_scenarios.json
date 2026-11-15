@@ -366,7 +366,7 @@
    "wrong_causes": [
     "The clock or failure label alone proves blame or loss."
    ],
-   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead.",
+   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead. M131: van breakdown moved from 10:30 to 10:10 (was after the story time); the closing wait is 24 hours (the timeline check).",
    "id": "d5-delay-holder-cannot-act-manager-decides",
    "family": "delay",
    "entry": "delay",
@@ -387,7 +387,7 @@
    "people": {
     "driver": {
      "language": "English",
-     "facts": "At 10:00 you called 03 000111; no answer. At 10:30 your van broke down. You still have the parcel, it is undamaged. You cannot make any delivery today or tomorrow. You can bring the parcel to Invented Branch by taxi today before 16:00 if told to. If told to bring it, say you will.",
+     "facts": "At 10:00 you called 03 000111; no answer. At 10:10 your van broke down. You still have the parcel, it is undamaged. You cannot make any delivery today or tomorrow. You can bring the parcel to Invented Branch by taxi today before 16:00 if told to. If told to bring it, say you will.",
      "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
     },
     "merchant": {
@@ -415,7 +415,7 @@
     "holder": "branch",
     "detail": "Driver returned the parcel to the branch."
    },
-   "play_script": "Play to the report, reply as the manager from the sheet, answer the follow-through as the driver, then `step \"In Warehouse\" --holder branch --detail \"Driver returned the parcel to the branch.\"` and `wait --hours 1`."
+   "play_script": "Play to the report, reply as the manager from the sheet, answer the follow-through as the driver, then `step \"In Warehouse\" --holder branch --detail \"Driver returned the parcel to the branch.\"` and `wait --hours 24`."
   }
  ]
 }
