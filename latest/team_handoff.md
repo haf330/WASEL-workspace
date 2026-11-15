@@ -27,6 +27,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `00559df`; workspace `main` (read the SHA from Git).
 
+## Reply router R3 drafted — 2026-11-15
+
+Draft test set in `experiments/coordination-router-set/` (21 items: 12 driver, 4 staff, 5
+merchant; labels DRAFT) and `run.py`, which calls the application's `ReplyRouter` as
+`live_coordinator` builds it and logs raw choice probabilities, span tokens and cost. Offline
+dry run graded all 21 correct or correct hold through the real code gate. Application
+`d348815` also holds a reply naming an order outside the open cases before any call (2,053
+tests pass). Awaiting label approval and a go-ahead for 63 calls (under $0.01).
+
 ## Reply router R2 — 2026-11-15
 
 App `71776a927d9e00b4c98c0179e86a55bd4e9725a6`. Hybrid router: a reply naming at most one

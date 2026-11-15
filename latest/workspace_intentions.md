@@ -18,6 +18,13 @@ choice probability and token use, and scores wrong attachments, unnecessary hold
 coverage. An offline mode with scripted models checks the harness for free. Labels stay
 DRAFT until the owner approves them; the live run needs its own go-ahead. No product change.
 
+**Result:** Draft test set in `experiments/coordination-router-set/` (21 items: 12 driver, 4 staff, 5
+merchant; labels DRAFT) and `run.py`, which calls the application's `ReplyRouter` as
+`live_coordinator` builds it and logs raw choice probabilities, span tokens and cost. Offline
+dry run graded all 21 correct or correct hold through the real code gate. Application
+`d348815` also holds a reply naming an order outside the open cases before any call (2,053
+tests pass). Awaiting label approval and a go-ahead for 63 calls (under $0.01).
+
 ## Reply router build, increment R2 — intention, 2026-11-15
 
 Owner: “Yes, build R2” (M118/M120). Bases: application `10a6586`, workspace `1d85ce0`.
