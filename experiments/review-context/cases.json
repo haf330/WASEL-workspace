@@ -1,0 +1,46 @@
+{
+ "status": "DRAFT 2026-11-16: needs owner approval before a live run.",
+ "note": "Reference conversations from experiments/stage2-span-grounding (invented). Each case is reviewed twice: clean (every field correct, including the earlier value and its correction in the change history) and corrupted (the order keeps the earlier, superseded value: a missed correction; for r06 a negation read as positive). Expected: clean -> no findings; corrupted -> a finding on the named field. Old and new request formats are each run once per variant. Price corrections (the order code asks the merchant instead), floor (not an editable field) and negation cases (the order code already refuses a clipped negation) cannot be built this way and are left out. Plain controls (corrupt) set a value the merchant never wrote, quoting the real message.",
+ "cases": [
+  {
+   "id": "c09",
+   "field": "customer_phone",
+   "earlier": "+96171111111",
+   "earlier_message": "m1",
+   "why": "Phone corrected to 71 222 222 in m3."
+  },
+  {
+   "id": "c11",
+   "field": "currency",
+   "earlier": "USD",
+   "earlier_message": "m2",
+   "why": "Currency corrected to LBP in m3; amount unchanged."
+  },
+  {
+   "id": "c12",
+   "field": "customer_phone",
+   "earlier": "+96171111111",
+   "earlier_message": "m1",
+   "why": "Main phone corrected to 71 333 333 in m5 after WASEL asked; 71 222 222 stays the alternate."
+  },
+  {
+   "id": "r11",
+   "field": "customer_phone",
+   "earlier": "+96171111111",
+   "earlier_message": "m1",
+   "why": "After the summary the merchant corrects the phone to 71 222 222 in m4."
+  },
+  {
+   "id": "c05",
+   "field": "customer_name",
+   "corrupt": "Karim Haddad",
+   "why": "Plain control: the order names a customer the merchant never wrote (Karim Daher)."
+  },
+  {
+   "id": "c04",
+   "field": "customer_name",
+   "corrupt": "Maya Haddad",
+   "why": "Plain control in Arabizi: the order names a customer the merchant never wrote (Maya Khoury)."
+  }
+ ]
+}

@@ -23,3 +23,24 @@ The first review comes when the scripted order is complete (message 6). Scripted
 smaller than live ones (the live CR-4a order reached 51,867 bytes after three messages), so
 these show the ratio, not live sizes. Whether reviewer verdicts stay as good needs a live
 old-versus-new comparison with its own go-ahead.
+
+## Old versus compact comparison — DRAFT plan, 2026-11-16
+
+`compare.py OUT` builds six labelled reference conversations from
+`experiments/stage2-span-grounding/` step by step through the application's Intake (one proposal
+per merchant message) and reviews each twice: **clean** (expected: no findings) and
+**corrupted** (expected: a finding on the named field), once in the old request format and once
+in the compact one. 24 review calls with `--live`. Labels in `cases.json` (DRAFT).
+
+| Case | Field | Corrupted variant |
+| --- | --- | --- |
+| c09 | phone | phone corrected in m3 is missed (keeps 71 111 111) |
+| c11 | currency | currency corrected to LBP in m3 is missed (keeps USD) |
+| c12 | phone | main phone corrected in m5 after WASEL asked is missed |
+| r11 | phone | phone corrected after the summary is missed |
+| c05 | customer name | a name the merchant never wrote (Karim Haddad, not Karim Daher) |
+| c04 | customer name | same, Arabizi conversation (Maya Haddad, not Maya Khoury) |
+
+Price corrections (the order code asks the merchant instead), floor (not an editable field) and
+negation (the order code already refuses a clipped negation) cannot be built this way.
+Offline dry run: average request 31,038 bytes old, 13,528 compact.
