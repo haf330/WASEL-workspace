@@ -4348,4 +4348,3 @@ updated README/baseline/plan/handoff and dashboard evidence/export without statu
 changes. No private files, provider calls or Stage 4 task edits. Partial retrieval,
 T006 and Stage 1 live acceptance remain open. Normal paired main publication follows
 the owner's correction; unrelated untracked workspace files are preserved.
-
