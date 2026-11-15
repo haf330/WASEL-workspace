@@ -27,6 +27,20 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `00559df`; workspace `main` (read the SHA from Git).
 
+## Reply router R1 — 2026-11-15
+
+App `10a65860e0372972e246cbeaed4d6c3353a236f3`. Inbound messages carry optional `reply_to`
+and `choice`; outgoing messages carry up to 10 one-tap choices, omitted from fingerprints when
+empty. Receive order: tap resolves a held reply; reply-to of one of our messages attaches to
+its single open case (all closed: stays on the thread); the one case waiting for this person
+within 24 hours attaches; then the one-case path; then the Luna router with each case's own
+conversation and the M17 gate (no order number needed; a reply naming none goes to one case
+only). A hold offers “Order N” taps (order number and neutral label) plus “Something else”.
+2,040 application tests (12 new) and 31 runner checks pass; Ruff clean; the 12 frozen
+cancellation inputs are identical. Offline only: no live routing call, and no real channel
+supplies taps or reply-to yet (T009). Next: R2 Decisions adapter and router token cap
+(Decisions runs without zero retention, M120); R3 new test set and authorized live check.
+
 ## Reply attribution design — 2026-11-15
 
 M117 approved the layered router (channel signal, one-waiting shortcut, model with per-case
