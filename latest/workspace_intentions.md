@@ -28,6 +28,12 @@ Bases: application `dfd70c2`, workspace `a5d029a`. Live router: no Decisions cho
 call three times with agreement on cases, output cap 900, low reasoning. Keep the Decisions
 adapter code unused for now. Offline tests, docs, records. No live run.
 
+**Result:** App `f8f00c1`: the live router no longer calls the Decisions API. Every reply reaching a
+model goes to the Luna span call three times (900-token cap, low reasoning) and attaches only
+when all three pass the code gate with the same cases. Routing is back under zero retention.
+2,138 application tests (3 new) pass; frozen cancellation inputs unchanged. Live evidence is
+M123 (11 of 14 right, 3 held, 0 wrong); the 1-in-10 hold bar is not yet met.
+
 ## Reply router rework M122 — intention, 2026-11-15
 
 Bases: application `6274ec0`, workspace `8974dd1`. Change the router's Decisions call to one

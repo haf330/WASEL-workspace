@@ -42,6 +42,14 @@ Google stays enabled, 33 labels remain pending, and the geography dashboard is u
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
 
+## Router switched to Luna (M124) — 2026-11-15
+
+App `f8f00c1`: the live router no longer calls the Decisions API. Every reply reaching a
+model goes to the Luna span call three times (900-token cap, low reasoning) and attaches only
+when all three pass the code gate with the same cases. Routing is back under zero retention.
+2,138 application tests (3 new) pass; frozen cancellation inputs unchanged. Live evidence is
+M123 (11 of 14 right, 3 held, 0 wrong); the 1-in-10 hold bar is not yet met.
+
 ## Reply router Luna run M123 — 2026-11-15
 
 M123 Luna-only router run (app `dfd70c2`, 63 calls, USD 0.0074172). Per sample: 34 correct, 8
