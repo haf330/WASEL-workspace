@@ -38,6 +38,10 @@ uv run --project WASEL python experiments/coordination-play/play.py start d5-fir
 | `answer` | The draft's true cause and expected conclusion; hidden by default. |
 | `finish --result "What this run showed."` | Finish the run record with the transcript and company observations; no model call. |
 
+`start` refuses a sheet whose step or observation status the simulator does not support. A
+refused `step` prints "Refused: ...", records nothing and exits with code 2, so chain play
+commands with `&&`, not `;` (R156 ran a wait after a refused step on a `;` line; M134).
+
 `step` records what the owner says happened. It is a simulator operation, never a WASEL company
 write. A normal movement is seen at the next timeline check during `wait`. A new `Delayed` step
 is detected by `poll`. An unchanged quiet-watch check should send nothing and call no model.

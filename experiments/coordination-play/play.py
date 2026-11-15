@@ -45,6 +45,7 @@ from wasel_runtime.geography.settings import (
 from wasel_runtime.geography.usage import UsageLedger
 from wasel_runtime.settings import FilePolicy
 from wasel_runtime.simulator.company import SimulatedCompany
+from wasel_runtime.simulator.coordination import STEP_STATUSES
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "scratch/coordination-play"
@@ -71,6 +72,14 @@ def load_cases() -> list[dict]:
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     assert cases["synthetic"] is True
     return cases["cases"] + d5.cases()
+
+
+def unsupported_statuses(case: dict) -> list[str]:
+    """M134: R156's sheet named a status the simulator lacks; check before any record or call."""
+    named = [step.get("status") for step in case.get("steps", [])]
+    observation = case.get("company_observation") or {}
+    named.append(observation.get("status"))
+    return sorted({status for status in named if status and status not in STEP_STATUSES})
 
 
 def find_case(case_id: str) -> dict:
@@ -193,6 +202,13 @@ class Play:
 
         With `second`, the same merchant and driver also have that scenario's order open, to test
         how replies are routed between two cases."""
+        unsupported = unsupported_statuses(case) + (unsupported_statuses(second) if second else [])
+        if unsupported:
+            raise ValueError(
+                "The sheet names company statuses the simulator does not support: "
+                + ", ".join(unsupported)
+                + f". Supported: {', '.join(STEP_STATUSES)}."
+            )
         if second and ("entry" in case or "entry" in second):
             raise ValueError(
                 "D5 drafts are single-order plays; legacy two-order plays stay supported."
@@ -928,15 +944,19 @@ def main() -> None:
         elif args.command == "finish":
             print(play.finish(args.result))
         elif args.command == "step":
-            print(
-                play.company_step(
+            try:
+                result = play.company_step(
                     args.status,
                     args.holder,
                     reason=args.reason,
                     detail=args.detail,
                     second=args.second,
                 )
-            )
+            except ValueError as refusal:
+                # M134: a plain refusal and a failing exit, so a chained `&&` command stops.
+                print(f"Refused: {refusal}. Nothing was recorded.", file=sys.stderr)
+                raise SystemExit(2) from None
+            print(result)
         else:
             prepare_live(folder)
             log_model_errors(folder)

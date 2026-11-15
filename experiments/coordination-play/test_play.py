@@ -459,3 +459,25 @@ def test_sheet_company_steps_use_simulator_statuses():
         observed = [sheet["company_observation"]] if sheet.get("company_observation") else []
         for item in [*sheet["steps"], *observed]:
             assert item["status"] in STEP_STATUSES, (sheet["id"], item["status"])
+
+
+def test_a_sheet_with_an_unsupported_status_is_refused_before_any_record(folder, models, records):
+    """M134: R156's sheet named "Out For Delivery", which the simulator lacks."""
+    case = json.loads(json.dumps(tool.find_case("d5-clock-branch-handover")))
+    case["company_observation"]["status"] = "Out For Delivery"
+    with pytest.raises(ValueError, match="Out For Delivery"):
+        tool.Play.create(case, folder, "Offline check.", models.factory, records)
+    assert not folder.exists()
+    assert not any(records.glob("R*"))
+
+
+def test_a_refused_step_prints_a_refusal_and_exits_non_zero(
+    folder, models, records, monkeypatch, capsys
+):
+    tool.Play.create(tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records)
+    monkeypatch.setattr(tool, "current_folder", lambda: folder)
+    monkeypatch.setattr(sys, "argv", ["play.py", "step", "Out For Delivery", "--holder", "driver"])
+    with pytest.raises(SystemExit) as stopped:
+        tool.main()
+    assert stopped.value.code == 2
+    assert "Refused:" in capsys.readouterr().err
