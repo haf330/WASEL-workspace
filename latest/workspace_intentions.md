@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reply router build, increment R2 — intention, 2026-11-15
+
+Owner: “Yes, build R2” (M118/M120). Bases: application `10a6586`, workspace `1d85ce0`.
+Add a Decisions choice adapter in `wasel_runtime` for OpenRouter's alpha `/api/alpha/decisions`
+(`openai/gpt-6-luna-decisions`, OpenAI provider pinned, no fallbacks, `data_collection: deny`,
+no zero-retention requirement per M120), with usage reservation and cost recording like the
+existing model client. The router becomes hybrid: a reply naming at most one eligible order
+and no held clarification goes to one Decisions choice over the cases plus “unclear”, attached
+only above a provisional probability threshold and through the same code gate; replies naming
+two or more orders, and held clarifications, keep the Luna span call, now with its own output
+cap (2,000 tokens) and low reasoning. Offline tests with mocked transport; docs. No live call;
+R3 sets the threshold from the new test set.
+
 ## Reply router build, increment R1 — intention, 2026-11-15
 
 Owner-approved design M117/M118/M120. Bases: application `00559df`, workspace `4188bf2`.
