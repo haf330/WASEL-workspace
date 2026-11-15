@@ -1,5 +1,13 @@
 # WASEL — Modular Implementation Plan (Stage-by-Stage)
 
+## D5 complete on the dashboard — 2026-11-15
+
+Owner: “mark D5 complete on the dashboard”. Following the dashboard's convention, a new
+green Synthetic workflow item “Delay and clock coordination (live-checked)” records the
+simulated delay path (D1–D5; plays R150–R156, regression R157, delay set R158). The Future
+workflow item `exception-entry` stays white until real company events are connected (T009).
+Tracked total 40 of 73.
+
 ## R158 — delay question set 20/24 + 4 other — 2026-11-15
 
 First run of the approved delay question set (M113) on app `3a01124`: 8 points × 3 decide
@@ -1733,7 +1741,7 @@ Dashboard: 18 of 52 whole-project items are complete, splitting five new contrac
 
 Implement small increments together. The stages below are proposals; revise their scope and order when evidence supports a better approach. Define acceptance criteria for each selected increment before implementing it.
 
-The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 39 of 72 mapped WASEL work items; the Increment 3 item stays pending until model-quality acceptance. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
+The browser-ready planning progress map is `latest/implementation_progress.html`, outside the application repository. Its editable inline source is `latest/implementation-progress-source.html`; regenerate the browser page with the visualization renderer after source edits so it retains its standalone theme and utilities. It shows proposed flow positions and separates implemented contracts from future runtime workflows. Keep its item status/evidence current with each verified increment: white means planned; green means implemented and checked. Set an item's `done` flag in the source only when its described scope is complete; the diagram and bar recalculate from those flags. Keep the browser-ready page regenerated from that source. This is a maintained snapshot, not a live repository monitor. The current count is 40 of 73 mapped WASEL work items; the Increment 3 item stays pending until model-quality acceptance. Two external company-owned website steps are excluded. Item counts are not estimates of effort or production readiness, and the proposed inventory can change as design proceeds.
 
 ## Current progress — 2026-10-27
 

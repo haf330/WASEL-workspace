@@ -1,5 +1,10 @@
 # Team handoff
 
+## D5 marked complete — 2026-11-15
+
+Dashboard: new green “Delay and clock coordination (live-checked)” item; `exception-entry`
+stays white for real company events. Tracked 40 of 73.
+
 ## M115 — clock sheet status fixed — 2026-11-15
 
 d5-clock-branch-handover now names `Picked Up` instead of the unsupported `Out For Delivery`.
@@ -217,7 +222,7 @@ before calls; do not fix R151 findings or expose true cause/reasoning during pla
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 checks all run: plays R150–R156, regression R157 (35+1 other), delay set R158 (24/24 under M114); clock sheet fixed (M115); no run authorized |
+| Stage 4 delay handling | haf330's takeover session | Delay plan D1–D6; coordination only; geography, root workbook and `WASEL/data/` excluded; M91 R150 and M92 R151 completed; M93 authorizes one owner-played replay | Both `main`; workspace base `29bccbb4cf1b692540712995c461cff8201c911e`, app base `0b111be4672777491ff3fbc3e9ee15e544f439d9` | D5 complete and marked on the dashboard (new green delay item, 40/73); real events unverified (T009); no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Active: unchanged live baseline captured; fixes and final acceptance validation in progress |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Active: switch and tests drafted; final paired comparison pending |
 | Coordination / open-agent application migration | haf330's session; ownership preserved | Existing coordination reservation in `workspace_intentions.md`; geography session does not edit these surfaces or merge/check out the redesign branch | Teammate-managed application work; workspace intention published at `869fe83` | Teammate reports migration complete at app `0b111be`; coordination ownership remains with haf330 |
