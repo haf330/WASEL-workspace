@@ -32,6 +32,10 @@ source and date.
     rejected-cancellation cases, and anonymized CS conversations, so we can test on real
     patterns instead of invented ones.
 
+11. **Sending data to a model provider.** The reply router sends a person's own messages on
+    their open cases to OpenAI's Decisions API without a zero-data-retention guarantee (M120).
+    Does Talabetak permit that for real merchants, drivers and customers?
+
 **C. Other areas, after coordination (one line each)**
 - T007: does order creation accept a client reference to prevent duplicates, and how do we
   look up an order after a timeout?

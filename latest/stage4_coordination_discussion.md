@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M120 — routing calls may run without zero retention, 2026-11-15
+
+Owner chose “Drop retention rule” over limiting the exception to invented data. Reply-routing
+calls to OpenAI's Decisions API through OpenRouter may run without `zdr: true`, on invented
+data now and real data later, so the hybrid router (M118) applies as designed. Scope: the
+routing calls only; every other model call keeps zero retention. Routing requests still send
+`data_collection: deny` if the endpoint accepts it, carry only this person's own conversation
+on each case, and pin the provider with no fallback. OpenAI's retention terms for this
+endpoint were not checked. Before real orders, Talabetak's permission to send customer data
+to this provider without zero retention is needed (added to T009). Revises the zero-retention
+requirement for routing only.
+
 ## M119 — zero-retention check of the Decisions endpoint, 2026-11-15
 
 Owner: “Yes, run it”. Two live calls to OpenRouter's `/api/alpha/decisions` with
