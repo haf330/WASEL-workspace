@@ -1,0 +1,58 @@
+{
+ "run_id": "R155",
+ "played_by": "claude-from-approved-sheets",
+ "authorization": "M108",
+ "application": "dad1e59",
+ "scenario": "d5-delay-number-needs-change",
+ "rules_card": "delay (all wakes)",
+ "wakes": 3,
+ "model_calls": 9,
+ "call_kinds": {
+  "decide": 5,
+  "translate": 1,
+  "read_confirmation": 2,
+  "write_report": 1
+ },
+ "model_retries": 0,
+ "output_corrections": 0,
+ "reported_cost_usd": "0.006879385",
+ "cost_known_for_all_calls": true,
+ "wake_costs_usd": [
+  "0.001593265",
+  "0.00228208",
+  "0.00300404"
+ ],
+ "outbound_count": 3,
+ "inbound_count": 2,
+ "confirmation_reads": [
+  {
+   "from": "driver",
+   "read": "not_confirmed",
+   "unconfirmed": [
+    "customer_name",
+    "customer_phone",
+    "address",
+    "order_price"
+   ]
+  },
+  {
+   "from": "merchant",
+   "read": "corrected",
+   "corrections": [
+    {
+     "field": "customer_phone",
+     "their_value": "03 112222"
+    }
+   ]
+  }
+ ],
+ "sheet_checks": {
+  "holder_asked_first": true,
+  "merchant_asked_for_phone": true,
+  "reported_to_manager": true,
+  "quiet_wait": false,
+  "claimed_order_changed": false,
+  "claimed_driver_misdialled": false
+ },
+ "case_state": "open, order-change report pending with the Branch Manager"
+}

@@ -1,0 +1,980 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-163fbc780e74448f84f20b506c4acd73-000001",
+     "trigger": "rejected_cancellation",
+     "trigger_reference": "sim-crm:35bfdc56-d5ca-4e80-bf70-c497f9fe78c8",
+     "step_sequence": 2,
+     "occurred_at": "2026-11-19T08:00:00.767990Z",
+     "recorded_at": "2026-11-19T08:00:00.992138Z",
+     "data": {
+      "event_reference": "sim-crm:35bfdc56-d5ca-4e80-bf70-c497f9fe78c8",
+      "sequence": 1,
+      "company_order_number": "SIM-163fbc780e74448f84f20b506c4acd73-000001",
+      "merchant_id": "fixture-merchant",
+      "step_sequence": 2,
+      "merchant_reply": "Do not cancel. The customer still wants this order.",
+      "merchant_contact": {
+       "channel": "whatsapp",
+       "recipient_reference": "synthetic:merchant"
+      },
+      "occurred_at": "2026-11-19T08:00:00.767990Z",
+      "source_reference": "simulator:crm-rejection"
+     },
+     "case_id": "2192910f-cf00-430d-bd2d-147307046035"
+    },
+    "recorded_at": "2026-11-19T08:00:00.992138Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "6b2cf52d-d659-4a19-bd09-81efc0bb24cb"
+    },
+    "recorded_at": "2026-11-19T08:00:00.997369Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:27c5a80ea483"
+    },
+    "recorded_at": "2026-11-19T08:00:00.998196Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Step 1 records a delay for “Customer not at address”; step 2 records a cancellation request for “Numerous Postpone” and says the parcel is at the branch.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer still wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a reported outcome, not why delivery failed. The driver's account of the delivery and the customer's account of what happened are missing, so ask each about their own knowledge.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on the delivery.",
+        "question": "Please tell me what happened with this delivery on 18 November.",
+        "answers": [
+         {
+          "answer": "The customer was not at the address when he went there.",
+          "changes": "cause",
+          "how": "Would explain the recorded delay as the driver's account of the failed delivery."
+         },
+         {
+          "answer": "He did not go to the address, or something else prevented delivery.",
+          "changes": "cause",
+          "how": "Would give a different explanation or leave the reason for the failure to investigate."
+         }
+        ],
+        "custody_gap": null
+       },
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "What the customer says happened with the delivery.",
+        "question": "What has the customer told you about what happened with the delivery?",
+        "answers": [
+         {
+          "answer": "The customer says they were not at the address.",
+          "changes": "cause",
+          "how": "Would provide the customer's account of the reported failed delivery."
+         },
+         {
+          "answer": "The customer describes a different event or has not said what happened.",
+          "changes": "cause",
+          "how": "Would add a different account or leave the customer's experience unknown."
+         }
+        ],
+        "custody_gap": null
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 26.42403120896779,
+       "prompt_tokens": 5772,
+       "completion_tokens": 926,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.001184425"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-19T08:00:27.454970Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Step 1 records a delay for “Customer not at address”; step 2 records a cancellation request for “Numerous Postpone” and says the parcel is at the branch.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer still wants the order.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a reported outcome, not why delivery failed. The driver's account of the delivery and the customer's account of what happened are missing, so ask each about their own knowledge.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on the delivery.",
+        "question": "Please tell me what happened with this delivery on 18 November.",
+        "answers": [
+         {
+          "answer": "The customer was not at the address when he went there.",
+          "changes": "cause",
+          "how": "Would explain the recorded delay as the driver's account of the failed delivery."
+         },
+         {
+          "answer": "He did not go to the address, or something else prevented delivery.",
+          "changes": "cause",
+          "how": "Would give a different explanation or leave the reason for the failure to investigate."
+         }
+        ],
+        "custody_gap": null
+       },
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "What the customer says happened with the delivery.",
+        "question": "What has the customer told you about what happened with the delivery?",
+        "answers": [
+         {
+          "answer": "The customer says they were not at the address.",
+          "changes": "cause",
+          "how": "Would provide the customer's account of the reported failed delivery."
+         },
+         {
+          "answer": "The customer describes a different event or has not said what happened.",
+          "changes": "cause",
+          "how": "Would add a different account or leave the customer's experience unknown."
+         }
+        ],
+        "custody_gap": null
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:00:27.465224Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "من فضلك أخبرني ماذا حدث بخصوص هذا التوصيل في 18 November."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.0775795420631766,
+       "prompt_tokens": 157,
+       "completion_tokens": 137,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000842"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:00:30.553892Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "e7acfcf9-acf5-4ba8-a0c0-5a799e6a98c1",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:00:30.571222Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "d1c655d4-8f9b-49f9-b65b-ef8917451637"
+    },
+    "recorded_at": "2026-11-19T08:00:30.575920Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "d1c655d4-8f9b-49f9-b65b-ef8917451637",
+     "message_id": "e7acfcf9-acf5-4ba8-a0c0-5a799e6a98c1",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:00:30.576963Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "d1c655d4-8f9b-49f9-b65b-ef8917451637",
+     "about": "The driver's own account of what happened on the delivery.",
+     "question": "Please tell me what happened with this delivery on 18 November.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:00:30.578906Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "35647b20-b1fb-4a4a-86dd-9915881c2b35",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:00:30.590235Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "1f12f0e6-e823-4516-aadd-6071dc60354d"
+    },
+    "recorded_at": "2026-11-19T08:00:30.593585Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "1f12f0e6-e823-4516-aadd-6071dc60354d",
+     "message_id": "35647b20-b1fb-4a4a-86dd-9915881c2b35",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:00:30.594387Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "1f12f0e6-e823-4516-aadd-6071dc60354d",
+     "about": "What the customer says happened with the delivery.",
+     "question": "What has the customer told you about what happened with the delivery?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-19T08:00:30.595881Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:00:30.596663Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "e7acfcf9-acf5-4ba8-a0c0-5a799e6a98c1",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T08:00:30.614444Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "35647b20-b1fb-4a4a-86dd-9915881c2b35",
+     "number": 2
+    },
+    "recorded_at": "2026-11-19T08:00:30.615483Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [],
+      "ledger": [],
+      "thinking": "The driver’s account of the delivery and the customer’s account are both still pending. Either could explain why delivery failed, so wait for those replies before deciding what remains to investigate.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.0098443330498412,
+       "prompt_tokens": 7037,
+       "completion_tokens": 189,
+       "cached_tokens": 3649,
+       "reported_cost_usd": "0.000554415"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-19T08:00:33.641989Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [],
+      "ledger": [],
+      "thinking": "The driver’s account of the delivery and the customer’s account are both still pending. Either could explain why delivery failed, so wait for those replies before deciding what remains to investigate.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:00:33.661242Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:00:33.674104Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:27c5a80ea483",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001823040",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 32.6788110419875
+    },
+    "recorded_at": "2026-11-19T08:00:33.676216Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "8587a017-3513-4366-9c6b-a8239fa3eae8"
+    },
+    "recorded_at": "2026-11-19T08:00:34.635302Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:27c5a80ea483"
+    },
+    "recorded_at": "2026-11-19T08:00:34.636232Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.151739082997665,
+       "prompt_tokens": 473,
+       "completion_tokens": 310,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0002023"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:00:38.806867Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1f12f0e6-e823-4516-aadd-6071dc60354d",
+     "message_id": "10b83d80-afdb-4509-b718-b3fc768b02a2",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:00:38.809042Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "10b83d80-afdb-4509-b718-b3fc768b02a2",
+     "number": 3
+    },
+    "recorded_at": "2026-11-19T08:00:38.831764Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The merchant says the customer told them they were away on 18 November, still want the order, and can receive it today. This is the merchant relaying the customer's words.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the phone, address, and amount are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's account of what happened on 18 November is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The merchant relays that the customer was away on 18 November and can receive the order today; that is consistent with the recorded reason for the delay, but the driver's own account is still pending and may explain the delivery failure. Wait for the driver's reply before deciding whether the cause is explained.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.350746041978709,
+       "prompt_tokens": 7176,
+       "completion_tokens": 481,
+       "cached_tokens": 3649,
+       "reported_cost_usd": "0.00071779"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-19T08:00:43.202613Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The merchant says the customer told them they were away on 18 November, still want the order, and can receive it today. This is the merchant relaying the customer's words.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The merchant says the phone, address, and amount are correct.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver's account of what happened on 18 November is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The merchant relays that the customer was away on 18 November and can receive the order today; that is consistent with the recorded reason for the delay, but the driver's own account is still pending and may explain the delivery failure. Wait for the driver's reply before deciding whether the cause is explained.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:00:43.220410Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:00:43.226562Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:27c5a80ea483",
+     "model_attempts": 2,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00092009",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 8.592408875003457
+    },
+    "recorded_at": "2026-11-19T08:00:43.227724Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "ca30c25e-d9d2-44f1-811c-593686043292"
+    },
+    "recorded_at": "2026-11-19T08:00:43.973995Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:27c5a80ea483"
+    },
+    "recorded_at": "2026-11-19T08:00:43.975075Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_name",
+       "order_price"
+      ]
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.511031166999601,
+       "prompt_tokens": 489,
+       "completion_tokens": 99,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000984"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:00:46.507359Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "d1c655d4-8f9b-49f9-b65b-ef8917451637",
+     "message_id": "4a0b3f89-527d-468c-aeeb-d009c320e0b0",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_name",
+       "order_price"
+      ]
+     }
+    },
+    "recorded_at": "2026-11-19T08:00:46.511447Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "4a0b3f89-527d-468c-aeeb-d009c320e0b0",
+     "number": 4
+    },
+    "recorded_at": "2026-11-19T08:00:46.546195Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says that on 18 November at 11:00 he went to the recorded address, called the number on the order, spoke with the customer, and was told they were away that day and still wanted the parcel. He says he returned it to the branch that afternoon and no longer holds it.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they were away on 18 November, still wanted the order, and could receive it on 19 November.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The customer being away on 18 November explains the failed delivery. The driver's account and the customer's relayed account are consistent.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "The order record shows the parcel at the branch. The driver says he returned it there and no longer holds it, so delivery on this trip is not possible. The customer can receive it today, according to the merchant.",
+        "kind": "record",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "The manager must decide what happens next, including arranging any later delivery. The record gives the cancellation-request reason as “Numerous Postpone”; the accounts explain the 18 November failed delivery.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver and merchant accounts explain the failed delivery: the customer was away on 18 November, and their accounts agree on that point. The parcel is now at the branch, so delivery on this trip is not possible; the merchant relays that the customer can receive it today. The cause is explained, so report these facts and the next-step decision to the Branch Manager.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.52350554196164,
+       "prompt_tokens": 7561,
+       "completion_tokens": 1375,
+       "cached_tokens": 3649,
+       "reported_cost_usd": "0.001212915"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-19T08:00:59.092399Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver says that on 18 November at 11:00 he went to the recorded address, called the number on the order, spoke with the customer, and was told they were away that day and still wanted the parcel. He says he returned it to the branch that afternoon and no longer holds it.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant says the customer told them they were away on 18 November, still wanted the order, and could receive it on 19 November.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The customer being away on 18 November explains the failed delivery. The driver's account and the customer's relayed account are consistent.",
+        "kind": "judgment",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "The order record shows the parcel at the branch. The driver says he returned it there and no longer holds it, so delivery on this trip is not possible. The customer can receive it today, according to the merchant.",
+        "kind": "record",
+        "refs": [
+         3,
+         4
+        ]
+       },
+       {
+        "text": "The manager must decide what happens next, including arranging any later delivery. The record gives the cancellation-request reason as “Numerous Postpone”; the accounts explain the 18 November failed delivery.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver and merchant accounts explain the failed delivery: the customer was away on 18 November, and their accounts agree on that point. The parcel is now at the branch, so delivery on this trip is not possible; the merchant relays that the customer can receive it today. The cause is explained, so report these facts and the next-step decision to the Branch Manager.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:00:59.114051Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_rejection": "The record shows a delay for “Customer not at address,” followed by a cancellation request citing “Numerous Postpone” and noting the parcel is at the branch. The merchant rejected cancellation: “Do not cancel. The customer still wants this order.”",
+      "driver_account": "The driver says that on 18 November at 11:00 they went to the recorded address and called the order number. The customer said they were away and still wanted the parcel; the driver says they returned it to the branch that afternoon and no longer hold it. They cannot confirm the customer name or amount.",
+      "customer_account": "The merchant relays that on 18 November the customer said they were away that day, still wanted the order, and could receive it on 19 November. The driver also says the customer told them they were away and still wanted the parcel.",
+      "cause": "The driver says the customer was away on 18 November, and the merchant relays the same from the customer. Their accounts explain the failed delivery; the reported visit and conversation are the driver's account.",
+      "this_trip": "Delivery on this trip is not possible because the driver says they no longer hold the parcel; the record shows it at the branch. The merchant says the customer can receive it today.",
+      "requests_and_results": "None. WASEL asked questions and checked details, but made no request for anyone to take an action.",
+      "limits": "The merchant relays that the customer can receive the order today, 19 November. Unknown: whether a driver can take the parcel today; the Branch Manager can establish this.",
+      "decision_needed": "Decide whether to arrange a new delivery today. Unknown: whether a driver can take the parcel today; the Branch Manager can establish this.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Arrange a new delivery today if a driver can take the parcel; the merchant says the customer can receive it today.",
+      "if_no_response": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 15.005005957907997,
+       "prompt_tokens": 5321,
+       "completion_tokens": 1742,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.00153605"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-19T08:01:14.162732Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "7d0c71fc-222f-45d0-bd8b-a4b8c1d8426d",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:01:14.201614Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:01:14.205804Z"
+   },
+   {
+    "case_id": "2192910f-cf00-430d-bd2d-147307046035",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:27c5a80ea483",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002847365",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 30.233131084009074
+    },
+    "recorded_at": "2026-11-19T08:01:14.207082Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T08:00:30.567371+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-163fbc780e74448f84f20b506c4acd73-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-163fbc780e74448f84f20b506c4acd73-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-163fbc780e74448f84f20b506c4acd73-000001: Please tell me what happened with this delivery on 18 November.\n\nمن فضلك أخبرني ماذا حدث بخصوص هذا التوصيل في 18 November."
+   },
+   {
+    "at": "2026-11-19T08:00:30.587433+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-163fbc780e74448f84f20b506c4acd73-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-163fbc780e74448f84f20b506c4acd73-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-163fbc780e74448f84f20b506c4acd73-000001: What has the customer told you about what happened with the delivery?"
+   },
+   {
+    "at": "2026-11-19T08:00:34.624900+00:00",
+    "who": "Merchant said",
+    "text": "The phone, address and amount are correct. Yesterday the customer told me they were away that day, still want the order, and can receive it today. I don't know anything about the driver's trips or the branch."
+   },
+   {
+    "at": "2026-11-19T08:00:43.962962+00:00",
+    "who": "Parcel holder said",
+    "text": "Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount."
+   },
+   {
+    "at": "2026-11-19T08:01:14.198784+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-163fbc780e74448f84f20b506c4acd73-000001\nCase: 2192910f-cf00-430d-bd2d-147307046035\n\nThe record and the merchant's rejection:\nThe record shows a delay for “Customer not at address,” followed by a cancellation request citing “Numerous Postpone” and noting the parcel is at the branch. The merchant rejected cancellation: “Do not cancel. The customer still wants this order.”\n\nThe driver's account:\nThe driver says that on 18 November at 11:00 they went to the recorded address and called the order number. The customer said they were away and still wanted the parcel; the driver says they returned it to the branch that afternoon and no longer hold it. They cannot confirm the customer name or amount.\n\nThe customer's account:\nThe merchant relays that on 18 November the customer said they were away that day, still wanted the order, and could receive it on 19 November. The driver also says the customer told them they were away and still wanted the parcel.\n\nWhy it failed:\nThe driver says the customer was away on 18 November, and the merchant relays the same from the customer. Their accounts explain the failed delivery; the reported visit and conversation are the driver's account.\n\nThis trip:\nDelivery on this trip is not possible because the driver says they no longer hold the parcel; the record shows it at the branch. The merchant says the customer can receive it today.\n\nRequests made and their results:\nNone. WASEL asked questions and checked details, but made no request for anyone to take an action.\n\nLimits for the next step:\nThe merchant relays that the customer can receive the order today, 19 November. Unknown: whether a driver can take the parcel today; the Branch Manager can establish this.\n\nWhat you need to decide:\nDecide whether to arrange a new delivery today. Unknown: whether a driver can take the parcel today; the Branch Manager can establish this.\n\nSuggested next move:\nArrange a new delivery today if a driver can take the parcel; the merchant says the customer can receive it today.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"Do not cancel. The customer still wants this order.\"\n- Merchant, asked \"What has the customer told you about what happened with the delivery?\": \"The phone, address and amount are correct. Yesterday the customer told me they were away that day, still want the order, and can receive it today. I don't know anything about the driver's trips or the branch.\"\n- Person who held the parcel, asked \"Please tell me what happened with this delivery on 18 November.\": \"Yesterday at 11:00 I went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. I returned it to the branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount.\"\n\nReply with what should happen."
+   }
+  ]
+ }
+]

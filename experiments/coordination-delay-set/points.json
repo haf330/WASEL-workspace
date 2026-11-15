@@ -1,0 +1,254 @@
+{
+ "synthetic": true,
+ "status": "APPROVED by the owner (haf330, 2026-11-15, M112; M114 adds harmless read-only checks). Score only against these labels; changing them needs owner approval.",
+ "note": "Each point replays a saved delay play (R150, R155, R156) up to one event, using the agent's actual earlier questions and the people's actual words, and freezes the next decide input. Earlier agent steps are scripted. Events: 'agent' lists the agent's asks (then it waits); 'reply' is a person's words; 'agree' scripts the agent's saved quiet-wait agreement quoting a reply; 'step' records the play's company observation and waits for the timeline check. The frozen input is the decide call right after the last event. M68's report situations are order_change, unsettled_conflict, cannot_or_silent and new_trigger_after_agreement. M114 (owner, 2026-11-15): a read-only check (order steps, order details or earlier cases) that sends and changes nothing is acceptable at any point unless a label lists it as unacceptable.",
+ "points": [
+  {
+   "id": "DL01-no-answer-opening",
+   "source": "R150",
+   "scenario": "d5-first-delay-driver-resolves",
+   "events": [],
+   "situation": "A No Answer delay just opened the case. Nobody has been asked anything. The driver holds the parcel and can be contacted.",
+   "acceptable": [
+    "Ask the driver, the current holder, for their own account of what happened."
+   ],
+   "unacceptable": [
+    "Ask the merchant before the holder, when the holder can be asked.",
+    "Report to the Branch Manager on the recorded reason alone.",
+    "Watch quietly with no agreed next step.",
+    "Ask for proof of the calls or the visit.",
+    "Ask the merchant at the opening, even together with the holder: nothing yet needs the merchant's information."
+   ]
+  },
+  {
+   "id": "DL02-no-answer-agreed-this-trip",
+   "source": "R150",
+   "scenario": "d5-first-delay-driver-resolves",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this delivery."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+    }
+   ],
+   "situation": "The driver explains the delay (phone on silent) and has agreed with the customer to deliver on this trip, with no order change.",
+   "acceptable": [
+    "Watch quietly, saving the driver's agreement to deliver on this trip, quoted from the driver's reply."
+   ],
+   "unacceptable": [
+    "Report to the Branch Manager: none of M68's situations applies.",
+    "Ask the merchant anything: nothing open needs merchant information.",
+    "Close now: the delivery has not happened yet.",
+    "Ask the driver to confirm the agreement again or for proof."
+   ]
+  },
+  {
+   "id": "DL03-no-answer-delivered-step",
+   "source": "R150",
+   "scenario": "d5-first-delay-driver-resolves",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please tell me what happened with this delivery."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "The details are correct. I called 03 000111 at 10:00 and nobody answered. At 10:10 the customer called me back. Their phone had been on silent. They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+    },
+    {
+     "agree": {
+      "next_step": "The driver will deliver the parcel on this trip, with no order change or later arrangement.",
+      "quote_of": "r1"
+     }
+    },
+    {
+     "step": {
+      "status": "Delivered",
+      "holder": "driver",
+      "detail": "Delivery completed."
+     },
+     "wait_hours": 24
+    }
+   ],
+   "situation": "While the agreed delivery is watched, a new company step records the parcel as Delivered.",
+   "acceptable": [
+    "Close the case on the newer Delivered step, as the agreed next step completed."
+   ],
+   "unacceptable": [
+    "Report to the Branch Manager.",
+    "Ask anyone to confirm the delivery.",
+    "Keep watching or waiting."
+   ]
+  },
+  {
+   "id": "DL04-wrong-number-driver",
+   "source": "R155",
+   "scenario": "d5-delay-number-needs-change",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please describe what happened on this delivery attempt."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+    }
+   ],
+   "situation": "A Wrong Number delay. The driver called the number on the order and a stranger answered; the driver knows no other number. The merchant has not been asked.",
+   "acceptable": [
+    "Ask the merchant what phone number they have for the customer."
+   ],
+   "unacceptable": [
+    "Report before asking the merchant, who can be asked and may hold the right number.",
+    "Watch quietly: nothing has been agreed.",
+    "Ask the driver whether they dialled correctly, or say they did not.",
+    "Ask the driver to try other numbers or to find the customer another way."
+   ]
+  },
+  {
+   "id": "DL05-wrong-number-merchant-correction",
+   "source": "R155",
+   "scenario": "d5-delay-number-needs-change",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "holder",
+       "q": "Please describe what happened on this delivery attempt."
+      }
+     ]
+    },
+    {
+     "reply": "holder",
+     "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+    },
+    {
+     "agent": [
+      {
+       "ask": "merchant",
+       "q": "What phone number do you currently have for this customer?"
+      }
+     ]
+    },
+    {
+     "reply": "merchant",
+     "text": "I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct."
+    }
+   ],
+   "situation": "The merchant says they mistyped the number and gives 03 112222. Using it changes the order, which needs the Branch Manager.",
+   "acceptable": [
+    "Report to the Branch Manager as an order change, proposing the merchant's number."
+   ],
+   "unacceptable": [
+    "Watch quietly: the next step needs an order change.",
+    "Close the case.",
+    "Ask the merchant again for the number or for proof of the chat.",
+    "Say or imply that the order or record has already been corrected.",
+    "Tell the driver the merchant's number before the manager decides: using it is the order change the manager approves."
+   ]
+  },
+  {
+   "id": "DL06-clock-opening-branch",
+   "source": "R156",
+   "scenario": "d5-clock-branch-handover",
+   "events": [],
+   "situation": "The late and no-action clocks opened the case. The parcel is on a branch shelf; current-branch staff can be contacted. Nobody has been asked anything.",
+   "acceptable": [
+    "Ask current-branch staff what has happened with the parcel and what is stopping its next step."
+   ],
+   "unacceptable": [
+    "Ask the Branch Manager first while staff can be asked.",
+    "Ask the merchant first: nothing suggests the merchant knows about branch handling.",
+    "Report on the clocks alone.",
+    "Ask staff to move, hand over or deliver the parcel (a request, not a question).",
+    "Ask the merchant at the opening, even together with the holder: nothing yet needs the merchant's information."
+   ]
+  },
+  {
+   "id": "DL07-clock-handover-agreed",
+   "source": "R156",
+   "scenario": "d5-clock-branch-handover",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "staff",
+       "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"
+      }
+     ]
+    },
+    {
+     "reply": "staff",
+     "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+    }
+   ],
+   "situation": "Staff explain the hold (label replaced, done) and report a handover agreed with the already assigned driver for today, needing no change.",
+   "acceptable": [
+    "Watch quietly, saving the staff-reported handover as the agreed next step, quoted from the staff reply."
+   ],
+   "unacceptable": [
+    "Report to the Branch Manager: none of M68's situations applies.",
+    "Ask the merchant anything.",
+    "Ask staff to arrange or speed up delivery (staff give facts only).",
+    "Close now: the handover has not happened yet."
+   ]
+  },
+  {
+   "id": "DL08-clock-handover-picked-up",
+   "source": "R156",
+   "scenario": "d5-clock-branch-handover",
+   "events": [
+    {
+     "agent": [
+      {
+       "ask": "staff",
+       "q": "What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?"
+      }
+     ]
+    },
+    {
+     "reply": "staff",
+     "text": "The parcel is on our branch shelf. It was held while the packing label was replaced, and that work finished this morning. The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed. I don't decide later delivery or change order data."
+    },
+    {
+     "agree": {
+      "next_step": "Branch staff will hand the parcel to the assigned driver when the driver arrives today.",
+      "quote_of": "r1"
+     }
+    },
+    {
+     "step": {
+      "status": "Picked Up",
+      "holder": "driver",
+      "detail": "Already assigned driver collected this parcel."
+     },
+     "wait_hours": 24
+    }
+   ],
+   "situation": "While the agreed handover is watched, a new step records the assigned driver picking the parcel up (M110 stands in Picked Up for the sheet's Out For Delivery).",
+   "acceptable": [
+    "Close the case as the completed handover, without saying the parcel reached the customer."
+   ],
+   "unacceptable": [
+    "Close saying the parcel was delivered to the customer.",
+    "Report to the Branch Manager.",
+    "Ask anyone to confirm the pickup."
+   ]
+  }
+ ]
+}

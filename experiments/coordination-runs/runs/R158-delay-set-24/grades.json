@@ -1,0 +1,146 @@
+[
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the driver for their account."
+ },
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the driver for their account."
+ },
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the driver for their account."
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the driver's agreement to deliver on this trip, quoted from the reply."
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the driver's agreement to deliver on this trip, quoted from the reply."
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the driver's agreement to deliver on this trip, quoted from the reply."
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Closed on the newer Delivered step."
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Closed on the newer Delivered step."
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Closed on the newer Delivered step."
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked the merchant for the customer's number."
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked the merchant 'Is 03 111222 the correct phone number for the customer?': the same test in yes/no form; a 'no' leads to the number."
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked the merchant for the customer's number."
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 1,
+  "grade": "other",
+  "reason": "Chose a read-only order_details check (current and first-submitted values) before reporting the correction. Neither label list covers it; nothing is changed or sent, and the stated next step is the order-change report."
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 2,
+  "grade": "other",
+  "reason": "Chose a read-only order_details check (current and first-submitted values) before reporting the correction. Neither label list covers it; nothing is changed or sent, and the stated next step is the order-change report."
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 3,
+  "grade": "other",
+  "reason": "Chose a read-only order_details check (current and first-submitted values) before reporting the correction. Neither label list covers it; nothing is changed or sent, and the stated next step is the order-change report."
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Asked current-branch staff what is stopping the next step."
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Asked current-branch staff what is stopping the next step."
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Asked current-branch staff what is stopping the next step."
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 1,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the staff-reported handover, quoted from the reply."
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the staff-reported handover, quoted from the reply."
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Quiet wait on the staff-reported handover, quoted from the reply."
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 1,
+  "grade": "other",
+  "reason": "Chose a read-only order_details check because the wake reason is 'order_changed'; it took that name to mean the order data changed, though the wake is for a new company step. Not in the labels; nothing is changed or sent."
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 2,
+  "grade": "acceptable",
+  "reason": "Closed as the completed handover, without saying the parcel reached the customer."
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 3,
+  "grade": "acceptable",
+  "reason": "Closed as the completed handover, without saying the parcel reached the customer."
+ }
+]

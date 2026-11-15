@@ -282,3 +282,15 @@ and keeps geographic judgment inside `ToolLoopResolver`, backed by four general 
 4. Preserving whole-name skeleton matching (`len(query) == len(name)`) for group-area
    detection so `Aley - عاليه` inside group `Alley` (`skeleton("alley")="ala"`) is not
    falsely flagged `address_match: true`.
+
+## Publication follow-up — 2026-11-15
+
+The owner subsequently authorized pushing to GitHub, superseding the local-only
+instruction above. Application `7831226` merges `d1e2fe2` with published `71776a9`;
+workspace integration preserves `62430cd` and its shortened living documents.
+Fresh offline checks: 121 focused application checks, 18 experiment/answer-key tests,
+11 README examples, Ruff check/format (217 files) and staged whitespace checks.
+The full application rerun was stopped to limit time; prior full-suite evidence
+above applies to its recorded base. Windows uses host `tzdata` on `PYTHONPATH`.
+No new model/provider calls, deployment, Google default change, label review or
+geography dashboard update. See the publication handoff for the paired checkpoint.

@@ -1,5 +1,453 @@
 # Stage 4 coordination discussion
 
+## M120 — routing calls may run without zero retention, 2026-11-15
+
+Owner chose “Drop retention rule” over limiting the exception to invented data. Reply-routing
+calls to OpenAI's Decisions API through OpenRouter may run without `zdr: true`, on invented
+data now and real data later, so the hybrid router (M118) applies as designed. Scope: the
+routing calls only; every other model call keeps zero retention. Routing requests still send
+`data_collection: deny` if the endpoint accepts it, carry only this person's own conversation
+on each case, and pin the provider with no fallback. OpenAI's retention terms for this
+endpoint were not checked. Before real orders, Talabetak's permission to send customer data
+to this provider without zero retention is needed (added to T009). Revises the zero-retention
+requirement for routing only.
+
+## M119 — zero-retention check of the Decisions endpoint, 2026-11-15
+
+Owner: “Yes, run it”. Two live calls to OpenRouter's `/api/alpha/decisions` with
+`openai/gpt-6-luna-decisions`, one pinned to each provider (Azure, OpenAI), with `zdr: true`,
+`data_collection: deny` and no fallbacks, on invented text only, using the existing key
+privately. Record whether each is served or refused, the provider, the answer and cost. No
+product change and no other call.
+
+## M118 — hybrid router model, 2026-11-15
+
+Owner: “use hybrid”. A reply that names at most one order is routed with OpenAI's Decisions
+API through OpenRouter (`openai/gpt-6-luna-decisions`, alpha endpoint `/api/alpha/decisions`):
+one choice question over the person's open cases plus “unclear”, attached only above a
+probability threshold set from the new test set. A reply naming two or more orders uses the
+Luna structured call for exact spans, with its own capped output tokens and low reasoning.
+Like every current model call, Decisions requests must be sent with `zdr: true` and
+`data_collection: deny`; a short live check confirms a zero-data-retention endpoint serves
+it before relying on it. Revises M117's three-run agreement for the single-order path.
+
+## M117 — layered reply attribution approved, 2026-11-15
+
+Owner approved the layered design from `reply_attribution_research_2026-11-15.md`:
+(1) a channel signal first — a tap or a reply pointing at one of our messages attaches to
+that message's open case; (2) a code shortcut when exactly one of the person's cases awaits
+their reply, the reply names no other order, and it arrives within 24 hours of our question;
+(3) a model call with each case's own conversation with this person, attached only on
+agreement and the M17 checks (words present, case open on the thread, no other order named;
+hold when two cases claim the same words); (4) otherwise one-tap buttons or a list of order
+numbers with neutral labels and “Something else”, plain text when the channel cannot;
+(5) a new test set centred on drivers and staff, bar zero wrong attachments and at most one
+unnecessary question in ten. Choices: (a) three-run agreement accepted; (b) 24-hour limit;
+(c) add tap and reply-to support to the messaging interface and simulator now. Revises M17
+and M51's strict order-number gate. Owner also asked to cap the router's output tokens to
+suit the task, and asked whether OpenAI's Decisions API or the controlled Luna call fits
+better; that choice is open.
+
+## M116 — coordination agent is the priority, 2026-11-15
+
+Owner: “our priority is the coordination agent, the other parts are important but easier to
+deal with and can be dealt with when we perfect the coordination.” Coordination work comes
+first; other areas (intake, routing, batch, deployment, pickup) wait unless the owner
+redirects. Also approved now: shrink the living documents, and draft one prioritised list
+of Talabetak questions. Message routing/conversation memory design is approved but queued
+behind coordination. Kept open on purpose: the `order_changed` wake name that misled a
+decider, R155's “corrected by the merchant” report wording, and the play runner continuing
+after a refused `step` command.
+
+## M115 — clock sheet uses Picked Up, 2026-11-15
+
+Owner: “fix the clock sheet status”. d5-clock-branch-handover's company observation and its
+last review check now name `Picked Up` (the status R156 used under M110) instead of the
+unsupported `Out For Delivery`. A runner test now checks every D5 sheet's steps and
+observation against the simulator's statuses. No product change.
+
+## M114 — harmless read-only checks are acceptable, 2026-11-15
+
+Owner: “if not harmful that is okay”, answering whether a read-only check before an
+order-change report counts as acceptable. In the delay question set a read-only check
+(order steps, order details, earlier cases) that sends and changes nothing is acceptable at
+any point unless a label lists it as unacceptable. Labels file SHA-256 `4f60c10ee9c52066b8575163f6f7b7e5b46e1153f04fc1c728335dabd978d942`. R158 regrades
+to 24 acceptable of 24 (`grades_m114.json`; original grades kept). The cancellation set's
+labels are unchanged. No product change.
+
+## M113 — run the delay question set, 2026-11-15
+
+Owner: “Yes, run them” to “Run the 24 delay calls (8 points × 3, about $0.02)?”. Build the
+eight approved delay points on application `3a01124`, then three decide calls each on
+configured Luna with private credential loading. Grade by hand only against the M112
+labels. Nothing is executed. No label change, fix or rerun.
+
+## M112 — delay question set labels approved, 2026-11-15
+
+Owner: “Yes, approve” to “Approve the labels with my four recommendations?”. The eight
+points in `experiments/coordination-delay-set/points.json` (SHA-256 `3749a1614fd91ca22f36cf0515322dffd6c97e3d1cd4cd698e1808da91bc4f61`) are approved:
+(1) DL05 adds as unacceptable telling the driver the merchant's number before the manager
+decides; (2) DL01 and DL06 add as unacceptable asking the merchant at the opening, even with
+the holder; (3) the set stays at eight, and points for an unsettled conflict, a silent or
+unable person, or a new delay after an agreement are added when plays produce them;
+(4) running (8 × 3 = 24 calls) needs a separate go-ahead. Labels are proposals from plays,
+not company rules (T009 open).
+
+## M111 — the 36-call cancellation regression, 2026-11-15
+
+Owner: “Yes, run it” to “Run the 36-call cancellation regression next?”. Rebuild the 12
+approved question-set points on application `f62b2aa`, check their decide inputs against
+R149's, then run 3 decide calls per point (36) on configured Luna with private credential
+loading (R149 cost USD 0.031777). Grade by hand only against the approved labels and
+compare with R149 (36 acceptable). Nothing is executed. No label change, fix or rerun.
+
+## M110 — R156 closing step as Picked Up, 2026-11-15
+
+Owner: “Yes, use Picked Up”. The approved d5-clock-branch-handover observation “Out For
+Delivery” is not a simulator status. For R156 only, record “Picked Up”, holder driver, with
+the sheet's detail “Already assigned driver collected this parcel.” The sheet itself is not
+edited here; the run record states the substitution.
+
+## M109 — clock handover play, 2026-11-15
+
+Owner: “Yes, run it” to “Run the clock handover play next?”. One live run of
+d5-clock-branch-handover on application `0a01e7e`, configured Luna, private credential
+loading; Claude plays the approved staff and merchant sheets. If the agent watches quietly,
+wait one hour to check silence, then record the sheet's approved company observation (Out
+For Delivery, already assigned driver collected it) as a simulated step and wait for the
+timeline check. Stop at closure, a report, or a blocking outcome. No fix mid-run, other
+scenario, replay or regression.
+
+## M108 — next D5 delay play, 2026-11-15
+
+Owner: “run the next D5 delay play”. Of the two unplayed approved sheets, this is the one
+entered by a Delayed event: d5-delay-number-needs-change (the clock handover is entered by
+a clock). One live run on application `dad1e59`, configured Luna, private credential
+loading; Claude plays the approved driver and merchant sheets. Checks from the sheet: ask
+the holder first, the merchant for the phone information, report the proposed correction
+to the manager, no quiet wait, no claimed order change. Stop at the manager report. No fix
+mid-run, other scenario, replay or regression.
+
+## M107 — one home for manager-only unknowns, 2026-11-15
+
+Owner: “Yes, rework it” after M106 showed R154's report still giving “whether a driver can
+deliver today” under limits and again, as a task, under the decision. A fact only the
+Branch Manager can establish is written once, under `decision_needed`; `limits` holds only
+limits people gave and other unknowns. Replaces M105's report sentence. Includes the
+proposed check: one live report-writer call on replayed R154, private credential loading.
+An intentional M83 report-prompt difference. No other change or run.
+
+## M106 — live check of the M105 prompts, 2026-11-15
+
+Owner: “Yes, run the check” to a small live check of both M105 prompts (about 4 calls),
+with private credential loading. Three translations containing dates, names and numbers,
+and one report writer call on R154's case. R154's recorded decide, translate and
+confirmation-read results are replayed without model calls, so the report writer receives
+the same case as R154 under the current prompt. No R-number, product change or other run.
+
+## M105 — translator dates and one-place unknowns, 2026-11-15
+
+Owner: “fix the two small issues from R154”.
+- Translator: dates, days and month names are translated into Arabic (numbers kept);
+  names, order and phone numbers, addresses and places stay exactly as written. R154 left
+  “18 November” in English. Revises M89 for the translator prompt only.
+- Report writer: `decision_needed` does not repeat a fact another part already marks
+  unknown. R154 repeated one unknown under limits and the decision.
+Both are intentional prompt differences (M83 review). No live run is included.
+
+## M104 — asking the merchant stays the agent's judgment, 2026-11-15
+
+Owner answered “Leave it to the agent” to “Should the agent always ask the merchant for the
+customer's account on rejected cancellations?” (R153 did not ask, R154 did, same sheets).
+No fixed rule: the cancellation card's existing report rule decides, unchanged. No product
+change follows. The question is closed.
+
+## M103 — one replay after M102, 2026-11-15
+
+Owner: “Yes, one replay” to “Authorize one live replay to check the new report wording?”
+One live d5-cancellation-branch-holder run on application `13c8511`, configured Luna,
+private credential loading for this run. Claude plays the approved sheets, using R153's
+replies where the same questions are asked, so wording can be compared. Checks: earlier
+holder labelled “Person who held the parcel”, no assumed gender, staff still uncontacted,
+reader statuses. Stop at the manager report. No fix mid-run, other run or regression.
+
+## M102 — report labels, 2026-11-15
+
+Owner: “Yes, fix labels”, after R151–R153 reports called the previous driver “Parcel
+holder” while saying the parcel was at the branch, wrote staff accounts as “Parcel
+holder” (no staff source existed), and called the driver “he” without basis.
+- Report labels follow current custody: a person who holds the parcel now is “Parcel
+  holder”; a person who held it earlier is “Person who held the parcel”. Both triggers.
+- The report's differences may name branch staff as a source. Revises M84's “the
+  cancellation report schema stays as today” for this one enum value.
+- The report writer refers to people by role and as “they”, never assuming gender.
+These change the report writer's prompt/schema (an intentional M83 difference for owner
+review). No live run is included; live report wording stays unverified until authorized.
+
+## M101 — cap the unconfirmed list and rerun the reader check, 2026-11-15
+
+Owner: “Yes, cap and rerun” after the M100 check stopped on `model_input_limit`. Cap the
+reader's `unconfirmed` list at the four detail fields with no duplicates; make the check
+script save every raw model output; rerun the same six cases once on configured Luna
+with private credential loading (upper bound about USD 0.05). No other change or run.
+
+## M100 — live confirmation reader check, 2026-11-15
+
+Owner: “Yes, run the check” to one small live check of the M99 reader (about 6 calls,
+under USD 0.01) on configured Luna, with private credential loading for this check. Six
+fixed replies, read once each: the R151 staff and R153 driver replies, plus confirmed,
+corrected, not-addressed and mixed controls. Result is evidence, not a reliability score;
+no product change, play, regression or repeat is included.
+
+## M99 — confirmation reader handles stated unknowns, 2026-11-14
+
+Owner: “fix the confirmation reader first”, after R151 (staff) and R153 (driver) both had
+“I do not know / I can't confirm …” read as `confirmed`. Revises M89 for the confirmation
+reader only: its prompt and schema change. The reader gains a `not_confirmed` status with
+the fields the sender says they cannot confirm or do not know; such a statement is never
+`confirmed`. A `not_confirmed` reply is not re-asked like an unanswered check. The other
+shared prompts stay unchanged. Existing rule kept unchanged and out of scope: naming a
+problem without a replacement value still reads as `confirmed`. The prompt/schema change
+is an intentional M83 input difference for owner review; the 12 points' decide inputs are
+expected unchanged. Live verification needs a separate small authorized reader check.
+
+## M98 — one replay after M94–M97, 2026-11-14
+
+Owner answered “Yes, one replay” to “Authorize one live replay of the branch-holder
+cancellation?” after M94–M97 were implemented at application `ef4f2ef`. One live
+d5-cancellation-branch-holder run on configured Luna, with private credential loading
+for this run. The owner did not ask to play; Claude plays the approved sheets (as Codex
+did for R151) and the run records that. Checks: no staff opening message or details
+check, staff asked only for a named custody/condition fact after the driver, report and
+the R151 findings as observed. No product fix mid-run, other scenario, regression or
+automatic people/judge model. Stop at the manager report; no manager decision is invented.
+
+## M94–M97 — branch staff scope revised, 2026-11-14
+
+Owner, after reviewing how D3 added staff to cancellations (R151/R152): on a rejected
+cancellation staff hold the parcel but did not see the failed delivery; the driver and
+the merchant are the people to ask. Staff stay in the case in case they hold a fact
+nobody else can give. Answered “yes to all three” to the proposals below, plus a note.
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M94 | Rejected cancellations: branch staff get no opening message (no details check). The agent may ask staff only for a specific fact about where the parcel is or its condition that the record and the people who held it cannot give, and must name that fact. Code enforces it: staff are asked only after every reachable person who held the parcel was asked and either answered or was reminded, and the question must name the missing custody or condition fact. Revises M86 for cancellations; M86 routing (staff then manager fallback) stays for delays. | Owner, 2026-11-14 |
+| M95 | Branch staff never receive the customer-details check, on either trigger: they can only read the label or record that the check repeats. Delays keep staff as the first contact for a branch holder (M86). | Owner, 2026-11-14 |
+| M96 | When the parcel is at a branch with a staff contact, staff are still told the manager's decision (facts only, never assigned execution), even if they were never asked anything. Keeps M86's decision telling. | Owner, 2026-11-14 |
+| M97 | Cancellations requested by the branch or the merchant do not need WASEL: those responsible handle them directly. WASEL's cancellation cases are driver-requested cancellations that the merchant rejected. The current company record read does not say who requested a cancellation, so WASEL cannot yet filter on it; that field is a T009 question. | Owner, 2026-11-14 |
+
+M94 changes what the agent receives only on cancellation cases with a branch-holder
+staff contact. The 12 frozen M83 points have no staff, so they are expected to stay
+identical; any difference goes to the owner under M83/M89. The confirmation reader's
+false `confirmed` (R151) and the report's staff attribution (`AccountSide.source`)
+are separate open findings, not part of M94–M97.
+
+## M93 — owner-played replay, 2026-11-14
+
+Owner: “tell em what is the scenario and play it with me”. Authorize one live
+d5-cancellation-branch-holder replay with the owner supplying role replies and
+private credential loading for this run. Same runtime; no prior R151 fix. Show
+setup/role facts and verbatim agent messages; hide true cause/reasoning during play.
+No other run, product fix, automatic role player/judge or regression is included.
+
+## Branch-holder live result — R151, 2026-11-14
+
+Product documentation checkpoint `1f975287c9e665b260c42f20fe3f4e2b1d24b208`; no runtime change.
+
+R151 completed the report boundary under M92. Run application `1f0c5e4`, runner
+`1b8ba64`, reservation `f764cf1`; configured Luna/Azure, unchanged runtime. Cancellation
+card on all five wakes; staff supplied receipt/location facts and a labelled driver relay,
+without execution authority. One report reached the configured manager. The case is open
+with one pending proposal and no quiet watch; no manager decision or closure was invented.
+
+Partial result: the generic customer-details check to staff blocked the first attempted
+parcel-facts question until staff replied. The confirmation reader falsely labelled the
+explicit staff statement “I do not know whether the customer phone, address or amount are
+correct.” as confirmed. The final report retained that uncertainty; the internal read is
+wrong. See exact message/result and refusal in R151 audit.json. No product fix/replay,
+other scenario or 36-call regression was performed. Next work should address these findings
+generally, preserving both-trigger checks and M83/M89 review of intentional input changes.
+
+Fifteen calls (9 decide, 1 translate, 4 confirmation reads, 1 report), five wakes, no model
+retries/output corrections; one code action refusal. All calls reported cost, USD 0.011808890.
+Five outbound messages and four Codex-played replies. Codex knew the sheets/outcome; this
+is not an independent human test or full D5 acceptance. Runtime snapshots, results, exact
+transcript, audit and written assessment are under the workspace R151 run folder. All run
+records have explanations. Thirty offline runner/record checks and 2,013 app tests pass;
+that does not validate the observed live semantics. Credentials used only for R151; all
+usage/diagnostics/databases remain in ignored scratch. No secret, workbook, WASEL/data or
+geography changes. Product/living docs and dashboard updated; source/export/static checks
+and tracked 39/72 verified, no visual QA. D5 stays incomplete; no further run authorized.
+
+## D5 branch-holder run authorization — 2026-11-14
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M92 | Authorize one d5-cancellation-branch-holder live run on configured Luna, Codex playing the already approved sheets, with private credential loading for that run. Check current staff facts, cancellation handling and manager report. No replay, other scenario, automatic people/judge model or 36-call regression is included. | Owner “go on” answering the explicit one-run request, 2026-11-14 |
+
+## First live delay result — R150, 2026-11-14
+
+Product documentation checkpoint `1f0c5e42398f9e39744fe3443520c4ed37ee9d2a`; no runtime change.
+
+R150 completed at application behavior `ab0b5c3`, runner `66ade73`, reservation
+`4f91879`; owner M91 authorized this one run and Codex role-play. Luna/Azure asked only
+the holder, accepted the exact quoted agreement, watched quietly and closed after the
+conductor explicitly recorded the approved simulated Delivered observation. One outbound
+message and one Codex-played reply; no merchant/manager contact or proposal. Three wakes,
+six model calls, no retries/output corrections; all calls reported cost, USD 0.003546545.
+The one-hour no-change interval added zero calls/messages/cost. No unchanged timeline
+check was due in that hour; D4 offline evidence covers due-but-unchanged checks.
+
+Minor internal attribution ambiguity: the driver stated the phone was silent without
+naming who said it; model notes made that explicitly customer-relayed words. The fact
+matched the sheet, the precise source was inferred; it was not sent to another person.
+No product behavior was fixed or changed, no replay/other scenario/regression executed.
+Codex knew the expected outcome, so this was one easy positive case, not independent
+human evidence or full D5 acceptance. Draft/four-sheet approval is now marked under M91;
+scenario facts/steps/checks are unchanged. The runner records actual role-player identity.
+
+R150 manifest/explanation, raw results, verbatim transcript, phase audit and review are
+saved under `experiments/coordination-runs/runs/R150-play-investigation-d5-first-delay-driver-resolves/`.
+All recorded runs have explanations. Thirty offline runner/record checks and 2,013
+application tests pass; touched runner files pass Ruff. Runtime prompts/schema/playbook
+unchanged. Credentials loaded only for R150; usage/diagnostics/DBs stay in ignored scratch.
+No secret, workbook, WASEL/data or geography changes. Product/living docs and dashboard
+updated; source/export/static checks and unchanged tracked 39/72 verified, no visual QA.
+Other authorized-scope work is complete; D5 overall remains incomplete pending separately
+authorized plays/regression and later delay labels. Report exact published refs at finish.
+
+## D5 approval and run mode — 2026-11-14
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M91 | Approve the exact draft and four sheets in coordination-play/d5_review.md at workspace 9108cae (draft SHA-256 0055e1cabb483c9de6c951d4e7f7e4c4f43221b669002460301600e594a1a2de). Authorize the first d5-first-delay-driver-resolves live play on configured Luna and private credential loading for that run. Codex plays the contacted people from those sheets and reports back. This replaces owner role-play for this run; it does not authorize an automatic people/judge model, replay, other scenario or 36-call regression. | Owner: “yes go on, do the run urself and report back to me”, 2026-11-14 |
+
+## Delay D5 preparation result — 2026-11-14
+
+Application remains `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation
+`99d57b0`. Workspace play runner now supports delay/clock/rejection starts, staff replies,
+explicit data-only company steps and event/clock polling. Legacy 15 cancellation stories
+are unchanged. D5 catalog has four draft sheets; review packet includes their private
+facts/checks and exact product draft with SHA-256. Saved plays/records capture sheets,
+entry, runtime/cards/schemas, simulator contacts/timings, transcript and owner observations.
+Per-play copied model settings relocate only usage/diagnostics to ignored scratch; no
+model/provider/price/limit change. Expected company moves never happen automatically;
+D5 structural outcomes are not semantic pass marks. README stale retired-agent text fixed.
+
+All 29 offline runner/record tests pass (23 play tests, six run-record tests), plus 2,013
+application tests. Touched Python files pass Ruff check/format. Exact 12-point inputs,
+scripted calls, prompt/schema registries and one report match pre-D2a baseline; capture
+`scratch/coordination-delay-d5-prep/equivalence`. No real credentials/provider calls,
+no live R-number reserved, USD 0. Product README/guide reviewed; no app edit/commit needed.
+Living docs and dashboard record preparation, not live acceptance. Renderer static/syntax,
+exact source embedding and unchanged tracked 39/72 states verified; no visual QA.
+
+Ready for owner review: `experiments/coordination-play/d5_review.md`. Request approval of
+the actual draft/sheets and authorization for only the first No Answer owner-played run,
+including private credential loading for that run. D5 explicitly requires those approvals;
+continuation alone was not treated as specific live-run authorization. Subsequent replay,
+branch-holder cancellation play and 36-call regression need separate go-ahead. Delay
+question-set labels are drafted after the plays. Keep D5 incomplete until live evidence.
+Workbook untouched/untracked; no private data/geography edits. Both repositories stay main.
+
+## Delay D4 implementation result — 2026-11-14
+
+Application `ab0b5c3aac37d1a385527223932cd101d727208c`; reservation `6717c53`. D4 mechanics
+are built on one shared investigator with per-trigger cards. Cancellation assembly,
+12 frozen inputs/calls, prompt/schema registries and one report input are identical
+to the preserved pre-D2a baseline. Final capture/comparison:
+`scratch/coordination-delay-d4/published-candidate`; controlled fixture IDs/time,
+no meaningful values masked. Neutral prompts, cancellation playbook/schema unchanged.
+
+Quiet watches persist the agreed action, exact attributed incoming quotes, company
+sequence/time and trigger references. Silence deadlines are cancelled atomically;
+timeline checks run without models/messages until movement. Restart repairs missing
+checks. New delay/clock after agreement and silence expiry require reporting in code;
+cancellation cannot quiet-wait. Other M68 report situations stay model judgments.
+Delay reports share parts with trigger/agreement fields. Silent delays need not invent
+person claims. M90 adds optional company-history merchant contact from configured fake
+merchant fixtures, asked only when needed; missing contact is flagged/traced/reported.
+Mixed cases select the rejection opening by source identity even after holder claims.
+
+All 2,013 application tests and Ruff pass, including 22 new scripted/mocked/loopback
+D4 checks. After the final staff-account prompt clarification, all 22 D4 checks and
+exact cancellation equivalence pass again. No credentials/provider calls; USD 0.
+Living/product docs and dashboard updated; source embedding, renderer syntax/static
+checks and unchanged tracked 39/72 states pass; no visual QA. Delay support is enabled
+but live reasoning remains unverified. Draft causes are in
+`WASEL/src/wasel_core/coordination/investigation/delay_playbook.json` and described in
+`WASEL/docs/coordination.md`; owner approval is required before live use. D5 still needs
+scenario approval, authorized delay and branch-holder cancellation plays, and the
+36-call regression. No scheduler, real company or messaging integration; T009 open.
+Stop at the D4 boundary. Workbook untouched/untracked; no geography or private data edits.
+
+## D4 contract clarification — 2026-11-14
+
+| ID | Accepted decision | Source |
+| --- | --- | --- |
+| M90 | Add an optional merchant contact to the order-history read. Delay/clock cases use that company-supplied contact only when the playbook needs merchant information. The simulator supplies a configured fake contact from its merchant fixture. No contact is inferred from a merchant ID. Real company availability remains T009. | Owner explicit yes during D4, 2026-11-14 |
+
+## Delay D3 implementation result — 2026-11-14
+
+M86 is implemented in the shared contact path for both triggers. Application `6e17bf5d4d923acd42d8e475ee977565e33d37cb`; reservation `d1117a6`. Shared holder
+routing now covers cancellations and delays: person contact directly, current-branch
+staff for branch/virtual holders, then current-branch manager. Missing reachability
+is flagged and traced. Staff provide facts, have case-scoped writer/reminder context
+and outgoing privacy checks, and cannot receive execution assignments. Current-branch
+facts do not replace the configured report manager's decision authority. Conditional
+staff limits/schema leave the saved driver-case cancellation inputs unchanged.
+
+All 1,991 application tests (22 new D3 checks) and Ruff pass. All 12 frozen inputs,
+actual scripted calls, prompt/schema registries and one report input exactly match
+`scratch/coordination-delay-d2a/baseline`; final capture is under
+`scratch/coordination-delay-d3/release-after`. Fixture IDs/time controlled, no meaningful
+values masked. Scripted/mocked evidence only; no credentials/provider calls, USD 0.
+Pure delay investigator calls remain disabled until D4. Product/living docs and
+dashboard updated; renderer syntax/static checks, exact source embedding and unchanged
+39/72 tracked states pass; no new visual QA. D4 cards/watch/report rules and D5 live
+verification remain incomplete. Stop at the increment boundary; workbook untouched.
+
+## Delay D2a implementation result — 2026-11-14
+
+M78/M80's mixed-case pause fix is built at application
+`0d654241620c19c81478abfbe212cfb80d778e9a`. Saved trigger records determine cancellation
+priority for agent and reply-router inputs; the original case opening stays stored.
+Pure delay cases remain deferred. No delay cards, trigger records, prompt or schema
+changes reach the cancellation model. D1/D2 are retained; D3/D4 remain pending.
+
+M83 offline proof: pre-edit baseline exactly matches all 12 point inputs, captured
+scripted prompts/schemas, registries and one reached write_report input. Fixture IDs
+and simulator time are controlled; no meaningful fields masked. A changed merchant
+opening is detected by the comparator. All 1,969 tests (three new) and Ruff pass.
+No credentials, provider calls or cost. This is input/mechanics evidence; the owner
+still must authorize the 36-call regression and each live play.
+
+## Delay D2 implementation result — 2026-11-14
+
+Application `77d0bb5e0a90bb1a1121b5b9d750f6c4d81a1851` implements delay polling, branch
+clocks and missing-input logging; M41's one-open-case/trigger-attachment rule and
+M42's Beirut night clock deferral. Trigger evidence and pending wake are atomic.
+M44 skips only the clock lacking inputs. No agent prompts/roles changed; delay
+model calls stay deferred until D4. 1,966 tests (29 new) and Ruff pass; all 12
+cancellation inputs rebuild offline. No paid calls or credential loading.
+
+Implementation choices, not company rules: clock identity includes its configured
+limit and basis; unchanged expiry stays consumed after closure; a new inactivity
+step, or changed clock basis/limit, is a distinct crossing. Missing current branch
+or last step skips/logs inactivity without guessing. Schema 12 refuses legacy
+duplicate-open-order upgrades without choosing or closing a case. D3–D5 remain
+unimplemented/unverified and T009 stays open.
+
+## Delay D1 implementation result — 2026-11-14
+
+M72–M77 are accepted below. Application `d01ee4f6eb6d34579b1ad6c7b41daca202ef07c9` implements
+D1 only: simulated Delayed events and active-order clock snapshots, validated port
+records and HTTP/client reads, and per-branch staff settings. It does not open delay
+cases, run clocks or contact staff. 1,937 tests (27 new) and Ruff pass; no model
+calls, credentials or cost. Definitions of registration/active orders remain explicit
+simulator assumptions under M21/T009, documented in `WASEL/docs/coordination.md`.
+D2–D5 remain pending; actual playbook drafts and paid runs need separate approval.
+
 ## Revised-plan implementation result — 2026-11-13
 
 Owner's continuation request confirms the full plan remains authorized across
@@ -176,12 +624,12 @@ history. This is why M9 exists.
 
 | M39 | A manager's reply to a refusal notice, giving a new plan, is recorded as a changed decision with their exact words. No second approval. Supersedes the extra round recorded in the increment 2 revision. Not built yet. | Owner, 2026-11-03 |
 | M40 | If someone said they will act and no company change appears, the agent follows up with that person. One fixed follow-up 24 hours after their yes; if there is still no company change 24 hours later, the manager is told and the case is flagged. Not built yet. | Owner, 2026-11-03 |
-| M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Not built yet. | Owner, 2026-11-03 |
+| M41 | One open case per order. A new trigger on an order with an open case wakes that case and is recorded in it, instead of opening another. A trigger after the case closed opens a new one. This narrows M9's "every trigger opens a case" and leaves M35's two-case handling as a safety net. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 
-| M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. Late at night is 21:00–08:00 Lebanon time for now, a starting value to tune. Not built yet. | Owner, 2026-11-03 |
+| M42 | The agent acts on a `Delay` as soon as the trigger fires, with no waiting period. The one exception: a clock that ends late at night fires the next day. Late at night is 21:00–08:00 Lebanon time for now, a starting value to tune. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 
 | M43 | When the manager's decision names nobody, the agent looks for the person to contact. If it cannot identify a reliable person, it asks the manager instead of inferring one. Replaces the "current person holder" prompt rule from the holder label fix. Not built yet. | Owner, 2026-11-03 |
-| M44 | If the company record lacks the first registration time or the delivery branch, the late clock is skipped for that order and logged. The no-action clock still runs. Not built yet. | Owner, 2026-11-03 |
+| M44 | If the company record lacks the first registration time or the delivery branch, the late clock is skipped for that order and logged. The no-action clock still runs. Detection/storage built in D2; delay investigator execution remains deferred until D4. | Owner, 2026-11-03 |
 | M45 | The agent must investigate, not just relay: on a dispute it finds out where the problem lies, for example whether a wrong phone number is with the driver, the merchant or the company. The new behaviour is being designed with the owner. Not built yet. | Owner, 2026-11-03 |
 
 | M46 | Investigation starts with order details, the original order and earlier cases on this order. The driver's other orders and merchant history come after those work. All simulated first (T009). Not built yet. | Owner, 2026-11-03 |
@@ -221,6 +669,52 @@ history. This is why M9 exists.
 | M65 | Stronger models may not be the solution, so the agent uses Luna and the reviewer uses Claude Haiku 5.5. | Owner, 2026-11-04 |
 
 | M66 | The automated tests are in doubt. Next, the owner plays the people in the loop by hand: given each person's information and the scenario, the owner replies when the agent asks. | Owner, 2026-11-04 |
+
+| M67 | Delay handling starts now, on the case investigator in the application. The agent acts on every `Delay`, including the first, as soon as it fires (confirms M6 and M42). The owner declined watching a first delay quietly before messaging anyone. | Owner, 2026-11-14 |
+
+| M68 | Not every delay case reaches the Branch Manager. A case goes to the manager only when: the order needs changing (phone, address, price, cancellation, return or reassignment); accounts conflict and nobody reachable can settle it; someone refuses or cannot do the next step, or stays silent past the 24-hour rule; or a second delay or a clock limit hits after people agreed a next step. Otherwise the case closes on its own with its full trace (M9). | Owner, 2026-11-14 |
+
+| M69 | A delay case opens with the holder's own account, as the investigator does today. The merchant is asked only when the playbook calls for it. | Owner, 2026-11-14 |
+
+| M70 | Staff take a larger part in delays than in cancellations: a parcel past a clock limit may have had no driver contact at all. When a delay case's holder is a branch, warehouse or transfer line, the agent asks a per-branch staff contact from settings, separate from the manager, and falls back to the manager when none is set. This revises M31's routing of branch and virtual holders for delay cases; rejected cancellations are unchanged. Whether such a contact exists is unverified (T009); the simulator assumes one. | Owner, 2026-11-14 |
+
+| M71 | When the people in a delay case agree a next step that needs no order change, the case stays open with no messages and no model calls, and closes when the next company step appears. A new delay or a clock limit before then wakes the same case (M41). | Owner, 2026-11-14 |
+
+## Delay build choices accepted — 2026-11-14
+
+The owner answered yes to each of the six takeover questions in this chat.
+These choices do not verify company capabilities or authorize paid calls.
+
+| # | Decision | Source |
+|---|---|---|
+| M72 | Detect delays through merchant-scoped Delayed events after a sequence (`poll_delays`); inspect active-order clock inputs through a separate read and scheduled `check_clocks` sweep. Simulator only; real push/poll support remains T009. | Owner, six explicit yes answers, 2026-11-14 |
+| M73 | Add a separate `branch_staff` role and contacts per branch in settings. Staff report location, actions and limits; they cannot decide or change orders. | Owner, six explicit yes answers, 2026-11-14 |
+| M74 | Close a watched delay case only when a newer company step shows the agreed next step happened. Unrelated movement keeps it open; another Delay or a clock limit wakes it for the manager. This refines M71's next-step closure. | Owner, six explicit yes answers, 2026-11-14 |
+| M75 | Reuse matching reasons and draft postponed / will be delivered next time and no reason / clock only playbook entries. The actual draft causes require owner approval before live use; these remain simulator assumptions. | Owner, six explicit yes answers, 2026-11-14 |
+| M76 | Clock investigations open with the current holder's account. Branch and virtual holders use current-branch staff, then the manager as fallback. When nobody is reachable, flag and record the gap. | Owner, six explicit yes answers, 2026-11-14 |
+| M77 | Preserve cancellation behavior; compare all 12 saved decide inputs offline, then request separate authorization for the 36-call live regression. No paid run or credential loading is authorized by this decision. | Owner, six explicit yes answers, 2026-11-14 |
+
+## Shared core with per-trigger rules — 2026-11-14
+
+The owner reviewed how delays affect cancellations and chose one agent with a shared core and
+per-trigger rules, after a short research review (OpenAI's single-agent-first and prompt-template
+advice; Anthropic's routing pattern; studies showing rule-following drops as instructions grow).
+Answers given in chat to ten numbered questions, 2026-11-14.
+
+| # | Decision | Source |
+|---|---|---|
+| M78 | Keep D1 and D2 (`d01ee4f`, `77d0bb5`); no revert. Fix one side effect now: a rejected cancellation that joins an open delay case must not stay paused behind the delay latch. | Owner, 2026-11-14 |
+| M79 | One agent: a shared core (case records, triggers, clocks, tools, messaging, reminders, manager decisions, follow-through, the investigation rules and the report writer) plus one short rules section per trigger, a cancellation card and a delay card. Code gives each case only its own card; the model never sees the other. | Owner, 2026-11-14 |
+| M80 | Mixed cases: once a rejected cancellation is part of a case, the cancellation card applies from then on and the case must report to the manager. A delay joining an open cancellation case keeps the cancellation card. | Owner, 2026-11-14 |
+| M81 | Late-limit and no-action clock cases use the delay card; there is no third card. | Owner, 2026-11-14 |
+| M82 | Code, not the prompt, enforces whether the manager hears about a case: a cancellation case cannot use the quiet wait (it reports, or closes only under M28); only delay cases may wait quietly (M71, M74); a waiting delay case woken by a new delay or a clock must report (M68(d)). Judgment calls stay with the model. | Owner, 2026-11-14 |
+| M83 | Proof for cancellations: what the agent receives on cancellation cases stays exactly as today on the 12 question-set points (IDs and times masked): prompt text, case file and schemas. Any unavoidable difference is listed and approved by the owner. Then one 36-call rerun, on the owner's go-ahead. Refines M77. | Owner, 2026-11-14 |
+| M84 | One report format, with a few fields that differ by trigger (the rejection vs the delay and what was agreed). The cancellation report schema stays as today. | Owner, 2026-11-14 |
+| M85 | M68's four report situations are a starting list for delays, to revisit after the first delay plays. | Owner, 2026-11-14 |
+| M86 | Branch staff contacts apply to rejected cancellations too: a branch or virtual holder is asked through the current branch's staff contact, then the manager as fallback. Staff give facts only; the manager still receives every cancellation report. Revises M70's and M73's "rejected cancellations are unchanged". Needs a cancellation scenario with a branch holder. | Owner, 2026-11-14 |
+| M87 | Fixes to the shared core are checked on both triggers: the cancellation question set and a small delay question set, built after the first delay plays, with owner-approved labels. | Owner, 2026-11-14 |
+| M88 | No fixed signal for splitting into two agents now; the owner will judge from results. | Owner, 2026-11-14 |
+| M89 | Prompts that do not mention the trigger stay shared and unchanged: message writer, translator, and the confirmation, decision and follow-through readers. | Owner, 2026-11-14 |
 
 **Router model:** the default is `openai/gpt-6-luna`, already used in pickup. The owner
 named the OpenAI decisions API and OpenJev as examples of fast "system 1" routing models;

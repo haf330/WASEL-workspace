@@ -2,7 +2,9 @@
 
 Each command is a separate process. The case lives in databases under the ignored
 scratch/coordination-play/ folder, so nothing is lost between replies, and the clock only moves
-when `wait` says so. The agent runs live: start, reply and wait can make paid calls.
+when `wait` says so. Delay, clock and rejection entries share the application's investigator.
+The agent runs live: start, reply, wait and poll can make paid calls. `step` only records an
+explicit simulated company observation and does not wake the agent.
 
     uv run --project WASEL python experiments/coordination-play/play.py list
     uv run --project WASEL python experiments/coordination-play/play.py start CASE --change "Why."
@@ -15,6 +17,7 @@ import argparse
 import asyncio
 import json
 import math
+import re
 import sys
 import time
 from datetime import datetime
@@ -22,12 +25,15 @@ from decimal import Decimal
 from pathlib import Path
 from uuid import UUID, uuid4
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "experiments/coordination-investigation"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[2] / "experiments/coordination-investigation")
+)
+import d5_fixtures as d5
 import live_probe as probe
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.coordination.investigation import agent as investigation
+from wasel_core.coordination.watching import is_watching
 from wasel_core.domain.coordination import DeadlineState, InboundMessage
 from wasel_core.memory.coordination import SQLiteCoordinationStore
 from wasel_core.memory.database import SQLiteDatabase
@@ -40,20 +46,31 @@ from wasel_runtime.geography.usage import UsageLedger
 from wasel_runtime.settings import FilePolicy
 from wasel_runtime.simulator.company import SimulatedCompany
 
+ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "scratch/coordination-play"
 RECORDS = ROOT / "experiments/coordination-runs"
 CASES = ROOT / "experiments/coordination-investigation/cases.json"
 AGENT_SETTINGS = probe.APP / "examples/coordination-decision.toml"
 # What the owner types, and the probe's name for that person.
-PEOPLE = {"merchant": "merchant", "holder": "driver", "manager": "branch_manager"}
-LABELS = {"merchant": "Merchant", "driver": "Parcel holder", "branch_manager": "Branch Manager"}
+PEOPLE = {
+    "merchant": "merchant",
+    "holder": "driver",
+    "staff": "branch_staff",
+    "manager": "branch_manager",
+}
+LABELS = {
+    "merchant": "Merchant",
+    "driver": "Parcel holder",
+    "branch_staff": "Branch staff",
+    "branch_manager": "Branch Manager",
+}
 MAX_STEPS_PER_WAIT = 50
 
 
 def load_cases() -> list[dict]:
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     assert cases["synthetic"] is True
-    return cases["cases"]
+    return cases["cases"] + d5.cases()
 
 
 def find_case(case_id: str) -> dict:
@@ -63,6 +80,34 @@ def find_case(case_id: str) -> dict:
     raise SystemExit(f"No scenario called {case_id}. Run `list` to see them.")
 
 
+def person(role):
+    return d5.STAFF if role == "branch_staff" else probe.person(role)
+
+
+def agent_settings_in(folder: Path) -> Path:
+    """Keep play usage/diagnostics in its ignored folder, outside WASEL/data and logs.
+
+    Model, provider, prices, limits and all other settings stay exactly as configured.
+    This function neither loads credentials nor initializes a usage ledger.
+    """
+    path = folder / "coordination-decision.toml"
+    if path.exists():
+        return path
+    text = AGENT_SETTINGS.read_text(encoding="utf-8")
+    for key, filename in (
+        ("usage_ledger", "coordination-usage.sqlite3"),
+        ("diagnostics_file", "coordination-diagnostics.jsonl"),
+    ):
+        text, count = re.subn(
+            rf"(?m)^{key}\s*=.*$", f"{key} = {json.dumps(str((folder / filename).resolve()))}", text
+        )
+        if count != 1:
+            raise ValueError(f"Expected one {key} setting.")
+    path.write_text(text, encoding="utf-8")
+    # A saved play keeps the exact settings captured at creation.
+    return path
+
+
 def live_factory(store, messaging, company, policy, clock):
     """The application's case investigator on Luna, with its own ledger and diagnostics."""
     return live_coordinator(
@@ -70,20 +115,22 @@ def live_factory(store, messaging, company, policy, clock):
         messaging,
         company,
         policy,
-        AGENT_SETTINGS,
+        agent_settings_in(company.settings.application_database.parent),
         actor_reference=probe.ACTOR,
         clock=clock,
     )
 
 
-# Saved plays from before 2026-11-14 name the workspace "open" agent; it is now the application's investigator.
+# Older plays name the workspace "open" agent; it is now the application's investigator.
 open_factory = live_factory
 FACTORIES = {"investigation": live_factory, "open": live_factory}
 
 
 def log_model_errors(folder: Path) -> None:
-    """Live plays only: write the error body the model service returns, if any, to the play's ignored scratch folder.
-    The application drops it (owner, 2026-11-12: R120 and R121 failed with no reason recorded). No keys or headers."""
+    """Save provider error bodies in the play's ignored folder; no keys or headers.
+
+    Owner, 2026-11-12: R120/R121 failed without a recorded reason. The application drops the body.
+    """
     from wasel_runtime.geography import openrouter
 
     original = openrouter.OpenRouterModel._content
@@ -93,16 +140,21 @@ def log_model_errors(folder: Path) -> None:
     def content(self, reply, context, elapsed):
         if isinstance(reply, dict) and "error" in reply:
             with (folder / "model_errors.log").open("a", encoding="utf-8") as log:
-                log.write(datetime.now().isoformat() + " " + json.dumps(reply["error"], ensure_ascii=False)[:4000] + "\n")
+                log.write(
+                    datetime.now().isoformat()
+                    + " "
+                    + json.dumps(reply["error"], ensure_ascii=False)[:4000]
+                    + "\n"
+                )
         return original(self, reply, context, elapsed)
 
     content.logs_errors = True
     openrouter.OpenRouterModel._content = content
 
 
-def prepare_live() -> None:
+def prepare_live(folder: Path) -> None:
     load_credentials_file(probe.APP / ".env")
-    settings = load_geo_settings(AGENT_SETTINGS)
+    settings = load_geo_settings(agent_settings_in(folder))
     if not settings.usage_ledger.is_file():
         UsageLedger.initialize(settings.usage_ledger, settings.total_usage_usd)
 
@@ -113,9 +165,9 @@ class Play:
     def __init__(self, folder: Path, factory=live_factory):
         self.folder, self.factory = folder, factory
         self.meta = json.loads((folder / "play.json").read_text(encoding="utf-8"))
-        self.case = find_case(self.meta["scenario"])
+        self.case = self.meta.get("scenario_sheet") or find_case(self.meta["scenario"])
         second = self.meta.get("second_scenario")
-        self.second = find_case(second) if second else None
+        self.second = (self.meta.get("second_sheet") or find_case(second)) if second else None
         settings = probe.settings_in(folder)
         self.company = SimulatedCompany(settings)
         self.policy = FilePolicy(settings).get_policy()
@@ -127,15 +179,26 @@ class Play:
 
     @classmethod
     def create(
-        cls, case: dict, folder: Path, change: str, factory=live_factory, records=RECORDS,
-        agent="investigation", second: dict | None = None,
+        cls,
+        case: dict,
+        folder: Path,
+        change: str,
+        factory=live_factory,
+        records=RECORDS,
+        agent="investigation",
+        second: dict | None = None,
+        played_by: str = "owner",
     ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
 
         With `second`, the same merchant and driver also have that scenario's order open, to test
         how replies are routed between two cases."""
+        if second and ("entry" in case or "entry" in second):
+            raise ValueError(
+                "D5 drafts are single-order plays; legacy two-order plays stay supported."
+            )
         folder.mkdir(parents=True)
-        _, company, number = probe.prepare_order(case, folder)
+        _, company, number = d5.prepare_order(probe, case, folder)
         second_number = probe.add_order(company, second) if second else None
         try:
             output = folder.relative_to(ROOT)
@@ -145,7 +208,7 @@ class Play:
             probe="play",
             label=f"play-{agent}-{case['id']}" + (f"-and-{second['id']}" if second else ""),
             change=change,
-            settings_path=AGENT_SETTINGS,
+            settings_path=agent_settings_in(folder),
             test_values={"case": case, "manager_sheet": probe.MANAGER_SHEET, "second_case": second},
             runs=1,
             only=[case["id"], *([second["id"]] if second else [])],
@@ -153,11 +216,25 @@ class Play:
             base=records,
             runtime_values=investigation.runtime_identity(),
         )
+        record.manifest["scenario_sheets"] = {"primary": case, "second": second}
+        record.manifest["entry"] = d5.entry(case)
+        record.manifest["played_by"] = played_by
+        record.manifest["simulation"] = {
+            key: [value.model_dump(mode="json") for value in getattr(company.settings, key)]
+            for key in ("branch_staff", "branch_managers", "coordination_limits")
+        } | {"timings": company.settings.coordination_timings.model_dump(mode="json")}
+        record._save()
         run_records.explain(
-            records, record.manifest["id"], "In progress: the owner is playing the people by hand."
+            records,
+            record.manifest["id"],
+            f"In progress: {played_by} is playing the approved role sheets.",
         )
         meta = {
             "scenario": case["id"],
+            "played_by": played_by,
+            "scenario_sheet": case,
+            "second_sheet": second,
+            "company_updates": [],
             "agent": agent,
             "order_number": number,
             "second_scenario": second["id"] if second else None,
@@ -200,7 +277,9 @@ class Play:
 
     @property
     def case_ids(self):
-        values = self.meta.get("case_ids") or ([self.meta["case_id"]] if self.meta["case_id"] else [])
+        values = self.meta.get("case_ids") or (
+            [self.meta["case_id"]] if self.meta["case_id"] else []
+        )
         return [UUID(value) for value in values]
 
     # What the owner sees
@@ -220,18 +299,30 @@ class Play:
             "Company steps:",
         ]
         for step in case["steps"]:
-            holder = probe.HOLDERS[step["holder"]].display_name
+            holder = d5.holders(probe)[step["holder"]].display_name
             extra = ", ".join(step[key] for key in ("reason", "detail") if step.get(key))
-            lines.append(f"  - {step['status']}, held by {holder}" + (f" ({extra})" if extra else ""))
-        lines += [f'Merchant rejected the cancellation: "{case["rejection"]}"', ""]
+            lines.append(
+                f"  - {step['status']}, held by {holder}" + (f" ({extra})" if extra else "")
+            )
+        lines.append(f"Starts from: {d5.entry(case)}")
+        if case.get("rejection"):
+            lines.append(f'Merchant rejected the cancellation: "{case["rejection"]}"')
+        if case.get("times"):
+            lines.append(
+                f"Story time (Asia/Beirut): {case['times']['now']}; step times: "
+                + ", ".join(case["times"]["steps"])
+            )
+        lines.append("")
         lines.append("Order details:")
         current = probe.BASE_DETAILS | case["current"]
         submitted = probe.BASE_DETAILS | case["submitted"]
         for key, value in current.items():
-            differs = f" (originally submitted: {submitted[key]})" if submitted[key] != value else ""
+            differs = (
+                f" (originally submitted: {submitted[key]})" if submitted[key] != value else ""
+            )
             lines.append(f"  {key}: {value}{differs}")
         lines += ["", "Private sheets, one per person. Reply only from that person's sheet:"]
-        for role, sheet in (case["people"] | {"branch_manager": probe.MANAGER_SHEET}).items():
+        for role, sheet in ({"branch_manager": probe.MANAGER_SHEET} | case["people"]).items():
             lines.append(f"  {LABELS[role]}:")
             if sheet.get("silent"):
                 lines.append("    Stays silent in this scenario: do not reply as this person.")
@@ -243,13 +334,14 @@ class Play:
             ]
         lines += [
             "",
-            "The true cause is hidden until you ask with `answer`, and the agent's thinking until `trace`.",
+            "The true cause is hidden until you ask with `answer`, "
+            "and the agent's thinking until `trace`.",
         ]
         return "\n".join(lines)
 
     def _threads(self):
         for role in PEOPLE.values():
-            thread = self.store.find_thread(probe.person(role))
+            thread = self.store.find_thread(person(role))
             if thread is not None:
                 yield role, self.store.thread_messages(thread.thread_id)
 
@@ -267,7 +359,8 @@ class Play:
                     continue
                 self.meta["shown"].append(key)
                 blocks.append(
-                    f"[To {LABELS[role]}, {self._hours(message.claimed_at)}]\n{message.request.text}"
+                    f"[To {LABELS[role]}, {self._hours(message.claimed_at)}]\n"
+                    f"{message.request.text}"
                 )
         return "\n\n".join(blocks) if blocks else "No new messages from the agent."
 
@@ -299,8 +392,12 @@ class Play:
             elif case.flagged_at:
                 state = f"open, flagged for a person ({case.flag_reason})"
             else:
-                state = "open"
-            states.append(state if len(self.case_ids) == 1 else f"{case.company_order_number}: {state}")
+                state = (
+                    "open, watching agreed next step" if is_watching(self.store, case) else "open"
+                )
+            states.append(
+                state if len(self.case_ids) == 1 else f"{case.company_order_number}: {state}"
+            )
         return "; ".join(states)
 
     def _notices(self) -> list[str]:
@@ -330,13 +427,13 @@ class Play:
         waiting = [
             LABELS[role]
             for role in PEOPLE.values()
-            if (thread := self.store.find_thread(probe.person(role))) and thread.thread_id in threads
+            if (thread := self.store.find_thread(person(role))) and thread.thread_id in threads
         ]
         lines.append(f"Agent is waiting on: {', '.join(waiting) or 'nobody'}")
         for deadline in self._pending():
             hours = (deadline.due_at - now).total_seconds() / 3600
             lines.append(f"Next: {deadline.kind} in {hours:.1f}h")
-        lines.append(f"Agent and reviewer cost so far: ${self.cost()}")
+        lines.append(f"Agent reported cost so far: ${self.cost()}")
         return "\n".join(lines)
 
     def answer(self) -> str:
@@ -377,9 +474,14 @@ class Play:
         at, data = self._hours(event.recorded_at), event.data
         if event.kind == "chain_step" and "stage" in data:
             step = data["step"]
+            thinking = (
+                step.get("thinking")
+                or (step.get("situation") or {}).get("means")
+                or step.get("means")
+            )
             lines = [
                 f"STEP {at} ({data['stage']}): {step['next']}",
-                f"Thinking: {step.get('thinking') or (step.get('situation') or {}).get('means') or step.get('means')}",
+                f"Thinking: {thinking}",
                 f"Why: {step['why']}",
             ]
             if step.get("check"):
@@ -391,41 +493,66 @@ class Play:
             return "\n".join(lines)
         if event.kind == "menu_step":
             thinking = f"\nThinking: {data['thinking']}" if data.get("thinking") else ""
-            return (f"MOVE {at} ({data['stage']}, picked by {data['picked_by']}): {', '.join(data['chosen'])}\n"
-                    f"Allowed: {', '.join(data['menu'])}\nWhy: {data['why']}{thinking}")
+            return (
+                f"MOVE {at} ({data['stage']}, picked by {data['picked_by']}): "
+                f"{', '.join(data['chosen'])}\n"
+                f"Allowed: {', '.join(data['menu'])}\nWhy: {data['why']}{thinking}"
+            )
         if event.kind == "open_step":
             step = data["step"]
-            lines = [f"STEP {at} ({data['stage']}): {step['next']}" + (f" {step['check']}" if step.get("check") else ""),
-                     *[f"Note ({n['kind']}, refs {n.get('refs')}): {n['text']}" for n in step.get("notes") or ()],
-                     *([f"Record: {step['record']}"] if step.get("record") else []),
-                     *[f"Ledger {e['question']}: addressed {e['addressed']}, known {e['known']}"
-                       + (f", part unknown: {e['part_unknown']}" if e.get("part_unknown") else "")
-                       for e in step.get("ledger") or ()],
-                     f"Thinking: {step['thinking']}"]
+            lines = [
+                f"STEP {at} ({data['stage']}): {step['next']}"
+                + (f" {step['check']}" if step.get("check") else ""),
+                *[
+                    f"Note ({n['kind']}, refs {n.get('refs')}): {n['text']}"
+                    for n in step.get("notes") or ()
+                ],
+                *([f"Record: {step['record']}"] if step.get("record") else []),
+                *[
+                    f"Ledger {e['question']}: addressed {e['addressed']}, known {e['known']}"
+                    + (f", part unknown: {e['part_unknown']}" if e.get("part_unknown") else "")
+                    for e in step.get("ledger") or ()
+                ],
+                f"Thinking: {step['thinking']}",
+            ]
             for ask in step.get("ask") or ():
                 words = ask.get("question") or " | ".join(ask.get("words") or ())
                 if "answers" in ask:
-                    reasons = "; ".join(f"{a['answer']} -> {a['changes']}: {a['how']}" for a in ask["answers"])
+                    reasons = "; ".join(
+                        f"{a['answer']} -> {a['changes']}: {a['how']}" for a in ask["answers"]
+                    )
                     lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [answers: {reasons}]")
                 else:  # saved traces from before 2026-11-13 carry `why`
                     lines.append(f"Asks {ask['to']} ({ask['kind']}): {words}  [why: {ask['why']}]")
             if step.get("handoff"):
-                lines.append(f"Hands off to {step['handoff']['next_owner']}: {step['handoff']['issue']}")
+                lines.append(
+                    f"Hands off to {step['handoff']['next_owner']}: {step['handoff']['issue']}"
+                )
             if step.get("tell"):
-                lines.append(f"Tells {step['tell']['to']} ({step['tell']['kind']}): {step['tell']['note']}")
+                lines.append(
+                    f"Tells {step['tell']['to']} ({step['tell']['kind']}): {step['tell']['note']}"
+                )
             return "\n".join(lines)
         if event.kind == "open_result":
             return f"RESULT {at}: {data['result']}"
         if event.kind in ("menu_check", "menu_refused", "menu_result", "open_check"):
-            return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False, default=str)[:600]}"
+            summary = json.dumps(data, ensure_ascii=False, default=str)[:600]
+            return f"{event.kind.upper()} {at}: {summary}"
         if event.kind == "call":
             if data["name"] == "decide":
                 return f"CALL {at}: decide"
             result = json.dumps(data["result"], ensure_ascii=False)[:700]
             return f"CALL {at}: {data['name']} -> {result}"
         if event.kind in (
-            "blocked", "held", "confirmation_sent", "confirmation_read", "manager_task", "review_failed",
-            "reply_read", "asked", "rule_refused"
+            "blocked",
+            "held",
+            "confirmation_sent",
+            "confirmation_read",
+            "manager_task",
+            "review_failed",
+            "reply_read",
+            "asked",
+            "rule_refused",
         ):
             return f"{event.kind.upper()} {at}: {json.dumps(data, ensure_ascii=False)[:600]}"
         if event.kind == "chain_step":
@@ -450,7 +577,10 @@ class Play:
             return f"RESULT {at}: {result}{refused}"
         if event.kind == "decision":
             decision = data["decision"]
-            lines = [f"AGENT DECISION {at}: {decision['next']}", f"Thinking: {decision['thinking']}"]
+            lines = [
+                f"AGENT DECISION {at}: {decision['next']}",
+                f"Thinking: {decision['thinking']}",
+            ]
             for cause in decision["causes"]:
                 lines.append(
                     f"Cause ({cause['state']}): {cause['description']} "
@@ -468,7 +598,8 @@ class Play:
             blind, verdict = data["blind"], data["verdict"]
             lines = [
                 f"REVIEWER {at}: {verdict['verdict']}",
-                f"Blind view: {blind['conclusion']}: {blind.get('cause') or blind.get('why_undetermined')}",
+                f"Blind view: {blind['conclusion']}: "
+                f"{blind.get('cause') or blind.get('why_undetermined')}",
                 f"Audit: {verdict['thinking']}",
             ]
             lines += [
@@ -496,19 +627,85 @@ class Play:
     # What moves the case
 
     async def open_case(self) -> None:
-        opened = await self._coordinator().poll_rejections(self.meta["merchant"])
-        self.meta["case_id"] = str(opened[0].case_id)
-        self.meta["case_ids"] = [str(case.case_id) for case in opened]
+        coordinator = self._coordinator()
+        kinds = {d5.entry(case) for case in (self.case, self.second) if case}
+        opened = []
+        for kind, method in (
+            ("rejection", coordinator.poll_rejections),
+            ("delay", coordinator.poll_delays),
+            ("clock", coordinator.check_clocks),
+        ):
+            if kind in kinds:
+                opened.extend(await method(self.meta["merchant"]))
+        identities = list(dict.fromkeys(str(case.case_id) for case in opened))
+        if not identities:
+            raise ValueError("The scenario produced no due opening trigger.")
+        self.meta["case_id"], self.meta["case_ids"] = identities[0], identities
         self.save()
 
-    async def reply(self, person: str, text: str) -> str:
+    def company_step(self, status, holder, *, reason=None, detail=None, second=False):
+        """Record only an explicit owner-supplied company observation. Never calls a model."""
+        number = self.meta["second_order_number"] if second else self.meta["order_number"]
+        if number is None:
+            raise ValueError("This play has no second order.")
+        self.company.coordination.add_step(
+            number,
+            status,
+            holder=d5.holders(probe)[holder],
+            reason=reason,
+            detail=detail,
+            branch_id=probe.BRANCH,
+        )
+        self.meta.setdefault("company_updates", []).append(
+            {
+                "order": number,
+                "status": status,
+                "holder": holder,
+                "reason": reason,
+                "detail": detail,
+                "at": self.company.state.now().isoformat(),
+            }
+        )
+        self.save()
+        return (
+            f"Recorded simulated company step {status}. No agent wake; "
+            "use wait for a timeline check, or poll for triggers."
+        )
+
+    async def poll(self):
+        """Explicit simulated event/clock sweep; fresh triggers can make paid model calls."""
+        coordinator = self._coordinator()
+        for method in (
+            coordinator.poll_rejections,
+            coordinator.poll_delays,
+            coordinator.check_clocks,
+        ):
+            await method(self.meta["merchant"])
+        self.meta["case_ids"] = list(
+            dict.fromkeys(
+                [
+                    *self.meta.get("case_ids", []),
+                    *(
+                        str(case.case_id)
+                        for key in ("order_number", "second_order_number")
+                        if self.meta.get(key)
+                        for case in self.store.cases_for_order(
+                            self.meta["merchant"], self.meta[key]
+                        )
+                    ),
+                ]
+            )
+        )
+        self.save()
+
+    async def reply(self, who: str, text: str) -> str:
         """Returns an explanation if the reply did not reach the case."""
         result = await self._coordinator().receive(
-            probe.person(PEOPLE[person]), text, dedupe_key=str(uuid4())
+            person(PEOPLE[who]), text, dedupe_key=str(uuid4())
         )
         self.save()
         if result.status == "unknown_person":
-            return f"The agent has not contacted {LABELS[PEOPLE[person]]} yet, so nothing was saved."
+            return f"The agent has not contacted {LABELS[PEOPLE[who]]} yet, so nothing was saved."
         if result.status == "no_open_case":
             return "The case is closed. The reply was saved on the thread and woke nothing."
         return ""
@@ -556,7 +753,10 @@ class Play:
             if self._outbound_count() > before:
                 left = (target - self.company.state.now()).total_seconds() / 3600
                 if left > 0:
-                    stopped = f"Stopped early because the agent sent something. {left:.1f}h of the wait left."
+                    stopped = (
+                        "Stopped early because the agent sent something. "
+                        f"{left:.1f}h of the wait left."
+                    )
                 break
             if not handled and due.deadline_id in {d.deadline_id for d in self._pending()}:
                 stopped = "A deadline could not run, so the clock stopped there."
@@ -577,28 +777,54 @@ class Play:
         kind = None
         if proposals:
             if self.meta["agent"] in ("open", "investigation"):
-                reports = [e["data"]["result"] for e in trace if e["kind"] == "call"
-                           and e["data"].get("name") == "write_report"
-                           and isinstance(e["data"].get("result", {}).get("problem_clear"), bool)]
+                reports = [
+                    e["data"]["result"]
+                    for e in trace
+                    if e["kind"] == "call"
+                    and e["data"].get("name") == "write_report"
+                    and isinstance(e["data"].get("result", {}).get("problem_clear"), bool)
+                ]
                 if reports:
-                    kind = "best_explanation" if reports[-1]["problem_clear"] else "could_not_determine"
+                    kind = (
+                        "best_explanation"
+                        if reports[-1]["problem_clear"]
+                        else "could_not_determine"
+                    )
             else:
                 cannot = "Could not determine the cause" in proposals[-1].text
                 kind = "could_not_determine" if cannot else "best_explanation"
         summary = {
             "case_runs": 1,
-            "played_by": "owner",
+            "entry": d5.entry(self.case),
+            "case_state": self._case_state(),
+            "played_by": self.meta.get("played_by", "owner"),
             "conclusion_kind": kind,
             "expected_conclusion": self.case["expected_conclusion"],
             "conclusion_as_expected": int(kind == self.case["expected_conclusion"]),
             "went_back": sum(event["kind"] == "review_send_back" for event in trace),
             "agent_cost_usd": str(self.cost()),
         }
+        if "entry" in self.case:
+            # A structural outcome is not a semantic score for these unplayed drafts.
+            summary.pop("conclusion_as_expected")
+            current = (
+                self.store.load_case(self.meta["merchant"], self.case_id) if self.case_id else None
+            )
+            summary["handling_outcome"] = (
+                "reported"
+                if proposals
+                else "closed_without_report"
+                if current and not current.is_open
+                else "watching"
+                if current and is_watching(self.store, current)
+                else "open"
+            )
         base = Path(self.meta["records"])
         [path] = (base / "runs").glob(f"{self.meta['run_id']}-*/manifest.json")
         manifest = json.loads(path.read_text(encoding="utf-8"))
         # The owner's replies cannot be regenerated, and scratch can be lost.
         manifest["transcript"] = self.transcript()
+        manifest["company_updates"] = self.meta.get("company_updates", [])
         record = run_records.RunRecord(base, path.parent, manifest)
         record.finish(summary, results)
         run_records.explain(base, self.meta["run_id"], result)
@@ -618,9 +844,16 @@ def main() -> None:
     commands.add_parser("list", help="List the scenarios.")
     starting = commands.add_parser("start", help="Start a scenario. The first wake is paid.")
     starting.add_argument("scenario")
-    starting.add_argument("--change", required=True, help="What changed since the last run, and why.")
+    starting.add_argument(
+        "--change", required=True, help="What changed since the last run, and why."
+    )
     starting.add_argument("--agent", choices=sorted(FACTORIES), default="investigation")
     starting.add_argument("--second", help="Also open this scenario's order for the same merchant.")
+    starting.add_argument(
+        "--played-by",
+        default="owner",
+        help="Who supplies the role replies, recorded truthfully in the run record.",
+    )
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
     every.add_argument("--all", action="store_true", help="The whole conversation.")
@@ -629,6 +862,17 @@ def main() -> None:
     replying.add_argument("text")
     waiting = commands.add_parser("wait", help="Silence: move the clock. Can wake the agent; paid.")
     waiting.add_argument("--hours", type=float, required=True)
+    observation = commands.add_parser(
+        "step", help="Record a simulated company step; no wake or paid call."
+    )
+    observation.add_argument("status")
+    observation.add_argument("--holder", choices=sorted(d5.holders(probe)), required=True)
+    observation.add_argument("--reason")
+    observation.add_argument("--detail")
+    observation.add_argument("--second", action="store_true")
+    commands.add_parser(
+        "poll", help="Sweep rejections/delays/clocks; fresh triggers can make paid calls."
+    )
     commands.add_parser("status", help="Case state, clock, deadlines and cost.")
     tracing = commands.add_parser("trace", help="The agent's and reviewer's reasoning.")
     tracing.add_argument("--json", action="store_true")
@@ -643,13 +887,19 @@ def main() -> None:
         return
     if args.command == "start":
         case = find_case(args.scenario)
-        prepare_live()
         stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
         name = f"{stamp}-{case['id']}"
         second = find_case(args.second) if args.second else None
         play = Play.create(
-            case, STATE / name, args.change, FACTORIES[args.agent], agent=args.agent, second=second
+            case,
+            STATE / name,
+            args.change,
+            FACTORIES[args.agent],
+            agent=args.agent,
+            second=second,
+            played_by=args.played_by,
         )
+        prepare_live(STATE / name)
         log_model_errors(STATE / name)
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
@@ -660,7 +910,9 @@ def main() -> None:
             play.save()
         return
     folder = current_folder()
-    agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get("agent", "investigation")
+    agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get(
+        "agent", "investigation"
+    )
     play = Play(folder, FACTORIES[agent])
     try:
         if args.command == "show":
@@ -675,11 +927,24 @@ def main() -> None:
             print(play.answer())
         elif args.command == "finish":
             print(play.finish(args.result))
+        elif args.command == "step":
+            print(
+                play.company_step(
+                    args.status,
+                    args.holder,
+                    reason=args.reason,
+                    detail=args.detail,
+                    second=args.second,
+                )
+            )
         else:
-            prepare_live()
+            prepare_live(folder)
             log_model_errors(folder)
             if args.command == "reply":
                 note = asyncio.run(play.reply(args.person, args.text))
+            elif args.command == "poll":
+                asyncio.run(play.poll())
+                note = ""
             else:
                 note = asyncio.run(play.wait(args.hours))
             print("\n\n".join(filter(None, [note, play.report()])))

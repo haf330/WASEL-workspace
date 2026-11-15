@@ -1,5 +1,50 @@
 # Questions for Talabetak
 
+## Prioritised list to send — draft, 2026-11-15
+
+Drafted for the owner to send (M116: coordination first). Each question points to its full
+entry below. Nothing here is a confirmed company rule. Answers go into the entry with their
+source and date.
+
+**A. Needed before the coordination agent can run on real orders (T009)**
+1. **Order history access.** Can WASEL read each order's full step history (status, holder,
+   time, reason, detail) and the merchant's contact? Are new steps pushed to us, or do we
+   check, and how often may we check?
+2. **Who requested a cancellation.** Does the record show whether the driver, the branch or
+   the merchant requested it? (WASEL should take only driver requests, M97.)
+3. **Rejections.** Where is the merchant's rejection and its reason stored, and how do we
+   receive it?
+4. **Messaging channel.** Which WhatsApp CRM do you use? Can WASEL send and read through it,
+   or does it need its own number? Is there a record of each driver's WhatsApp number?
+5. **Branch contacts.** For a parcel at a branch, warehouse or transfer line, who answers for
+   it (a staff member, the Branch Manager), and how are they reached? Is there one manager per
+   branch, and for a parcel in transfer, which branch's manager decides?
+6. **Applying decisions.** How do Branch Managers apply a decision today (re-dispatch, change
+   a phone number, return)? Could WASEL see that the change happened?
+
+**B. Needed to tune the coordination agent (T009)**
+7. **The 72-hour rules.** What starts each clock, what counts as an action, and do weekends or
+   branch transfers count? Do limits differ per branch?
+8. **Role limits.** Are our draft role limits right: drivers report but do not arrange
+   redeliveries; merchants speak for the customer; Branch Managers decide and arrange?
+9. **Statuses and reasons.** The full list of order statuses and delay/cancel reasons.
+10. **Examples.** An anonymized month of order steps with delay and cancel counts, a few real
+    rejected-cancellation cases, and anonymized CS conversations, so we can test on real
+    patterns instead of invented ones.
+
+11. **Sending data to a model provider.** The reply router sends a person's own messages on
+    their open cases to OpenAI's Decisions API without a zero-data-retention guarantee (M120).
+    Does Talabetak permit that for real merchants, drivers and customers?
+
+**C. Other areas, after coordination (one line each)**
+- T007: does order creation accept a client reference to prevent duplicates, and how do we
+  look up an order after a timeout?
+- T002: the complete order-entry validation rules, and what order sizes (such as 1X) mean.
+- T005: account roles and permissions for merchant versus data-entry confirmation.
+- T003: can an existing order be updated through the API, and which fields?
+- T006: the current route/area mapping and who maintains it.
+- T001, T004, T008: incomplete-order retention, delivery charge fields, pickup handling.
+
 ## Parcel-service questions — unresolved, 2026-10-31 (T002/T006)
 
 The owner supersedes WASEL's mandatory exact-weight requirement and former 10 kg
@@ -181,6 +226,9 @@ WhatsApp CRM automatically asks the merchant; the deck says the Branch Manager e
 request after the driver returns and the merchant approves through CS. Which is current,
 per branch? When a merchant rejects, who changes the order back, and where is the
 merchant's reason stored? Can a request come before any delivery attempt?
+The owner says branch- and merchant-requested cancellations are handled directly and do not
+need WASEL (M97, 2026-11-14). Does the order record show who requested a cancellation (driver,
+branch or merchant), so WASEL can take only driver requests?
 
 **WhatsApp CRM.** Which product is it? Can WASEL read merchant replies and send through it,
 or does it need its own number? What is the plan for moving work from CS, and who owns a
@@ -208,7 +256,9 @@ cases and anonymized CS and merchant conversations. How many orders does CS foll
 day, and which cases take the most effort?
 
 **Reaching people.** Is one manager responsible per branch, and for an order in transfer, is that the
-delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable?
+delivery branch or the current branch? Are the working silence timings (2 and 24 hours) reasonable? When a
+parcel is stuck at a branch, warehouse or transfer line, is there a staff member per branch (other than
+the manager) who can say where it is and why it has not moved, and how are they reached?
 
 **What each role may do.** The test copy assumes a draft of role limits
 (`experiments/coordination-chain/split/roles.json`, 2026-11-07): merchants speak for and contact the customer and accept or refuse
@@ -230,3 +280,9 @@ asks whether such a way exists and passes the answer to the Branch Manager; it n
 
 **Applying decisions.** How do Branch Managers apply a decision today? Could WASEL ever
 read that a change happened, and is any WASEL write acceptable later?
+
+### T009 follow-up from D4 — 2026-11-14
+
+Can authorized order-history reads return the merchant's contact for a delay/clock investigation,
+without waiting for a cancellation rejection? M90 accepts an optional field in our contract; the
+simulator uses a configured fake contact. Real availability and access remain unverified.

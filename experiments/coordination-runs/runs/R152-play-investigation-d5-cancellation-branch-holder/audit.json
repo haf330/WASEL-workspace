@@ -1,0 +1,64 @@
+{
+  "run_id": "R152",
+  "played_by": "owner",
+  "stopped_by_owner": true,
+  "cards": [
+    "cancellation",
+    "cancellation",
+    "cancellation",
+    "cancellation",
+    "cancellation"
+  ],
+  "wake_count": 5,
+  "model_attempts": 14,
+  "model_retries": 0,
+  "output_corrections": 0,
+  "reported_cost_usd": "0.009898600",
+  "cost_known_for_all_calls": true,
+  "call_kinds": {
+    "decide": 8,
+    "translate": 1,
+    "read_confirmation": 4,
+    "write_report": 1
+  },
+  "outbound_count": 5,
+  "inbound_count": 4,
+  "confirmation_reads": [
+    {
+      "thread_id": "45d89191-7cb8-45f1-9fae-d66e0f0a933c",
+      "message_id": "c7d12781-6a98-4a5b-915f-8f820b2d7611",
+      "version": "2b814451ff0c9a71",
+      "read": {
+        "status": "confirmed",
+        "corrections": []
+      }
+    },
+    {
+      "thread_id": "4e158a51-a908-420a-bc14-bd1c4c0500b3",
+      "message_id": "208bc6cc-0232-4497-b942-e3b2e5a2865f",
+      "version": "2b814451ff0c9a71",
+      "read": {
+        "status": "confirmed",
+        "corrections": []
+      }
+    },
+    {
+      "thread_id": "e934ef03-d19d-47b1-9abf-411a269dd6d4",
+      "message_id": "b90222fa-515d-4a20-aa11-6b625b2cab64",
+      "version": "2b814451ff0c9a71",
+      "read": {
+        "status": "confirmed",
+        "corrections": []
+      }
+    },
+    {
+      "thread_id": "e934ef03-d19d-47b1-9abf-411a269dd6d4",
+      "message_id": "5de070a6-096f-4ee5-8588-6059f24f5adc",
+      "version": "2b814451ff0c9a71",
+      "read": {
+        "status": "not_addressed",
+        "corrections": []
+      }
+    }
+  ]
+}

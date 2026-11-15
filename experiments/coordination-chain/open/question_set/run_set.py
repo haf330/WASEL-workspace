@@ -31,13 +31,13 @@ def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-async def run(output, credentials, change, label, only, samples):
+async def run(output, credentials, change, label, only, samples, points=HERE / "points.json"):
     results_path = output / "results.json"
     if results_path.exists():
         raise SystemExit("Results already exist; do not silently repeat paid calls.")
     load_credentials_file(credentials)
     snapshots = json.loads((output / "inputs.json").read_text(encoding="utf-8"))
-    labels = json.loads((HERE / "points.json").read_text(encoding="utf-8"))
+    labels = json.loads(Path(points).read_text(encoding="utf-8"))
     assert labels["status"].startswith("APPROVED"), "Run only against approved labels."
     assert [s["id"] for s in snapshots] == [p["id"] for p in labels["points"]]
     if only:
@@ -88,5 +88,8 @@ if __name__ == "__main__":
     parser.add_argument("--label", required=True, help="Run label in the record, e.g. question-set-faithful.")
     parser.add_argument("--only", nargs="*", default=[], help="Point ids to run; default all.")
     parser.add_argument("--samples", type=int, default=1, help="Independent decide calls per point.")
+    parser.add_argument("--points", type=Path, default=HERE / "points.json",
+                        help="Approved labels file; default the cancellation set (M113 adds the delay set).")
     args = parser.parse_args()
-    asyncio.run(run(args.output, args.credentials, args.change, args.label, args.only, args.samples))
+    asyncio.run(run(args.output, args.credentials, args.change, args.label, args.only, args.samples,
+                    args.points))
