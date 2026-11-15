@@ -19,6 +19,17 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## Hold coordination for busy merchants (CR-2) — intention, 2026-11-16
+
+Owner: “Yes, build CR-2”. Bases: application `2161687`. A merchant outbox in front of the
+channel holds coordination messages while the merchant is in an order or pickup, sends one
+notice (Answer now / After this order), releases held messages as one numbered message when the
+merchant chooses Answer now or the task ends, and restarts the merchant's silence clocks at
+release (CR3); reminders and silence deadlines on a held thread wait. A "Back to your new order"
+button reopens the saved task. Coordination's own send states are unchanged (held counts as
+handed to the outbox). Scope note: CR8 labels on coordination messages need an area field the
+coordination order data lacks; raised with the owner separately. Offline tests only.
+
 ## Front door and topic memory (CR-1) — intention, 2026-11-15
 
 Owner: “Yes, build CR-1”. Bases: application `afca764`, workspace current main. One entry for
