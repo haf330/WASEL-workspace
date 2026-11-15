@@ -85,6 +85,28 @@ drafts) is an implementation detail settled from the code.
 6. ~~Labels~~ — settled by CR8.
 7. Topic memory contents — implementation detail (see CR8).
 
+## Proposed build order (not yet approved)
+
+What exists: coordination has its own entry (`receive`, with reply-to and taps) and threads;
+pickup has its own conversation; intake state is transient (in memory); `SQLiteOperationMemory`
+stores conversations and messages but no workflow uses it. Nothing routes one incoming message
+to the right work.
+
+- **CR-1 Front door and topic memory.** One entry for every incoming message. A per-person topic
+  memory in SQLite (current topic, waiting notice). Rules in order: a menu choice (CR5 question
+  when a task is unfinished); reply-to or tap → that message's topic; current order or pickup →
+  that task; open coordination cases → the existing coordination entry; otherwise a fixed menu
+  reply. Topic labels (CR8) on the front door's own messages. Intake, pickup and coordination sit
+  behind small ports; tests use stand-ins. Code only, no model calls. Done when offline tests show
+  each rule, the CR5 question, and that a restart keeps the current topic.
+- **CR-2 Holding coordination for busy merchants.** CR4 notice with Answer now / After this
+  order, held messages released as one numbered message, CR3 clock start, CR8 labels on
+  coordination messages.
+- **CR-3 Drafts.** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
+  draft from the menu.
+- **CR-4 Connect the real intake and pickup conversations and the playground**, then a live
+  check of the whole path.
+
 ## Related input — Moustafa's review notes (2026-11-15)
 
 In `reply_attribution_research_2026-11-15.md`. Relevant here: topic labels and questions should
