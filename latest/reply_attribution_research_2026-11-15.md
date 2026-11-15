@@ -269,3 +269,15 @@ attachment is costly.
 - Checked live on 2026-11-15 (M119): with `zdr: true`, `data_collection: deny` and no fallbacks,
   the Azure endpoint is BYOK-only and the OpenAI endpoint has no zero-retention route, so both
   requests were refused before any model ran. See `experiments/coordination-decisions-check/`.
+
+
+## Teammate review notes — Moustafa (2026-11-15)
+
+*(Added after M127 and M135; relevant to the upcoming message-routing and conversation-memory design.)*
+
+- **Context, RAG, and same-question collisions:** Not against LLM-based reply routing, and `ReplyRouter` already receives `conversation_with_this_person`. However, almost all router test items are single-turn (`19/21` in `cases.json`, `17/18` in `heldout.json`), and thin single-question matching is brittle if WASEL asks the same question on two open orders (which M127 saw on `H01` and open *"what happened?"* questions beside specific ones). Giving the agent/router richer order/case metadata, cross-person context, or retrieval/RAG over relevant case history and behavior rules would make disambiguation much more grounded.
+- **Digital manifest (Talabetak):** We know Talabetak has a digital manifest. Direct access to it changes coordination significantly: custody, driver/route assignment, branch arrival/departure scans, and fee status can be read from the manifest instead of asked over WhatsApp—reducing message volume and reply-routing ambiguity, and shifting investigations toward exceptions (while keeping in mind that scans can lag behind physical handoffs).
+- **Batch multiple orders into one numbered message (good for 3+ orders):** Instead of 3 separate messages, send one—e.g. `"Hi, quick check on 2 orders: (1) #4001 – Hamra (Ahmad), (2) #4002 – Ashrafieh (Sara). Where is each parcel?"` Even if they reply free-text (`"1 is with me, 2 is at the branch"`), it stays one coherent exchange rather than racing threads.
+- **Include real-world anchors in both the message and the router (for parallel cases):** Drivers rarely remember `SIM-4001`, so include Area + Customer name + Merchant in WASEL's question (`"#4001 (Hamra – Ahmad): where is the parcel?"`) and pass those fields into `ReplyRouter` (which currently only receives `case_id`, `order_number`, `issue`, and `conversation_with_this_person`) so replies like `"the Hamra one"` or `"Ahmad's order"` have the facts needed to match.
+- **Lean on WhatsApp-native anchoring (`reply_to` / interactive buttons):** `coordination/agent.py` already checks `reply_to` and tap `choice` before calling `ReplyRouter`. If Talabetak's WhatsApp CRM (`T009`) supports interactive buttons/lists or reliably forwards quoted `reply_to` IDs, that gives deterministic routing for parallel cases too.
+- **Caveat on strict per-person queueing:** Asking one order at a time eliminates collisions, but we cannot guarantee a driver will be available/responsive every time—strictly queueing would create a backlog for every order ask.
