@@ -19,6 +19,15 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## CR-4b step 2: order turn into the application — intention, 2026-11-16
+
+Owner: “Yes, step 2” (CR12). Bases: application `f023415`. Move the playground's order turn
+(the model client with tool calls, its checks and the turn loop) into
+`wasel_runtime/intake_turn.py` unchanged; replace the playground's USD 2 budget with per-call
+records plus reservations in the application's usage ledger (no spending limit; six calls per
+message kept); the playground re-exports and calls the application's version. Proof: the
+existing playground tests unchanged, app tests, then one short live replay with its own go-ahead.
+
 ## CR-4b step 1: save and restore order state — intention, 2026-11-16
 
 Owner CR12. Bases: application `3384668`. Add saving and restoring of an order conversation's
