@@ -1,0 +1,57 @@
+# Conversation routing and memory — discussion
+
+Design under discussion with the owner (haf330). Nothing here is implemented. Company channel
+capabilities (buttons, reply-to, forms, extra numbers) are general WhatsApp Business features,
+not verified for Talabetak (T009). Decisions are numbered CR1, CR2, … as they are accepted.
+
+## The problem
+
+All of WASEL's work reaches a person through one WhatsApp chat: order intake and pickup (started
+from the company menu, P7) and coordination cases (merchants, drivers, staff, managers). A
+merchant can be entering an order while a coordination case is waiting for their answer. Typed
+messages must reach the right work, and coordination must not interrupt order entry or be lost.
+
+## Accepted direction
+
+**CR1 — one current topic per person, switched with buttons (owner, 2026-11-15: “that's a great
+idea”).** The owner's starting notes: while a merchant is entering an order or a pickup,
+coordination does not interrupt; it notifies them that a case needs their attention, and they
+finish the order or save it as a draft first. The idea built from that:
+
+- Each person has one current topic: a new order, a pickup, or one coordination case. Typed
+  messages go to the current topic.
+- Every message WASEL sends starts with a short label for its topic (for example “New order” or
+  “Order SIM-123 — delivery issue”), so the person always knows where they are.
+- When a case needs a merchant who is in an order or pickup, they get one notice with two
+  buttons: **Answer now** (the order is saved as a draft and the topic switches to the case; when
+  the case no longer needs them, a **Back to your new order** button returns them) and **After
+  this order** (the notice waits until the order is submitted or saved, then shows again).
+- A reply to one of WASEL's messages always goes to that message's topic, whatever the current
+  topic is. Several open coordination cases keep using the existing reply router.
+- Without buttons on the channel, numbered text choices stand in.
+
+The details below are open.
+
+## Open questions
+
+1. **Urgent cases.** If the merchant keeps choosing “After this order”, when does the notice come
+   back, and can anything override it?
+2. **Coordination clocks.** Should the 24-hour silence clock for a merchant start only when they
+   are free to answer (not in an order)?
+3. **Drafts and retention (T001).** How long can an unfinished or saved order with customer
+   details be kept; is it deleted or kept for the record when it expires; is there a reminder?
+4. **A new menu choice mid-task.** Ask “continue or drop?”, save a draft automatically, or allow a
+   short pickup alongside an unfinished order?
+5. **Coordination messages while the topic is elsewhere.** Hold every new coordination question
+   until the merchant switches, or only the notice?
+6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
+7. **What the topic memory keeps** so a restart resumes: current topic, waiting notices, drafts.
+
+## Options considered, not chosen
+
+- Guessing the topic from the text (order numbers, a model's judgement): misses unmarked answers
+  or adds model errors to order entry.
+- WhatsApp forms for order entry: separates order entry from the chat, but replaces the
+  free-text intake conversation.
+- A second business number for coordination: clearest separation; the company's decision and
+  cost.

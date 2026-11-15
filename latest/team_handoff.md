@@ -10,7 +10,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 **Priority (M135, owner, 2026-11-15; revises M116):** coordination is parked; build the
 remaining areas, then return to it. Start point and regression sets:
 `coordination_parked_2026-11-15.md`. Next: message routing and conversation memory, designed
-with the owner before code.
+with the owner before code. Accepted direction CR1 (one current topic per person,
+switched with buttons): `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4) — simulated, live-checked.** One case investigator handles rejected
 cancellations, Delayed events and per-branch late/no-action clocks, with a cancellation or

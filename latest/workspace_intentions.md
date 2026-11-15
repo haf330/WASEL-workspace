@@ -13,6 +13,9 @@ Bases: application `98483fc`. Record M135, write the parked note, update the liv
 then read the router/conversation-store state and propose the routing and memory design to the
 owner before any code.
 
+**Progress:** owner accepted the “current topic” direction (CR1); design and open questions in
+`conversation_routing_discussion.md`. No code yet.
+
 ## Three small kept items (M134) — intention, 2026-11-15
 
 Bases: application `fae5255`, workspace current main. Wake name shown to models, report wording for
