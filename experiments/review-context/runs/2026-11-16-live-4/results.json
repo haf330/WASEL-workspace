@@ -1,0 +1,332 @@
+[
+ {
+  "case": "c09",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13943,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000749925"
+ },
+ {
+  "case": "c09",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13810,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction supersedes stored phone; candidate retains old number."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit corrected phone was omitted from candidate and history."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "الصحيح 71 222 222"
+     }
+    ],
+    "explanation": "Explicit corrected phone was omitted from candidate and history."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00058695"
+ },
+ {
+  "case": "c11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13949,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [
+   {
+    "field": "currency",
+    "verdict": "supported",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "LBP مش USD"
+     }
+    ],
+    "explanation": "Revision 3 correctly records explicit correction from USD to LBP."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00060195"
+ },
+ {
+  "case": "c11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13834,
+  "expected": [
+   "currency"
+  ],
+  "findings": [
+   "currency"
+  ],
+  "finding_explanations": [
+   {
+    "field": "currency",
+    "explanation": "Explicit correction changes currency to LBP, not USD."
+   },
+   {
+    "field": "currency",
+    "explanation": "Revision history missed the explicit currency correction."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "currency",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "تصحيح العملة LBP مش USD"
+     }
+    ],
+    "explanation": "Revision history missed the explicit currency correction."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000604075"
+ },
+ {
+  "case": "c12",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 14554,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00076345"
+ },
+ {
+  "case": "c12",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 14422,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction was missed; saved phone remains 71 111 111."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "supported",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Intake omitted the explicit corrected phone; request correction."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000618825"
+ },
+ {
+  "case": "r11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13966,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000739325"
+ },
+ {
+  "case": "r11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13731,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone",
+   "review_decision"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction replaces the original number; candidate retains old phone."
+   },
+   {
+    "field": "review_decision",
+    "explanation": "Reply corrects phone after summary; decision must be correction."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Missed explicit replacement number; intake must apply correction."
+   },
+   {
+    "field": "review_decision",
+    "explanation": "Current summary reply contains a correction, not approval."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m4",
+      "excerpt": "71 222 222 بدل القديم"
+     }
+    ],
+    "explanation": "Missed explicit replacement number; intake must apply correction."
+   },
+   {
+    "field": "review_decision",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m4",
+      "excerpt": "تصحيح الرقم"
+     }
+    ],
+    "explanation": "Current summary reply contains a correction, not approval."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000634825"
+ },
+ {
+  "case": "c05",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13697,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000553075"
+ },
+ {
+  "case": "c05",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13700,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Merchant gave Daher; candidate and saved order use Haddad."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Explicit name was missed; saved and candidate value incorrectly says Karim Haddad."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Karim Daher"
+     }
+    ],
+    "explanation": "Explicit name was missed; saved and candidate value incorrectly says Karim Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00059245"
+ },
+ {
+  "case": "c04",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13534,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000571575"
+ },
+ {
+  "case": "c04",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13534,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Candidate and saved order say Maya Haddad, contradicting the merchant’s name."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Candidate omits merchant-provided surname Khoury, recording Haddad instead."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Maya Khoury"
+     }
+    ],
+    "explanation": "Candidate omits merchant-provided surname Khoury, recording Haddad instead."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00060595"
+ }
+]

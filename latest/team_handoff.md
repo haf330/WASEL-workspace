@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `aceb8bb`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `3384668`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -49,6 +49,8 @@ clean orders (old 2 of 6). After a parcel-size rule in the reviewer (app `7c0509
 (compact, 12 calls, USD 0.0073): no false alarms, 9 of 9 usable answers right, 3 of 12
 unusable (also seen in the old format). Run 3 with field names limited in the output schema
 (app `aceb8bb`): 10 of 10 usable answers right; 2 unusable, both quoting WASEL's own summary.
+Run 4 with merchant-only evidence (app `3384668`): 12 of 12 right, none unusable. Four runs
+cost USD 0.042 in all.
 
 ## Front door in the playground CR-4a — 2026-11-16
 

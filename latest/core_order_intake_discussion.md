@@ -1085,3 +1085,6 @@ the reviewer may refer to WASEL's messages.
 Owner 2026-11-16: “Yes, do that”. Evidence stays merchant-only: the reviewer's instructions say
 evidence quotes come only from the merchant's messages, and WASEL's own messages (such as a
 summary) are referred to in the explanation. Rerun the same 12 calls.
+
+Run 4 result 2026-11-16 (app `3384668`, 12 calls, USD 0.0078): 12 of 12 right, no unusable
+answers. The compact review request is in use; one call per variant, so not a reliability rate.

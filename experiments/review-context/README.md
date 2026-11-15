@@ -24,6 +24,12 @@ smaller than live ones (the live CR-4a order reached 51,867 bytes after three me
 these show the ratio, not live sizes. Whether reviewer verdicts stay as good needs a live
 old-versus-new comparison with its own go-ahead.
 
+## Outcome, 2026-11-16
+
+Four live runs (`runs/`): the compact request now gets all 12 checks right (run 4), after three
+general fixes found by the runs: an unmentioned parcel size is supported, field names limited
+in the output schema, evidence only from the merchant's words. USD 0.042 in all.
+
 ## Old versus compact comparison — approved, 2026-11-16
 
 `compare.py OUT` builds six labelled reference conversations from
