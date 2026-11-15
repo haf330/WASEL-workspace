@@ -1,0 +1,1198 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-15f8b45288114ac083cb243f4c04a7c8-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-15f8b45288114ac083cb243f4c04a7c8-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-19T08:00:00.580738Z",
+     "recorded_at": "2026-11-19T08:15:00.847040Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-15f8b45288114ac083cb243f4c04a7c8-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-15f8b45288114ac083cb243f4c04a7c8-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "Rang and called; nobody there.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-19T08:00:00.580738Z",
+       "reason": "Customer not at address",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815"
+    },
+    "recorded_at": "2026-11-19T08:15:00.847040Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "8b88c23c-128f-4198-a34a-d075cb21e72e"
+    },
+    "recorded_at": "2026-11-19T08:15:00.850444Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:00.851287Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver is the current parcel holder and has not yet given an account directly.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded detail says the driver rang and called, so a missing visit does not explain the failure. The driver's own account of what happened is the most important missing fact.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened during the delivery attempt",
+        "question": "Please describe what happened when you tried to deliver this parcel.",
+        "answers": [
+         {
+          "answer": "The customer was not at the address when I went there.",
+          "changes": "cause",
+          "how": "This would support the recorded reason and clarify the driver's account of the attempt."
+         },
+         {
+          "answer": "I could not go to the address, or could not complete the attempt for another reason.",
+          "changes": "cause",
+          "how": "This would change the explanation for the recorded failure and may identify a barrier to delivery."
+         },
+         {
+          "answer": "Someone was there, or something else happened at the address.",
+          "changes": "cause",
+          "how": "This would leave the cause different from or unresolved by the recorded reason and may affect the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.746876667020842,
+       "prompt_tokens": 5992,
+       "completion_tokens": 463,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000980425"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:07.639052Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver is the current parcel holder and has not yet given an account directly.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded detail says the driver rang and called, so a missing visit does not explain the failure. The driver's own account of what happened is the most important missing fact.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened during the delivery attempt",
+        "question": "Please describe what happened when you tried to deliver this parcel.",
+        "answers": [
+         {
+          "answer": "The customer was not at the address when I went there.",
+          "changes": "cause",
+          "how": "This would support the recorded reason and clarify the driver's account of the attempt."
+         },
+         {
+          "answer": "I could not go to the address, or could not complete the attempt for another reason.",
+          "changes": "cause",
+          "how": "This would change the explanation for the recorded failure and may identify a barrier to delivery."
+         },
+         {
+          "answer": "Someone was there, or something else happened at the address.",
+          "changes": "cause",
+          "how": "This would leave the cause different from or unresolved by the recorded reason and may affect the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:07.654546Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "يرجى وصف ما حدث عندما حاولت توصيل هذه الشحنة."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.489120457903482,
+       "prompt_tokens": 174,
+       "completion_tokens": 113,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0000739"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:10.158295Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "0b866451-2078-4ea2-b0e2-15c2f720c876",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:15:10.180310Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "f8a17e3c-959e-49c8-a253-60ec84204397"
+    },
+    "recorded_at": "2026-11-19T08:15:10.186220Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "f8a17e3c-959e-49c8-a253-60ec84204397",
+     "message_id": "0b866451-2078-4ea2-b0e2-15c2f720c876",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:15:10.187479Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "f8a17e3c-959e-49c8-a253-60ec84204397",
+     "about": "The driver's own account of what happened during the delivery attempt",
+     "question": "Please describe what happened when you tried to deliver this parcel.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:15:10.189427Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:10.190496Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0b866451-2078-4ea2-b0e2-15c2f720c876",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T08:15:10.206048Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver is the current parcel holder; his account of what happened is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The company record gives the recorded outcome, but the driver's own account has not arrived. His reply could clarify why delivery failed, so wait for the pending reply before choosing the next step.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.96107195795048,
+       "prompt_tokens": 6688,
+       "completion_tokens": 376,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00057324"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:19.185178Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver is the current parcel holder; his account of what happened is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The company record gives the recorded outcome, but the driver's own account has not arrived. His reply could clarify why delivery failed, so wait for the pending reply before choosing the next step.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:19.205219Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:19.216638Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001627565",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 18.367959124967456
+    },
+    "recorded_at": "2026-11-19T08:15:19.218440Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "89e8fac3-62c2-4980-9269-57ff187e6b85"
+    },
+    "recorded_at": "2026-11-19T08:15:19.613528Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:19.614609Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.9073151670163497,
+       "prompt_tokens": 484,
+       "completion_tokens": 143,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001199"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:23.541046Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "f8a17e3c-959e-49c8-a253-60ec84204397",
+     "message_id": "4febc331-04b7-4b0c-a223-d9b31ffbf3db",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:15:23.545186Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "4febc331-04b7-4b0c-a223-d9b31ffbf3db",
+     "number": 2
+    },
+    "recorded_at": "2026-11-19T08:15:23.571405Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, was sure it was the right building, rang twice and called 03 000111 twice; nobody answered. He still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The earlier note that the driver's account was pending is superseded; his reply has arrived.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the customer was away or present but did not hear or answer remains unknown; the merchant may have the customer's account or be able to obtain it.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver confirms an attempted visit at the recorded address, ringing and calling the order number, and that he still has the parcel. This rules out a missing attempt, a different place, and the parcel not being with him. Nobody answered, but that does not establish why; the customer's account could clarify whether they were away or present.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of what happened at the address around 10:00",
+        "question": "What has the customer told you about what happened at the address around 10:00?",
+        "answers": [
+         {
+          "answer": "The customer said they were away at that time.",
+          "changes": "cause",
+          "how": "This would support the recorded reason that the customer was not at the address."
+         },
+         {
+          "answer": "The customer said they were there but did not hear or answer.",
+          "changes": "cause",
+          "how": "This would leave the reason for the unanswered bell and calls unresolved against the driver's account."
+         },
+         {
+          "answer": "The merchant does not know or cannot obtain the customer's account.",
+          "changes": "report",
+          "how": "The cause would remain unknown and that limit would inform whether the case needs a manager decision."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 20.709930541925132,
+       "prompt_tokens": 6852,
+       "completion_tokens": 1313,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00106224"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:44.302568Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, was sure it was the right building, rang twice and called 03 000111 twice; nobody answered. He still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The earlier note that the driver's account was pending is superseded; his reply has arrived.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the customer was away or present but did not hear or answer remains unknown; the merchant may have the customer's account or be able to obtain it.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver confirms an attempted visit at the recorded address, ringing and calling the order number, and that he still has the parcel. This rules out a missing attempt, a different place, and the parcel not being with him. Nobody answered, but that does not establish why; the customer's account could clarify whether they were away or present.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The customer's account of what happened at the address around 10:00",
+        "question": "What has the customer told you about what happened at the address around 10:00?",
+        "answers": [
+         {
+          "answer": "The customer said they were away at that time.",
+          "changes": "cause",
+          "how": "This would support the recorded reason that the customer was not at the address."
+         },
+         {
+          "answer": "The customer said they were there but did not hear or answer.",
+          "changes": "cause",
+          "how": "This would leave the reason for the unanswered bell and calls unresolved against the driver's account."
+         },
+         {
+          "answer": "The merchant does not know or cannot obtain the customer's account.",
+          "changes": "report",
+          "how": "The cause would remain unknown and that limit would inform whether the case needs a manager decision."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:44.319792Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "0956c17f-976a-46ce-9651-dd3feb567ab3",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:15:44.332311Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "2809fb33-bb09-4be0-bfc3-553ceb07d203"
+    },
+    "recorded_at": "2026-11-19T08:15:44.336209Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "2809fb33-bb09-4be0-bfc3-553ceb07d203",
+     "message_id": "0956c17f-976a-46ce-9651-dd3feb567ab3",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:15:44.337052Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "2809fb33-bb09-4be0-bfc3-553ceb07d203",
+     "about": "The customer's account of what happened at the address around 10:00",
+     "question": "What has the customer told you about what happened at the address around 10:00?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-19T08:15:44.338761Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:44.339627Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0956c17f-976a-46ce-9651-dd3feb567ab3",
+     "number": 3
+    },
+    "recorded_at": "2026-11-19T08:15:44.354213Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, was sure it was the right building, rang twice and called 03 000111 twice; nobody answered. He still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s account confirms an attempted visit at the recorded address and that the parcel is with him; the customer’s account of what happened remains unknown.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the customer was away or present but did not hear or answer remains unknown; the merchant may have the customer's account or be able to obtain it. A reply to this question is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account supports that he went to the recorded address, rang and called the order number, and still has the parcel. It does not establish why nobody answered. The merchant’s reply about the customer’s account could clarify that point and is pending. No report situation is established yet; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.02386012498755,
+       "prompt_tokens": 7831,
+       "completion_tokens": 671,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000863615"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:51.395236Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address”; detail says “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, was sure it was the right building, rang twice and called 03 000111 twice; nobody answered. He still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s account confirms an attempted visit at the recorded address and that the parcel is with him; the customer’s account of what happened remains unknown.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the customer was away or present but did not hear or answer remains unknown; the merchant may have the customer's account or be able to obtain it. A reply to this question is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account supports that he went to the recorded address, rang and called the order number, and still has the parcel. It does not establish why nobody answered. The merchant’s reply about the customer’s account could clarify that point and is pending. No report situation is established yet; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:51.411472Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:51.420743Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002045755",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 31.808743917034008
+    },
+    "recorded_at": "2026-11-19T08:15:51.422176Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "e8b6ad1e-8fd8-416f-8998-15777f37ee8c"
+    },
+    "recorded_at": "2026-11-19T08:15:52.424771Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:52.425771Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.693403707933612,
+       "prompt_tokens": 475,
+       "completion_tokens": 181,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000138"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:56.137493Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "2809fb33-bb09-4be0-bfc3-553ceb07d203",
+     "message_id": "f87f49d1-c8bd-4543-9fd1-4a360a5bd986",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:15:56.141704Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "f87f49d1-c8bd-4543-9fd1-4a360a5bd986",
+     "number": 4
+    },
+    "recorded_at": "2026-11-19T08:15:56.161207Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address” and detail “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, rang twice and called 03 000111 twice; nobody answered. He says the address and phone were what he had and that he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant says the customer wrote that they were home all morning, nobody rang, and their phone shows no missed call. The customer still wants the parcel.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant says they cannot check who is right.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "Whether the driver rang and called without an answer, or the customer was home and received no ring or call, remains disputed. Neither reachable account can settle what happened.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The customer's account conflicts with the driver's account; the merchant cannot establish which account reflects what happened at the address.",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The merchant has relayed the customer's account, which conflicts with the driver's account about the same visit and calls. The merchant cannot settle the conflict, and no reachable person can resolve it. This is an unsettled conflict that leaves the cause of the failed delivery unknown; report both accounts and ask the manager to decide how to proceed.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "unsettled_conflict"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 22.65351183305029,
+       "prompt_tokens": 7993,
+       "completion_tokens": 874,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000985365"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:18.831905Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed with reason “Customer not at address” and detail “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to Invented street 5 at 10:00, rang twice and called 03 000111 twice; nobody answered. He says the address and phone were what he had and that he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant says the customer wrote that they were home all morning, nobody rang, and their phone shows no missed call. The customer still wants the parcel.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant says they cannot check who is right.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "Whether the driver rang and called without an answer, or the customer was home and received no ring or call, remains disputed. Neither reachable account can settle what happened.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer was away or present but did not hear or answer remains unknown.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The customer's account conflicts with the driver's account; the merchant cannot establish which account reflects what happened at the address.",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The merchant has relayed the customer's account, which conflicts with the driver's account about the same visit and calls. The merchant cannot settle the conflict, and no reachable person can resolve it. This is an unsettled conflict that leaves the cause of the failed delivery unknown; report both accounts and ask the manager to decide how to proceed.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "unsettled_conflict"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:16:18.853622Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": false,
+      "record_and_delay": "Company record shows step 1 delayed at 10:00, with reason “Customer not at address,” detail “Rang and called; nobody there,” and the driver as holder. The driver says they still have the parcel.",
+      "driver_account": "The driver says the address and phone were what they had, they went to the right building at 10:00, rang and called twice with no answer, and still have the parcel.",
+      "customer_account": "The merchant relays that the customer wrote they were home all morning, nobody rang, and their phone showed no missed call. The merchant says the customer still wants the parcel and that they cannot check who is right.",
+      "cause": "The driver says nobody answered their rings or calls; the merchant relays that the customer was home and received no ring or call. These accounts conflict, so what caused the failed delivery is unknown.",
+      "this_trip": "Unknown: the driver has the parcel but has not said whether they can go there now. The customer’s account concerns this morning; the merchant can ask whether they can receive it now. No trip requirement is ruled out.",
+      "requests_and_results": "None. WASEL asked questions but made no request to do something now.",
+      "limits": "Unknown: no next-delivery limit or date was given. The driver or customer, via the merchant, may know their availability.",
+      "decision_needed": "The Branch Manager needs to decide whether to authorize another delivery attempt or other handling. No fact that only the Branch Manager can establish is identified.",
+      "record_errors": [],
+      "differences": [
+       {
+        "first": {
+         "source": "parcel_holder",
+         "holder_step": 1,
+         "text": "The driver says they went to the right building at 10:00, rang and called twice, and nobody answered."
+        },
+        "second": {
+         "source": "customer",
+         "holder_step": null,
+         "text": "As relayed by the merchant, the customer says they were home all morning, nobody rang, and their phone showed no missed call. What happened at the address remains unresolved."
+        }
+       }
+      ],
+      "suggestion": "Have the Branch Manager arrange a further delivery attempt, since the customer still wants the parcel and the driver says they hold it. No timing limits were given.",
+      "if_no_response": null,
+      "agreement": "None"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 19.326138583943248,
+       "prompt_tokens": 5190,
+       "completion_tokens": 2318,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.001807675"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:38.224088Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "551dd171-8125-4f42-abba-d2ba3464dc4f",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:16:38.260667Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:16:38.264872Z"
+   },
+   {
+    "case_id": "69bdc14e-4194-4be6-aeca-fb3b83bb8815",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002931040",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 45.841519250068814
+    },
+    "recorded_at": "2026-11-19T08:16:38.266124Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T08:15:10.175776+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-15f8b45288114ac083cb243f4c04a7c8-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-15f8b45288114ac083cb243f4c04a7c8-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-15f8b45288114ac083cb243f4c04a7c8-000001: Please describe what happened when you tried to deliver this parcel.\n\nيرجى وصف ما حدث عندما حاولت توصيل هذه الشحنة."
+   },
+   {
+    "at": "2026-11-19T08:15:19.604963+00:00",
+    "who": "Parcel holder said",
+    "text": "The address and phone are what I had. At 10:00 I went to Invented street 5, I'm sure it was the right building. I rang the bell twice and called 03 000111 twice, nobody answered. I still have the parcel."
+   },
+   {
+    "at": "2026-11-19T08:15:44.329983+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-15f8b45288114ac083cb243f4c04a7c8-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-15f8b45288114ac083cb243f4c04a7c8-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-15f8b45288114ac083cb243f4c04a7c8-000001: What has the customer told you about what happened at the address around 10:00?"
+   },
+   {
+    "at": "2026-11-19T08:15:52.416153+00:00",
+    "who": "Merchant said",
+    "text": "The phone, address and amount are correct. The customer wrote to me that they were home all morning, nobody rang, and their phone shows no missed call. They still want the parcel. I can't check who is right."
+   },
+   {
+    "at": "2026-11-19T08:16:38.257751+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-15f8b45288114ac083cb243f4c04a7c8-000001\nCase: 69bdc14e-4194-4be6-aeca-fb3b83bb8815\n\nThe delay or clock and the agreement:\nCompany record shows step 1 delayed at 10:00, with reason “Customer not at address,” detail “Rang and called; nobody there,” and the driver as holder. The driver says they still have the parcel.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says the address and phone were what they had, they went to the right building at 10:00, rang and called twice with no answer, and still have the parcel.\n\nThe customer's account:\nThe merchant relays that the customer wrote they were home all morning, nobody rang, and their phone showed no missed call. The merchant says the customer still wants the parcel and that they cannot check who is right.\n\nWhy it failed (not determined):\nThe driver says nobody answered their rings or calls; the merchant relays that the customer was home and received no ring or call. These accounts conflict, so what caused the failed delivery is unknown.\n\nThis trip:\nUnknown: the driver has the parcel but has not said whether they can go there now. The customer’s account concerns this morning; the merchant can ask whether they can receive it now. No trip requirement is ruled out.\n\nRequests made and their results:\nNone. WASEL asked questions but made no request to do something now.\n\nLimits for the next step:\nUnknown: no next-delivery limit or date was given. The driver or customer, via the merchant, may know their availability.\n\nWhat you need to decide:\nThe Branch Manager needs to decide whether to authorize another delivery attempt or other handling. No fact that only the Branch Manager can establish is identified.\n\nSuggested next move:\nHave the Branch Manager arrange a further delivery attempt, since the customer still wants the parcel and the driver says they hold it. No timing limits were given.\n\nWhere accounts differ:\n- Parcel holder: The driver says they went to the right building at 10:00, rang and called twice, and nobody answered. Customer: As relayed by the merchant, the customer says they were home all morning, nobody rang, and their phone showed no missed call. What happened at the address remains unresolved.\n\nWhat each person said:\n- Parcel holder, asked \"Please describe what happened when you tried to deliver this parcel.\": \"The address and phone are what I had. At 10:00 I went to Invented street 5, I'm sure it was the right building. I rang the bell twice and called 03 000111 twice, nobody answered. I still have the parcel.\"\n- Merchant, asked \"What has the customer told you about what happened at the address around 10:00?\": \"The phone, address and amount are correct. The customer wrote to me that they were home all morning, nobody rang, and their phone shows no missed call. They still want the parcel. I can't check who is right.\"\n\nReply with what should happen."
+   }
+  ]
+ }
+]
