@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Watch manager decisions until done (M131) — intention, 2026-11-15
+
+Bases: application `908e99b`, workspace `d6a34b9`+. Keep a case open after a manager decision
+that someone promised to carry out; close on a matching newer company step; after 24 hours with
+none, tell the manager (fixed text) and flag. Offline tests, docs, then one live R163 replay.
+
 ## Untested delay plays — intention, 2026-11-15
 
 Bases: application `487ab1d`, workspace `3083da5`. Draft four invented delay sheets in

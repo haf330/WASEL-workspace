@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M131 — watch a manager decision until the company record shows it, 2026-11-15
+
+Owner: “Yes, as proposed”, after R163 closed on the driver's promise. (1) When a manager decision
+asks someone to act and they say they will, the case stays open, delay or cancellation alike; a
+decision asking nobody to act closes as before. (2) It closes only on a newer company step that
+shows the decided step happened (the agent judges the match); unrelated movement keeps watching;
+Delayed or Request Cancel never counts, and a new delay goes back to the manager. (3) If no such
+step appears within 24 hours (setting) of the yes, a fixed message tells the manager and the case
+is flagged for a person, still open; no model call. (4) Offline tests, then one live replay of
+the R163 sheet. The 36-call cancellation regression is not rerun unless asked. Revises the
+“everyone who had to act answered” closure.
+
 ## M130 — a customer-requested later attempt may be watched, 2026-11-15
 
 Owner: “Yes, watch it”, after R161. A later time or day for the next attempt, agreed with the
