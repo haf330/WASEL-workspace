@@ -29,6 +29,7 @@ approved sheets, private credential loading, about 8–15 calls. The other three
 go-ahead. Every agent message is quoted word for word.
 Owner: “Yes, play 2” after R159: one play of `d5-delay-holder-silent`, same terms.
 Owner: “Yes, play 3” after R160: one play of `d5-delay-again-after-agreement`, same terms.
+Owner: “Yes, play 4” after R162: one play of `d5-delay-holder-cannot-act-manager-decides` on app `908e99b`, same terms.
 
 ## M127 — routing matches the question a reply answers, 2026-11-15
 
