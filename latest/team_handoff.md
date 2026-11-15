@@ -28,7 +28,13 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `98483fc`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `afca764`; workspace `main` (read the SHA from Git).
+
+## GitHub checks fixed — 2026-11-15
+
+Application CI ("Stage 0 checks") had failed on every push since `71776a9`: one router test read
+the local `data/coordination-usage.sqlite3`, which CI does not have. App `afca764` gives the test
+its own temporary ledger; CI is green again. Local full runs never showed it.
 
 ## Delay plays M128 — 2026-11-15
 
