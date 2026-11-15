@@ -1,5 +1,5 @@
 {
- "status": "DRAFT 2026-11-16: needs owner approval before a live run.",
+ "status": "APPROVED by the owner (haf330, 2026-11-16: “Approve and run”). One live run of 24 review calls, old versus compact.",
  "note": "Reference conversations from experiments/stage2-span-grounding (invented). Each case is reviewed twice: clean (every field correct, including the earlier value and its correction in the change history) and corrupted (the order keeps the earlier, superseded value: a missed correction; for r06 a negation read as positive). Expected: clean -> no findings; corrupted -> a finding on the named field. Old and new request formats are each run once per variant. Price corrections (the order code asks the merchant instead), floor (not an editable field) and negation cases (the order code already refuses a clipped negation) cannot be built this way and are left out. Plain controls (corrupt) set a value the merchant never wrote, quoting the real message.",
  "cases": [
   {

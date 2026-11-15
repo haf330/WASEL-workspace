@@ -24,7 +24,7 @@ smaller than live ones (the live CR-4a order reached 51,867 bytes after three me
 these show the ratio, not live sizes. Whether reviewer verdicts stay as good needs a live
 old-versus-new comparison with its own go-ahead.
 
-## Old versus compact comparison — DRAFT plan, 2026-11-16
+## Old versus compact comparison — approved, 2026-11-16
 
 `compare.py OUT` builds six labelled reference conversations from
 `experiments/stage2-span-grounding/` step by step through the application's Intake (one proposal

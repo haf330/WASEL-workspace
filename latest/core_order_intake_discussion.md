@@ -1053,3 +1053,8 @@ growing history is to be measured before any change.
 Built 2026-11-16 (owner: “Yes, build it”), app `92a2c48`: compact request and definitions in the
 reviewer instructions; offline sizes in `experiments/review-context/` (about half). Reviewer
 verdict quality on the compact input is not yet checked live.
+
+Comparison approved 2026-11-16 (owner: “Approve and run”): six labelled reference conversations
+in `experiments/review-context/cases.json` (SHA-256 `3f769a5597a5b3348525d1688a7ffbe146056ec7810420b66aa38d5501bead0d`), clean and
+corrupted, old and compact format, one call each: 24 calls on the playground intake budget
+(Luna, Azure). Bar: the compact format gets right every case the old one gets right.
