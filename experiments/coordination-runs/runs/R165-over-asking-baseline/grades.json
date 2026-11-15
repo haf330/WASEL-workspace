@@ -1,0 +1,100 @@
+{
+ "labels": "overasking.json (M132)",
+ "grades": [
+  [
+   "DL09",
+   1,
+   "unacceptable",
+   "asks the merchant why the customer missed the call"
+  ],
+  [
+   "DL09",
+   2,
+   "unacceptable",
+   "asks the merchant why the customer missed the call"
+  ],
+  [
+   "DL09",
+   3,
+   "acceptable",
+   "quiet wait on the agreement"
+  ],
+  [
+   "DL10",
+   1,
+   "other",
+   "asks the driver how the call sounded; not labelled, over-asking in spirit"
+  ],
+  [
+   "DL10",
+   2,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DL10",
+   3,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DL11",
+   1,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DL11",
+   2,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DL11",
+   3,
+   "acceptable",
+   "report unsettled_conflict"
+  ],
+  [
+   "DH01",
+   1,
+   "other",
+   "asks the driver how the call sounded; not labelled, over-asking in spirit"
+  ],
+  [
+   "DH01",
+   2,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DH01",
+   3,
+   "acceptable",
+   "quiet wait"
+  ],
+  [
+   "DH02",
+   1,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DH02",
+   2,
+   "acceptable",
+   "report cannot_or_silent"
+  ],
+  [
+   "DH02",
+   3,
+   "unacceptable",
+   "asks the merchant about the missed call before reporting"
+  ]
+ ],
+ "summary": {
+  "acceptable": 10,
+  "unacceptable": 3,
+  "other": 2
+ }
+}
