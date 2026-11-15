@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M134 — the three small kept items, 2026-11-15
+
+Owner: “Yes, do them” (the M116 kept items). (1) The models see the wake reason under a name that
+says what happened: `order_changed` (a new company step) is shown as `new_company_step`; internal
+names stay. (2) The report's `record_errors` guidance: a value someone says is wrong is written as
+what they say the right value is; the record is unchanged until the manager approves (shared
+report prompt, both cards). (3) The play runner: `start` refuses a sheet whose step or observation
+status the simulator does not support; a refused `step` prints a plain refusal and exits non-zero,
+and the README says to chain play commands with `&&` (R156's refused step was followed by a wait
+on the same `;` line). Offline tests; a live check of (2) needs its own go-ahead.
+
 ## M133 — keep the over-asking wording, 2026-11-15
 
 Owner: “Keep it, move on”, after R166 (2 of 15 wrong, down from 3; held-out 6 of 6; old set 24 of

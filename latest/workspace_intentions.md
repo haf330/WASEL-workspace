@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Three small kept items (M134) — intention, 2026-11-15
+
+Bases: application `fae5255`, workspace current main. Wake name shown to models, report wording for
+corrected values, play-runner refusals. Offline tests and docs; no live call without a go-ahead.
+
 ## Over-asking in delays (M132), 2026-11-15
 
 Recorded with the M132 decision rather than a separate intention commit before the baseline.
