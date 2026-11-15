@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M130 — a customer-requested later attempt may be watched, 2026-11-15
+
+Owner: “Yes, watch it”, after R161. A later time or day for the next attempt, agreed with the
+customer, is not an order change by itself: when nothing on the order changes and no report
+situation applies, the delay case may watch it quietly (a failed agreed attempt still reports
+under M68(d)). Our working rule, not a verified company rule (T009). Clarify the delay card's
+decide guidance in general words; fix R161's sheet times (callback before the story time); replay
+`d5-delay-again-after-agreement` once on the new app version, Claude playing the sheets.
+
 ## M129 — a delay that must report may still wait for an owed reply, 2026-11-15
 
 Owner: “Yes, fix it”, after R161. There a delay case saved a report reason while a question to
