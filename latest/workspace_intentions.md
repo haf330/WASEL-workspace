@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Over-asking in delays (M132), 2026-11-15
+
+Recorded with the M132 decision rather than a separate intention commit before the baseline.
+**Result:** delay-card wording in app `fae5255`; R165 baseline 3 wrong of 15, R166 2 of 15
+(held-out 6 of 6), old set R167 24 of 24. Bar not met; USD 0.045.
+
 ## Watch manager decisions until done (M131) — intention, 2026-11-15
 
 Bases: application `908e99b`, workspace `d6a34b9`+. Keep a case open after a manager decision
