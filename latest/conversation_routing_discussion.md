@@ -90,6 +90,14 @@ simulated coordination question, Answer now, back to the order and finish; then 
 About 25 model calls, under USD 0.15, invented data, Claude playing the merchant. Every WASEL
 message quoted.
 
+**CR12 — CR-4b plan (owner, 2026-11-16: “Yes, accept all”).** Three steps: (1) save and restore an
+order's state, drafts hold the real order state; (2) move the playground's order turn into the
+application unchanged, tool calls included (a later step may convert it to structured answers),
+with costs in the application's usage ledger (no spending limit, every call recorded) and the
+six-calls-per-message limit kept; the playground then calls the application's version; (3) an
+application order task on the front door with real drafts and a timer for the draft rules.
+Live checks each need their own go-ahead.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 

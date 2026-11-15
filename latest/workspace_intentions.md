@@ -19,6 +19,12 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## CR-4b step 1: save and restore order state — intention, 2026-11-16
+
+Owner CR12. Bases: application `3384668`. Add saving and restoring of an order conversation's
+state (Intake and the conversation's review state) in the application; the playground's order
+drafts store that state instead of a session pointer. Offline tests only.
+
 ## Compact semantic review request — intention, 2026-11-16
 
 Owner: “Yes, build it” (direction in `core_order_intake_discussion.md`, 2026-11-16). Bases:
