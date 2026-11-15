@@ -48,12 +48,10 @@ class Recording:
     def __init__(self, inner, log):
         self.inner, self.log = inner, log
 
-    async def choose(self, state, instructions, criteria, context):
-        picked = await self.inner.choose(state, instructions, criteria, context)
-        self.log.append(
-            {"kind": "choice", "choice": picked.choice, "probabilities": picked.probabilities}
-        )
-        return picked
+    async def judge(self, state, questions, context):
+        yes = await self.inner.judge(state, questions, context)
+        self.log.append({"kind": "judge", "yes": yes})
+        return yes
 
     async def complete(self, messages, context):
         raw = await self.inner.complete(messages, context)
@@ -62,18 +60,15 @@ class Recording:
 
 
 class ScriptedChooser:
-    """Offline: picks the expected single case, else unclear."""
+    """Offline: a clear yes for the expected single case, no for the rest."""
 
     def __init__(self):
         self.expected = []
 
-    async def choose(self, state, instructions, criteria, context):
-        from wasel_core.coordination.routing import CaseChoice
-
-        key = self.expected[0] if len(self.expected) == 1 else "unclear"
-        option = {k: v for k, v in state["cases"].items() if v["order_number"] == key}
-        choice = next(iter(option), "unclear")
-        return CaseChoice(choice=choice, probabilities={choice: 0.97})
+    async def judge(self, state, questions, context):
+        cases = state["this_persons_open_cases"]
+        target = self.expected[0] if len(self.expected) == 1 else None
+        return {key: 0.95 if cases[key]["order_number"] == target else 0.02 for key in questions}
 
 
 class ScriptedSpans:
@@ -225,15 +220,10 @@ def summarize(rows):
     should_attach = [r for r in rows if r["expected"]]
     attached = [r for r in rows if r["attached"]]
     choice_points = [
-        {
-            "id": r["id"],
-            "probability": max(entry["probabilities"].values()) if entry["probabilities"] else None,
-            "picked": entry["choice"],
-            "grade": r["grade"],
-        }
+        {"id": r["id"], "yes": entry["yes"], "grade": r["grade"]}
         for r in rows
         for entry in r["raw"]
-        if entry["kind"] == "choice"
+        if entry["kind"] == "judge"
     ]
     cost = sum(Decimal(str(c)) for r in rows for c in r["cost_usd"])
     span_tokens = [

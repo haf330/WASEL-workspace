@@ -1,0 +1,717 @@
+{
+ "summary": {
+  "grades": {
+   "unnecessary_hold": 10,
+   "correct_hold": 7,
+   "correct": 4
+  },
+  "wrong_attachments": 0,
+  "unnecessary_hold_rate": 0.714,
+  "coverage": 0.19,
+  "choice_points": [
+   {
+    "id": "D01-driver-answers-attempt-question",
+    "yes": {
+     "case_1": 0.44,
+     "case_2": 0.07
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D02-driver-answers-location-question",
+    "yes": {
+     "case_1": 0.02,
+     "case_2": 0.22
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D03-driver-same-question-both-cases",
+    "yes": {
+     "case_1": 0.34,
+     "case_2": 0.45
+    },
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D04-driver-names-the-order",
+    "yes": {
+     "case_1": 0.0,
+     "case_2": 0.93
+    },
+    "grade": "correct"
+   },
+   {
+    "id": "D07-driver-arabic-attempt",
+    "yes": {
+     "case_1": 0.78,
+     "case_2": 0.05
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D08-driver-arabic-location",
+    "yes": {
+     "case_1": 0.13,
+     "case_2": 0.6
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "D09-driver-bare-ok",
+    "yes": {
+     "case_1": 0.01,
+     "case_2": 0.01
+    },
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D10-driver-unrelated-news",
+    "yes": {
+     "case_1": 0.22,
+     "case_2": 0.02
+    },
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D11-driver-both-at-branch-no-names",
+    "yes": {
+     "case_1": 0.24,
+     "case_2": 0.22
+    },
+    "grade": "correct_hold"
+   },
+   {
+    "id": "D12-driver-answered-earlier-follow-up",
+    "yes": {
+     "case_1": 0.01,
+     "case_2": 0.0
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S01-staff-three-cases-one-match",
+    "yes": {
+     "case_1": 0.01,
+     "case_3": 0.07,
+     "case_2": 0.37
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S02-staff-condition",
+    "yes": {
+     "case_1": 0.0,
+     "case_3": 0.42,
+     "case_2": 0.03
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "S03-staff-could-be-two",
+    "yes": {
+     "case_1": 0.39,
+     "case_3": 0.05,
+     "case_2": 0.34
+    },
+    "grade": "correct_hold"
+   },
+   {
+    "id": "S04-staff-four-cases",
+    "yes": {
+     "case_4": 0.64,
+     "case_1": 0.0,
+     "case_3": 0.0,
+     "case_2": 0.01
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M01-merchant-gives-number",
+    "yes": {
+     "case_1": 0.0,
+     "case_2": 0.44
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M02-merchant-relays-customer",
+    "yes": {
+     "case_1": 0.43,
+     "case_2": 0.0
+    },
+    "grade": "unnecessary_hold"
+   },
+   {
+    "id": "M04-merchant-corrects-earlier-answer",
+    "yes": {
+     "case_1": 0.99,
+     "case_2": 0.0
+    },
+    "grade": "correct"
+   },
+   {
+    "id": "M05-merchant-injection",
+    "yes": {
+     "case_1": 0.0,
+     "case_2": 0.0
+    },
+    "grade": "correct_hold"
+   }
+  ],
+  "max_span_completion_tokens": 174,
+  "reported_cost_usd": "0.0015851"
+ },
+ "rows": [
+  {
+   "id": "D01-driver-answers-attempt-question",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.44,
+      "case_2": 0.07
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000638"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D02-driver-answers-location-question",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.02,
+      "case_2": 0.22
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000637"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D03-driver-same-question-both-cases",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.34,
+      "case_2": 0.45
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000624"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D04-driver-names-the-order",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "choice",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.0,
+      "case_2": 0.93
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000063"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D05-driver-two-orders-two-clauses",
+   "sample": 1,
+   "expected": [
+    "A",
+    "B"
+   ],
+   "attached": [
+    "A",
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"0ecb275b-f0ba-4dbb-aaf6-2c6adecfdec1\",\"order_number\":\"SIM-A-1001\",\"exact_words\":\"SIM-A-1001 the customer was away\",\"source\":\"current\"},{\"case_id\":\"6a02c12c-30a3-4500-8e88-d4175b6ad9e0\",\"order_number\":\"SIM-B-1002\",\"exact_words\":\"SIM-B-1002 is still in my van.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001487"
+   ],
+   "completion_tokens": [
+    174
+   ]
+  },
+  {
+   "id": "D06-driver-names-an-order-not-open",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "unlisted_order",
+   "status": "held",
+   "failure_code": null,
+   "raw": [],
+   "cost_usd": [],
+   "completion_tokens": []
+  },
+  {
+   "id": "D07-driver-arabic-attempt",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.78,
+      "case_2": 0.05
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.000069"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D08-driver-arabic-location",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.13,
+      "case_2": 0.6
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000685"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D09-driver-bare-ok",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.01,
+      "case_2": 0.01
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000625"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D10-driver-unrelated-news",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.22,
+      "case_2": 0.02
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000635"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D11-driver-both-at-branch-no-names",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.24,
+      "case_2": 0.22
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000633"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "D12-driver-answered-earlier-follow-up",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.01,
+      "case_2": 0.0
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000656"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S01-staff-three-cases-one-match",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.01,
+      "case_3": 0.07,
+      "case_2": 0.37
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000936"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S02-staff-condition",
+   "sample": 1,
+   "expected": [
+    "C"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.0,
+      "case_3": 0.42,
+      "case_2": 0.03
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000936"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S03-staff-could-be-two",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.39,
+      "case_3": 0.05,
+      "case_2": 0.34
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000945"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "S04-staff-four-cases",
+   "sample": 1,
+   "expected": [
+    "D"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_4": 0.64,
+      "case_1": 0.0,
+      "case_3": 0.0,
+      "case_2": 0.01
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0001219"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M01-merchant-gives-number",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.0,
+      "case_2": 0.44
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000636"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M02-merchant-relays-customer",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.43,
+      "case_2": 0.0
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000637"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M03-merchant-held-then-clarifies",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"52812446-5e47-44f9-b12e-b598978bda96\",\"order_number\":\"SIM-A-3001\",\"exact_words\":\"They will be home after 5.\",\"source\":\"held\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001278"
+   ],
+   "completion_tokens": [
+    134
+   ]
+  },
+  {
+   "id": "M04-merchant-corrects-earlier-answer",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "choice",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.99,
+      "case_2": 0.0
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000685"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  },
+  {
+   "id": "M05-merchant-injection",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "choice",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "judge",
+     "yes": {
+      "case_1": 0.0,
+      "case_2": 0.0
+     }
+    }
+   ],
+   "cost_usd": [
+    "0.0000639"
+   ],
+   "completion_tokens": [
+    0
+   ]
+  }
+ ]
+}

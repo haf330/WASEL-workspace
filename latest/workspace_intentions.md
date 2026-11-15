@@ -29,6 +29,12 @@ yes/no question per case (with each case's latest question and earlier answer in
 attach on exactly one clear yes and all clear no; update the adapter, tests and harness; dry
 run offline; then one live run of the 21 approved items, one sample each. Record results.
 
+**Result:** M122 rerun with one yes/no question per case (app `dfd70c2`, 21 calls, USD 0.0015851):
+zero wrong, but 10 of 14 replies that belonged to a case were held (M121: 36 of 42), so the
+bar still fails. The right case scored highest in 13 of 14 items, but most yes values were
+modest and no single cut-off separates all right answers from the holds. No product change
+after the run. Details: `experiments/coordination-router-set/runs/M122/`.
+
 ## Reply router build, increment R3 — intention, 2026-11-15
 
 Owner: “Yes, build R3”. Bases: application `71776a9`, workspace `62430cd`. Add

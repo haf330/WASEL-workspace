@@ -27,3 +27,9 @@ hold through the real code gate; D06 was held before any model call.
 Zero wrong attachments, but 36 of 42 unnecessary holds: every Decisions call chose "unclear",
 although its highest-scoring case was always the right one. Luna spans 6/6 (max 181 tokens).
 USD 0.0028744. See `runs/M121/review.md`.
+
+## M122 live run, 2026-11-15 — better, still failing on holds
+
+One yes/no question per case: zero wrong, 10 of 14 unnecessary holds (M121: 36 of 42).
+Yes values were modest, and no single cut-off separates all right answers from holds.
+USD 0.0015851. See `runs/M122/review.md`.

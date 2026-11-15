@@ -42,6 +42,14 @@ Google stays enabled, 33 labels remain pending, and the geography dashboard is u
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
 
+## Reply router rerun M122 — 2026-11-15
+
+M122 rerun with one yes/no question per case (app `dfd70c2`, 21 calls, USD 0.0015851):
+zero wrong, but 10 of 14 replies that belonged to a case were held (M121: 36 of 42), so the
+bar still fails. The right case scored highest in 13 of 14 items, but most yes values were
+modest and no single cut-off separates all right answers from the holds. No product change
+after the run. Details: `experiments/coordination-router-set/runs/M122/`.
+
 ## Reply router live run M121 — 2026-11-15
 
 Live run of the approved router set (M121) on application `ef2e153`: 63 calls, USD
