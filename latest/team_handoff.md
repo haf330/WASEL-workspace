@@ -7,8 +7,10 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-**Priority (M116, owner, 2026-11-15):** the coordination agent comes first. Intake,
-routing/conversation memory, batch, deployment and pickup wait until it is perfected.
+**Priority (M135, owner, 2026-11-15; revises M116):** coordination is parked; build the
+remaining areas, then return to it. Start point and regression sets:
+`coordination_parked_2026-11-15.md`. Next: message routing and conversation memory, designed
+with the owner before code.
 
 **Coordination (Stage 4) — simulated, live-checked.** One case investigator handles rejected
 cancellations, Delayed events and per-branch late/no-action clocks, with a cancellation or

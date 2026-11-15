@@ -30,7 +30,7 @@ regression comparison and its limits are in [the geography review](geography_acc
 **Pickup (Stage 3), synthetic.** Company pickup port, branch routing, merchant pickup
 confirmation conversation (live-checked) and a playground button.
 
-**Coordination (Stage 4), synthetic, live-checked — the current priority (M116).**
+**Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action
   clocks record triggers atomically into one open case per order (`coordination/agent.py`,
   `clocks.py`). A rejection makes the cancellation card permanent for the case.

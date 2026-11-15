@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M135 — park coordination and build the rest, 2026-11-15
+
+Owner: “Yes, park and move on”, after asking whether coordination is done enough. Revises M116:
+coordination is no longer the priority; build the remaining areas, then return to improve it.
+The return starting point and regression sets are in `coordination_parked_2026-11-15.md`. Next:
+message routing and conversation memory, designed with the owner before code. The live check of
+the M134 report wording was declined for now (“not now”).
+
 ## M134 — the three small kept items, 2026-11-15
 
 Owner: “Yes, do them” (the M116 kept items). (1) The models see the wake reason under a name that

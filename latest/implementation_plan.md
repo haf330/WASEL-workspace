@@ -14,9 +14,10 @@ as accepted. Add new entries as short sections under this one.
 | 3 Pickup | Synthetic reads, routing and live-checked merchant conversation; real pickup handling blocked on T008. |
 | 4 Coordination | Rejected cancellations and delays/clocks implemented on the simulator and live-checked (D1–D5 complete); real events blocked on T009. Multi-case reply attribution awaits an owner decision on the clarification rate. |
 
-**Priority (M116):** perfect the coordination agent before other areas. Queued behind it:
-message routing and conversation memory (approved, design with the owner), batch intake,
-change history, deployment. Kept open: the three small coordination items listed in M116.
+**Priority (M135, revises M116):** coordination is parked (see
+`coordination_parked_2026-11-15.md`); build the remaining areas, then return to it. Next:
+message routing and conversation memory (design with the owner first), then batch intake,
+change history, deployment. The three small M116 items were done under M134.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.

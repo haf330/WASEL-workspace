@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Park coordination, start routing and memory (M135) — intention, 2026-11-15
+
+Bases: application `98483fc`. Record M135, write the parked note, update the living documents;
+then read the router/conversation-store state and propose the routing and memory design to the
+owner before any code.
+
 ## Three small kept items (M134) — intention, 2026-11-15
 
 Bases: application `fae5255`, workspace current main. Wake name shown to models, report wording for
