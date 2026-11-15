@@ -29,9 +29,10 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 ## Reviewed geography publication — 2026-11-15
 
-Owner explicitly authorizes GitHub publication. Application `7831226` merges reviewed
-`d1e2fe2` with published coordination `71776a9` without code conflicts. Workspace
-merges reviewed `c8c5fda` with `62430cd`, retaining shortened living documents and history.
+Owner explicitly authorizes GitHub publication. Application `ef2e153` merges reviewed `d1e2fe2` with published coordination
+through `d348815` without code conflicts and is pushed to GitHub main. Workspace
+merges reviewed `c8c5fda` with `3b6a899`, retaining shortened documents and history.
+The later routing safeguard passes all 22 routing checks and scoped Ruff checks.
 Checks: 121 focused geography/routing application checks, 18 experiment/answer-key tests,
 11 README examples, Ruff check and format (217 files), staged whitespace checks.
 The full application rerun was stopped to limit time; the earlier 1,989-test result
@@ -40,6 +41,15 @@ Windows tests use host `tzdata` on `PYTHONPATH`. No new model/provider call or d
 Google stays enabled, 33 labels remain pending, and the geography dashboard is unchanged.
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
+
+## Reply router R3 drafted — 2026-11-15
+
+Draft test set in `experiments/coordination-router-set/` (21 items: 12 driver, 4 staff, 5
+merchant; labels DRAFT) and `run.py`, which calls the application's `ReplyRouter` as
+`live_coordinator` builds it and logs raw choice probabilities, span tokens and cost. Offline
+dry run graded all 21 correct or correct hold through the real code gate. Application
+`d348815` also holds a reply naming an order outside the open cases before any call (2,053
+tests pass). Awaiting label approval and a go-ahead for 63 calls (under $0.01).
 
 ## Reply router R2 — 2026-11-15
 
@@ -80,7 +90,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |
-| `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated at `7831226`; publication authorized |
+| `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated and pushed at `ef2e153`; publication authorized |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Complete: paired comparison recorded; Google remains enabled; publication authorized |
 
 The original geography reservation was published after work began. The owner now

@@ -294,3 +294,7 @@ The full application rerun was stopped to limit time; prior full-suite evidence
 above applies to its recorded base. Windows uses host `tzdata` on `PYTHONPATH`.
 No new model/provider calls, deployment, Google default change, label review or
 geography dashboard update. See the publication handoff for the paired checkpoint.
+
+Publication integration also preserved the later published routing safeguard `d348815`
+and workspace R3 draft `3b6a899`. Final application `ef2e153` is pushed to GitHub main;
+22 routing checks plus scoped Ruff checks pass after that additional merge.
