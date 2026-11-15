@@ -1,4 +1,4 @@
-# Reply router test set — labels for approval
+# Reply router test set — approved labels (M121, 2026-11-15)
 
 21 items: 12 driver, 4 branch staff, 5 merchant. "Hold" means the right answer is to ask which
 order. Each reply goes to the Decisions choice unless it names two or more orders or clarifies

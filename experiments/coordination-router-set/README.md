@@ -3,7 +3,7 @@
 Invented replies from drivers, branch staff and merchants who each have several open cases.
 Each item gives every case's conversation with that person, the new reply (and sometimes a
 held earlier reply) and the right answer: the case key(s), or an empty list meaning "hold and
-ask". Labels are **DRAFT** until the owner approves them. See `review.md`.
+ask". Labels were **APPROVED** by the owner on 2026-11-15 (M121). See `review.md`.
 
 `run.py` calls the application's `ReplyRouter` exactly as `live_coordinator` builds it: the
 Decisions chooser for replies naming at most one order and the capped Luna span model for the

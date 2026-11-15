@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M121 — reply router set approved and run authorized, 2026-11-15
+
+Owner: “Yes, approve and run”. The 21 labels in `experiments/coordination-router-set/cases.json`
+(SHA-256 `eb0478e289ad48cd705fe12b4decac1ae148e2da4892cd3769f8f944546f8f54`) are approved, including D10 as hold and S04 as D only. One live run of 21 × 3
+routing calls on application `d348815`, with private credential loading: Decisions chooser
+(no zero retention, M120) and the capped Luna span model. Pass bar: zero wrong attachments;
+at most 4 unnecessary holds of 42. The threshold and Luna cap are proposed from the results;
+changing them needs the owner.
+
 ## M120 — routing calls may run without zero retention, 2026-11-15
 
 Owner chose “Drop retention rule” over limiting the exception to invented data. Reply-routing
