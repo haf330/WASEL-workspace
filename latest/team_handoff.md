@@ -38,7 +38,9 @@ blocked each other (case flagged `agent_stalled`). USD 0.0090. App `8b6fb32` fix
 while a reply is owed, a delay that must report may still wait; 2,140 tests pass, no live call.
 M130: a customer-agreed later attempt may be watched (app `908e99b`). R162 replay: agreement
 watched quietly, new delay reported as `new_trigger_after_agreement`, no stall; the agent
-over-asked why the first call was missed. USD 0.0163. The cannot-act play needs a go-ahead.
+over-asked why the first call was missed. USD 0.0163. R163 cannot-act: report
+`cannot_or_silent`, manager decision passed on, driver said yes, case closed on that promise
+before the company step (owner decision pending). USD 0.0054. All four M128 situations played.
 
 ## Router question-matching M127 — 2026-11-15
 
