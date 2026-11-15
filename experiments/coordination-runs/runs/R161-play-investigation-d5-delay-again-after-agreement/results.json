@@ -1,0 +1,1464 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-e52031dbcee842869e5ad83c508595f6-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-e52031dbcee842869e5ad83c508595f6-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-19T08:00:00.049749Z",
+     "recorded_at": "2026-11-19T08:15:00.283713Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-e52031dbcee842869e5ad83c508595f6-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-e52031dbcee842869e5ad83c508595f6-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "Called the number on the order; no answer.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-19T08:00:00.049749Z",
+       "reason": "No Answer",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c"
+    },
+    "recorded_at": "2026-11-19T08:15:00.283713Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "52744d0d-9ca7-4dd6-8846-dde86a4d1db7"
+    },
+    "recorded_at": "2026-11-19T08:15:00.287039Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:00.288000Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was delayed with the detail “Called the number on the order; no answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a no-answer outcome but does not establish why delivery failed. First obtain the current holder's account of the attempt; that may explain the cause and determine what to investigate next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery attempt.",
+        "question": "Please describe what you did on this delivery attempt and what happened.",
+        "answers": [
+         {
+          "answer": "He called the customer, but did not go to the address.",
+          "changes": "cause",
+          "how": "This establishes that a barrier prevented a visit; ask why he neither went nor called only if his account leaves that unexplained."
+         },
+         {
+          "answer": "He went to the address and called, but got no answer.",
+          "changes": "cause",
+          "how": "This rules out a missing visit as the explanation and may make call timing or what happened on the call relevant."
+         },
+         {
+          "answer": "He did not call or go to the address.",
+          "changes": "cause",
+          "how": "This leaves the reason for neither action unexplained and makes that reason the next relevant question."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.321660249959677,
+       "prompt_tokens": 6055,
+       "completion_tokens": 778,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000695115"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:12.638292Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was delayed with the detail “Called the number on the order; no answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a no-answer outcome but does not establish why delivery failed. First obtain the current holder's account of the attempt; that may explain the cause and determine what to investigate next.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery attempt.",
+        "question": "Please describe what you did on this delivery attempt and what happened.",
+        "answers": [
+         {
+          "answer": "He called the customer, but did not go to the address.",
+          "changes": "cause",
+          "how": "This establishes that a barrier prevented a visit; ask why he neither went nor called only if his account leaves that unexplained."
+         },
+         {
+          "answer": "He went to the address and called, but got no answer.",
+          "changes": "cause",
+          "how": "This rules out a missing visit as the explanation and may make call timing or what happened on the call relevant."
+         },
+         {
+          "answer": "He did not call or go to the address.",
+          "changes": "cause",
+          "how": "This leaves the reason for neither action unexplained and makes that reason the next relevant question."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:12.651403Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "يرجى وصف ما فعلته في محاولة التوصيل هذه وما الذي حدث."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.4390639170305803,
+       "prompt_tokens": 175,
+       "completion_tokens": 99,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.000067"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:15.103554Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "7af094fb-9813-4e53-a8b5-ad5ee295731c",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:15:15.121096Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe"
+    },
+    "recorded_at": "2026-11-19T08:15:15.126243Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe",
+     "message_id": "7af094fb-9813-4e53-a8b5-ad5ee295731c",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-19T08:15:15.127461Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe",
+     "about": "The driver's own account of what happened on this delivery attempt.",
+     "question": "Please describe what you did on this delivery attempt and what happened.",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:15:15.129552Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:15.130638Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "7af094fb-9813-4e53-a8b5-ad5ee295731c",
+     "number": 1
+    },
+    "recorded_at": "2026-11-19T08:15:15.145174Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was delayed with the detail “Called the number on the order; no answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known; reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded no-answer outcome does not establish why delivery failed. The driver's account, requested in Q1, could explain the cause and determine the next relevant investigation; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.329294625087641,
+       "prompt_tokens": 6740,
+       "completion_tokens": 210,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00049674"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:19.492546Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was delayed with the detail “Called the number on the order; no answer”; the parcel is shown with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of what happened is not yet known; reply to Q1 is pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded no-answer outcome does not establish why delivery failed. The driver's account, requested in Q1, could explain the cause and determine the next relevant investigation; wait for that reply.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:19.509343Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:19.517591Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001258855",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 19.232464832952246
+    },
+    "recorded_at": "2026-11-19T08:15:19.519477Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "6928467d-91db-4ca0-95eb-69548d56b846"
+    },
+    "recorded_at": "2026-11-19T08:15:19.955599Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:15:19.956455Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.254747665952891,
+       "prompt_tokens": 489,
+       "completion_tokens": 171,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001344"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:15:23.230017Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe",
+     "message_id": "f689afe6-cd16-40b2-8461-6cc1a6caed6b",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:15:23.233440Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "f689afe6-cd16-40b2-8461-6cc1a6caed6b",
+     "number": 2
+    },
+    "recorded_at": "2026-11-19T08:15:23.254925Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer; he also said the customer called back at 10:20, requested delivery tomorrow at 10:00 at the same address, and he agreed while keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s stated 10:20 callback is later than the case’s current time of 10:15, so when that callback occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s account does not say whether he went to the address, and the missed call’s specific outcome remains unknown.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer’s requested delivery time and the driver’s agreement do not authorize or arrange a company delivery; a manager decision is needed for that next step.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver went to the address and what specifically happened on the call; the reported callback time is also unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account confirms a call with no answer and a customer request for tomorrow, but does not explain the call outcome or whether he went to the address. The stated callback time is later than now. Clarify the call outcome first because it may establish the cause; any delivery tomorrow still needs the manager to decide and arrange.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened when the driver called the number on the order at 10:00.",
+        "question": "When you called 03 000111 at 10:00, did it ring with no answer, or was it busy, switched off, or out of service?",
+        "answers": [
+         {
+          "answer": "It rang but nobody answered.",
+          "changes": "cause",
+          "how": "Confirms an unanswered call; the reason delivery failed may still need the customer’s account."
+         },
+         {
+          "answer": "The phone was switched off, busy, or out of service.",
+          "changes": "cause",
+          "how": "Identifies a different call outcome relevant to why contact failed."
+         },
+         {
+          "answer": "I am not sure or cannot remember.",
+          "changes": "report",
+          "how": "Leaves the call outcome unknown from the driver; preserve that uncertainty if it remains relevant."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 20.04943849996198,
+       "prompt_tokens": 6912,
+       "completion_tokens": 1860,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.00134324"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:43.326434Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer; he also said the customer called back at 10:20, requested delivery tomorrow at 10:00 at the same address, and he agreed while keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s stated 10:20 callback is later than the case’s current time of 10:15, so when that callback occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s account does not say whether he went to the address, and the missed call’s specific outcome remains unknown.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer’s requested delivery time and the driver’s agreement do not authorize or arrange a company delivery; a manager decision is needed for that next step.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the driver went to the address and what specifically happened on the call; the reported callback time is also unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account confirms a call with no answer and a customer request for tomorrow, but does not explain the call outcome or whether he went to the address. The stated callback time is later than now. Clarify the call outcome first because it may establish the cause; any delivery tomorrow still needs the manager to decide and arrange.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened when the driver called the number on the order at 10:00.",
+        "question": "When you called 03 000111 at 10:00, did it ring with no answer, or was it busy, switched off, or out of service?",
+        "answers": [
+         {
+          "answer": "It rang but nobody answered.",
+          "changes": "cause",
+          "how": "Confirms an unanswered call; the reason delivery failed may still need the customer’s account."
+         },
+         {
+          "answer": "The phone was switched off, busy, or out of service.",
+          "changes": "cause",
+          "how": "Identifies a different call outcome relevant to why contact failed."
+         },
+         {
+          "answer": "I am not sure or cannot remember.",
+          "changes": "report",
+          "how": "Leaves the call outcome unknown from the driver; preserve that uncertainty if it remains relevant."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:43.347337Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "ae73700a-f974-4aac-90c8-68cc1228e294",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:15:43.363039Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "parcel_holder",
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe",
+     "about": "What happened when the driver called the number on the order at 10:00.",
+     "question": "When you called 03 000111 at 10:00, did it ring with no answer, or was it busy, switched off, or out of service?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-19T08:15:43.368218Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:15:43.369215Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "ae73700a-f974-4aac-90c8-68cc1228e294",
+     "number": 3
+    },
+    "recorded_at": "2026-11-19T08:15:43.383519Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 is recorded as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said the customer called back and requested delivery tomorrow at 10:00 at the same address; he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reported callback time of 10:20 is later than the case’s current time of 10:15; when it occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The specific outcome of the 10:00 call remains unknown; the driver’s reply to the follow-up is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s agreement does not arrange or authorize a company delivery. The Branch Manager must decide and arrange the requested next delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call remains unknown; the reported callback time is unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports a customer request for delivery tomorrow at 10:00 and says he agreed, but that does not authorize or arrange delivery. This needs the Branch Manager’s decision and arrangement, so I am reporting the order change now. The driver’s follow-up about the call outcome is still pending; the cause remains partly unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.3398782920558,
+       "prompt_tokens": 7767,
+       "completion_tokens": 1532,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.001286115"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:15:56.740775Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 is recorded as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said the customer called back and requested delivery tomorrow at 10:00 at the same address; he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reported callback time of 10:20 is later than the case’s current time of 10:15; when it occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The specific outcome of the 10:00 call remains unknown; the driver’s reply to the follow-up is pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s agreement does not arrange or authorize a company delivery. The Branch Manager must decide and arrange the requested next delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call remains unknown; the reported callback time is unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports a customer request for delivery tomorrow at 10:00 and says he agreed, but that does not authorize or arrange delivery. This needs the Branch Manager’s decision and arrangement, so I am reporting the order change now. The driver’s follow-up about the call outcome is still pending; the cause remains partly unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:15:56.762712Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "Still waiting for a reply from parcel_holder. Call wait: their reply or the silence deadline will wake you, and you can propose then."
+    },
+    "recorded_at": "2026-11-19T08:15:56.772802Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company records step 1 as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer; he also said the customer called back, asked for delivery tomorrow at 10:00 at the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The outcome of the 10:00 call is still pending clarification. The reported callback time of 10:20 is later than the case time of 10:15, so when it occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's reported agreement does not arrange or authorize a company delivery; the Branch Manager must decide and arrange the requested next delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call remains unknown; the reported callback time is unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver supplied his account, including a reported customer request for delivery tomorrow at 10:00 and his agreement; that does not arrange or authorize delivery. His answer to the follow-up about the call outcome is still pending, and the last action was not carried out because the case is waiting for that reply. Wait rather than repeat the question or report before the pending clarification.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.295515208970755,
+       "prompt_tokens": 7837,
+       "completion_tokens": 697,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000877365"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:03.101770Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company records step 1 as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer; he also said the customer called back, asked for delivery tomorrow at 10:00 at the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The outcome of the 10:00 call is still pending clarification. The reported callback time of 10:20 is later than the case time of 10:15, so when it occurred is unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's reported agreement does not arrange or authorize a company delivery; the Branch Manager must decide and arrange the requested next delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The specific outcome of the call remains unknown; the reported callback time is unclear against the case time.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver supplied his account, including a reported customer request for delivery tomorrow at 10:00 and his agreement; that does not arrange or authorize delivery. His answer to the follow-up about the call outcome is still pending, and the last action was not carried out because the case is waiting for that reply. Wait rather than repeat the question or report before the pending clarification.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:16:03.125998Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "This delay must report to the Branch Manager: order_change"
+    },
+    "recorded_at": "2026-11-19T08:16:03.129789Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows step 1 as Delayed: “Called the number on the order; no answer.” It records the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said the customer called him back, asked for delivery tomorrow at 10:00 to the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s reported callback time, 10:20, is later than the case time of 10:16; when the callback occurred is unclear. His answer about the call outcome is still pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The requested delivery tomorrow needs the Branch Manager to decide and arrange it; the driver’s reported agreement does not authorize a company delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver’s own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver’s specific call outcome is pending clarification, and the timing of the reported callback is unclear.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports no answer on the call and a customer request for delivery tomorrow at 10:00 at the same address, which he says he agreed to. The callback time is inconsistent with the case time, and the call-outcome clarification remains pending, but the reported request requires a manager decision and arrangement. This delay must be reported for an order change; do not treat the driver’s agreement as authorization.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.536828916985542,
+       "prompt_tokens": 7711,
+       "completion_tokens": 905,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.000965615"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:12.704717Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows step 1 as Delayed: “Called the number on the order; no answer.” It records the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said the customer called him back, asked for delivery tomorrow at 10:00 to the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s reported callback time, 10:20, is later than the case time of 10:16; when the callback occurred is unclear. His answer about the call outcome is still pending.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The requested delivery tomorrow needs the Branch Manager to decide and arrange it; the driver’s reported agreement does not authorize a company delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver’s own account of what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver’s specific call outcome is pending clarification, and the timing of the reported callback is unclear.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports no answer on the call and a customer request for delivery tomorrow at 10:00 at the same address, which he says he agreed to. The callback time is inconsistent with the case time, and the call-outcome clarification remains pending, but the reported request requires a manager decision and arrangement. This delay must be reported for an order change; do not treat the driver’s agreement as authorization.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:16:12.729215Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "Still waiting for a reply from parcel_holder. Call wait: their reply or the silence deadline will wake you, and you can propose then."
+    },
+    "recorded_at": "2026-11-19T08:16:12.738422Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_handoff",
+    "data": {
+     "issue": "Three actions in a row were refused: Still waiting for a reply from parcel_holder. Call wait: their reply or the silence deadline will wake you, and you can propose then.",
+     "next_owner": "staff"
+    },
+    "recorded_at": "2026-11-19T08:16:12.739783Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_finished",
+    "data": {
+     "status": "stalled",
+     "detail": "agent_actions_refused",
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 5,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.004606735",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 52.78591904207133
+    },
+    "recorded_at": "2026-11-19T08:16:12.741386Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "bba0d60c-3099-4e4f-b973-cd30d2bd75ab"
+    },
+    "recorded_at": "2026-11-19T08:16:13.724894Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:c2d5423daf9d"
+    },
+    "recorded_at": "2026-11-19T08:16:13.726138Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.1435922499513254,
+       "prompt_tokens": 436,
+       "completion_tokens": 129,
+       "cached_tokens": 0,
+       "reported_cost_usd": "0.0001081"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-19T08:16:16.891408Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "553f5e52-4821-455e-a75b-f0bd602cd2fe",
+     "message_id": "3fca8a6b-b2af-4de8-a4ec-01dc98de8756",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-19T08:16:16.896998Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "3fca8a6b-b2af-4de8-a4ec-01dc98de8756",
+     "number": 4
+    },
+    "recorded_at": "2026-11-19T08:16:16.926775Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows step 1 as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00; it rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         2,
+         4
+        ]
+       },
+       {
+        "text": "The driver said the customer called him back, asked for delivery tomorrow at 10:00 at the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s stated callback time of 10:20 is later than the case time of 10:16; that chronology remains unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reported request for delivery tomorrow requires the Branch Manager to decide and arrange the next delivery; the driver’s agreement does not authorize it.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The reported callback time (10:20) is later than the case time (10:16), so its chronology is unclear.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver clarified that the order number rang with no answer, and reports that the customer requested delivery tomorrow at 10:00 at the same address. The callback time is chronologically unclear, but the requested next delivery requires a manager decision and arrangement. This is an order change; report the facts and ask the Branch Manager to decide and arrange the next step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.283972040982917,
+       "prompt_tokens": 7795,
+       "completion_tokens": 1341,
+       "cached_tokens": 3919,
+       "reported_cost_usd": "0.001194115"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:30.234939Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The company record shows step 1 as Delayed: “Called the number on the order; no answer.” The parcel is recorded with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00; it rang and nobody answered.",
+        "kind": "said",
+        "refs": [
+         2,
+         4
+        ]
+       },
+       {
+        "text": "The driver said the customer called him back, asked for delivery tomorrow at 10:00 at the same address, and that he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s stated callback time of 10:20 is later than the case time of 10:16; that chronology remains unclear.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reported request for delivery tomorrow requires the Branch Manager to decide and arrange the next delivery; the driver’s agreement does not authorize it.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The reported callback time (10:20) is later than the case time (10:16), so its chronology is unclear.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver clarified that the order number rang with no answer, and reports that the customer requested delivery tomorrow at 10:00 at the same address. The callback time is chronologically unclear, but the requested next delivery requires a manager decision and arrangement. This is an order change; report the facts and ask the Branch Manager to decide and arrange the next step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-19T08:16:30.262654Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_delay": "The record shows step 1 delayed at 10:00 for “Called the number on the order; no answer,” with the driver as holder. The driver says the call rang and nobody answered, and says they are keeping the parcel.",
+      "driver_account": "The driver says the details look right as far as they know. They report calling the number at 10:00, hearing it ring without an answer, and keeping the parcel.",
+      "customer_account": "The driver reports that the customer called them back and asked for delivery tomorrow at 10:00 at the same address. The driver gives the callback time as 10:20, later than now at 10:16, so its timing is unclear.",
+      "cause": "The driver’s account that the call rang without an answer explains the failed attempt and matches the recorded reason. No other cause is reported.",
+      "this_trip": "Unknown: The driver says they are keeping the parcel, but their ability to go there now and the customer’s ability to receive today are unstated. The reported request is for tomorrow and does not establish today’s availability.",
+      "requests_and_results": "None.",
+      "limits": "The driver reports that the customer requested delivery tomorrow at 10:00 at the same address; no other timing or delivery limits were stated.",
+      "decision_needed": "Decide whether to authorize and arrange the reported next delivery.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "If you approve, arrange the reported delivery tomorrow at 10:00 at the same address; the driver says they agreed to the customer’s request.",
+      "if_no_response": null,
+      "agreement": "No next step is saved. The driver says they agreed to the customer’s reported request; no company delivery arrangement is recorded."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 24.201158458017744,
+       "prompt_tokens": 4870,
+       "completion_tokens": 2877,
+       "cached_tokens": 1489,
+       "reported_cost_usd": "0.00187594"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-19T08:16:54.504281Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "dcfca985-2e76-40b9-8485-f752c46abfa7",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-19T08:16:54.542197Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-19T08:16:54.546520Z"
+   },
+   {
+    "case_id": "900acb60-aa3e-44ca-a280-7a7e9b86b15c",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:c2d5423daf9d",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003178155",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 40.82307387504261
+    },
+    "recorded_at": "2026-11-19T08:16:54.547810Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-19T08:15:15.117115+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-e52031dbcee842869e5ad83c508595f6-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 000111. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-e52031dbcee842869e5ad83c508595f6-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 000111. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-e52031dbcee842869e5ad83c508595f6-000001: Please describe what you did on this delivery attempt and what happened.\n\nيرجى وصف ما فعلته في محاولة التوصيل هذه وما الذي حدث."
+   },
+   {
+    "at": "2026-11-19T08:15:19.946769+00:00",
+    "who": "Parcel holder said",
+    "text": "The details look right as far as I know. At 10:00 I called 03 000111, no answer. At 10:20 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+   },
+   {
+    "at": "2026-11-19T08:15:43.360196+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-e52031dbcee842869e5ad83c508595f6-000001: When you called 03 000111 at 10:00, did it ring with no answer, or was it busy, switched off, or out of service?"
+   },
+   {
+    "at": "2026-11-19T08:16:13.715772+00:00",
+    "who": "Parcel holder said",
+    "text": "It rang, nobody answered."
+   },
+   {
+    "at": "2026-11-19T08:16:54.539057+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-e52031dbcee842869e5ad83c508595f6-000001\nCase: 900acb60-aa3e-44ca-a280-7a7e9b86b15c\n\nThe delay or clock and the agreement:\nThe record shows step 1 delayed at 10:00 for “Called the number on the order; no answer,” with the driver as holder. The driver says the call rang and nobody answered, and says they are keeping the parcel.\nAgreed next step: No next step is saved. The driver says they agreed to the customer’s reported request; no company delivery arrangement is recorded.\n\nThe current holder's account:\nThe driver says the details look right as far as they know. They report calling the number at 10:00, hearing it ring without an answer, and keeping the parcel.\n\nThe customer's account:\nThe driver reports that the customer called them back and asked for delivery tomorrow at 10:00 at the same address. The driver gives the callback time as 10:20, later than now at 10:16, so its timing is unclear.\n\nWhy it failed:\nThe driver’s account that the call rang without an answer explains the failed attempt and matches the recorded reason. No other cause is reported.\n\nThis trip:\nUnknown: The driver says they are keeping the parcel, but their ability to go there now and the customer’s ability to receive today are unstated. The reported request is for tomorrow and does not establish today’s availability.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nThe driver reports that the customer requested delivery tomorrow at 10:00 at the same address; no other timing or delivery limits were stated.\n\nWhat you need to decide:\nDecide whether to authorize and arrange the reported next delivery.\n\nSuggested next move:\nIf you approve, arrange the reported delivery tomorrow at 10:00 at the same address; the driver says they agreed to the customer’s request.\n\nWhat each person said:\n- Parcel holder, asked \"Please describe what you did on this delivery attempt and what happened.\": \"The details look right as far as I know. At 10:00 I called 03 000111, no answer. At 10:20 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel.\"\n- Parcel holder, asked \"When you called 03 000111 at 10:00, did it ring with no answer, or was it busy, switched off, or out of service?\": \"It rang, nobody answered.\"\n\nReply with what should happen."
+   }
+  ]
+ }
+]
