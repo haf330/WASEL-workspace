@@ -18,7 +18,7 @@ Claude played the approved sheets, including the invented manager decision.
 
 ## Findings
 
-- **Closes on a promise, not on the result.** This is how the app is built (M-era design: a
+- **Closes on a promise, not on the result.** This is how the app is built today (a
   decision closes once everyone asked to act has answered). My sheet expected it to wait for the
   return. For a decision that moves a parcel, nobody now notices if the driver never brings it
   back. Owner decision needed on whether to watch it until the company record shows the step.
