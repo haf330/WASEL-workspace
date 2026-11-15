@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M126 — held-out router set approved, baseline run, 2026-11-15
+
+Owner: “Approve and run”. The 18 labels in `experiments/coordination-router-set/heldout.json`
+(SHA-256 `87f8b117601140ef75e87694d1d76bdade30c4cec308fd2dd12e6f3e1b01bab8`) are approved. It is held out: written after M123 and
+not used to write the routing instructions. One baseline run now with the current
+instructions (app `f8f00c1`, Luna only, 3 tries each, 54 calls, about USD 0.007, private
+credential loading). Same pass bar, judged with all three tries agreeing: zero wrong, at most
+1 of 12 belonging items held. The instruction change and its single test need their own record.
+
 ## M125 — keep all three tries agreeing, 2026-11-15
 
 Owner asked about majority vote instead. On M123's results a 2-of-3 majority would have fixed no

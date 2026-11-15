@@ -1,6 +1,6 @@
 {
  "synthetic": true,
- "status": "DRAFT — held-out set, not used to write the router instructions. Needs owner approval before a live run.",
+ "status": "APPROVED by the owner (haf330, 2026-11-15, M126). Held-out set: not used to write the router instructions. Changing labels needs owner approval.",
  "note": "Same format as cases.json. Written 2026-11-15 after M123, with new wording and new questions, to test a routing-instruction change without tuning to the 21 approved items.",
  "items": [
   {

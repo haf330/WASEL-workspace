@@ -1,4 +1,4 @@
-# Held-out router set — DRAFT labels, 2026-11-15
+# Held-out router set — approved labels (M126), 2026-11-15
 
 18 new invented items (9 driver, 5 branch staff, 4 merchant; 12 belong to a case, 6 hold),
 written after M123 with new wording and new questions. They were not used to write the
