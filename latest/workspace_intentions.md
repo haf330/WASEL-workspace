@@ -29,6 +29,10 @@ playground's real intake turn and pickup its real pickup conversation (live mode
 checked offline in CR-2); test controls move the clock for the draft timings. Drafts last
 while the server runs. Offline tests with stand-in turns; the live check needs its own go-ahead.
 
+**Result:** page and host built; 6 host checks and 91 playground tests pass; offline preview
+showed the notice, Answer now, release and back button working, and found mixed-language task
+names (fixed in app `8551ac3`). Live check pending a go-ahead.
+
 ## Drafts (CR-3) — intention, 2026-11-16
 
 Owner: “Yes, build CR-3”. Bases: application `2d90ccd`. The front door stores a task's own draft

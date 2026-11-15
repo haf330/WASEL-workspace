@@ -22,7 +22,8 @@ change history, deployment. The three small M116 items were done under M134.
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
 messages for busy merchants behind one notice; CR-3 keeps, reopens, reminds about and deletes
-drafts. Offline checks only. Next: CR-4 (connect real intake and pickup,
+drafts. CR-4a puts the playground chat behind the front door (`/front-door`). Offline checks
+only so far. Next: CR-4 (connect real intake and pickup,
 then a live check). See `conversation_routing_discussion.md`.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for

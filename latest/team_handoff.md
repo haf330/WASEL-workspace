@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `261feb1`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `8551ac3`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -36,6 +36,15 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 `experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
+
+## Front door in the playground CR-4a — 2026-11-16
+
+Workspace: `experiments/intake-playground/` gains `/front-door` (`front_door_host.py`,
+`front_door.html`): one merchant chat through the application's `FrontDoor` with the real intake
+turn and pickup conversation behind it; coordination simulated by a test button; clock buttons
+for draft timings. App `8551ac3` (CI green) fixes mixed-language task names found in the
+offline preview. 6 host checks, 91 playground tests, 2,176 app tests pass. No live run yet; it
+needs the owner's go-ahead.
 
 ## Drafts CR-3 — 2026-11-16
 

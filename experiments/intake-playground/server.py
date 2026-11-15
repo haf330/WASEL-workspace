@@ -1216,6 +1216,32 @@ class App:
         }
 
 
+def front_door_action(server, path, body):
+    """CR-4a page actions; the host is created on first use."""
+    host = getattr(server, "front_door", None)
+    if host is None:
+        from front_door_host import FrontDoorHost
+
+        directory = getattr(server, "front_door_directory", None) or (
+            ROOT / "scratch/front-door-playground" / time.strftime("%Y%m%dT%H%M%S")
+        )
+        host = server.front_door = FrontDoorHost(server.app, directory)
+    action = path.removeprefix("/api/fd/")
+    if action == "view":
+        return host.view()
+    if action == "message":
+        return host.message(str(body.get("text", ""))[:6000], body.get("reply_to"))
+    if action == "menu":
+        return host.menu(body.get("kind"))
+    if action == "tap":
+        return host.tap(str(body.get("choice", "")), str(body.get("title", "")))
+    if action == "coordination-asks":
+        return host.coordination_asks()
+    if action == "advance":
+        return host.advance(body.get("hours", 0))
+    raise ValueError("Unknown front-door action.")
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "WASELIntakeExperiment"
 
@@ -1257,6 +1283,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(
                 200, (HERE / "index.html").read_text(encoding="utf-8"), "text/html; charset=utf-8"
             )
+        if self.path == "/front-door":
+            return self.send(
+                200,
+                (HERE / "front_door.html").read_text(encoding="utf-8"),
+                "text/html; charset=utf-8",
+            )
         if self.path == "/api/config":
             return self.send(
                 200,
@@ -1292,6 +1324,8 @@ class Handler(BaseHTTPRequestHandler):
                     self.app.sessions.pop(old, None)
                 session = self.app.new_session()
                 return self.send(200, self.app.view(session))
+            if self.path.startswith("/api/fd/"):
+                return self.send(200, front_door_action(self.server, self.path, body))
             session = self.app.sessions.get(body.get("session_id"))
             if not session:
                 raise ValueError("Conversation is not active. Start a new one.")
@@ -1404,6 +1438,11 @@ def main():
     parser.add_argument("--backup-provider", default=BACKUP_PROVIDER)
     parser.add_argument("--credentials-file", type=Path, default=ROOT / "WASEL" / ".env")
     parser.add_argument(
+        "--front-door-directory",
+        type=Path,
+        help="Where the /front-door page keeps its topic memory (default under scratch/).",
+    )
+    parser.add_argument(
         "--routing-settings",
         type=Path,
         help="Explicit approved local reference/geographic settings; requires --live.",
@@ -1478,6 +1517,7 @@ def main():
         background=background,
         pickup=pickup,
     )
+    server.front_door_directory = args.front_door_directory
     if background:
 
         def process():

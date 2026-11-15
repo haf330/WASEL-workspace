@@ -1,0 +1,106 @@
+"""CR-4a playground front door with stand-in intake and pickup turns (no model calls)."""
+
+from types import SimpleNamespace
+
+import front_door_host as fd
+import pytest
+
+
+class FakeApp:
+    """Stands in for the playground App: each turn appends one agent reply."""
+
+    def __init__(self):
+        self.sessions, self.pickup = {}, FakePickup()
+
+    def new_session(self):
+        session = SimpleNamespace(id=f"s{len(self.sessions) + 1}", transcript=[], done=False)
+        self.sessions[session.id] = session
+        return session
+
+    def turn(self, session, text):
+        session.transcript.append({"role": "merchant", "text": text})
+        session.transcript.append({"role": "agent", "text": f"Noted: {text}"})
+        session.done = text == "confirm"
+
+
+class FakePickup:
+    def start(self, holder):
+        holder.pickup = {
+            "transcript": [{"role": "agent", "text": "Collect orders A1, A2 from your shop?"}],
+            "conversation": SimpleNamespace(status="awaiting_confirmation"),
+        }
+
+    def receive(self, holder, text):
+        holder.pickup["transcript"].append({"role": "agent", "text": "Pickup confirmed."})
+        holder.pickup["conversation"].status = "confirmed"
+
+
+@pytest.fixture
+def host(tmp_path):
+    return fd.FrontDoorHost(FakeApp(), tmp_path / "fd", order_finished=lambda s: s.done)
+
+
+def wasel(view):
+    return [e for e in view["entries"] if e["who"] == "wasel"]
+
+
+def test_an_order_runs_the_intake_turn_behind_the_front_door(host):
+    view = host.menu("order")
+    assert view["current_topic"] == "order"
+    assert wasel(view)[-1]["text"].startswith("New order / طلب جديد\nPlease send the order")
+    view = host.message("Ahmad, Hamra, 03 111222, 20 USD")
+    assert wasel(view)[-1]["text"].endswith("Noted: Ahmad, Hamra, 03 111222, 20 USD")
+    view = host.message("confirm")
+    assert view["current_topic"] is None
+
+
+def test_a_coordination_question_waits_and_answer_now_saves_a_draft(host):
+    host.menu("order")
+    host.message("Ahmad")
+    view = host.coordination_asks()
+    notice = wasel(view)[-1]
+    assert notice["text"].startswith("An order needs your answer")
+    assert view["held"] == 1
+    answer = next(c for c in notice["choices"] if c["title"] == "Answer now")
+    view = host.tap(answer["id"], answer["title"])
+    assert view["held"] == 0 and len(view["drafts"]) == 1
+    texts = [e["text"] for e in wasel(view)]
+    assert any("what has the customer told you" in t for t in texts)
+    assert view["coordination"]["clock_restarts"] == 1
+    back = wasel(view)[-1]["choices"][0]
+    view = host.tap(back["id"], back["title"])
+    assert view["current_topic"] == "order"
+    assert wasel(view)[-1]["text"].startswith("Draft order from")
+    assert "Here is where you left off:\nNoted: Ahmad" in wasel(view)[-1]["text"]
+
+
+def test_a_reply_to_the_coordination_message_is_recorded_as_simulated(host):
+    view = host.coordination_asks()
+    question = wasel(view)[-1]
+    view = host.message("She is home after 5", reply_to=question["reference"])
+    assert view["coordination"]["replies"][0]["text"] == "She is home after 5"
+
+
+def test_pickup_runs_and_finishes(host):
+    view = host.menu("pickup")
+    assert wasel(view)[-1]["text"].startswith("Pickup request / طلب استلام\nCollect orders")
+    view = host.message("yes")
+    assert view["current_topic"] is None
+
+
+def test_moving_the_clock_saves_an_idle_order(host):
+    host.menu("order")
+    host.message("Ahmad")
+    view = host.advance(25)
+    assert view["current_topic"] is None and len(view["drafts"]) == 1
+    assert wasel(view)[-1]["text"].startswith("Your unfinished order was saved as a draft")
+
+
+def test_the_server_actions_reach_the_host(tmp_path):
+    from server import front_door_action
+
+    server = SimpleNamespace(app=FakeApp(), front_door_directory=tmp_path / "fd")
+    view = front_door_action(server, "/api/fd/menu", {"kind": "order"})
+    assert view["current_topic"] == "order"
+    with pytest.raises(ValueError):
+        front_door_action(server, "/api/fd/nothing", {})

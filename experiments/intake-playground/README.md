@@ -108,3 +108,16 @@ Paid live probes (`--live` required; each script's docstring says what it covers
 `live_contextual_probe.py`, `live_address_probe.py`,
 `live_address_dialogue_probe.py`, `live_search_handoff_probe.py`. Keep their output
 in ignored `scratch/`.
+
+## Front door page (CR-4a), 2026-11-16
+
+`/front-door` (same server, same options) is one merchant chat routed by the application's
+`FrontDoor`: company menu buttons (New order, Request pickup), labelled messages, tap buttons and
+a "reply to this" link. **New order** runs this playground's real intake turn and **Request
+pickup** its real pickup conversation (live only with `--live`; pickup also needs
+`--synthetic-submission`). **Coordination is simulated**: "Coordination asks (simulated)" injects
+an invented question through the merchant outbox, and replies are only recorded. The clock
+buttons move the front door's clock and run the draft timings. Drafts point at the in-memory
+intake session, so they are lost when the server stops. Topic memory goes to
+`--front-door-directory` (default a new folder under `scratch/front-door-playground/`).
+Offline checks: `test_front_door_host.py` (6, stand-in turns).

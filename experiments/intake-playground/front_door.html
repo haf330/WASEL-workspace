@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WASEL front door — playground</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #888; --wasel: #2563eb22; --me: #16a34a22; }
+  body { font: 15px/1.45 system-ui, sans-serif; margin: 0; display: grid; grid-template-columns: 1fr 320px; height: 100vh; }
+  main { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); }
+  header { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  header strong { margin-right: auto; }
+  #chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 75%; padding: 8px 11px; border-radius: 10px; white-space: pre-wrap; }
+  .wasel { background: var(--wasel); align-self: flex-start; }
+  .merchant { background: var(--me); align-self: flex-end; }
+  .msg .label { font-weight: 600; display: block; }
+  .msg .actions { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .msg .reply { font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; padding: 0; margin-top: 4px; }
+  footer { border-top: 1px solid var(--line); padding: 10px; display: flex; gap: 8px; }
+  footer textarea { flex: 1; resize: none; height: 46px; font: inherit; }
+  aside { padding: 12px 14px; overflow-y: auto; font-size: 13px; }
+  aside h2 { font-size: 13px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  button { font: inherit; padding: 5px 10px; cursor: pointer; }
+  .note { color: var(--muted); font-size: 12px; }
+  #replying { font-size: 12px; color: var(--muted); }
+  #error { color: #dc2626; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>WASEL front door (playground)</strong>
+    <span class="note">Company menu:</span>
+    <button id="menu-order">New order</button>
+    <button id="menu-pickup">Request pickup</button>
+  </header>
+  <div id="chat" aria-live="polite"></div>
+  <footer>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+      <span id="replying"></span>
+      <textarea id="text" placeholder="Type as the merchant (invented data only). Enter sends."></textarea>
+    </div>
+    <button id="send">Send</button>
+  </footer>
+</main>
+<aside>
+  <p class="note">Invented data only. Order and pickup use the real playground flows (live models only when the server runs with --live). <b>Coordination here is simulated</b>: the button below injects an invented question.</p>
+  <p id="error" role="alert"></p>
+  <h2>State</h2>
+  <div id="state"></div>
+  <h2>Test controls</h2>
+  <p><button id="coord">Coordination asks (simulated)</button></p>
+  <p><button data-hours="25">+25 hours</button> <button data-hours="120">+5 days</button> <button data-hours="24">+1 day</button></p>
+  <p class="note">Moving the clock runs the draft timings (idle 24 h, reminder day 6, deletion day 7).</p>
+  <h2>Last routes</h2>
+  <div id="routes" class="note"></div>
+</aside>
+<script>
+let token = null, replyTo = null, busy = false;
+const $ = (id) => document.getElementById(id);
+async function call(action, body = {}) {
+  if (busy) return;
+  busy = true; $("error").textContent = "";
+  try {
+    if (!token) token = (await (await fetch("/api/config")).json()).csrf;
+    const response = await fetch("/api/fd/" + action, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "X-Wasel-Token": token},
+      body: JSON.stringify(body)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || response.statusText);
+    render(data);
+  } catch (error) { $("error").textContent = error.message; }
+  finally { busy = false; }
+}
+function render(view) {
+  const chat = $("chat"); chat.textContent = "";
+  for (const entry of view.entries) {
+    const box = document.createElement("div");
+    box.className = "msg " + entry.who;
+    const lines = entry.text.split("\n");
+    if (entry.who === "wasel" && lines.length > 1) {
+      const first = lines[0] === "SIMULATED - no real delivery" ? 1 : 0;
+      const label = document.createElement("span"); label.className = "label";
+      label.textContent = lines.slice(0, first + 1).join("\n");
+      box.append(label, document.createTextNode(lines.slice(first + 1).join("\n")));
+    } else box.textContent = entry.text;
+    if (entry.choices && entry.choices.length) {
+      const actions = document.createElement("div"); actions.className = "actions";
+      for (const choice of entry.choices) {
+        const button = document.createElement("button");
+        button.textContent = choice.title;
+        button.onclick = () => call("tap", {choice: choice.id, title: choice.title});
+        actions.append(button);
+      }
+      box.append(actions);
+    }
+    if (entry.who === "wasel" && entry.reference) {
+      const reply = document.createElement("button"); reply.className = "reply";
+      reply.textContent = "↩ reply to this";
+      reply.onclick = () => { replyTo = entry.reference; $("replying").textContent = "Replying to: " + entry.text.slice(0, 60) + " (Esc to cancel)"; $("text").focus(); };
+      box.append(document.createElement("br"), reply);
+    }
+    chat.append(box);
+  }
+  chat.scrollTop = chat.scrollHeight;
+  $("state").innerHTML = "";
+  const rows = [
+    ["Current topic", view.current_topic || "none"],
+    ["Saved drafts", view.drafts.length],
+    ["Held coordination messages", view.held],
+    ["Simulated cases open", view.coordination.open.join(", ") || "none"],
+    ["Coordination replies recorded", view.coordination.replies.length],
+    ["Coordination clock restarts", view.coordination.clock_restarts],
+    ["Clock moved by", view.clock_offset_hours + " h"],
+  ];
+  for (const [name, value] of rows) {
+    const row = document.createElement("div"); row.textContent = name + ": " + value; $("state").append(row);
+  }
+  $("routes").textContent = view.routes.join(" · ");
+  $("menu-pickup").disabled = !view.pickup_available;
+}
+function send() {
+  const text = $("text").value.trim(); if (!text) return;
+  $("text").value = ""; const body = {text}; if (replyTo) body.reply_to = replyTo;
+  replyTo = null; $("replying").textContent = "";
+  call("message", body);
+}
+$("send").onclick = send;
+$("text").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  if (e.key === "Escape") { replyTo = null; $("replying").textContent = ""; }
+});
+$("menu-order").onclick = () => call("menu", {kind: "order"});
+$("menu-pickup").onclick = () => call("menu", {kind: "pickup"});
+$("coord").onclick = () => call("coordination-asks");
+for (const button of document.querySelectorAll("[data-hours]")) button.onclick = () => call("advance", {hours: Number(button.dataset.hours)});
+call("view");
+</script>
+</body>
+</html>
