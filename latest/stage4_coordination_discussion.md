@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M122 — rework the Decisions question and rerun, 2026-11-15
+
+Owner: “go for it”, after M121 failed on holds. Replace the one choice-with-“unclear” question
+with one yes/no question per case, each showing that case's latest question to this person
+and their earlier answer. The reply attaches only when exactly one case is a clear yes and
+every other case a clear no; anything else is held. Starting cut-offs (yes ≥ 0.8, no ≤ 0.2)
+are provisional. Rerun the approved set once, one sample per item (answers were identical
+across samples), with private credential loading. Same labels and pass bar as M121.
+
 ## M121 — reply router set approved and run authorized, 2026-11-15
 
 Owner: “Yes, approve and run”. The 21 labels in `experiments/coordination-router-set/cases.json`

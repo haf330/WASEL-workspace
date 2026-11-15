@@ -22,6 +22,13 @@ publication handoff. Application main is pushed; workspace includes newer `3b6a8
 The later routing safeguard passes 22 routing checks and scoped Ruff checks.
 Unrelated files stay local.
 
+## Reply router rework M122 — intention, 2026-11-15
+
+Bases: application `6274ec0`, workspace `8974dd1`. Change the router's Decisions call to one
+yes/no question per case (with each case's latest question and earlier answer in its text);
+attach on exactly one clear yes and all clear no; update the adapter, tests and harness; dry
+run offline; then one live run of the 21 approved items, one sample each. Record results.
+
 ## Reply router build, increment R3 — intention, 2026-11-15
 
 Owner: “Yes, build R3”. Bases: application `71776a9`, workspace `62430cd`. Add
