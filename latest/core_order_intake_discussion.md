@@ -1034,3 +1034,18 @@ Other observed behavior: source-backed extraction and original/clarified address
 Owner agrees to move toward Stage 3 while recording and resolving the remaining Stage 2 gaps later. This is a sequencing decision, not Stage 2 completion or production acceptance. Current single-order local workflow remains implemented with hardening/acceptance pending. Defer the generic-landmark clarification/reviewer fix, broader owner-authored incomplete/conflict/correction/language tests, eventual real geographic composition after the pause, T001 incomplete-input retention and later model evaluation (latency, cost, accuracy and other relevant metrics). Minor duplicate summary/approval wording and portable optional-field deletion remain recorded gaps. Broader Stage 2 work, including batch intake and company submission/recovery, is not completed by the single-order slice.
 
 Stage 3 in the current plan means pickup coordination, not company order submission. Begin with scope/contract discussion using explicitly supplied or simulated company orders, pickup context and recipients. A local merchant confirmation is not proof of company creation or pickup readiness. The plan's assumptions about ready-order search, status/time windows, pickup address and branch/CS notification require agreement and external capability verification before implementation; no company rule, API or delivery guarantee is inferred. Keep live WhatsApp/company integration excluded until separately agreed. Preserve the separate confirmed-order submission owner/reservation f3830a9 and geographic pause. No competing product implementation or branch merge is authorized by this note. Deferred acceptance gaps must be revisited before claiming complete/live readiness.
+
+## Semantic review context management — direction accepted, 2026-11-16
+
+The CR-4a live check stopped a three-message order at the playground's 48 KB request guard: the
+semantic review request resends every past proposal with a full state copy, every past review
+and the whole 15.5 KB intake instructions. Owner: “we need to manage the context instead of
+increasing the cost”, then “i like the new proposed design”. Direction: (1) the full merchant
+conversation is always sent, never cut; (2) past proposals become a short list of changes
+(field, old and new value, source message) instead of full state copies, with the current order
+state sent once; (3) only the latest review and anything it left unresolved; (4) the three
+definitions the reviewer needs (intent, address quality, review decision) move into its own
+instructions instead of sending the intake instructions, keeping a fixed prefix for prompt
+caching; (5) the size guard stays as a safety stop. Next: measure sizes offline, then a live
+old-versus-new comparison of reviewer verdicts with its own go-ahead. The main intake call's
+growing history is to be measured before any change.
