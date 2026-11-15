@@ -77,6 +77,13 @@ field, so yes, use those”).** Revises CR8 for coordination: the label is the o
 customer's name, then a neutral issue word (“Order 4001 · Ahmad — delivery delay”); the area is
 left out.
 
+**CR10 — CR-4 split, playground first (owner, 2026-11-16: “Yes, playground first”).** The order
+conversation's model loop lives in the workspace playground, and intake state can be exported
+but not restored. CR-4a: route the playground chat through the front door with the real order
+and pickup flows behind it; drafts last while the playground runs; then one live check with
+its own go-ahead. CR-4b (next): move the order turn into the application and add state restore
+so drafts survive restarts.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 
