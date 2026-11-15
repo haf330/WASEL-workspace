@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Router misses, held-out set — intention, 2026-11-15
+
+Bases: application `f8f00c1`, workspace `c215471`. Write a new held-out set of invented
+router replies (`experiments/coordination-router-set/heldout.json`, labels DRAFT) and a
+`--set` option in `run.py`; offline dry run only. After owner label approval and a go-ahead:
+change Luna's routing instructions in a general way (keep all three tries agreeing) and test
+once. Record the decision (M126) before the code change. No product change in this step.
+
 ## Publish reviewed geography changes — intention, 2026-11-15
 
 Owner explicitly requests pushing reviewed application `d1e2fe2` and workspace
