@@ -25,7 +25,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `fae5255`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `98483fc`; workspace `main` (read the SHA from Git).
 
 ## Delay plays M128 — 2026-11-15
 
@@ -47,6 +47,10 @@ replay closed on the In Warehouse step; USD 0.0077. Open patterns: over-asking, 
 questions the agent could ask itself, English-only follow-ups. M132 over-asking (app `fae5255`):
 delay card asks only for facts that change the next step. R165 baseline 3 wrong of 15; R166 2 of 15
 (held-out 6 of 6 right); old set R167 24 of 24. Bar of zero wrong not met. USD 0.045 in all.
+M134 small items (app `98483fc`): models see `new_company_step` instead of `order_changed`;
+report guidance writes a disputed value as what the person says is right; the play runner
+refuses unsupported sheet statuses and a refused `step` exits 2. 2,146 app and 27 runner tests
+pass. Live check of the report wording (R155 replay) awaits a go-ahead.
 
 ## Router question-matching M127 — 2026-11-15
 

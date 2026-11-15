@@ -4,9 +4,10 @@ Run from the workspace root with the application's environment:
 
     uv run --project WASEL python experiments/coordination-prompt-check/check.py OUTPUT_DIR
 
-Part A translates three fixed questions on the configured model. Part B replays R154: its
+Part A translates three fixed questions on the configured model. Part B replays R154 (or R155
+with `--replay=R155`, M134): its
 recorded decide, translate and confirmation-read results are returned without model calls,
-and only the report writer runs live, so it receives R154's case under the current prompt.
+and only the report writer runs live, so it receives that case under the current prompt.
 Usage, diagnostics and play state go to OUTPUT_DIR (keep it under ignored scratch). No run
 record is reserved. Credentials come from WASEL/.env and are never written out.
 """
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "WASEL"
 sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
 
-R154 = next((ROOT / "experiments/coordination-runs/runs").glob("R154-*"))
+RUNS_DIR = ROOT / "experiments/coordination-runs/runs"
 TRANSLATIONS = [
     "Please tell me what happened with this delivery on 18 November.",
     "Can the customer receive it on Monday 23 November after 5pm?",
@@ -38,16 +39,32 @@ DRIVER_REPLY = (
     "branch that afternoon. I no longer hold it. I can't confirm the customer name or the amount."
 )
 
+# M134: R155's wrong-number case, where the report said a value "was corrected by the merchant".
+R155_DRIVER = (
+    "My list showed 03 111222. I called that number and a stranger answered and said it is not "
+    "the customer. I still have the parcel and haven't reached the address. I don't know any "
+    "other number, and I can't confirm the other details."
+)
+R155_MERCHANT = (
+    "I typed 03 111222 when I submitted the order, but my chat with the customer shows their "
+    "number is 03 112222. I mistyped it. The customer says they still want the parcel. The "
+    "address and amount are correct."
+)
+REPLAYS = {
+    "R154": [("merchant", MERCHANT_REPLY), ("holder", DRIVER_REPLY)],
+    "R155": [("holder", R155_DRIVER), ("merchant", R155_MERCHANT)],
+}
+
 
 class Replay:
-    """Returns one call kind's recorded R154 results in order, with no model call."""
+    """Returns one call kind's recorded results in order, with no model call."""
 
     def __init__(self, results):
         self.results = list(results)
 
     async def complete(self, messages, context):
         if not self.results:
-            raise RuntimeError("R154 replay ran out of recorded results")
+            raise RuntimeError("Replay ran out of recorded results")
         return json.dumps(self.results.pop(0), ensure_ascii=False)
 
 
@@ -79,7 +96,10 @@ def costs(events) -> list:
     return [e.get("reported_cost_usd") for e in events if "reported_cost_usd" in e]
 
 
-async def run(folder: Path, offline: bool = False, report_only: bool = False) -> dict:
+async def run(
+    folder: Path, offline: bool = False, report_only: bool = False, replay: str = "R154"
+) -> dict:
+    source = next(RUNS_DIR.glob(f"{replay}-*"))
     import play
     from wasel_core.coordination.investigation import agent as inv
     from wasel_core.geography.execution import EvaluationContext
@@ -111,12 +131,12 @@ async def run(folder: Path, offline: bool = False, report_only: bool = False) ->
             {"english": text, "arabic": result.arabic_text, "cost": costs(context.events)}
         )
 
-    recorded = json.loads((R154 / "results.json").read_text(encoding="utf-8"))[0]["trace"]
+    recorded = json.loads((source / "results.json").read_text(encoding="utf-8"))[0]["trace"]
     by_name = {}
     for event in recorded:
         if event["kind"] == "call" and (offline or event["data"]["name"] != "write_report"):
             by_name.setdefault(event["data"]["name"], []).append(event["data"]["result"])
-    sheet = json.loads((R154 / "manifest.json").read_text(encoding="utf-8"))["scenario_sheets"][
+    sheet = json.loads((source / "manifest.json").read_text(encoding="utf-8"))["scenario_sheets"][
         "primary"
     ]
     report_events = []
@@ -145,14 +165,14 @@ async def run(folder: Path, offline: bool = False, report_only: bool = False) ->
     session = play.Play.create(
         sheet,
         state,
-        "M106 offline replay of R154 with a live report writer.",
+        f"Offline replay of {replay} with a live report writer.",
         factory,
         records=folder / "records",
-        played_by="claude-replaying-r154",
+        played_by=f"claude-replaying-{replay.lower()}",
     )
     await session.open_case()
-    await session.reply("merchant", MERCHANT_REPLY)
-    await session.reply("holder", DRIVER_REPLY)
+    for who, text in REPLAYS[replay]:
+        await session.reply(who, text)
     session.save()
     report = [e["text"] for e in session.transcript() if e["who"] == "To Branch Manager"]
     return {
@@ -169,8 +189,14 @@ def main() -> None:
     # --offline replays every call, including R154's report, to test this harness for free.
     # --report-only skips the translations: one live call, the report writer (M107).
     flags = sys.argv[2:]
+    replay = next((f.split("=", 1)[1] for f in flags if f.startswith("--replay=")), "R154")
     outcome = asyncio.run(
-        run(folder, offline="--offline" in flags, report_only="--report-only" in flags)
+        run(
+            folder,
+            offline="--offline" in flags,
+            report_only="--report-only" in flags,
+            replay=replay,
+        )
     )
     (folder / "results.json").write_text(
         json.dumps(outcome, indent=1, ensure_ascii=False, default=str), encoding="utf-8"

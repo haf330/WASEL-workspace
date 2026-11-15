@@ -33,3 +33,9 @@ App `5df2040`: `limits` no longer holds a fact only the Branch Manager can estab
 no retries, USD 0.00234205. "Whether a driver can collect the parcel at the branch and
 deliver today" now appears only under "What you need to decide"; `limits` gives the customer's
 availability and "No other delivery date limit was reported." One read; results in `runs/M107/`.
+
+## M134, 2026-11-15 — R155 replay option
+
+`--replay=R155` replays R155's wrong-number case, where the report said the phone "was corrected
+by the merchant". Offline dry run on app `98483fc` reproduces that recorded report at no cost.
+A live `--report-only` run checks the M134 `record_errors` wording; it needs a go-ahead.

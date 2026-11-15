@@ -12,6 +12,8 @@ before substantive work, then add a short result to that entry when it finishes.
 Bases: application `fae5255`, workspace current main. Wake name shown to models, report wording for
 corrected values, play-runner refusals. Offline tests and docs; no live call without a go-ahead.
 
+**Result:** app `98483fc`, workspace runner change; offline tests pass. Live report check pending.
+
 ## Over-asking in delays (M132), 2026-11-15
 
 Recorded with the M132 decision rather than a separate intention commit before the baseline.
