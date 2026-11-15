@@ -100,6 +100,10 @@ Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`)
 startup now supplies an unlimited application ledger. Offline verification is complete;
 post-move live replay still awaits its own go-ahead. Step 3 is not started.
 
+**CR13 — post-move replay authorized (owner, 2026-11-15: “go on”).** One short invented
+order replay after CR-4b step 2, through the front door and application turn with usage
+recording. No real company/channel or geography calls. Step 3 follows under CR12.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 

@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CR-4b post-move live replay — intention, 2026-11-15
+
+Owner: “go on”, following the separate live-replay gate. Bases: app `e562f9a`, workspace
+`a31ce25` (fetched, unchanged). One invented order through the playground front door using
+the application's moved turn and a fresh unlimited usage ledger. At most three merchant
+messages / 18 intake calls, expected cost below USD 0.15 (conservative reservations at most
+USD 1.08); no Google or real company/channel. Quote every WASEL message and record actual
+usage and failures. No automatic retry run. Then continue accepted CR12 step 3 separately.
+
 ## Resume CR-4b step 2 after Claude's limit — intention, 2026-11-15
 
 Owner asks to continue Claude's interrupted work. Bases: application `64fd0c5`, workspace
