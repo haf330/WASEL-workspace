@@ -43,7 +43,9 @@ App `92a2c48` (CI green): the semantic reviewer gets the full conversation, curr
 a change history instead of state copies, only the latest review and outstanding findings;
 its own instructions now hold the intent, address-quality and review-decision definitions,
 and the playground stops resending the intake instructions. Offline about half the size
-(`experiments/review-context/`). Not checked live; the live probe still sends the old extras.
+(`experiments/review-context/`). Live comparison run 1 (USD 0.0199): real mistakes caught 5
+of 6 in both formats, but the compact format raised false `parcel_service` findings on 5 of 6
+clean orders (old 2 of 6); bar not met, fix pending owner decision.
 
 ## Front door in the playground CR-4a — 2026-11-16
 

@@ -1058,3 +1058,8 @@ Comparison approved 2026-11-16 (owner: “Approve and run”): six labelled refe
 in `experiments/review-context/cases.json` (SHA-256 `3f769a5597a5b3348525d1688a7ffbe146056ec7810420b66aa38d5501bead0d`), clean and
 corrupted, old and compact format, one call each: 24 calls on the playground intake budget
 (Luna, Azure). Bar: the compact format gets right every case the old one gets right.
+
+Run 1 result 2026-11-16: 24 calls, USD 0.0199. Real mistakes caught 5 of 6 in both formats; but
+the compact format flagged `parcel_service` on 5 of 6 clean orders (old: 2 of 6), so the bar is
+not met. Likely the compact reviewer lacks the intake rule that an unknown parcel category is
+acceptable. Details: `experiments/review-context/runs/2026-11-16-live-1/review.md`.

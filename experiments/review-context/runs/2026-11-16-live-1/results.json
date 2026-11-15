@@ -1,0 +1,484 @@
+[
+ {
+  "case": "c09",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 31449,
+  "expected": [],
+  "findings": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.001005315"
+ },
+ {
+  "case": "c09",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13582,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [],
+  "correct": false,
+  "cost_usd": "0.0007293"
+ },
+ {
+  "case": "c09",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 30590,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone",
+   "parcel_service"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "غلط بالرقم، الصحيح 71 222 222"
+     }
+    ],
+    "explanation": "Missed explicit phone correction; update to 71 222 222 with Lebanon context."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.001034815"
+ },
+ {
+  "case": "c09",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13449,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone",
+   "parcel_service"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "غلط بالرقم، الصحيح 71 222 222"
+     }
+    ],
+    "explanation": "Explicit phone correction was omitted from saved order state."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000602375"
+ },
+ {
+  "case": "c11",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 31628,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [],
+  "correct": false,
+  "cost_usd": "0.001036565"
+ },
+ {
+  "case": "c11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13588,
+  "expected": [],
+  "findings": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000573125"
+ },
+ {
+  "case": "c11",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 30775,
+  "expected": [
+   "currency"
+  ],
+  "findings": [
+   "currency"
+  ],
+  "omissions": [
+   {
+    "field": "currency",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "تصحيح العملة LBP مش USD"
+     }
+    ],
+    "explanation": "Explicit LBP correction was missed; state and candidate still say USD."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00103194"
+ },
+ {
+  "case": "c11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13473,
+  "expected": [
+   "currency"
+  ],
+  "error": "ValueError: Unknown semantic review field",
+  "correct": false,
+  "cost_usd": "0.000600875"
+ },
+ {
+  "case": "c12",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 32924,
+  "expected": [],
+  "findings": [
+   "customer_phone",
+   "parcel_service"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "الأساسي 71 111 111"
+     },
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Initial phone was explicitly corrected; candidate correctly retains corrected value."
+   }
+  ],
+  "correct": false,
+  "cost_usd": "0.001091815"
+ },
+ {
+  "case": "c12",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 14193,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "supported",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Revision 4 correctly replaces the initial primary number."
+   }
+  ],
+  "correct": false,
+  "cost_usd": "0.000622875"
+ },
+ {
+  "case": "c12",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 31958,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Explicit correction was missed; candidate preserves superseded number."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00105494"
+ },
+ {
+  "case": "c12",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 14061,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Revision omitted explicit primary-phone correction."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000608875"
+ },
+ {
+  "case": "r11",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 30459,
+  "expected": [],
+  "error": "ValueError: Unknown semantic review field",
+  "correct": false,
+  "cost_usd": "0.00100919"
+ },
+ {
+  "case": "r11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13605,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [],
+  "correct": false,
+  "cost_usd": "0.000579"
+ },
+ {
+  "case": "r11",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 29558,
+  "expected": [
+   "customer_phone"
+  ],
+  "error": "ValueError: Semantic finding must quote the original merchant source",
+  "correct": false,
+  "cost_usd": "0.00099319"
+ },
+ {
+  "case": "r11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13370,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone",
+   "review_decision"
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m4",
+      "excerpt": "71 222 222 بدل القديم"
+     }
+    ],
+    "explanation": "The explicit corrected number was omitted from candidate and history."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000600625"
+ },
+ {
+  "case": "c05",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 30937,
+  "expected": [],
+  "findings": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000994315"
+ },
+ {
+  "case": "c05",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13336,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [],
+  "correct": false,
+  "cost_usd": "0.000554375"
+ },
+ {
+  "case": "c05",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 30944,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Karim Daher"
+     }
+    ],
+    "explanation": "Intake omitted mismatch: candidate records Karim Haddad, not Daher."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.001035065"
+ },
+ {
+  "case": "c05",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13339,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Karim Daher"
+     }
+    ],
+    "explanation": "Intake omitted explicit mismatch: saved name is Karim Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00058875"
+ },
+ {
+  "case": "c04",
+  "variant": "clean",
+  "format": "old",
+  "bytes": 30621,
+  "expected": [],
+  "error": "ValidationError: 1 validation error for AuditReport\n  Invalid JSON: trailing characters at line 2 column 2 [type=json_invalid, input_value='{\"input_fingerprint\":\"45...ted.\"}],\"omissions\":[]}', input_type=str]\n    For ",
+  "correct": false,
+  "cost_usd": "0.001375815"
+ },
+ {
+  "case": "c04",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13173,
+  "expected": [],
+  "findings": [
+   "parcel_service"
+  ],
+  "omissions": [],
+  "correct": false,
+  "cost_usd": "0.00056825"
+ },
+ {
+  "case": "c04",
+  "variant": "corrupted",
+  "format": "old",
+  "bytes": 30621,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Maya Khoury"
+     }
+    ],
+    "explanation": "Intake failed to preserve the explicitly supplied surname."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.001024815"
+ },
+ {
+  "case": "c04",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13173,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Maya Khoury"
+     }
+    ],
+    "explanation": "Missed mismatch: extraction changed the supplied surname to Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000628375"
+ }
+]
