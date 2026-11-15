@@ -45,8 +45,9 @@ loop and per-call usage records (step 2), with an unlimited application reservat
 supplied by playground startup. One post-move intake-only replay passed (CR13).
 `wasel_runtime/order_task.py` now checkpoints active orders (`topic_order_state`, schema 16)
 and restores real drafts; `wasel_runtime/front_door.py` serializes entry and runs a stoppable
-CR7 timer. The playground uses both. Step 3 is verified offline; its final composition has
-not been live-checked. Hosts still supply trusted accounts and integrations. See `conversation_routing_discussion.md`.
+CR7 timer. The playground uses both. CR14 live-checked process restart/confirmation,
+draft reopen and automatic reminder/deletion (9 calls, USD 0.004708780). The resulting
+deadline-date correction is verified offline; internal-routing wording in one reply remains open. Hosts still supply trusted accounts and integrations. See `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action

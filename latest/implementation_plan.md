@@ -27,8 +27,10 @@ live-checked. CR-4b step 1 saves/restores the real order state; step 2 moves the
 into the application and supplies an unlimited application ledger from playground startup.
 CR13's post-move intake-only live replay passed (2 calls, USD 0.000603715). Step 3 adds the
 application order task with active-state checkpoints (schema 16) and a serialized automatic
-draft timer, used by the playground and verified offline. A live check of the final composition
-still needs its own go-ahead; real channel integration remains open. See `conversation_routing_discussion.md`.
+draft timer, used by the playground. CR14 checked the final composition live: process restart,
+confirmation and simulated submission, draft reopen and automatic reminder/deletion (9 calls,
+USD 0.004708780). Deadline-date correction verified offline; one reply exposing internal routing
+remains open. Real channel integration remains open. See `conversation_routing_discussion.md`.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.

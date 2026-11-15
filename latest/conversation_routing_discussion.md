@@ -99,7 +99,8 @@ application order task on the front door with real drafts and a timer for the dr
 Live checks each need their own go-ahead. Step 1 done 2026-11-16 (app `f023415`). Step 2 moved in app `64fd0c5`; playground
 startup now supplies an unlimited application ledger. CR13 replay passed. Step 3 now adds
 the application order task, active-state checkpoints and serialized automatic timer; offline
-verification is complete. The final composition is not yet live-checked.
+verification is complete. CR14 checked the final composition live; deadline-date correction
+is offline-verified, while internal-routing reply wording remains open.
 
 **CR13 — post-move replay authorized (owner, 2026-11-15: “go on”).** One short invented
 order replay after CR-4b step 2, through the front door and application turn with usage
@@ -111,6 +112,10 @@ USD 0.000603715; intake-only mode, no semantic-review call.
 test”).** One invented-data run of the final application task through real process restarts,
 confirmation, saved-draft reopen and automatic timings (accelerated test clock). Real
 intake/review model, local simulator and recording channel; no Google or real company.
+Result: state/restart/timer paths completed in 9 calls, USD 0.004708780. A local assertion
+error was continued from the saved receipt without resending confirmation. Deadline-date
+mismatch corrected offline under CR7; one reply exposing internal routing remains open.
+Exact transcript: `experiments/intake-playground/cr4b_final_live_2026-11-15.md`.
 
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
@@ -145,7 +150,7 @@ to the right work.
 - **CR-3 Drafts — done 2026-11-16 (app `261feb1`).** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a
   draft from the menu.
 - **CR-4 Connect the real intake and pickup conversations and the playground** — CR-4a (playground page) built and live-checked 2026-11-16; CR-4b steps 1–3 implemented (state restore, application order turn, application task/timer).
-  Step 2 live replay passed; step 3 composition is offline-checked, live check pending.
+  Step 2 and final step-3 live checks completed; CR14 findings and limits are recorded above.
 
 ## Related input — Moustafa's review notes (2026-11-15)
 

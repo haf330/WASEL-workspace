@@ -28,14 +28,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 44 of 77.
 
-**Bases:** application `main` `3d9477b`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `3e0c46e`; workspace `main` (read the SHA from Git).
 
-## CR14 deadline correction — active, 2026-11-15
+## CR14 final live test and deadline correction — 2026-11-15
 
-haf330's Codex session owns the small `conversation/front_door.py` / `memory/topics.py`
-draft-deadline correction found in the live test, on both `main` branches (app base
-`3d9477b`, workspace `f7fb38e`). Existing CR7 only; no model, geography, coordination or
-company rule changes. Live run is over; remaining checks are offline.
+Final task/runtime paths completed on app `3d9477b`: real intake/review, process restart,
+confirmation and one accepted simulated submission, idle draft save, fresh-process reopen,
+automatic reminder/deletion. 9 calls, USD 0.004708780 reported / USD 0.54 reserved, no unknown
+costs; no Google or real company/channel. A local assertion error was continued from the
+saved receipt without repeating confirmation. Exact messages and limits:
+`experiments/intake-playground/cr4b_final_live_2026-11-15.md`; reusable runner alongside it.
+App `3e0c46e` corrects notice dates and first-save retention to use the last topic activity
+under CR7: 2 regression cases fail before/pass after, 2,194 app tests, 97 playground tests,
+55 harness checks, Ruff and 11 README examples pass. Correction verified offline only.
+**Open:** one model reply exposed internal geographic routing status; no prompt fix or paid
+rerun. Reservation closed. Dashboard 44/77, regenerated/structurally checked; no browser QA.
 
 ## CR-4b step 3 — implemented offline, 2026-11-15
 
@@ -46,7 +53,7 @@ and is exposed to the host. Playground uses both; explicit `--upgrade-front-door
 old saved drafts. Checks: 2,192 app tests, 97 playground tests, 55 harness checks, Ruff and
 11 README examples. Dashboard 44/77, regenerated and structurally checked; no browser QA.
 CR13's earlier post-move intake-only replay passed in 2 calls (USD 0.000603715); no further
-paid calls. Final step-3 composition live check still needs its own go-ahead (CR12). Host
+paid calls in that increment. Final CR14 live results and findings are recorded above. Host
 account/integration wiring remains explicit; real channel and crash-proof channel delivery
 are not implemented. Reservation closed; geography, coordination behavior and workbook untouched.
 

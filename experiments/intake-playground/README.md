@@ -153,6 +153,9 @@ SQLiteDatabase.upgrade(
 
 CR-4a was live-checked before the move. The post-move intake-only replay passed (2 calls,
 USD 0.000603715); exact messages are in [the replay record](cr4b_replay_2026-11-15.md).
-Step 3's application task, active-state restore and automatic timer are checked offline,
-including the moved turn across a restart and simulated submission. A real-model check
-of the final composition has not run; CR12 still requires its own go-ahead.
+Step 3's final live check (CR14) ran through real process restarts, confirmation and one
+simulated submission, plus draft reopen and automatic reminder/deletion: 9 model calls,
+USD 0.004708780. [Exact messages and findings](cr4b_final_live_2026-11-15.md) include an
+expiry-date mismatch corrected offline and one reply exposing internal routing (still open).
+`live_runtime_replay.py` is the opt-in runner; every new paid run needs its own CR12 go-ahead.
+Its output must stay under ignored `scratch/`; it does not use Google or a real company/channel.

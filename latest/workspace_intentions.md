@@ -17,6 +17,10 @@ plus keep_days, just as reminder/deletion do. Verify first-save and reopen timel
 No policy/model-instruction changes or additional paid run. Separately record the reply
 that exposed internal routing; do not claim that wording issue fixed.
 
+**Result:** app `3e0c46e`. Both regression cases fail before/pass after; 2,194 app tests,
+97 playground tests, 55 harness checks, Ruff and 11 README examples pass. No further model
+calls. Routing wording remains open; evidence and dashboard updated.
+
 ## CR-4b final live runtime test — intention, 2026-11-15
 
 Owner: “go on then do the live test” (CR14). Bases: application `3d9477b`, workspace
@@ -28,6 +32,11 @@ unresolved geography (no Google), recording channel only. At most four merchant 
 turns / 24 calls; expected below USD 0.15, conservative reservations at most USD 1.44.
 No retry run. Record each exact reply, actual costs and failed checks. Publish evidence
 and update affected docs/dashboard; no model-instruction or company-policy changes.
+
+**Result:** state/restart/confirmation/timer paths completed in 9 calls, USD 0.004708780
+reported (USD 0.54 reserved; no unknown costs). Local harness assertion fixed and continued
+without resending confirmation. Exact record: `experiments/intake-playground/cr4b_final_live_2026-11-15.md`.
+Two findings: deadline corrected offline above; internal-routing reply wording remains open.
 
 ## CR-4b step 3: application task and timer — intention, 2026-11-15
 
