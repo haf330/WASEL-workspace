@@ -19,6 +19,15 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## Compact semantic review request — intention, 2026-11-16
+
+Owner: “Yes, build it” (direction in `core_order_intake_discussion.md`, 2026-11-16). Bases:
+application `8551ac3`. Change `audit_request` to send the full conversation, current candidate,
+latest proposal, a list of changes instead of per-revision state copies, and only the latest
+review; move the intent, address-quality and review-decision definitions into the reviewer's
+instructions and stop sending the intake instructions from the playground. Measure old and new
+request sizes offline. No live call; the old-versus-new comparison needs its own go-ahead.
+
 ## Front door in the playground (CR-4a) — intention, 2026-11-16
 
 Owner: “Yes, playground first” (CR10). Bases: application `261feb1`. Add a front-door page to
