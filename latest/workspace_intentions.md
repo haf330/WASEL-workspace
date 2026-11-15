@@ -19,6 +19,16 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## Front door in the playground (CR-4a) — intention, 2026-11-16
+
+Owner: “Yes, playground first” (CR10). Bases: application `261feb1`. Add a front-door page to
+`experiments/intake-playground/` (`/front-door`): one merchant chat with menu buttons, labelled
+messages and tap buttons, routed by the application's `FrontDoor`. Order entry runs the
+playground's real intake turn and pickup its real pickup conversation (live models only with
+`--live`); coordination is a clearly labelled injected question (the real coordinator was
+checked offline in CR-2); test controls move the clock for the draft timings. Drafts last
+while the server runs. Offline tests with stand-in turns; the live check needs its own go-ahead.
+
 ## Drafts (CR-3) — intention, 2026-11-16
 
 Owner: “Yes, build CR-3”. Bases: application `2d90ccd`. The front door stores a task's own draft
