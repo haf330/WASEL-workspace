@@ -57,14 +57,21 @@ wait for Talabetak on how long a draft is stored and similar points; we can hand
 ourselves. WASEL chooses its own defaults as settings, labelled as our choices; the company may
 change them later. T001 no longer blocks this design.
 
+**CR7 — draft defaults (owner, 2026-11-15: “Yes, use them”).** Settings, our choices under CR6:
+an unfinished order idle 24 hours is saved as a draft, not dropped; a draft is kept 7 days from
+the merchant's last change; on day 6 one reminder offers **Open draft** and **Delete now**; after
+7 days the customer details are removed and only a record without personal data stays (that a
+draft existed, created and deleted times). An unfinished pickup is not kept: after 24 hours it
+closes, since nothing was sent. Before real use, check these against Lebanese data-protection
+law and the company's privacy rules.
+
 The details below are open.
 
 ## Open questions
 
 1. ~~Urgent cases~~ — set aside by CR2.
 2. ~~Coordination clocks~~ — settled by CR3.
-3. **Drafts and retention (T001).** How long can an unfinished or saved order with customer
-   details be kept; is it deleted or kept for the record when it expires; is there a reminder?
+3. ~~Drafts and retention~~ — settled by CR6 and CR7.
 4. ~~A new menu choice mid-task~~ — settled by CR5.
 5. ~~Coordination messages while the topic is elsewhere~~ — settled by CR4.
 6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
