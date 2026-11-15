@@ -16,6 +16,10 @@ decision and its follow-through. Owner approves sheets first; then play each onc
 go-ahead, quoting every agent message. No product change unless a play shows a need and the
 owner approves it.
 
+**Progress:** R159 conflict and R160 silence as expected; R161 did not reach its second delay and
+exposed a gate deadlock, fixed in app `8b6fb32` (M129). Remaining: the cannot-act play, the
+later-attempt rule question and an R161 replay.
+
 ## Router misses, held-out set — intention, 2026-11-15
 
 Bases: application `f8f00c1`, workspace `c215471`. Write a new held-out set of invented

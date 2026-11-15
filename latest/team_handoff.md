@@ -25,7 +25,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `487ab1d`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `8b6fb32`; workspace `main` (read the SHA from Git).
 
 ## Delay plays M128 — 2026-11-15
 
@@ -34,7 +34,10 @@ merchant asked; report `unsettled_conflict` with both accounts, cause unknown, n
 9 calls, USD 0.0066. R160 silent driver: one reminder at 2 h, report `cannot_or_silent` at
 24 h, cause unknown; USD 0.0032. R161 repeat delay: second delay not reached; the agent
 reported the next-day agreement as `order_change`, and the pending-reply and saved-report gates
-blocked each other (case flagged `agent_stalled`). USD 0.0090. Cannot-act play needs a go-ahead.
+blocked each other (case flagged `agent_stalled`). USD 0.0090. App `8b6fb32` fixes that (M129):
+while a reply is owed, a delay that must report may still wait; 2,140 tests pass, no live call.
+Still open: whether a customer-requested later attempt needs the manager; R161 sheet times;
+the cannot-act play needs a go-ahead.
 
 ## Router question-matching M127 — 2026-11-15
 
