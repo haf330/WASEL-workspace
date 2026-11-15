@@ -72,6 +72,11 @@ coordination case, order number, area and customer name, then a plain neutral is
 and managers. Language follows the existing rule (English and Arabic until the person's language
 is known); numbers, names and areas stay as written.
 
+**CR9 — coordination labels without an area (owner, 2026-11-16: “we might never get an area
+field, so yes, use those”).** Revises CR8 for coordination: the label is the order number and the
+customer's name, then a neutral issue word (“Order 4001 · Ahmad — delivery delay”); the area is
+left out.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 
