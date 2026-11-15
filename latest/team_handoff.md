@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `afca764`; workspace `main` (read the SHA from Git).
 
+## Held-out geography set (M136) — 2026-11-15
+
+Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md`) in
+`experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
+and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
+before any held-out evaluation.
+
 ## GitHub checks fixed — 2026-11-15
 
 Application CI ("Stage 0 checks") had failed on every push since `71776a9`: one router test read

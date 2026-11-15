@@ -15,6 +15,10 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `scratch/routing-data/wasel-routing-test-v1.json` and write `heldout_review.md`; run
 `retrieval_baseline.py` and the tests. Offline only; haf330's files and the app untouched.
 
+**Result:** 48 cases (`heldout_cases.json`), `heldout_check.py`, `heldout_review.md`, and
+`test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
+untouched; awaits owner review.
+
 ## Park coordination, start routing and memory (M135) — intention, 2026-11-15
 
 Bases: application `98483fc`. Record M135, write the parked note, update the living documents;

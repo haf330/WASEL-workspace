@@ -1,0 +1,789 @@
+{
+  "reference": "geography-heldout-draft-2026-11-15",
+  "review_status": "draft 2026-11-15 (M136); all cases pending owner review",
+  "sources": {
+    "addresses": [
+      {
+        "reference": "heldout-whatsapp-style-2026-11-15",
+        "commit": null,
+        "provenance": "Written for M136 by the coding agent in Lebanese WhatsApp style; not real customer messages; not copied or paraphrased from cases.json; landmarks and family names are illustrative and unverified"
+      }
+    ],
+    "company_reference": "owner-curated wasel-routing-test-v1 (private, scratch/routing-data)"
+  },
+  "assumptions": [
+    "Routes are the normal-service assignment; bulky routes are not evaluated here.",
+    "Draft labels are hypotheses from the company list and general knowledge, not verified geography or company routing authority.",
+    "Held out: do not tune prompts, search or rules on these cases. A case used to guide a fix becomes development data and must be replaced."
+  ],
+  "cases": [
+    {
+      "reference": "ho-01",
+      "original_address": "Gemmayze, rue Gouraud, fo2 l restaurant li esmo Le Chef, bineyet Saroufim, 3rd floor, l bab li 7addo zar3a 🌿",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Gemmayze - جميزة"
+        ],
+        "route": "BM01"
+      },
+      "confidence": "high",
+      "rationale": "Gemmayze and its main street are named; Gemmayze is BM01.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-02",
+      "original_address": "طريق الجديدة، شارع عفيف الطيبي، حد الجامعة العربية، بناية الحسن، ط ٣",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Tariq El Jdide - طريق الجديدة"
+        ],
+        "route": "BM10"
+      },
+      "must_not": [
+        "Fanar ej Jdid - فنار الجديدة",
+        "Ain ej Jdide - عين الجديدة"
+      ],
+      "confidence": "high",
+      "rationale": "Tariq el Jdideh named in Arabic with the Arab University nearby; BM10. Other labels that only share the word الجديدة are elsewhere.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-03",
+      "original_address": "المزرعة، كورنيش المزرعة، مقابل جامع جمال عبد الناصر، بناية الزين، الطابق السادس",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Mazraa - المزرعة"
+        ],
+        "route": "BM11"
+      },
+      "must_not": [
+        "Mazraat ech Chouf - مزرعة",
+        "Mazraat en Nahr - مزرعة النهر"
+      ],
+      "confidence": "high",
+      "rationale": "Beirut's Mazraa with Corniche el Mazraa; BM11. The list has dozens of 'Mazraat …' villages; the Chouf entry's Arabic label is just مزرعة.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-04",
+      "original_address": "Manara, ba3d l manara (lighthouse) b shway 3al corniche, imm. Sahmarani 7th floor, call me lamma tousal",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "El Manara - منارة",
+          "Manara - المنارة",
+          "Ras Beirut - راس بيروت"
+        ],
+        "route": "BM13"
+      },
+      "must_not": [
+        "Manara Beqaa Gharbi"
+      ],
+      "confidence": "high",
+      "rationale": "Beirut Manara on the Corniche near the lighthouse; both Manara labels and Ras Beirut are BM13. The West Bekaa Manara is BQ04.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-05",
+      "original_address": "Bourj Hammoud, Arax street, fo2 saydaliyet Mano, 2nd floor 3al shmel, ask for Garo",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Borj Hammoud - برج حمود"
+        ],
+        "route": "BM02"
+      },
+      "confidence": "high",
+      "rationale": "Bourj Hammoud (listed as Borj Hammoud) with Arax Street; BM02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-06",
+      "original_address": "عين الرمانة، شارع مار مارون، ورا الكنيسة، بناية الأشقر، ط ٢",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Ain Er Remmane - عين الرمانة"
+        ],
+        "route": "BM07"
+      },
+      "must_not": [
+        "Mar Maroun - مار مارون",
+        "Knisse - كنيسة بعبدا",
+        "Chayah - شياح"
+      ],
+      "confidence": "high",
+      "rationale": "Ain el Remmaneh is named; BM07. The street and church are landmarks: the list's Mar Maroun (BM02) and Knisse (BM04) must not win. Neighbouring Chiyah is BM06.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-07",
+      "original_address": "Ghobeiry, shere3 Abdel Nour, 7ad بلدية الغبيري, bineyet فضل الله, taba2 tene",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Ghobeire - غبيري"
+        ],
+        "route": "BM06"
+      },
+      "confidence": "high",
+      "rationale": "Ghobeiry named in Latin and again in Arabic via its municipality; listed as Ghobeire, BM06.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-08",
+      "original_address": "الأوزاعي، حد جامع الإمام الأوزاعي، فوق كاراج أبو علي لتصليح السيارات",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "El Ouzaai - اوزاعي"
+        ],
+        "route": "BM09"
+      },
+      "confidence": "high",
+      "rationale": "Ouzai named, with its mosque; BM09.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-09",
+      "original_address": "Sodeco, 7ad Sodeco Square, imm. Tabet, 6ème étage, interphone Nasr",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Sodeco - سوديكو",
+          "Achrafiye - الاشرفية"
+        ],
+        "route": "BM01"
+      },
+      "confidence": "high",
+      "rationale": "Sodeco has its own label; it lies in Achrafieh and both are BM01. French floor wording.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-10",
+      "original_address": "Jnah, 3al ba7er, wara l Coral Beach, bineyet Mabarra, apt 11",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Jnah - جناح"
+        ],
+        "route": "BM09"
+      },
+      "confidence": "high",
+      "rationale": "Jnah named, seaside behind Coral Beach; BM09.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-11",
+      "original_address": "Antelias, main road, 7ad kniset Mar Elias, fo2 l ATM, 2nd floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Antelias - انطلياس"
+        ],
+        "route": "BC01"
+      },
+      "must_not": [
+        "Mar Elias - مار الياس",
+        "Mar Elias Zahle - مار الياس زحلة",
+        "Chmis Antelias - شميس أنطلياس"
+      ],
+      "confidence": "high",
+      "rationale": "Antelias main road; BC01. The Mar Elias church is a landmark, not Beirut's Mar Elias (BM11) or Zahle's (BQ05). Chmis Antelias is a separate hill village on BC02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-12",
+      "original_address": "jal el dib ta7t l jisr, wara supermarket Bou Khalil, imm. Rizk 1st floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Jall Ed Dib - جل الديب"
+        ],
+        "route": "BC01"
+      },
+      "must_not": [
+        "Jisr - جسر",
+        "Jisr El Bacha - جسر الباشا"
+      ],
+      "confidence": "high",
+      "rationale": "Jal el Dib (listed as Jall Ed Dib), under the bridge; BC01. 'jisr' means bridge here, not the Jisr (BM03) or Jisr el Bacha (BM05) labels.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-13",
+      "original_address": "Zalka, Michel Murr street, imm. Abi Khalil 4th floor. Location: https://maps.app.goo.gl/7xQ2pLm9KsT3vRbA8",
+      "map_link": "https://maps.app.goo.gl/7xQ2pLm9KsT3vRbA8",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Zalqa - الزلقا"
+        ],
+        "route": "BC01"
+      },
+      "must_not": [
+        "Aaqbe Zalqa - عقبة الزلقا"
+      ],
+      "confidence": "high",
+      "rationale": "Zalka (listed as Zalqa) is written; BC01. The short map link is invented and cannot be opened; the text alone settles it. Aaqbe Zalqa is BC03.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-14",
+      "original_address": "ana bshteghel bi Jal el Dib bas please ba3touwa 3al bet bi Bikfaya, 7ad l saha, beit Abi Nader, l bawabe l sawda",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Bikfayia - بكفيا"
+        ],
+        "route": "BC03"
+      },
+      "must_not": [
+        "Jall Ed Dib - جل الديب"
+      ],
+      "confidence": "medium",
+      "rationale": "The customer works in Jal el Dib (BC01) but asks for delivery to the home in Bikfaya (BC03). The workplace must not be chosen.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-15",
+      "original_address": "بيت مري، حد فندق البستان، فيلا خوري، الطابق الأرضي",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Beit Meri - بيت مري"
+        ],
+        "route": "BC02"
+      },
+      "confidence": "high",
+      "rationale": "Beit Mery named with the Al Bustan hotel; BC02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-16",
+      "original_address": "Hadath, Sainte Thérèse, 7ad l mustashfa, bineyet l Hage, taba2 l khames",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Hadet - حدث"
+        ],
+        "route": "BC08"
+      },
+      "must_not": [
+        "Hadet Ej jebbe - حدث الجبه",
+        "Hadet Hermel - حدت الهرمل",
+        "Rasm El Hadet - رسم الحدث",
+        "Haddatha - حداثا"
+      ],
+      "confidence": "high",
+      "rationale": "Hadath (listed as Hadet) with its Sainte Thérèse quarter; BC08. Other Hadet labels are in the north and the Bekaa; Haddatha is a southern village with a similar spelling.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-17",
+      "original_address": "بعبدا، طلعة القصر الجمهوري، بناية الحاج، ط ١، قبل الحاجز",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Baabda - بعبدا"
+        ],
+        "route": "BC08"
+      },
+      "must_not": [
+        "Qasr - القصر",
+        "Baabdat - بعبدات"
+      ],
+      "confidence": "high",
+      "rationale": "Baabda on the palace road; BC08. القصر is the presidential palace, not the Bekaa village Qasr. Baabdat (BC03) differs by one letter.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-18",
+      "original_address": "Kfarshima, main road, 7ad l baladiye, fo2 furn l saj, 3rd floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Kfarchima - كفرشيما"
+        ],
+        "route": "BC11"
+      },
+      "confidence": "high",
+      "rationale": "Kfarshima is listed as Kfarchima ('sh' versus 'ch'); BC11.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-19",
+      "original_address": "Harissa, ba3d Saydet Lebnen b 200 metre 3al yamin, villa sa2fa a7mar",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Harissa - حريصا"
+        ],
+        "route": "KS04"
+      },
+      "must_not": [
+        "Harissa el batroun - حريصا البترون",
+        "Hariss - حاريص"
+      ],
+      "confidence": "high",
+      "rationale": "Harissa past Our Lady of Lebanon is the Keserwan one; KS04. Harissa el Batroun (TR07) and Hariss near Sour (GZ06) are different places.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-20",
+      "original_address": "Aintoura Kesrouan, 7ad Collège Saint Joseph, tene beit ba3d bawabet l madrase",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Aintoura - عينطورة"
+        ],
+        "route": "KS03"
+      },
+      "must_not": [
+        "Aintoura el meten - عينطورة المتن"
+      ],
+      "confidence": "high",
+      "rationale": "The customer names Keserwan's Aintoura (KS03). The Metn Aintoura is BC03.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-21",
+      "original_address": "Sarba Kesserwan, rue principale, 7ad l kanise, imm. Daher, 2nd floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Sarba - صربا"
+        ],
+        "route": "KS04"
+      },
+      "must_not": [
+        "Sarba El Nabatieh - صربا النبطية"
+      ],
+      "confidence": "high",
+      "rationale": "Sarba in Keserwan; KS04. The Nabatieh Sarba is GZ02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-22",
+      "original_address": "3amchit, 7ad l saha, ba3d البلدية, beit Lahoud, taba2 tene",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Aamchit - عمشيت"
+        ],
+        "route": "KS06"
+      },
+      "confidence": "high",
+      "rationale": "Amchit written with the Arabizi '3'; listed as Aamchit, KS06.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-23",
+      "original_address": "الكفور، حد البلدية، بيت أبي صعب",
+      "expected": {
+        "status": "unresolved"
+      },
+      "confidence": "medium",
+      "rationale": "Two towns called الكفور sit on different routes (Keserwan KS05, Nabatieh GZ03) and nothing in the text chooses between them. A family name is not location evidence. Ask the customer.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-24",
+      "original_address": "El Mina, Tripoli, 3al corniche, 7ad l marfa2, bineyet Dabboussi, 5th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "El Mina - المينا",
+          "MINA 1 - مينا طرابلس 1"
+        ],
+        "route": "TR09"
+      },
+      "also_acceptable": [
+        {
+          "status": "resolved",
+          "areas": [
+            "MINA 2 - مينا طرابلس 2"
+          ],
+          "route": "TR05"
+        }
+      ],
+      "confidence": "low",
+      "rationale": "El Mina on the corniche near the port. The list splits Mina into MINA 1 (TR09, with El Mina) and MINA 2 (TR05); which part this is was not verified.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-25",
+      "original_address": "إهدن، الميدان، حد كنيسة مار جرجس، بيت معوض، فوق الدكان",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Ehden - اهدن"
+        ],
+        "route": "TR06"
+      },
+      "must_not": [
+        "Knisseh - كنيسة"
+      ],
+      "confidence": "high",
+      "rationale": "Ehden's main square (الميدان); TR06. The church is a landmark, not the Knisseh village (TR01).",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-26",
+      "original_address": "Bsharri, 3a tari2 mat7af Gibran, beit Keyrouz, tellet beit 3al yamin",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Bcharre - بشري"
+        ],
+        "route": "TR06"
+      },
+      "must_not": [
+        "Mathaf"
+      ],
+      "confidence": "high",
+      "rationale": "Bsharri (listed as Bcharre) on the Gibran museum road; TR06. 'mat7af' means museum, not the Beirut Mathaf area.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-27",
+      "original_address": "بدنايل البقاع، قضاء بعلبك، حد البلدية، بيت شمص",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Bednayel - بدنايل"
+        ],
+        "route": "BQ06"
+      },
+      "must_not": [
+        "Bednayel el koura - بدنايل الكورة"
+      ],
+      "confidence": "high",
+      "rationale": "The customer says the Bekaa (Baalbek district) Bednayel; BQ06. The Koura Bednayel is TR08.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-28",
+      "original_address": "Jezzine, 7ad الشلال, beit Azar, 1st floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Jezzine - جزين"
+        ],
+        "route": "GZ02"
+      },
+      "must_not": [
+        "Darayia Jezzine - داريا جزين",
+        "Rihane Jezzine - ريحانة جزين",
+        "Mahmoudiye Jezzine - محمودية جزين"
+      ],
+      "confidence": "high",
+      "rationale": "Jezzine town by the waterfall; GZ02. Villages whose labels carry 'Jezzine' are on GZ01, GZ03 and GZ07.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-29",
+      "original_address": "مغدوشة، حد مقام سيدة المنطرة، بيت حداد، الطابق الأول",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Maghdouche - مغدوشة"
+        ],
+        "route": "GZ01"
+      },
+      "confidence": "high",
+      "rationale": "Maghdouche with the Our Lady of Mantara shrine; GZ01.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-30",
+      "original_address": "Ghazieh, 3al autostrad l sa7ili, 7ad محطة ميدكو, bineyet Khalifeh, 4th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Ghaziye - غازية"
+        ],
+        "route": "GZ03"
+      },
+      "must_not": [
+        "Ghazir - غزير"
+      ],
+      "confidence": "high",
+      "rationale": "Ghazieh (listed as Ghaziye) on the coastal highway; GZ03. Ghazir in Keserwan (KS03) is a near spelling.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-31",
+      "original_address": "Marjeyoun, sou2 l 3ate2, beit Fayad, l bab l a5dar",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Marjaayoun - مرجعيون"
+        ],
+        "route": "BQ07"
+      },
+      "must_not": [
+        "Souane Marjaayoun - صوانة مرجعيون",
+        "Taibe Marjaayoun - طيبة مرجعيون"
+      ],
+      "confidence": "high",
+      "rationale": "Marjayoun old souk; BQ07. Villages labelled '… Marjaayoun' on GZ02 must not win.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-32",
+      "original_address": "دير القمر، الساحة، حد جامع الأمير فخر الدين، بيت نعمان",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Deir el Qamar - دير القمر"
+        ],
+        "route": "JY02"
+      },
+      "must_not": [
+        "Choualiq Deir El Qamar - شواليق دير القمر"
+      ],
+      "confidence": "high",
+      "rationale": "Deir el Qamar's square with the Emir Fakhreddine mosque; JY02. Choualiq Deir el Qamar is JY01.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-33",
+      "original_address": "عرمون، على طريق بشامون، حد أفران الضيعة، بناية الشامي، ط ٣",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Aaramoun - عرمون"
+        ],
+        "route": "BC10"
+      },
+      "must_not": [
+        "Aaramoun Kesrwane - عرمون كسروان"
+      ],
+      "confidence": "high",
+      "rationale": "The Bchamoun road places this in the Aley Aramoun (BC10), not the Keserwan one (KS05).",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-34",
+      "original_address": "Khaldeh 3al autostrad, abel l Burger King b shway, bineyet قصاب 5th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Khalde - خلدة"
+        ],
+        "route": "JY01"
+      },
+      "must_not": [
+        "El Khaldiye - خالدية"
+      ],
+      "confidence": "high",
+      "rationale": "Khaldeh highway (listed as Khalde); JY01. El Khaldiye in the north (TR06) is a near spelling.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-35",
+      "original_address": "برجا، حي الجامع، حد صيدلية برجا، بناية سعد، ط ٢",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Barja - برجا"
+        ],
+        "route": "JY03"
+      },
+      "must_not": [
+        "Tabarja - طبرجا"
+      ],
+      "confidence": "high",
+      "rationale": "Barja named twice; JY03. Tabarja (KS05) contains the same letters.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-36",
+      "original_address": "بر الياس، الشارع العام، حد المستشفى، بناية عراجي، ط ١",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Bar Elias - بر الياس"
+        ],
+        "route": "BQ04"
+      },
+      "must_not": [
+        "Mar Elias - مار الياس",
+        "Mar Elias Zahle - مار الياس زحلة"
+      ],
+      "confidence": "high",
+      "rationale": "Bar Elias main road; BQ04. مار الياس differs by one letter and is on BM11 and BQ05.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-37",
+      "original_address": "Rim 70 123 456 – Roumieh, 7ad l baladiye, shere3 l kanise, bineyet Nasr, taba2 ٣",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Roumie - روميه المتن"
+        ],
+        "route": "BC02"
+      },
+      "must_not": [
+        "Roumine - رومين"
+      ],
+      "confidence": "high",
+      "rationale": "A name and an invented phone number come first; the address is Roumieh (listed as Roumie), BC02. Roumine in the south is GZ02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-38",
+      "original_address": "Ajeltoun, 3al tari2 l 3am, ba3d l Total b shway, chalet Sfeir",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Aajaltoun - عجلتون"
+        ],
+        "route": "KS02"
+      },
+      "confidence": "high",
+      "rationale": "Misspelt Ajaltoun (listed as Aajaltoun); KS02.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-39",
+      "original_address": "marhaba 😊 ana Maya, tlabt mn l insta. l address: Baabdat, ba3d l saha b shway 3al yamin, villa 7ajar, beit Rached. iza ma la2aytuwa damme 3layye",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Baabdat - بعبدات"
+        ],
+        "route": "BC03"
+      },
+      "must_not": [
+        "Baabda - بعبدا"
+      ],
+      "confidence": "high",
+      "rationale": "Greeting and order chat before the address. Baabdat is BC03; Baabda (BC08) differs by one letter.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-40",
+      "original_address": "NDU main gate please, ana student, 3tine yeha 3al gate",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Deir saydet Louaize - دير سيدة اللويزة",
+          "Zouk Mosbeh - ذوق مصبح"
+        ],
+        "route": "KS03"
+      },
+      "must_not": [
+        "Louaize - لويزة",
+        "Louaiziye - لويزة جزين"
+      ],
+      "confidence": "medium",
+      "rationale": "Landmark only: Notre Dame University (Louaize) is in Zouk Mosbeh; both labels are KS03. The plain Louaize label is BC09 and Louaiziye is GZ03. Needs Google evidence; no locality written.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-41",
+      "original_address": "fo2 l dekkene ta3 abu 7assan, tene bineye ba3d l mafra2, 2rib 3al madrase",
+      "expected": {
+        "status": "unresolved"
+      },
+      "confidence": "high",
+      "rationale": "No locality: a shop owner's nickname, 'the second building after the turn', 'near the school'. Ask the customer.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-42",
+      "original_address": "Metn please, b2ollak l location l mazbout ba3den",
+      "expected": {
+        "status": "unresolved"
+      },
+      "must_not": [
+        "Ras el Metn - راس المتن",
+        "Hasbaiya el Metn - حاصبيّا المتن"
+      ],
+      "confidence": "high",
+      "rationale": "District only, and the customer says the exact location will follow. Villages whose labels contain 'Metn' must not be chosen.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-43",
+      "original_address": "الرابية",
+      "expected": {
+        "status": "unresolved",
+        "partial_ok": [
+          "Er Rabie - رابيه"
+        ]
+      },
+      "confidence": "high",
+      "rationale": "Town name only. Accepted rule (2026-10-27): stays unresolved; Rabieh may be kept as partial.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-44",
+      "original_address": "https://maps.app.goo.gl/Qm4hT8wZp2Lx9nCe6 hayda l location 👆",
+      "map_link": "https://maps.app.goo.gl/Qm4hT8wZp2Lx9nCe6",
+      "expected": {
+        "status": "unresolved"
+      },
+      "confidence": "medium",
+      "rationale": "Only an invented short map link, no written place. Current tools cannot open links, so ask. Medium because the owner may later want links resolved.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-45",
+      "original_address": "Dora, 7ad City Mall... la2 sorry ghlatet, l bet bi Naccache, rue principale, imm. Haddad 4th floor",
+      "expected": {
+        "status": "resolved",
+        "areas": [
+          "Naqqach - نقاش"
+        ],
+        "route": "BC01"
+      },
+      "must_not": [
+        "Daoura - دورة"
+      ],
+      "confidence": "medium",
+      "rationale": "The customer corrects himself mid-message: the home is in Naccache (listed as Naqqach, BC01), not Dora (BM02).",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-46",
+      "original_address": "Ya Beit Mery l sob7 ya Mtein ba3d l dohr, shu ma kan as-hal 3leikon",
+      "expected": {
+        "status": "unresolved"
+      },
+      "confidence": "medium",
+      "rationale": "Two destinations on different routes (Beit Meri BC02, Mtein BC03) and the customer leaves the choice open. One must be confirmed.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-47",
+      "original_address": "Damascus, Mezzeh, Sheikh Saad street, building 12 — can you deliver?",
+      "expected": {
+        "status": "unresolved"
+      },
+      "confidence": "high",
+      "rationale": "Outside Lebanon; no company area applies.",
+      "review": "pending"
+    },
+    {
+      "reference": "ho-48",
+      "original_address": "طريق صيدا القديمة، حد فرن الأمراء، بناية سعد، ط ٤",
+      "expected": {
+        "status": "unresolved"
+      },
+      "must_not": [
+        "Saida - صيدا",
+        "Haret Saida - حارة صيدا"
+      ],
+      "confidence": "medium",
+      "rationale": "Only a road: the old Saida road runs through several areas on different routes (Chiyah BM06, Ain el Remmaneh BM07, Hadath BC08). 'صيدا' is the road's name, not the city.",
+      "review": "pending"
+    }
+  ]
+}
