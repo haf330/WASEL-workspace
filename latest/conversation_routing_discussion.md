@@ -84,6 +84,12 @@ and pickup flows behind it; drafts last while the playground runs; then one live
 its own go-ahead. CR-4b (next): move the order turn into the application and add state restore
 so drafts survive restarts.
 
+**CR11 — CR-4a live check authorized (owner, 2026-11-16: “Yes, run it”).** One scripted session
+on the playground `/front-door` page with `--live --synthetic-submission`: an order with a
+simulated coordination question, Answer now, back to the order and finish; then one pickup.
+About 25 model calls, under USD 0.15, invented data, Claude playing the merchant. Every WASEL
+message quoted.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 
