@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reply router build, increment R3 — intention, 2026-11-15
+
+Owner: “Yes, build R3”. Bases: application `71776a9`, workspace `62430cd`. Add
+`experiments/coordination-router-set/`: a DRAFT labelled set of invented replies from
+drivers, branch staff and merchants with several open cases (each case's conversation,
+the reply, and the right case(s) or “hold”), and a runner that calls the application's
+`ReplyRouter` with the live Decisions chooser and capped Luna span model, logs each raw
+choice probability and token use, and scores wrong attachments, unnecessary holds and
+coverage. An offline mode with scripted models checks the harness for free. Labels stay
+DRAFT until the owner approves them; the live run needs its own go-ahead. No product change.
+
 ## Reply router build, increment R2 — intention, 2026-11-15
 
 Owner: “Yes, build R2” (M118/M120). Bases: application `10a6586`, workspace `1d85ce0`.
