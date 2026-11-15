@@ -37,6 +37,14 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
 
+## CR-4b step 2: order turn in the application — 2026-11-16 (in progress)
+
+App: `wasel_runtime/intake_turn.py` holds the order turn, model client and `IntakeUsage` (no
+spending limit, per-call records, optional reservation in the app usage ledger), moved from the
+playground; the playground re-exports it and its USD 2 headroom check is gone. 92 playground and
+2,181 app tests pass. Not done: README/docs, the playground start-up wiring to an app ledger, and
+the short live replay (needs a go-ahead). Step 3 not started.
+
 ## CR-4b step 1: order state save and restore — 2026-11-16
 
 App `f023415` (CI green): `SingleOrderConversation.save()/load()` (with `Intake.save()/load()`)

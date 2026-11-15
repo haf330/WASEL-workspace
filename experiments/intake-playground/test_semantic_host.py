@@ -8,10 +8,9 @@ from core import Intake
 
 import httpx
 import pytest
-from wasel_core.intake.semantic import AUDIT_FIELDS
-
 from live_probe import seed_review
 from server import GEOGRAPHIC_CALLS_PER_TURN, App, Budget, Endpoint, TechnicalFailure
+from wasel_core.intake.semantic import AUDIT_FIELDS
 
 
 class ScriptedEndpoint:
@@ -109,15 +108,22 @@ def test_context_guard_does_not_fall_back_or_continue(tmp_path):
     assert state["review"]["confirmation"] is None
 
 
-def test_budget_headroom_checked_before_model_or_new_turn(tmp_path):
-    budget = Budget(tmp_path / "budget.sqlite3")
-    for _ in range(28):
-        budget.reserve()
-    endpoint = ScriptedEndpoint(budget, [])
-    session = Intake()
-    with pytest.raises(ValueError, match="headroom"):
-        App(endpoint).turn(session, "perfect")
-    assert not endpoint.calls and not session.transcript
+def test_usage_has_no_spending_limit_and_reserves_in_the_application_ledger(tmp_path):
+    """CR12: the USD 2 playground budget is gone; every call is recorded and reserved."""
+    from decimal import Decimal
+
+    from wasel_runtime.geography.usage import UsageLedger
+
+    UsageLedger.initialize(tmp_path / "ledger.sqlite3", None)
+    ledger = UsageLedger(tmp_path / "ledger.sqlite3", None)
+    usage = Budget(tmp_path / "budget.sqlite3", ledger)
+    for _ in range(40):  # well past the old USD 2 ceiling at USD 0.06 each
+        attempt = usage.reserve()
+    usage.finish(attempt, {"usage": {"cost": 0.001}})
+    view = usage.view()
+    assert view["limit_usd"] == "none" and view["calls"] == 40
+    assert view["reported_usd"] == "0.001" and view["unknown_cost_calls"] == 39
+    assert ledger.reserved_usd == Decimal("2.40")
 
 
 @pytest.mark.parametrize(
@@ -757,7 +763,6 @@ def test_cancel_does_not_search_unresolved_address(tmp_path):
     from types import SimpleNamespace
 
     from wasel_core.intake.state import Proposal
-
     from workflow import conversation
 
     class Runtime:
