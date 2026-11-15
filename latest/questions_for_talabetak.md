@@ -1,5 +1,46 @@
 # Questions for Talabetak
 
+## Prioritised list to send — draft, 2026-11-15
+
+Drafted for the owner to send (M116: coordination first). Each question points to its full
+entry below. Nothing here is a confirmed company rule. Answers go into the entry with their
+source and date.
+
+**A. Needed before the coordination agent can run on real orders (T009)**
+1. **Order history access.** Can WASEL read each order's full step history (status, holder,
+   time, reason, detail) and the merchant's contact? Are new steps pushed to us, or do we
+   check, and how often may we check?
+2. **Who requested a cancellation.** Does the record show whether the driver, the branch or
+   the merchant requested it? (WASEL should take only driver requests, M97.)
+3. **Rejections.** Where is the merchant's rejection and its reason stored, and how do we
+   receive it?
+4. **Messaging channel.** Which WhatsApp CRM do you use? Can WASEL send and read through it,
+   or does it need its own number? Is there a record of each driver's WhatsApp number?
+5. **Branch contacts.** For a parcel at a branch, warehouse or transfer line, who answers for
+   it (a staff member, the Branch Manager), and how are they reached? Is there one manager per
+   branch, and for a parcel in transfer, which branch's manager decides?
+6. **Applying decisions.** How do Branch Managers apply a decision today (re-dispatch, change
+   a phone number, return)? Could WASEL see that the change happened?
+
+**B. Needed to tune the coordination agent (T009)**
+7. **The 72-hour rules.** What starts each clock, what counts as an action, and do weekends or
+   branch transfers count? Do limits differ per branch?
+8. **Role limits.** Are our draft role limits right: drivers report but do not arrange
+   redeliveries; merchants speak for the customer; Branch Managers decide and arrange?
+9. **Statuses and reasons.** The full list of order statuses and delay/cancel reasons.
+10. **Examples.** An anonymized month of order steps with delay and cancel counts, a few real
+    rejected-cancellation cases, and anonymized CS conversations, so we can test on real
+    patterns instead of invented ones.
+
+**C. Other areas, after coordination (one line each)**
+- T007: does order creation accept a client reference to prevent duplicates, and how do we
+  look up an order after a timeout?
+- T002: the complete order-entry validation rules, and what order sizes (such as 1X) mean.
+- T005: account roles and permissions for merchant versus data-entry confirmation.
+- T003: can an existing order be updated through the API, and which fields?
+- T006: the current route/area mapping and who maintains it.
+- T001, T004, T008: incomplete-order retention, delivery charge fields, pickup handling.
+
 ## Parcel-service questions — unresolved, 2026-10-31 (T002/T006)
 
 The owner supersedes WASEL's mandatory exact-weight requirement and former 10 kg
