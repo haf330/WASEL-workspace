@@ -18,7 +18,8 @@ owner approves it.
 
 **Progress:** R159 conflict and R160 silence as expected; R161 did not reach its second delay and
 exposed a gate deadlock, fixed in app `8b6fb32` (M129). Remaining: the cannot-act play, the
-later-attempt rule question and an R161 replay.
+later-attempt rule question and an R161 replay. M130 card wording in app `908e99b`; R162 replay
+watched the agreement and reported the new delay. Remaining: the cannot-act play.
 
 ## Router misses, held-out set — intention, 2026-11-15
 
