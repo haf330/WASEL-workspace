@@ -1049,3 +1049,7 @@ instructions instead of sending the intake instructions, keeping a fixed prefix 
 caching; (5) the size guard stays as a safety stop. Next: measure sizes offline, then a live
 old-versus-new comparison of reviewer verdicts with its own go-ahead. The main intake call's
 growing history is to be measured before any change.
+
+Built 2026-11-16 (owner: “Yes, build it”), app `92a2c48`: compact request and definitions in the
+reviewer instructions; offline sizes in `experiments/review-context/` (about half). Reviewer
+verdict quality on the compact input is not yet checked live.

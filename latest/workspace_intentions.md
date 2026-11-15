@@ -28,6 +28,10 @@ review; move the intent, address-quality and review-decision definitions into th
 instructions and stop sending the intake instructions from the playground. Measure old and new
 request sizes offline. No live call; the old-versus-new comparison needs its own go-ahead.
 
+**Result:** app `92a2c48` (CI green), 2,177 tests; playground no longer sends the intake
+instructions. Offline: about half the size (35,042 → 15,581 bytes at the first review;
+41,152 → 19,944 at 10 messages). Live comparison not run.
+
 ## Front door in the playground (CR-4a) — intention, 2026-11-16
 
 Owner: “Yes, playground first” (CR10). Bases: application `261feb1`. Add a front-door page to

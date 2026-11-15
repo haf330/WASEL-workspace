@@ -808,7 +808,9 @@ class App:
                 {
                     "role": "user",
                     "content": json.dumps(
-                        shared_context(request) | {"intake_instructions": prompt},
+                        # The reviewer's own instructions carry the definitions it needs
+                        # (2026-11-16); the intake instructions are no longer resent.
+                        shared_context(request),
                         ensure_ascii=False,
                         separators=(",", ":"),
                     ),
