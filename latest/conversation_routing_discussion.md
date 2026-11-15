@@ -47,6 +47,15 @@ The details below are open.
 6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
 7. **What the topic memory keeps** so a restart resumes: current topic, waiting notices, drafts.
 
+## Related input — Moustafa's review notes (2026-11-15)
+
+In `reply_attribution_research_2026-11-15.md`. Relevant here: topic labels and questions should
+carry real-world anchors people remember (area, customer name, merchant), not only the order
+number, and the router should receive them; one numbered message for several orders to the
+same person; lean on reply-to and buttons; strict one-at-a-time queueing would build a backlog.
+His note that Talabetak has a digital manifest could replace many coordination questions; that
+belongs with T009.
+
 ## Options considered, not chosen
 
 - Guessing the topic from the text (order numbers, a model's judgement): misses unmarked answers
