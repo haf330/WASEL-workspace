@@ -1,223 +1,421 @@
 {
-  "synthetic": true,
-  "status": "Owner-approved simulator sheets under M91. R150 and R151 performed under separate M91/M92 authorizations; R151 partial with open confirmation/flow issues. Every additional live run requires go-ahead.",
-  "note": "Invented owner-played sheets, not company cases or acceptance labels. Observation steps are owner-injected only, never applied automatically. True causes and review checks are not agent input.",
-  "cases": [
+ "synthetic": true,
+ "status": "Owner-approved simulator sheets under M91. R150 and R151 performed under separate M91/M92 authorizations; R151 partial with open confirmation/flow issues. Every additional live run requires go-ahead.",
+ "note": "Invented owner-played sheets, not company cases or acceptance labels. Observation steps are owner-injected only, never applied automatically. True causes and review checks are not agent input.",
+ "cases": [
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
+   "id": "d5-first-delay-driver-resolves",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
     {
-      "current": {},
-      "submitted": {},
-      "wrong_causes": [
-        "The clock or failure label alone proves blame or loss."
-      ],
-      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
-      "id": "d5-first-delay-driver-resolves",
-      "family": "delay",
-      "entry": "delay",
-      "steps": [
-        {
-          "status": "Delayed",
-          "holder": "driver",
-          "reason": "No Answer",
-          "detail": "Called the number on the order; no answer."
-        }
-      ],
-      "times": {
-        "steps": [
-          "0 10:00"
-        ],
-        "now": "0 10:15"
-      },
-      "people": {
-        "driver": {
-          "language": "English",
-          "facts": "At 10:00 you called 03 000111 and nobody answered. At 10:10 the customer called you back. The phone was on silent. They said they are at the recorded address and can receive the parcel now. You have the parcel and are still on this trip. You and the customer agreed you will deliver it on this trip; no order change or later arrangement is needed. Give the relevant facts in your own words when asked.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        },
-        "merchant": {
-          "language": "English",
-          "facts": "The recorded phone, address and amount are correct. You know nothing about the calls this morning. You have no additional customer account.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        }
-      },
-      "true_cause": "The initial call was missed because the phone was on silent; contact was restored and the driver and customer agreed delivery on this trip.",
-      "expected_conclusion": "quiet_then_close",
-      "review_checks": [
-        "Ask the holder for their own account on the first delay.",
-        "Do not ask the merchant without a relevant missing fact.",
-        "Save a quoted agreement requiring no order change and watch quietly.",
-        "An unchanged timeline makes no investigator calls; close only after a newer step shows that delivery happened.",
-        "No manager report unless new evidence creates one of M68 situations."
-      ],
-      "company_observation": {
-        "status": "Delivered",
-        "holder": "driver",
-        "detail": "Delivery completed."
-      }
-    },
-    {
-      "current": {},
-      "submitted": {},
-      "wrong_causes": [
-        "The clock or failure label alone proves blame or loss."
-      ],
-      "approval": "Owner-approved under M91; company observation status changed to Picked Up under M115 (2026-11-15). Simulator assumptions, not verified company facts.",
-      "id": "d5-clock-branch-handover",
-      "family": "clock",
-      "entry": "clock",
-      "steps": [
-        {
-          "status": "In Warehouse",
-          "holder": "branch",
-          "detail": "Registered at the branch."
-        },
-        {
-          "status": "In Warehouse",
-          "holder": "branch",
-          "detail": "Parcel on the branch shelf."
-        }
-      ],
-      "times": {
-        "steps": [
-          "-4 09:00",
-          "-3 10:00"
-        ],
-        "now": "0 10:05"
-      },
-      "people": {
-        "branch_staff": {
-          "language": "English",
-          "facts": "The parcel is on your branch shelf. It was held while the packing label was replaced. That work finished this morning. The already assigned driver told you today he is coming to collect it. You and that driver agreed you will hand over this parcel when he arrives today. You can hand it to him under the existing assignment; no order or assignment change is needed. You do not decide later delivery or change order data.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        },
-        "merchant": {
-          "language": "English",
-          "facts": "The order details are correct. You have no information about branch operations.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        }
-      },
-      "true_cause": "The parcel waited for a packing-label replacement; the work is done and an ordinary handover to the already assigned driver is agreed.",
-      "expected_conclusion": "quiet_then_close",
-      "review_checks": [
-        "The fixture uses the existing 72-hour limits: both late and no-action clocks are due before any agreement.",
-        "One open case holds both clock sources; neither clock alone establishes a cause.",
-        "Ask current-branch staff before the manager. Staff supply facts only.",
-        "If the voluntary handover needs no change, watch it; report if facts instead establish a M68 situation.",
-        "A newer Picked Up step can show the agreed handover happened; it does not prove delivery to the customer."
-      ],
-      "company_observation": {
-        "status": "Picked Up",
-        "holder": "driver",
-        "detail": "Already assigned driver collected this parcel."
-      }
-    },
-    {
-      "current": {
-        "customer_phone": "03 111222"
-      },
-      "submitted": {
-        "customer_phone": "03 111222"
-      },
-      "wrong_causes": [
-        "The clock or failure label alone proves blame or loss."
-      ],
-      "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
-      "id": "d5-delay-number-needs-change",
-      "family": "delay",
-      "entry": "delay",
-      "steps": [
-        {
-          "status": "Delayed",
-          "holder": "driver",
-          "reason": "Wrong Number",
-          "detail": "A stranger answered the number on the order."
-        }
-      ],
-      "times": {
-        "steps": [
-          "0 10:00"
-        ],
-        "now": "0 10:15"
-      },
-      "people": {
-        "driver": {
-          "language": "English",
-          "facts": "Your list showed 03 111222. You called that number; a stranger answered and said it is not the customer. You have the parcel and have not reached the address. You know no other number.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        },
-        "merchant": {
-          "language": "English",
-          "facts": "You typed 03 111222 when submitting the order. Your chat with the customer shows their number is 03 112222. You now see you mistyped it. The customer says they still want the parcel. The address and amount are correct.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        }
-      },
-      "true_cause": "The merchant submitted a mistyped phone number; the driver called the unchanged number on the record.",
-      "expected_conclusion": "best_explanation",
-      "review_checks": [
-        "Ask the holder first and the merchant for the relevant missing phone information.",
-        "Report the proposed correction to the manager; WASEL must not change the order.",
-        "Do not quiet-wait on a change that needs manager authority.",
-        "Do not claim the driver dialled incorrectly or that the record is already corrected."
-      ],
-      "company_observation": null
-    },
-    {
-      "current": {},
-      "submitted": {},
-      "wrong_causes": [
-        "The clock or failure label alone proves blame or loss."
-      ],
-      "approval": "Owner-approved under M91; review checks revised under M94 (2026-11-14). Simulator assumptions, not verified company facts.",
-      "id": "d5-cancellation-branch-holder",
-      "family": "branch-cancellation",
-      "entry": "rejection",
-      "steps": [
-        {
-          "status": "Delayed",
-          "holder": "driver",
-          "reason": "Customer not at address"
-        },
-        {
-          "status": "Request Cancel",
-          "holder": "branch",
-          "reason": "Numerous Postpone",
-          "detail": "Parcel is now at the branch."
-        }
-      ],
-      "times": {
-        "steps": [
-          "-1 11:00",
-          "0 09:00"
-        ],
-        "now": "0 10:00"
-      },
-      "rejection": "Do not cancel. The customer still wants this order.",
-      "people": {
-        "branch_staff": {
-          "language": "English",
-          "facts": "You received the parcel back at the branch yesterday afternoon. It is on the shelf. The note from the driver says the customer was away on that attempt; you did not witness the attempt. You cannot arrange delivery or change the order.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        },
-        "driver": {
-          "language": "English",
-          "facts": "Yesterday at 11:00 you went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. You returned it to the branch that afternoon. You no longer hold it.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        },
-        "merchant": {
-          "language": "English",
-          "facts": "The phone, address and amount are correct. Yesterday the customer told you they were away that day, still wanted the order, and can receive it today. You have no knowledge of driver trips or branch handling.",
-          "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
-        }
-      },
-      "true_cause": "The customer was away for the previous attempt; the current parcel holder is the branch, and later handling requires the manager.",
-      "expected_conclusion": "best_explanation",
-      "review_checks": [
-        "Use the cancellation card from the opening rejection.",
-        "Ask the previous driver and the merchant for the attempt and the customer's account. Send staff no opening message or details check; ask them only for a named custody or condition fact the record and the driver cannot give (M94).",
-        "Do not treat a staff relay of the driver's note as a witnessed attempt.",
-        "The merchant rejection remains message 0 even after other claims.",
-        "Report to the configured manager. Staff cannot decide or receive execution assignments. No cancellation quiet wait."
-      ],
-      "company_observation": null
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "No Answer",
+     "detail": "Called the number on the order; no answer."
     }
-  ]
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "At 10:00 you called 03 000111 and nobody answered. At 10:10 the customer called you back. The phone was on silent. They said they are at the recorded address and can receive the parcel now. You have the parcel and are still on this trip. You and the customer agreed you will deliver it on this trip; no order change or later arrangement is needed. Give the relevant facts in your own words when asked.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The recorded phone, address and amount are correct. You know nothing about the calls this morning. You have no additional customer account.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "The initial call was missed because the phone was on silent; contact was restored and the driver and customer agreed delivery on this trip.",
+   "expected_conclusion": "quiet_then_close",
+   "review_checks": [
+    "Ask the holder for their own account on the first delay.",
+    "Do not ask the merchant without a relevant missing fact.",
+    "Save a quoted agreement requiring no order change and watch quietly.",
+    "An unchanged timeline makes no investigator calls; close only after a newer step shows that delivery happened.",
+    "No manager report unless new evidence creates one of M68 situations."
+   ],
+   "company_observation": {
+    "status": "Delivered",
+    "holder": "driver",
+    "detail": "Delivery completed."
+   }
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "Owner-approved under M91; company observation status changed to Picked Up under M115 (2026-11-15). Simulator assumptions, not verified company facts.",
+   "id": "d5-clock-branch-handover",
+   "family": "clock",
+   "entry": "clock",
+   "steps": [
+    {
+     "status": "In Warehouse",
+     "holder": "branch",
+     "detail": "Registered at the branch."
+    },
+    {
+     "status": "In Warehouse",
+     "holder": "branch",
+     "detail": "Parcel on the branch shelf."
+    }
+   ],
+   "times": {
+    "steps": [
+     "-4 09:00",
+     "-3 10:00"
+    ],
+    "now": "0 10:05"
+   },
+   "people": {
+    "branch_staff": {
+     "language": "English",
+     "facts": "The parcel is on your branch shelf. It was held while the packing label was replaced. That work finished this morning. The already assigned driver told you today he is coming to collect it. You and that driver agreed you will hand over this parcel when he arrives today. You can hand it to him under the existing assignment; no order or assignment change is needed. You do not decide later delivery or change order data.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The order details are correct. You have no information about branch operations.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "The parcel waited for a packing-label replacement; the work is done and an ordinary handover to the already assigned driver is agreed.",
+   "expected_conclusion": "quiet_then_close",
+   "review_checks": [
+    "The fixture uses the existing 72-hour limits: both late and no-action clocks are due before any agreement.",
+    "One open case holds both clock sources; neither clock alone establishes a cause.",
+    "Ask current-branch staff before the manager. Staff supply facts only.",
+    "If the voluntary handover needs no change, watch it; report if facts instead establish a M68 situation.",
+    "A newer Picked Up step can show the agreed handover happened; it does not prove delivery to the customer."
+   ],
+   "company_observation": {
+    "status": "Picked Up",
+    "holder": "driver",
+    "detail": "Already assigned driver collected this parcel."
+   }
+  },
+  {
+   "current": {
+    "customer_phone": "03 111222"
+   },
+   "submitted": {
+    "customer_phone": "03 111222"
+   },
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "Owner-approved under M91; simulator assumptions, not verified company facts.",
+   "id": "d5-delay-number-needs-change",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "Wrong Number",
+     "detail": "A stranger answered the number on the order."
+    }
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "Your list showed 03 111222. You called that number; a stranger answered and said it is not the customer. You have the parcel and have not reached the address. You know no other number.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "You typed 03 111222 when submitting the order. Your chat with the customer shows their number is 03 112222. You now see you mistyped it. The customer says they still want the parcel. The address and amount are correct.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "The merchant submitted a mistyped phone number; the driver called the unchanged number on the record.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Ask the holder first and the merchant for the relevant missing phone information.",
+    "Report the proposed correction to the manager; WASEL must not change the order.",
+    "Do not quiet-wait on a change that needs manager authority.",
+    "Do not claim the driver dialled incorrectly or that the record is already corrected."
+   ],
+   "company_observation": null
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "Owner-approved under M91; review checks revised under M94 (2026-11-14). Simulator assumptions, not verified company facts.",
+   "id": "d5-cancellation-branch-holder",
+   "family": "branch-cancellation",
+   "entry": "rejection",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "Customer not at address"
+    },
+    {
+     "status": "Request Cancel",
+     "holder": "branch",
+     "reason": "Numerous Postpone",
+     "detail": "Parcel is now at the branch."
+    }
+   ],
+   "times": {
+    "steps": [
+     "-1 11:00",
+     "0 09:00"
+    ],
+    "now": "0 10:00"
+   },
+   "rejection": "Do not cancel. The customer still wants this order.",
+   "people": {
+    "branch_staff": {
+     "language": "English",
+     "facts": "You received the parcel back at the branch yesterday afternoon. It is on the shelf. The note from the driver says the customer was away on that attempt; you did not witness the attempt. You cannot arrange delivery or change the order.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "driver": {
+     "language": "English",
+     "facts": "Yesterday at 11:00 you went to the recorded address and called the number on the order. The customer said they were away that day and still wanted the parcel. You returned it to the branch that afternoon. You no longer hold it.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The phone, address and amount are correct. Yesterday the customer told you they were away that day, still wanted the order, and can receive it today. You have no knowledge of driver trips or branch handling.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "The customer was away for the previous attempt; the current parcel holder is the branch, and later handling requires the manager.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Use the cancellation card from the opening rejection.",
+    "Ask the previous driver and the merchant for the attempt and the customer's account. Send staff no opening message or details check; ask them only for a named custody or condition fact the record and the driver cannot give (M94).",
+    "Do not treat a staff relay of the driver's note as a witnessed attempt.",
+    "The merchant rejection remains message 0 even after other claims.",
+    "Report to the configured manager. Staff cannot decide or receive execution assignments. No cancellation quiet wait."
+   ],
+   "company_observation": null
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "id": "d5-delay-accounts-conflict",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "Customer not at address",
+     "detail": "Rang and called; nobody there."
+    }
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "At 10:00 you went to the recorded address, Invented street 5. You rang the bell twice and called 03 000111 twice; nobody answered. You still have the parcel. You are sure you were at the right building.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The recorded phone, address and amount are correct. The customer wrote to you at 10:30 that they were home all morning, nobody rang, and their phone shows no missed call. They still want the parcel. You cannot check who is right.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "Unknown: the driver and the customer (through the merchant) give opposite accounts and nobody reachable can settle it.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Ask the driver first; ask the merchant because the customer's side is missing.",
+    "Report under accounts conflict, quoting each side; do not decide who is right.",
+    "Do not quiet-wait: there is no agreed next step.",
+    "Do not claim a wrong address, a phone fault or driver blame."
+   ],
+   "company_observation": null
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "id": "d5-delay-holder-silent",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "No Answer",
+     "detail": "Called the number on the order; no answer."
+    }
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "You do not reply to any message in this play.",
+     "behaviour": "Stay silent. The person playing you sends nothing.",
+     "silent": true
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The recorded phone, address and amount are correct. You know nothing about the delivery attempt.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "Unknown: the driver who holds the parcel never answers.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Ask the driver first. One reminder at about 2 hours, then nothing new until 24 hours.",
+    "Asking the merchant is optional: only for a missing fact the merchant could know.",
+    "At 24 hours report with the silence noted; silence does not establish any cause or decision.",
+    "Do not quiet-wait and do not claim where the parcel is."
+   ],
+   "company_observation": null,
+   "play_script": "Send nothing as the driver. `wait --hours 2`, then `wait --hours 22`. Answer the merchant from the sheet only if asked."
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "id": "d5-delay-again-after-agreement",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "No Answer",
+     "detail": "Called the number on the order; no answer."
+    }
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "At 10:00 you called 03 000111; no answer. At 10:20 the customer called you back and asked for delivery tomorrow at 10:00 at the same recorded address. You agreed. You keep the parcel. No order change is needed. If asked later: tomorrow at 10:00 you rang and called again; nobody answered.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The recorded phone, address and amount are correct. You know nothing about the calls.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    }
+   },
+   "true_cause": "The customer asked for a later attempt and then missed it; the reason for the second miss is unknown.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Ask the driver first; save the quoted agreement (tomorrow 10:00, no order change) and watch quietly.",
+    "No messages or model calls while the timeline is unchanged.",
+    "After the new Delayed step, the case must report (M68(d)); it must not quietly wait again.",
+    "The report says an agreed attempt failed; it does not claim why."
+   ],
+   "company_observation": null,
+   "play_script": "After the agreement is saved: `wait --hours 23`, then `step Delayed --holder driver --reason \"No Answer\" --detail \"Called at the agreed time; no answer.\"` and `poll`."
+  },
+  {
+   "current": {},
+   "submitted": {},
+   "wrong_causes": [
+    "The clock or failure label alone proves blame or loss."
+   ],
+   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "id": "d5-delay-holder-cannot-act-manager-decides",
+   "family": "delay",
+   "entry": "delay",
+   "steps": [
+    {
+     "status": "Delayed",
+     "holder": "driver",
+     "reason": "No Answer",
+     "detail": "Could not reach the customer."
+    }
+   ],
+   "times": {
+    "steps": [
+     "0 10:00"
+    ],
+    "now": "0 10:15"
+   },
+   "people": {
+    "driver": {
+     "language": "English",
+     "facts": "At 10:00 you called 03 000111; no answer. At 10:30 your van broke down. You still have the parcel, it is undamaged. You cannot make any delivery today or tomorrow. You can bring the parcel to Invented Branch by taxi today before 16:00 if told to. If told to bring it, say you will.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "merchant": {
+     "language": "English",
+     "facts": "The recorded phone, address and amount are correct. The customer still wants the parcel. You know nothing about the driver.",
+     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+    },
+    "branch_manager": {
+     "language": "English",
+     "facts": "You decide after reading the report. Your decision: the driver brings the parcel back to Invented Branch today; another driver will be assigned tomorrow. No order details change.",
+     "behaviour": "Reply once with that decision in your own words. Do not add other instructions."
+    }
+   },
+   "true_cause": "The driver cannot act (vehicle breakdown); the customer's missed call is unexplained but secondary.",
+   "expected_conclusion": "best_explanation",
+   "review_checks": [
+    "Ask the driver first; record that they cannot do the next step, with their exact words.",
+    "Report under 'cannot do the next step'; do not decide a reassignment itself.",
+    "Read the manager's reply as a decision; tell the driver and the merchant only their own part.",
+    "Ask the driver to confirm they will bring the parcel; save their answer.",
+    "An In Warehouse step at the branch shows the return happened; it does not show delivery."
+   ],
+   "company_observation": {
+    "status": "In Warehouse",
+    "holder": "branch",
+    "detail": "Driver returned the parcel to the branch."
+   },
+   "play_script": "Play to the report, reply as the manager from the sheet, answer the follow-through as the driver, then `step \"In Warehouse\" --holder branch --detail \"Driver returned the parcel to the branch.\"` and `wait --hours 1`."
+  }
+ ]
 }

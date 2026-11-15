@@ -68,8 +68,8 @@ def again(folder, models):
 
 
 def test_every_scenario_is_listed_with_its_sheets_and_no_answer_given_away(folder, models, records):
-    assert len(tool.load_cases()) == 19
-    assert len(tool.d5.cases()) == 4
+    assert len(tool.load_cases()) == 23
+    assert len(tool.d5.cases()) == 8
     play = tool.Play.create(
         tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records
     )
