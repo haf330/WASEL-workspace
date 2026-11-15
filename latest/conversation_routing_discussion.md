@@ -65,7 +65,15 @@ draft existed, created and deleted times). An unfinished pickup is not kept: aft
 closes, since nothing was sent. Before real use, check these against Lebanese data-protection
 law and the company's privacy rules.
 
-The details below are open.
+**CR8 — topic labels (owner, 2026-11-15: “Yes, use them”).** Every message starts with a label:
+“New order”, “Draft order from 14 Nov”, “Pickup request” for a merchant's own tasks; for a
+coordination case, order number, area and customer name, then a plain neutral issue word
+(“Order 4001 · Hamra (Ahmad) — delivery issue”). Everyone gets labels, including drivers, staff
+and managers. Language follows the existing rule (English and Arabic until the person's language
+is known); numbers, names and areas stay as written.
+
+What the topic memory keeps for restarts (current topic, waiting notices, held messages,
+drafts) is an implementation detail settled from the code.
 
 ## Open questions
 
@@ -74,8 +82,8 @@ The details below are open.
 3. ~~Drafts and retention~~ — settled by CR6 and CR7.
 4. ~~A new menu choice mid-task~~ — settled by CR5.
 5. ~~Coordination messages while the topic is elsewhere~~ — settled by CR4.
-6. **Labels.** Exact wording and language of the topic label; whether drivers and staff get it.
-7. **What the topic memory keeps** so a restart resumes: current topic, waiting notices, drafts.
+6. ~~Labels~~ — settled by CR8.
+7. Topic memory contents — implementation detail (see CR8).
 
 ## Related input — Moustafa's review notes (2026-11-15)
 
