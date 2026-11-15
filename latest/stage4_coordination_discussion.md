@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M116 — coordination agent is the priority, 2026-11-15
+
+Owner: “our priority is the coordination agent, the other parts are important but easier to
+deal with and can be dealt with when we perfect the coordination.” Coordination work comes
+first; other areas (intake, routing, batch, deployment, pickup) wait unless the owner
+redirects. Also approved now: shrink the living documents, and draft one prioritised list
+of Talabetak questions. Message routing/conversation memory design is approved but queued
+behind coordination. Kept open on purpose: the `order_changed` wake name that misled a
+decider, R155's “corrected by the merchant” report wording, and the play runner continuing
+after a refused `step` command.
+
 ## M115 — clock sheet uses Picked Up, 2026-11-15
 
 Owner: “fix the clock sheet status”. d5-clock-branch-handover's company observation and its

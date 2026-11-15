@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Living-document cleanup and Talabetak list — intention, 2026-11-15
+
+Owner approved (M116). Bases: application `00559df`, workspace `15a239a`. Move the dated
+log entries of `team_handoff.md`, `workspace_intentions.md`, `Architecture.md`,
+`implementation_plan.md` and `repo_structure.md` unchanged into `latest/history/`, and
+replace them with short current-state sections; keep structural sections and the active
+task table. Add a resync note to AGENTS.md for Moustafa's session. Then draft one
+prioritised Talabetak question list from T001–T009 (coordination first). Workspace only;
+no product change.
+
 ## M113 delay question set run — intention, 2026-11-15
 
 Owner: “Yes, run them”. Bases: application `3a01124`, workspace `85fe527`. Add a `--points`
