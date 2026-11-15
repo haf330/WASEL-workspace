@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `2161687`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `d44816e`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -36,6 +36,16 @@ Created a 48-case held-out answer key (`heldout_cases.json` + `heldout_review.md
 `experiments/geography-answer-key/` with zero overlap against `cases.json`. Offline validation
 and 9 unit tests pass; no app edits or live calls. Next: owner review of `heldout_review.md`
 before any held-out evaluation.
+
+## Merchant outbox CR-2 — 2026-11-16
+
+App `d44816e` (CI green): `conversation/outbox.py` sits in front of the channel for coordination.
+Messages to a merchant busy in an order or pickup are held (reported accepted with a `held:`
+reference) behind one notice (Answer now / After this order) and released as one numbered message
+when free; reminder and silence deadlines on that thread wait and restart at release (CR3, CR4).
+Back button resumes the saved task. 6 new offline checks (1 with the real coordinator), 2,164
+tests pass. Open: CR8 labels on coordination messages need an area field the coordination order
+data lacks.
 
 ## Front door and topic memory CR-1 — 2026-11-16
 

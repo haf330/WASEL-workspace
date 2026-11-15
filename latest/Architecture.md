@@ -35,8 +35,10 @@ incoming message, by code rules: the continue-or-save question, menu choices, re
 to their topic, the active order or pickup, open coordination cases (through
 `coordination/entry.py`), else a fixed menu reply. A per-person topic memory
 (`memory/topics.py`, schema 13) keeps the current topic for restarts; messages carry topic
-labels. Intake and pickup are not yet connected; design and next steps in
-`conversation_routing_discussion.md`.
+labels. A merchant outbox (`conversation/outbox.py`, schema 14) holds coordination messages to a
+merchant busy in an order or pickup behind one notice and releases them as one numbered message,
+restarting that merchant's timers (CR-2). Intake and pickup are not yet connected; design and
+next steps in `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action

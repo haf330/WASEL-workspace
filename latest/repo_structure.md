@@ -18,7 +18,7 @@ cancellation question set, `coordination-delay-set/` delay question set,
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
 (SQLite, including `topics.py`), `geography/` (tool-loop resolver), `pickup/`, `conversation/`
-(front door and topic records, CR-1), `coordination/` (coordinator, clocks, contacts, reply
+(front door, topic records and merchant outbox, CR-1/CR-2), `coordination/` (coordinator, clocks, contacts, reply
 routing, tools, watching, `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
 role limits). `src/wasel_runtime/`: settings, composition modules for each workflow,
 `coordination_agent.py` (live models), `geography/` (OpenRouter, Google, usage ledger) and
