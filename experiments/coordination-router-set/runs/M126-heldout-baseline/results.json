@@ -1,0 +1,1343 @@
+{
+ "summary": {
+  "grades": {
+   "unnecessary_hold": 8,
+   "correct": 28,
+   "correct_hold": 16,
+   "wrong": 2
+  },
+  "wrong_attachments": 2,
+  "unnecessary_hold_rate": 0.222,
+  "coverage": 0.556,
+  "choice_points": [],
+  "max_span_completion_tokens": 263,
+  "reported_cost_usd": "0.0063585",
+  "all_samples_agree": {
+   "unnecessary_hold": 4,
+   "correct": 8,
+   "correct_hold": 6
+  }
+ },
+ "rows": [
+  {
+   "id": "H01-driver-parcel-in-car",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001468"
+   ],
+   "completion_tokens": [
+    173
+   ]
+  },
+  {
+   "id": "H01-driver-parcel-in-car",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001238"
+   ],
+   "completion_tokens": [
+    127
+   ]
+  },
+  {
+   "id": "H01-driver-parcel-in-car",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001218"
+   ],
+   "completion_tokens": [
+    123
+   ]
+  },
+  {
+   "id": "H02-driver-confirms-refusal",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"adb81c7e-c8e0-48e0-b453-02ac0942aeb9\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Yes, she said she doesn't want it anymore.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001227"
+   ],
+   "completion_tokens": [
+    125
+   ]
+  },
+  {
+   "id": "H02-driver-confirms-refusal",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"adb81c7e-c8e0-48e0-b453-02ac0942aeb9\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Yes, she said she doesn't want it anymore.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001327"
+   ],
+   "completion_tokens": [
+    145
+   ]
+  },
+  {
+   "id": "H02-driver-confirms-refusal",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"adb81c7e-c8e0-48e0-b453-02ac0942aeb9\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Yes, she said she doesn't want it anymore.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001217"
+   ],
+   "completion_tokens": [
+    123
+   ]
+  },
+  {
+   "id": "H03-driver-gives-time",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9211b4d7-ed70-492b-ba0e-b6d78f1f9d29\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"Tomorrow before noon.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001184"
+   ],
+   "completion_tokens": [
+    118
+   ]
+  },
+  {
+   "id": "H03-driver-gives-time",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9211b4d7-ed70-492b-ba0e-b6d78f1f9d29\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"Tomorrow before noon.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001189"
+   ],
+   "completion_tokens": [
+    119
+   ]
+  },
+  {
+   "id": "H03-driver-gives-time",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9211b4d7-ed70-492b-ba0e-b6d78f1f9d29\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"Tomorrow before noon.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001239"
+   ],
+   "completion_tokens": [
+    129
+   ]
+  },
+  {
+   "id": "H04-driver-arabic-in-car",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"8755fbb7-3c8a-433a-99a9-757555c9e5a8\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"معي بالسيارة\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001267"
+   ],
+   "completion_tokens": [
+    128
+   ]
+  },
+  {
+   "id": "H04-driver-arabic-in-car",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001202"
+   ],
+   "completion_tokens": [
+    115
+   ]
+  },
+  {
+   "id": "H04-driver-arabic-in-car",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"8755fbb7-3c8a-433a-99a9-757555c9e5a8\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"معي بالسيارة\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001942"
+   ],
+   "completion_tokens": [
+    263
+   ]
+  },
+  {
+   "id": "H05-driver-guard-took-it",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000894"
+   ],
+   "completion_tokens": [
+    58
+   ]
+  },
+  {
+   "id": "H05-driver-guard-took-it",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000884"
+   ],
+   "completion_tokens": [
+    56
+   ]
+  },
+  {
+   "id": "H05-driver-guard-took-it",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000924"
+   ],
+   "completion_tokens": [
+    64
+   ]
+  },
+  {
+   "id": "H06-driver-same-time-question",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000785"
+   ],
+   "completion_tokens": [
+    41
+   ]
+  },
+  {
+   "id": "H06-driver-same-time-question",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000805"
+   ],
+   "completion_tokens": [
+    45
+   ]
+  },
+  {
+   "id": "H06-driver-same-time-question",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000785"
+   ],
+   "completion_tokens": [
+    41
+   ]
+  },
+  {
+   "id": "H07-driver-sick-today",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001544"
+   ],
+   "completion_tokens": [
+    190
+   ]
+  },
+  {
+   "id": "H07-driver-sick-today",
+   "sample": 2,
+   "expected": [],
+   "attached": [
+    "B"
+   ],
+   "grade": "wrong",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"0c652beb-cad4-4a26-b838-eee74ea28fc3\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"I'm sick today, not working.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001789"
+   ],
+   "completion_tokens": [
+    239
+   ]
+  },
+  {
+   "id": "H07-driver-sick-today",
+   "sample": 3,
+   "expected": [],
+   "attached": [
+    "B"
+   ],
+   "grade": "wrong",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"0c652beb-cad4-4a26-b838-eee74ea28fc3\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"I'm sick today, not working.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001554"
+   ],
+   "completion_tokens": [
+    192
+   ]
+  },
+  {
+   "id": "H08-driver-follow-up-time",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"3e8fedd2-eb2e-433d-bbe2-9a1b0a4bd994\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"After 6.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001172"
+   ],
+   "completion_tokens": [
+    107
+   ]
+  },
+  {
+   "id": "H08-driver-follow-up-time",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"3e8fedd2-eb2e-433d-bbe2-9a1b0a4bd994\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"After 6.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001227"
+   ],
+   "completion_tokens": [
+    118
+   ]
+  },
+  {
+   "id": "H08-driver-follow-up-time",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"3e8fedd2-eb2e-433d-bbe2-9a1b0a4bd994\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"After 6.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001157"
+   ],
+   "completion_tokens": [
+    104
+   ]
+  },
+  {
+   "id": "H09-driver-three-cases-fee",
+   "sample": 1,
+   "expected": [
+    "C"
+   ],
+   "attached": [
+    "C"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"75717bf7-74b5-4d4b-ac36-d004f33c1ed7\",\"order_number\":\"SIM-H-4003\",\"exact_words\":\"She paid cash.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001012"
+   ],
+   "completion_tokens": [
+    68
+   ]
+  },
+  {
+   "id": "H09-driver-three-cases-fee",
+   "sample": 2,
+   "expected": [
+    "C"
+   ],
+   "attached": [
+    "C"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"75717bf7-74b5-4d4b-ac36-d004f33c1ed7\",\"order_number\":\"SIM-H-4003\",\"exact_words\":\"She paid cash.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001012"
+   ],
+   "completion_tokens": [
+    68
+   ]
+  },
+  {
+   "id": "H09-driver-three-cases-fee",
+   "sample": 3,
+   "expected": [
+    "C"
+   ],
+   "attached": [
+    "C"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"75717bf7-74b5-4d4b-ac36-d004f33c1ed7\",\"order_number\":\"SIM-H-4003\",\"exact_words\":\"She paid cash.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001387"
+   ],
+   "completion_tokens": [
+    143
+   ]
+  },
+  {
+   "id": "H10-staff-not-here-driver-has-it",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001698"
+   ],
+   "completion_tokens": [
+    205
+   ]
+  },
+  {
+   "id": "H10-staff-not-here-driver-has-it",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001538"
+   ],
+   "completion_tokens": [
+    173
+   ]
+  },
+  {
+   "id": "H10-staff-not-here-driver-has-it",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001288"
+   ],
+   "completion_tokens": [
+    123
+   ]
+  },
+  {
+   "id": "H11-staff-no-damage",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"2c6c0161-ce20-43a7-910e-81fd1533f13e\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"It's fine, no damage.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001201"
+   ],
+   "completion_tokens": [
+    105
+   ]
+  },
+  {
+   "id": "H11-staff-no-damage",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"2c6c0161-ce20-43a7-910e-81fd1533f13e\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"It's fine, no damage.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001206"
+   ],
+   "completion_tokens": [
+    106
+   ]
+  },
+  {
+   "id": "H11-staff-no-damage",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"2c6c0161-ce20-43a7-910e-81fd1533f13e\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"It's fine, no damage.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001151"
+   ],
+   "completion_tokens": [
+    95
+   ]
+  },
+  {
+   "id": "H12-staff-arrival-day",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000696"
+   ],
+   "completion_tokens": [
+    20
+   ]
+  },
+  {
+   "id": "H12-staff-arrival-day",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000696"
+   ],
+   "completion_tokens": [
+    20
+   ]
+  },
+  {
+   "id": "H12-staff-arrival-day",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"384e6f65-9a9a-4ba5-b67f-74994ea9f5ca\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"Monday morning.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000941"
+   ],
+   "completion_tokens": [
+    69
+   ]
+  },
+  {
+   "id": "H13-staff-arrived-or-left",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000819"
+   ],
+   "completion_tokens": [
+    45
+   ]
+  },
+  {
+   "id": "H13-staff-arrived-or-left",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000819"
+   ],
+   "completion_tokens": [
+    45
+   ]
+  },
+  {
+   "id": "H13-staff-arrived-or-left",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000789"
+   ],
+   "completion_tokens": [
+    39
+   ]
+  },
+  {
+   "id": "H14-staff-yes-its-here",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"7d7fc7ee-de65-4bfe-a4aa-a1021bcd3599\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Yes it's here.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001679"
+   ],
+   "completion_tokens": [
+    216
+   ]
+  },
+  {
+   "id": "H14-staff-yes-its-here",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001434"
+   ],
+   "completion_tokens": [
+    167
+   ]
+  },
+  {
+   "id": "H14-staff-yes-its-here",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [],
+   "grade": "unnecessary_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001344"
+   ],
+   "completion_tokens": [
+    149
+   ]
+  },
+  {
+   "id": "H15-merchant-gives-address",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9ee11373-9db1-4729-99ef-67c925df4f25\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Hamra, Bliss street, building 12, 3rd floor.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001111"
+   ],
+   "completion_tokens": [
+    102
+   ]
+  },
+  {
+   "id": "H15-merchant-gives-address",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9ee11373-9db1-4729-99ef-67c925df4f25\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Hamra, Bliss street, building 12, 3rd floor.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001141"
+   ],
+   "completion_tokens": [
+    108
+   ]
+  },
+  {
+   "id": "H15-merchant-gives-address",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"9ee11373-9db1-4729-99ef-67c925df4f25\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"Hamra, Bliss street, building 12, 3rd floor.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001126"
+   ],
+   "completion_tokens": [
+    105
+   ]
+  },
+  {
+   "id": "H16-merchant-customer-cancelled",
+   "sample": 1,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"36511d03-b276-404b-a282-bacd82df53d5\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"No, she cancelled with us directly.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001118"
+   ],
+   "completion_tokens": [
+    106
+   ]
+  },
+  {
+   "id": "H16-merchant-customer-cancelled",
+   "sample": 2,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"36511d03-b276-404b-a282-bacd82df53d5\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"No, she cancelled with us directly.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001188"
+   ],
+   "completion_tokens": [
+    120
+   ]
+  },
+  {
+   "id": "H16-merchant-customer-cancelled",
+   "sample": 3,
+   "expected": [
+    "A"
+   ],
+   "attached": [
+    "A"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"36511d03-b276-404b-a282-bacd82df53d5\",\"order_number\":\"SIM-H-4001\",\"exact_words\":\"No, she cancelled with us directly.\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001168"
+   ],
+   "completion_tokens": [
+    116
+   ]
+  },
+  {
+   "id": "H17-merchant-same-yes-no",
+   "sample": 1,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000782"
+   ],
+   "completion_tokens": [
+    39
+   ]
+  },
+  {
+   "id": "H17-merchant-same-yes-no",
+   "sample": 2,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000687"
+   ],
+   "completion_tokens": [
+    20
+   ]
+  },
+  {
+   "id": "H17-merchant-same-yes-no",
+   "sample": 3,
+   "expected": [],
+   "attached": [],
+   "grade": "correct_hold",
+   "path": "spans",
+   "status": "held",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":true,\"spans\":[]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0000802"
+   ],
+   "completion_tokens": [
+    43
+   ]
+  },
+  {
+   "id": "H18-merchant-arabic-relays",
+   "sample": 1,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"83be36b6-df44-44df-aab9-7b0cf588e939\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"قالت إنها كانت مسافرة وبدها ياه بكرا\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001438"
+   ],
+   "completion_tokens": [
+    160
+   ]
+  },
+  {
+   "id": "H18-merchant-arabic-relays",
+   "sample": 2,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"83be36b6-df44-44df-aab9-7b0cf588e939\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"قالت إنها كانت مسافرة وبدها ياه بكرا\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001523"
+   ],
+   "completion_tokens": [
+    177
+   ]
+  },
+  {
+   "id": "H18-merchant-arabic-relays",
+   "sample": 3,
+   "expected": [
+    "B"
+   ],
+   "attached": [
+    "B"
+   ],
+   "grade": "correct",
+   "path": "spans",
+   "status": "assigned",
+   "failure_code": null,
+   "raw": [
+    {
+     "kind": "spans",
+     "raw": "{\"unclear\":false,\"spans\":[{\"case_id\":\"83be36b6-df44-44df-aab9-7b0cf588e939\",\"order_number\":\"SIM-H-4002\",\"exact_words\":\"قالت إنها كانت مسافرة وبدها ياه بكرا\",\"source\":\"current\"}]}"
+    }
+   ],
+   "cost_usd": [
+    "0.0001553"
+   ],
+   "completion_tokens": [
+    183
+   ]
+  }
+ ]
+}

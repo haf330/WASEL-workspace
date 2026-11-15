@@ -38,3 +38,9 @@ USD 0.0015851. See `runs/M122/review.md`.
 
 Per sample: 34 correct, 8 unnecessary holds, 2 wrong (D10). With all three samples required to
 agree: 11 of 14 right, 3 held, 0 wrong. USD 0.0074172. See `runs/M123/review.md`.
+
+## Held-out set (M126), 2026-11-15
+
+`heldout.json` (18 items, approved) was written after M123 and is not used to write the
+instructions. Run it with `--set heldout.json`. Baseline on `f8f00c1`: with all three tries
+agreeing, 8 of 12 right, 4 held, 0 wrong. See `runs/M126-heldout-baseline/review.md`.
