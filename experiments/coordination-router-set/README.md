@@ -33,3 +33,8 @@ USD 0.0028744. See `runs/M121/review.md`.
 One yes/no question per case: zero wrong, 10 of 14 unnecessary holds (M121: 36 of 42).
 Yes values were modest, and no single cut-off separates all right answers from holds.
 USD 0.0015851. See `runs/M122/review.md`.
+
+## M123 live run, 2026-11-15 — Luna for every reply
+
+Per sample: 34 correct, 8 unnecessary holds, 2 wrong (D10). With all three samples required to
+agree: 11 of 14 right, 3 held, 0 wrong. USD 0.0074172. See `runs/M123/review.md`.

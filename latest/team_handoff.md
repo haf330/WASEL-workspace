@@ -42,6 +42,14 @@ Google stays enabled, 33 labels remain pending, and the geography dashboard is u
 The two unrelated untracked files remain local. Publication targets both `main` branches;
 verify their actual remote refs after pushing.
 
+## Reply router Luna run M123 — 2026-11-15
+
+M123 Luna-only router run (app `dfd70c2`, 63 calls, USD 0.0074172). Per sample: 34 correct, 8
+unnecessary holds of 42, 2 wrong (D10 put “my car broke down” into one case). With the M117
+rule that all three samples must agree: 11 of 14 attached correctly, 3 held (D02, D08, S01),
+0 wrong — still above the 1-in-10 bar, but far better than Decisions (2 of 14 in M122).
+Largest Luna output 299 tokens. No product change. Details in the M123 run folder.
+
 ## Reply router rerun M122 — 2026-11-15
 
 M122 rerun with one yes/no question per case (app `dfd70c2`, 21 calls, USD 0.0015851):
