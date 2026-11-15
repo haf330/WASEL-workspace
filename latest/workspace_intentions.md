@@ -19,6 +19,15 @@ schema; a new `heldout_check.py` reuses `answer_key.py` to check them against
 `test_heldout.py` pass offline checks and 9 unit tests; retrieval baseline 36/40 found. App
 untouched; awaits owner review.
 
+## Drafts (CR-3) — intention, 2026-11-16
+
+Owner: “Yes, build CR-3”. Bases: application `2d90ccd`. The front door stores a task's own draft
+data when it is saved, reopens it (menu offer, Open draft button, back button) and runs the CR7
+timings from a `run_due` call: idle order 24 h → draft, idle pickup 24 h → closed, reminder on
+day 6 with Open draft / Delete now, deletion of the draft data after 7 days (a record without
+customer data stays). Drafts are labelled “Draft order from <date>”. Timings are settings.
+The real intake state is connected in CR-4; tests use stand-ins. Offline tests only.
+
 ## Hold coordination for busy merchants (CR-2) — intention, 2026-11-16
 
 Owner: “Yes, build CR-2”. Bases: application `2161687`. A merchant outbox in front of the
