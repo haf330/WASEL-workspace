@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decisions zero-retention check (M119) — intention, 2026-11-15
+
+Bases: application `00559df`, workspace `0559a8e`. Add
+`experiments/coordination-decisions-check/check.py`; make exactly two calls (Azure, OpenAI),
+`zdr: true`, `data_collection: deny`, no fallbacks, invented text; save responses (no key)
+in ignored scratch and a short result in the folder README. No product change.
+
 ## Reply attribution research — intention, 2026-11-15
 
 Owner agreed to give the router each case's own conversation and relax the gate to M17,

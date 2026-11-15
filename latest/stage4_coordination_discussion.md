@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M119 — zero-retention check of the Decisions endpoint, 2026-11-15
+
+Owner: “Yes, run it”. Two live calls to OpenRouter's `/api/alpha/decisions` with
+`openai/gpt-6-luna-decisions`, one pinned to each provider (Azure, OpenAI), with `zdr: true`,
+`data_collection: deny` and no fallbacks, on invented text only, using the existing key
+privately. Record whether each is served or refused, the provider, the answer and cost. No
+product change and no other call.
+
 ## M118 — hybrid router model, 2026-11-15
 
 Owner: “use hybrid”. A reply that names at most one order is routed with OpenAI's Decisions
