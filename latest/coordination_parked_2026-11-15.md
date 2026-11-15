@@ -24,7 +24,7 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
 
 ## Regression sets to rerun on return (each live run needs the owner's go-ahead)
 
-Build first (free), then run with `run_set.py ... --credentials WASEL/.env --samples 3`.
+Build first (free; rebuild after CR9 added labels to coordination messages, 2026-11-16), then run with `run_set.py ... --credentials WASEL/.env --samples 3`.
 
 | Set | Build | Last result |
 | --- | --- | --- |

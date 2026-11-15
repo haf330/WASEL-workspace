@@ -104,7 +104,7 @@ to the right work.
   reply. Topic labels (CR8) on the front door's own messages. Intake, pickup and coordination sit
   behind small ports; tests use stand-ins. Code only, no model calls. Done when offline tests show
   each rule, the CR5 question, and that a restart keeps the current topic.
-- **CR-2 Holding coordination for busy merchants — done 2026-11-16 (app `d44816e`), except CR8 labels on coordination messages (no area field yet).** CR4 notice with Answer now / After this
+- **CR-2 Holding coordination for busy merchants — done 2026-11-16 (app `d44816e`); coordination labels per CR9 in app `2d90ccd`.** CR4 notice with Answer now / After this
   order, held messages released as one numbered message, CR3 clock start, CR8 labels on
   coordination messages.
 - **CR-3 Drafts.** Persist unfinished intake state; CR7 auto-save, reminder, deletion; reopen a

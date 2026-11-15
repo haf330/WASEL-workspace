@@ -31,7 +31,7 @@ handed to the outbox). Scope note: CR8 labels on coordination messages need an a
 coordination order data lacks; raised with the owner separately. Offline tests only.
 
 **Result:** app `d44816e`, CI green; 6 new checks, 2,164 tests pass; dashboard 42 of 75. Labels
-on coordination messages not done (needs an area field).
+on coordination messages added afterwards under CR9 (app `2d90ccd`, no area).
 
 ## Front door and topic memory (CR-1) — intention, 2026-11-15
 

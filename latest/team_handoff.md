@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `d44816e`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `2d90ccd`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -44,8 +44,9 @@ Messages to a merchant busy in an order or pickup are held (reported accepted wi
 reference) behind one notice (Answer now / After this order) and released as one numbered message
 when free; reminder and silence deadlines on that thread wait and restart at release (CR3, CR4).
 Back button resumes the saved task. 6 new offline checks (1 with the real coordinator), 2,164
-tests pass. Open: CR8 labels on coordination messages need an area field the coordination order
-data lacks.
+tests pass. App `2d90ccd` (CI green) adds CR9 labels to coordination messages: “Order N ·
+customer — issue word”, no area; 2,166 tests. Labels now appear in the message texts the
+coordination models read, so rebuild the parked regression inputs before rerunning them.
 
 ## Front door and topic memory CR-1 — 2026-11-16
 
