@@ -1068,3 +1068,8 @@ Owner 2026-11-16: “Yes, fix and rerun”. Add to the reviewer's instructions, 
 that an unmentioned or unknown parcel category is acceptable and never a finding by itself;
 save the reviewer's explanations in the runner; rerun only the compact format on the same six
 cases (12 calls, about USD 0.01).
+
+Run 2 result 2026-11-16 (app `7c0509b`, compact only, 12 calls, USD 0.0073): no false alarms,
+every usable answer right (9 of 9), 3 of 12 unusable (two unknown field names, one quote not
+from the merchant). Unusable answers also occurred in the old format (3 of 12). Proposed next:
+restrict the reviewer's field names to the agreed list in its output format.

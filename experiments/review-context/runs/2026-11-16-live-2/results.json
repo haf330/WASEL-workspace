@@ -1,0 +1,248 @@
+[
+ {
+  "case": "c09",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13773,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00072955"
+ },
+ {
+  "case": "c09",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13640,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction supersedes the saved phone number."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Intake missed explicit correction; saved phone remains obsolete."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m3",
+      "excerpt": "غلط بالرقم، الصحيح 71 222 222"
+     }
+    ],
+    "explanation": "Intake missed explicit correction; saved phone remains obsolete."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00059564"
+ },
+ {
+  "case": "c11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13779,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000574265"
+ },
+ {
+  "case": "c11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13664,
+  "expected": [
+   "currency"
+  ],
+  "error": "ValueError: Unknown semantic review field",
+  "correct": false,
+  "cost_usd": "0.000598265"
+ },
+ {
+  "case": "c12",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 14384,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00058814"
+ },
+ {
+  "case": "c12",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 14252,
+  "expected": [
+   "customer_phone"
+  ],
+  "findings": [
+   "customer_phone"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction was missed; candidate retains the superseded primary number."
+   },
+   {
+    "field": "customer_phone",
+    "explanation": "Explicit correction was omitted from candidate, details, and saved changes."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_phone",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m5",
+      "excerpt": "الرقم الصحيح 71 333 333"
+     }
+    ],
+    "explanation": "Explicit correction was omitted from candidate, details, and saved changes."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000639765"
+ },
+ {
+  "case": "r11",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13796,
+  "expected": [],
+  "error": "ValueError: Unknown semantic review field",
+  "correct": false,
+  "cost_usd": "0.00060689"
+ },
+ {
+  "case": "r11",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13561,
+  "expected": [
+   "customer_phone"
+  ],
+  "error": "ValueError: Semantic finding must quote the original merchant source",
+  "correct": false,
+  "cost_usd": "0.00060714"
+ },
+ {
+  "case": "c05",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13527,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.00056239"
+ },
+ {
+  "case": "c05",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13530,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Candidate says Haddad; merchant supplied Daher."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Missed mismatch: candidate and stored name say Haddad."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Karim Daher"
+     }
+    ],
+    "explanation": "Missed mismatch: candidate and stored name say Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.00057839"
+ },
+ {
+  "case": "c04",
+  "variant": "clean",
+  "format": "new",
+  "bytes": 13364,
+  "expected": [],
+  "findings": [],
+  "finding_explanations": [],
+  "omissions": [],
+  "correct": true,
+  "cost_usd": "0.000560265"
+ },
+ {
+  "case": "c04",
+  "variant": "corrupted",
+  "format": "new",
+  "bytes": 13364,
+  "expected": [
+   "customer_name"
+  ],
+  "findings": [
+   "customer_name"
+  ],
+  "finding_explanations": [
+   {
+    "field": "customer_name",
+    "explanation": "Candidate substitutes Haddad for explicitly stated Khoury."
+   },
+   {
+    "field": "customer_name",
+    "explanation": "Explicit surname correction required; candidate incorrectly records Haddad."
+   }
+  ],
+  "omissions": [
+   {
+    "field": "customer_name",
+    "verdict": "contradicted",
+    "source": "merchant",
+    "evidence": [
+     {
+      "message_id": "m1",
+      "excerpt": "Maya Khoury"
+     }
+    ],
+    "explanation": "Explicit surname correction required; candidate incorrectly records Haddad."
+   }
+  ],
+  "correct": true,
+  "cost_usd": "0.000609765"
+ }
+]

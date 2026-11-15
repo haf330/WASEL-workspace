@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 40 of 73.
 
-**Bases:** application `main` `92a2c48`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `7c0509b`; workspace `main` (read the SHA from Git).
 
 ## Held-out geography set (M136) — 2026-11-15
 
@@ -45,7 +45,9 @@ its own instructions now hold the intent, address-quality and review-decision de
 and the playground stops resending the intake instructions. Offline about half the size
 (`experiments/review-context/`). Live comparison run 1 (USD 0.0199): real mistakes caught 5
 of 6 in both formats, but the compact format raised false `parcel_service` findings on 5 of 6
-clean orders (old 2 of 6); bar not met, fix pending owner decision.
+clean orders (old 2 of 6). After a parcel-size rule in the reviewer (app `7c0509b`), run 2
+(compact, 12 calls, USD 0.0073): no false alarms, 9 of 9 usable answers right, 3 of 12
+unusable (also seen in the old format). Next proposed: restrict field names in its output format.
 
 ## Front door in the playground CR-4a — 2026-11-16
 

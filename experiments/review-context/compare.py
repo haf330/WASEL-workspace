@@ -143,6 +143,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--formats", default="old,new", help="Which formats to run.")
     args = parser.parse_args()
     spec = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
     if args.live and not spec["status"].startswith("APPROVED"):
@@ -166,6 +167,8 @@ def main():
         for corrupted in (False, True):
             new, old = build(case, corrupted)
             for fmt, request in (("old", old), ("new", new)):
+                if fmt not in args.formats.split(","):
+                    continue
                 body = messages(fmt, request)
                 row = {
                     "case": case["id"],
@@ -181,6 +184,10 @@ def main():
                         report.check(request)
                         found = sorted({f.field for f in report.findings})
                         row["findings"] = found
+                        row["finding_explanations"] = [
+                            {"field": f.field, "explanation": f.explanation}
+                            for f in report.findings
+                        ]
                         row["omissions"] = [o.model_dump(mode="json") for o in report.omissions]
                         row["correct"] = case["field"] in found if corrupted else not found
                     except Exception as error:  # an unusable answer is recorded, not hidden
