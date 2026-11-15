@@ -1,5 +1,10 @@
 # Stage 4 coordination discussion
 
+## M133 — keep the over-asking wording, 2026-11-15
+
+Owner: “Keep it, move on”, after R166 (2 of 15 wrong, down from 3; held-out 6 of 6; old set 24 of
+24). The M132 delay-card wording stays; the zero-wrong bar is not met and the item stays open.
+
 ## M132 — over-asking points approved, baseline and fix authorized, 2026-11-15
 
 Owner: “Approve and run”. Labels in `experiments/coordination-delay-set/overasking.json` (SHA-256
