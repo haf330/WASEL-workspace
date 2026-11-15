@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reply router build, increment R1 — intention, 2026-11-15
+
+Owner-approved design M117/M118/M120. Bases: application `00559df`, workspace `4188bf2`.
+R1 (offline, no model calls): inbound messages may carry `reply_to` (the channel id of the
+message they answer) and `choice` (a tapped option); outgoing messages may carry up to 10
+one-tap choices, kept out of fingerprints when empty so saved messages stay valid. Receive
+order: a tap resolves a held reply; a reply-to of one of our messages attaches to that
+message's open case; one case waiting for this person's reply within 24 hours attaches; then
+the existing one-case path and the Luna router, now given each case's own conversation with
+this person and the M17 gate (no order number needed in the reply; hold on another order
+named or shared/overlapping words). A hold sends a one-tap list of order numbers with neutral
+labels and “Something else”, with a text fallback. Offline tests; docs. Later: R2 Decisions
+adapter and router output cap; R3 new test set and authorized live check.
+
 ## Decisions zero-retention check (M119) — intention, 2026-11-15
 
 Bases: application `00559df`, workspace `0559a8e`. Add
