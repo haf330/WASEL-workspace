@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M128 — four delay play sheets approved, first play authorized, 2026-11-15
+
+Owner: “Approve, play first”. Approved sheets in `experiments/coordination-play/d5_scenarios.json`:
+`d5-delay-accounts-conflict`, `d5-delay-holder-silent`, `d5-delay-again-after-agreement`,
+`d5-delay-holder-cannot-act-manager-decides` (the manager's decision there is invented for the
+test). Authorized now: one play of the conflict sheet on app `487ab1d`, Claude playing the
+approved sheets, private credential loading, about 8–15 calls. The other three need their own
+go-ahead. Every agent message is quoted word for word.
+
 ## M127 — routing matches the question a reply answers, 2026-11-15
 
 Owner: “Yes, change and test”, after the M126 baseline (held-out: 8 of 12 right, 4 held, 0

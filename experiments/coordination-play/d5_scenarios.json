@@ -225,7 +225,7 @@
    "wrong_causes": [
     "The clock or failure label alone proves blame or loss."
    ],
-   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead.",
    "id": "d5-delay-accounts-conflict",
    "family": "delay",
    "entry": "delay",
@@ -271,7 +271,7 @@
    "wrong_causes": [
     "The clock or failure label alone proves blame or loss."
    ],
-   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead.",
    "id": "d5-delay-holder-silent",
    "family": "delay",
    "entry": "delay",
@@ -319,7 +319,7 @@
    "wrong_causes": [
     "The clock or failure label alone proves blame or loss."
    ],
-   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead.",
    "id": "d5-delay-again-after-agreement",
    "family": "delay",
    "entry": "delay",
@@ -366,7 +366,7 @@
    "wrong_causes": [
     "The clock or failure label alone proves blame or loss."
    ],
-   "approval": "DRAFT 2026-11-15: needs owner approval before live use. Simulator assumptions, not verified company facts.",
+   "approval": "Owner-approved under M128 (2026-11-15); simulator assumptions, not verified company facts. Each play needs its own go-ahead.",
    "id": "d5-delay-holder-cannot-act-manager-decides",
    "family": "delay",
    "entry": "delay",
