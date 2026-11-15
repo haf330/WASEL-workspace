@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reply attribution research — intention, 2026-11-15
+
+Owner agreed to give the router each case's own conversation and relax the gate to M17,
+but asked first for research on how others attribute a reply to one of several open cases
+and when they ask. Bases: application `00559df`, workspace `ec4814e`. A background agent
+reads primary sources (WhatsApp Cloud API, helpdesk docs, email threading specs, research on
+abstention and clarifying questions) and writes `latest/reply_attribution_research_2026-11-15.md`.
+No product change; the router design follows after the owner reads the findings.
+
 ## Living-document cleanup and Talabetak list — intention, 2026-11-15
 
 Owner approved (M116). Bases: application `00559df`, workspace `15a239a`. Move the dated
