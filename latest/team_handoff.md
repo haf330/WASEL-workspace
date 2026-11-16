@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `a63b533`; workspace `main` (read the SHA from Git).
 
+## MB1 message bursts — design awaiting owner, 2026-11-16
+
+Owner raised burst handling. Facts, reviewed common practice and choices B1–B8 (grouping
+wait, no stale replies, re-check before irreversible actions) are in
+`message_bursts_discussion.md`. Nothing implemented; application unchanged at `a63b533`.
+
 ## OL1 order loop — implemented offline, 2026-11-16
 
 Application `a63b533` (schema 18). Owner accepted OL1–OL4 in `order_loop_discussion.md`.

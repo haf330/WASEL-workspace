@@ -17,6 +17,9 @@ replying, re-check before actions that cannot be undone) and the choices for the
 `latest/message_bursts_discussion.md`. No product code, tests or paid calls until the owner
 settles the choices. No real channel capability is assumed. Preserve the workbook.
 
+**Result:** facts, common practice and choices B1–B8 are in `message_bursts_discussion.md`;
+owner answers pending. No product code, tests or paid calls.
+
 ## OL1 finish the order loop — scope inspection, 2026-11-16
 
 Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,
