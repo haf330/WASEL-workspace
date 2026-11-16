@@ -54,5 +54,6 @@ Implementation is authorized within the scope above.
 
 Built and verified offline; see the handoff entry. The follow-up after an unknown result
 needed new wiring: the host passes a lookup, the worker runs it once on its next pass. Not
-decided: how long to wait before that lookup and whether it may repeat. Two wordings were
-added without owner review: “It needs a manual check.” and “Please do not send it again.”
+decided: how long to wait before that lookup and whether it may repeat. Two wordings added
+during the build, “It needs a manual check.” and “Please do not send it again.”, were
+accepted by the owner on 2026-11-16 (“Yes, keep them”).

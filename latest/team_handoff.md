@@ -42,9 +42,9 @@ the next pass and sends one follow-up; unverified says “needs a manual check�
 Playground `server.py` wires both; CP1's runner is unchanged. Dashboard 47/80, export rebuilt
 by substituting the escaped source into the existing wrapper and structurally checked; no
 browser QA. No paid calls; fixed texts only. Reservation closed; workbook preserved.
+Owner accepted the “manual check” and “do not send it again” wordings.
 **Open:** lookup timing/repeats (T007); blocked-job recovery; a host using `OrderTask` with
-background jobs but no `results` leaves the result pending; the “manual check” and “do not
-send it again” wordings are mine, not owner-reviewed; real channel; existing-order changes.
+background jobs but no `results` leaves the result pending; real channel; existing-order changes.
 
 ## CP1 connected offline acceptance checkpoint — passed, 2026-11-16
 
