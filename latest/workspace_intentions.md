@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SA2 detailed plan for each part — planning, 2026-11-16
+
+Owner: plan each part now, to work from later and change during implementation if needed.
+Bases: both `main` as published. Inspect how each part is composed today (settings, order,
+pickup, coordination, worker, databases, model usage, test chat) and write a step plan per
+part in `latest/service_build_plan.md`: goal, current state, steps, choices to settle,
+checks, risks and dependencies. Also outline the parts left open (Docker discussion,
+tracing, coordination re-check, live rechecks). Planning only: no product code, no paid calls.
+
 ## SA1 service architecture and framework research — planning, 2026-11-16
 
 Owner wants the system more manageable, understandable and scalable: run the application as
