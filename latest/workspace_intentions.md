@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SA1 service architecture and framework research — planning, 2026-11-16
+
+Owner wants the system more manageable, understandable and scalable: run the application as
+one real service, consider dividing it into Docker services, and explore moving to
+LangGraph/LangChain/LangSmith. Owner asks for research and a full plan for each, not
+implementation; the live price recheck is left for later. Bases: both `main` as published.
+Measure the current code (modules, sizes, dependencies, model calls, state), review current
+primary documentation, and write judged plans with risks, order and open choices in
+`latest/service_architecture_plan.md`. No product code, no paid model calls. Preserve the
+workbook.
+
 ## PE1 price correction refused — fix, 2026-11-16
 
 Owner: "Yes, fix it", after the MB1 live run where "wait, make the price 25 USD" was refused
