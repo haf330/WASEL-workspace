@@ -1,0 +1,267 @@
+# SA2 service build plan — part by part
+
+Written 2026-11-16 at the owner's request: plan each part now, work from it later, and
+change it during implementation when the code says otherwise. It follows the decisions in
+`service_architecture_plan.md` (single service first; FastAPI for the HTTP layer; one SQLite
+database; no LangGraph or LangChain; Docker undecided). Bases: app `c4040e0`.
+
+**How to use this.** Each part lists its goal, what exists today, steps, choices to settle
+with the owner before code, how we know it is done, risks, and size (S, M, L: a rough guess,
+not an estimate). "Choices" are recommendations, not decisions. Nothing here is implemented.
+
+## Order and dependencies
+
+| # | Part | Needs | Size |
+|---|---|---|---|
+| P1 | Composition root, start command, orders | — | L |
+| P2 | One database and one settings file | with P1 | M |
+| P3 | Background worker inside the service | P1 | S |
+| P4 | Inbound and outbound HTTP entry | P1 | M |
+| P5 | Pickup in the application, with saved state | P1 | M |
+| P6 | Real coordination agent in the service | P1, P4 | L |
+| P7 | Operations view and health | P3, P6 | M |
+| P8 | Test chat becomes a client | P4–P6 | M |
+| P9 | Connected acceptance run | all | M |
+
+P1–P3 are one first increment in practice: a service that takes an order to its result.
+
+## P1 Composition root, start command, orders
+
+**Goal.** One place in the application builds the running system; one command starts it.
+First version handles orders only, on the simulator.
+
+**Today.** The application has the parts (`FrontDoor`, `FrontDoorRuntime`, `OrderTask`,
+`run_turn`, `ConfirmedOrders`). The order *host* that joins them lives in the test chat:
+`core.py` (session type), `workflow.py` (`conversation`, geography choices, `background_orders`)
+and `server.py` (`App`). It uses one fixed invented account and a stand-in for company
+validation (`SuppliedCompany`) instead of the simulator's validation.
+
+**Steps.**
+1. Move the order host into the application (`wasel_runtime/order_host.py`): session type,
+   conversation wiring, geography selection, background-order wiring.
+2. Resolve the account per sender through the existing accounts port (the simulator has
+   accounts) instead of one fixed account. An unknown sender gets a fixed refusal.
+3. Use the simulator's company validation through its HTTP client.
+4. `wasel_runtime/service.py`: `build_service(settings)` returns one object owning stores,
+   front door (bursts on), handlers, worker and timers, with `start()` and `stop()`.
+5. `python -m wasel_runtime serve --settings FILE`; clean shutdown on Ctrl-C.
+6. An offline model mode (scripted answers) so the service can be tested without paid calls.
+
+**Choices.**
+- A1 Which order profile is the product path? Recommend the background profile: collect and
+  confirm in chat, geography and submission after confirmation (matches OL1).
+- A2 That profile leaves out the second-model review of the extraction. Recommend turning
+  the review back on in the service profile, then measuring its cost on a live run.
+- A3 Wording for an unknown sender. Recommend one fixed bilingual sentence, no menu.
+
+**Done when.** One command starts the service; a scripted order (burst, correction,
+confirmation, result) passes through the service object; a restart mid-order continues;
+existing application tests still pass.
+
+**Risks.** Moving the host changes import paths used by 105 test-chat tests. Per-sender
+accounts touch `OrderTask`'s account checks.
+
+## P2 One database and one settings file
+
+**Goal.** One application database and one settings file describe a running system.
+
+**Today.** The test chat uses four files: topics, application records, a jobs file with its
+own table outside the migrations, and model-usage ledgers. Model settings are spread over
+several files (`geography-luna.toml`, `pickup-luna.toml`, `coordination-decision.toml`,
+`routing-intake.toml`) next to `simulator.toml`. The simulator's own database is the
+stand-in company and stays separate.
+
+**Steps.**
+1. Topics already belong to the application schema: use the one file.
+2. Move the jobs table into the application schema (migration 20) with an explicit upgrade.
+3. One service settings file that names the model settings files; credentials stay in the
+   environment only.
+4. Decide and set the SQLite write mode and wait time on purpose, then run the connected
+   test with the worker, front door and timers writing at once and look for lock errors.
+
+**Choices.**
+- B1 Model-usage records: same database or their own file? Recommend their own file: cost
+  data has a different life from business records.
+- B2 Old test-chat folders: migrate or start fresh? Recommend start fresh (invented data).
+
+**Done when.** A fresh start creates one application database and one usage file; no code
+opens another business database; the connected test shows no lock failures.
+
+**Risks.** Several threads writing to one SQLite file. The code's stance is "no hidden write
+retry", so a busy database must fail loudly, not hang.
+
+## P3 Background worker inside the service
+
+**Goal.** Confirmed orders are processed by the service itself, with the result path on.
+
+**Today.** `ConfirmedOrders` supports `results` and `reconcile` (OL1); only the test chat's
+`server.py` starts a worker thread and wires them.
+
+**Steps.**
+1. A stoppable worker thread in the service, with errors kept for the operations view.
+2. Result path and lookup wired from the composition root for every order.
+3. Lookup after an unknown result: a configurable wait before the single lookup.
+
+**Choices.**
+- C1 Wait before the lookup. Recommend 60 seconds, one attempt, as a setting, until
+  Talabetak answers T007.
+- C2 Hand results to the front door through a database table now? Recommend no: keep the
+  current interface; add the table only when a separate worker process is wanted.
+
+**Done when.** The P1 scripted order gets its result with no manual wiring; an unknown
+result gets its follow-up; a restart resends nothing.
+
+## P4 Inbound and outbound HTTP entry
+
+**Goal.** One web entry that a channel connection can call, and one place outgoing messages
+leave from.
+
+**Today.** No web layer in the application. `Incoming` already carries what a channel event
+needs (person, text, delivery key, reply-to, tap, menu). Outgoing messages go through
+`MessagingPort`; the only adapter records them.
+
+**Steps.**
+1. Add FastAPI and uvicorn (lock file updated).
+2. `POST /channel/events`: validate, check a shared secret, hand to the front door, answer
+   at once. Duplicates are already dropped by delivery key.
+3. `GET /health`.
+4. A local channel adapter that keeps sent messages and serves them at `GET /channel/sent`,
+   so the test chat and tests can read what the system said.
+5. Our own neutral event format, documented; a real WhatsApp adapter will translate to it.
+
+**Choices.**
+- D1 Protection now. Recommend localhost only plus a shared secret from the environment;
+  real signature checks come with the real channel.
+- D2 Recommend plain (non-async) handlers: the front door runtime is already thread-safe.
+
+**Done when.** The P1 scripted order passes over HTTP; a wrong secret is refused; a repeated
+event is ignored; `/health` reports timers and database.
+
+**Risks.** The real channel's format is unknown (Talabetak's tool), so the event format may
+need changes later.
+
+## P5 Pickup in the application, with saved state
+
+**Goal.** Pickup runs behind the front door from the application and survives a restart.
+
+**Today.** `PickupConversation` and `PickupCoordinator` are in the application. The task
+that joins them to the front door (`PickupTask`) is in the test chat and keeps open chats in
+memory, so a restart loses them. Pickup needs a model for each reply.
+
+**Steps.**
+1. `save()` and `load()` on `PickupConversation` (draft, status, transcript, notes, language).
+2. `wasel_runtime/pickup_task.py`: a task handler that saves state after each turn, with the
+   existing "stop if a newer message waits" check.
+3. Account per sender, as in P1.
+4. Offline tests with scripted model answers; a restart in the middle of a pickup chat.
+
+**Choices.**
+- E1 Where to save pickup state. Recommend the existing per-topic task-state table (no new
+  table), renamed in the documentation from "order state" to "task state".
+
+**Done when.** A scripted pickup chat passes through the service and continues after a
+restart; idle pickups still close after 24 hours.
+
+## P6 Real coordination agent in the service
+
+**Goal.** The real case investigator runs in the same service and shares the front door
+with orders and pickup.
+
+**Today.** The agent is complete on its own: `live_coordinator(...)`, `CoordinationFrontEntry`,
+`MerchantOutbox`, and methods a driver must call (`poll_rejections`, `poll_delays`,
+`check_clocks`, `run_due`). It has never run next to real order and pickup chats; the test
+chat uses a stand-in. It is parked (M135) with known open items.
+
+**Steps.**
+1. Build the coordinator in the composition root and use its entry in the front door.
+2. Send its messages through the merchant outbox so busy merchants are not interrupted.
+3. A stoppable driver thread: poll rejections, delays and clocks for each merchant, and run
+   due deadlines. One clock for the whole service.
+4. Other people (drivers, branch staff, managers) write in through the same entry; decide
+   the reply for someone with no open case and no menu.
+5. Run the existing regression plays through the service path offline and compare with the
+   standalone results before changing any behaviour.
+6. Then add the newer-message check before a manager's decision is carried out.
+
+**Choices.**
+- F1 Recommend connecting as-is first (no behaviour change), then fixing what the
+  comparison shows.
+- F2 Reply for a non-merchant with nothing open. Recommend one fixed sentence.
+- F3 Multi-case reply attribution still waits on the owner's earlier decision about the
+  clarification rate.
+
+**Done when.** A scripted run has an order chat and a coordination case for the same
+merchant: the coordination message is held, released after the order, and the reply reaches
+the right case; the regression plays give the same results through the service.
+
+**Risks.** The largest unknown. Coordination wakes cost model calls, so offline tests need
+scripted model answers for every role. Polling needs a list of merchants and a clock policy.
+
+## P7 Operations view and health
+
+**Goal.** A person can see what is stuck and release it safely.
+
+**Today.** Stopped jobs, failed bursts and timer errors are recorded but only visible in
+code. The read-only history viewer shows how such a page can be built.
+
+**Steps.**
+1. A read-only page: stopped jobs with reason, failed bursts, timer errors, held coordination
+   messages, model spending.
+2. Define, for each reason a job stops, the one safe action. Unknown delivery of a result:
+   "resend once" or "mark as told". Unverified outcome: "record the outcome after a manual
+   check", which sends the final message.
+3. Every action is recorded with who and when.
+
+**Choices.**
+- G1 Recommend read-only first, then only the two actions above.
+- G2 Access. Recommend localhost only until real authentication is designed.
+
+**Done when.** Each stopped state from the tests appears on the page; each action moves the
+job to done exactly once and is recorded.
+
+## P8 Test chat becomes a client
+
+**Goal.** One composition, not two. The test chat shows and drives the service.
+
+**Today.** The test chat builds its own system (1,400 lines) and has 105 tests.
+
+**Steps.**
+1. The page talks to the service's HTTP entry and reads sent messages from it.
+2. Test controls (move the clock, simulate a company event, handle held messages now)
+   become service test endpoints, enabled only in simulator mode.
+3. Keep the tests that check the page; drop those that only checked the duplicate
+   composition once P9 covers them.
+
+**Choices.**
+- H1 Older single-chat preview modes. Recommend retiring them after P9 passes.
+
+**Risks.** Diagnostic panels (geography trace, call costs) need an endpoint or are lost.
+
+## P9 Connected acceptance run
+
+**Goal.** One repeatable run proves the whole service, replacing CP1's hand-joined runner.
+
+**Steps.**
+1. Offline, over HTTP, with scripted model answers: an order with a burst and a correction;
+   a pickup; a coordination case while the merchant is busy; a restart in the middle of each.
+2. Then one paid run with the owner's go-ahead. It also covers what is still unchecked: the
+   price-correction fix, a two-message approval, a message arriving mid-turn, Arabic.
+3. Update the dashboard: the service and deployment items.
+
+## Parts outside the single service
+
+- **Docker (undecided).** To discuss: where it will run (laptop demo, a server, the
+  company's machines); who operates it; how secrets are supplied; where the database lives
+  and how it is backed up; whether the simulator ships in the same setup; how the web entry
+  is exposed. The technical outline is in `service_architecture_plan.md`, section 3.
+- **Tracing (when observability is reopened).** Carry one identifier from the incoming
+  event through the turn, model calls, background job and outgoing message; compare one
+  self-hosted tool with LangSmith on invented data; load our regression sets as its
+  evaluation data.
+- **Scaling path.** A second process for the worker needs the results table (C2); a second
+  host needs Postgres and a replacement for the in-process turn lock.
+- **Real connections.** The seams already exist: messaging port, company ports, accounts
+  port. Each real adapter waits on Talabetak's answers (T001–T009).
+- **Open items carried over.** Real-model rechecks (covered by P9 step 2); recovery of
+  stopped jobs (P7); coordination re-check (P6 step 6); the "yes then correction" case is
+  guarded only by instructions.

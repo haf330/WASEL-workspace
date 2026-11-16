@@ -16,6 +16,9 @@ part in `latest/service_build_plan.md`: goal, current state, steps, choices to s
 checks, risks and dependencies. Also outline the parts left open (Docker discussion,
 tracing, coordination re-check, live rechecks). Planning only: no product code, no paid calls.
 
+**Result:** nine-part plan written in `service_build_plan.md` from inspected code; choices
+are recommendations awaiting each part's start. No code changed.
+
 ## SA1 service architecture and framework research — planning, 2026-11-16
 
 Owner wants the system more manageable, understandable and scalable: run the application as

@@ -30,7 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `c4040e0`; workspace `main` (read the SHA from Git).
 
-## SA1 service architecture and framework plan — awaiting owner, 2026-11-16
+## SA2 service build plan — written, nothing built, 2026-11-16
+
+`service_build_plan.md` plans the single service in nine parts (composition and orders, one
+database, worker, HTTP entry, pickup, coordination, operations view, test chat as client,
+acceptance run), each with steps, recommended choices, done criteria and risks. The owner
+wants to work from it later and change it during implementation. Choices in it are
+recommendations, not decisions; settle each part's choices before its code. Start with
+P1–P3. Application unchanged.
+
+## SA1 service architecture and framework plan — decided, 2026-11-16
 
 Research and plan only, in `service_architecture_plan.md`: one real service first (9/10);
 Docker packaging yes, microservices not now (8/10 and 3/10); LangSmith as a tracing add-on

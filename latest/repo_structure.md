@@ -34,6 +34,11 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
+## Service planning documents — 2026-11-16
+
+`latest/service_architecture_plan.md` (research, ratings and owner decisions) and
+`latest/service_build_plan.md` (nine-part build plan). Planning only; no application files yet.
+
 ## Message burst files — 2026-11-16
 
 Application: `conversation/topics.py` (`BurstTimings`, `HeldMessage`, `NewerMessage`),
