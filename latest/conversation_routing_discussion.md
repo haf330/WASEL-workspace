@@ -117,6 +117,13 @@ error was continued from the saved receipt without resending confirmation. Deadl
 mismatch corrected offline under CR7; one reply exposing internal routing remains open.
 Exact transcript: `experiments/intake-playground/cr4b_final_live_2026-11-15.md`.
 
+**CR15 — reply defect first; batch and amendments deferred (owner, 2026-11-16).** Fix
+CR14's merchant reply exposing internal geographic routing status. The accepted distinction
+stays: useful destination questions belong in chat; internal company routing/mapping does
+not. Batch intake and existing-order changes move out of the immediate sequence until the
+owner returns to them. This revises the previously suggested next-work order, not their
+accepted future scope. Real-model verification keeps the separate CR12 go-ahead.
+
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.
 

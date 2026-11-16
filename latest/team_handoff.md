@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `3e0c46e`; workspace `main` (read the SHA from Git).
 
+## CR15 merchant reply fix — active, 2026-11-16
+
+haf330's Codex session owns the intake reply path/instructions and focused regression
+checks on both `main` branches (app base `3e0c46e`, workspace `2528699`). Fix CR14's
+internal-routing disclosure while preserving useful address clarification. Geography and
+coordination behavior excluded. Owner defers batch intake and existing-order changes.
+A new paid check still needs its separate CR12 go-ahead.
+
 ## CR14 final live test and deadline correction — 2026-11-15
 
 Final task/runtime paths completed on app `3d9477b`: real intake/review, process restart,

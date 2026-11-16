@@ -16,8 +16,9 @@ as accepted. Add new entries as short sections under this one.
 
 **Priority (M135, revises M116):** coordination is parked (see
 `coordination_parked_2026-11-15.md`); build the remaining areas, then return to it. Next:
-message routing and conversation memory (design with the owner first), then batch intake,
-change history, deployment. The three small M116 items were done under M134.
+finish the internal-routing reply defect (CR15), then revisit remaining priorities with
+the owner. Batch intake and existing-order changes are deferred by the owner (2026-11-16);
+their future scope remains, but neither is next. Change history and deployment remain open. The three small M116 items were done under M134.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination

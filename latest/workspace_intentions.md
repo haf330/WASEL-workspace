@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Hide internal routing from merchant replies — intention, 2026-11-16
+
+Owner asks to fix CR14's routing-status disclosure; batch intake and existing-order
+changes are deferred (CR15). Bases: app `3e0c46e`, workspace `2528699` (fetched, unchanged).
+Reproduce the observed disclosure through the real order turn with controlled transport,
+then make the smallest general reply-boundary/instruction correction. Keep useful address
+questions and merchant confirmation; do not change geography, company rules or model route.
+Verify offline and prepare a focused real-model replay. CR12 requires a separate go-ahead
+before that paid check; do not claim LLM behavior fixed on synthetic checks alone.
+
 ## Correct draft deadline text found in CR14 — intention, 2026-11-15
 
 Bases: app `3d9477b`, workspace `f7fb38e`. CR14 live run completed its state/timer paths
