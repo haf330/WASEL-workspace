@@ -19,6 +19,10 @@ cancellation question set, `coordination-delay-set/` delay question set,
 `live_reply_boundary_probe.py` is the prepared, unrun CR15 check. Runtime databases and raw
 run artifacts stay under `scratch/`.
 
+`experiments/acceptance-checkpoint/` contains CP1's reusable offline runner, focused tests,
+instructions and sanitized result note. It composes existing application/playground code;
+phase outputs, transcripts and databases stay in ignored `scratch/acceptance-checkpoint/`.
+
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
 (SQLite, including `topics.py`), `geography/` (tool-loop resolver), `pickup/`, `conversation/`

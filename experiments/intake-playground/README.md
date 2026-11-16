@@ -170,5 +170,13 @@ its `--live` option requires a later go-ahead and output stays under `scratch/`.
 
 Confirmed synthetic orders now retain their accepted changes, source messages, summaries and
 approval evidence in the application history store before handoff. Draft cleanup is unchanged.
-Trusted local inspection: `SQLiteOrderHistory(database).timeline(review_key)`; no history UI.
+Trusted local inspection: `SQLiteOrderHistory(database).timeline(review_key)`; the independent
+application localhost viewer now supports confirmed-order inspection (CH2).
 See `WASEL/docs/order-history.md`. Real-data retention remains unapproved.
+
+CP1 connects this front-door/background composition to the history viewer across fresh
+processes, with accepted and lost-reply/reconciliation scenarios. The reusable
+[offline checkpoint](../acceptance-checkpoint/README.md) uses fixed interpretations, supplied
+unresolved geography and the simulator. It loads no credentials and makes no paid calls.
+The collection-only profile deliberately disables semantic review; this checkpoint does not
+establish reasoning quality or real company/channel compatibility.

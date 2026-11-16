@@ -32,6 +32,11 @@ reconciliation. Legacy/missing evidence stays explicit; there are no action rout
 company calls. Real authentication and real-data retention remain unapproved. See
 `order_change_history_discussion.md`.
 
+**Connected offline checkpoint (CP1, 2026-11-16).** Existing front-door/background composition
+and history viewer passed two fixed synthetic paths across eight fresh processes. No product
+architecture changed. Evidence and limits:
+`../experiments/acceptance-checkpoint/checkpoint_2026-11-16.md`.
+
 **Geography (Stage 1).** `wasel_core.geography.tool_loop.ToolLoopResolver`: company-area
 search tool, Lebanon-only Google Places tool, finish accepted only on a searched area.
 Nonblocking: unresolved geography never stops an order. Geography precision and specificity

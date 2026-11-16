@@ -30,14 +30,20 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `4c5cd08`; workspace `main` (read the SHA from Git).
 
-## CP1 offline acceptance checkpoint — active, 2026-11-16
+## CP1 connected offline acceptance checkpoint — passed, 2026-11-16
 
-Owner: haf330's session; both `main`, app base `4c5cd08`, workspace base `5717dd1`.
-Connected synthetic collect/correct/restart/confirm/submit/close/history check, plus saved
-unknown-to-reconciliation evidence. Controlled model responses only; no paid calls or real
-integration. Reusable experiment/report; only source-backed accepted-scope fixes if needed.
-Coordination, geography changes, workbook, observability, batch, amendments and production
-auth/retention excluded. Publish this intention/reservation before substantive work.
+Application unchanged at `4c5cd08`. Reusable runner/result in
+`experiments/acceptance-checkpoint/`: two synthetic front-door/background paths across eight
+fresh processes, 98 named checks. Correction/restart, exact summaries/approval, task closure,
+archive-before-worker, one creation, saved unknown-to-found reconciliation and viewer HTTP
+pass. Worker restart resends neither creation nor notice; reads preserve database bytes.
+Current collection-only profile disables semantic review; fixed interpretations, supplied
+unresolved geography and recording messaging establish no LLM quality or real integration.
+No application defect demonstrated. 2,231 app tests, 102 combined playground/checkpoint tests,
+Ruff and 11 README examples pass. Dashboard remains 46/79, regenerated/structurally checked;
+no new dashboard browser QA. Reservation closed. No paid calls, real company/channel or
+production policy changes. Workbook preserved. Talabetak sequencing recommendation is in the
+result note; it is not an agreed company contract or authorization to contact them.
 
 ## CH2 read-only history viewer — implemented offline, 2026-11-16
 

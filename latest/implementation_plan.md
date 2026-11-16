@@ -47,6 +47,15 @@ Verified: 16 new checks, 2,231 application and 97 playground tests, Ruff and 11 
 examples; desktop/mobile browser checks pass. Full lifecycle history remains incomplete.
 See `order_change_history_discussion.md`.
 
+**Offline acceptance checkpoint (CP1, 2026-11-16).** Two connected synthetic paths pass:
+collect/correct, fresh-process restore, confirmation/closure/archive, queued background
+submission and history-viewer HTTP; lost reply adds saved reconciliation to found. Eight fresh
+processes, 98 named checks; no application change or new feature count. Fixed interpretations,
+semantic review disabled by the collection-only profile, supplied unresolved geography and
+recording messaging: this is not model-quality or production acceptance. Verification:
+2,231 application tests, 102 playground/checkpoint tests, Ruff and 11 README examples pass.
+Evidence: `../experiments/acceptance-checkpoint/checkpoint_2026-11-16.md`.
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.

@@ -20,6 +20,15 @@ observability, batch or amendments. Preserve the workbook. Review living/product
 dashboard; commit/publish verified records. Explain integration sequencing without guessing
 Talabetak capabilities or beginning a real adapter.
 
+**Result:** CP1 passed on unchanged app `4c5cd08`: two synthetic scenarios, eight fresh
+processes, 98 named checks. Reusable runner, five harness checks, instructions and sanitized
+result note saved in `experiments/acceptance-checkpoint/`; raw evidence stays ignored. Full
+app 2,231; combined playground/checkpoint 102; Ruff and 11 README examples pass. Reviewed
+product README (no change needed); living docs/playground README updated. Dashboard 46/79
+regenerated and structurally checked; no new dashboard browser QA. Current collection-only
+profile deliberately disables semantic review; no reasoning or real-integration acceptance
+claim. No product defect demonstrated or paid calls. Reservation closed; workbook preserved.
+
 ## CH2 read-only history viewer — scope inspection, 2026-11-16
 
 **Implementation authorized:** owner accepted all five scope recommendations. Current bases:
