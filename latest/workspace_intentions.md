@@ -31,6 +31,10 @@ Ruff and 11 README examples pass. Docs and dashboard (47/81) updated. The real-m
 was not run: live checks need their own go-ahead (CR12); the probe is prepared. Coordination
 re-check not built. Open items are in the handoff. Workbook preserved.
 
+**Live check (owner go-ahead, same day):** two single runs, 16 calls, USD 0.007975880; burst
+reading and the yes-then-correction case held; a price-evidence refusal and unchecked cases
+are recorded in `burst_live_2026-11-16.md`. No fix made.
+
 ## OL1 finish the order loop — scope inspection, 2026-11-16
 
 Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,

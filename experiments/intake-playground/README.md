@@ -122,7 +122,8 @@ in ignored `scratch/`.
 
 `--bursts` turns on message-burst handling (MB1): text waits 7 s of quiet (30 s longest) and
 a burst is one turn; the page refreshes every 2 s and `/api/fd/settle` handles held messages
-now. `live_burst_probe.py` is the prepared, unrun real-model check (needs the owner's go-ahead).
+now. `live_burst_probe.py` is the real-model check (each run needs the owner's go-ahead); the
+2026-11-16 result is in `burst_live_2026-11-16.md`.
 
 With `--background-directory`, the background worker reports each order result through this
 front door (OL1): labelled, with a next step, and one follow-up after an unknown result from

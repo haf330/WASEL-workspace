@@ -30,7 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `97af5e2`; workspace `main` (read the SHA from Git).
 
-## MB1 message bursts — implemented offline, live check awaits go-ahead, 2026-11-16
+## MB1 live check — partly done, 2026-11-16
+
+Owner go-ahead given. Two single runs, 16 calls, USD 0.007975880; exact messages in
+`experiments/intake-playground/burst_live_2026-11-16.md`. Shown: a four-message burst gives one
+reply with per-message evidence; "Yes" then a correction does not confirm. Run 1 stopped on
+my runner's mistake (in-memory review store), fixed for run 2. **Open:** the price correction
+was refused by the existing price-evidence rule (whole-message excerpt with a comma), not by
+burst handling, no change made; a two-message approval, mid-turn arrivals and Arabic are
+unchecked with a real model. Dashboard item stays white.
+
+## MB1 message bursts — implemented offline, 2026-11-16
 
 Application `97af5e2` (schema 19). Owner set B1 = 7 s, B2 = 30 s and accepted B3–B8
 (`message_bursts_discussion.md`). Optional `bursts=BurstTimings()` on `FrontDoor`: text is
@@ -41,8 +51,7 @@ message waits. Order turns read a burst as separate source messages (`run_turn(.
 Playground: `--bursts`, a settle control and page refresh. Product doc
 `WASEL/docs/message-bursts.md`. Dashboard 47/81 (new item stays white), export rebuilt and
 structurally checked; no browser QA. No paid calls.
-**Not done:** real-model check of multi-message turns: `live_burst_probe.py` is prepared and
-unrun, awaiting the owner's go-ahead (CR12). No re-check before a coordination decision
+**Not done:** see the live-check entry above for the real-model status. No re-check before a coordination decision
 (coordination is parked and gets a burst as one text). An early "yes" ignored-correction
 case is guarded only by instructions. T009 typing-signal question added, not sent.
 

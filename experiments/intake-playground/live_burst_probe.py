@@ -2,8 +2,8 @@
 of messages as one turn?
 
 Invented data only. Real intake calls through the application front door with burst
-grouping; supplied unresolved geography and simulated validation. No Google, submission or
-external messaging. Four turns, at most 30 calls. Output stays under ignored scratch/.
+grouping; supplied unresolved geography, simulated validation and one simulated company
+submission on approval. No Google or external messaging. Four turns, at most 30 calls. Output stays under ignored scratch/.
 Run once and read the exact messages; no retry run.
 """
 
@@ -15,6 +15,7 @@ from pathlib import Path
 from core import ROOT
 from front_door_host import MERCHANT, FrontDoorHost
 from server import App, Endpoint, IntakeUsage
+from workflow import synthetic_submission
 from wasel_core.conversation.topics import BurstTimings
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.geography.usage import UsageLedger
@@ -44,7 +45,12 @@ def main():
     usage = ProbeUsage(directory / "calls.sqlite3", UsageLedger(ledger_path, None))
     endpoint = Endpoint(os.environ["OPENROUTER_API_KEY"], usage, True)
     endpoint.verify()
-    host = FrontDoorHost(App(endpoint), directory / "topics", bursts=BurstTimings())
+    # The order task rebuilds the session each turn, so reviews must be in SQLite (run 1
+    # used the in-memory store and lost the summary between turns).
+    synthetic = synthetic_submission(directory / "company")
+    host = FrontDoorHost(
+        App(endpoint, synthetic=synthetic), directory / "topics", bursts=BurstTimings()
+    )
     turns, checks = [], []
 
     def burst(*texts):
