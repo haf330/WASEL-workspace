@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `a83a3b4`; workspace `main` (read the SHA from Git).
 
+## CH1 order change history — active, 2026-11-16
+
+haf330's Codex session owns intake confirmation-history capture, new history records/storage
+and synthetic playground wiring on both `main` branches (app base `a83a3b4`, workspace
+`8bd9572`). Owner approved retention after confirmed task close; draft history still expires
+with the draft. Scope: `order_change_history_discussion.md`. Offline data/state work only;
+observability, batch/amendments and company/geography/coordination behavior excluded.
+
 ## Observability inventory saved — deferred, 2026-11-16
 
 Owner asks to keep the current evidence/gaps for later, when the system picture is clearer.

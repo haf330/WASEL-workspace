@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CH1 retained confirmed-order history — intention, 2026-11-16
+
+Owner approved retaining confirmed-order history after close; details and inspection evidence
+in `order_change_history_discussion.md`. Bases: app `a83a3b4`, workspace `8bd9572`. Add typed
+confirmation archives, summary capture in draft state, durable idempotent SQLite storage and
+a read-only timeline linked to submission evidence. Store before enqueue/dispatch; failure
+must stop that handoff. Wire the synthetic playground. Verify old/new/source/summary identity,
+restart, draft cleanup, failure gating and isolation offline. No model/prompt change or paid
+calls. No production retention claim, external integration, new UI or deferred work.
+
 ## Inspect order change-history gaps — intention, 2026-11-16
 
 Owner says “go on” after the change-history explanation. Bases: app `a83a3b4`, workspace
@@ -16,6 +26,9 @@ history is lost; propose the smallest coherent increment and surface material re
 or authority choices before product code. Observability, batch intake and existing-company
 order amendments remain deferred. No paid calls, application changes or new retention
 policy in this inspection step. Commit the evidence and handoff.
+
+**Result:** real-record probe confirms the completion gap; evidence is in the CH1 discussion.
+Owner approved retaining history for confirmed orders; the implementation intention is above.
 
 ## Preserve observability inventory for later — intention, 2026-11-16
 
