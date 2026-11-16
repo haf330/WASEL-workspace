@@ -29,6 +29,30 @@ price nor clears holds; valid cited repair and fresh summary/confirmation remain
 The historical pure-citation baseline is retained while current SYN-ORD-064
 explicitly measures supplied context. [Evidence and limits](talabetak_candidate_baseline.md).
 
+## PE1 price corrections are refused — finding, owner choice pending, 2026-11-16
+
+Found after the MB1 live run ("wait, make the price 25 USD" refused). Checked directly
+against `intake/grounding.py`; no code changed yet.
+
+- **Fact.** Under the 2026-10-31 decision above, once a merchant message holds a clean price
+  clause (for example "price 20 USD"), any later different price is held as "conflicting
+  explicit price statements". Only a message starting with `تصحيح السعر` supersedes the
+  earlier one. "make it 25", "price 25 USD" and "change price to 25 USD" are all refused, with
+  a tight excerpt or a loose one. Answering the agent's follow-up question does not help,
+  so the merchant cannot change a price in ordinary English or Arabic wording.
+- **Second, smaller cause.** A cited excerpt with a comma between words ("wait, make…") is
+  read as a number separator.
+- **Proposed revision (PE1).** A price the merchant states in a later message, which the
+  model cites as a correction, supersedes prices from earlier messages. Two different prices
+  inside one message still need clarification. Currency conflicts, ambiguous separators and
+  multiple amounts in one excerpt stay refused. Every change still produces a new full
+  summary that the merchant must confirm. This supersedes "only `تصحيح السعر` follows
+  transcript order" and "model flags alone are insufficient" for the cross-message case only.
+- **Risk.** The model could label an unrelated later amount as a price correction; the
+  merchant would see the new price in the summary before anything is sent.
+
+Not decided until the owner answers.
+
 ## Owner-approved bounded foreign phone repair — 2026-10-31
 
 Owner says go ahead on the five sanitized P2 bare country-prefixed formats, with

@@ -16,6 +16,11 @@ a general fix (a principle, not a rule for this sentence), with offline tests. K
 existing ambiguity protection that guards real money mistakes. No paid calls without a new
 go-ahead. Preserve the workbook.
 
+**Inspection result:** the refusal comes from the accepted 2026-10-31 price-conflict rule,
+which lets only `تصحيح السعر` supersede an earlier price. A fix revises that decision, so
+it waits for the owner. Finding and proposal PE1 are in `core_order_intake_discussion.md`.
+No code changed.
+
 ## MB1 message bursts — design write-up, 2026-11-16
 
 Owner raised that people send several short messages in a row and each is handled alone, and
