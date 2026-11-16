@@ -26,6 +26,11 @@ grouping at the front door, multi-message order turns, stale-reply skipping and 
 before irreversible actions; verify offline and with a small real-model check; update
 docs/dashboard; publish both.
 
+**Result:** application `97af5e2`; 27 new app checks (2,271), 105 playground/checkpoint tests,
+Ruff and 11 README examples pass. Docs and dashboard (47/81) updated. The real-model check
+was not run: live checks need their own go-ahead (CR12); the probe is prepared. Coordination
+re-check not built. Open items are in the handoff. Workbook preserved.
+
 ## OL1 finish the order loop — scope inspection, 2026-11-16
 
 Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,

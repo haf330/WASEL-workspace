@@ -13,7 +13,7 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 18, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 19, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
@@ -38,6 +38,13 @@ it reports through `FrontDoor.report_result`, which labels the message, links it
 topic and records the result state (`topic_results`). The front door answers replies to a
 pending or created order with fixed text. An optional host `reconcile` callable gives one
 follow-up after an unknown result. No model is involved. See `order_loop_discussion.md`.
+
+**Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
+(`topic_pending`) without waiting for a running turn; a burst thread hands each person's
+burst to the routing rules as one event once its wait ends. Tasks may take the messages
+separately (`receive_many`), skip a stale reply, or stop before an irreversible action
+(`NewerMessage`, `TaskReply.superseded`), leaving the burst held. Real-model reading of
+multi-message order turns is not yet checked. See `message_bursts_discussion.md`.
 
 **Connected offline checkpoint (CP1, 2026-11-16).** Existing front-door/background composition
 and history viewer passed two fixed synthetic paths across eight fresh processes. No product

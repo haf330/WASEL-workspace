@@ -26,15 +26,25 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 47 of 80.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 47 of 81.
 
-**Bases:** application `main` `a63b533`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `97af5e2`; workspace `main` (read the SHA from Git).
 
-## MB1 message bursts — design awaiting owner, 2026-11-16
+## MB1 message bursts — implemented offline, live check awaits go-ahead, 2026-11-16
 
-Owner raised burst handling. Facts, reviewed common practice and choices B1–B8 (grouping
-wait, no stale replies, re-check before irreversible actions) are in
-`message_bursts_discussion.md`. Nothing implemented; application unchanged at `a63b533`.
+Application `97af5e2` (schema 19). Owner set B1 = 7 s, B2 = 30 s and accepted B3–B8
+(`message_bursts_discussion.md`). Optional `bursts=BurstTimings()` on `FrontDoor`: text is
+held and each burst handled as one turn with one reply; taps skip the wait; a stale reply is
+not sent (never twice in a row); order confirmation and the pickup request stop while a newer
+message waits. Order turns read a burst as separate source messages (`run_turn(..., earlier)`).
+27 new app checks (2,271), 105 playground/checkpoint tests, Ruff, 11 README examples pass.
+Playground: `--bursts`, a settle control and page refresh. Product doc
+`WASEL/docs/message-bursts.md`. Dashboard 47/81 (new item stays white), export rebuilt and
+structurally checked; no browser QA. No paid calls.
+**Not done:** real-model check of multi-message turns: `live_burst_probe.py` is prepared and
+unrun, awaiting the owner's go-ahead (CR12). No re-check before a coordination decision
+(coordination is parked and gets a burst as one text). An early "yes" ignored-correction
+case is guarded only by instructions. T009 typing-signal question added, not sent.
 
 ## OL1 order loop — implemented offline, 2026-11-16
 

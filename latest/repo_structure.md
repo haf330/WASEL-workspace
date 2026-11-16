@@ -34,6 +34,15 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
+## Message burst files — 2026-11-16
+
+Application: `conversation/topics.py` (`BurstTimings`, `HeldMessage`, `NewerMessage`),
+`conversation/front_door.py` (`run_bursts`, `stale`, `newer`), `memory/topics.py` and schema 19
+(`topic_pending`), `intake/review.py`/`state.py` (multi-message turns), `intake_turn.py`
+(`earlier`), `order_task.py` (`receive_many`), `pickup/conversation.py` (`newer_message`),
+`docs/message-bursts.md`; tests in `tests/integration/test_message_bursts.py`. Workspace:
+`latest/message_bursts_discussion.md`; playground `--bursts` and unrun `live_burst_probe.py`.
+
 ## Order loop files — 2026-11-16
 
 Application: `conversation/front_door.py` (`report_result`, fixed notices), `memory/topics.py`

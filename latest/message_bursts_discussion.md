@@ -80,3 +80,10 @@ finished, voice notes or images, changing existing orders, batch intake.
 B1 revised by the owner to **7 seconds**; B2 revised to **30 seconds**; B3–B8 accepted as
 written ("all the rest is yes"). The numbers above in B1 and B2 are superseded by these.
 Implementation is authorized within this scope.
+
+## Implemented — 2026-11-16
+
+Built and verified offline; see the handoff entry and `WASEL/docs/message-bursts.md`.
+Differences from the plan: B6 covers order confirmation and the pickup request, not yet a
+manager's decision in coordination; the real-model check is prepared
+(`experiments/intake-playground/live_burst_probe.py`) and waits for the owner's go-ahead.

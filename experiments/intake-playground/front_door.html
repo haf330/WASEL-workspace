@@ -58,6 +58,8 @@
 </aside>
 <script>
 let token = null, replyTo = null, busy = false;
+// Replies to held messages and background results arrive later: refresh the view.
+setInterval(() => call("view"), 2000);
 const $ = (id) => document.getElementById(id);
 async function call(action, body = {}) {
   if (busy) return;

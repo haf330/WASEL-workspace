@@ -175,3 +175,24 @@ def test_old_single_account_draft_is_bound_and_rewritten_on_resume(host):
     current = json.loads(host.memory.order_state(topic.topic_id))
     assert current["merchant_id"] == simulated_account().merchant_id
     assert "Here is where you left off" in wasel(host.view())[-1]["text"]
+
+
+def test_burst_option_holds_text_and_handles_it_as_one_turn(tmp_path):
+    """MB1: with bursts on, the page's messages wait and one turn takes them all."""
+    from wasel_core.conversation.topics import BurstTimings
+
+    class BurstApp(FakeApp):
+        def turn(self, session, text, earlier=()):
+            return super().turn(session, " + ".join((*earlier, text)))
+
+    host = fd.FrontDoorHost(BurstApp(), tmp_path / "fd", bursts=BurstTimings())
+    host.menu("order")
+    host.message("Name is Rana")
+    view = host.message("phone 03 111222")
+    assert host.routes[-2:] == ["held", "held"] and view["waiting_messages"] == 2
+    assert len(wasel(view)) == 1  # only the order prompt so far
+    view = host.settle()
+    assert view["waiting_messages"] == 0 and view["burst_error"] is None
+    assert wasel(view)[-1]["text"].endswith("Noted: Name is Rana + phone 03 111222")
+    assert len(wasel(view)) == 2
+    host.runtime.close()

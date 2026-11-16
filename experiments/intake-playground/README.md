@@ -120,6 +120,10 @@ in ignored `scratch/`.
 
 ## Front door page (CR-4a), 2026-11-16
 
+`--bursts` turns on message-burst handling (MB1): text waits 7 s of quiet (30 s longest) and
+a burst is one turn; the page refreshes every 2 s and `/api/fd/settle` handles held messages
+now. `live_burst_probe.py` is the prepared, unrun real-model check (needs the owner's go-ahead).
+
 With `--background-directory`, the background worker reports each order result through this
 front door (OL1): labelled, with a next step, and one follow-up after an unknown result from
 the simulator lookup. Existing front-door directories need `--upgrade-front-door` (schema 18).

@@ -20,6 +20,7 @@ from core import ROOT, Intake
 from pickup import PlaygroundPickup, live_factory, unavailable_view
 from pydantic import ValidationError
 from wasel_core.domain.submission import SubmissionOutcome
+from wasel_core.conversation.topics import BurstTimings
 from wasel_core.intake.replies import submission_reply
 from wasel_runtime.geography.settings import load_credentials_file
 from wasel_runtime.geography.usage import UsageLedger
@@ -307,9 +308,9 @@ class App:
             "intake_closed": True,
         }
 
-    def turn(self, session, text):
+    def turn(self, session, text, earlier=()):
         """The application's order turn (CR-4b step 2), then this page's view."""
-        return run_turn(self, session, text)
+        return run_turn(self, session, text, earlier)
 
     def conversation(self, session):
         return conversation(session)
@@ -355,8 +356,11 @@ def front_door_action(server, path, body):
             ROOT / "scratch/front-door-playground" / time.strftime("%Y%m%dT%H%M%S")
         )
         host = server.front_door = FrontDoorHost(server.app, directory)
+    action = path.removeprefix("/api/fd/")
+    if action == "message" and host.door.bursts is not None:
+        # MB1: a held message never waits behind a running turn.
+        return host.message(str(body.get("text", ""))[:6000], body.get("reply_to"))
     with host.lock:
-        action = path.removeprefix("/api/fd/")
         if action == "view":
             return host.view()
         if action == "message":
@@ -369,6 +373,8 @@ def front_door_action(server, path, body):
             return host.coordination_asks()
         if action == "advance":
             return host.advance(body.get("hours", 0))
+        if action == "settle":
+            return host.settle()
         raise ValueError("Unknown front-door action.")
 
 
@@ -581,6 +587,11 @@ def main():
     parser.add_argument("--backup-provider", default=BACKUP_PROVIDER)
     parser.add_argument("--credentials-file", type=Path, default=ROOT / "WASEL" / ".env")
     parser.add_argument(
+        "--bursts",
+        action="store_true",
+        help="Front door holds text and handles each burst together (7 s wait, 30 s longest).",
+    )
+    parser.add_argument(
         "--front-door-directory",
         type=Path,
         help="Where the /front-door page keeps its topic memory (default under scratch/).",
@@ -675,6 +686,7 @@ def main():
         server.app,
         args.front_door_directory or ROOT / "scratch/front-door-playground" / uuid4().hex,
         upgrade=args.upgrade_front_door,
+        bursts=BurstTimings() if args.bursts else None,
     )
     server.front_door.runtime.start_timer()
     if background:
