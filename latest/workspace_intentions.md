@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## PE1 price correction refused — fix, 2026-11-16
+
+Owner: "Yes, fix it", after the MB1 live run where "wait, make the price 25 USD" was refused
+by the price-evidence check. Bases: app and workspace `main` as published (read from Git).
+Find the exact cause in `intake/grounding.py`, the instructions and the correction loop; make
+a general fix (a principle, not a rule for this sentence), with offline tests. Keep every
+existing ambiguity protection that guards real money mistakes. No paid calls without a new
+go-ahead. Preserve the workbook.
+
 ## MB1 message bursts — design write-up, 2026-11-16
 
 Owner raised that people send several short messages in a row and each is handled alone, and
