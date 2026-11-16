@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 47 of 81.
 
-**Bases:** application `main` `97af5e2`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `c4040e0`; workspace `main` (read the SHA from Git).
+
+## PE1 price corrections — implemented offline, 2026-11-16
+
+Application `c4040e0`. Cause of the MB1 live refusal: under the 2026-10-31 rule only a message
+starting with `تصحيح السعر` could supersede an earlier stated price, so ordinary corrections
+were held for good. Owner accepted revision PE1 (`core_order_intake_discussion.md`): a
+correction the model cites from a later plain merchant message supersedes earlier prices.
+Kept: no-correction changes held, two prices in one message, digit-adjacent commas, hedged
+excerpts, currency conflicts, structured records. One existing test was rewritten to the new
+decision (later negated/quoted/question wording is now the model's judgement). 12 new checks;
+2,283 app tests, 105 playground tests, Ruff, 11 README examples pass. Schema unchanged.
+**Open:** not rerun with a real model (needs a go-ahead); dashboard counts unchanged (47/81).
 
 ## MB1 live check — partly done, 2026-11-16
 

@@ -69,6 +69,10 @@ re-check before order confirmation and pickup requests are implemented and verif
 prepared, needs the owner's go-ahead), the re-check in coordination, real channel. See
 `message_bursts_discussion.md`.
 
+**Price corrections (PE1, 2026-11-16).** A correction cited from a later merchant message
+now supersedes earlier stated prices (owner revision of the 2026-10-31 rule). Verified
+offline; a real-model recheck is open. See `core_order_intake_discussion.md`.
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.

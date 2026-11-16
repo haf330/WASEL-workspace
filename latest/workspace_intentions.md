@@ -21,6 +21,10 @@ which lets only `تصحيح السعر` supersede an earlier price. A fix revise
 it waits for the owner. Finding and proposal PE1 are in `core_order_intake_discussion.md`.
 No code changed.
 
+**Result (owner accepted PE1):** application `c4040e0`; 12 new checks, 2,283 app tests, 105
+playground tests, Ruff and 11 README examples pass. Product docs and handoff updated;
+dashboard note added, counts unchanged. No paid calls; live recheck not run.
+
 ## MB1 message bursts — design write-up, 2026-11-16
 
 Owner raised that people send several short messages in a row and each is handled alone, and
