@@ -51,7 +51,8 @@ against `intake/grounding.py`; no code changed yet.
 - **Risk.** The model could label an unrelated later amount as a price correction; the
   merchant would see the new price in the summary before anything is sent.
 
-Not decided until the owner answers.
+**Accepted by the owner, 2026-11-16 ("Yes, change the rule").** PE1 revises the 2026-10-31
+decision for the cross-message case as written above. Implementation authorized.
 
 ## Owner-approved bounded foreign phone repair — 2026-10-31
 
