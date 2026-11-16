@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Preserve observability inventory for later — intention, 2026-11-16
+
+Owner asks to save the current observability assessment and defer work until the system
+picture is clearer. Bases: application `a83a3b4`, workspace `4d0fdf4` (fetched, unchanged).
+Write one source-backed snapshot of existing records, gaps and limits; link it from the
+handoff/plan and current layout, and note the deferral on the dashboard without adding
+implementation scope or changing totals. Documentation only; no application edits, new
+architecture/tool selection, implementation plan or paid calls. Check links and diffs,
+regenerate the dashboard, commit and publish the workspace record.
+
 ## Hide internal routing from merchant replies — intention, 2026-11-16
 
 Owner asks to fix CR14's routing-status disclosure; batch intake and existing-order
