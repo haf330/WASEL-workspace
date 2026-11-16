@@ -1,8 +1,8 @@
 # MB1 message bursts — discussion
 
 Started 2026-11-16 by the owner: people send several short messages in a row, and handling
-each one alone causes mistakes. Bases: app `a63b533`. Nothing here is implemented. Choices
-B1–B8 are recommendations until the owner accepts them.
+each one alone causes mistakes. Bases: app `a63b533`. Choices settled 2026-11-16 (see
+the end); implementation status is in the handoff.
 
 ## What the code does today (facts)
 
@@ -75,6 +75,8 @@ Layer 1 makes the chat natural and cheaper. Layers 2 and 3 prevent the mistakes.
 Real channel, showing our own "typing…" sign, a model that judges whether the person has
 finished, voice notes or images, changing existing orders, batch intake.
 
-## Open
+## Accepted — owner, 2026-11-16
 
-Owner answers to B1–B8.
+B1 revised by the owner to **7 seconds**; B2 revised to **30 seconds**; B3–B8 accepted as
+written ("all the rest is yes"). The numbers above in B1 and B2 are superseded by these.
+Implementation is authorized within this scope.

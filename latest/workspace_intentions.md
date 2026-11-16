@@ -20,6 +20,12 @@ settles the choices. No real channel capability is assumed. Preserve the workboo
 **Result:** facts, common practice and choices B1–B8 are in `message_bursts_discussion.md`;
 owner answers pending. No product code, tests or paid calls.
 
+**Implementation authorized (2026-11-16):** owner set B1 to 7 s and B2 to 30 s and accepted
+B3–B8. Bases: app `a63b533`, workspace read from Git. Build durable message holding and
+grouping at the front door, multi-message order turns, stale-reply skipping and the re-check
+before irreversible actions; verify offline and with a small real-model check; update
+docs/dashboard; publish both.
+
 ## OL1 finish the order loop — scope inspection, 2026-11-16
 
 Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,
