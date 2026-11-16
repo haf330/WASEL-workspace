@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `47a482b`; workspace `main` (read the SHA from Git).
 
+## CH2 read-only history viewer — scope discussion, 2026-11-16
+
+Both fetched mains match starting app `47a482b` and workspace `d82b4c6`. Intention checkpoint
+`583426a`; inspection recorded in `order_change_history_discussion.md`. Owner answers pending
+on viewer audience/location, selection, confirmed coverage, presentation and access/gaps.
+No product code or implementation reservation yet. Reconciliation is separate from CH1's
+initial-submission timeline and must be treated honestly in any outcome display. Offline,
+synthetic only; no paid calls. Dashboard stays 45/78; workbook preserved.
+
 ## CH1 order change history — implemented offline, 2026-11-16
 
 Application `47a482b` retains accepted changes and supporting merchant messages, exact recorded

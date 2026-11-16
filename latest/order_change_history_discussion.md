@@ -1,5 +1,34 @@
 # Order change history
 
+## CH2 viewer inspection — 2026-11-16, design unsettled
+
+Owner requests a read-only viewer, local synthetic data and offline checks only. No product
+code yet. Audience/location, order selection, confirmed-only coverage, presentation and
+access/incomplete-history treatment require owner answers before implementation.
+
+Evidence at application `47a482b`: `ConfirmedOrderHistory` holds accepted old/new field values,
+revision/application time, supporting merchant texts/quotes and receipt times, exact recorded
+summaries/send results, and correlated approval. Separate confirmation archives can repeat
+earlier changes; they are snapshots, not distinct change events. `complete=False` identifies
+legacy gaps; absent archives and unknown times cannot be reconstructed. Sources are selected
+merchant messages, not a full chat or delivery history. Supplied actor identity is not proof
+of authentication; send results do not prove real delivery.
+
+`SQLiteOrderHistory.timeline(ReviewKey)` reads by merchant/draft and links the matching
+confirmation to `SQLiteSubmissions.load`; it offers no order listing/search or browser UI.
+It is two reads, not an atomic concurrent snapshot. Submission journals retain exact requests,
+translated parameters and attempt events. Reconciliation evidence is separately available in
+`SQLiteReconciliations.load/load_case`; the viewer must distinguish original creation results
+from later recorded lookup results. No saved result is not proof of failure or success.
+
+Existing surfaces: application local admin CLI (`journal-inspect`) and workspace intake
+playground browser pages (`/`, `/front-door`), with mutation routes and model wiring. Proposed:
+an independent application localhost browser viewer for the owner/developer, one merchant
+chosen at startup, confirmed-order list with draft/recorded company references, chronological
+business evidence with expandable technical details, explicit missing/incomplete labels and
+read-only storage. No production roles, company lookup or model calls. These recommendations
+are not accepted scope. Dashboard remains 45/78; no implementation status changed.
+
 ## CH1 — confirmed-order history retained (owner, 2026-11-16)
 
 Owner accepted: “Yes, keep confirmed-order history”, including superseded values,
