@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## MB1 message bursts — design write-up, 2026-11-16
+
+Owner raised that people send several short messages in a row and each is handled alone, and
+asked for a design after a review of common practice. Bases: app `a63b533`, workspace
+`0fd2ef6` or later (read from Git). Planning only: inspect how the front door and each task
+take messages, write the facts, a three-part proposal (grouping wait, catch-up before
+replying, re-check before actions that cannot be undone) and the choices for the owner in
+`latest/message_bursts_discussion.md`. No product code, tests or paid calls until the owner
+settles the choices. No real channel capability is assumed. Preserve the workbook.
+
 ## OL1 finish the order loop — scope inspection, 2026-11-16
 
 Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,
