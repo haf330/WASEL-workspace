@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CP1 connected offline acceptance checkpoint — intention, 2026-11-16
+
+Owner requests the checkpoint proposed after CH2. Bases: app `4c5cd08`, workspace `5717dd1`;
+both fetched mains match. Exercise the existing front-door/order runtime with invented
+messages and controlled model responses: collect, correct, restart, confirm, simulated
+submission, close and inspect retained evidence. Include an unknown creation followed by
+saved reconciliation. Reuse existing interfaces and evidence; build a reusable offline
+runner and concise evidence report, fixing only demonstrated defects within accepted scope.
+No paid/live calls, real company/channel, authentication/retention policy, coordination,
+observability, batch or amendments. Preserve the workbook. Review living/product docs and
+dashboard; commit/publish verified records. Explain integration sequencing without guessing
+Talabetak capabilities or beginning a real adapter.
+
 ## CH2 read-only history viewer — scope inspection, 2026-11-16
 
 **Implementation authorized:** owner accepted all five scope recommendations. Current bases:

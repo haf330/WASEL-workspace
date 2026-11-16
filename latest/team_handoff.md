@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `4c5cd08`; workspace `main` (read the SHA from Git).
 
+## CP1 offline acceptance checkpoint — active, 2026-11-16
+
+Owner: haf330's session; both `main`, app base `4c5cd08`, workspace base `5717dd1`.
+Connected synthetic collect/correct/restart/confirm/submit/close/history check, plus saved
+unknown-to-reconciliation evidence. Controlled model responses only; no paid calls or real
+integration. Reusable experiment/report; only source-backed accepted-scope fixes if needed.
+Coordination, geography changes, workbook, observability, batch, amendments and production
+auth/retention excluded. Publish this intention/reservation before substantive work.
+
 ## CH2 read-only history viewer — implemented offline, 2026-11-16
 
 Application `4c5cd08`: independent localhost browser viewer, one merchant fixed at startup,
