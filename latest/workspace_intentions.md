@@ -25,9 +25,16 @@ publish the implementation reservation before implementation. Synthetic local da
 checks only; no paid calls, real authentication/retention, company actions, observability,
 batch intake or amendments. Preserve the unrelated route-plan workbook.
 
-**Inspection result:** source-backed findings and recommendations recorded in the CH2
-discussion; owner scope answers pending. No product code, tests or paid calls. Application
+**Initial inspection result (before owner acceptance):** source-backed findings and
+recommendations recorded in the CH2 discussion; owner scope answers pending. No product code, tests or paid calls. Application
 unchanged; dashboard status unchanged (45/78). Implementation reservation follows agreement.
+
+**Implementation result:** application `4c5cd08`; 16 new checks, 2,231 app and 97 playground
+tests, Ruff and 11 README examples pass. Desktop/mobile browser checked; source expansion
+and empty search work. Product/living documents updated. Dashboard 46/79 regenerated and
+structurally checked; pre-existing dashboard quote syntax defect corrected. Schema 17 remains.
+No paid calls, company actions, production auth/retention or deferred feature work. Workbook
+preserved. Reservation closed; publish paired main commits after final remote refresh.
 
 ## CH1 retained confirmed-order history — intention, 2026-11-16
 

@@ -102,7 +102,7 @@
   --red: light-dark(rgb(224 46 42), rgb(255 103 100));
   --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
   --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
-  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-1: var(--primary);
   --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
   --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
   --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
@@ -1677,66 +1677,20 @@ html&gt;body{padding:0}&lt;/style&gt;
       postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
     });
   };
-  const bindingElement = document.getElementById(&quot;codex-visualization-bindings&quot;);
   const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
-  const fileElement = document.getElementById(&quot;codex-preview-files&quot;);
   const connectorGlobals = {};
-  if (bindingElement != null || mockElement != null || fileElement != null) {
-    const bindings = parse(bindingElement?.textContent ?? &quot;{}&quot;);
-    bindingElement?.remove();
-    const values = new Map();
-    for (const [name, binding] of Object.entries(bindings)) {
-      if (binding.type === &quot;json&quot;) values.set(name, structuredClone(binding.value));
-    }
-    const pending = [bindings];
-    while (pending.length) {
-      const object = pending.pop();
-      Object.freeze(object);
-      for (const child of Object.values(object)) {
-        if (child !== null &amp;&amp; typeof child === &quot;object&quot;) pending.push(child);
-      }
-    }
-    const updates = [];
-    if (mockElement != null) {
-      const mocks = Object.entries(parse(mockElement.textContent));
-      mockElement.remove();
-      for (const [name, value] of mocks) {
-        values.set(name, value);
-        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;json&quot;, value } });
-      }
-    }
-    if (fileElement != null) {
-      const files = parse(fileElement.textContent);
-      fileElement.remove();
-      const blobs = new Map();
-      const urls = [];
-      for (const [name, binding] of Object.entries(bindings)) {
-        if (binding.type !== &quot;file&quot; || !hasOwn(files, binding.path)) continue;
-        const file = files[binding.path];
-        let blob = blobs.get(binding.path);
-        if (blob == null) {
-          const bytes = Uint8Array.fromBase64?.(file.base64) ??
-            Uint8Array.from(atob(file.base64), (char) =&gt; char.charCodeAt(0));
-          blob = new Blob([bytes], { type: file.mimeType });
-          blobs.set(binding.path, blob);
-        }
-        const url = URL.createObjectURL(blob);
-        urls.push(url);
-        values.set(name, { name: file.name, blob, url });
-        updates.push({ name, revision: 1, state: &quot;ready&quot;, value: { type: &quot;file&quot;, ...file } });
-      }
-      globalThis.addEventListener(&quot;pagehide&quot;, (event) =&gt; {
-        // A persisted pagehide can restore this same document and its subscriptions.
-        if (event.persisted) return;
-        for (const url of urls) URL.revokeObjectURL(url);
-        urls.length = 0;
-      });
-    }
-    if (mockElement != null || fileElement != null) connectorGlobals.visualizationData = { updates };
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
     connectorGlobals.visualization = {
-      get bindings() {
-        return bindings;
-      },
       /** @param {string} name @param {(value: unknown) =&gt; void} callback */
       onData(name, callback) {
         if (typeof callback !== &quot;function&quot;) {
@@ -1748,7 +1702,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           // oxlint-disable-next-line no-console -- Keep authored callback failures local.
           console.error(&quot;Live visualization data callback failed&quot;, error);
         }
-        // A static preview delivers the current value once per subscription.
+        // A static preview delivers the current fixture once per subscription.
         return () =&gt; {};
       },
     };
@@ -2011,6 +1965,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;p class=&quot;text-small&quot;&gt;3 Nov: the Stage 4 agent now investigates: on our 12 invented hidden-cause scenarios it found the true cause in 26 of 36 runs, against 7 of 35 before. Delay triggers are not built.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;3 Nov: Stage 4 increment 3 is locally committed with case-scoped reply attribution and durable ambiguity holds. All 1,861 application tests pass. The current model routed 17/24 invented replies as expected; one inexpensive alternate routed 20/24 but missed every Arabic split reply and cost more. Remote publication and model-quality acceptance are pending; delay triggers are not built yet.&lt;/p&gt;
   &lt;p class=&quot;text-small&quot;&gt;1 Nov: a tool-loop resolver replaced and removed the previous geographic resolver: 138/150 correct on the 50-address answer key, held-out 81/90 with 4 wrong routes, so Stage 1 acceptance is deferred; the geographic spending cap was removed; Stage 3 S3-1 adds simulated pickup reads, branch routing, saved pickup requests and one recorded notice; S3-2 adds the model-read merchant confirmation conversation (live-checked: 0 critical sends, 46/48 actions). 31 Oct company-first retrieval is superseded. 30 Oct: explicit synthetic intake now confirms before WASEL saving, background geography and combined company handoff. Two verified local items are tracked separately from incomplete real integrations and broad model acceptance. Unresolved results retain partial fields; Talabetak owns review. Legacy shared checking remains available for other compositions.&lt;/p&gt;
+  &lt;p class=&quot;text-small&quot;&gt;16 Nov CH2: read-only local synthetic order-history viewer implemented and checked. One merchant, confirmed orders, exact evidence, separate initial submission and saved reconciliation, explicit legacy gaps. 2,231 application and 97 playground tests pass; desktop/mobile browser checked. No paid calls or production authentication/retention.&lt;/p&gt;
   &lt;div class=&quot;map-legend text-small&quot;&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch done&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Implemented&lt;/span&gt;
     &lt;span class=&quot;map-key&quot;&gt;&lt;span class=&quot;map-swatch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Planned&lt;/span&gt;
@@ -2096,7 +2051,8 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;order-task-runtime&#x27;, label:&#x27;Application order task + draft timer (CR-4b)&#x27;, kind:&#x27;Synthetic runtime&#x27;, done:true, detail:&#x27;Application OrderTask checkpoints active order state, restores the original order identity and real drafts, checks the current merchant/actor and recipient, and clears task payloads on close/delete. FrontDoorRuntime serializes incoming turns and automatic CR7 ticks (startup + every 60 s); timer errors stop the timer and are visible to the host. Playground uses both; schema 16 needs explicit upgrade.&#x27;, evidence:&#x27;2026-11-15: 11 new application checks for real-state restart/reopen, reminder/expiry, cleanup, wrong account/person, missing state, failed restore, upgrade and timer failure/serialization. 2,192 application tests, 97 playground tests (including the moved turn across restart and simulated submission), 55 harness checks, Ruff and 11 README examples pass. No model reasoning changed. Step-2 intake-only live replay passed in 2 calls, USD 0.000603715; CR14 final composition live paths completed (9 calls, USD 0.004708780); local harness assertion fixed without repeating confirmation, deadline-date defect corrected offline (2 new regression cases; 2,194 app tests), CR15 now protects the fresh-summary confirmation in code and strengthens other reply instructions (6 new checks, 2,200 app tests, 97 playground tests); owner kept verification offline, broader model wording not live-verified. Single-process synthetic runtime, no real channel or exactly-once channel recovery.&#x27;},
       {id:&#x27;router&#x27;, label:&#x27;Operation routing + conversation state&#x27;, kind:&#x27;Workflow&#x27;, done:false, detail:&#x27;Route explicit menu choices and relevant events to intake, amendment, pickup or exceptions. Track the active operation, pending questions, completion, language and instructions during submission.&#x27;, evidence:&#x27;CR-1 to CR-3 built (separate green items); the playground /front-door page routes real intake and pickup (CR-4a, live-checked). CR-4b steps 1–2 restore real order state and run the application order turn with usage-ledger reservations. Step-2 post-move intake-only replay passed (2 calls); application task/timer composition is offline-checked in the separate CR-4b item. CR14 checked its restart/confirmation and draft timer paths live. CR15 protects the fresh-summary reply in code; broader reply instruction changes await a later live check at the owner request. No real channel exists. Initial submission has separate durable execution claims; it does not queue later instructions.&#x27;},
       {&quot;id&quot;: &quot;conversation-store&quot;, &quot;label&quot;: &quot;Conversation memory + resumption&quot;, &quot;kind&quot;: &quot;Persistence&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;Retain source messages and enough operation state to resume multi-message work and safe recovery. Decide incomplete-input storage/retention before implementing it.&quot;, &quot;evidence&quot;: &quot;Synthetic SQLite operation/message storage and separate initial submission claims exist. Actual multi-message conversation execution/resumption remains incomplete; T001/real retention open.&quot;},
-      {id:&#x27;confirmed-order-history&#x27;, label:&#x27;Retained confirmed-intake history&#x27;, kind:&#x27;Synthetic persistence&#x27;, done:true, detail:&#x27;CH1: accepted field changes, supporting merchant messages, recorded summaries and exact approval survive task close. Archive before handoff; failure blocks enqueue/submission. Draft copies follow cleanup. Separate archive per confirmation, local timeline joins existing submission evidence; no UI, real authentication or production retention approval.&#x27;, evidence:&#x27;Schema 17, domain/order_history.py, intake/history.py and memory/order_history.py. 15 new checks; 2,215 app and 97 playground tests, Ruff and README examples pass. Old checkpoints explicitly incomplete. Offline only; no model behavior change.&#x27;},
+      {id:&#x27;confirmed-order-history&#x27;, label:&#x27;Retained confirmed-intake history&#x27;, kind:&#x27;Synthetic persistence&#x27;, done:true, detail:&#x27;CH1: accepted field changes, supporting merchant messages, recorded summaries and exact approval survive task close. Archive before handoff; failure blocks enqueue/submission. Draft copies follow cleanup. Separate archive per confirmation, local timeline joins existing submission evidence; CH2 viewer tracked separately. No real authentication or production retention approval.&#x27;, evidence:&#x27;Schema 17, domain/order_history.py, intake/history.py and memory/order_history.py. 15 new checks; 2,215 app and 97 playground tests, Ruff and README examples pass. Old checkpoints explicitly incomplete. Offline only; no model behavior change.&#x27;},
+      {id:&#x27;order-history-viewer&#x27;, label:&#x27;Read-only confirmed-order viewer&#x27;, kind:&#x27;Local synthetic UI&#x27;, done:true, detail:&#x27;CH2: independent localhost browser viewer for owner/developers. One merchant fixed at startup; search confirmed orders by customer, date or reference. Chronological accepted changes, merchant sources, exact summaries and approval, linked initial submission and separate saved reconciliation. Legacy gaps and unknown times explicit. Read-only SQLite snapshot per page; no editing, retries, company/model calls or production authentication/retention.&#x27;, evidence:&#x27;16 new offline checks; 2,231 application tests, 97 playground tests, Ruff and 11 README examples pass. Desktop and 390 px mobile browser checks, source expansion and empty search pass. Database bytes unchanged on reads; SQL write attempts and HTTP mutation methods refused; fixed merchant isolation and concurrent-read snapshot checked. Schema stays 17.&#x27;},
       {&quot;id&quot;: &quot;audit&quot;, &quot;label&quot;: &quot;Field-change / lifecycle history&quot;, &quot;kind&quot;: &quot;Persistence&quot;, &quot;done&quot;: false, &quot;detail&quot;: &quot;Retain who changed which details, confirmation evidence and prior request/case snapshots. Domain fingerprints alone are not retained history or authenticated evidence.&quot;, &quot;evidence&quot;: &quot;Append-only metadata audit and CH1 confirmed-intake business evidence exist (separate green item). Full lifecycle history, real actor authentication and real-data retention remain incomplete.&quot;},
       {id:&#x27;batch&#x27;, label:&#x27;Batch / spreadsheet intake&#x27;, kind:&#x27;Workflow&#x27;, done:false, detail:&#x27;Process at most 10 individual orders for one merchant. Support CSV/spreadsheets, per-order corrections/removal, selected or collective confirmation, duplicate warnings and partial success without a batch business ID.&#x27;, evidence:&#x27;Deferred by owner on 2026-11-16 (CR15); future scope retained. No batch parser, workflow, or retry/reconciliation orchestration exists.&#x27;},
       {id:&#x27;amend&#x27;, label:&#x27;Existing-order amendments&#x27;, kind:&#x27;Workflow&#x27;, done:false, detail:&#x27;After creation, update the actual existing order through supported company operations. Repeat affected checks, full updated summary and confirmation; account for concurrent changes and printed/routed details.&#x27;, evidence:&#x27;Deferred by owner on 2026-11-16 (CR15); future scope retained. Editable fields, allowed statuses and amendment support unverified · T003.&#x27;},
@@ -2113,7 +2069,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;pickup-playground&#x27;, label:&#x27;Try pickup in the playground&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;S3-3: a Request pickup button in the intake playground stands in for the company menu and runs the S3-2 pickup conversation against the playground\&#x27;s simulated company, with test controls (website order, mark collected) and an inspector for the request, notes, branch notice and per-turn cost.&#x27;, evidence:&#x27;Workspace only (application code unchanged; doc line 0c5c3c8). 7 new scripted host tests; 85 playground tests and 54 offline checks pass. Live smoke run in the browser: intake order created, pickup requested, two merchant notes, confirmed; exactly one notice to the invented branch manager, about $0.0004 reported. Simulated company and recording messaging only; the real menu/router and repeat-request policy remain open.&#x27;},
       {id:&#x27;coordination-records&#x27;, label:&#x27;Simulated coordination reads + durable records&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 increment 1: order step history and CRM cancellation rejections through a company port, implemented only by the simulator with invented statuses; virtual holders; per-branch late and no-action limits, default 72 hours; SQLite schema 7 with cases, one thread per person, attributed claims, messages and deadlines; messages claimed before sending and never repeated. No agent, model call or trigger.&#x27;, evidence:&#x27;Application 4978c0e: 58 new tests and 1,782 total pass, covering restart, repeated keys, concurrent callers, an interrupted send and a killed process, merchant and thread scoping, and invalid data; Ruff and README examples pass. Simulated company and recording messaging only (T009 open).&#x27;},
       {id:&#x27;coordination-agent&#x27;, label:&#x27;Coordination agent on rejected cancellations (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4: since 2026-11-14 the application runs one agent, the case investigator (wasel_core.coordination.investigation), behind the same coordinator; the old tool-loop agent and the decision and review agents were removed. Woken by a rejection, a reply or a deadline, it re-reads the order each time and names roles, never addresses. Code keeps the shared guards: attributed quotes, the manager\&#x27;s own words to decide, a newer company step or the manager\&#x27;s words to close, fixed reminders, manager silence flags the case, and outages and crashes resume without repeating a message.&#x27;, evidence:&#x27;Application 0b111be on merged main (f0ac3c3): 1,910 tests pass, Ruff check and format clean. Decide inputs byte-identical to the experiment on all 12 question-set points (IDs and times masked). Live R149 on the app agent: 36 of 36 acceptable on the 12 approved points x 3, $0.0318, matching R147. Earlier 17-scenario regression evidence (4439ff5) was for the removed agent. Invented scenarios and simulated company and messaging only (T009 open).&#x27;},
-      {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 implementation: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Model-quality acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Router (application f8f00c1, 2026-11-15): taps, reply-to and the one waiting case place replies by code; otherwise Luna sees each case&#x27;s own conversation and must agree on three tries; a hold offers one tap per order. Live check on 21 approved invented items (M123): 11 of 14 right, 3 held, 0 wrong. M127 question-matching instructions: same on the 21, 8 of 12 on the held-out set, 0 wrong. Decisions API tried and dropped (M121/M122). Pending: the 1-in-10 hold bar and a real channel for taps and reply-to (T009).&#x27;},
+      {id:&#x27;coordination-reply-attribution&#x27;, label:&#x27;Multi-case reply attribution and isolation&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:false, detail:&#x27;Stage 4 increment 3 implementation: save one person-thread reply; attach exact excerpts only to eligible cases; hold ambiguous or contradictory replies and resolve them with later explicit clarification. Case reads expose only assigned words. Model-quality acceptance of the clarification rate remains open.&#x27;, evidence:&#x27;Router (application f8f00c1, 2026-11-15): taps, reply-to and the one waiting case place replies by code; otherwise Luna sees each case\&#x27;s own conversation and must agree on three tries; a hold offers one tap per order. Live check on 21 approved invented items (M123): 11 of 14 right, 3 held, 0 wrong. M127 question-matching instructions: same on the 21, 8 of 12 on the held-out set, 0 wrong. Decisions API tried and dropped (M121/M122). Pending: the 1-in-10 hold bar and a real channel for taps and reply-to (T009).&#x27;},
       {id:&#x27;coordination-order-data&#x27;, label:&#x27;Simulated order details for the investigator&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Current and first-submitted order values through the coordination port, implemented only by the simulator, and earlier cases on an order. The investigator reads them through its order_details and earlier_cases checks. The separate phone-comparison tool was removed with the old agent on 2026-11-14.&#x27;, evidence:&#x27;Application 70b4515, then 0b111be: tests, full suite and Ruff pass. Real company data unverified (T009).&#x27;},
       {id:&#x27;coordination-investigation&#x27;, label:&#x27;Agent investigates where the problem lies&#x27;, kind:&#x27;LLM workflow&#x27;, done:true, detail:&#x27;The case investigator asks each person\&#x27;s own account first, tests the possible causes in a cause-based playbook, stops asking once a cause is established, does what that cause allows, then reports to the Branch Manager with a fixed-section report, carries out bounded manager tasks and follows through (owner M45-M50 and 2026-11-13/14 decisions). Moved from the workspace experiment into the application on 2026-11-14. Rejected cancellations only, invented data and simulator.&#x27;, evidence:&#x27;Live on 12 invented hidden-cause scenarios x 3 (experiment): true cause found in 26 of 36, old agent 7 of 35. Frozen 12-point question set: R147 36/36 on the experiment, R149 36/36 on the application. Owner-played R143-R148 informed the fixes. Scenarios and grading are our own; not a pass mark or reliability claim.&#x27;},
       {id:&#x27;coordination-delay&#x27;, label:&#x27;Delay and clock coordination (live-checked)&#x27;, kind:&#x27;Synthetic workflow&#x27;, done:true, detail:&#x27;Stage 4 delay plan D1-D5: simulated Delayed events and per-branch late and no-action clocks open one case per order; the shared case investigator runs a delay rules card (cancellation priority in mixed cases), asks the current holder first (branch staff for a branch holder, facts only, no details check), watches an agreed next step quietly without messages or model calls, reports the four M68 situations to the Branch Manager, and closes on a matching newer company step. Simulated company and recording messaging only.&#x27;, evidence:&#x27;Application 00559df and later: 2,028 tests pass. Live plays R150 (No Answer, quiet watch then close), R155 (wrong number, order-change report), R156 (clock handover, quiet watch then close) and branch-holder cancellations R151-R154. Cancellation regression R157: 35 acceptable, 1 other of 36 (R149: 36). Approved delay question set R158: 24 of 24 under M112/M114. Self-played invented scenarios; real company events and messaging unverified (T009).&#x27;},
@@ -2136,7 +2092,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       {id:&#x27;main&#x27;, rows:[[&#x27;wa-entry&#x27;,&#x27;web-entry&#x27;],[&#x27;wa-context&#x27;,&#x27;web-context&#x27;],[&#x27;account&#x27;],[&#x27;wa-intake&#x27;,&#x27;web-input&#x27;],[&#x27;order&#x27;],[&#x27;validation-contract&#x27;],[&#x27;collection-checks&#x27;,&#x27;shared-checking&#x27;],[&#x27;checks&#x27;],[&#x27;company-checks&#x27;],[&#x27;wa-summary&#x27;,&#x27;web-confirm&#x27;],[&#x27;review-confirmation&#x27;],[&#x27;confirmed-background&#x27;],[&#x27;geo-operation-contract&#x27;],[&#x27;geo-engine&#x27;],[&#x27;geo-result&#x27;],[&#x27;creation-contract&#x27;],[&#x27;initial-submission&#x27;],[&#x27;wa-submit&#x27;,&#x27;web-create&#x27;],[&#x27;lookup-contract&#x27;],[&#x27;bounded-reconciliation&#x27;],[&#x27;outcome&#x27;],[&#x27;case&#x27;],[&#x27;case-storage-contract&#x27;],[&#x27;persist&#x27;],[&#x27;merchant-outcome&#x27;],[&#x27;report&#x27;]], edges:[
         [&#x27;wa-entry&#x27;,&#x27;wa-context&#x27;],[&#x27;web-entry&#x27;,&#x27;web-context&#x27;],[&#x27;wa-context&#x27;,&#x27;account&#x27;],[&#x27;web-context&#x27;,&#x27;account&#x27;],[&#x27;account&#x27;,&#x27;wa-intake&#x27;],[&#x27;account&#x27;,&#x27;web-input&#x27;],[&#x27;wa-intake&#x27;,&#x27;order&#x27;],[&#x27;web-input&#x27;,&#x27;order&#x27;],[&#x27;order&#x27;,&#x27;collection-checks&#x27;],[&#x27;web-input&#x27;,&#x27;shared-checking&#x27;],[&#x27;collection-checks&#x27;,&#x27;checks&#x27;],[&#x27;validation-contract&#x27;,&#x27;shared-checking&#x27;],[&#x27;shared-checking&#x27;,&#x27;checks&#x27;],[&#x27;checks&#x27;,&#x27;company-checks&#x27;],[&#x27;confirmed-background&#x27;,&#x27;geo-operation-contract&#x27;],[&#x27;geo-operation-contract&#x27;,&#x27;geo-engine&#x27;],[&#x27;geo-engine&#x27;,&#x27;geo-result&#x27;],[&#x27;company-checks&#x27;,&#x27;wa-summary&#x27;],[&#x27;company-checks&#x27;,&#x27;web-confirm&#x27;],[&#x27;geo-result&#x27;,&#x27;creation-contract&#x27;],[&#x27;geo-result&#x27;,&#x27;web-confirm&#x27;],[&#x27;wa-summary&#x27;,&#x27;review-confirmation&#x27;],[&#x27;review-confirmation&#x27;,&#x27;confirmed-background&#x27;],[&#x27;creation-contract&#x27;,&#x27;initial-submission&#x27;],[&#x27;initial-submission&#x27;,&#x27;wa-submit&#x27;],[&#x27;web-confirm&#x27;,&#x27;web-create&#x27;],[&#x27;wa-submit&#x27;,&#x27;outcome&#x27;],[&#x27;web-create&#x27;,&#x27;outcome&#x27;],[&#x27;lookup-contract&#x27;,&#x27;bounded-reconciliation&#x27;],[&#x27;bounded-reconciliation&#x27;,&#x27;outcome&#x27;],[&#x27;outcome&#x27;,&#x27;case&#x27;],[&#x27;case&#x27;,&#x27;case-storage-contract&#x27;],[&#x27;case-storage-contract&#x27;,&#x27;persist&#x27;],[&#x27;persist&#x27;,&#x27;merchant-outcome&#x27;],[&#x27;merchant-outcome&#x27;,&#x27;report&#x27;]
       ], loops:[[&#x27;wa-summary&#x27;,&#x27;checks&#x27;]]},
-      {id:&#x27;support&#x27;, rows:[[&#x27;batch-input-contract&#x27;,&#x27;exception-contract&#x27;],[&#x27;logistics-contract&#x27;,&#x27;messaging-contract&#x27;],[&#x27;memory-contract&#x27;],[&#x27;operation-memory-store&#x27;,&#x27;audit-store&#x27;],[&#x27;submission-journal-store&#x27;],[&#x27;package&#x27;,&#x27;interfaces&#x27;],[&#x27;configuration&#x27;,&#x27;company-client&#x27;],[&#x27;geo-evidence-contract&#x27;],[&#x27;geo-data&#x27;,&#x27;geo-providers&#x27;],[&#x27;transient-intake&#x27;],[&#x27;router&#x27;,&#x27;conversation-store&#x27;],[&#x27;front-door&#x27;,&#x27;merchant-hold&#x27;],[&#x27;drafts&#x27;],[&#x27;order-task-runtime&#x27;],[&#x27;confirmed-order-history&#x27;],[&#x27;audit&#x27;,&#x27;batch&#x27;],[&#x27;amend&#x27;,&#x27;review&#x27;],[&#x27;receipt&#x27;,&#x27;simulator&#x27;],[&#x27;stage0-ci&#x27;],[&#x27;live-tests&#x27;,&#x27;deployment&#x27;]], edges:[], loops:[]},
+      {id:&#x27;support&#x27;, rows:[[&#x27;batch-input-contract&#x27;,&#x27;exception-contract&#x27;],[&#x27;logistics-contract&#x27;,&#x27;messaging-contract&#x27;],[&#x27;memory-contract&#x27;],[&#x27;operation-memory-store&#x27;,&#x27;audit-store&#x27;],[&#x27;submission-journal-store&#x27;],[&#x27;package&#x27;,&#x27;interfaces&#x27;],[&#x27;configuration&#x27;,&#x27;company-client&#x27;],[&#x27;geo-evidence-contract&#x27;],[&#x27;geo-data&#x27;,&#x27;geo-providers&#x27;],[&#x27;transient-intake&#x27;],[&#x27;router&#x27;,&#x27;conversation-store&#x27;],[&#x27;front-door&#x27;,&#x27;merchant-hold&#x27;],[&#x27;drafts&#x27;],[&#x27;order-task-runtime&#x27;],[&#x27;confirmed-order-history&#x27;,&#x27;order-history-viewer&#x27;],[&#x27;audit&#x27;,&#x27;batch&#x27;],[&#x27;amend&#x27;,&#x27;review&#x27;],[&#x27;receipt&#x27;,&#x27;simulator&#x27;],[&#x27;stage0-ci&#x27;],[&#x27;live-tests&#x27;,&#x27;deployment&#x27;]], edges:[], loops:[]},
       {id:&#x27;later&#x27;, rows:[[&#x27;pickup-entry&#x27;,&#x27;exception-entry&#x27;],[&#x27;pickup-orders&#x27;,&#x27;exception-case&#x27;],[&#x27;pickup-dispatch&#x27;,&#x27;interviews&#x27;],[&#x27;pickup-local&#x27;,&#x27;decision-report&#x27;],[&#x27;pickup-conversation&#x27;,&#x27;coordination-records&#x27;],[&#x27;pickup-playground&#x27;,&#x27;coordination-agent&#x27;],[&#x27;coordination-reply-attribution&#x27;,&#x27;coordination-delay&#x27;],[&#x27;coordination-order-data&#x27;,&#x27;coordination-investigation&#x27;]], edges:[[&#x27;pickup-entry&#x27;,&#x27;pickup-orders&#x27;],[&#x27;pickup-orders&#x27;,&#x27;pickup-dispatch&#x27;],[&#x27;exception-entry&#x27;,&#x27;exception-case&#x27;],[&#x27;exception-case&#x27;,&#x27;interviews&#x27;],[&#x27;interviews&#x27;,&#x27;decision-report&#x27;],[&#x27;coordination-agent&#x27;,&#x27;coordination-reply-attribution&#x27;]], loops:[]}
     ];
     const tracked = items.filter(item =&gt; item.tracked !== false);
@@ -2264,42 +2220,15 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/script&gt;
 &lt;/div&gt;
 
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
 (() =&gt; {
-  let positioningReady = window.FloatingUIDOM
-    ? Promise.resolve(window.FloatingUIDOM)
-    : null;
-  const loadScript = (src) =&gt; new Promise((resolve, reject) =&gt; {
-    const script = document.createElement(&quot;script&quot;);
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = () =&gt; {
-      script.remove();
-      reject(new Error(&quot;Could not load tooltip positioning&quot;));
-    };
-    document.head.appendChild(script);
-  });
-  const loadPositioning = async () =&gt; {
-    const domUrl = &quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;;
-    const preload = document.createElement(&quot;link&quot;);
-    preload.rel = &quot;preload&quot;;
-    preload.as = &quot;script&quot;;
-    preload.href = domUrl;
-    document.head.appendChild(preload);
-    try {
-      if (window.FloatingUICore == null) {
-        await loadScript(&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;);
-      }
-      await loadScript(domUrl);
-      return window.FloatingUIDOM;
-    } finally {
-      preload.remove();
-    }
-  };
-  const getPositioning = () =&gt; positioningReady ??= loadPositioning().catch((error) =&gt; {
-    positioningReady = null;
-    throw error;
-  });
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
   const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
   const tooltipId = `codex-visualization-tooltip-${
     window.crypto?.randomUUID?.() ?? Date.now().toString(36)
@@ -2383,7 +2312,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       skipDelayUntil = Date.now() + skipDelay;
     }
   };
-  const updatePosition = (trigger, floating, { computePosition, flip, offset, shift, size }) =&gt; {
+  const updatePosition = (trigger, floating) =&gt; {
     const request = ++positionRequest;
     void computePosition(trigger, floating, {
       middleware: [
@@ -2438,14 +2367,8 @@ html&gt;body{padding:0}&lt;/style&gt;
     document.body.appendChild(floating);
     activeTrigger = trigger;
     setDescribedBy(trigger, true);
-    const request = positionRequest;
-    void getPositioning().then((positioning) =&gt; {
-      if (request !== positionRequest || !trigger.isConnected) return;
-      autoUpdateCleanup = positioning.autoUpdate(trigger, floating, () =&gt; {
-        updatePosition(trigger, floating, positioning);
-      });
-    }).catch(() =&gt; {
-      if (request === positionRequest) closeTooltip(false);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
     });
   };
   const requestOpen = (trigger, immediate = false) =&gt; {

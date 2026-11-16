@@ -26,25 +26,24 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 45 of 78.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 46 of 79.
 
-**Bases:** application `main` `47a482b`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `4c5cd08`; workspace `main` (read the SHA from Git).
 
-## CH2 read-only history viewer — scope discussion, 2026-11-16
+## CH2 read-only history viewer — implemented offline, 2026-11-16
 
-**Active reservation:** haf330's session, both `main`; app base `47a482b`, workspace base
-`3fb1000`. Owner accepted all five viewer choices; see CH2 decision. Scope: independent
-application localhost viewer, fixed merchant, confirmed orders, read-only synthetic evidence
-and saved reconciliation. Offline only. Geography, coordination, workbook, batch, amendments,
-observability and real authentication/retention excluded. Implementation starts after this
-reservation is published.
-
-Both fetched mains match starting app `47a482b` and workspace `d82b4c6`. Intention checkpoint
-`583426a`; inspection recorded in `order_change_history_discussion.md`. Owner answers pending
-on viewer audience/location, selection, confirmed coverage, presentation and access/gaps.
-No product code or implementation reservation yet. Reconciliation is separate from CH1's
-initial-submission timeline and must be treated honestly in any outcome display. Offline,
-synthetic only; no paid calls. Dashboard stays 45/78; workbook preserved.
+Application `4c5cd08`: independent localhost browser viewer, one merchant fixed at startup,
+confirmed-order search, chronological exact business evidence and expandable sources/technical
+records. Single SQLite read-only snapshot per page; no mutation routes or model/company calls.
+Initial submission and later saved reconciliation stay distinct. Legacy/missing history and
+unknown times explicit; repeated confirmation snapshots do not duplicate change events.
+16 new checks; 2,231 app tests, 97 playground tests, Ruff and 11 README examples pass.
+Desktop/mobile browser, source expansion and empty search checked. Dashboard 46/79,
+regenerated and structurally checked; fixed a pre-existing unescaped apostrophe that broke
+its JavaScript. No new dashboard browser QA. Schema stays 17. Reservation closed.
+Production authentication/retention, full lifecycle history, observability, batch and amendments
+remain deferred. Workbook preserved; no paid calls. Published pairing: verify actual remote
+refs after pushing; workspace SHA comes from Git.
 
 ## CH1 order change history — implemented offline, 2026-11-16
 

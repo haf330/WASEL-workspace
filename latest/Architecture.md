@@ -25,7 +25,11 @@ channel are unverified (T001–T007).
 changes, supporting merchant messages, recorded summaries and exact approval evidence before
 handoff. The immutable archive survives task closure; draft copies follow draft cleanup.
 A trusted local read joins existing submission evidence. Legacy checkpoints are marked
-incomplete. Real-data retention and a history UI remain outside this increment. See
+incomplete. CH2 adds a separate localhost browser viewer for owner/developer inspection, with a fixed
+merchant scope, confirmed-order search and expandable business evidence. It uses a single
+read-only SQLite snapshot per page and distinguishes initial submission from later saved
+reconciliation. Legacy/missing evidence stays explicit; there are no action routes or model/
+company calls. Real authentication and real-data retention remain unapproved. See
 `order_change_history_discussion.md`.
 
 **Geography (Stage 1).** `wasel_core.geography.tool_loop.ToolLoopResolver`: company-area

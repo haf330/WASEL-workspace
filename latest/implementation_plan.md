@@ -39,8 +39,12 @@ of CR15. Batch intake and existing-order changes remain deferred. Real channel i
 implemented with an idempotent immutable store, legacy-incomplete marking and a local read
 linked to submission evidence. Storage failure blocks handoff. Verified with 15 new cases,
 2,215 application tests, 97 playground tests, lint/format and README examples. Owner-approved
-retention applies after confirmed task close; draft cleanup stays in force. No new model calls,
-history UI or production retention approval. Full lifecycle history remains incomplete.
+retention applies after confirmed task close; draft cleanup stays in force. No new model calls or
+production retention approval. CH2 now adds the read-only local synthetic browser viewer:
+fixed merchant, confirmed-order selection, exact evidence and separate initial/reconciliation
+outcomes, with explicit legacy gaps. No company/model calls or production authentication.
+Verified: 16 new checks, 2,231 application and 97 playground tests, Ruff and 11 README
+examples; desktop/mobile browser checks pass. Full lifecycle history remains incomplete.
 See `order_change_history_discussion.md`.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
@@ -57,7 +61,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 45 of 78 tracked items. Item counts are not estimates of effort or production
+count is 46 of 79 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

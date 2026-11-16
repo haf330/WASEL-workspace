@@ -36,7 +36,12 @@ Application: `domain/order_history.py` validates retained business evidence;
 `intake/history.py` builds it from accepted changes and summary snapshots;
 `memory/order_history.py` stores immutable confirmation archives (schema 17) and reads a
 local timeline linked to existing submission records. Product usage: `docs/order-history.md`.
-Workspace decision and limits: `latest/order_change_history_discussion.md`; synthetic
+`memory/history_view.py` reads one merchant's confirmed records in a read-only SQLite snapshot;
+`wasel_runtime/order_history_viewer.py` serves the independent localhost viewer, with escaped
+server-rendered evidence in `history_page.py`. `tests/integration/test_history_viewer.py`
+checks evidence, legacy/outcome states and read-only boundaries.
+Workspace decision and limits: `latest/order_change_history_discussion.md`; interface context
+and visual record: `latest/history-viewer/{PRODUCT,DESIGN}.md`; synthetic
 composition remains in `experiments/intake-playground/workflow.py`.
 
 ## Geography review artifacts — 2026-11-15

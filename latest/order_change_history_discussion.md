@@ -16,11 +16,29 @@ initial submission and later reconciliation evidence, presenting their different
 Completion: scoped selection, exact evidence/correlation, honest legacy/outcome displays,
 read-only database/HTTP boundaries, offline regression checks, product/living docs and dashboard.
 
+## CH2 implementation and verification — 2026-11-16
+
+Application `4c5cd08` implements the agreed scope with `memory/history_view.py` and
+`wasel_runtime/order_history_viewer.py` / `history_page.py`. One read-only SQLite transaction
+covers each page; no schema change or company/model runtime. Saved initial results and later
+reconciliation are separately labelled. Legacy confirmed reviews/cases remain selectable,
+without synthesizing old messages or summaries. Repeated archive snapshots reuse timeline
+events. Technical records remain expandable; stored text is escaped.
+
+16 new offline checks cover evidence/correlation, before-handoff confirmation, outcome types,
+found-after-unknown, legacy gaps/case-only records, duplicate events, merchant isolation,
+read-only SQL/HTTP, malformed records, script-like source text and concurrent snapshot reads.
+2,231 app and 97 playground tests, Ruff and 11 README examples pass. Desktop/mobile browser,
+source expansion and empty search checked. Dashboard 46/79 regenerated and structurally
+checked; its existing unescaped apostrophe was fixed. No new dashboard browser QA.
+Local selected-merchant scans are suitable for synthetic inspection, not a production search
+service. Production auth/retention and broader lifecycle history remain incomplete. No paid calls.
+
 ## CH2 viewer inspection — 2026-11-16
 
-Owner requests a read-only viewer, local synthetic data and offline checks only. No product
-code yet. Audience/location, order selection, confirmed-only coverage, presentation and
-access/incomplete-history treatment require owner answers before implementation.
+Initial inspection, before the acceptance above: owner requested a read-only viewer, local
+synthetic data and offline checks only. Audience/location, order selection, confirmed-only
+coverage, presentation and access/gaps were then unsettled.
 
 Evidence at application `47a482b`: `ConfirmedOrderHistory` holds accepted old/new field values,
 revision/application time, supporting merchant texts/quotes and receipt times, exact recorded
