@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CH2 read-only history viewer — scope inspection, 2026-11-16
+
+Owner requests design and implementation after material viewer choices are settled.
+Bases: application `47a482b`, workspace `d82b4c6`; both fetched remotes match.
+Inspect retained records, submission evidence and current local interfaces; explain evidence
+limits and settle audience/location, order selection, confirmed-only scope, presentation and
+access/incomplete-history handling before product code. Then record accepted decisions and
+publish the implementation reservation before implementation. Synthetic local data and offline
+checks only; no paid calls, real authentication/retention, company actions, observability,
+batch intake or amendments. Preserve the unrelated route-plan workbook.
+
 ## CH1 retained confirmed-order history — intention, 2026-11-16
 
 Owner approved retaining confirmed-order history after close; details and inspection evidence
