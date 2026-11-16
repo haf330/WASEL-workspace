@@ -21,6 +21,10 @@ observability. Preserve the workbook.
 **Inspection result:** facts and four recommended choices are in
 `order_loop_discussion.md`; owner answers pending. No product code, tests or paid calls.
 
+**Implementation authorized (2026-11-16):** owner accepted OL1–OL4. Bases: app `4c5cd08`,
+workspace `19d4df4`. Build the pending-result state, front-door result delivery, fixed
+"being sent" notice and next-step texts; verify offline; update docs/dashboard; publish both.
+
 ## CP1 connected offline acceptance checkpoint — intention, 2026-11-16
 
 Owner requests the checkpoint proposed after CH2. Bases: app `4c5cd08`, workspace `5717dd1`;

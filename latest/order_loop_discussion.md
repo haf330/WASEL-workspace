@@ -1,8 +1,7 @@
 # OL1 finish the order loop — discussion
 
 Started 2026-11-16 by the owner ("Finish the order loop"). Bases: app `4c5cd08`, workspace
-`24d1385`. Nothing here is implemented. Choices below are recommendations until the owner
-accepts them.
+`24d1385`. Choices accepted 2026-11-16 (see the end); implementation status is in the handoff.
 
 ## What the code does today (facts)
 
@@ -47,6 +46,8 @@ Real channel or company, existing-order changes, batch intake, automatic retries
 classification of follow-up messages, coordination, observability. Paid calls only if a
 model-written message changes (none planned: all new texts are fixed).
 
-## Open
+## Accepted — owner, 2026-11-16
 
-Owner answers to choices 1–4.
+The owner accepted choices 1–4 as written ("Yes, accept all"). They are decisions OL1–OL4.
+Implementation is authorized within the scope above. Still unchecked: whether the saved
+unknown-result lookup can already trigger the follow-up message, or needs new wiring.
