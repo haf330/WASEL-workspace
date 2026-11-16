@@ -145,6 +145,29 @@ class FrontDoorHost:
         self.lock = self.runtime.lock
         self.routes = []
 
+    def attach_results(self, jobs, synthetic):
+        """OL1: background results go out through this front door; an unknown result is
+        followed by one saved simulator lookup. Simulated company only."""
+        from wasel_core.domain.accounts import AccountContextRequest
+        from wasel_core.memory.reconciliations import SQLiteReconciliations
+        from wasel_core.reconciliation import OrderReconciler
+
+        database, company = synthetic
+
+        async def reconcile(key):
+            return await OrderReconciler(
+                SQLiteReconciliations(database), company, company
+            ).reconcile(
+                key,
+                AccountContextRequest(
+                    actor_reference="synthetic:merchant",
+                    source_channel="whatsapp",
+                    merchant_id=key.merchant_id,
+                ),
+            )
+
+        jobs.results, jobs.reconcile = self.runtime, reconcile
+
     def _run(self, event):
         routed = self.runtime.receive(event)
         self.routes.append(routed.route)

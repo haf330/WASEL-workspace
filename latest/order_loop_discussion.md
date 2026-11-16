@@ -49,5 +49,10 @@ model-written message changes (none planned: all new texts are fixed).
 ## Accepted — owner, 2026-11-16
 
 The owner accepted choices 1–4 as written ("Yes, accept all"). They are decisions OL1–OL4.
-Implementation is authorized within the scope above. Still unchecked: whether the saved
-unknown-result lookup can already trigger the follow-up message, or needs new wiring.
+Implementation is authorized within the scope above.
+## Implemented — 2026-11-16
+
+Built and verified offline; see the handoff entry. The follow-up after an unknown result
+needed new wiring: the host passes a lookup, the worker runs it once on its next pass. Not
+decided: how long to wait before that lookup and whether it may repeat. Two wordings were
+added without owner review: “It needs a manual check.” and “Please do not send it again.”

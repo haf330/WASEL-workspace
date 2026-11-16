@@ -26,9 +26,25 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 46 of 79.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 47 of 80.
 
-**Bases:** application `main` `4c5cd08`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `a63b533`; workspace `main` (read the SHA from Git).
+
+## OL1 order loop — implemented offline, 2026-11-16
+
+Application `a63b533` (schema 18). Owner accepted OL1–OL4 in `order_loop_discussion.md`.
+`OrderTask` links a confirmed order to its topic before queueing. With `results=` (a front
+door) `ConfirmedOrders` sends the result under the order label with a fixed next step, at once.
+Replies while pending get a fixed “being sent” notice; after a created order, “changing is not
+available yet”. With `reconcile=`, an unknown result promises a check, runs the saved lookup on
+the next pass and sends one follow-up; unverified says “needs a manual check” and blocks the job.
+13 new app checks (2,244), 2 connected playground checks (104), Ruff, 11 README examples pass.
+Playground `server.py` wires both; CP1's runner is unchanged. Dashboard 47/80, export rebuilt
+by substituting the escaped source into the existing wrapper and structurally checked; no
+browser QA. No paid calls; fixed texts only. Reservation closed; workbook preserved.
+**Open:** lookup timing/repeats (T007); blocked-job recovery; a host using `OrderTask` with
+background jobs but no `results` leaves the result pending; the “manual check” and “do not
+send it again” wordings are mine, not owner-reviewed; real channel; existing-order changes.
 
 ## CP1 connected offline acceptance checkpoint — passed, 2026-11-16
 

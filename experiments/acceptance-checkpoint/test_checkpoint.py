@@ -63,3 +63,53 @@ def test_unexpected_message_is_not_given_an_invented_interpretation(tmp_path):
 def test_semantic_review_is_not_silently_simulated_in_this_profile(tmp_path):
     with pytest.raises(RuntimeError, match="does not enable semantic review"):
         ScriptedEndpoint(tmp_path).generate([], audit=True)
+
+
+@pytest.mark.parametrize("scenario", ["normal", "lost_reply"])
+def test_order_loop_result_reaches_the_merchant_through_the_front_door(
+    tmp_path, scenario
+):
+    """OL1: real order chat (scripted interpretation), background worker, front-door result."""
+    import asyncio
+
+    from offline_checkpoint import (
+        APPROVE,
+        CORRECT,
+        FINISH,
+        INITIAL,
+        company_rows,
+        composition,
+    )
+
+    with loopback_only():
+        _app, host, jobs, synthetic, endpoint = composition(
+            tmp_path, scenario, initialize=True
+        )
+        host.attach_results(jobs, synthetic)
+        host.menu("order")
+        for text in (INITIAL, FINISH, CORRECT, APPROVE):
+            host.message(text)
+            assert not endpoint.session.last_error
+        order_message = host.log.entries[-1]["reference"]
+        host.message("Change the price", reply_to=order_message)
+        assert host.routes[-1] == "being_sent"
+        assert "Your order is being sent." in host.log.entries[-1]["text"]
+        asyncio.run(jobs.run_pending())
+        first = host.log.entries[-1]["text"]
+        if scenario == "lost_reply":
+            assert "We are checking and will message you." in first
+            assert jobs.jobs()[0]["phase"] == "checking"
+            asyncio.run(jobs.run_pending())
+        result = host.log.entries[-1]
+        assert result["text"].startswith("New order\n")
+        assert "Official order number: " in result["text"]
+        assert result["text"].endswith("Choose from the menu for anything else.")
+        assert (
+            jobs.jobs()[0]["phase"] == "done" and len(company_rows(synthetic[1])) == 1
+        )
+        assert not jobs.reviewer.messaging.messages  # nothing bypassed the front door
+        sent = len(host.log.entries)
+        asyncio.run(jobs.run_pending())
+        assert len(host.log.entries) == sent
+        host.message("Change the price", reply_to=result["reference"])
+        assert host.routes[-1] == "change_unavailable"

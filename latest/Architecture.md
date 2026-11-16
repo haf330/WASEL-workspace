@@ -13,7 +13,7 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 17, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 18, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
@@ -31,6 +31,13 @@ read-only SQLite snapshot per page and distinguishes initial submission from lat
 reconciliation. Legacy/missing evidence stays explicit; there are no action routes or model/
 company calls. Real authentication and real-data retention remain unapproved. See
 `order_change_history_discussion.md`.
+
+**Order result path (OL1, 2026-11-16), synthetic/offline.** The background worker
+(`ConfirmedOrders`) no longer has to bypass the front door: given `results=FrontDoorRuntime`
+it reports through `FrontDoor.report_result`, which labels the message, links it to the order
+topic and records the result state (`topic_results`). The front door answers replies to a
+pending or created order with fixed text. An optional host `reconcile` callable gives one
+follow-up after an unknown result. No model is involved. See `order_loop_discussion.md`.
 
 **Connected offline checkpoint (CP1, 2026-11-16).** Existing front-door/background composition
 and history viewer passed two fixed synthetic paths across eight fresh processes. No product

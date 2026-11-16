@@ -25,6 +25,11 @@ observability. Preserve the workbook.
 workspace `19d4df4`. Build the pending-result state, front-door result delivery, fixed
 "being sent" notice and next-step texts; verify offline; update docs/dashboard; publish both.
 
+**Result:** application `a63b533`; 13 new app checks (2,244), 104 playground/checkpoint tests,
+Ruff and 11 README examples pass. Product README/docs and living documents updated; dashboard
+47/80, export rebuilt and structurally checked, no browser QA. No paid calls. Open items are
+in the handoff entry. Reservation closed; workbook preserved.
+
 ## CP1 connected offline acceptance checkpoint — intention, 2026-11-16
 
 Owner requests the checkpoint proposed after CH2. Bases: app `4c5cd08`, workspace `5717dd1`;

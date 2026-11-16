@@ -34,6 +34,14 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
+## Order loop files — 2026-11-16
+
+Application: `conversation/front_door.py` (`report_result`, fixed notices), `memory/topics.py`
+and schema 18 (`topic_results`), `intake/replies.py` (`outcome_notice`),
+`wasel_runtime/confirmed_orders.py` (`results`, `reconcile`), `order_task.py` (link before
+queue); tests in `tests/integration/test_order_loop.py`. Workspace:
+`latest/order_loop_discussion.md`; playground `front_door_host.attach_results`.
+
 ## Confirmed-order history files — 2026-11-16
 
 Application: `domain/order_history.py` validates retained business evidence;

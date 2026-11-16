@@ -678,6 +678,7 @@ def main():
     )
     server.front_door.runtime.start_timer()
     if background:
+        server.front_door.attach_results(background, synthetic)
 
         def process():
             while True:

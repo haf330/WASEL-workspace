@@ -120,6 +120,10 @@ in ignored `scratch/`.
 
 ## Front door page (CR-4a), 2026-11-16
 
+With `--background-directory`, the background worker reports each order result through this
+front door (OL1): labelled, with a next step, and one follow-up after an unknown result from
+the simulator lookup. Existing front-door directories need `--upgrade-front-door` (schema 18).
+
 `/front-door` (same server, same options) is one merchant chat routed by the application's
 `FrontDoor`: company menu buttons (New order, Request pickup), labelled messages, tap buttons and
 a "reply to this" link. **New order** runs the application's real intake turn

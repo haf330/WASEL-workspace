@@ -56,6 +56,13 @@ recording messaging: this is not model-quality or production acceptance. Verific
 2,231 application tests, 102 playground/checkpoint tests, Ruff and 11 README examples pass.
 Evidence: `../experiments/acceptance-checkpoint/checkpoint_2026-11-16.md`.
 
+**Order loop (OL1, 2026-11-16).** The background result now reaches the merchant through
+the front door with a fixed next step; replies during submission and after a created order
+get fixed notices; an unknown result gets one promised follow-up from the saved lookup.
+Verified offline (2,244 application tests, 104 playground/checkpoint tests). Lookup timing,
+blocked-job recovery, real channel and existing-order changes remain open. See
+`order_loop_discussion.md`.
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
@@ -70,7 +77,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 46 of 79 tracked items. Item counts are not estimates of effort or production
+count is 47 of 80 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model
