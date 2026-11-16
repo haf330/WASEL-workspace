@@ -73,6 +73,11 @@ prepared, needs the owner's go-ahead), the re-check in coordination, real channe
 now supersedes earlier stated prices (owner revision of the 2026-10-31 rule). Verified
 offline; a real-model recheck is open. See `core_order_intake_discussion.md`.
 
+**Service architecture (SA1, 2026-11-16).** Owner decisions: build one real application
+service first (FastAPI/uvicorn HTTP layer, one SQLite database); no LangGraph migration or
+pilot; no LangChain; Docker to be discussed later; tracing when observability is reopened.
+Plan and reasons: `service_architecture_plan.md`. Nothing built yet.
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.

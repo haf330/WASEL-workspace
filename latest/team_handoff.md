@@ -35,7 +35,9 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 Research and plan only, in `service_architecture_plan.md`: one real service first (9/10);
 Docker packaging yes, microservices not now (8/10 and 3/10); LangSmith as a tracing add-on
 on invented data (7/10); LangGraph no migration, optional pickup pilot (3/10 and 5/10);
-LangChain wrappers no (3/10). Choices S1–S7 await the owner. No code changed. The PE1/MB1
+LangChain wrappers no (3/10). Owner decided 2026-11-16: single service first (S1), FastAPI/uvicorn for its HTTP layer
+(S3), one SQLite database (S4), tracing later on invented data (S5), no LangGraph migration
+and no pilot (S6), no LangChain (S7); Docker (S2) to be discussed later. No code changed. The PE1/MB1
 real-model recheck is left for later by the owner.
 
 ## PE1 price corrections — implemented offline, 2026-11-16

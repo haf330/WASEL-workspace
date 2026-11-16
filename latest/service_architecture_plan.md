@@ -3,7 +3,7 @@
 Started 2026-11-16 by the owner: make the system more manageable, understandable and
 scalable. Three ideas were raised: run the application as one real service, divide it into
 Docker microservices, and move to LangGraph/LangChain/LangSmith. This is research and a plan.
-Nothing here is implemented or decided. Choices S1–S7 at the end are recommendations.
+Nothing here is implemented. Owner decisions of 2026-11-16 are recorded after the choices.
 
 ## 1. Where the code stands (measured 2026-11-16, app `c4040e0`)
 
@@ -164,6 +164,23 @@ pilot does not require them.
 - **S6** LangGraph: no migration. Optionally one pickup pilot after steps 1–2. This keeps
   M18 unless the pilot shows otherwise.
 - **S7** LangChain wrappers: no.
+
+## Owner decisions — 2026-11-16
+
+Source: "yes to all but not for the pilot. we will later discuss the containers thing".
+
+- **S1 accepted:** build the single service first.
+- **S2 not decided:** Docker and containers are to be discussed later. No Docker work until then.
+- **S3 accepted:** FastAPI and uvicorn for the service's HTTP layer only.
+- **S4 accepted:** one SQLite database now; Postgres when a second host or parallel writers arrive.
+- **S5 accepted:** when observability is reopened, compare one self-hosted alternative, then
+  try LangSmith on invented data only, EU region. No real data without permission.
+- **S6 accepted without the pilot:** no LangGraph migration and no pilot. M18 stands.
+- **S7 accepted:** no LangChain wrappers.
+
+Section 5's order becomes: single service; then the container discussion; tracing when
+observability is reopened. Each service increment still settles its own material choices
+with the owner before code.
 
 ## Sources (reviewed 2026-11-16)
 
