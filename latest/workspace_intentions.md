@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## OL1 finish the order loop — scope inspection, 2026-11-16
+
+Owner chose “Finish the order loop” after the progress review. Bases: app `4c5cd08`,
+workspace `64509a1`; both fetched mains match. Scope: after background submission, tell the
+merchant the established outcome (official number on success), return them to the menu, and
+handle instructions that arrive while submission runs. Inspect current outcome reporting,
+front-door routing/topics and submission timing first; explain behavior, failure results and
+open choices with recommendations; settle them with the owner and record them before any
+product code. No paid calls, real company/channel, batch, amendments, coordination or
+observability. Preserve the workbook.
+
 ## CP1 connected offline acceptance checkpoint — intention, 2026-11-16
 
 Owner requests the checkpoint proposed after CH2. Bases: app `4c5cd08`, workspace `5717dd1`;
