@@ -28,15 +28,20 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 44 of 77.
 
-**Bases:** application `main` `3e0c46e`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `a83a3b4`; workspace `main` (read the SHA from Git).
 
-## CR15 merchant reply fix — active, 2026-11-16
+## CR15 merchant reply fix — implemented offline, 2026-11-16
 
-haf330's Codex session owns the intake reply path/instructions and focused regression
-checks on both `main` branches (app base `3e0c46e`, workspace `2528699`). Fix CR14's
-internal-routing disclosure while preserving useful address clarification. Geography and
-coordination behavior excluded. Owner defers batch intake and existing-order changes.
-A new paid check still needs its separate CR12 go-ahead.
+App `a83a3b4`: a fresh full summary ready for approval gets the code-owned confirmation
+request (English/Arabic), with no extra generated reply that could expose routing results.
+The address-review notice stays when the merchant cannot add more detail; other questions
+and address clarifications keep their natural reply path. Both prompts explicitly keep
+internal company routing private. The exact recorded disclosure regression failed before
+and passes after; 6 new checks, 2,200 app tests, 97 playground tests, Ruff and 11 README
+examples pass. Owner chose “Keep it offline for now”: no paid calls. Broader model wording
+is not live-verified; `live_reply_boundary_probe.py` is prepared but unrun. Reservation
+closed. Batch intake and existing-order changes deferred (CR15); future scope retained.
+Dashboard 44/77, regenerated and structurally checked; no browser QA.
 
 ## CR14 final live test and deadline correction — 2026-11-15
 

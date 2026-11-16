@@ -17,6 +17,13 @@ questions and merchant confirmation; do not change geography, company rules or m
 Verify offline and prepare a focused real-model replay. CR12 requires a separate go-ahead
 before that paid check; do not claim LLM behavior fixed on synthetic checks alone.
 
+**Result:** app `a83a3b4`, fresh-summary reply boundary protected in code; prompt guidance
+for other turns strengthened. Recorded disclosure regression fails before/passes after;
+6 new checks, 2,200 app tests, 97 playground tests, Ruff and 11 README examples pass.
+Owner chose to keep verification offline: no paid calls, prepared probe unrun, broader
+model reply behavior still needs later live evidence. Dashboard 44/77 regenerated and
+structurally checked. Batch/amendments remain deferred.
+
 ## Correct draft deadline text found in CR14 — intention, 2026-11-15
 
 Bases: app `3d9477b`, workspace `f7fb38e`. CR14 live run completed its state/timer paths

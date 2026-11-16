@@ -47,7 +47,10 @@ supplied by playground startup. One post-move intake-only replay passed (CR13).
 and restores real drafts; `wasel_runtime/front_door.py` serializes entry and runs a stoppable
 CR7 timer. The playground uses both. CR14 live-checked process restart/confirmation,
 draft reopen and automatic reminder/deletion (9 calls, USD 0.004708780). The resulting
-deadline-date correction is verified offline; internal-routing wording in one reply remains open. Hosts still supply trusted accounts and integrations. See `conversation_routing_discussion.md`.
+deadline-date correction is verified offline. CR15 moves a fresh ready summary's confirmation
+request into code and explicitly hides internal routing status in other reply instructions;
+ordinary questions/address clarification stay generated. The owner kept CR15 verification
+offline; broader model reply behavior is not live-verified. Hosts still supply trusted accounts and integrations. See `conversation_routing_discussion.md`.
 
 **Coordination (Stage 4), synthetic, live-checked — parked under M135 (see `coordination_parked_2026-11-15.md`).**
 - *Entry:* simulated rejected cancellations, Delayed events and per-branch late/no-action

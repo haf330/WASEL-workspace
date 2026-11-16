@@ -123,6 +123,10 @@ stays: useful destination questions belong in chat; internal company routing/map
 not. Batch intake and existing-order changes move out of the immediate sequence until the
 owner returns to them. This revises the previously suggested next-work order, not their
 accepted future scope. Real-model verification keeps the separate CR12 go-ahead.
+The owner chose “Keep it offline for now” for the prepared three-message check (2026-11-16).
+The fresh-summary confirmation is now code-owned; other-turn routing privacy instructions
+are strengthened but not live-verified. Six regressions / 2,200 app tests / 97 playground
+tests pass; no paid calls.
 
 What the topic memory keeps for restarts (current topic, waiting notices, held messages,
 drafts) is an implementation detail settled from the code.

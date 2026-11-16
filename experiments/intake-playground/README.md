@@ -159,3 +159,11 @@ USD 0.004708780. [Exact messages and findings](cr4b_final_live_2026-11-15.md) in
 expiry-date mismatch corrected offline and one reply exposing internal routing (still open).
 `live_runtime_replay.py` is the opt-in runner; every new paid run needs its own CR12 go-ahead.
 Its output must stay under ignored `scratch/`; it does not use Google or a real company/channel.
+
+
+CR15 (2026-11-16) protects the fresh-summary confirmation follow-up in application code.
+Other natural replies have a clearer instruction to keep company routing status private;
+useful destination questions stay enabled. Six application regressions pass. The owner
+kept this change offline; no new model calls were made. `live_reply_boundary_probe.py`
+prepares a three-message check of a ready summary, a broad address and no more detail;
+its `--live` option requires a later go-ahead and output stays under `scratch/`.

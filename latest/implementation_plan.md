@@ -30,8 +30,10 @@ CR13's post-move intake-only live replay passed (2 calls, USD 0.000603715). Step
 application order task with active-state checkpoints (schema 16) and a serialized automatic
 draft timer, used by the playground. CR14 checked the final composition live: process restart,
 confirmation and simulated submission, draft reopen and automatic reminder/deletion (9 calls,
-USD 0.004708780). Deadline-date correction verified offline; one reply exposing internal routing
-remains open. Real channel integration remains open. See `conversation_routing_discussion.md`.
+USD 0.004708780). Deadline-date correction verified offline. CR15 protects a fresh ready
+summary's confirmation request in code and clarifies other reply instructions; six new
+regressions pass (2,200 app tests, 97 playground tests). The owner deferred live verification
+of CR15. Batch intake and existing-order changes remain deferred. Real channel integration remains open. See `conversation_routing_discussion.md`.
 
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.

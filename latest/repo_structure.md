@@ -15,7 +15,8 @@ cancellation question set, `coordination-delay-set/` delay question set,
 `coordination-reader-check/`, `coordination-prompt-check/`, geography and intake experiments);
 `archive/` (historical); ignored `scratch/` and `WASEL/`. The intake playground includes
 `live_runtime_replay.py` and `cr4b_final_live_2026-11-15.md` for the final task/timer live check;
-runtime databases and raw run artifacts stay under `scratch/`.
+`live_reply_boundary_probe.py` is the prepared, unrun CR15 check. Runtime databases and raw
+run artifacts stay under `scratch/`.
 
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
