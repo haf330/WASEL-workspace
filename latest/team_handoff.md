@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `a83a3b4`; workspace `main` (read the SHA from Git).
 
+## Observability inventory saved — deferred, 2026-11-16
+
+Owner asks to keep the current evidence/gaps for later, when the system picture is clearer.
+Snapshot: [observability_snapshot_2026-11-16.md](observability_snapshot_2026-11-16.md).
+No design, tool choice or implementation is approved; application unchanged at `a83a3b4`.
+
 ## CR15 merchant reply fix — implemented offline, 2026-11-16
 
 App `a83a3b4`: a fresh full summary ready for approval gets the code-owned confirmation

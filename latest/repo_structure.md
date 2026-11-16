@@ -13,7 +13,8 @@ offline prototypes and live-check tools: `coordination-play/` play runner and D5
 `coordination-runs/` numbered run records and prompt snapshots, `coordination-chain/open/question_set/`
 cancellation question set, `coordination-delay-set/` delay question set,
 `coordination-reader-check/`, `coordination-prompt-check/`, geography and intake experiments);
-`archive/` (historical); ignored `scratch/` and `WASEL/`. The intake playground includes
+`archive/` (historical); ignored `scratch/` and `WASEL/`.
+`latest/observability_snapshot_2026-11-16.md` preserves the deferred observability inventory. The intake playground includes
 `live_runtime_replay.py` and `cr4b_final_live_2026-11-15.md` for the final task/timer live check;
 `live_reply_boundary_probe.py` is the prepared, unrun CR15 check. Runtime databases and raw
 run artifacts stay under `scratch/`.

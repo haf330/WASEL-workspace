@@ -35,6 +35,10 @@ summary's confirmation request in code and clarifies other reply instructions; s
 regressions pass (2,200 app tests, 97 playground tests). The owner deferred live verification
 of CR15. Batch intake and existing-order changes remain deferred. Real channel integration remains open. See `conversation_routing_discussion.md`.
 
+**Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
+are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
+the system picture is clearer; no implementation scope, tool choice or priority is set.
+
 **Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
 the owner to send.
 
