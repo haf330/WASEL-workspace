@@ -18,6 +18,10 @@ and `python -m wasel_runtime serve`. Verify offline; no paid calls without a go-
 Not in scope: HTTP entry, pickup, coordination, operations view, test-chat rewrite, Docker.
 Preserve the workbook.
 
+**Result:** application `ab37444`; 9 new checks, 2,292 app tests, 105 playground tests, Ruff
+and 11 README examples pass. Docs and dashboard (48/82) updated. No paid calls; the service
+was not run with a real model. Gaps are in the handoff entry. Workbook preserved.
+
 ## SA2 detailed plan for each part — planning, 2026-11-16
 
 Owner: plan each part now, to work from later and change during implementation if needed.

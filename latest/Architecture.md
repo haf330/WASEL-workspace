@@ -13,7 +13,7 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 19, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 20, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
@@ -38,6 +38,12 @@ it reports through `FrontDoor.report_result`, which labels the message, links it
 topic and records the result state (`topic_results`). The front door answers replies to a
 pending or created order with fixed text. An optional host `reconcile` callable gives one
 follow-up after an unknown result. No model is involved. See `order_loop_discussion.md`.
+
+**Single service (SV1, 2026-11-16), offline.** `wasel_runtime.service.Service` is the
+composition root: it builds the stores, front door, order host per sender, background worker
+and timers from the runtime settings, on one application database. The order host now lives
+in the application. Coordination, pickup, an HTTP entry and an operations view are not in
+the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's

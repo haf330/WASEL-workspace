@@ -34,6 +34,12 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
+## Single service files — 2026-11-16
+
+Application: `wasel_runtime/service.py`, `order_host.py`, `serve.py` (command `serve`),
+`settings.py` (`ServiceSettings`), schema 20 (`jobs`), `docs/service.md`,
+`tests/integration/test_service.py`.
+
 ## Service planning documents — 2026-11-16
 
 `latest/service_architecture_plan.md` (research, ratings and owner decisions) and

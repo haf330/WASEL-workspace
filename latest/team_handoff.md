@@ -26,9 +26,27 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 47 of 81.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 48 of 82.
 
-**Bases:** application `main` `c4040e0`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `ab37444`; workspace `main` (read the SHA from Git).
+
+## SV1 single service, P1–P3 — implemented offline, 2026-11-16
+
+Application `ab37444` (schema 20). Owner accepted A1, A2, A3, B1, B2, C1
+(`service_build_plan.md`). New: `wasel_runtime/service.py` (`Service`: one database, front
+door with bursts and a sender account check, order chat, background worker with result path
+and lookup wait, timers, health), `order_host.py` (moved from the test chat; per-sender
+account, simulator validation), `serve.py` and `python -m wasel_runtime ... serve --console`.
+Jobs table is now in the application schema; `OrderTask` accepts an async host lookup; the
+order review runs with deferred geography when a reviewer is supplied. 9 new checks; 2,292
+app tests, 105 playground tests, Ruff, 11 README examples pass. Product doc
+`WASEL/docs/service.md`. Dashboard 48/82, export rebuilt and structurally checked.
+**Not done / not verified:** no real-model run of the service (review plus collection
+instructions is untested live); `serve` was started only as far as its credentials check;
+no HTTP entry, pickup, coordination or operations view (P4–P7); the test chat still has its
+own composition (P8); live geography in the worker is accepted as a parameter but not wired
+by `serve`; SQLite concurrency checked lightly only. Next: P4 (HTTP entry) or P5 (pickup),
+each with its own choices.
 
 ## SA2 service build plan — written, nothing built, 2026-11-16
 

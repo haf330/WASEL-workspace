@@ -23,6 +23,12 @@ not an estimate). "Choices" are recommendations, not decisions. Nothing here is 
 
 Implementation of P1–P3 is authorized. Later parts settle their own choices.
 
+**Status 2026-11-16:** P1–P3 are implemented and verified offline (app `ab37444`). Differences
+from the plan: the company is used in process, not over HTTP; `serve` has a local console
+because the HTTP entry is P4; live geography is a parameter of the service, not yet wired by
+`serve`; usage records are two files in one folder; the review needed a small change in the
+order conversation to run with deferred geography.
+
 ## Order and dependencies
 
 | # | Part | Needs | Size |
