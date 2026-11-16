@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Inspect order change-history gaps — intention, 2026-11-16
+
+Owner says “go on” after the change-history explanation. Bases: app `a83a3b4`, workspace
+`40748dd` (fetched, unchanged). Inspect intake history/save-restore, review versions,
+confirmation, submission journals and cleanup. Record what already survives and where
+history is lost; propose the smallest coherent increment and surface material retention
+or authority choices before product code. Observability, batch intake and existing-company
+order amendments remain deferred. No paid calls, application changes or new retention
+policy in this inspection step. Commit the evidence and handoff.
+
 ## Preserve observability inventory for later — intention, 2026-11-16
 
 Owner asks to save the current observability assessment and defer work until the system
