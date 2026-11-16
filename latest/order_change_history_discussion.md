@@ -1,6 +1,22 @@
 # Order change history
 
-## CH2 viewer inspection — 2026-11-16, design unsettled
+## CH2 accepted viewer scope — owner, 2026-11-16
+
+Owner answered “ok to all” to the five proposed choices. Build a separate application
+localhost browser viewer for the owner/developers, independent of merchant chat/model runtime.
+Choose one merchant at process startup. Select confirmed orders from a list with customer,
+confirmation date, internal draft ID and recorded company number when available. Include
+confirmed orders awaiting submission and unsuccessful/unknown outcomes; exclude drafts.
+Use a chronological business timeline with expandable source messages, exact summaries,
+approval and submission/reconciliation evidence; keep technical IDs/parameters expandable.
+Local synthetic databases only, no login or production authorization claim. Label incomplete,
+unavailable and unknown-time evidence explicitly; never reconstruct missing history.
+No editing, reconfirmation, retries, company/model calls or real-data retention. Reuse saved
+initial submission and later reconciliation evidence, presenting their different meanings.
+Completion: scoped selection, exact evidence/correlation, honest legacy/outcome displays,
+read-only database/HTTP boundaries, offline regression checks, product/living docs and dashboard.
+
+## CH2 viewer inspection — 2026-11-16
 
 Owner requests a read-only viewer, local synthetic data and offline checks only. No product
 code yet. Audience/location, order selection, confirmed-only coverage, presentation and

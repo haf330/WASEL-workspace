@@ -32,6 +32,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 ## CH2 read-only history viewer — scope discussion, 2026-11-16
 
+**Active reservation:** haf330's session, both `main`; app base `47a482b`, workspace base
+`3fb1000`. Owner accepted all five viewer choices; see CH2 decision. Scope: independent
+application localhost viewer, fixed merchant, confirmed orders, read-only synthetic evidence
+and saved reconciliation. Offline only. Geography, coordination, workbook, batch, amendments,
+observability and real authentication/retention excluded. Implementation starts after this
+reservation is published.
+
 Both fetched mains match starting app `47a482b` and workspace `d82b4c6`. Intention checkpoint
 `583426a`; inspection recorded in `order_change_history_discussion.md`. Owner answers pending
 on viewer audience/location, selection, confirmed coverage, presentation and access/gaps.

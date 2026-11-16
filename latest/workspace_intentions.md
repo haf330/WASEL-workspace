@@ -9,6 +9,13 @@ before substantive work, then add a short result to that entry when it finishes.
 
 ## CH2 read-only history viewer — scope inspection, 2026-11-16
 
+**Implementation authorized:** owner accepted all five scope recommendations. Current bases:
+app `47a482b`, workspace `3fb1000`. Implement an independent application localhost viewer,
+fixed merchant at startup, confirmed-order list and chronological expandable evidence.
+Use read-only SQLite snapshots and saved submission/reconciliation evidence. Verify no writes,
+cross-merchant reads/actions/model calls; legacy, unknown and error states remain explicit.
+Update product/living docs and dashboard; verify offline, commit and publish both repositories.
+
 Owner requests design and implementation after material viewer choices are settled.
 Bases: application `47a482b`, workspace `d82b4c6`; both fetched remotes match.
 Inspect retained records, submission evidence and current local interfaces; explain evidence
