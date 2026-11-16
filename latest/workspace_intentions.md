@@ -17,6 +17,13 @@ must stop that handoff. Wire the synthetic playground. Verify old/new/source/sum
 restart, draft cleanup, failure gating and isolation offline. No model/prompt change or paid
 calls. No production retention claim, external integration, new UI or deferred work.
 
+**Result:** application `47a482b` implements and verifies the CH1 slice; synthetic playground
+wiring and its archive/submission correlation checks pass. 15 new cases, 2,215 app tests,
+97 playground tests, Ruff and 11 README examples pass. Living documents/product docs updated;
+dashboard 45/78 regenerated and structurally checked (no browser QA). No paid calls. Legacy
+history is explicitly incomplete; UI, full lifecycle, authentication and real-data retention
+remain open. Unrelated route-plan spreadsheet preserved.
+
 ## Inspect order change-history gaps — intention, 2026-11-16
 
 Owner says “go on” after the change-history explanation. Bases: app `a83a3b4`, workspace

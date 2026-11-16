@@ -7,6 +7,8 @@ from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+from server import App, Budget, Handler, ThreadingHTTPServer
+from test_semantic_host import ScriptedEndpoint
 from wasel_core.checking import ReviewRefused
 from wasel_core.intake.replies import submission_reply
 from wasel_core.memory.database import (
@@ -15,11 +17,9 @@ from wasel_core.memory.database import (
     SQLiteDatabase,
     UnknownCommit,
 )
+from wasel_core.memory.order_history import SQLiteOrderHistory
 from wasel_core.memory.order_reviews import SQLiteOrderReviews
 from wasel_core.memory.submissions import SQLiteSubmissions
-
-from server import App, Budget, Handler, ThreadingHTTPServer
-from test_semantic_host import ScriptedEndpoint
 from workflow import conversation, synthetic_submission
 
 DETAILS = {
@@ -178,6 +178,11 @@ def test_optional_weight_classification_review_and_synthetic_translation(
         app.turn(session, "Actually the parcel is bulky or heavy")
     reopened = SQLiteDatabase(app.synthetic[0].path, dataset="synthetic")
     assert SQLiteOrderReviews(reopened).load(flow.key).confirmation_usable
+    timeline = SQLiteOrderHistory(reopened).timeline(flow.key)
+    assert timeline["submission_history_reference"]
+    (history,) = timeline["confirmations"]
+    assert history.summaries[-1].message == flow.review().summary
+    assert history.confirmation == flow.review().confirmation
     assert (
         SQLiteSubmissions(reopened).load(flow.key).journal.translated_parameters_json
         == execution.journal.translated_parameters_json

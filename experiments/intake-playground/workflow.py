@@ -5,6 +5,7 @@ import threading
 from collections import OrderedDict
 from uuid import UUID
 
+from core import ROOT, simulated_account
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.checking import OrderChecker, OrderReviewer
 from wasel_core.domain.geo import GeoResolution
@@ -13,6 +14,7 @@ from wasel_core.domain.records import utc_now
 from wasel_core.domain.validation import CompanyOrderValidationResult
 from wasel_core.intake.review import SingleOrderConversation
 from wasel_core.memory.database import SQLiteDatabase
+from wasel_core.memory.order_history import SQLiteOrderHistory
 from wasel_core.memory.order_reviews import SQLiteOrderReviews
 from wasel_core.memory.submissions import SQLiteSubmissions
 from wasel_core.memory.transient_reviews import TransientOrderReviews
@@ -22,8 +24,6 @@ from wasel_runtime.simulator.company import SimulatedCompany
 from wasel_runtime.simulator.fixtures import AccountCatalog, load_catalogs
 from wasel_runtime.simulator.state import SimulatorState
 from wasel_runtime.simulator.submission import PreparedSimulatorCreation
-
-from core import ROOT, simulated_account
 
 
 def synthetic_submission(directory, *, scenario=None, resume=False):
@@ -168,6 +168,7 @@ def conversation(session):
             MessageRecipient(channel="whatsapp", recipient_reference="simulated:merchant"),
             UUID(session.id),
             submitter=submitter,
+            history_store=SQLiteOrderHistory(synthetic[0]) if synthetic else None,
             confirmed_handler=session.background.enqueue
             if getattr(session, "background", None)
             else None,

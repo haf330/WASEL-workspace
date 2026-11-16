@@ -26,17 +26,22 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 44 of 77.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 45 of 78.
 
-**Bases:** application `main` `a83a3b4`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `47a482b`; workspace `main` (read the SHA from Git).
 
-## CH1 order change history — active, 2026-11-16
+## CH1 order change history — implemented offline, 2026-11-16
 
-haf330's Codex session owns intake confirmation-history capture, new history records/storage
-and synthetic playground wiring on both `main` branches (app base `a83a3b4`, workspace
-`8bd9572`). Owner approved retention after confirmed task close; draft history still expires
-with the draft. Scope: `order_change_history_discussion.md`. Offline data/state work only;
-observability, batch/amendments and company/geography/coordination behavior excluded.
+Application `47a482b` retains accepted changes and supporting merchant messages, exact recorded
+summaries and correlated approval in immutable confirmation archives (schema 17), before
+background enqueue/initial submission. Storage failure blocks handoff. Synthetic playground
+supplies the store; local timeline joins existing submission evidence. Confirmed history
+survives task close; draft history follows cleanup; old checkpoints are marked incomplete.
+Owner accepted confirmed retention in `order_change_history_discussion.md`. 15 new cases,
+2,215 app tests, 97 playground tests, Ruff lint/format and 11 README examples pass. No paid
+calls or changed reasoning. Dashboard 45/78, regenerated and structurally checked; no browser
+QA. Reservation closed. Open: history UI, broader lifecycle history, real authentication and
+real-data retention approval. Observability, batch and company amendments remain deferred.
 
 ## Observability inventory saved — deferred, 2026-11-16
 

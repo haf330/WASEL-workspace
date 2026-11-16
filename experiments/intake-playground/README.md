@@ -44,7 +44,7 @@ no scripted fallback conversation.
 | `--intake-only --background-directory scratch/intake-playground/<name>` | Confirm without geographic questions; a background worker resolves geography and submits later. Needs `--synthetic-submission`. |
 | `--model`, `--provider`, `--backup-model`, `--backup-provider` | Replace the default `openai/gpt-6-luna` on `azure` (main and backup). Price and data-policy checks still apply. |
 | `--front-door-directory PATH` | Keep the same topic database across restarts. |
-| `--upgrade-front-door` | Explicitly upgrade that topic database to schema 16. |
+| `--upgrade-front-door` | Explicitly upgrade that topic database to schema 17. |
 | `--port` | Loopback port (default 8766). |
 
 `--synthetic-submission` with `--live` also enables **Request pickup** (below).
@@ -167,3 +167,8 @@ useful destination questions stay enabled. Six application regressions pass. The
 kept this change offline; no new model calls were made. `live_reply_boundary_probe.py`
 prepares a three-message check of a ready summary, a broad address and no more detail;
 its `--live` option requires a later go-ahead and output stays under `scratch/`.
+
+Confirmed synthetic orders now retain their accepted changes, source messages, summaries and
+approval evidence in the application history store before handoff. Draft cleanup is unchanged.
+Trusted local inspection: `SQLiteOrderHistory(database).timeline(review_key)`; no history UI.
+See `WASEL/docs/order-history.md`. Real-data retention remains unapproved.

@@ -16,9 +16,9 @@ as accepted. Add new entries as short sections under this one.
 
 **Priority (M135, revises M116):** coordination is parked (see
 `coordination_parked_2026-11-15.md`); build the remaining areas, then return to it. Next:
-finish the internal-routing reply defect (CR15), then revisit remaining priorities with
+CR15 is fixed offline and CH1 is complete below; revisit remaining priorities with
 the owner. Batch intake and existing-order changes are deferred by the owner (2026-11-16);
-their future scope remains, but neither is next. Change history and deployment remain open. The three small M116 items were done under M134.
+their future scope remains, but neither is next. CH1 confirmed-order history is implemented offline; broader lifecycle history and deployment remain open. The three small M116 items were done under M134.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
@@ -35,6 +35,14 @@ summary's confirmation request in code and clarifies other reply instructions; s
 regressions pass (2,200 app tests, 97 playground tests). The owner deferred live verification
 of CR15. Batch intake and existing-order changes remain deferred. Real channel integration remains open. See `conversation_routing_discussion.md`.
 
+**Order history (CH1, 2026-11-16).** Retained confirmation-time business evidence is
+implemented with an idempotent immutable store, legacy-incomplete marking and a local read
+linked to submission evidence. Storage failure blocks handoff. Verified with 15 new cases,
+2,215 application tests, 97 playground tests, lint/format and README examples. Owner-approved
+retention applies after confirmed task close; draft cleanup stays in force. No new model calls,
+history UI or production retention approval. Full lifecycle history remains incomplete.
+See `order_change_history_discussion.md`.
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
@@ -49,7 +57,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 44 of 77 tracked items. Item counts are not estimates of effort or production
+count is 45 of 78 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

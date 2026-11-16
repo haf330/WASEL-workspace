@@ -30,6 +30,15 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
+## Confirmed-order history files — 2026-11-16
+
+Application: `domain/order_history.py` validates retained business evidence;
+`intake/history.py` builds it from accepted changes and summary snapshots;
+`memory/order_history.py` stores immutable confirmation archives (schema 17) and reads a
+local timeline linked to existing submission records. Product usage: `docs/order-history.md`.
+Workspace decision and limits: `latest/order_change_history_discussion.md`; synthetic
+composition remains in `experiments/intake-playground/workflow.py`.
+
 ## Geography review artifacts — 2026-11-15
 
 `latest/geography_acceptance_2026-11-14.md` records the frozen baseline comparison,

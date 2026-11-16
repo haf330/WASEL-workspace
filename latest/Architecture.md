@@ -13,13 +13,20 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 16, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 17, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
 company validation through the port, review/confirmation, confirmed background saving,
 initial submission, bounded reconciliation and merchant outcome. Real company rules, API and
 channel are unverified (T001–T007).
+
+**Confirmed-order history (CH1), synthetic/offline.** Confirmation saves accepted field
+changes, supporting merchant messages, recorded summaries and exact approval evidence before
+handoff. The immutable archive survives task closure; draft copies follow draft cleanup.
+A trusted local read joins existing submission evidence. Legacy checkpoints are marked
+incomplete. Real-data retention and a history UI remain outside this increment. See
+`order_change_history_discussion.md`.
 
 **Geography (Stage 1).** `wasel_core.geography.tool_loop.ToolLoopResolver`: company-area
 search tool, Lebanon-only Google Places tool, finish accepted only on a searched area.
