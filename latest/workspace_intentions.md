@@ -18,6 +18,9 @@ primary documentation, and write judged plans with risks, order and open choices
 `latest/service_architecture_plan.md`. No product code, no paid model calls. Preserve the
 workbook.
 
+**Result:** plan written with measured code facts, reviewed sources and choices S1–S7; owner
+answers pending. No code changed.
+
 ## PE1 price correction refused — fix, 2026-11-16
 
 Owner: "Yes, fix it", after the MB1 live run where "wait, make the price 25 USD" was refused

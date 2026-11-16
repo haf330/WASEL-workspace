@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `c4040e0`; workspace `main` (read the SHA from Git).
 
+## SA1 service architecture and framework plan — awaiting owner, 2026-11-16
+
+Research and plan only, in `service_architecture_plan.md`: one real service first (9/10);
+Docker packaging yes, microservices not now (8/10 and 3/10); LangSmith as a tracing add-on
+on invented data (7/10); LangGraph no migration, optional pickup pilot (3/10 and 5/10);
+LangChain wrappers no (3/10). Choices S1–S7 await the owner. No code changed. The PE1/MB1
+real-model recheck is left for later by the owner.
+
 ## PE1 price corrections — implemented offline, 2026-11-16
 
 Application `c4040e0`. Cause of the MB1 live refusal: under the 2026-10-31 rule only a message
