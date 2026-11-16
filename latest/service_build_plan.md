@@ -9,6 +9,20 @@ database; no LangGraph or LangChain; Docker undecided). Bases: app `c4040e0`.
 with the owner before code, how we know it is done, risks, and size (S, M, L: a rough guess,
 not an estimate). "Choices" are recommendations, not decisions. Nothing here is implemented.
 
+## Owner decisions for P1–P3 — 2026-11-16 ("Yes to all")
+
+- **A1** The service's order path is the background profile: collect and confirm in chat,
+  geography and submission after confirmation.
+- **A2** The second-model review is turned back on in that profile; its cost is measured on
+  a real run later.
+- **A3** An unknown sender gets one fixed bilingual sentence and no menu.
+- **B1** Model-usage records live in their own file.
+- **B2** Old test-chat data is not migrated; the service starts fresh (invented data).
+- **C1** After an unknown result the single lookup waits 60 seconds; a setting.
+- C2 was not asked; the recommendation (no results table yet) is the working assumption.
+
+Implementation of P1–P3 is authorized. Later parts settle their own choices.
+
 ## Order and dependencies
 
 | # | Part | Needs | Size |

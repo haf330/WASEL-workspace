@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV1 single service, parts P1–P3 — implementation, 2026-11-16
+
+Owner accepted A1, A2, A3, B1, B2 and C1 in `service_build_plan.md` ("Yes to all"). Bases:
+app `c4040e0`, workspace `main` as published. Build in the application: the order host
+(moved from the test chat), per-sender accounts, simulator company validation, one service
+object with front door, order task, background worker and timers, one application database
+(jobs table moved into the schema), a separate usage file, an offline scripted-model mode
+and `python -m wasel_runtime serve`. Verify offline; no paid calls without a go-ahead.
+Not in scope: HTTP entry, pickup, coordination, operations view, test-chat rewrite, Docker.
+Preserve the workbook.
+
 ## SA2 detailed plan for each part — planning, 2026-11-16
 
 Owner: plan each part now, to work from later and change during implementation if needed.
