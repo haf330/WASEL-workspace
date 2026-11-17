@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Single-response build handover — 2026-11-17
+
+`talabetak-build-access-package/README.md` now contains the complete fill-in request:
+source/hosting/authentication, record mapping, changes, messaging, rules, exact sample
+attachments and later live checks. Other package files are supporting references.
+Owner wants independent preparation then one return for connection/testing; no promise
+of zero clarification if essential inputs are missing. Hosting with WASEL is proposed,
+not company-approved. Coordination scope unchanged. Application base `b9e87c9`;
+links/coverage/whitespace checked, no runtime tests or deployment. Unrelated app edits,
+technical-contract edit and workbook preserved.
+
 ## Self-built integration request package — 2026-11-17
 
 Owner requested an alternative to company-built APIs. `talabetak-build-access-package/`

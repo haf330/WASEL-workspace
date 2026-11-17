@@ -1,5 +1,8 @@
 # Setup and joint checks
 
+Supporting reference only. The [single fill-in handover](README.md) now contains the
+complete request to send and return; this file does not need to be filled separately.
+
 Each item can be marked “available”, “alternative”, “unavailable”, or “unknown”.
 These are discussion points; the hosting location and responsibilities are not yet agreed.
 

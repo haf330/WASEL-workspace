@@ -18,8 +18,9 @@ cancellation question set, `coordination-delay-set/` delay question set,
 `latest/talabetak-coordination-package/` holds the external handover cover, proposed
 technical contracts with JSON examples, operations forms and a joint-test checklist.
 These are workspace review documents, not product endpoints or runtime configuration.
-`latest/talabetak-build-access-package/` is the companion request for approved source
-access, data definitions, messaging, hosting and joint checks if we build the connection.
+`latest/talabetak-build-access-package/README.md` is the standalone fill-in handover
+for building the connection: access, data mapping, samples, messaging, rules and
+hosting/setup. The two other package files remain supporting references, not separate forms.
 `latest/api-building-and-hosting-explained.md` is the separate owner explainer.
 Neither selects a deployment or changes accepted integration scope.
 Retired 2026-11-17 (H1), unchanged and reversible: the intake playground (pages, host, live

@@ -19,6 +19,13 @@ credentials/live checks; do not promise unknowns can be implemented or zero foll
 Retain supporting references; preserve unrelated application edits, contract edit
 and workbook. Documentation only; verify completeness/links and publish workspace.
 
+**Result:** consolidated the sendable request into one standalone form with five
+sections and an attachment checklist; marked earlier annexes as reference-only and
+updated entry links. Covers independent source-format preparation and later live
+setup, with unknowns explicitly blocking affected work. Reviewed all three living
+documents and product README; no product scope, status or dashboard change. Local
+links, coverage and staged whitespace/diff checked. No real company/model calls.
+
 ## Build-our-own integration request package — intention, 2026-11-17
 
 Owner asks for a companion to the API package: what Talabetak would need to provide
