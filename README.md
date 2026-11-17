@@ -13,15 +13,19 @@ identify repository pairing, publication/retirement status and limits. Older dat
 checkpoint and branch statements below remain historical evidence.
 
 
-## Local intake conversation playground
+## Trying the service locally
 
-Use [the local playground](experiments/intake-playground/README.md) to type invented merchant messages through the actual model/tool intake loop, automatic supplied checking and full-summary review, inspect state/issues and approve naturally or export conversations for review. Run from this workspace with the application's existing development environment:
+The application's single service serves its own test chat on this machine. From `WASEL/`,
+with the model key in the ignored `WASEL/.env` (paid model calls):
 
 ```sh
-uv run --project WASEL python experiments/intake-playground/server.py --live --port 8768
+WASEL_CHANNEL_SECRET=<16+ characters> uv run python -m wasel_runtime --settings examples/simulator.toml serve --test-chat --credentials-file .env
 ```
 
-Open http://127.0.0.1:8768. Real model usage is limited by a separate US$2 ledger; geography/company results are supplied simulations. The host now reuses application intake/check/review code. Broad multilingual acceptance, real channel/company integration and T001 remain incomplete. The current integrated preview runs on port 8768; earlier previews retain their separate in-memory sessions. No conversation content is saved unless the owner explicitly exports it.
+Then open `http://127.0.0.1:<service.port>/test-chat` (and `/operations`). The repeatable
+connected run is in [experiments/service-acceptance](experiments/service-acceptance/README.md).
+The older intake playground and the CP1 checkpoint runner were retired on 2026-11-17 to
+[archive/2026-11-17-retired-test-tools](archive/2026-11-17-retired-test-tools/README.md).
 
 This private [WASEL-workspace](https://github.com/haf330/WASEL-workspace) repository is the shared source of truth for planning, accepted decisions and coding-agent instructions. The application has its own private [WASEL](https://github.com/haf330/WASEL) repository and history.
 

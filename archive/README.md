@@ -6,6 +6,8 @@ These folders preserve earlier proposals and artifacts as design history. The ac
 - [NORA](nora/README.md)
 - [Delivery Recovery](delivery-recovery/ARCHIVE.md) — complete working design, poster and generator archived on 1 October 2026.
 
+- [Retired test tools, 2026-11-17](2026-11-17-retired-test-tools/README.md) — the intake playground, the CP1 checkpoint runner and the review-context experiment, replaced by the service's test chat and the connected run.
+
 - [WASEL before implementation](2026-10-22-before-implementation/README.md) — preserved pre-implementation planning, research, presentations and artifacts. Alternatives are in [its historical alternatives directory](2026-10-22-before-implementation/docs/alternatives/README.md).
 
 On 2026-10-26, the historical course PDF whose filename began `https:lms.aub.edu.lb:pluginfile.php:...` was renamed to `2026-10-22-before-implementation/course-project-brief.pdf` for portable checkout. Its bytes are unchanged; the original filename and hash are retained in the local migration manifests. Other historical contents are preserved. Workspace `.gitattributes` preserves archived bytes and existing whitespace rather than reformatting historical references, and marks documents/images as binary. Active shared text uses LF line endings. OS metadata, caches and archived `tmp/` previews are excluded from sharing.

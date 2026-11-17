@@ -16,6 +16,11 @@ host, probes, tests), `experiments/acceptance-checkpoint/` (CP1) and the depende
 note; update current instructions and living documents to point to the service's test chat
 and the connected runner. Reversible move, no deletion; no application change.
 
+**Result:** moved unchanged with `git mv`; archive note and index entry added; workspace
+README, AGENTS.md resync note, Architecture, implementation plan, repo structure and the
+runner README point to the replacements; application `462f291` only updates one doc command.
+Offline connected run 24 of 24 afterwards. The archived code is not maintained.
+
 ## SV33 paid recheck of S1, S2 and S5 — 2026-11-17
 
 Owner: "Yes, rerun them". Bases: app `813a17e`, workspace `main` as published. Run S1, S2

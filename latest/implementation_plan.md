@@ -54,7 +54,7 @@ processes, 98 named checks; no application change or new feature count. Fixed in
 semantic review disabled by the collection-only profile, supplied unresolved geography and
 recording messaging: this is not model-quality or production acceptance. Verification:
 2,231 application tests, 102 playground/checkpoint tests, Ruff and 11 README examples pass.
-Evidence: `../experiments/acceptance-checkpoint/checkpoint_2026-11-16.md`.
+Evidence: `../archive/2026-11-17-retired-test-tools/acceptance-checkpoint/checkpoint_2026-11-16.md` (retired 2026-11-17).
 
 **Order loop (OL1, 2026-11-16).** The background result now reaches the merchant through
 the front door with a fixed next step; replies during submission and after a created order
@@ -84,9 +84,10 @@ entry and saved local channel) and P5 (pickup with saved state) are implemented
 offline. P6 (the case coordinator inside the service, behaviour unchanged) is connected
 and checked offline on one scripted case. P7 (operations view, G1–G2) is implemented
 offline (2026-11-17). P8 (the service's own test chat, H1–H3) is implemented (2026-11-17);
-the older playground is retired after P9. Real geography is now an off-by-default service
+the older playground was retired after P9 (H1, 2026-11-17). Real geography is now an off-by-default service
 option (J1, 2026-11-17). P9: the offline connected run passes and every scenario (S1–S5) has passed once with real
-models after fixes (2026-11-17); retiring the old playground (H1) is next. Plan and findings in
+models after fixes, and again after the parcel and review changes (2026-11-17); the old
+playground, CP1 and the dependent review-context experiment are archived (H1). Plan and findings in
 `service_build_plan.md`.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment

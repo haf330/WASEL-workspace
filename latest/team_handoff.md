@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV34 old playground and CP1 retired (H1) — 2026-11-17
+
+`experiments/intake-playground/`, `experiments/acceptance-checkpoint/` and the dependent
+`experiments/review-context/` moved unchanged to `archive/2026-11-17-retired-test-tools/`
+(reversible; note there). Replacements: `serve --test-chat` and
+`experiments/service-acceptance/`. Current documents updated; application `462f291` changed one
+doc command only. Offline connected run 24 of 24. One composition remains: the service.
+
 ## SV33 paid recheck of S1, S2, S5 — all passed, 2026-11-17
 
 Application `813a17e`, once each after the parcel and review changes: 18 of 18, no failed

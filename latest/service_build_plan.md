@@ -381,7 +381,8 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
 **P9 status 2026-11-17:** offline connected run passes (24 of 24). Paid runs, once each after
 fixes: S1, S2, S3, S4 (ends in an agreed next step, by design) and S5 (real geography: area
 found, no route without the parcel category) all pass. Step 3 (dashboard) done. H1 (retire
-the old playground pages and CP1) is now due; not done.
+the old playground pages and CP1) done 2026-11-17: archived with the dependent review-context
+experiment in `archive/2026-11-17-retired-test-tools/`.
 **Owner decision 2026-11-17 (after S5):** the service's order chat asks whether the parcel is
 bulky or heavy, so a Beirut order can be routed; "unknown" still counts as an answer.
 

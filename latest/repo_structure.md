@@ -14,14 +14,12 @@ offline prototypes and live-check tools: `coordination-play/` play runner and D5
 cancellation question set, `coordination-delay-set/` delay question set,
 `coordination-reader-check/`, `coordination-prompt-check/`, geography and intake experiments);
 `archive/` (historical); ignored `scratch/` and `WASEL/`.
-`latest/observability_snapshot_2026-11-16.md` preserves the deferred observability inventory. The intake playground includes
-`live_runtime_replay.py` and `cr4b_final_live_2026-11-15.md` for the final task/timer live check;
-`live_reply_boundary_probe.py` is the prepared, unrun CR15 check. Runtime databases and raw
-run artifacts stay under `scratch/`.
-
-`experiments/acceptance-checkpoint/` contains CP1's reusable offline runner, focused tests,
-instructions and sanitized result note. It composes existing application/playground code;
-phase outputs, transcripts and databases stay in ignored `scratch/acceptance-checkpoint/`.
+`latest/observability_snapshot_2026-11-16.md` preserves the deferred observability inventory.
+Retired 2026-11-17 (H1), unchanged and reversible: the intake playground (pages, host, live
+probes, tests, `cr4b_final_live_2026-11-15.md`), CP1 (`acceptance-checkpoint/`) and the
+dependent `review-context/` experiment are in `archive/2026-11-17-retired-test-tools/`. Their replacements are the service's
+test chat (`serve --test-chat`) and `experiments/service-acceptance/`. Runtime databases and
+raw run artifacts stay under `scratch/`.
 
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
@@ -48,8 +46,8 @@ Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 2
 view (2026-11-17): `operations.py`, `operations_page.py`, routes in `http.py`, schema 23
 (`jobs` reason/claim/resends, `operations_actions`), `tests/integration/test_operations.py`.
 Test chat (2026-11-17): `test_chat.py`, `test_chat_page.py`, routes in `http.py`,
-`serve --test-chat`, `tests/integration/test_test_chat.py`. The workspace playground in
-`experiments/intake-playground/` stays until P9. Connected run (2026-11-17):
+`serve --test-chat`, `tests/integration/test_test_chat.py`. The old workspace playground is
+archived (H1). Connected run (2026-11-17):
 `experiments/service-acceptance/` (`run.py`, `offline_service.py`, `scenarios.py`); outputs
 under ignored `scratch/service-acceptance/`.
 
@@ -87,7 +85,7 @@ server-rendered evidence in `history_page.py`. `tests/integration/test_history_v
 checks evidence, legacy/outcome states and read-only boundaries.
 Workspace decision and limits: `latest/order_change_history_discussion.md`; interface context
 and visual record: `latest/history-viewer/{PRODUCT,DESIGN}.md`; synthetic
-composition remains in `experiments/intake-playground/workflow.py`.
+composition was in the playground's `workflow.py`, now `archive/2026-11-17-retired-test-tools/intake-playground/`.
 
 ## Geography review artifacts — 2026-11-15
 

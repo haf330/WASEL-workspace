@@ -55,7 +55,7 @@ conversations and model spending, and offers only recorded actions (resend once,
 told, record an outcome after a manual check, pause, hand back). No sign-in. With
 `serve --test-chat` the service also serves a simulator test chat (P8) that sends events as
 any invented sender through the channel-event path and has simulator controls; the older
-playground keeps its own wiring until P9. Real geography is an off-by-default service
+playground with its own wiring was retired to `archive/2026-11-17-retired-test-tools/` (H1). Real geography is an off-by-default service
 option (`service.geography_settings`, J1): the worker then uses the real resolver. Failed
 turns are retried by the front door with a team hand-off (K3), and the order model falls
 back across zero-data-retention routes (K1, K2). See `service_build_plan.md` and `WASEL/docs/service.md`.
@@ -70,7 +70,7 @@ multi-message order turns is not yet checked. See `message_bursts_discussion.md`
 **Connected offline checkpoint (CP1, 2026-11-16).** Existing front-door/background composition
 and history viewer passed two fixed synthetic paths across eight fresh processes. No product
 architecture changed. Evidence and limits:
-`../experiments/acceptance-checkpoint/checkpoint_2026-11-16.md`.
+`../archive/2026-11-17-retired-test-tools/acceptance-checkpoint/checkpoint_2026-11-16.md` (retired with CP1, 2026-11-17).
 
 **Geography (Stage 1).** `wasel_core.geography.tool_loop.ToolLoopResolver`: company-area
 search tool, Lebanon-only Google Places tool, finish accepted only on a searched area.

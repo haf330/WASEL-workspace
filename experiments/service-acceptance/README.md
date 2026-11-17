@@ -1,9 +1,10 @@
 # P9 connected acceptance run
 
 One repeatable run of the whole single service, driven only over its web entry, with the
-service stopped and started again in the middle of every scenario. It replaces the CP1
-hand-joined runner in `../acceptance-checkpoint/` once the paid run passes (owner decision
-H1 keeps the old material until then). Invented data only.
+service stopped and started again in the middle of every scenario. It replaced the CP1
+hand-joined runner, archived with the old playground on 2026-11-17 in `../../archive/2026-11-17-retired-test-tools/` (H1).
+Invented data only. S6 (live only) checks that the chat asks whether the parcel is bulky or
+heavy when the merchant leaves it out.
 
 ```sh
 WASEL/.venv/bin/python3 experiments/service-acceptance/run.py --mode offline

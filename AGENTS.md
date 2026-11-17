@@ -73,7 +73,9 @@ or committing. Remove this section once Moustafa confirms he has resynced.
    current modules. Local edits to old README history sections go in
    `WASEL/docs/history.md`.
 5. Verify: `uv run pytest -q` in `WASEL/` (1,679 pass at `becbaf1`) and the
-   playground tests in `experiments/intake-playground/` (78 pass).
+   playground tests in `experiments/intake-playground/` (78 pass). (That playground was
+   retired to `archive/2026-11-17-retired-test-tools/` on 2026-11-17; use the service's
+   test chat and `experiments/service-acceptance/` instead.)
 
 ## Scope and source of truth
 
