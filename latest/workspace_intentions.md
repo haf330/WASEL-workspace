@@ -110,6 +110,9 @@ the code refuses a reading and asks the model again, save the reason with that c
 usage records (and in the turn's trace), and show it in the runner's report. Recording only;
 no behaviour change. Verify offline. Finding the cause needs a later paid run.
 
+**Result:** application `14bcbda`. Usage column `refused`, trace `refused_readings`, runner
+marks REFUSED and lists reasons. 1 new check; 2,401 app tests; offline 24 of 24.
+
 ## SV44 one model call on plain turns (step 3, option A) — 2026-11-17
 
 Owner: "Yes, option A" (after asking whether it could ruin anything). Bases: app `dbf53a9`,

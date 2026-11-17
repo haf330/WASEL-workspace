@@ -82,6 +82,13 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV45 refusal reasons saved — 2026-11-17
+
+Application `14bcbda`. When our checks refuse a reading and ask again, the reason is saved with
+that call (usage `refused`) and in the trace; the runner shows it. 2,401 app tests; offline
+24 of 24. Next: one paid run (S6 is enough) to see why first readings on question turns are
+refused.
+
 ## SV44 one call on plain turns (step 3, option A) — 2026-11-17
 
 Application `827c75a`. Owner "Yes, option A". The reading call drafts the reply; the code sends
