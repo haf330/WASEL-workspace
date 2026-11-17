@@ -350,7 +350,10 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   passing twice (S1–S4, 16 of 16 checks, about one minute). Finding: when an order turn
   fails, the order chat sends the technical error line to the merchant (it reached the
   merchant as `'request'` in an early offline try); pickup sends a fixed apology instead.
-  Not fixed yet; to settle with the owner. The paid run (S1–S5) waits for the go-ahead.
+  *Fixed 2026-11-17 (owner: fix before the paid run; app `f183e2c`):* one fixed bilingual
+  apology; the technical line stays in the saved state and the log. The runner now checks
+  every scenario for leaked technical text (20 of 20 offline checks pass). The paid run
+  (S1–S5) waits for the go-ahead.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 

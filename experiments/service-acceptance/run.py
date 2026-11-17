@@ -440,6 +440,20 @@ def s5(run):
     )
 
 
+TECHNICAL = re.compile(
+    r"Invalid model action|Expected (one|exactly)|limit reached|Traceback|interrupted\. Review"
+    r"|offline model:|^'[a-z_]+'$",
+    re.MULTILINE,
+)
+
+
+def no_technical_text(run):
+    leaked = [
+        e["text"][:80] for e in run.transcript if e["kind"] == "out" and TECHNICAL.search(e["text"])
+    ]
+    run.check("no technical text reached anyone", not leaked, "; ".join(leaked))
+
+
 SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5}
 LIVE_ONLY = {"S5"}
 
@@ -530,6 +544,7 @@ def main(argv=None):
             run.start()
             SCENARIOS[name](run)
             run.observe()
+            no_technical_text(run)
         except Exception as error:  # report every failure, keep going
             result |= {"status": "stopped", "error": f"{type(error).__name__}: {error}"}
         finally:

@@ -15,6 +15,9 @@ with one fixed bilingual apology; keep the technical text in the saved order sta
 service log. Same principle as pickup's fixed apology. Verify with tests and the offline
 run; no paid calls.
 
+**Result:** application `f183e2c`; 2 new checks, 2,360 app tests and 98 playground tests
+pass; the offline P9 run passes 20 of 20 checks with the new leak check. No paid calls.
+
 ## SV9 connected acceptance run, part P9 offline — implementation, 2026-11-17
 
 Recorded after the work: the pre-work entry was meant to be committed with the J2 decision

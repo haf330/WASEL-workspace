@@ -28,7 +28,16 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `aa80596`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `f183e2c`; workspace `main` (read the SHA from Git).
+
+## SV10 no technical text to merchants — fixed, 2026-11-17
+
+Application `f183e2c`. A failed or refused order turn now sends one fixed bilingual apology
+(send again; start a new order if it keeps happening). The technical line stays in the saved
+order state and is logged (`wasel.order`). 2 new checks; 2,360 app tests, 98 playground
+tests pass. The P9 runner checks every scenario for leaked technical text; offline 20 of 20.
+**Not verified:** with a real model (paid run). The old single-chat playground pages still
+show technical lines on purpose (debugging view; retired after P9).
 
 ## SV9 P9 connected run, offline — passing, 2026-11-17
 
