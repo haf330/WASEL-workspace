@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV17 summary in the merchant's language — fix, 2026-11-17
+
+Owner: "the summary should match what the merchant provided exactly" (after paid S2: Arabic
+merchant, English summary labels). Bases: app `e2a456b`, workspace `main` as published. The
+order summary's labels, headings and closing line follow the merchant's language (Arabic or
+English), values stay exactly as recorded; exact-summary checks accept the fixed template in
+either language. Tighten the runner's Arabic check. Verify offline; paid rerun needs its own
+go-ahead.
+
 ## SV16 paid S2 rerun — 2026-11-17
 
 Owner: "Yes, rerun S2". Bases: app `e2a456b`, workspace `main` as published. Run S2 once
