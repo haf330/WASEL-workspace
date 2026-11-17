@@ -39,6 +39,11 @@ source and date.
 12. **Typing signal.** Does your WhatsApp tool tell the business when a customer or merchant
     is typing, or only when a message arrives? (MB1/B8; we assume only messages.)
 
+13. **Shared number.** Which tool do your staff use to send from the WhatsApp number the
+    agent will use? Does it report staff-sent messages (including from WhatsApp Web) to a
+    connected system, and does it mark a conversation as assigned to a person? May the agent
+    send anything while a conversation is assigned to staff? (SN1)
+
 **C. Other areas, after coordination (one line each)**
 - T007: does order creation accept a client reference to prevent duplicates, and how do we
   look up an order after a timeout?

@@ -278,6 +278,11 @@ job to done exactly once and is recorded.
    price-correction fix, a two-message approval, a message arriving mid-turn, Arabic.
 3. Update the dashboard: the service and deployment items.
 
+## P10 Shared number: staff takeover (added 2026-11-17, not decided)
+
+Design and choices are in `shared_number_discussion.md` (N1–N9). Needs P4 (done) and is best
+built with P7. Settle N1–N9 before code.
+
 ## Parts outside the single service
 
 - **Docker (undecided).** To discuss: where it will run (laptop demo, a server, the

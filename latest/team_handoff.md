@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `6acceb8`; workspace `main` (read the SHA from Git).
 
+## SN1 shared WhatsApp number — design awaiting owner, 2026-11-17
+
+Owner raised that staff may text people from the agent's number. Facts, reviewed practice
+and choices N1–N9 are in `shared_number_discussion.md`: the agent steps back per person when
+staff write and returns on hand-back or after two quiet hours; results still go out;
+coordination waits. Question 13 added to the Talabetak list (not sent). Nothing built.
+
 ## SV3 pickup in the service, P5 — implemented offline, 2026-11-17
 
 Application `6acceb8` (schema unchanged, 21). `wasel_runtime/pickup_task.py` puts the pickup

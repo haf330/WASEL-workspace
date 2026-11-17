@@ -16,6 +16,9 @@ write, and returns on hand-back or after a quiet period) and the choices for the
 `latest/shared_number_discussion.md`; add the external question to the Talabetak list. No
 product code and no paid calls. No capability of Talabetak's WhatsApp tool is assumed.
 
+**Result:** design and choices N1–N9 written; Talabetak question 13 added; owner answers
+pending. No code changed.
+
 ## SV3 pickup in the service, part P5 — implementation, 2026-11-17
 
 Owner: "Yes, pickup". Bases: app `7298163`, workspace `main` as published. Build P5 of
