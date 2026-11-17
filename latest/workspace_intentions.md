@@ -8,6 +8,14 @@ to listen to, and retime the existing captured demonstrations/captions/chapters 
 Preserve the offline-replay labels and the original demonstration evidence. Validate audio
 and video, then replace the same delivered file. No product behavior or paid model calls.
 
+**Result:** replaced the same video with a 6m01s revision using the local Kokoro neural
+voice `af_heart`, conversational narration, consistent levels and natural pauses. All
+30 demonstrations/chapters remain; captions and timings were regenerated. Automatic review
+blocked the proposed external speech request, so final synthesis ran wholly locally with
+network connections explicitly denied. Checked 30 nonempty narration sections at 48 kHz,
+no clipping (maximum sample peak -1.99 dBFS), retained video/audio/subtitle streams, and a
+complete error-free decode. Delivered as version 1 of the same file. No application changes.
+
 ## Recorded project walkthrough - 2026-11-17 (Moustafa)
 
 Request: record a video demonstrating the current project. Bases: application `1112942`,

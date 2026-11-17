@@ -32,6 +32,11 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 ## Project video walkthrough - 2026-11-17 (Moustafa)
 
+Audio revised at the user's request: same delivered file, version 1, now 6m01s with a local
+neural voice, conversational wording and retimed captions/chapters. External speech was
+blocked by automatic review; final synthesis used no network. 30 audio sections checked,
+no clipping, complete MP4 decode passed. Demonstration evidence and product code unchanged.
+
 Delivered a 6m24s narrated replay (`WASEL_Demo.mp4`, 30 chapters, English captions) of
 actual offline outputs at app `1112942`. 18 checks passed across service order/draft/pickup,
 coordination switching and staff takeover, plus a scripted cancellation report/decision case.
