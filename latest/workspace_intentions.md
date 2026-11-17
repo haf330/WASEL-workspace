@@ -1,5 +1,15 @@
 # Workspace intentions
 
+## Recorded project walkthrough - 2026-11-17 (Moustafa)
+
+Request: record a video demonstrating the current project. Bases: application `1112942`,
+workspace `05f2772`. Record the actual local service with invented data: order collection,
+correction, approval/result/history, saved drafts, pickup, coordination entry and staff
+takeover/operations. External DNS/model access is unavailable here, so clearly label scripted
+model responses and distinguish prior recorded live evidence from this recording. Do not
+change product behavior or the pending SV39 work. Keep captures, databases and video in scratch;
+save the finished video for the user. Local intention commit only while remote fetch fails.
+
 ## How this file is kept — 2026-11-15
 
 Completed entries up to 2026-11-15 were moved unchanged to
