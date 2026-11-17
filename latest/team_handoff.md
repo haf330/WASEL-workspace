@@ -75,6 +75,13 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV43 review explanation before verdict — 2026-11-17
+
+Application `dbf53a9`. Owner "Yes, explanation first". The review's answer order is now
+explanation then verdict, with one general sentence that the verdict must agree with its
+explanation (the SV42 approval was marked "contradicted" with a "supported" explanation).
+2,396 app tests; offline 24 of 24. **Not verified:** paid S1 and S2.
+
 ## SV41–SV42 4 s again, runner and startup fixed; paid S1 stopped — 2026-11-17
 
 Application `636fff1` (4 s wait re-applied in `d3fc4de`; startup needs any usable route in

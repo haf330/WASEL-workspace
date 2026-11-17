@@ -99,6 +99,10 @@ verdict, and add one general sentence: the verdict must agree with the explanati
 else (the summary still becomes invalid after a finding). Verify offline; paid S1 and S2 need
 their own go-ahead.
 
+**Result:** application `dbf53a9`. Each review entry is now field, source, evidence,
+explanation, verdict; one sentence says the verdict must agree with the explanation. 1 new
+check; 2,396 app tests; offline run 24 of 24. Not checked with a real model.
+
 ## SV42 service starts when any order-model route works — 2026-11-17
 
 Owner: "Yes, fix and retest". Bases: app `d3fc4de`, workspace `main` as published. The SV41
