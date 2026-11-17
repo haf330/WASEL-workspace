@@ -12,6 +12,11 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, rerun S6". Bases: app `8a8adac`, workspace `main` as published. Run S6 once
 live; quote every agent message; no fixes in the same step. Estimated USD 0.005.
 
+**Result:** stopped again. The model now proposed "normal" quoting the merchant's whole
+answer "No, it is not bulky or heavy.", but the app's evidence check accepts only exact short
+phrases (for example "not bulky or heavy") and refused it ("explicit parcel service evidence
+required"), so the agent asked again. Model right, check too strict. 7 calls, USD 0.002279.
+
 ## SV27 parcel type has two values — prompt fix, 2026-11-17
 
 Owner: "Yes, fix it". Bases: app `2ccbafa`, workspace `main` as published. Add one general

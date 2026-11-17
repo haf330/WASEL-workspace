@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV28 paid S6 rerun — stopped by the evidence check, 2026-11-17
+
+Application `8a8adac`, once. The agent asked "Is the parcel bulky or heavy?"; the model then
+proposed normal, quoting "No, it is not bulky or heavy." The grounding check accepts only a
+fixed list of short phrases and refused the full sentence, so the agent asked the same
+question again. **Proposed fix (code):** accept a full answer that states one category
+plainly, with a leading yes or no that agrees, and reject it when the parts disagree.
+USD 0.002279.
+
 ## SV27 parcel type has two values — prompt fix, 2026-11-17
 
 Application `8a8adac`. One general sentence added to the order model's (collection and full)
