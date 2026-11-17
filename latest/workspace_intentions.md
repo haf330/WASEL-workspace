@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV10 no technical text to merchants — fix, 2026-11-17
+
+Owner: "Yes, fix it first" (before the paid P9 run). Bases: app `aa80596`, workspace `main`
+as published. In the order task, replace error lines and refusal texts sent to the merchant
+with one fixed bilingual apology; keep the technical text in the saved order state and the
+service log. Same principle as pickup's fixed apology. Verify with tests and the offline
+run; no paid calls.
+
 ## SV9 connected acceptance run, part P9 offline — implementation, 2026-11-17
 
 Recorded after the work: the pre-work entry was meant to be committed with the J2 decision
