@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV38 faster replies, step 1: measure — 2026-11-17
+
+Owner: make replies faster without breaking anything; plan agreed (measure; burst wait 7 s to
+about 4 s, revising MB1; one model call on ordinary turns; prompt caching). Bases: app
+`c76cdba`, workspace `main` as published. This entry covers step 1 only: record how long
+every model call and every turn takes (usage or turn records) and add the timings to the
+connected runner's report. Verify with all app tests, Ruff, README examples and the offline
+connected run. The paid baseline run waits for the owner's separate go-ahead. Steps 2-4 are
+not started; each settles its choices with the owner first.
+
 ## SV37 follow up when an agreed step is overdue — 2026-11-17
 
 Owner: "Yes, follow up" (after S7). Bases: app `b3a04b1`, workspace `main` as published.
