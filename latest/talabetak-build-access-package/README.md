@@ -58,7 +58,8 @@ Please attach the complete status/reason list with meanings. Also explain:
 | Changes and recovery | Answer or reference |
 | --- | --- |
 | How can we retrieve new changes: automatic notifications, saved change log or checking records? Include formats, stable event/step IDs and ordering. | |
-| Can we recover every relevant change after a disconnection? State retention, how to resume, and what happens when the saved position is too old. | |
+| Can we recover every relevant change after a disconnection? State retention, how to resume, and what happens when the saved position is too old. |
+| Can we ask for the current position, so a first connection starts from now and never reads past changes? | |
 | How are corrections, deletions and several changes between checks represented? Are earlier steps retained? | |
 | How do we read large lists/histories in pages without missing records while data changes? How are unavailable, empty and failed reads distinguished? | |
 

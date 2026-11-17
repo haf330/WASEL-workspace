@@ -17,6 +17,13 @@ opens no case; recorded and warned; changes on open cases still wake. Correct th
 (the "oldest kept" part was not approved). Add the current-position question to the form.
 Verify offline.
 
+**Result:** application `ebef29e`. First connection starts from the company's current
+position; catch-up ignores missed delays/rejections older than 24 h (one warning per pass);
+open cases still wake. Adjusted while building: an expired position reads what the company
+still keeps, bounded by the 24 h limit (reported to the owner). Form row added. 3 new checks;
+2,437 app tests; offline 24 of 24. Owner then raised chats: the same question for messages,
+to settle before the Frinzo step.
+
 ## SV50 company connection plumbing, step 1 — 2026-11-17
 
 Owner: "Yes, start with the plumbing" then "yes to all, go ahead" (decisions CC1–CC5 in

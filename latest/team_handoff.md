@@ -44,6 +44,15 @@ check; dashboard rebuilt (55 of 91, `service-container` and `deployment` kept wh
 was unavailable locally, so container build/smoke verification waits on GitHub Actions CI;
 live VPS hosting and `T001`–`T009` adapters remain open.
 
+## SV51 start from now; catch-up limited to 24 hours — 2026-11-17
+
+Application `ebef29e`. CC6/CC7 in `company_connection_discussion.md`: the first connection
+starts from the company's current position (`after=LATEST`, new form row; the proposed
+contract file still needs that line, left alone because it has someone's uncommitted edit);
+missed delays or rejections older than 24 h open no case; open cases still wake. An expired
+position reads what is still kept, within the 24 h limit. 2,437 app tests; offline 24 of 24.
+Open: the same rule for chats (Frinzo step).
+
 ## SV50 company connection plumbing, step 1 — 2026-11-17
 
 Application `28c44af` (schema 25). Decisions CC1–CC5 in `company_connection_discussion.md`.

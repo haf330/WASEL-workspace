@@ -53,6 +53,12 @@ for an open case or a new delay. Two places reached further back than intended a
   still worth following up; beyond that the order has usually moved on, and the sweep covers
   orders that have not.
 
+**Adjusted while building (agent, 2026-11-17, reported to the owner).** For an expired
+position, "start from now" would lose updates the company still keeps from the last hours,
+although WASEL was running and only missed them. With CC7's 24-hour limit, reading the kept
+updates is bounded, so after an expired position WASEL reads from the oldest kept update, and
+only the last 24 hours can open cases. The first connection still starts from now.
+
 ## Build order
 
 1. Plumbing and the pretend Talabetak (CC1–CC3), tested offline.
