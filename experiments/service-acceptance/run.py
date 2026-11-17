@@ -349,54 +349,58 @@ def s4(run):
     busy_from = len(run.sent(m))
     run.control("delay", number=number, reason="No Answer")
     answers = {who: list(texts) for who, texts in S.S4_ANSWERS.items()}
+    spare = dict.fromkeys(answers, 2)  # "nothing more to add" at most twice each
     seen = {who: len(run.sent(who)) for who in answers}
     seen[m] = busy_from
-    restarted, rounds, deadline = (
-        False,
-        0,
-        time.monotonic() + (60 if run.mode == "offline" else 900),
-    )
-    tapped = False
-    while time.monotonic() < deadline and rounds < 12:
+    about = lambda entry: number in entry["text"]  # noqa: E731  (a message about the case)
+    restarted, tapped, reported = False, False, False
+    deadline = time.monotonic() + (60 if run.mode == "offline" else 900)
+    rounds = 0
+    while time.monotonic() < deadline and rounds < 16 and not reported:
         run.quiet(run.burst_wait + (2 if run.mode == "offline" else 8))
-        if (
-            run.mode == "live"
-            and run.sent(S.BRANCH_MANAGER)[seen[S.BRANCH_MANAGER] :]
-            and not answers[S.BRANCH_MANAGER]
-        ):
-            break
         acted = False
         for who in answers:
             new = run.sent(who)[seen[who] :]
-            if not new:
-                continue
             seen[who] = len(run.sent(who))
-            notice = next(
-                (e for e in new if any(c["id"] == ANSWER_NOW for c in e["choices"])), None
-            )
-            if who == m and notice and not tapped:
+            if who == m and not tapped:
+                notice = next(
+                    (e for e in new if any(c["id"] == ANSWER_NOW for c in e["choices"])), None
+                )
+                if notice is None:
+                    continue  # order-chat replies; the merchant is busy entering the order
+                before = run.sent(m)[busy_from : run.sent(m).index(notice)]
                 run.check(
                     "the busy merchant gets a notice, not the question",
-                    all(not e["choices"] or e is notice for e in new) and len(new) == 1,
-                    new[0]["text"][:120],
+                    not any(about(e) for e in before),
+                    notice["text"][:120],
                 )
                 run.event(m, "tap", choice=ANSWER_NOW)
-                tapped = True
-                acted = True
+                tapped = acted = True
                 continue
+            if not any(about(e) for e in new):
+                continue  # nothing asked about the case
             if answers[who]:
-                run.event(who, text=answers[who].pop(0))
-                acted = True
-                if who == m and not restarted:
-                    run.quiet(run.burst_wait + 3)
-                    run.restart()
-                    restarted = True
+                text = answers[who].pop(0)
+            elif spare[who]:
+                spare[who] -= 1
+                text = S.S4_NOTHING_MORE
+            else:
+                continue
+            run.event(who, text=text)
+            acted = True
+            if who == S.BRANCH_MANAGER:
+                reported = True
+            if who == m and not restarted:
+                run.quiet(run.burst_wait + 3)
+                run.restart()
+                restarted = True
         rounds += 1
         if not acted:
             if run.mode == "offline" and restarted:
                 break
             if run.mode == "live":
                 run.control("run_now")
+    run.quiet(run.burst_wait + 3)
     run.check("the merchant was asked after leaving the order", tapped)
     run.check("the service restarted mid-case", restarted)
     open_cases = run.state()["panel"]["open_coordination_cases"]
@@ -406,7 +410,10 @@ def s4(run):
         str(open_cases),
     )
     if run.mode == "live":
-        run.check("the Branch Manager received a report", bool(run.sent(S.BRANCH_MANAGER)))
+        run.check(
+            "the Branch Manager received a report",
+            any(number in e["text"] for e in run.sent(S.BRANCH_MANAGER)),
+        )
 
 
 def s5(run):

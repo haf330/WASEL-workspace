@@ -38,7 +38,9 @@ survived the restart; follow-up questions were sensible. Not reached: the manage
 Cause in the runner: the scripted merchant answered order-chat replies with coordination
 lines (they became order notes) and the scripted driver ran out of lines. Coordination
 reserved USD 0.108 (upper bound). Product findings: the driver was asked twice to "confirm
-the order details we sent you". Runner fix next; paid rerun needs the owner's go-ahead.
+the order details we sent you". Runner fixed the same day (scripted people answer only
+messages about the case, more driver lines, "nothing more to add" twice, up to 16 rounds);
+offline 24 of 24. Paid rerun needs the owner's go-ahead.
 
 ## SV19 paid S3 (pickup) — passed, 2026-11-17
 

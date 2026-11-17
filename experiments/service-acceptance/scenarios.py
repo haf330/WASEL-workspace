@@ -32,18 +32,20 @@ S3_YES = "yes, please send it"
 
 # S4 coordination while the merchant is busy.
 S4_ORDER = "New order for Karim Saad"
-S4_ANSWERS = {
+S4_ANSWERS = {  # each person answers only messages about the case, in order
     MERCHANT: (
-        "The customer told me she will be home after 5 pm today.",
-        "Yes, after 5 pm is fine.",
+        "The customer told me she will be home after 5 pm today. The details you sent are correct.",
+        "Yes, delivering after 5 pm today is fine with her.",
     ),
     DRIVER: (
         "I called the customer twice and nobody answered, so I kept the parcel.",
-        "I can try again after 5 pm.",
+        "I called at about 2 pm and again at 2:30 pm. The details you sent are correct.",
+        "I can try again after 5 pm today.",
     ),
     BRANCH_STAFF: ("The parcel is still with the driver, not on our shelf.",),
     BRANCH_MANAGER: ("OK, have the driver try again after 5 pm today.",),
 }
+S4_NOTHING_MORE = "I have nothing more to add."  # once each list is used up, at most twice
 
 # S5 English order with real geography (paid run only).
 S5_DETAILS = (
