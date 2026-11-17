@@ -16,6 +16,10 @@ an earlier finding is still open. Turns with unchanged details (for example "tha
 the approval) are not reviewed; the existing code gates on approval stay. Verify with all app
 tests, Ruff, README examples and the offline run; a paid rerun needs its own go-ahead.
 
+**Result: not done, by owner decision.** The change also removed the review of the approval
+turn (one existing test caught it). Owner: "Keep it on approval". The code change was undone
+before any commit; the application is unchanged at `1112942`. A2 stays as it was.
+
 ## SV38 faster replies, step 1: measure — 2026-11-17
 
 Owner: make replies faster without breaking anything; plan agreed (measure; burst wait 7 s to

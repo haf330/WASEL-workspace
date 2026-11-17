@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV39 review stays on approval — 2026-11-17
+
+Owner chose "summary only", then "Keep it on approval" once told the skipped turns were
+mostly the approval itself. No application change (undone before commit); A2 unchanged, note
+in `service_build_plan.md`. Larger remaining gains: the double review when the first review
+finds something (S1 22 s, S2 30 s first turns), burst wait (step 2), one call (step 3).
+
 ## SV38 paid baseline S1–S4 — 2026-11-17
 
 Application `1112942`, owner "run s1 through s4", once each: 25 of 25, all passed. Order chat
