@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV13 OpenAI first; paid S1 rerun passed — 2026-11-17
+
+Application `bbb9a68`. Owner direction: privacy must not restrict capabilities; the service's
+order model now tries OpenAI, then Azure regions, without the zero-data-retention gate (other
+hosts keep it by default). Paid S1 rerun, once: 8 of 8 checks (burst, address sent mid-turn,
+price correction to 25 USD, two-message approval, restart, company result, no technical
+text, no repeats). 11 calls, all OpenAI, USD 0.005483, no failed turns.
+**Observed, not fixed:** the merchant got no reply for the first 38 s (out-of-date replies
+skipped by design; each turn took 15–20 s); after the correction the reply mentioned only the
+address. **Not run:** S2–S5. Other privacy guards in the project not yet listed for the owner.
+
 ## SV12 resilient order turns, K1–K5 — implemented offline, 2026-11-17
 
 Application `bd7e34d` (schema 24). Owner: "yes, agreed with all" after the stopped paid S1.

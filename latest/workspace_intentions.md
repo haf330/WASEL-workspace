@@ -14,6 +14,11 @@ S1". Bases: app `bd7e34d`, workspace `main` as published. Let the service's orde
 routes without the zero-data-retention gate, OpenAI first then Azure regions; verify offline;
 then run paid S1 once and quote every agent message. Estimated USD 0.01–0.02.
 
+**Result:** application `bbb9a68`; 2,370 app tests pass. Paid S1 passed 8 of 8 checks: 11
+calls, all on the OpenAI route, USD 0.005483 reported, no failed turns. Observed: no reply
+for the first 38 s (two replies skipped as out of date by design, turns of 15–20 s); the reply
+after the price correction mentions only the address; summary correct (25 USD).
+
 ## SV12 resilient order turns (K1–K5) — implementation, 2026-11-17
 
 Owner: "yes, agreed with all" after the paid S1 run. Bases: app `f183e2c`, workspace `main`
