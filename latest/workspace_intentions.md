@@ -49,6 +49,8 @@ Decisions (owner "ok go"): local verification targeting a small cloud VPS in sim
 Planned actions: record S2 decisions, implement startup/logging/bind/health/access updates and container packaging in `WASEL/`, add offline tests and CI container checks, then update `WASEL/README.md`, `WASEL/docs/service.md`, living docs, and dashboard.
 Constraints: no live model calls; preserve untracked local files; commit app and workspace separately in Moustafa's name only.
 
+**Result:** implemented and committed on app `0e2ca8b`. Added `ServiceSettings.host` (`0.0.0.0`), `log_level` (`info`, `access_log=False`), `operations_client_cidrs` (keeping `Host` loopback check), `/health` 503 on worker/timer/coordination errors or stopped managed threads, `serve` CLI flags (`--host`, `--port`, `--auto-init`, `--log-level`), `UsageLedger.open_or_initialize` for all configured ledgers on `serve`, thread-stop logging, `Dockerfile` (non-root Python 3.12 + `tzdata`, `test` and `runtime` stages), `.dockerignore`, `docker-compose.yml` (`app` with `wasel_data`, optional `sim-chat` profile), `deploy/service.toml`, `deploy/Caddyfile.example`, and CI `container` job. Verified offline after final edit: Ruff check/format (252 files), 11 README examples, 101 targeted tests, 2,421 full-suite passes (+ 2 pre-existing Windows-only failures in `test_reply_timings.py` and `test_coordination_decisions.py`), offline wheel/sdist build, and local Uvicorn HTTP smoke test. Docker was not installed locally, so container build/health checks stay pending CI (`service-container` kept white, dashboard 55 of 91). No live calls.
+
 ## CTO discussion preparation — intention, 2026-11-17
 
 Owner wants help explaining built behaviour, unfinished work and company inputs in

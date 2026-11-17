@@ -102,7 +102,11 @@ the older playground was retired after P9 (H1, 2026-11-17). Real geography is no
 option (J1, 2026-11-17). P9: the offline connected run passes and every scenario (S1–S5) has passed once with real
 models after fixes, and again after the parcel and review changes (2026-11-17); the old
 playground, CP1 and the dependent review-context experiment are archived (H1). Plan and findings in
-`service_build_plan.md`.
+`service_build_plan.md`. S2 (2026-11-17, app `0e2ca8b`): single-container packaging
+(`Dockerfile`, `docker-compose.yml`, `deploy/service.toml`, `deploy/Caddyfile.example`),
+`/health` 503 on worker/timer failures, `serve --auto-init` and automatic missing usage-ledger
+init, bind/logging/bridge-CIDR updates, and CI `container` job; checked offline locally (Docker
+was not installed locally, so container build/smoke verification runs in CI).
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
@@ -122,7 +126,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 55 of 89 tracked items. Item counts are not estimates of effort or production
+count is 55 of 91 tracked items (plus unverified container packaging kept white). Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

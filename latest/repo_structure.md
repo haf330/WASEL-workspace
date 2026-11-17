@@ -57,7 +57,10 @@ Test chat (2026-11-17): `test_chat.py`, `test_chat_page.py`, routes in `http.py`
 `serve --test-chat`, `tests/integration/test_test_chat.py`. The old workspace playground is
 archived (H1). Connected run (2026-11-17):
 `experiments/service-acceptance/` (`run.py`, `offline_service.py`, `scenarios.py`); outputs
-under ignored `scratch/service-acceptance/`.
+under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17, S2):
+`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `deploy/service.toml`,
+`deploy/Caddyfile.example`, `.github/workflows/checks.yml` (`container` job), and
+`tests/integration/test_service_deployment.py`.
 
 ## Service planning documents — 2026-11-16
 

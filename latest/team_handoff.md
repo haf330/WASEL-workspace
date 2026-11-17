@@ -26,9 +26,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 55 of 91.
 
-**Bases:** application `main` `e33d22f`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `0e2ca8b`; workspace `main` (read the SHA from Git).
+
+## S2 first deployment increment — 2026-11-17 (Moustafa)
+
+App `0e2ca8b` (`WASEL` `main`). Owner S2 decisions (`service_architecture_plan.md`): single
+non-root `Dockerfile` (Python 3.12 + `tzdata`), `docker-compose.yml` (`app` on `wasel_data`,
+`127.0.0.1:8780`, `restart: unless-stopped`, `--auto-init`, optional `sim-chat` under
+`--profile sim`), `deploy/service.toml`, `deploy/Caddyfile.example`, `ServiceSettings`
+bind/log-level/bridge-CIDR options, `/health` 503 on worker/timer stops, automatic missing
+usage-ledger creation on `serve`, and CI `container` job. Verified offline after final edit:
+Ruff (252 files), 11 README examples, 101 targeted tests, 2,421 full-suite passes (+ 2
+pre-existing Windows-only failures), `uv build --offline`, and local Uvicorn HTTP smoke
+check; dashboard rebuilt (55 of 91, `service-container` and `deployment` kept white). Docker
+was unavailable locally, so container build/smoke verification waits on GitHub Actions CI;
+live VPS hosting and `T001`–`T009` adapters remain open.
 
 ## AI cost audit correction — 2026-11-17
 
@@ -1116,7 +1130,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Deployment increment (S2) | Moustafa's session | Single-container packaging (`Dockerfile`, `docker-compose.yml`, CI container check) and runtime startup/bind/logging/health/operations-bridge fixes in `WASEL/`; excludes real company adapters (`T001`–`T009`) and coordination logic | Both `main`, bases `e33d22f` / `ca434f6` | In progress |
+| Deployment increment (S2) | Moustafa's session | Single-container packaging (`Dockerfile`, `docker-compose.yml`, CI container check) and runtime startup/bind/logging/health/operations-bridge fixes in `WASEL/`; excludes real company adapters (`T001`–`T009`) and coordination logic | Both `main`, app `0e2ca8b` | Complete offline; CI container job & live VPS hosting pending |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated and pushed at `ef2e153`; publication authorized |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Complete: paired comparison recorded; Google remains enabled; publication authorized |

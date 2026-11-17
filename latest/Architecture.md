@@ -69,7 +69,13 @@ any invented sender through the channel-event path and has simulator controls; t
 playground with its own wiring was retired to `archive/2026-11-17-retired-test-tools/` (H1). Real geography is an off-by-default service
 option (`service.geography_settings`, J1): the worker then uses the real resolver. Failed
 turns are retried by the front door with a team hand-off (K3), and the order model falls
-back across zero-data-retention routes (K1, K2). See `service_build_plan.md` and `WASEL/docs/service.md`.
+back across zero-data-retention routes (K1, K2). S2 container packaging (2026-11-17, app
+`0e2ca8b`) adds `ServiceSettings.host` (`0.0.0.0` option), `log_level` (`info`, `access_log=False`),
+`operations_client_cidrs` (for host-loopback Docker bridge access to `/operations` while keeping
+`Host` loopback checks), HTTP 503 on `/health` when managed worker/timer/coordination threads stop,
+automatic missing-ledger init plus `serve --auto-init`, `Dockerfile`, `docker-compose.yml`
+(named SQLite volume, `restart: unless-stopped`, `--test-chat` off by default, optional `sim-chat`
+profile), `deploy/service.toml`, and `deploy/Caddyfile.example`. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's
