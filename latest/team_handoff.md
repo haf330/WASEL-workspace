@@ -67,6 +67,21 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV41–SV42 4 s again, runner and startup fixed; paid S1 stopped — 2026-11-17
+
+Application `636fff1` (4 s wait re-applied in `d3fc4de`; startup needs any usable route in
+the chain, SV42, after the provider marked Azure global unavailable and the service would not
+start). The runner now waits for held messages to be handled before a restart. Paid S1 once:
+4 of 4 summary checks passed (corrected price, phone, mid-turn address), **stopped** at the
+company result. Why: on the approval turn ("ok", "send it") the review marked the approval
+"contradicted" while its own explanation said "Actually candidate proposal says approve, so
+supported."; the repair and second review passed, but the summary had been invalidated, so a
+fresh summary was sent and the approval could not apply. A reviewer error, the same kind as
+SV30, not the wait. Also seen: with 4 s the first burst produced a summary with the old price
+(20 USD) while the correction was already waiting; the 25 USD summary followed. Timings: wait
+about 4.1–4.4 s; turns 13–25 s. Order chat 9 calls, USD 0.005205. **Open, owner to decide:**
+keep 4 s or revert.
+
 ## SV40 paid rerun with 4 s — S1 worse, reverted — 2026-11-17
 
 Application `eb217a0` reverts `bba5736`; the wait is 7 s again (runner too). Live S1–S4 once:

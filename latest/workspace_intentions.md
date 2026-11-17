@@ -89,6 +89,10 @@ marked unavailable by the provider) instead of the route chain the chat uses (Op
 Fix: at startup, check the chain's routes in order and start when one passes; fail with every
 route's reason when none does. Verify offline, then run paid S1 once (SV41's retest).
 
+**Result:** application `636fff1`; 2 new checks, 2,395 app tests, offline 24 of 24; the real
+startup check picked OpenAI. Paid S1: stopped at the approval by a reviewer self-contradiction
+(details in the handoff). Keep or revert 4 s is the owner's call.
+
 ## SV41 runner waits for running turns; retest 4 s — 2026-11-17
 
 Owner: "Yes, fix runner, retest". Bases: app `eb217a0`, workspace `main` as published. The
