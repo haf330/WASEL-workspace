@@ -26,9 +26,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 49 of 83.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 50 of 84.
 
-**Bases:** application `main` `7298163`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `6acceb8`; workspace `main` (read the SHA from Git).
+
+## SV3 pickup in the service, P5 — implemented offline, 2026-11-17
+
+Application `6acceb8` (schema unchanged, 21). `wasel_runtime/pickup_task.py` puts the pickup
+conversation behind the service's front door; `PickupConversation.save()`/`load()` keep it
+across restarts in the per-topic task-state table (now any task, E1 as recommended, not
+separately confirmed by the owner). Account-bound state; request not sent while a newer
+message waits; fixed "not available" reply without a pickup model; branch notice goes
+through the service channel. `serve` reads `service.pickup_model_settings`; console has
+`/pickup`. 8 new checks; 2,316 app tests, 105 playground tests, Ruff, 11 README examples
+pass. Dashboard 50/84. No paid calls.
+**Not done / not verified:** no real-model pickup through the service; the repeat-request
+policy (P19) is unchanged and still open; the test chat keeps its own pickup task (P8).
+Next: P6, the real coordination agent, the largest and riskiest part; settle F1–F3 first.
 
 ## SV2 web entry, P4 — implemented, 2026-11-17
 

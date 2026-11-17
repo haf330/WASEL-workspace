@@ -44,7 +44,8 @@ composition root: it builds the stores, front door, order host per sender, backg
 and timers from the runtime settings, on one application database. The order host now lives
 in the application. A FastAPI web entry (`wasel_runtime/http.py`) takes channel events in
 our own neutral format on localhost with a shared secret, and a local channel adapter saves
-sent messages. Coordination, pickup and an operations view are not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
+sent messages. Pickup runs behind the same front door with its conversation saved per
+topic. Coordination and an operations view are not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's

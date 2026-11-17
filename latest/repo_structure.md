@@ -40,7 +40,7 @@ Application: `wasel_runtime/service.py`, `order_host.py`, `serve.py` (command `s
 `settings.py` (`ServiceSettings`), schema 20 (`jobs`), `docs/service.md`,
 `tests/integration/test_service.py`. Web entry (2026-11-17): `http.py`, `channel.py`,
 schema 21 (`channel_sent`), `tests/integration/test_http_entry.py`; dependencies `fastapi`
-and `uvicorn`.
+and `uvicorn`. Pickup (2026-11-17): `pickup_task.py`, `tests/integration/test_service_pickup.py`.
 
 ## Service planning documents — 2026-11-16
 

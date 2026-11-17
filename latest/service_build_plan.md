@@ -190,6 +190,8 @@ memory, so a restart loses them. Pickup needs a model for each reply.
 **Done when.** A scripted pickup chat passes through the service and continues after a
 restart; idle pickups still close after 24 hours.
 
+**Status 2026-11-17:** P5 is implemented offline (app `6acceb8`), with E1 as recommended.
+
 ## P6 Real coordination agent in the service
 
 **Goal.** The real case investigator runs in the same service and shares the front door

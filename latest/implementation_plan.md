@@ -79,7 +79,8 @@ pilot; no LangChain; Docker to be discussed later; tracing when observability is
 Plan and reasons: `service_architecture_plan.md`; part-by-part build plan:
 `service_build_plan.md`. P1–P3 are implemented offline (2026-11-16): one service object,
 one database, background worker and a start command for orders on the simulator. P4 (web
-entry and saved local channel) is implemented (2026-11-17). P5–P9 remain.
+entry and saved local channel) and P5 (pickup with saved state) are implemented
+(2026-11-17). P6–P9 remain.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
@@ -95,7 +96,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 49 of 83 tracked items. Item counts are not estimates of effort or production
+count is 50 of 84 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

@@ -17,6 +17,10 @@ check, and the service wiring with an optional live pickup model. Verify offline
 scripted model answers; no paid calls. Not in scope: coordination, operations view,
 test-chat rewrite, Docker. Preserve the workbook.
 
+**Result:** application `6acceb8`; 8 new checks, 2,316 app tests, 105 playground tests, Ruff
+and 11 README examples pass. Docs and dashboard (50/84) updated. No paid calls. Gaps are in
+the handoff entry.
+
 ## SV2 web entry, part P4 — implementation, 2026-11-17
 
 Owner chose "Web entry" as the next part. Bases: app `ab37444`, workspace `main` as published.
