@@ -120,8 +120,15 @@ Documentation only; application remains `bba5736`; no scope or dashboard status 
 
 Application `3620ad5`. Owner "Yes, ignore it". A reading with intent "continue" and no quotes is
 read as no change instead of being refused; finished, cancel and unclear still need quotes.
-2,403 app tests; offline 24 of 24. **Not verified:** paid S6 and S4 (expect one reading call
-fewer on question turns and the SV44 drafted reply to be used).
+2,403 app tests; offline 24 of 24. **Paid S6 and S4 once (owner "Yes, run them"):** no
+refused readings. S4's question turn: one reading, 7.6 s in all (was 9.6–14.5). S6 passed
+but its question turn took 30 s: the reading said "finished" (quoted) after only the price,
+the review contradicted it twice (with a repair) — a model judgment, not this change. The
+draft was still not sent: the model lists missing fields in `unresolved_fields` (meant for
+conflicts), and the SV44 rule treats any entry there as not plain. S4 stopped in the
+coordination part: one coordination turn took 76 s and the runner's 60 s HTTP wait gave up
+(coordination is parked; not this change). Order chat 9 calls, USD 0.003551; coordination
+USD 0.263 reserved. A service-level check of the draft path was added (passes offline).
 
 ## SV45 refusal reasons saved — 2026-11-17
 
