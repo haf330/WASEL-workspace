@@ -73,6 +73,14 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV42 service starts when any order-model route works — 2026-11-17
+
+Owner: "Yes, fix and retest". Bases: app `d3fc4de`, workspace `main` as published. The SV41
+paid S1 did not start: the startup check verified only the old default route (Azure global,
+marked unavailable by the provider) instead of the route chain the chat uses (OpenAI first).
+Fix: at startup, check the chain's routes in order and start when one passes; fail with every
+route's reason when none does. Verify offline, then run paid S1 once (SV41's retest).
+
 ## SV41 runner waits for running turns; retest 4 s — 2026-11-17
 
 Owner: "Yes, fix runner, retest". Bases: app `eb217a0`, workspace `main` as published. The
