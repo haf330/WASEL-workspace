@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV32 paid S6, fourth run — passed, 2026-11-17
+
+Application `813a17e`, once: 4 of 4. The agent asked the parcel question itself, accepted
+"No, it is not bulky or heavy." as normal, and the review let the summary through ("Parcel
+service: Normal"). 5 calls, USD 0.001542. The S1, S2 and S5 paid passes predate the parcel
+and review changes; they were not rerun after them.
+
 ## SV31 review judges only the current order — 2026-11-17
 
 Application `813a17e`. One general paragraph in the review instructions: verdicts are about
