@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## One-response Talabetak build handover — intention, 2026-11-17
+
+Owner wants one simple fill-in package sufficient for independent preparation, then
+one return for live setup/testing, minimizing repeated questions. Bases: workspace
+`c31e44f`, application `b9e87c9`. Consolidate the build-access cover into one standalone
+form with precise attachment requests, record mappings, messaging examples, working
+rules and connection/hosting choices. Keep coordination-first scope and hosting with
+WASEL as a proposal pending company agreement. Separate build-now inputs from later
+credentials/live checks; do not promise unknowns can be implemented or zero follow-up.
+Retain supporting references; preserve unrelated application edits, contract edit
+and workbook. Documentation only; verify completeness/links and publish workspace.
+
 ## Build-our-own integration request package — intention, 2026-11-17
 
 Owner asks for a companion to the API package: what Talabetak would need to provide
