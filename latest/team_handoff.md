@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV36 coordination after the agreed time — quiet by design, 2026-11-17
+
+Application `b3a04b1`, workspace runner S7 (live only), once. Agreement reached ("driver will
+try again after 5 pm today"); clock moved 25 h with no new company step; the 24-hour timeline
+check fired, found nothing new and booked the next one. Nothing was sent and the manager was
+not told. Coordination USD 0.011572 reported. **Open question for the owner:** should the
+agent follow up when the agreed time passes without a company update (ask the people, or
+flag the Branch Manager), instead of waiting for a new event or the 72-hour no-action clock?
+Coordination is parked (M135); this would be a behaviour change there.
+
 ## SV35 small issues after P9 — 2026-11-17
 
 Application `b3a04b1`. The summary's closing line is the only confirmation request. Pickup

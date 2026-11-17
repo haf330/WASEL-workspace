@@ -543,8 +543,87 @@ def s6(run):
     run.check("the summary shows a normal parcel", "Parcel service: Normal" in summary)
 
 
-SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S6": s6}
-LIVE_ONLY = {"S5", "S6"}
+def answer_case(run, number, answers, spare, seen, *, rounds, until):
+    """Each scripted person answers messages about the case, in order, until `until()`."""
+    about = lambda entry: number in entry["text"]  # noqa: E731
+    for _ in range(rounds):
+        run.quiet(run.burst_wait + 8)
+        if until():
+            return True
+        acted = False
+        for who in answers:
+            new = run.sent(who)[seen[who] :]
+            seen[who] = len(run.sent(who))
+            if not any(about(e) for e in new):
+                continue
+            if answers[who]:
+                text = answers[who].pop(0)
+            elif spare[who]:
+                spare[who] -= 1
+                text = S.S4_NOTHING_MORE
+            else:
+                continue
+            run.event(who, text=text)
+            acted = True
+        if not acted:
+            run.control("run_now")
+    return until()
+
+
+def trace_kinds(run, after=0):
+    with sqlite3.connect(
+        f"{(run.folder / 'wasel.sqlite3').resolve().as_uri()}?mode=ro", uri=True
+    ) as db:
+        rows = db.execute(
+            "SELECT sequence, payload FROM coordination_trace WHERE sequence > ? ORDER BY sequence",
+            (after,),
+        ).fetchall()
+    return [
+        (seq, json.loads(payload)["kind"], json.loads(payload).get("data")) for seq, payload in rows
+    ]
+
+
+def s7(run):
+    """A delay case reaches an agreed next step; then the agreed time passes with nothing
+    new from the company. What does the agent do?"""
+    run.control("website_order", merchant="fixture-merchant")
+    number = run.state()["company_orders"][-1]["number"]
+    run.control("delay", number=number, reason="No Answer")
+    answers = {who: list(texts) for who, texts in S.S4_ANSWERS.items()}
+    spare = dict.fromkeys(answers, 2)
+    seen = {who: len(run.sent(who)) for who in answers}
+    agreed = answer_case(
+        run, number, answers, spare, seen, rounds=12, until=lambda: case_agreement(run)
+    )
+    run.check("the case reaches an agreed next step", bool(agreed), str(case_agreement(run)))
+    if not agreed:
+        return
+    mark = max((seq for seq, _, _ in trace_kinds(run)), default=0)
+    sent_before = run.after
+    run.control("advance", hours=25)  # well past "after 5 pm today"; no company step added
+    answers[S.BRANCH_MANAGER] = list(S.S4_ANSWERS[S.BRANCH_MANAGER])
+    answer_case(
+        run,
+        number,
+        answers,
+        spare,
+        seen,
+        rounds=8,
+        until=lambda: any(number in e["text"] for e in run.sent(S.BRANCH_MANAGER)),
+    )
+    later = trace_kinds(run, mark)
+    run.note("coordination record after the time passed: " + ", ".join(k for _, k, _ in later))
+    # A deadline that only books the next check is not acting: count messages or a wake.
+    acted = run.after > sent_before or any(k.startswith("wake") for _, k, _ in later)
+    run.check(
+        "the agent acted after the agreed time passed",
+        acted,
+        ", ".join(k for _, k, _ in later),
+    )
+
+
+SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S6": s6, "S7": s7}
+LIVE_ONLY = {"S5", "S6", "S7"}
 
 
 def ledger(path: Path):

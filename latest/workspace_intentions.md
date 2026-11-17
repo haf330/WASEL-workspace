@@ -15,6 +15,14 @@ clock moved 25 hours with no new company step, and the people answer from the S4
 Run once live; quote every agent message; report what the agent did after the time passed.
 No product changes. Estimated about USD 0.02.
 
+**Result:** the case reached an agreed step ("driver will try again after 5 pm today") after
+questions to the driver and the merchant. After the clock moved 25 hours with no new company
+step, only a timeline check fired; it found nothing new and booked another check 24 hours
+later. No message, no wake, no manager report. The runner first counted that as acting; its
+check now requires a message or a wake. Coordination 16 calls, USD 0.011572 reported (USD
+0.171 reserved). By the current design, a silently missed agreed step is noticed only by a
+new company event or the 72-hour no-action clock.
+
 ## SV35 small issues after P9 — 2026-11-17
 
 Owner: "Fix small issues". Bases: app `462f291`, workspace `main` as published. (1) After
