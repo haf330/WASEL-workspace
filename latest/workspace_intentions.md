@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Launch meeting demo — intention, 2026-11-17
+
+Owner asks to launch the app for hands-on meeting navigation. Bases: app `636fff1`,
+workspace `f7ca803`. Start the existing service test chat with fresh invented data,
+real configured models, pickup, coordination and geography. Keep runtime files under
+ignored `scratch/`; do not change product behaviour or unrelated package edits.
+Check health and browser navigation, then record the local URL and operating limits.
+
 ## Simplify coordination package wording — intention, 2026-11-17
 
 Owner requests concise, simple wording, no assigned respondents, no authoritative
