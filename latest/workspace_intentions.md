@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV2 web entry, part P4 — implementation, 2026-11-17
+
+Owner chose "Web entry" as the next part. Bases: app `ab37444`, workspace `main` as published.
+Build P4 of `service_build_plan.md` with its recommended choices, which the owner has not
+separately confirmed: D1 localhost only plus a shared secret from the environment; D2 plain
+handlers. FastAPI and uvicorn were accepted earlier (S3). Add `POST /channel/events`,
+`GET /channel/sent`, `GET /health`, a local channel that keeps sent messages, and make
+`serve` listen. Our own neutral event format; no real channel is assumed. Verify offline; no
+paid calls. Not in scope: pickup, coordination, operations view, test-chat rewrite, Docker.
+Preserve the workbook.
+
 ## SV1 single service, parts P1–P3 — implementation, 2026-11-16
 
 Owner accepted A1, A2, A3, B1, B2 and C1 in `service_build_plan.md` ("Yes to all"). Bases:
