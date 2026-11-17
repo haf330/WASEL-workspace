@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV28 paid S6 rerun after the two-value fix — 2026-11-17
+
+Owner: "Yes, rerun S6". Bases: app `8a8adac`, workspace `main` as published. Run S6 once
+live; quote every agent message; no fixes in the same step. Estimated USD 0.005.
+
 ## SV27 parcel type has two values — prompt fix, 2026-11-17
 
 Owner: "Yes, fix it". Bases: app `2ccbafa`, workspace `main` as published. Add one general
