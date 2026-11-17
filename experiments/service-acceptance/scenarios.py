@@ -10,7 +10,7 @@ BRANCH_MANAGER = "synthetic:fixture-branch-manager"
 BRANCH_STAFF = "synthetic:branch-staff"
 
 # S1 English order.
-S1_START = ("New order for Rana Khoury", "price 20 USD")
+S1_START = ("New order for Rana Khoury", "price 20 USD", "it is a normal parcel")
 S1_FIRST = "her number is +12025550123"
 S1_DURING = "Synthetic Area Alpha, building A"  # sent while the turn for S1_FIRST runs
 S1_CORRECTION = "wait, make the price 25 USD"
@@ -23,6 +23,7 @@ S2_DETAILS = (
     "رقمها +12025550188",
     "العنوان: المنطقة التجريبية ألفا، مبنى ب",
     "السعر 15 دولار",
+    "الطرد عادي",
 )
 S2_DONE = "هذا كل شيء"
 S2_APPROVAL = "نعم أرسله"
@@ -53,6 +54,7 @@ S5_DETAILS = (
     "her number is +12025550177",
     "Hamra Street, Bliss building, 3rd floor, Beirut",
     "price 30 USD",
+    "it is a normal parcel",
 )
 
 FINISHED = {S1_DONE, S2_DONE}
@@ -64,6 +66,8 @@ FIELDS = {
     S1_FIRST: (("customer_phone", "+12025550123", "+12025550123", "addition"),),
     S1_DURING: (("original_address", S1_DURING, S1_DURING, "addition"),),
     S1_CORRECTION: (("order_price", "25", "price 25 USD", "correction"),),
+    "it is a normal parcel": (("parcel_service", "normal", "normal parcel", "addition"),),
+    "الطرد عادي": (("parcel_service", "normal", "عادي", "addition"),),
     S2_DETAILS[0]: (("customer_name", "ريم حداد", "ريم حداد", "addition"),),
     S2_DETAILS[1]: (("customer_phone", "+12025550188", "+12025550188", "addition"),),
     S2_DETAILS[2]: (

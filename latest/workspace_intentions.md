@@ -16,6 +16,9 @@ or heavy?"; "unknown" when the merchant cannot tell still counts as answered (20
 rule unchanged). Other hosts unchanged. Update the runner's scenarios; verify offline; paid
 rerun needs its own go-ahead.
 
+**Result:** application `2ccbafa`; 1 new check, 2,374 app tests and 98 playground tests pass;
+runner scenarios now state the parcel type; offline P9 24 of 24. Not run with a real model.
+
 ## SV23 paid S5 rerun with the fixed runner — 2026-11-17
 
 Owner: "Yes, rerun S5". Bases: app `010aaa7`, workspace `main` as published. Run S5 once live

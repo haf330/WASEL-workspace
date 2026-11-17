@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV24 the order chat asks the parcel type — 2026-11-17
+
+Application `2ccbafa`. Owner: "Yes, ask it". The service's order chat requires the parcel type
+(asks "Is the parcel bulky or heavy?"; "unknown" counts), so Beirut orders can get a route
+with real geography. 1 new check; 2,374 app tests; offline P9 24 of 24 with parcel messages
+added to S1, S2, S5. **Not verified:** with a real model, including whether the model asks
+naturally and whether S5 now gets a route.
+
 ## SV23 paid S5 rerun — passed; P9 paid runs complete, 2026-11-17
 
 Application `010aaa7`, once: 5 of 5. With real geography on, the worker found the area
