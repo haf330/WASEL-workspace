@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV39 review only on the summary turn — 2026-11-17
+
+Owner: "Yes, summary only" (after the SV38 baseline). Bases: app `1112942`, workspace `main`
+as published. Revises how A2 is applied: the second-model review runs only when the order's
+details are new since the last passed review (the turn that would produce a summary), or when
+an earlier finding is still open. Turns with unchanged details (for example "that is all" or
+the approval) are not reviewed; the existing code gates on approval stay. Verify with all app
+tests, Ruff, README examples and the offline run; a paid rerun needs its own go-ahead.
+
 ## SV38 faster replies, step 1: measure — 2026-11-17
 
 Owner: make replies faster without breaking anything; plan agreed (measure; burst wait 7 s to
