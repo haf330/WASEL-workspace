@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV20 paid P9 run, scenario S4 (coordination while busy) — 2026-11-17
+
+Owner: "Yes, run S4". Bases: app `010aaa7`, workspace `main` as published. Run S4 once live
+(real order model and the real case coordinator from `examples/coordination-decision.toml`),
+scripted replies for merchant, invented driver, branch staff and manager, up to 12 rounds.
+Quote every agent message; no fixes in the same step. Estimated USD 0.01–0.03.
+
 ## SV19 paid P9 run, scenario S3 (pickup) — 2026-11-17
 
 Owner: "Yes, run S3". Bases: app `010aaa7`, workspace `main` as published. Run S3 once live
