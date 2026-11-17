@@ -14,6 +14,11 @@ with `service.geography_settings` = routing-intake.toml (real resolver: model pl
 Places on the private reference). Quote every agent message; no fixes in the same step.
 Estimated a few cents (model and Google).
 
+**Result:** stopped before approval; real geography never ran (no Google or geography cost).
+The agent sent the summary as soon as the four details were complete; the runner expected it
+only after "That is all." and timed out. Runner fault. Order chat 7 calls USD 0.003539. The
+runner now takes the latest summary whenever it arrives (S1, S2, S5); offline 24 of 24.
+
 ## SV21 paid S4 rerun with the fixed runner — 2026-11-17
 
 Owner: "Yes, rerun S4". Bases: app `010aaa7`, workspace `main` as published. Run S4 once

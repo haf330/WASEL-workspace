@@ -250,6 +250,24 @@ def order_texts(run):
     return [e["text"] for e in run.sent(S.MERCHANT)]
 
 
+SUMMARY_MARKS = ("Full order summary", "ملخص الطلب الكامل")
+
+
+def summary_from(run, start, done_text):
+    """The latest summary sent since `start`. The agent may send it as soon as the details
+    are complete; only if it has not, the merchant says they are done and we wait."""
+
+    def latest():
+        texts = [t for t in order_texts(run)[start:] if any(m in t for m in SUMMARY_MARKS)]
+        return texts[-1] if texts else None
+
+    run.observe()
+    if latest() is None:
+        run.event(S.MERCHANT, text=done_text)
+        run.wait("the summary", latest)
+    return latest()
+
+
 def s1(run):
     m = S.MERCHANT
     run.event(m, "menu", menu="order")
@@ -261,15 +279,11 @@ def s1(run):
     time.sleep(run.burst_wait + 0.4)
     run.event(m, text=S.S1_DURING)
     run.quiet(run.burst_wait + 4)
+    corrected_from = len(run.sent(m))
     run.event(m, text=S.S1_CORRECTION)
     run.quiet(run.burst_wait + 4)
     run.restart()
-    count = len(run.sent(m))
-    run.event(m, text=S.S1_DONE)
-    summary = run.wait(
-        "the summary",
-        lambda: next((t for t in order_texts(run)[count:] if "Rana Khoury" in t), None),
-    )
+    summary = summary_from(run, corrected_from, S.S1_DONE)
     run.check("summary has the corrected price", "25" in summary and "20 USD" not in summary)
     run.check("summary has the phone sent first", "12025550123" in summary)
     run.check("summary has the address sent mid-turn", "Synthetic Area Alpha" in summary)
@@ -295,12 +309,7 @@ def s2(run):
     run.reply_after(m, count, "a reply to the details")
     run.quiet(run.burst_wait + 3)
     run.restart()
-    count = len(run.sent(m))
-    run.event(m, text=S.S2_DONE)
-    summary = run.wait(
-        "the summary",
-        lambda: next((t for t in order_texts(run)[count:] if "ريم حداد" in t), None),
-    )
+    summary = summary_from(run, count, S.S2_DONE)
     run.check("summary keeps the Arabic name", "ريم حداد" in summary)
     count = len(run.sent(m))
     run.event(m, text=S.S2_APPROVAL)
@@ -448,11 +457,8 @@ def s5(run):
         run.event(m, text=text)
     run.reply_after(m, count, "a reply to the details")
     run.quiet(run.burst_wait + 4)
-    count = len(run.sent(m))
-    run.event(m, text=S.S1_DONE)
-    run.wait(
-        "the summary", lambda: next((t for t in order_texts(run)[count:] if "Lina Aoun" in t), None)
-    )
+    summary = summary_from(run, count, S.S1_DONE)
+    run.check("the summary has the address", "Hamra Street" in summary)
     count = len(run.sent(m))
     run.event(m, text="send it")
     result = run.wait(

@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV22 paid S5 (real geography) — stopped by the runner, 2026-11-17
+
+Application `010aaa7`, once. The agent summarised as soon as the details were complete
+(correct values, Hamra address); the runner insisted on "That is all." first, waited for a
+second summary and stopped before approval, so the background address work with real
+geography never ran (no Google cost). USD 0.003539. Runner fixed (summary accepted whenever
+it arrives); offline 24 of 24. Paid rerun needs the owner's go-ahead.
+
 ## SV21 paid S4 rerun — passed by design, 2026-11-17
 
 Application `010aaa7`, once. Driver asked first; merchant question held behind the notice
