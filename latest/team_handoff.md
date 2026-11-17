@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Self-built integration request package — 2026-11-17
+
+Owner requested an alternative to company-built APIs. `talabetak-build-access-package/`
+contains a sendable cover, source/data checklist and setup/joint checks. Owner explainer:
+`api-building-and-hosting-explained.md`, including private hosting and an in-process
+adapter option. Coordination-first read scope retained; access, messaging and hosting
+remain unverified. No implementation/deployment/policy or dashboard change. Application
+base `3620ad5`; package links and staged diff checked. Unrelated technical-contract edit
+and workbook preserved.
+
 ## Reply routing anchors inspected - 2026-11-17 (Moustafa)
 
 App `1112942`: M138 records customer-name and numbered-release anchor requirements.
