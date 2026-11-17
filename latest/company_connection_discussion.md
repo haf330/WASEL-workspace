@@ -21,15 +21,37 @@ the access route is known (to ask at the 18 November CTO meeting).
   twice) is the next separate step.
 - **CC2 Catch-up.** After WASEL was down, it reads everything it missed from its saved
   position; nothing is skipped silently. The agent sees each event's own time.
-- **CC3 Expired position.** If the company no longer keeps events that old, WASEL starts
-  reading again from the oldest kept event (repeats are ignored), re-reads all active orders,
-  and records a warning that some updates may be missing. It never pretends nothing was missed.
+- **CC3 Expired position.** If the company no longer keeps events that old, WASEL re-reads all
+  active orders and records a warning that some updates may be missing. It never pretends
+  nothing was missed. (The first record of CC3 also said "starts reading again from the
+  oldest kept event"; that was the agent's addition, not owner-approved, and is superseded by
+  CC6.)
 - **CC4 Checking interval.** WASEL checks for new company events every 60 seconds, as a
   setting, until Talabetak's limits are known. Active orders (late / no action) are swept as
   before.
 - **CC5 Outage visibility.** When company checks have failed for 5 minutes, the operations
   page shows it, and one WhatsApp message goes to the operations contacts named in the
   settings (not the Branch Manager); one more when the connection is back; nothing between.
+
+## Revision — owner, 2026-11-17 ("Yes, start from now and fix it, but be thoughtful on how
+much you have to go back in time")
+
+The owner asked whether WASEL reads "old data"; it never reads past chats or whole order
+histories, only the company's update list after its saved position, and an order's history
+for an open case or a new delay. Two places reached further back than intended and are fixed:
+
+- **CC6 Start from now.** On the first connection (no saved position) and after an expired
+  position, WASEL asks the company for its current position and continues from there. Updates
+  from before that never open cases. The active-order re-read shows what is late or stuck now.
+  Our contract proposal needs a way to ask for the current position (`after=LATEST`).
+- **CC7 How far catch-up reaches back.** After an outage, WASEL still reads every missed
+  update (CC2). A missed delay or rejected cancellation older than 24 hours (a setting) opens
+  no new case: it is recorded as too old and counted in a warning, and the active-order sweep
+  still finds the order if it is still late or stuck. A later change on an order with an open
+  case still wakes that case, whatever its age, because the case is live. Reason for 24 hours
+  (agent's judgment, adjustable): it covers an overnight or one-day outage, when a delay is
+  still worth following up; beyond that the order has usually moved on, and the sweep covers
+  orders that have not.
 
 ## Build order
 

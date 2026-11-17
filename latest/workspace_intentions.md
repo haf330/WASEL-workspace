@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV51 start from now; limit catch-up age — 2026-11-17
+
+Owner: "Yes, start from now and fix it, but be thoughtful on how much you have to go back in
+time". Bases: app `28c44af`, workspace `main` as published. CC6: first connection and expired
+position continue from the company's current position (`after=LATEST`), never from the
+oldest kept update. CC7: during catch-up, a delay or rejection older than 24 hours (setting)
+opens no case; recorded and warned; changes on open cases still wake. Correct the CC3 record
+(the "oldest kept" part was not approved). Add the current-position question to the form.
+Verify offline.
+
 ## SV50 company connection plumbing, step 1 — 2026-11-17
 
 Owner: "Yes, start with the plumbing" then "yes to all, go ahead" (decisions CC1–CC5 in
