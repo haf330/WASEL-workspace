@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `f183e2c`; workspace `main` (read the SHA from Git).
 
+## SV11 P9 paid run S1 — stopped, 2026-11-17
+
+Application `f183e2c`, live `serve --test-chat`, real order model, once. No order was
+collected: every merchant turn failed and the merchant got only the fixed apology (the SV10
+fix worked; no technical text leaked). Causes: HTTP 429 rate limits from the Azure route
+(the order chat's backup is the same route, so no fallback), and one turn rejected because
+the model's "finished" intent did not quote the merchant exactly. One message after the
+restart got two apologies 21 s apart; cause unknown. 8 calls, USD 0.000805 reported.
+**Open choices for the owner:** what the order chat does on a rate limit; whether a rejected
+model action gets one correction attempt. Other scenarios not run.
+
 ## SV10 no technical text to merchants — fixed, 2026-11-17
 
 Application `f183e2c`. A failed or refused order turn now sends one fixed bilingual apology

@@ -14,6 +14,14 @@ live mode (real `serve --test-chat`, real order model, review on, invented data;
 coordination models loaded but not used by S1). Estimated USD 0.01–0.02. Quote every agent
 message word for word; no fixes in the same step; other scenarios wait for a new go-ahead.
 
+**Result:** stopped, no order collected. 8 order-model calls, USD 0.000805 reported (no
+pickup, coordination or geography spending). Every merchant turn failed and got the fixed
+apology (4 agent messages in all). Causes in the log: HTTP 429 rate limit from the model
+route (twice; the order chat's backup is the same Azure route, so no fallback), and once the
+model's "finished" intent quoted the merchant inexactly, which rejects the whole turn. After
+the restart one message got two apologies 21 s apart; cause not yet established. Report in
+ignored `scratch/service-acceptance/live-S1/`.
+
 ## SV10 no technical text to merchants — fix, 2026-11-17
 
 Owner: "Yes, fix it first" (before the paid P9 run). Bases: app `aa80596`, workspace `main`
