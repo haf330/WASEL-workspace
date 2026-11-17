@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV6 test chat as a service client, part P8 — implementation, 2026-11-17
+
+Owner accepted H1–H3 (`service_build_plan.md`). Bases: app `cfa13c8`, workspace `main` as
+published. Build in the application a test chat page served by the service only when
+started with an explicit option in simulator mode, on this machine only: send events as a
+chosen invented sender through the same path as channel events, show what the service sent
+from the saved channel, a small state and spending panel, and test controls (handle
+waiting messages now, move the simulator clock, create a cancellation rejection or a delay
+in the simulator). Verify offline with scripted answers and in a browser; no paid calls.
+Old playground pages and their tests stay unchanged until P9. Preserve the workbook.
+
 ## SV5 operations view, part P7 — implementation, 2026-11-17
 
 Owner accepted G1 and G2 (`service_build_plan.md`). Bases: app `e129b1c`, workspace `main`

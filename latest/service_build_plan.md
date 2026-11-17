@@ -292,6 +292,15 @@ only their ledgers' reserved upper bounds.
 
 **Risks.** Diagnostic panels (geography trace, call costs) need an endpoint or are lost.
 
+**Owner decisions, 2026-11-17.** H2 (new): the service serves the test chat itself, switched
+on only by an explicit start option, simulator mode only, this machine only, with the same
+protection as the operations page; no separate forwarding program. H1 accepted: the older
+single-chat preview pages (and the playground's own front-door page) stay unchanged with
+their tests until P9 passes, then are retired together. H3 (new): a small side panel from
+data the service already saves (state, spending, a link to the operations page) and a
+sender choice so other invented people can be played; the old field, check and geography
+trace panels stay only in the old pages.
+
 ## P9 Connected acceptance run
 
 **Goal.** One repeatable run proves the whole service, replacing CP1's hand-joined runner.
