@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CTO discussion preparation — intention, 2026-11-17
+
+Owner wants help explaining built behaviour, unfinished work and company inputs in
+tomorrow's CTO discussion. Bases: workspace `ca434f6`, application `e33d22f`.
+Prepare chat talking points from current docs and published evidence, separating
+simulated company flows, real-model checks and unverified production connections.
+Recommend decisions on first scope, integration ownership, handover date and joint
+checks; distinguish recommendations from company agreements. No runtime, deployment,
+external messages or change to accepted scope; preserve unrelated local files.
+
 ## Finish reply routing anchors - 2026-11-17 (Moustafa)
 
 Owner: continue and finish quickly after publishing workspace `04f881c`. App base
