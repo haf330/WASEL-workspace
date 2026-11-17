@@ -73,6 +73,14 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV41 runner waits for running turns; retest 4 s — 2026-11-17
+
+Owner: "Yes, fix runner, retest". Bases: app `eb217a0`, workspace `main` as published. The
+connected runner, before restarting the service, waits until no held message is still being
+handled, so a restart never lands in the middle of a turn. Then put the 4-second wait back
+(re-apply `bba5736`), verify offline, and run paid S1 once. If S1 is still worse, revert again
+and report.
+
 ## SV40 burst wait 7 s to 4 s (MB1 B1 revised) — 2026-11-17
 
 Owner: "Yes, 4 seconds" (step 2 of the faster-replies plan). Bases: app `1112942`, workspace
