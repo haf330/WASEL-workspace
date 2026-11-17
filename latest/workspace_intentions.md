@@ -16,6 +16,13 @@ driver was asked twice to confirm details; change only if it is a defect. (4) Wa
 agreed coordination step past its time needs a paid run; propose, do not run. Verify
 offline; no paid calls.
 
+**Result:** application `b3a04b1`. (1) No second confirm message. (2) Pickup: OpenAI first,
+Azure fallback; a route may set `zero_data_retention = false` (OpenAI routes of pickup and
+coordination do), which also makes coordination's OpenAI fallback usable: the shared client
+had sent the zero-data-retention request to every route. (3) The driver was reminded because
+he never answered the details check: by design, unchanged. (4) Not run. 2 new checks, 2,385
+app tests; offline connected run 24 of 24. Not checked with real models.
+
 ## SV34 retire the old playground and CP1 (H1) — 2026-11-17
 
 Owner: "Yes, retire them" (H1, after P9 passed on the current application). Bases: app

@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV35 small issues after P9 — 2026-11-17
+
+Application `b3a04b1`. The summary's closing line is the only confirmation request. Pickup
+tries OpenAI then Azure. New per-route setting `zero_data_retention` (default true); the
+OpenAI routes of pickup and coordination set it false. Finding: the shared model client sent
+"zdr: true" on every route, so coordination's OpenAI fallback (since 2026-11-12) could never
+have answered. The driver's repeated details question is by design (his answers never covered
+the details check). 2 new checks; 2,385 app tests; offline run 24 of 24. **Not verified:**
+with real models; watching an agreed coordination step past its time (needs a paid run).
+
 ## SV34 old playground and CP1 retired (H1) — 2026-11-17
 
 `experiments/intake-playground/`, `experiments/acceptance-checkpoint/` and the dependent
