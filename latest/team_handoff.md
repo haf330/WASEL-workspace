@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `e33d22f`; workspace `main` (read the SHA from Git).
 
+## CTO discussion preparation — 2026-11-17
+
+Prepared chat talking points for 18 November from app `e33d22f` and current handoff:
+local simulated workflows versus real-model checks, unfinished quality/production
+work, and company inputs. Recommend coordination-first integration, one company
+technical contact, completed handover date and a joint connection checkpoint. These
+remain meeting proposals, not company commitments or new product decisions. No
+runtime changes, live tests, deployment or dashboard/status change.
+
 ## M138 customer and numbered-message reply anchors — 2026-11-17 (Moustafa)
 
 App `e33d22f` (`WASEL` `main`, rebased cleanly onto `18f8fa3`). `FrontDoor` passes
