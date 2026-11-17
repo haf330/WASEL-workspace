@@ -82,6 +82,16 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV44 one call on plain turns (step 3, option A) — 2026-11-17
+
+Application `827c75a`. Owner "Yes, option A". The reading call drafts the reply; the code sends
+it only when it saved exactly what was proposed on an ordinary turn (nothing refused, no
+lookup, correction, repair, review, summary, approval, finish, cancel or notice), else the
+reply call runs as before; trace `reply_from_draft`; the review never sees the draft. 2,400
+app tests; offline 24 of 24. **Not verified:** paid S1, S2, S4, S6 (S6 for the parcel
+question). Risks named to the owner: reading quality with the extra field, draft wording not
+checked by code.
+
 ## SV43 review explanation before verdict — 2026-11-17
 
 Application `dbf53a9`. Owner "Yes, explanation first". The review's answer order is now

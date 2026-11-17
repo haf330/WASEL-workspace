@@ -113,6 +113,11 @@ reading, no pending notice, and a non-empty draft. Otherwise the separate reply 
 today. The draft is kept out of the review's input. Verify offline; paid S1, S2, S4 and S6
 need their own go-ahead; revert if any gets worse.
 
+**Result:** application `827c75a`. `Proposal.draft_reply`; `plain_turn` decides; the review's
+input excludes the draft; one sentence in both order instructions. 4 new checks; 2,400 app
+tests, Ruff, 11 README examples; offline run 24 of 24 (its scripted model writes no draft, so
+the old path ran). Not checked with real models.
+
 ## SV43 review writes its explanation before its verdict — 2026-11-17
 
 Owner: "Yes, explanation first". Bases: app `636fff1`, workspace `main` as published. In the
