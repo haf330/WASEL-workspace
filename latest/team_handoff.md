@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `e33d22f`; workspace `main` (read the SHA from Git).
 
+## CTO cost planning — 2026-11-17
+
+`cto_operating_cost_estimate_2026-11-17.md` separates coordination-only ($87–$825
+across illustrative workloads) from all-order intake/geography ($856–$2,353), before
+messaging/labour/tax. Volumes/unit costs are provisional; old late-trigger estimate
+is not current unique-case evidence. Google Text Search Pro current list price is
+$0.032/request after its free cap; historic $0.017 allowance is not invoice evidence.
+No config/runtime/deployment change; S2 remains with its owner. Arithmetic and links
+checked; app base `e33d22f`. Hosting/account ownership and company permissions remain
+external decisions; actual capacity and billed case averages remain to measure.
+
 ## CTO discussion preparation — 2026-11-17
 
 Prepared chat talking points for 18 November from app `e33d22f` and current handoff:

@@ -16,6 +16,14 @@ prices, distinguish reservations from billed usage and avoid adding overlapping
 triggers as unique cases. Save a short scenario estimate with exclusions and give
 CTO talking points. No real customer records, paid calls, deployment or new policy.
 
+**Result:** saved `cto_operating_cost_estimate_2026-11-17.md`: coordination-only
+versus all-order intake/geography, current hosting/Text Search prices, case-overlap
+and old-clock caveats, reservations versus reported costs, messaging sensitivity and
+exclusions. Arithmetic verified. Current Google Text Search Pro price differs from
+historic $0.017 allowance; noted, no configuration change. Concurrent S2 intention
+merged preserving both entries. No runtime calls/tests or scope/dashboard change.
+
+
 ## First deployment increment (S2) — intention, 2026-11-17
 
 Request: unblock Decision S2 and make WASEL runnable reliably as a deployed single-container service.
