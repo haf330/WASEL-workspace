@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV53 company connection step 2: switch it on — 2026-11-17
+
+Owner: "go ahead with step 2". Bases: app `ebef29e`, workspace `main` as published.
+Decisions CC4–CC5. Optional `[service.company_connection]` settings (address, credential
+from the environment, 60 s update check, 24 h catch-up, 5 min alert wait). When set, the
+service gives coordination the contract connection and reads updates with `poll_events`
+every 60 s; otherwise unchanged (simulator). A saved connection state (schema 26) records
+failing-since and alerts: one WhatsApp message to the existing `operations_recipients`
+after 5 minutes of failed checks, one when it is back, nothing between, never repeated after
+a restart. Shown on the operations page and in health. Verify offline with the pretend
+Talabetak; no paid calls; Docker files untouched.
+
 ## SV52 chat rules recorded — 2026-11-17
 
 Owner: "yes, record the rules and add the question". Planning only, no code: decisions CC8
