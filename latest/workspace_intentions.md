@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV22 paid P9 run, scenario S5 (real geography) — 2026-11-17
+
+Owner: "Yes, run S5". Bases: app `010aaa7`, workspace `main` as published. Run S5 once live
+with `service.geography_settings` = routing-intake.toml (real resolver: model plus Google
+Places on the private reference). Quote every agent message; no fixes in the same step.
+Estimated a few cents (model and Google).
+
 ## SV21 paid S4 rerun with the fixed runner — 2026-11-17
 
 Owner: "Yes, rerun S4". Bases: app `010aaa7`, workspace `main` as published. Run S4 once
