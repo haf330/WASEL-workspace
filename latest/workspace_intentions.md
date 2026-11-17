@@ -1,5 +1,14 @@
 # Workspace intentions
 
+## Reply routing anchors - 2026-11-17 (Moustafa)
+
+Request: inspect customer-name and combined-message number routing, propose a general
+fix and offline checks. Bases: app `1112942`, workspace `2d17a2a`. Trace routing,
+agent case context, outbox and front door before product edits; record the owner's
+anchor requirements as M138 before implementation. No live calls or big bench.
+Fetch currently fails for both origins; inspect locally and report the sync gap
+before shared implementation. Preserve unrelated local files.
+
 ## Improve walkthrough narration - 2026-11-17 (Moustafa)
 
 Request: replace the robotic/unnatural narration in the delivered video. Bases: app
