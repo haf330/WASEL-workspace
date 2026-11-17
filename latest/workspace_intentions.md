@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV18 paid S2 rerun after the summary language fix — 2026-11-17
+
+Owner: "Yes, rerun S2". Bases: app `010aaa7`, workspace `main` as published. Run S2 once
+live, quote every agent message, no fixes in the same step. Estimated USD 0.005.
+
 ## SV17 summary in the merchant's language — fix, 2026-11-17
 
 Owner: "the summary should match what the merchant provided exactly" (after paid S2: Arabic
