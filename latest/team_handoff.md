@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Self-built integration request package — 2026-11-17
+
+Owner requested an alternative to company-built APIs. `talabetak-build-access-package/`
+contains a sendable cover, source/data checklist and setup/joint checks. Owner explainer:
+`api-building-and-hosting-explained.md`, including private hosting and an in-process
+adapter option. Coordination-first read scope retained; access, messaging and hosting
+remain unverified. No implementation/deployment/policy or dashboard change. Application
+base `3620ad5`; package links and staged diff checked. Unrelated technical-contract edit
+and workbook preserved.
+
 ## Reply routing anchors inspected - 2026-11-17 (Moustafa)
 
 App `1112942`: M138 records customer-name and numbered-release anchor requirements.
@@ -106,12 +116,40 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV47 coordination investigation (read-only) — 2026-11-17
+
+Owner asked to investigate coordination's slow turns and odd questions. From the saved S4
+runs (SV38, SV40, SV44, SV46; coordination code unchanged across them):
+- **Time.** Each coordination turn is one short reading call (about 3 s) plus one or two
+  decision calls (7–21 s); the closing manager report took 51 s (4,388 output tokens). Decision
+  calls grow with the case: prompt 6k → 10.7k tokens, output (mostly reasoning) 245 → 2,800.
+  Runs got heavier through the day: 5 wakes / 106 s of model time (SV38) → 8 wakes / 269 s
+  (SV46).
+- **Odd questions come mainly from the test.** (1) The runner's people answer from a fixed
+  list in order, not the question asked (asked whether the phone rang, the driver gives call
+  times; the agent asks again). (2) The script says "after 5 pm today", but the runs were in
+  the evening (the last at 9:52 pm on the simulator's clock), so the agreed time had already
+  passed; the agent noticed ("It is now 9:52 pm") and kept checking. Later runs, more of this.
+  (3) "I have nothing more to add" answers nothing, so more questions follow.
+- **Real issues.** Long decision and report calls (people wait 20–80 s); the runner's 60 s
+  wait on a test control gave up behind a 76 s coordination turn (test tool, not the channel
+  entry, which only stores the text).
+Proposed next: make S4 fair first (fixed simulated daytime, answers that match the question),
+then measure coordination's real speed. Not done: any change.
+
 ## SV46 unquoted "still in progress" ignored — 2026-11-17
 
 Application `3620ad5`. Owner "Yes, ignore it". A reading with intent "continue" and no quotes is
 read as no change instead of being refused; finished, cancel and unclear still need quotes.
-2,403 app tests; offline 24 of 24. **Not verified:** paid S6 and S4 (expect one reading call
-fewer on question turns and the SV44 drafted reply to be used).
+2,403 app tests; offline 24 of 24. **Paid S6 and S4 once (owner "Yes, run them"):** no
+refused readings. S4's question turn: one reading, 7.6 s in all (was 9.6–14.5). S6 passed
+but its question turn took 30 s: the reading said "finished" (quoted) after only the price,
+the review contradicted it twice (with a repair) — a model judgment, not this change. The
+draft was still not sent: the model lists missing fields in `unresolved_fields` (meant for
+conflicts), and the SV44 rule treats any entry there as not plain. S4 stopped in the
+coordination part: one coordination turn took 76 s and the runner's 60 s HTTP wait gave up
+(coordination is parked; not this change). Order chat 9 calls, USD 0.003551; coordination
+USD 0.263 reserved. A service-level check of the draft path was added (passes offline).
 
 ## SV45 refusal reasons saved — 2026-11-17
 

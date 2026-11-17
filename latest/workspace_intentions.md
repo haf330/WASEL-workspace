@@ -14,6 +14,24 @@ Owner: continue and finish quickly after publishing workspace `04f881c`. App bas
 release-position context, preserve validation checks, run offline tests, then make
 separate app/workspace commits and retry pushes. No live calls or big bench.
 
+## Build-our-own integration request package — intention, 2026-11-17
+
+Owner asks for a companion to the API package: what Talabetak would need to provide
+so we could build the connection, plus a plain-language explanation of API building
+and hosting. Bases: workspace `04f881c`, application `3620ad5`. Draft a short sendable
+cover, access/data checklist and setup/testing form; keep the owner explainer separate.
+Link the existing coordination package without changing its unrelated local edit.
+Keep coordination first; no product code, accepted policy revision, deployment,
+provider account access or paid calls. Check coverage/links, update affected workspace
+references and handoff, then commit/publish documentation only.
+
+**Result:** created three sendable request documents and a separate owner explainer.
+Linked the existing API/rule package and questions; reviewed Architecture, structure,
+plan and product README. Architecture, product scope, plan status and dashboard are
+unchanged. Local links and coverage checked; no runtime/model/company tests needed
+or performed for this documentation task. No hosting/provider selected. Unrelated
+local technical-contract edit and workbook remain outside the commits.
+
 ## Reply routing anchors - 2026-11-17 (Moustafa)
 
 Request: inspect customer-name and combined-message number routing, propose a general
@@ -162,6 +180,19 @@ existing questions, then commit and publish the workspace changes.
 grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the plan
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
+
+## SV47 investigate coordination's slow turns and odd questions — 2026-11-17
+
+Owner: "it is about time we investigate what is happening in coordination that we are getting
+these weird results" (coordination was parked under M135; the owner asks to look now). Bases:
+app `main` as published, workspace `main` as published. Read-only investigation of the saved
+S4 runs (SV38, SV40, SV44, SV46): where each coordination turn's time goes and why some
+questions look odd (repeated phone questions, "It is now 9:52 pm", questions after an answer).
+No product changes and no paid runs; findings reported to the owner first.
+
+**Result (read-only):** see the handoff entry SV47. Main causes: the S4 test itself (fixed
+answers in a fixed order, and "after 5 pm today" while runs happened in the evening), plus
+long decision calls that grow with the case.
 
 ## SV46 ignore an unquoted "still in progress" — 2026-11-17
 

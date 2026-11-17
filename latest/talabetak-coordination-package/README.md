@@ -20,3 +20,6 @@ The paths and payloads are proposals with invented data. They can be mapped to
 existing interfaces. This first connection covers coordination; order entry and
 pickups can follow later. WASEL would read company records and exchange messages;
 company-record changes would remain with the existing process.
+
+If the data APIs do not exist and you would prefer us to build the connection,
+see the [access and setup request](../talabetak-build-access-package/README.md).

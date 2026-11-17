@@ -18,6 +18,10 @@ cancellation question set, `coordination-delay-set/` delay question set,
 `latest/talabetak-coordination-package/` holds the external handover cover, proposed
 technical contracts with JSON examples, operations forms and a joint-test checklist.
 These are workspace review documents, not product endpoints or runtime configuration.
+`latest/talabetak-build-access-package/` is the companion request for approved source
+access, data definitions, messaging, hosting and joint checks if we build the connection.
+`latest/api-building-and-hosting-explained.md` is the separate owner explainer.
+Neither selects a deployment or changes accepted integration scope.
 Retired 2026-11-17 (H1), unchanged and reversible: the intake playground (pages, host, live
 probes, tests, `cr4b_final_live_2026-11-15.md`), CP1 (`acceptance-checkpoint/`) and the
 dependent `review-context/` experiment are in `archive/2026-11-17-retired-test-tools/`. Their replacements are the service's

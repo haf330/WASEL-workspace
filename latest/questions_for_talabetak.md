@@ -12,6 +12,11 @@ with the [proposed APIs/payloads](talabetak-coordination-package/technical-contr
 [operations forms](talabetak-coordination-package/operations-templates.md), and
 [handover/test checklist](talabetak-coordination-package/handover.md).
 
+If Talabetak would prefer us to build the data connection, use the
+[access and setup request](talabetak-build-access-package/README.md). It asks for
+source access, record definitions, update recovery, messaging and hosting arrangements;
+it does not assume these are available or replace the working-rule questions.
+
 The first round asks for six things:
 
 1. **Frinzo connection:** send/receive access, replies and selections, delivery results,
