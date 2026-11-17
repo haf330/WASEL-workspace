@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV11 P9 paid run, scenario S1 — live run, 2026-11-17
+
+Owner: "Yes, run S1". Bases: app `f183e2c`, workspace `main` as published. Run S1 once in
+live mode (real `serve --test-chat`, real order model, review on, invented data; pickup and
+coordination models loaded but not used by S1). Estimated USD 0.01–0.02. Quote every agent
+message word for word; no fixes in the same step; other scenarios wait for a new go-ahead.
+
 ## SV10 no technical text to merchants — fix, 2026-11-17
 
 Owner: "Yes, fix it first" (before the paid P9 run). Bases: app `aa80596`, workspace `main`
