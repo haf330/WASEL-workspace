@@ -12,6 +12,11 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, rerun S6". Bases: app `0176881`, workspace `main` as published. Run S6 once
 live; quote every agent message; no fixes in the same step. Estimated USD 0.003.
 
+**Result:** stopped before the summary. The parcel answer was accepted (normal) and the order
+was complete, but the second-model review marked intent and parcel_service "contradicted"
+with explanations that say the earlier review was wrong ("Earlier review overlooked explicit
+evidence supporting normal category"), which holds the order. 10 calls, USD 0.004906.
+
 ## SV29 parcel answers as full sentences — fix, 2026-11-17
 
 Owner: "Yes, fix it". Bases: app `8a8adac`, workspace `main` as published. The grounding

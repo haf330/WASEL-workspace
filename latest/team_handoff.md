@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV30 paid S6, third run — parcel accepted, review blocks, 2026-11-17
+
+Application `0176881`, once. "No, it is not bulky or heavy." was accepted as normal and the
+order was complete, but the review marked intent and parcel_service "contradicted" while
+explaining that its own earlier review had missed the evidence. The same pattern appeared in
+S2's first run ("Earlier review overlooked explicit completion"). **Proposed fix:** the
+review judges only the current order; correcting an earlier review means marking the field
+supported, never a finding. USD 0.004906.
+
 ## SV29 parcel answers as full sentences — 2026-11-17
 
 Application `0176881`. The grounding check accepts a full answer stating one parcel type
