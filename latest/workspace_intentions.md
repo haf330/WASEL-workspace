@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV37 follow up when an agreed step is overdue — 2026-11-17
+
+Owner: "Yes, follow up" (after S7). Bases: app `b3a04b1`, workspace `main` as published.
+Recorded after the code edit started (the entry should have come first). When the timeline
+check after an agreed delay step finds no company update, wake the agent once per agreement
+with reason `agreed_step_due`; its delay rules say to ask the person who committed whether it
+happened, then wait for the company record, or report (`cannot_or_silent`). Revises the quiet
+watch of the parked coordination area (M135) by owner decision. Verify offline; paid S7
+rerun needs its own go-ahead.
+
 ## SV36 coordination after the agreed time — live test, 2026-11-17
 
 Owner: "Yes, test it". Bases: app `b3a04b1`, workspace `main` as published. Add live-only
