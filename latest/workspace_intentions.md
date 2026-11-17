@@ -15,6 +15,9 @@ judges address quality, so a deferred field cannot block the summary. General ru
 Arabic-case patch. Verify offline (tests and the offline P9 run); paid S2 rerun needs its own
 go-ahead.
 
+**Result:** application `e2a456b`; 1 new check, 2,371 app tests and 98 playground tests pass;
+offline P9 24 of 24. Not yet rerun with a real model. No paid calls.
+
 ## SV14 paid P9 run, scenario S2 (Arabic order) — 2026-11-17
 
 Owner: "Yes, run S2". Bases: app `bbb9a68`, workspace `main` as published. Run S2 once live

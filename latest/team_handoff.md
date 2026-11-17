@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV15 review scope fix — 2026-11-17
+
+Application `e2a456b`. With geography deferred, the review is told the address is checked
+later; an address-quality finding stays in the record but no longer holds the order. 1 new
+check; 2,371 app tests, 98 playground tests, offline P9 24 of 24. Paid S2 rerun pending the
+owner's go-ahead. The reply that described a summary that was never sent has no separate fix.
+
 ## SV14 paid S2 (Arabic order) — stopped, 2026-11-17
 
 Application `bbb9a68`, once. Every detail was understood (name, phone, address, price 15,
