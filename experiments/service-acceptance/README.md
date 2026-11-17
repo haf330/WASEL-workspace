@@ -39,6 +39,11 @@ checks that the Branch Manager received a report.
 Before each restart the runner waits until no held message is still waiting or being handled
 (SV41), so a restart falls between turns, as each scenario intends, never inside one.
 
+S4 and S7 start at 10:00 Beirut time on the simulator's clock, and the scripted people answer
+what each message asks from a few facts (`S4_FACTS` in `scenarios.py`), or say "I don't
+know." (SV48). Before SV48 they gave fixed lines in a fixed order, and runs in the evening
+had "after 5 pm today" already in the past.
+
 ## Timings (SV38)
 
 Each scenario in `report.md` ends with a timings table: every handled message or burst,
