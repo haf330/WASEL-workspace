@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV40 burst wait 4 s (B1 revised) — 2026-11-17
+
+Application `bba5736`. Owner "Yes, 4 seconds".
+Default `BurstTimings.wait_seconds` 7 → 4; B2 (30 s) and B3–B8 unchanged; the runner's live
+wait follows. 2,393 app tests; offline run 24 of 24 (offline uses its own 0.5 s wait).
+**Not verified:** a paid rerun with the 4-second wait.
+
 ## SV39 review stays on approval — 2026-11-17
 
 Owner chose "summary only", then "Keep it on approval" once told the skipped turns were

@@ -23,8 +23,10 @@ their future scope remains, but neither is next. CH1 confirmed-order history is 
 **Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
 about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
 ordinary turns (details settled first), (4) check prompt caching. Not now: a typing signal
-(Talabetak question 12), a smaller model. Step 1 code is done and verified offline (timings in
-the usage folder and the runner's report); the paid baseline run waits for the owner.
+(Talabetak question 12), a smaller model. Step 1 done: timings in the usage folder and the
+runner's report; paid baseline S1–S4 passed (order turns 17–37 s, the review 7–9 s per call
+on every turn of a complete order). The owner kept the review on approval (A2 unchanged).
+Step 2 done offline: burst wait 4 s (B1 revised, SV40); paid rerun pending.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination

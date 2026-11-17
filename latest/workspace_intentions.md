@@ -15,6 +15,10 @@ seconds; the 30-second longest wait (B2) and B3–B8 stay. Update the tests that
 value, the docs and the runner's live wait. Verify with all app tests, Ruff, README examples
 and the offline run; the paid rerun needs its own go-ahead.
 
+**Result:** application `bba5736`. Default wait 4 s; two burst tests adjusted to the new value;
+docs and the runner updated. 2,393 app tests, Ruff, 11 README examples; offline run 24 of 24.
+Not checked with a paid run.
+
 ## SV39 review only on the summary turn — 2026-11-17
 
 Owner: "Yes, summary only" (after the SV38 baseline). Bases: app `1112942`, workspace `main`
