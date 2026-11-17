@@ -1,0 +1,567 @@
+"""P9 connected acceptance run: the whole service, driven only over HTTP, with restarts.
+
+    WASEL/.venv/bin/python experiments/service-acceptance/run.py --mode offline
+    WASEL/.venv/bin/python experiments/service-acceptance/run.py --mode live --scenarios S1
+
+Offline mode starts `offline_service.py` (the real service with scripted model answers).
+Live mode starts the real command `python -m wasel_runtime --settings FILE serve --test-chat`
+and makes PAID model calls (and, for S5, Google calls): run it only with the owner's
+go-ahead. Each scenario gets fresh databases under the output folder; the service is
+stopped and started again in the middle of each one. Everything the service sent is read
+from `/channel/sent`; nothing is read from inside the process. Invented data only.
+"""
+
+import argparse
+import json
+import os
+import re
+import secrets
+import signal
+import socket
+import sqlite3
+import subprocess
+import sys
+import time
+import uuid
+from decimal import Decimal
+from pathlib import Path
+
+import httpx
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+APP = ROOT / "WASEL"
+sys.path.insert(0, str(HERE))
+
+import scenarios as S  # noqa: E402
+
+ARABIC = re.compile(r"[؀-ۿ]")
+
+
+class Failed(Exception):
+    pass
+
+
+def free_port() -> int:
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def write_settings(folder: Path, mode: str, port: int, *, geography: bool) -> Path:
+    examples = APP / "examples"
+    text = (examples / "simulator.toml").read_text(encoding="utf-8")
+    paths = {
+        "application_database": folder / "wasel.sqlite3",
+        "simulator_database": folder / "simulator.sqlite3",
+        "accounts_file": examples / "accounts.json",
+        "scenarios_file": examples / "scenarios.json",
+        "geography_file": examples / "geography.json",
+    }
+    for key, value in paths.items():
+        text, count = re.subn(
+            rf'^{key} = ".*"$', f'{key} = "{value.as_posix()}"', text, flags=re.MULTILINE
+        )
+        if count != 1:
+            raise ValueError(f"simulator.toml has no single {key}")
+    offline = mode == "offline"
+    service = [
+        "",
+        "[service]",
+        f"port = {port}",
+        f'usage_directory = "{(folder / "usage").as_posix()}"',
+        f"lookup_wait_seconds = {1 if offline else 10}",
+        "worker_seconds = 0.5",
+        'coordination_merchants = ["fixture-merchant"]',
+        'coordination_actor = "fixture-coordination-sender"',
+        f"coordination_seconds = {2 if offline else 5}",
+    ]
+    if not offline:
+        service += [
+            f'pickup_model_settings = "{(examples / "pickup-luna.toml").as_posix()}"',
+            'coordination_model_settings = "'
+            f'{(examples / "coordination-decision.toml").as_posix()}"',
+        ]
+    if geography:
+        service.append(f'geography_settings = "{(examples / "routing-intake.toml").as_posix()}"')
+    if offline:
+        service += ["", "[service.bursts]", "wait_seconds = 0.5", "longest_seconds = 3"]
+    path = folder / "settings.toml"
+    path.write_text(text + "\n".join(service) + "\n", encoding="utf-8")
+    return path
+
+
+class Run:
+    """One scenario: its folder, its service process and what was said."""
+
+    def __init__(self, folder: Path, mode: str, *, geography=False):
+        from wasel_core.memory.database import SQLiteDatabase
+        from wasel_runtime.simulator.state import SimulatorState
+
+        self.folder, self.mode = folder, mode
+        folder.mkdir(parents=True)
+        self.port = free_port()
+        self.settings = write_settings(folder, mode, self.port, geography=geography)
+        SQLiteDatabase.initialize(folder / "wasel.sqlite3", dataset="synthetic")
+        SimulatorState.initialize(folder / "simulator.sqlite3")
+        self.secret = secrets.token_urlsafe(24)
+        self.base = f"http://127.0.0.1:{self.port}"
+        self.http = httpx.Client(base_url=self.base, timeout=60)
+        self.process = None
+        self.starts = 0
+        self.transcript: list[dict] = []
+        self.checks: list[dict] = []
+        self.after = 0
+        self.token = None
+        self.burst_wait = 0.5 if mode == "offline" else 7
+        self.patience = 30 if mode == "offline" else 180
+
+    # The service process.
+
+    def start(self):
+        self.starts += 1
+        if self.mode == "offline":
+            command = [sys.executable, str(HERE / "offline_service.py")]
+            command += ["--settings", str(self.settings), "--port", str(self.port)]
+        else:
+            command = [sys.executable, "-m", "wasel_runtime", "--settings", str(self.settings)]
+            command += ["serve", "--test-chat", "--credentials-file", str(APP / ".env")]
+        log = open(self.folder / f"service-{self.starts}.log", "w", encoding="utf-8")
+        env = os.environ | {"WASEL_CHANNEL_SECRET": self.secret}
+        self.process = subprocess.Popen(command, cwd=APP, env=env, stdout=log, stderr=log)
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+                raise Failed(f"service exited at start {self.starts}; see its log")
+            try:
+                if self.http.get("/health").status_code == 200:
+                    break
+            except httpx.TransportError:
+                pass
+            time.sleep(0.2)
+        else:
+            raise Failed("service did not start")
+        page = self.http.get("/test-chat").text
+        self.token = page.split("const TOKEN = ", 1)[1].split(";", 1)[0].strip('"')
+        self.note(f"service started (start {self.starts})")
+
+    def stop(self):
+        if self.process is None:
+            return
+        self.process.send_signal(signal.SIGINT)
+        try:
+            self.process.wait(30)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.process = None
+
+    def restart(self):
+        self.observe()
+        self.stop()
+        self.note("service stopped (restart)")
+        self.start()
+
+    # Talking to it.
+
+    def note(self, text):
+        self.transcript.append({"kind": "note", "text": text, "at": time.time()})
+
+    def event(self, sender, kind="text", **fields):
+        body = {"sender": sender, "message_id": str(uuid.uuid4()), "kind": kind} | fields
+        shown = fields.get("text") or f"[{kind}: {fields.get('menu') or fields.get('choice')}]"
+        self.transcript.append({"kind": "in", "who": sender, "text": shown, "at": time.time()})
+        response = self.http.post(
+            "/channel/events", json=body, headers={"X-Wasel-Secret": self.secret}
+        )
+        if response.status_code != 200:
+            raise Failed(f"event refused: {response.status_code} {response.text}")
+        return response.json()["route"]
+
+    def control(self, action, **values):
+        response = self.http.post(
+            "/test-chat/control",
+            json={"action": action} | values,
+            headers={"X-Wasel-Token": self.token},
+        )
+        if response.status_code != 200:
+            raise Failed(f"control {action} refused: {response.text}")
+        result = response.json()["result"]
+        self.note(f"test control {action}: {result}")
+        return result
+
+    def state(self, sender=S.MERCHANT):
+        return self.http.get("/test-chat/state", params={"sender": sender}).json()
+
+    def observe(self):
+        got = self.http.get(
+            "/channel/sent", params={"after": self.after}, headers={"X-Wasel-Secret": self.secret}
+        ).json()["messages"]
+        for message in got:
+            self.after = message["sequence"]
+            self.transcript.append(
+                {
+                    "kind": "out",
+                    "who": message["recipient"].removeprefix("whatsapp:"),
+                    "text": message["text"],
+                    "choices": message["choices"],
+                    "reference": message["reference"],
+                    "at": time.time(),
+                }
+            )
+        return got
+
+    def sent(self, who):
+        return [e for e in self.transcript if e["kind"] == "out" and e["who"] == who]
+
+    def wait(self, what, predicate, timeout=None):
+        deadline = time.monotonic() + (timeout or self.patience)
+        while time.monotonic() < deadline:
+            self.observe()
+            found = predicate()
+            if found:
+                return found
+            time.sleep(0.3)
+        raise Failed(f"timed out waiting for: {what}")
+
+    def reply_after(self, who, count, what):
+        return self.wait(what, lambda: self.sent(who)[count:] or None)
+
+    def quiet(self, seconds):
+        """Wait until nothing new has been sent for `seconds`."""
+        last, since = self.after, time.monotonic()
+        deadline = time.monotonic() + self.patience
+        while time.monotonic() < deadline:
+            self.observe()
+            if self.after != last:
+                last, since = self.after, time.monotonic()
+            elif time.monotonic() - since >= seconds:
+                return
+            time.sleep(0.3)
+
+    def check(self, name, ok, detail=""):
+        self.checks.append({"check": name, "passed": bool(ok), "detail": detail})
+
+
+# Scenarios. Each returns nothing; checks are recorded on the run.
+
+
+def order_texts(run):
+    return [e["text"] for e in run.sent(S.MERCHANT)]
+
+
+def s1(run):
+    m = S.MERCHANT
+    run.event(m, "menu", menu="order")
+    run.reply_after(m, 0, "the order greeting")
+    for text in S.S1_START:
+        run.event(m, text=text)
+    run.check("a burst is answered once", run.event(m, text=S.S1_FIRST) == "held")
+    # The address arrives while the turn for the phone number is running.
+    time.sleep(run.burst_wait + 0.4)
+    run.event(m, text=S.S1_DURING)
+    run.quiet(run.burst_wait + 4)
+    run.event(m, text=S.S1_CORRECTION)
+    run.quiet(run.burst_wait + 4)
+    run.restart()
+    count = len(run.sent(m))
+    run.event(m, text=S.S1_DONE)
+    summary = run.wait(
+        "the summary",
+        lambda: next((t for t in order_texts(run)[count:] if "Rana Khoury" in t), None),
+    )
+    run.check("summary has the corrected price", "25" in summary and "20 USD" not in summary)
+    run.check("summary has the phone sent first", "12025550123" in summary)
+    run.check("summary has the address sent mid-turn", "Synthetic Area Alpha" in summary)
+    count = len(run.sent(m))
+    for text in S.S1_APPROVAL:
+        run.event(m, text=text)
+    result = run.wait(
+        "the company result",
+        lambda: next((t for t in order_texts(run)[count:] if "order number" in t.lower()), None),
+    )
+    run.check("the company result reaches the merchant", bool(result))
+    orders = run.state()["company_orders"]
+    run.check("exactly one company order", len(orders) == 1, str(len(orders)))
+
+
+def s2(run):
+    m = S.MERCHANT
+    run.event(m, "menu", menu="order")
+    run.reply_after(m, 0, "the order greeting")
+    count = len(run.sent(m))
+    for text in S.S2_DETAILS:
+        run.event(m, text=text)
+    run.reply_after(m, count, "a reply to the details")
+    run.quiet(run.burst_wait + 3)
+    run.restart()
+    count = len(run.sent(m))
+    run.event(m, text=S.S2_DONE)
+    summary = run.wait(
+        "the summary",
+        lambda: next((t for t in order_texts(run)[count:] if "ريم حداد" in t), None),
+    )
+    run.check("summary keeps the Arabic name", "ريم حداد" in summary)
+    count = len(run.sent(m))
+    run.event(m, text=S.S2_APPROVAL)
+    result = run.wait(
+        "the company result",
+        lambda: next(
+            (t for t in order_texts(run)[count:] if "SIM-" in t),
+            None,
+        ),
+    )
+    replies = order_texts(run)
+    run.check("the company result reaches the merchant", bool(result))
+    run.check(
+        "replies after the first Arabic message are in Arabic",
+        all(ARABIC.search(t) for t in replies[1:]),
+    )
+
+
+def s3(run):
+    m = S.MERCHANT
+    for _ in range(2):
+        run.control("website_order", merchant="fixture-merchant")
+    run.event(m, "menu", menu="pickup")
+    first = run.reply_after(m, 0, "the pickup summary")
+    run.check("pickup lists the waiting orders", "SIM-" in first[0]["text"])
+    run.restart()
+    run.event(m, text=S.S3_YES)
+    run.wait("the branch notice", lambda: run.sent(S.BRANCH_MANAGER) or None)
+    run.quiet(run.burst_wait + 3)
+    run.check("one notice to the branch", len(run.sent(S.BRANCH_MANAGER)) == 1)
+    run.check("the pickup topic is closed", run.state()["panel"]["current_topic"] is None)
+
+
+def s4(run):
+    from wasel_core.conversation.outbox import ANSWER_NOW
+
+    m = S.MERCHANT
+    run.control("website_order", merchant="fixture-merchant")
+    number = run.state()["company_orders"][-1]["number"]
+    run.event(m, "menu", menu="order")
+    run.reply_after(m, 0, "the order greeting")
+    run.event(m, text=S.S4_ORDER)
+    run.quiet(run.burst_wait + 4)
+    busy_from = len(run.sent(m))
+    run.control("delay", number=number, reason="No Answer")
+    answers = {who: list(texts) for who, texts in S.S4_ANSWERS.items()}
+    seen = {who: len(run.sent(who)) for who in answers}
+    seen[m] = busy_from
+    restarted, rounds, deadline = (
+        False,
+        0,
+        time.monotonic() + (60 if run.mode == "offline" else 900),
+    )
+    tapped = False
+    while time.monotonic() < deadline and rounds < 12:
+        run.quiet(run.burst_wait + (2 if run.mode == "offline" else 8))
+        if (
+            run.mode == "live"
+            and run.sent(S.BRANCH_MANAGER)[seen[S.BRANCH_MANAGER] :]
+            and not answers[S.BRANCH_MANAGER]
+        ):
+            break
+        acted = False
+        for who in answers:
+            new = run.sent(who)[seen[who] :]
+            if not new:
+                continue
+            seen[who] = len(run.sent(who))
+            notice = next(
+                (e for e in new if any(c["id"] == ANSWER_NOW for c in e["choices"])), None
+            )
+            if who == m and notice and not tapped:
+                run.check(
+                    "the busy merchant gets a notice, not the question",
+                    all(not e["choices"] or e is notice for e in new) and len(new) == 1,
+                    new[0]["text"][:120],
+                )
+                run.event(m, "tap", choice=ANSWER_NOW)
+                tapped = True
+                acted = True
+                continue
+            if answers[who]:
+                run.event(who, text=answers[who].pop(0))
+                acted = True
+                if who == m and not restarted:
+                    run.quiet(run.burst_wait + 3)
+                    run.restart()
+                    restarted = True
+        rounds += 1
+        if not acted:
+            if run.mode == "offline" and restarted:
+                break
+            if run.mode == "live":
+                run.control("run_now")
+    run.check("the merchant was asked after leaving the order", tapped)
+    run.check("the service restarted mid-case", restarted)
+    open_cases = run.state()["panel"]["open_coordination_cases"]
+    run.check(
+        "the case is still known after the restart",
+        open_cases is not None and open_cases >= 1,
+        str(open_cases),
+    )
+    if run.mode == "live":
+        run.check("the Branch Manager received a report", bool(run.sent(S.BRANCH_MANAGER)))
+
+
+def s5(run):
+    m = S.MERCHANT
+    run.event(m, "menu", menu="order")
+    run.reply_after(m, 0, "the order greeting")
+    count = len(run.sent(m))
+    for text in S.S5_DETAILS:
+        run.event(m, text=text)
+    run.reply_after(m, count, "a reply to the details")
+    run.quiet(run.burst_wait + 4)
+    count = len(run.sent(m))
+    run.event(m, text=S.S1_DONE)
+    run.wait(
+        "the summary", lambda: next((t for t in order_texts(run)[count:] if "Lina Aoun" in t), None)
+    )
+    count = len(run.sent(m))
+    run.event(m, text="send it")
+    result = run.wait(
+        "the company result",
+        lambda: next((t for t in order_texts(run)[count:] if "SIM-" in t), None),
+        timeout=600,
+    )
+    run.check("the company result reaches the merchant", bool(result))
+    with sqlite3.connect(run.folder / "wasel.sqlite3") as con:
+        row = con.execute("SELECT payload FROM order_reviews").fetchone()
+    review = json.loads(row[0]) if row else {}
+    geo = ((review.get("checks") or {}).get("geo_resolution")) or {}
+    run.check(
+        "the worker ran the real resolver",
+        geo.get("status") in ("resolved", "unresolved", "failed"),
+        f"status {geo.get('status')}, reasons {geo.get('reasons')}",
+    )
+
+
+SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5}
+LIVE_ONLY = {"S5"}
+
+
+def ledger(path: Path):
+    if not path.is_file():
+        return None
+    with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
+        return Decimal(db.execute("SELECT reserved FROM budget WHERE id=1").fetchone()[0])
+
+
+def ledgers():
+    data = APP / "data"
+    return {
+        name: ledger(data / f"{name}-usage.sqlite3")
+        for name in ("pickup", "coordination", "geographic")
+    }
+
+
+def reported(folder: Path):
+    path = folder / "usage" / "calls.sqlite3"
+    if not path.is_file():
+        return 0, Decimal(0)
+    with sqlite3.connect(path) as db:
+        rows = [r[0] for r in db.execute("SELECT reported FROM attempts")]
+    return len(rows), sum((Decimal(r) for r in rows if r), Decimal(0))
+
+
+def write_report(output: Path, mode: str, results: list[dict], spend: dict):
+    lines = [f"# P9 connected run ({mode})", ""]
+    total = sum(len(r["checks"]) for r in results)
+    passed = sum(c["passed"] for r in results for c in r["checks"])
+    lines += [f"Checks passed: {passed} of {total}.", ""]
+    if spend:
+        lines += ["Spending: " + json.dumps(spend, default=str), ""]
+    for result in results:
+        lines += [f"## {result['scenario']}: {result['status']}", ""]
+        if result.get("error"):
+            lines += [f"Stopped: {result['error']}", ""]
+        for entry in result["transcript"]:
+            if entry["kind"] == "note":
+                lines.append(f"- *{entry['text']}*")
+            else:
+                arrow = "→ WASEL" if entry["kind"] == "in" else "WASEL →"
+                who = entry["who"]
+                head = f"{who} {arrow}" if entry["kind"] == "in" else f"{arrow} {who}"
+                lines.append(f"- **{head}:**")
+                lines += ["  > " + line for line in entry["text"].split("\n")]
+                if entry.get("choices"):
+                    lines.append("  > [" + " | ".join(c["title"] for c in entry["choices"]) + "]")
+        lines += ["", "Checks:"]
+        lines += [
+            f"- {'PASS' if c['passed'] else 'FAIL'} {c['check']}"
+            + (f" ({c['detail']})" if c["detail"] else "")
+            for c in result["checks"]
+        ]
+        lines.append("")
+    (output / "report.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--mode", choices=("offline", "live"), required=True)
+    parser.add_argument("--scenarios", default=None, help="comma list, e.g. S1,S3")
+    parser.add_argument("--output", type=Path, default=None)
+    args = parser.parse_args(argv)
+    names = (
+        args.scenarios
+        or ",".join(n for n in SCENARIOS if args.mode == "live" or n not in LIVE_ONLY)
+    ).split(",")
+    for name in names:
+        if name not in SCENARIOS:
+            parser.error(f"unknown scenario {name}")
+        if name in LIVE_ONLY and args.mode == "offline":
+            parser.error(f"{name} needs the live mode")
+    output = (
+        args.output.resolve()
+        if args.output
+        else ROOT / "scratch/service-acceptance" / time.strftime(f"%Y%m%dT%H%M%S-{args.mode}")
+    )
+    output.mkdir(parents=True, exist_ok=False)
+    before = ledgers() if args.mode == "live" else {}
+    results = []
+    for name in names:
+        run = Run(output / name, args.mode, geography=name == "S5")
+        result = {"scenario": name, "status": "passed"}
+        try:
+            run.start()
+            SCENARIOS[name](run)
+            run.observe()
+        except Exception as error:  # report every failure, keep going
+            result |= {"status": "stopped", "error": f"{type(error).__name__}: {error}"}
+        finally:
+            run.stop()
+        if result["status"] == "passed" and not all(c["passed"] for c in run.checks):
+            result["status"] = "failed"
+        result |= {"checks": run.checks, "transcript": run.transcript, "starts": run.starts}
+        if args.mode == "live":
+            result["order_chat_calls"], result["order_chat_usd"] = reported(run.folder)
+        results.append(result)
+        print(f"{name}: {result['status']}", flush=True)
+    spend = {}
+    if args.mode == "live":
+        after = ledgers()
+        spend = {
+            "order_chat_reported_usd": str(sum((r["order_chat_usd"] for r in results), Decimal(0))),
+            "order_chat_calls": sum(r["order_chat_calls"] for r in results),
+            "reserved_upper_bound_usd": {
+                k: str(after[k] - before[k])
+                if after[k] is not None and before[k] is not None
+                else None
+                for k in after
+            },
+        }
+    (output / "result.json").write_text(
+        json.dumps({"mode": args.mode, "results": results, "spend": spend}, indent=2, default=str),
+        encoding="utf-8",
+    )
+    write_report(output, args.mode, results, spend)
+    print(f"Report: {output / 'report.md'}", flush=True)
+    return 0 if all(r["status"] == "passed" for r in results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

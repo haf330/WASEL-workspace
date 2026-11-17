@@ -346,6 +346,11 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
 - **Owner decision J2, 2026-11-17.** Each invented merchant uses one number for order chat
   and coordination; only the invented example accounts change. J3 (the paid run needs its
   own go-ahead after the offline run passes) stands as proposed. Offline runner authorized.
+- **Status 2026-11-17:** offline run implemented in `experiments/service-acceptance/` and
+  passing twice (S1–S4, 16 of 16 checks, about one minute). Finding: when an order turn
+  fails, the order chat sends the technical error line to the merchant (it reached the
+  merchant as `'request'` in an early offline try); pickup sends a fixed apology instead.
+  Not fixed yet; to settle with the owner. The paid run (S1–S5) waits for the go-ahead.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 

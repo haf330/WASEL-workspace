@@ -49,7 +49,9 @@ view (2026-11-17): `operations.py`, `operations_page.py`, routes in `http.py`, s
 (`jobs` reason/claim/resends, `operations_actions`), `tests/integration/test_operations.py`.
 Test chat (2026-11-17): `test_chat.py`, `test_chat_page.py`, routes in `http.py`,
 `serve --test-chat`, `tests/integration/test_test_chat.py`. The workspace playground in
-`experiments/intake-playground/` stays until P9.
+`experiments/intake-playground/` stays until P9. Connected run (2026-11-17):
+`experiments/service-acceptance/` (`run.py`, `offline_service.py`, `scenarios.py`); outputs
+under ignored `scratch/service-acceptance/`.
 
 ## Service planning documents — 2026-11-16
 

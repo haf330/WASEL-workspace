@@ -28,7 +28,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `57ebc89`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `aa80596`; workspace `main` (read the SHA from Git).
+
+## SV9 P9 connected run, offline — passing, 2026-11-17
+
+Application `aa80596` (example accounts: one number per invented merchant, J2; test-chat
+events now name an invented driver and branch). Runner `experiments/service-acceptance/`
+starts the service as its own process, drives it only over HTTP, restarts it mid-scenario
+and writes a word-for-word report. Offline (scripted answers): S1 English order with a
+burst, a mid-turn message, a correction and a two-message approval; S2 Arabic order; S3
+pickup; S4 delay while the merchant is busy. 16 of 16 checks, twice, about one minute.
+2,358 app tests, 105 playground and checkpoint tests pass. No paid calls.
+**Finding (not fixed):** a failed order turn sends its technical error line to the
+merchant as a message (pickup sends a fixed apology). Needs an owner choice.
+**Not done:** the paid run S1–S5 (needs the go-ahead); offline S4 asks only the merchant;
+CP1 and the old playground are retired only after the paid run passes.
 
 ## SV8 real geography as a service option — implemented offline, 2026-11-17
 

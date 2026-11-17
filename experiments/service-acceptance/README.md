@@ -1,0 +1,45 @@
+# P9 connected acceptance run
+
+One repeatable run of the whole single service, driven only over its web entry, with the
+service stopped and started again in the middle of every scenario. It replaces the CP1
+hand-joined runner in `../acceptance-checkpoint/` once the paid run passes (owner decision
+H1 keeps the old material until then). Invented data only.
+
+```sh
+WASEL/.venv/bin/python3 experiments/service-acceptance/run.py --mode offline
+WASEL/.venv/bin/python3 experiments/service-acceptance/run.py --mode live --scenarios S1
+```
+
+- **offline** starts `offline_service.py`: the real application service, web entry,
+  simulator and SQLite, with scripted model answers. No cost; about one minute.
+- **live** starts the real command `python -m wasel_runtime --settings FILE serve --test-chat`
+  with the keys in `WASEL/.env`. It makes PAID model calls, and S5 also Google calls. Run it
+  only with the owner's separate go-ahead (J3), one scenario at a time.
+
+Each scenario gets fresh databases and a generated settings file in its own folder under
+ignored `scratch/service-acceptance/RUN/`. Outputs: `report.md` (every message, word for
+word, and every check), `result.json`, and the service logs. The process exits non-zero
+unless every scenario passes.
+
+## Scenarios
+
+| | What | Restart |
+|---|---|---|
+| S1 | English order: a burst, a message while a turn runs, a price correction, a two-message approval, the company result | before finishing |
+| S2 | Arabic order to the company result | after the details |
+| S3 | Pickup to one branch notice | after the summary |
+| S4 | A delay on a website order while the merchant is in an order chat: a notice, not the question; the question after "answer now"; the people asked answer from a script | after the merchant's answer |
+| S5 | English order with real geography (live only) | none |
+
+The texts are in `scenarios.py`. In live mode S4 answers whoever the agent asks (merchant,
+invented driver, branch staff, Branch Manager) from fixed lines, up to 12 rounds, and
+checks that the Branch Manager received a report.
+
+## Limits
+
+- Offline answers are scripted: they check wiring, saving and restarts, not reasoning. In
+  S4 the scripted agent only asks the merchant, so the driver, staff and the manager report
+  are covered only by the live run.
+- Live costs: order-chat calls and reported cost are read from the run's usage folder;
+  pickup, coordination and geography show the change in their ledgers' reserved upper
+  bounds, which are higher than the real cost.
