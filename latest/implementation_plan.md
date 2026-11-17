@@ -84,7 +84,8 @@ entry and saved local channel) and P5 (pickup with saved state) are implemented
 offline. P6 (the case coordinator inside the service, behaviour unchanged) is connected
 and checked offline on one scripted case. P7 (operations view, G1–G2) is implemented
 offline (2026-11-17). P8 (the service's own test chat, H1–H3) is implemented (2026-11-17);
-the older playground is retired after P9. P9 remains.
+the older playground is retired after P9. Real geography is now an off-by-default service
+option (J1, 2026-11-17). P9 remains; its plan is in `service_build_plan.md`.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when

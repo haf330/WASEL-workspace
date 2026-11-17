@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `e221ad8`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `57ebc89`; workspace `main` (read the SHA from Git).
+
+## SV8 real geography as a service option — implemented offline, 2026-11-17
+
+Application `57ebc89`. Owner decision J1: connect it now, off by default, and add one
+English order with real geography (S5) to P9. Why it was missing: P1 made geography a
+service input but `serve` never passed it, and that open step was not carried forward.
+`service.geography_settings` names the routing settings; `serve` (web and console) builds
+`IntakeGeography`, and the worker checks against the reference snapshot. 2 new checks;
+2,358 app tests, Ruff, 11 README examples pass. The real resolver loaded locally (2,525
+areas, keys from the ignored `.env`, no calls). Not run in the service with real calls.
+P9 open choice: J2 (one number per invented merchant). Owner judged microservices: kept a
+single service; geography is the first candidate to split if a second host arrives.
 
 ## SV6 test chat served by the service, P8 — implemented offline, 2026-11-17
 

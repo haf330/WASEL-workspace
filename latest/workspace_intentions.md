@@ -15,6 +15,9 @@ set, `serve` builds the real resolver and passes it to the service's background 
 by default. Verify offline (setting load, wiring, refusal without its data); no paid calls,
 no Google calls. Keep geography's own settings, keys, private reference and ledger as they are.
 
+**Result:** application `57ebc89`; 2 new checks, 2,358 app tests, Ruff and 11 README
+examples pass; real resolver loaded locally without calls. Not run with real calls.
+
 ## SV7 connected acceptance run, part P9 — planning, 2026-11-17
 
 Owner: "Yes, plan P9", asking to see cost and scenario first. Bases: app `e221ad8`,

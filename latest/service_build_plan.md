@@ -340,7 +340,9 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   geographic resolver to `serve` as an option, off by default, and add one English order
   with real geography (S5) to the paid run; S1–S4 run without it. Why it was missing: P1
   made geography a service input but `serve` never passed it; that open step was noted only
-  in the P1 status line and not carried forward. J2 still to ask.
+  in the P1 status line and not carried forward. J2 still to ask. *Done 2026-11-17:*
+  `service.geography_settings` (app `57ebc89`); checked offline with a stand-in resolver and
+  by loading the real one locally without calls. S5: one English order with the option on.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
