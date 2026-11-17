@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV27 parcel type has two values — prompt fix, 2026-11-17
+
+Application `8a8adac`. One general sentence added to the order model's (collection and full)
+and the reviewer's instructions: the category has two values, a clear answer ruling one out
+is explicit evidence for the other, unknown only when the merchant cannot tell. 2,374 app
+tests, 98 playground tests pass. Not rerun with a real model.
+
 ## SV26 does the model ask the parcel type — asks, but rejects "not bulky", 2026-11-17
 
 Workspace runner S6 (live only), app `2ccbafa`, once. The agent asked unprompted: "Is the

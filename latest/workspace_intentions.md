@@ -14,6 +14,9 @@ rule to the order model's and the reviewer's instructions: the parcel type has t
 so a clear answer excluding one selects the other; unknown only when the merchant cannot
 tell. Verify offline; paid S6 rerun needs its own go-ahead.
 
+**Result:** application `8a8adac`; the rule added to the collection, full and review
+instructions; 2,374 app tests and 98 playground tests pass. Not yet rerun with a real model.
+
 ## SV26 does the model ask the parcel type itself — 2026-11-17
 
 Owner: "Yes, test it". Bases: app `2ccbafa`, workspace `main` as published. Add live-only
