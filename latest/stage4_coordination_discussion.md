@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M137 — follow up when an agreed step is overdue, 2026-11-17
+
+Owner: “Yes, follow up”, after the connected run S7 showed the agent staying quiet when an
+agreed delay step's time passed with no company update (it only re-booked its 24-hour timeline
+check). Revises the quiet watch (M130 context) while coordination stays otherwise parked
+(M135). When that timeline check finds no new company step, the agent is woken once per
+agreement (`agreed_step_due`, shown to the model as `agreed_step_due_no_company_update`): it
+asks the person who committed whether it happened; if yes it waits for the company record and
+never closes without a newer step; if not, cannot, or silent past the 24-hour rule, it reports
+(`cannot_or_silent`). Follow-up timing is the existing timeline check (24 hours after the
+agreement), not the agreed time itself, which is free text. Offline tests; a live check needs
+its own go-ahead.
+
 ## M136 — independent held-out geography set, 2026-11-15
 
 Owner (Moustafa): write 30–50 new Lebanese WhatsApp-style addresses (Arabic, English, Arabizi,
