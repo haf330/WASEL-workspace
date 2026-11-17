@@ -92,6 +92,14 @@ Decision pending: Whether incomplete orders may exist as drafts, where they are 
 
 Stage 0 foundation update — 2026-10-26: synthetic case/conversation/audit/request journals and a fake company now exist. The owner's 100-question design acceptance does not answer T001 or grant real-data retention permission. Runnable Stage 0 rejects real-data saving. No real retention periods are selected; simulated accounts/orders are not company evidence.
 
+Owner statement — 2026-11-17: "we have agreed previously that we can store all the data we
+want, talabetak agrees." Recorded as the owner's report of Talabetak's position; no written
+confirmation, scope or retention periods are on file, and the earlier records above show no
+such answer. Treat storage as permitted for design purposes (for example keeping sent
+messages). Still open: how long each kind of data is kept, deletion on request, and whether
+an incomplete order may exist in Talabetak's own system. The application's real-data switch
+stays off until a real adapter exists.
+
 ## T002 — Exact order contract and input rules
 
 Status: Open. Customer and phone decisions are tentative pending this answer.

@@ -160,6 +160,11 @@ event is ignored; `/health` reports timers and database.
 **Risks.** The real channel's format is unknown (Talabetak's tool), so the event format may
 need changes later.
 
+**Owner input for P4 — 2026-11-17.** The owner states Talabetak agrees WASEL may store the
+data it wants (recorded under T001), so sent messages are saved in the database, not kept in
+memory only. D1 (localhost plus shared secret) and D2 are used as recommended; the owner was
+asked about D1 and did not object or change it.
+
 ## P5 Pickup in the application, with saved state
 
 **Goal.** Pickup runs behind the front door from the application and survives a restart.
