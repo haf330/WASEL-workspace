@@ -354,6 +354,19 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   apology; the technical line stays in the saved state and the log. The runner now checks
   every scenario for leaked technical text (20 of 20 offline checks pass). The paid run
   (S1–S5) waits for the go-ahead.
+- **Paid S1, 2026-11-17: stopped** (rate limits on the only route; one rejected repair
+  answer; a double apology after the restart). **Owner decisions after it ("yes, agreed with
+  all"):** K1 a route chain with a short retry on a rate limit; OpenAI first only if its data
+  terms pass our check. Checked the same day: OpenRouter lists the OpenAI route as NOT
+  zero-data-retention, so the app's existing rule refuses it; the model is zero-data-retention
+  only on Azure (global, EU, US). Chain: Azure → Azure EU → Azure US. K2 Claude Haiku 5.5 as
+  the last route, off by a setting until one paid check run (zero-data-retention on Google
+  Vertex and Amazon Bedrock, same price per million tokens as today). K3 failed turns retry
+  automatically (10 s, 30 s, 2 min; one "a little slow" note after the second failure); after
+  the last, "a team member will follow up", the conversation on the operations page with
+  "retry now"; never ask the person to resend; failures saved for accountability (this
+  supersedes the SV10 apology). K4 one correction with the reason for any rejected model
+  answer, including the review's repair step. K5 investigate the double apology.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 

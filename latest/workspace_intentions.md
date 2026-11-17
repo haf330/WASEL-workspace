@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV12 resilient order turns (K1–K5) — implementation, 2026-11-17
+
+Owner: "yes, agreed with all" after the paid S1 run. Bases: app `f183e2c`, workspace `main`
+as published. Order model route chain (Azure regions; Haiku 5.5 last, off by setting),
+automatic turn retries with a team hand-off and operations entry, failures saved, one
+correction for a rejected repair answer, and the double-apology investigation. Verify offline
+and with the offline P9 run; no paid calls. OpenAI route not used (not zero-data-retention).
+
 ## SV11 P9 paid run, scenario S1 — live run, 2026-11-17
 
 Owner: "Yes, run S1". Bases: app `f183e2c`, workspace `main` as published. Run S1 once in
