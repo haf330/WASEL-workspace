@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV14 paid S2 (Arabic order) — stopped, 2026-11-17
+
+Application `bbb9a68`, once. Every detail was understood (name, phone, address, price 15,
+"that is all"), but the second-model review flagged `address_quality` as "uncertain" each time
+because the address is not assessed during the chat; in the collection profile that work is
+deferred to the background worker (A1), so the order can never reach the summary. The reply
+model still told the merchant twice to "confirm the summary". Turns of 35–36 s. 10 calls,
+OpenAI, USD 0.005203. S1's English address passed the same review, so this depends on the
+wording. **Proposed fix (owner's call):** the review checks only what the chat itself decides
+in this profile, so it skips address quality when geography is deferred.
+
 ## SV13 OpenAI first; paid S1 rerun passed — 2026-11-17
 
 Application `bbb9a68`. Owner direction: privacy must not restrict capabilities; the service's

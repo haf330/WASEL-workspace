@@ -12,6 +12,13 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, run S2". Bases: app `bbb9a68`, workspace `main` as published. Run S2 once live
 (OpenAI first), quote every agent message, no fixes in the same step. Estimated USD 0.01.
 
+**Result:** stopped; no summary. 10 calls, all OpenAI, USD 0.005203, no failed turns.
+The second-model review marked `address_quality` "uncertain" four times ("locating
+sufficiency remains unassessed"), which keeps the order at needs_details, although the
+collection profile (A1) leaves address work to the background worker on purpose. The chat
+replies still asked the merchant to "confirm the summary", which was never sent. Turns took
+35 s and 36 s. Not fixed.
+
 ## SV13 OpenAI first for the order model, and paid S1 rerun — 2026-11-17
 
 Owner: privacy is not a constraint; use OpenAI even without zero-data-retention; "yes rerun
