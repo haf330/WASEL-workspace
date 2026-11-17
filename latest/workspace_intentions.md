@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV36 coordination after the agreed time — live test, 2026-11-17
+
+Owner: "Yes, test it". Bases: app `b3a04b1`, workspace `main` as published. Add live-only
+scenario S7 to the runner: a delay case played to an agreed next step, then the simulator
+clock moved 25 hours with no new company step, and the people answer from the S4 script.
+Run once live; quote every agent message; report what the agent did after the time passed.
+No product changes. Estimated about USD 0.02.
+
 ## SV35 small issues after P9 — 2026-11-17
 
 Owner: "Fix small issues". Bases: app `462f291`, workspace `main` as published. (1) After
