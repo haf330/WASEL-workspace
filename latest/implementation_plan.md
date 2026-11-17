@@ -20,6 +20,12 @@ CR15 is fixed offline and CH1 is complete below; revisit remaining priorities wi
 the owner. Batch intake and existing-order changes are deferred by the owner (2026-11-16);
 their future scope remains, but neither is next. CH1 confirmed-order history is implemented offline; broader lifecycle history and deployment remain open. The three small M116 items were done under M134.
 
+**Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
+about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
+ordinary turns (details settled first), (4) check prompt caching. Not now: a typing signal
+(Talabetak question 12), a smaller model. Step 1 code is done and verified offline (timings in
+the usage folder and the runner's report); the paid baseline run waits for the owner.
+
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
 messages for busy merchants behind one notice; CR-3 keeps, reopens, reminds about and deletes

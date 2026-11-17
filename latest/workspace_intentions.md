@@ -17,6 +17,12 @@ connected runner's report. Verify with all app tests, Ruff, README examples and 
 connected run. The paid baseline run waits for the owner's separate go-ahead. Steps 2-4 are
 not started; each settles its choices with the owner first.
 
+**Result:** application `1112942`. Order-model calls record phase, start, seconds, route-check
+seconds and reused prompt tokens; every handled message or burst is timed in
+`turns.sqlite3`; the runner's report has a timings table per scenario. 8 new checks; 2,393 app
+tests, Ruff and 11 README examples pass; offline connected run 24 of 24 with timings. The
+paid baseline run is not done (waits for the owner).
+
 ## SV37 follow up when an agreed step is overdue — 2026-11-17
 
 Owner: "Yes, follow up" (after S7). Bases: app `b3a04b1`, workspace `main` as published.

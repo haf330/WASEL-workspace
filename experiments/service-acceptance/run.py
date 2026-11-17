@@ -9,6 +9,8 @@ and makes PAID model calls (and, for S5, Google calls): run it only with the own
 go-ahead. Each scenario gets fresh databases under the output folder; the service is
 stopped and started again in the middle of each one. Everything the service sent is read
 from `/channel/sent`; nothing is read from inside the process. Invented data only.
+SV38: the report also shows each turn's burst wait, duration and order-model calls, read
+from the run's usage folder (`turns.sqlite3`, `calls.sqlite3`).
 """
 
 import argparse
@@ -19,10 +21,12 @@ import secrets
 import signal
 import socket
 import sqlite3
+import statistics
 import subprocess
 import sys
 import time
 import uuid
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -650,6 +654,94 @@ def reported(folder: Path):
     return len(rows), sum((Decimal(r) for r in rows if r), Decimal(0))
 
 
+def _read(path: Path, query: str):
+    if not path.is_file():
+        return []
+    with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
+        db.row_factory = sqlite3.Row
+        try:
+            return [dict(row) for row in db.execute(query)]
+        except sqlite3.OperationalError:  # an older file without the timing columns
+            return []
+
+
+def timings(folder: Path) -> dict:
+    """SV38: each handled message or burst with its wait, its duration and the order-model
+    calls made inside it (matched by real time). Pickup, coordination and geography calls
+    keep their own timings in their diagnostics and are not split out here."""
+    usage = folder / "usage"
+    turns = _read(usage / "turns.sqlite3", "SELECT * FROM turns ORDER BY id")
+    calls = _read(
+        usage / "calls.sqlite3",
+        "SELECT phase, started_at, seconds, check_seconds, prompt_tokens, cached_tokens "
+        "FROM attempts ORDER BY id",
+    )
+    for call in calls:
+        call["at"] = datetime.fromisoformat(call["started_at"]) if call["started_at"] else None
+    matched = set()
+    for turn in turns:
+        start = datetime.fromisoformat(turn["real_started_at"])
+        end = start + timedelta(seconds=turn["handled_seconds"] + 0.05)
+        inside = [
+            n for n, c in enumerate(calls) if c["at"] and start <= c["at"] <= end and n not in matched
+        ]
+        matched.update(inside)
+        turn["calls"] = [calls[n] for n in inside]
+        model = sum((calls[n]["seconds"] or 0) + (calls[n]["check_seconds"] or 0) for n in inside)
+        turn["model_seconds"] = model
+        turn["other_seconds"] = max(turn["handled_seconds"] - model, 0)
+    outside = [c for n, c in enumerate(calls) if n not in matched]
+    return {"turns": turns, "calls_outside_turns": outside}
+
+
+def _phases(calls) -> str:
+    parts = []
+    for call in calls:
+        part = f"{call['phase'] or 'call'} {call['seconds'] or 0:.1f}"
+        if call["check_seconds"]:
+            part += f" (+{call['check_seconds']:.1f} checks)"
+        if call["cached_tokens"] is not None and call["prompt_tokens"]:
+            part += f" [{call['cached_tokens']}/{call['prompt_tokens']} cached]"
+        parts.append(part)
+    return ", ".join(parts) or "-"
+
+
+def timing_lines(result: dict) -> list[str]:
+    turns = result.get("timings", {}).get("turns", [])
+    if not turns:
+        return []
+    lines = [
+        (
+            "Timings (seconds; wait = burst wait after the last message, turn = handling, "
+            "replies included):"
+        ),
+        "",
+        "| # | who | messages | outcome | wait | turn | total | model calls |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for n, turn in enumerate(turns, 1):
+        total = turn["waited_seconds"] + turn["handled_seconds"]
+        lines.append(
+            f"| {n} | {turn['person'].split(':', 1)[-1]} | {turn['messages']} | "
+            f"{turn['outcome']} | {turn['waited_seconds']:.1f} | {turn['handled_seconds']:.1f} | "
+            f"{total:.1f} | {_phases(turn['calls'])} |"
+        )
+    lines.append("")
+    waited = sum(t["waited_seconds"] for t in turns)
+    model = sum(t["model_seconds"] for t in turns)
+    other = sum(t["other_seconds"] for t in turns)
+    totals = sorted(t["waited_seconds"] + t["handled_seconds"] for t in turns)
+    lines.append(
+        f"Where the time goes ({len(turns)} turns): burst wait {waited:.1f}, order-model calls "
+        f"{model:.1f}, everything else {other:.1f} (includes pickup and coordination model "
+        f"calls). Per turn: median {statistics.median(totals):.1f}, longest {totals[-1]:.1f}."
+    )
+    outside = result["timings"]["calls_outside_turns"]
+    if outside:
+        lines.append(f"Order-model calls outside any turn: {_phases(outside)}.")
+    return [*lines, ""]
+
+
 def write_report(output: Path, mode: str, results: list[dict], spend: dict):
     lines = [f"# P9 connected run ({mode})", ""]
     total = sum(len(r["checks"]) for r in results)
@@ -672,7 +764,7 @@ def write_report(output: Path, mode: str, results: list[dict], spend: dict):
                 lines += ["  > " + line for line in entry["text"].split("\n")]
                 if entry.get("choices"):
                     lines.append("  > [" + " | ".join(c["title"] for c in entry["choices"]) + "]")
-        lines += ["", "Checks:"]
+        lines += ["", *timing_lines(result), "Checks:"]
         lines += [
             f"- {'PASS' if c['passed'] else 'FAIL'} {c['check']}"
             + (f" ({c['detail']})" if c["detail"] else "")
@@ -721,6 +813,7 @@ def main(argv=None):
         if result["status"] == "passed" and not all(c["passed"] for c in run.checks):
             result["status"] = "failed"
         result |= {"checks": run.checks, "transcript": run.transcript, "starts": run.starts}
+        result["timings"] = timings(run.folder)
         if args.mode == "live":
             result["order_chat_calls"], result["order_chat_usd"] = reported(run.folder)
         results.append(result)

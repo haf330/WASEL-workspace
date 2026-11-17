@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV38 faster replies, step 1: timings recorded — 2026-11-17
+
+Application `1112942`. Owner-agreed plan: measure; burst wait 7 s to about 4 s (revises MB1,
+owner confirms first); one model call on ordinary turns (details settled first); prompt
+caching. Step 1: order-model calls record phase, seconds, route-check seconds and reused
+prompt tokens; each handled message or burst is timed in `turns.sqlite3` in the usage folder;
+the connected runner reports a timings table. 2,393 app tests; offline run 24 of 24.
+**Not done:** the paid baseline run (needs the owner's go-ahead). Pickup and coordination
+call times stay in their own diagnostics and are not split out in the report.
+
 ## SV37 follow up when an agreed step is overdue (M137) — 2026-11-17
 
 Application `c76cdba`. The first timeline check after an agreement (24 hours) that finds no newer

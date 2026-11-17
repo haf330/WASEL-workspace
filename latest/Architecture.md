@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Reply timings (SV38, 2026-11-17).** The front door reports each handled message or burst
+(burst wait, duration) through an optional `record_turn` hook; the service writes them to
+`turns.sqlite3` beside the usage records. Order-model calls record phase, seconds, route-check
+seconds and reused prompt tokens. Recording only; no behaviour change.
+
 **Shape.** `wasel_core` holds the domain records, ports and agent logic; it imports no
 company or channel code. Ports (`wasel_core/ports/`) cover accounts, validation, creation,
 lookup, reconciliation, submission, order review, case storage, memory, messaging, logistics,
