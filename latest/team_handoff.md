@@ -26,9 +26,29 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 51 of 85.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 52 of 86.
 
-**Bases:** application `main` `abb8618`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `e129b1c`; workspace `main` (read the SHA from Git).
+
+## SV4 coordination in the service, P6 — connected offline, 2026-11-17
+
+Application `e129b1c` (schema unchanged, 22). Owner accepted F1–F3. The existing case
+coordinator now runs inside `Service`, behaviour unchanged: built from a host factory, its
+messages through `MerchantOutbox`, `CoordinationFrontEntry` in the front door, a driver
+(`coordinate_once`, thread every `service.coordination_seconds`) for rejections, delays,
+clocks and deadlines, all under the turn lock. One clock (the simulator's in simulator mode).
+Non-merchants are admitted for their open cases; fixed sentence when nothing is open (F2).
+`serve` starts it from `service.coordination_model_settings` and `coordination_actor`.
+7 new checks; 2,337 app tests, 105 playground tests, Ruff, 11 README examples pass.
+Dashboard 52/86. No paid calls.
+**Checked:** one scripted delay case gives identical messages and wake reasons standalone
+and through the service; busy-merchant hold and release; restart; staff takeover; threads.
+**Not done / not verified:** the recorded regression sets and plays were not rerun (they
+need real models and a go-ahead); bursts reach coordination as one text; no check before a
+manager's decision; F3 unchanged; watched merchants are a setting, since how the company
+announces events is unknown (T009). Finding: the example accounts use different references
+for one merchant's order chat and coordination contact; a real setup needs one number.
+Next: P7 operations view (with pause and hand-back controls), then P8 and P9.
 
 ## SN2 shared number, staff takeover core — implemented offline, 2026-11-17
 

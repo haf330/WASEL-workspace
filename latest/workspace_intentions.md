@@ -18,6 +18,11 @@ open). Compare connected behaviour with the standalone tests offline using scrip
 answers. No coordination behaviour changes, no paid calls. The check before a manager's
 decision and multi-case attribution stay as they are. Preserve the workbook.
 
+**Result:** application `e129b1c`; 7 new checks, 2,337 app tests, 105 playground tests, Ruff
+and 11 README examples pass. One scripted case compared standalone against the service:
+identical. Recorded regression sets not rerun (real models). Docs and dashboard (52/86)
+updated. No paid calls. Gaps are in the handoff entry.
+
 ## SN2 shared number: staff takeover core — implementation, 2026-11-17
 
 Owner accepted N1–N9 in `shared_number_discussion.md`. Bases: app `6acceb8`, workspace `main`

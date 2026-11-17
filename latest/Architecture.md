@@ -47,7 +47,9 @@ our own neutral format on localhost with a shared secret, and a local channel ad
 sent messages. Pickup runs behind the same front door with its conversation saved per
 topic. When staff write to a person from the same number, the front door holds that
 person's conversation for staff until a hand-back (`shared_number_discussion.md`).
-Coordination and an operations view are not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
+The existing case coordinator runs in the same service behind the merchant outbox, with a
+driver thread for company events and deadlines, serialized with merchant turns. An
+operations view is not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's

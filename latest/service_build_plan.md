@@ -232,6 +232,10 @@ the right case; the regression plays give the same results through the service.
 **Risks.** The largest unknown. Coordination wakes cost model calls, so offline tests need
 scripted model answers for every role. Polling needs a list of merchants and a clock policy.
 
+**Status 2026-11-17:** P6 steps 1–4 are implemented and one scripted case was compared
+(step 5, partly: the recorded regression plays need real models and were not rerun). Step 6
+(the check before a manager's decision) is not done.
+
 ## P7 Operations view and health
 
 **Goal.** A person can see what is stuck and release it safely.

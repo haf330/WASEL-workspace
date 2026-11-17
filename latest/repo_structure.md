@@ -43,7 +43,8 @@ schema 21 (`channel_sent`), `tests/integration/test_http_entry.py`; dependencies
 and `uvicorn`. Pickup (2026-11-17): `pickup_task.py`, `tests/integration/test_service_pickup.py`.
 Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 22
 (`staff_messages`, `staff_inbound`), `tests/integration/test_staff_takeover.py`; design in
-`latest/shared_number_discussion.md`.
+`latest/shared_number_discussion.md`. Coordination in the service (2026-11-17): wiring in
+`service.py` and `serve.py`, `tests/integration/test_service_coordination.py`.
 
 ## Service planning documents — 2026-11-16
 
