@@ -400,10 +400,13 @@ come with P7.
 
 ## Parts outside the single service
 
-- **Docker (undecided).** To discuss: where it will run (laptop demo, a server, the
-  company's machines); who operates it; how secrets are supplied; where the database lives
-  and how it is backed up; whether the simulator ships in the same setup; how the web entry
-  is exposed. The technical outline is in `service_architecture_plan.md`, section 3.
+- **Docker / first deployment (S2 accepted, 2026-11-17).** Settled choices are recorded in
+  `service_architecture_plan.md` (single non-root container + Compose on one local named SQLite
+  volume targeting a small cloud VPS in simulator mode; `/channel/events` and `/health` behind
+  TLS proxy; `/operations` host localhost/SSH tunnel only; `--test-chat` off by default,
+  optional `sim` profile). Still outside this increment: live VPS provisioning/domain TLS, real
+  company/channel adapters (`T001`–`T009`), and operator sign-in if `/operations` later leaves
+  SSH-tunnel access.
 - **Tracing (when observability is reopened).** Carry one identifier from the incoming
   event through the turn, model calls, background job and outgoing message; compare one
   self-hosted tool with LangSmith on invented data; load our regression sets as its
