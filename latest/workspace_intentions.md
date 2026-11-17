@@ -15,6 +15,15 @@ real configured models, pickup, coordination and geography. Keep runtime files u
 ignored `scratch/`; do not change product behaviour or unrelated package edits.
 Check health and browser navigation, then record the local URL and operating limits.
 
+**Result:** launched app `636fff1` on `http://127.0.0.1:8780/test-chat`; fresh
+synthetic databases/settings/log/PID under ignored `scratch/meeting-demo/`. Real model,
+pickup, coordination and geography configured. Health shows workers running with no
+errors; browser New order opens the prompt; operations responds over HTTP. No new
+model reasoning run or full acceptance rerun. Browser automation timed out while
+opening a second tab; the test-chat page was visibly verified. Laptop-only; internet
+needed for model replies, and service must remain running. Product/docs/dashboard
+scope unchanged; unrelated technical-contract edit and workbook preserved.
+
 ## Simplify coordination package wording — intention, 2026-11-17
 
 Owner requests concise, simple wording, no assigned respondents, no authoritative

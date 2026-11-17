@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Local meeting demo launched — 2026-11-17
+
+App `636fff1`, test chat `http://127.0.0.1:8780/test-chat`, operations `/operations`.
+Fresh invented data in ignored `scratch/meeting-demo/` (settings, databases, log and
+`service.pid`); real models, pickup, coordination and geography enabled. Health clean,
+New order prompt checked in browser; operations HTTP checked. No new reasoning or
+acceptance run. Local process only, not a deployment or auto-start service.
+
 ## Coordination package wording simplified — 2026-11-17
 
 Owner requests simple, concise, non-authoritative language and no assigned respondents.
