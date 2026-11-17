@@ -103,6 +103,13 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV45 save why a reading is refused — 2026-11-17
+
+Owner: "Yes, save the reason first". Bases: app `827c75a`, workspace `main` as published. When
+the code refuses a reading and asks the model again, save the reason with that call in the
+usage records (and in the turn's trace), and show it in the runner's report. Recording only;
+no behaviour change. Verify offline. Finding the cause needs a later paid run.
+
 ## SV44 one model call on plain turns (step 3, option A) — 2026-11-17
 
 Owner: "Yes, option A" (after asking whether it could ruin anything). Bases: app `dbf53a9`,
