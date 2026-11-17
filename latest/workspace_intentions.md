@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build-our-own integration request package — intention, 2026-11-17
+
+Owner asks for a companion to the API package: what Talabetak would need to provide
+so we could build the connection, plus a plain-language explanation of API building
+and hosting. Bases: workspace `04f881c`, application `3620ad5`. Draft a short sendable
+cover, access/data checklist and setup/testing form; keep the owner explainer separate.
+Link the existing coordination package without changing its unrelated local edit.
+Keep coordination first; no product code, accepted policy revision, deployment,
+provider account access or paid calls. Check coverage/links, update affected workspace
+references and handoff, then commit/publish documentation only.
+
 ## Reply routing anchors - 2026-11-17 (Moustafa)
 
 Request: inspect customer-name and combined-message number routing, propose a general
