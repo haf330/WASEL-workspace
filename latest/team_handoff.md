@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV19 paid S3 (pickup) — passed, 2026-11-17
+
+Application `010aaa7`, once: 5 of 5. The pickup chat survived a restart; after "yes, please
+send it" one notice went to the invented branch manager and the merchant got the reference.
+One pickup model call, USD 0.0015 reserved (upper bound). **Observed, not fixed:** reply
+about 20 s after "yes"; the pickup model still has only the Azure route (no OpenAI first or
+fallback, unlike the order chat). **Not run:** S4, S5.
+
 ## SV18 paid S2 after the language fix — passed, 2026-11-17
 
 Application `010aaa7`, once: 5 of 5, every message after the greeting in Arabic, labels

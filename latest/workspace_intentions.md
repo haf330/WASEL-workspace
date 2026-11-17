@@ -13,6 +13,11 @@ Owner: "Yes, run S3". Bases: app `010aaa7`, workspace `main` as published. Run S
 (real pickup model from `examples/pickup-luna.toml`, its own ledger), quote every agent
 message, no fixes in the same step. Estimated under USD 0.01.
 
+**Result:** passed 5 of 5; one pickup model call (Azure), USD 0.0015 reserved upper bound,
+no failed turns. One notice to the invented branch manager after "yes", with the restart in
+between. Reply after about 20 s (7 s burst wait plus a 12 s model call). The pickup model
+still uses only the Azure route.
+
 ## SV18 paid S2 rerun after the summary language fix — 2026-11-17
 
 Owner: "Yes, rerun S2". Bases: app `010aaa7`, workspace `main` as published. Run S2 once
