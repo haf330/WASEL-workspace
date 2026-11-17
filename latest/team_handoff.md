@@ -116,6 +116,13 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV48 fair coordination test — 2026-11-17
+
+Runner only (owner "Yes, fix the test"). S4 and S7 start at 10:00 Beirut time on the
+simulator's clock; the scripted people answer what each message asks from a few facts
+(`S4_FACTS`), combining matches, else "I don't know." (no more fixed lines in order, no filler).
+Offline 24 of 24. **Not verified:** a paid S4 run.
+
 ## SV47 coordination investigation (read-only) — 2026-11-17
 
 Owner asked to investigate coordination's slow turns and odd questions. From the saved S4

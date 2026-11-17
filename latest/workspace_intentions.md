@@ -183,6 +183,9 @@ still ahead; (2) the scripted people answer what they are asked: each person has
 matched to the question's words, several matches combine, and nothing matching gets "I don't
 know." instead of a filler line. Verify offline; one paid S4 run needs its own go-ahead.
 
+**Result:** runner only. Offline run 24 of 24; the S4 simulator clock read 10:00 Beirut time.
+Not yet run with real models.
+
 ## SV47 investigate coordination's slow turns and odd questions — 2026-11-17
 
 Owner: "it is about time we investigate what is happening in coordination that we are getting
