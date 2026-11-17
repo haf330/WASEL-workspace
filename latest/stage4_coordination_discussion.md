@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M138 - customer and numbered-message reply anchors, 2026-11-17
+
+Owner request: pass each open case's customer name and any combined-message item
+number to ReplyRouter and its validator. Accept them alongside order numbers only
+when they identify one of this person's open orders uniquely; support split replies
+and held-reply clarification by customer name. Keep exact-span and cross-case checks.
+Cover names, (1)/(2), and held clarification offline; no live run authorized.
+Implementation pending: both origin fetches fail, so shared baseline is unverified.
+
 ## M137 — follow up when an agreed step is overdue, 2026-11-17
 
 Owner: “Yes, follow up”, after the connected run S7 showed the agent staying quiet when an

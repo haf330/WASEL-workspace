@@ -9,6 +9,12 @@ anchor requirements as M138 before implementation. No live calls or big bench.
 Fetch currently fails for both origins; inspect locally and report the sync gap
 before shared implementation. Preserve unrelated local files.
 
+**Result:** confirmed literal-number-only validation and missing combined-release context;
+M138 records owner requirements. Proposed shared trusted anchors for prompt and validator,
+scoped numbered references, and positive/ambiguity/privacy offline tests. No product edits.
+Targeted tests could not start: system Python lacks pytest; uv cache/environment access
+was denied. Both remote fetches fail; implementation and publication remain pending.
+
 ## Improve walkthrough narration - 2026-11-17 (Moustafa)
 
 Request: replace the robotic/unnatural narration in the delivered video. Bases: app

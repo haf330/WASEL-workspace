@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Reply routing anchors inspected - 2026-11-17 (Moustafa)
+
+App `1112942`: M138 records customer-name and numbered-release anchor requirements.
+Confirmed validator only accepts literal numbers and the front door loses the release
+mapping; existing front-door test expects the loss. Proposed one shared trusted-anchor
+context plus offline positive/ambiguity/privacy checks. No product edits or live calls.
+Both origin fetches fail; shared implementation/push pending. Targeted tests could not
+start (pytest missing; uv cache/environment permissions). Unrelated files preserved.
+
 ## Project video walkthrough - 2026-11-17 (Moustafa)
 
 Audio revised at the user's request: same delivered file, version 1, now 6m01s with a local
