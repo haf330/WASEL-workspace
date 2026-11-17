@@ -19,6 +19,10 @@ after 5 minutes of failed checks, one when it is back, nothing between, never re
 a restart. Shown on the operations page and in health. Verify offline with the pretend
 Talabetak; no paid calls; Docker files untouched.
 
+**Result:** application `fcd1785` (schema 26). 7 new checks; 2,444 app tests, Ruff, 11 README
+examples; offline run 24 of 24. Not run against a real company or real WhatsApp; Docker
+settings not changed (the credential variable must be added there when used).
+
 ## SV52 chat rules recorded — 2026-11-17
 
 Owner: "yes, record the rules and add the question". Planning only, no code: decisions CC8

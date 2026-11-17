@@ -21,7 +21,8 @@ drafted reply is sent without a second call; other turns keep the separate reply
 **Company connection (SV50, 2026-11-17).** An optional `CompanyEventFeedPort`
 (`read_company_events`) gives coordination company updates from a saved position
 (`CaseCoordinator.poll_events`, schema 25). `wasel_runtime.company_api` holds the client for
-WASEL's proposed contract and a pretend company; neither is wired into the service yet.
+WASEL's proposed contract and a pretend company. SV53: `[service.company_connection]` makes
+the service use it, with a saved connection state (schema 26) and the outage alert.
 
 **Shape.** `wasel_core` holds the domain records, ports and agent logic; it imports no
 company or channel code. Ports (`wasel_core/ports/`) cover accounts, validation, creation,

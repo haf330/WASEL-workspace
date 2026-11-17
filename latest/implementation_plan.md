@@ -37,8 +37,9 @@ reply call runs. Fixed code-written replies (option B) were not chosen.
 **Company connection (SV50, 2026-11-17).** Coordination-first connection, built before
 Talabetak replies (decisions CC1–CC5, `company_connection_discussion.md`). Step 1 done
 offline: saved-position update reading, catch-up, repeats ignored, expired-position recovery,
-a client for our proposed contract and a pretend Talabetak. Next: service wiring with the
-60-second check and outage alert (step 2), then safe Frinzo sending. Real translation waits
+a client for our proposed contract and a pretend Talabetak. Step 2 done offline (SV53): the
+service uses it when configured, checks every 60 seconds and alerts operations contacts by
+WhatsApp after 5 minutes of failures and on recovery. Next: safe Frinzo sending (CC8–CC9). Real translation waits
 for Talabetak's access route and form.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
