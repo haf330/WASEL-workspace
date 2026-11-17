@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Audit AI cost estimate — intention, 2026-11-17
+
+Owner challenges the monthly AI estimate because live calls cost fractions of a cent.
+Audit read-only saved reported charges, distinguishing per-call/per-order/per-case
+and reservations. Latest S4 trace already read for the chat audit; do not claim that
+read had a pre-work reservation. Before documentation edits, record this intention:
+correct the saved estimate and handoff using aggregate charges with exact arithmetic,
+mark earlier allowances/stress figures as unmeasured. No new calls/config/deployment;
+preserve concurrent work and unrelated local files. Bases: workspace `81a0235`,
+application `e33d22f`.
+
 ## CTO operating-cost estimate — intention, 2026-11-17
 
 Owner asks to confirm preferred joint hosting and estimate operating costs from the
