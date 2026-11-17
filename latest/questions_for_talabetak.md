@@ -19,17 +19,20 @@ below do not treat those assumptions as confirmed company rules.
 
 ### WhatsApp and working alongside your staff
 
-1. **Which WhatsApp tool do you use? (T009)**
-   Can WASEL receive messages and send replies through your current tool, or would
-   it need a separate number? How do you want work to move between customer service
-   and WASEL? We need to choose the right connection and make clear who handles
-   each conversation.
+1. **Can WASEL connect through your Frinzo account? (T009)**
+   We understand that you use Frinzo, which advertises an API for sending messages.
+   Is that access enabled for your account, and can WASEL use your existing number?
+   Please connect us with the person who can provide the connection instructions
+   and examples of how new messages reach an outside system. How should work move
+   between customer service and WASEL? We need to use your actual setup and make
+   clear who handles each conversation.
 
-2. **How can WASEL know that a staff member is handling a conversation? (T009)**
-   Does your tool show when a conversation is assigned to a person? Does it tell a
-   connected system when staff send a message, including from WhatsApp Web? While
-   staff are handling the conversation, should WASEL stay silent, and how should
-   staff hand it back? We need to prevent overlapping or conflicting replies.
+2. **Can Frinzo tell WASEL when staff take over a conversation? (T009)**
+   Frinzo supports assigning chats to staff. Can WASEL read that assignment and
+   receive updates when it changes? Can it also receive staff-sent messages,
+   including messages sent from WhatsApp Web if you use it? While staff are
+   handling a conversation, should WASEL stay silent, and how should staff hand
+   it back? We need to prevent overlapping or conflicting replies.
 
 3. **Does your WhatsApp tool show when someone is typing? (T009)**
    Can a connected system receive that signal, or does it learn only when the next
@@ -397,9 +400,17 @@ The owner says branch- and merchant-requested cancellations are handled directly
 need WASEL (M97, 2026-11-14). Does the order record show who requested a cancellation (driver,
 branch or merchant), so WASEL can take only driver requests?
 
-**WhatsApp CRM.** Which product is it? Can WASEL read merchant replies and send through it,
-or does it need its own number? What is the plan for moving work from CS, and who owns a
-conversation during the move?
+**WhatsApp CRM — partly clarified, 2026-11-17.** The owner remembers the product
+as "Frinzo"; Talabetak's account/configuration has not been inspected. Frinzo's
+[official site](https://frinzo.com/) advertises a message-sending API, and its
+[chat support page](https://frinzo.com/features-details/7) describes staff chat
+assignments. Its [FAQ](https://frinzo.com/faq) advertises buttons/lists and webhook
+workflows, but does not establish inbound-message or staff-event delivery to WASEL.
+This narrows the product-name and basic-feature questions; it does not establish
+account access, existing-number use, external assignment visibility, staff-message
+events, or inbound typing signals. See [the sourced assessment](frinzo_integration_research_2026-11-17.md).
+Which features are enabled for Talabetak, and can we obtain the API/event documentation
+and sample messages? How should customer service and WASEL hand conversations over?
 
 **Contacting people.** The owner reports the agent may message merchants, drivers and
 Branch Managers. Through which channels and numbers, and with what limits? Is there a

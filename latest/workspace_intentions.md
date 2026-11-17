@@ -20,6 +20,12 @@ agent to check official sources, save a sourced note, and narrow questions only 
 the evidence supports it. Product features do not prove Talabetak's configuration
 or access. No account access, live integration calls, or product code changes.
 
+**Result:** researched official Frinzo pages with the research skill's background
+agent; sourced note in `frinzo_integration_research_2026-11-17.md`. Narrowed questions
+1–2 and recorded the owner recollection and evidence under T009. Sending API and
+staff assignments are advertised; integration event formats and Talabetak's setup
+remain unverified. Documentation checks only; no application/dashboard change.
+
 ## Simplify the Talabetak questions — intention, 2026-11-17
 
 Owner asks for simple, descriptive questions that explain what we need and why.

@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Frinzo capability research — 2026-11-17
+
+Owner recalls Frinzo as Talabetak's CRM. Official product pages advertise sending
+API, staff assignments, buttons/lists and workflow webhooks; no public integration
+contract found for inbound messages, staff events or assignments. Questions 1–2 now
+ask about Talabetak's access and external event visibility, rather than basic feature
+existence. Sourced note: `frinzo_integration_research_2026-11-17.md`. Typing, order data,
+permissions and cancellation rules remain open. Application unchanged at `bba5736`.
+
 ## Talabetak questions in plain language — 2026-11-17
 
 The sendable section of `questions_for_talabetak.md` now has 25 questions explaining
