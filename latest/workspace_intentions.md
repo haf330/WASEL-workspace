@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV31 review judges only the current order — prompt fix, 2026-11-17
+
+Owner: "Yes, fix it". Bases: app `0176881`, workspace `main` as published. Add one general
+rule to the review instructions: judge only the current candidate against the sources; when
+an earlier review was wrong and the current value is right, mark it supported; an earlier
+review's mistake is never a finding. Verify offline; paid S6 rerun needs its own go-ahead.
+
 ## SV30 paid S6 rerun after the sentence fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `0176881`, workspace `main` as published. Run S6 once
