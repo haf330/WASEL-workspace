@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination integration request package — intention, 2026-11-17
+
+Owner asks for concrete APIs/payloads and equally concrete non-API deliverables to
+make the coordination request easy for Talabetak to fulfil. Bases: app `eb217a0`,
+workspace `8a3ad7c`. Inspect current contracts; draft a short cover and technical
+annex with proposed requests/responses/events, contact/rule templates, setup details
+and acceptance cases. Mark all proposed external interfaces and unresolved company
+rules. Keep AI-provider question excluded as directed; no runtime/policy change,
+real API/model calls, or assumption that Frinzo supports the proposal. Verify example
+JSON, links and coverage; update affected workspace references, commit and publish.
+
 ## Record the recalled CRM name — intention, 2026-11-17
 
 Owner remembers Talabetak's CRM as "Frinzo". Bases: application `bba5736`, workspace
