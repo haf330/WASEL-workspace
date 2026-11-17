@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV13 OpenAI first for the order model, and paid S1 rerun — 2026-11-17
+
+Owner: privacy is not a constraint; use OpenAI even without zero-data-retention; "yes rerun
+S1". Bases: app `bd7e34d`, workspace `main` as published. Let the service's order model use
+routes without the zero-data-retention gate, OpenAI first then Azure regions; verify offline;
+then run paid S1 once and quote every agent message. Estimated USD 0.01–0.02.
+
 ## SV12 resilient order turns (K1–K5) — implementation, 2026-11-17
 
 Owner: "yes, agreed with all" after the paid S1 run. Bases: app `f183e2c`, workspace `main`

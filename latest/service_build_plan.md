@@ -371,6 +371,12 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   K3 (schema 24, order and pickup), K4. K5 not reproduced from the records; the apology path
   no longer exists and the runner now flags any identical message sent twice in a row.
   Offline P9 run 24 of 24 checks. The paid run waits for the go-ahead.
+- **Owner direction, 2026-11-17 (revises K1 and the zero-data-retention rule for the order
+  chat):** privacy measures must not restrict capabilities; sharing data with providers such
+  as OpenAI is acceptable. The order model uses OpenAI first, then Azure, Azure EU, Azure US
+  (Haiku still optional, off). No identifier-replacement layer. Other privacy guards in the
+  project are to be listed for the owner; guards that also keep invented and real data apart
+  are not removed without asking. Rerun of paid S1 authorized.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
