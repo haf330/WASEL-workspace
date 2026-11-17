@@ -1,6 +1,35 @@
 # Questions for Talabetak
 
-## Questions to send — plain-language draft, 2026-11-17
+## First-round request — coordination, 2026-11-17
+
+Owner direction: focus the first external request on the connections and rules needed
+for real coordination; ask about the other areas later. The requested AI-provider
+question is excluded from this first round. This changes the external handover order,
+not the application's development priority or permission to change product policy.
+
+Use the [short cover and deliverable checklist](talabetak-coordination-package/README.md)
+with the [proposed APIs/payloads](talabetak-coordination-package/technical-contract.md),
+[operations forms](talabetak-coordination-package/operations-templates.md), and
+[handover/test checklist](talabetak-coordination-package/handover.md).
+
+The first round asks for six things:
+
+1. **Frinzo connection:** send/receive access, replies and selections, delivery results,
+   and staff takeover/hand-back information.
+2. **Order data and contacts:** full history, current/original order details, active-order
+   clock inputs, and authorized merchant/holder/branch contacts.
+3. **Cases and updates:** rejected driver cancellations, delays, later order changes,
+   and recovery of missed updates.
+4. **Responsibilities:** agreed case scope, contact ownership and each role's authority.
+5. **Timing rules:** late/no-action clocks, reminder/escalation timing and overdue actions.
+6. **Decisions and completion:** manager decision channel, who carries out each action,
+   and the company evidence that shows it happened.
+
+Also request technical/operations contacts, documentation, test access and a few
+anonymized cases. Proposed interfaces are review material, not implemented capabilities.
+Detailed T001–T009 and the broader bank below remain the record for later rounds.
+
+## Full question bank — retained for later review, 2026-11-17
 
 We are building WASEL to help with order entry, pickup requests, and follow-up on
 orders with delivery problems. These questions will help us connect it to your
@@ -12,7 +41,8 @@ names, phone numbers, and other identifying details removed would help. For syst
 connections, your technical team can provide the API details: the way one system
 reads information from, or sends information to, another system.
 
-The groups below are for readability, not a development priority order. The T001–T009
+This broader bank is not the first-round sendable request. The groups below are for
+readability, not a development priority order. The T001–T009
 labels link each topic to our detailed notes further down. Please record who supplied
 each answer and the date. The older notes include past assumptions; the questions
 below do not treat those assumptions as confirmed company rules.

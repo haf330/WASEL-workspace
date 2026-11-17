@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Concrete coordination handover package — 2026-11-17
+
+Owner accepted coordination-first questions, removed the AI-provider item, and asked
+for specific interfaces/payloads plus non-API templates. `talabetak-coordination-package/`
+has a short cover, proposed company/message/event contracts, operations forms and
+handover/joint checks. Questions file now leads with the six first-round topics;
+broader bank and T001–T009 retained. New current/original order-details request follows
+the existing coordination port. All external paths/payloads are proposals; no API,
+model or runtime work. 13 JSON examples/links checked; eight example translations
+validate against current records. Real adapter and joint tests remain open.
+Application base `eb217a0`; no product scope/status or dashboard change.
+
 ## Frinzo capability research — 2026-11-17
 
 Owner recalls Frinzo as Talabetak's CRM. Official product pages advertise sending

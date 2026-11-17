@@ -18,6 +18,14 @@ rules. Keep AI-provider question excluded as directed; no runtime/policy change,
 real API/model calls, or assumption that Frinzo supports the proposal. Verify example
 JSON, links and coverage; update affected workspace references, commit and publish.
 
+**Result:** four-document package in `latest/talabetak-coordination-package/`:
+short cover; proposed APIs/events with 13 JSON examples; operations forms; handover
+and joint tests. Current/original order details included from the existing read port.
+Questions now lead with the six-topic first request; broader bank retained. Living
+document references updated. All 13 JSON examples/local links checked; eight example
+translations validate against current records. No real integration,
+LLM calls, runtime behaviour, production acceptance or dashboard status change.
+
 ## Record the recalled CRM name — intention, 2026-11-17
 
 Owner remembers Talabetak's CRM as "Frinzo". Bases: application `bba5736`, workspace

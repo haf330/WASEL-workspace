@@ -103,9 +103,12 @@ playground, CP1 and the dependent review-context experiment are archived (H1). P
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
 
-**Company questions:** `questions_for_talabetak.md` holds T001–T009 and a plain-language list of 25 questions for
-the owner to send. Each question explains the information needed and its purpose; grouping
-does not set development priority.
+**Company questions:** `questions_for_talabetak.md` now leads with six coordination
+handover topics and links `talabetak-coordination-package/`: requested APIs/events,
+payload examples, operations forms and joint checks. The broader 25-question bank and
+T001–T009 remain for later rounds. Owner excluded the AI-provider question from the
+first request. This is external preparation only; runtime priority, product scope and
+integration completion status are unchanged.
 
 **Progress dashboard.** The browser-ready planning progress map is
 `latest/implementation_progress.html`, outside the application repository. Its editable inline

@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**External coordination handover (proposal, 2026-11-17).**
+`talabetak-coordination-package/` specifies requested external data, message/event
+interfaces and operations answers. The contracts are review proposals; real company/
+Frinzo adapters and production ingress remain unimplemented. No runtime change.
+
 **Reply timings (SV38, 2026-11-17).** The front door reports each handled message or burst
 (burst wait, duration) through an optional `record_turn` hook; the service writes them to
 `turns.sqlite3` beside the usage records. Order-model calls record phase, seconds, route-check
