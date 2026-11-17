@@ -13,7 +13,12 @@ Owner reports the demo unavailable and asks whether Claude caused it. Health ret
 connection refused, port 8780 has no listener, saved PID 6493 is absent, and service
 log is empty. Cause unknown; no evidence attributes the stop to Claude. Restart the
 existing settings/data in a foreground tool session and check health/page responses.
-No code change or new reasoning test. Bases: app `dbf53a9`; workspace from current Git.
+No code change or new reasoning test. Bases: app `dbf53a9`; workspace `1ee22ca`.
+
+**Result:** restarted the existing demo in foreground tool session 8398; health,
+test-chat and operations return HTTP 200, workers running with no errors. Uses current
+app `dbf53a9`; original data preserved. Stop cause remains unknown; no claim of a
+permanent process-lifecycle fix or automatic restart.
 
 ## Launch meeting demo — intention, 2026-11-17
 

@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Meeting demo restarted — 2026-11-17
+
+Owner found port 8780 down: no listener/process, empty log. Cause unknown; no evidence
+of Claude stopping it. Existing data/settings restarted on app `dbf53a9` in foreground
+tool session 8398. Health, test-chat and operations return HTTP 200; workers healthy.
+No code fix, paid reasoning run, persistent supervisor or automatic restart added.
+
 ## Local meeting demo launched — 2026-11-17
 
 App `636fff1`, test chat `http://127.0.0.1:8780/test-chat`, operations `/operations`.
