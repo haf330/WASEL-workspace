@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV31 review judges only the current order — 2026-11-17
+
+Application `813a17e`. One general paragraph in the review instructions: verdicts are about
+the current value; an earlier review's mistake is never a finding. 2,384 app tests pass. Not
+rerun with a real model.
+
 ## SV30 paid S6, third run — parcel accepted, review blocks, 2026-11-17
 
 Application `0176881`, once. "No, it is not bulky or heavy." was accepted as normal and the

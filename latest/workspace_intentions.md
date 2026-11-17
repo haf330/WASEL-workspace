@@ -14,6 +14,9 @@ rule to the review instructions: judge only the current candidate against the so
 an earlier review was wrong and the current value is right, mark it supported; an earlier
 review's mistake is never a finding. Verify offline; paid S6 rerun needs its own go-ahead.
 
+**Result:** application `813a17e`; one paragraph added; 2,384 app tests and 98 playground tests
+pass. Not rerun with a real model.
+
 ## SV30 paid S6 rerun after the sentence fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `0176881`, workspace `main` as published. Run S6 once
