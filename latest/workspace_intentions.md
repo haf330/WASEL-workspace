@@ -194,6 +194,9 @@ SV44 plain-turn rule, accept `unresolved_fields` when every field it names is st
 the turn to the separate reply call. Issues and resolutions stay strict. Verify offline; a
 paid check needs its own go-ahead.
 
+**Result:** application `18f8fa3`; 2 new checks; 2,406 app tests; offline 24 of 24. Not
+checked with real models.
+
 ## SV48 make the coordination test fair — 2026-11-17
 
 Owner: "Yes, fix the test". Bases: app and workspace `main` as published. Runner only

@@ -121,7 +121,20 @@ Documentation only; application remains `bba5736`; no scope or dashboard status 
 Runner only (owner "Yes, fix the test"). S4 and S7 start at 10:00 Beirut time on the
 simulator's clock; the scripted people answer what each message asks from a few facts
 (`S4_FACTS`), combining matches, else "I don't know." (no more fixed lines in order, no filler).
-Offline 24 of 24. **Not verified:** a paid S4 run.
+Offline 24 of 24. **Paid S4 once (owner "Yes, run S4"): 7 of 7, passed.** The case read
+naturally: 5 questions, each answered, ending in an agreed step ("The driver will try again
+after 5 pm today"). The order question turn used one call (drafted reply): 6.5 s in all
+(14.5 s at the baseline). Coordination: 6 replies handled, 17 calls, 187 s of model time;
+each reply is a short reading call (3–4 s), a deciding call (10–41 s; output up to 4,147
+tokens, mostly reasoning) and usually a second long call (5–18 s). People waited 22–63 s.
+Coordination USD 0.183 reserved (upper bound).
+
+## SV49 shortcut when the reading only lists missing details — 2026-11-17
+
+Application `18f8fa3`. A reading that lists only still-missing fields in `unresolved_fields`
+no longer blocks the drafted reply; a listed field with a saved value still does. 2 new checks;
+2,406 app tests; offline 24 of 24. Not yet checked with real models (the S4 run above
+started before this change).
 
 ## SV47 coordination investigation (read-only) — 2026-11-17
 
