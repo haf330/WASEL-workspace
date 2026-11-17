@@ -81,6 +81,24 @@ B1 revised by the owner to **7 seconds**; B2 revised to **30 seconds**; B3–B8 
 written ("all the rest is yes"). The numbers above in B1 and B2 are superseded by these.
 Implementation is authorized within this scope.
 
+## Revised — owner, 2026-11-17 (SV40)
+
+B1 revised again to **4 seconds** ("Yes, 4 seconds"), superseding the 7 seconds above, to make
+replies faster: the SV38 paid baseline showed the 7-second wait on every turn. B2 (30 seconds)
+and B3–B8 are unchanged.
+
+**Reverted in code the same day (SV40).** The paid rerun stopped S1 (the agent asked for a
+price already given), so under the owner's rule the change was reverted; the code waits 7
+seconds again. The cause is not settled: the runner restarted the service while a slow first
+turn was still running (route checks took 15 s), and the whole burst, the price correction
+included, was then read as one turn. The 4 seconds stays the owner's intended value until the
+owner decides what to do next.
+
+**Kept (SV42, owner "Keep 4 seconds", 2026-11-17).** Re-applied after the runner stopped
+restarting mid-turn; the next paid S1 stopped on a reviewer error, not the wait. Accepted
+cost: when a correction arrives while a turn runs, a summary with the old value may go out
+just before the corrected one. B1 is 4 seconds.
+
 ## Implemented — 2026-11-16
 
 Built and verified offline; see the handoff entry and `WASEL/docs/message-bursts.md`.

@@ -1,57 +1,233 @@
 # Questions for Talabetak
 
-## Prioritised list to send — draft, 2026-11-15
+## First-round request — coordination, 2026-11-17
 
-Drafted for the owner to send (M116: coordination first). Each question points to its full
-entry below. Nothing here is a confirmed company rule. Answers go into the entry with their
-source and date.
+Owner direction: focus the first external request on the connections and rules needed
+for real coordination; ask about the other areas later. The requested AI-provider
+question is excluded from this first round. This changes the external handover order,
+not the application's development priority or permission to change product policy.
 
-**A. Needed before the coordination agent can run on real orders (T009)**
-1. **Order history access.** Can WASEL read each order's full step history (status, holder,
-   time, reason, detail) and the merchant's contact? Are new steps pushed to us, or do we
-   check, and how often may we check?
-2. **Who requested a cancellation.** Does the record show whether the driver, the branch or
-   the merchant requested it? (WASEL should take only driver requests, M97.)
-3. **Rejections.** Where is the merchant's rejection and its reason stored, and how do we
-   receive it?
-4. **Messaging channel.** Which WhatsApp CRM do you use? Can WASEL send and read through it,
-   or does it need its own number? Is there a record of each driver's WhatsApp number?
-5. **Branch contacts.** For a parcel at a branch, warehouse or transfer line, who answers for
-   it (a staff member, the Branch Manager), and how are they reached? Is there one manager per
-   branch, and for a parcel in transfer, which branch's manager decides?
-6. **Applying decisions.** How do Branch Managers apply a decision today (re-dispatch, change
-   a phone number, return)? Could WASEL see that the change happened?
+Use the [short cover and deliverable checklist](talabetak-coordination-package/README.md)
+with the [proposed APIs/payloads](talabetak-coordination-package/technical-contract.md),
+[operations forms](talabetak-coordination-package/operations-templates.md), and
+[handover/test checklist](talabetak-coordination-package/handover.md).
 
-**B. Needed to tune the coordination agent (T009)**
-7. **The 72-hour rules.** What starts each clock, what counts as an action, and do weekends or
-   branch transfers count? Do limits differ per branch?
-8. **Role limits.** Are our draft role limits right: drivers report but do not arrange
-   redeliveries; merchants speak for the customer; Branch Managers decide and arrange?
-9. **Statuses and reasons.** The full list of order statuses and delay/cancel reasons.
-10. **Examples.** An anonymized month of order steps with delay and cancel counts, a few real
-    rejected-cancellation cases, and anonymized CS conversations, so we can test on real
-    patterns instead of invented ones.
+The first round asks for six things:
 
-11. **Sending data to a model provider.** The reply router sends a person's own messages on
-    their open cases to OpenAI's Decisions API without a zero-data-retention guarantee (M120).
-    Does Talabetak permit that for real merchants, drivers and customers?
+1. **Frinzo connection:** send/receive access, replies and selections, delivery results,
+   and staff takeover/hand-back information.
+2. **Order data and contacts:** full history, current/original order details, active-order
+   clock inputs, and authorized merchant/holder/branch contacts.
+3. **Cases and updates:** rejected driver cancellations, delays, later order changes,
+   and recovery of missed updates.
+4. **Responsibilities:** agreed case scope, contact ownership and each role's authority.
+5. **Timing rules:** late/no-action clocks, reminder/escalation timing and overdue actions.
+6. **Decisions and completion:** manager decision channel, who carries out each action,
+   and the company evidence that shows it happened.
 
-12. **Typing signal.** Does your WhatsApp tool tell the business when a customer or merchant
-    is typing, or only when a message arrives? (MB1/B8; we assume only messages.)
+Also request technical/operations contacts, documentation, test access and a few
+anonymized cases. Proposed interfaces are review material, not implemented capabilities.
+Detailed T001–T009 and the broader bank below remain the record for later rounds.
 
-13. **Shared number.** Which tool do your staff use to send from the WhatsApp number the
-    agent will use? Does it report staff-sent messages (including from WhatsApp Web) to a
-    connected system, and does it mark a conversation as assigned to a person? May the agent
-    send anything while a conversation is assigned to staff? (SN1)
+## Full question bank — retained for later review, 2026-11-17
 
-**C. Other areas, after coordination (one line each)**
-- T007: does order creation accept a client reference to prevent duplicates, and how do we
-  look up an order after a timeout?
-- T002: the complete order-entry validation rules, and what order sizes (such as 1X) mean.
-- T005: account roles and permissions for merchant versus data-entry confirmation.
-- T003: can an existing order be updated through the API, and which fields?
-- T006: the current route/area mapping and who maintains it.
-- T001, T004, T008: incomplete-order retention, delivery charge fields, pickup handling.
+We are building WASEL to help with order entry, pickup requests, and follow-up on
+orders with delivery problems. These questions will help us connect it to your
+systems and make sure it follows your actual working rules.
+
+For each answer, please describe what happens today. If something is not available,
+please tell us how your team handles it instead. Screenshots or examples with real
+names, phone numbers, and other identifying details removed would help. For system
+connections, your technical team can provide the API details: the way one system
+reads information from, or sends information to, another system.
+
+This broader bank is not the first-round sendable request. The groups below are for
+readability, not a development priority order. The T001–T009
+labels link each topic to our detailed notes further down. Please record who supplied
+each answer and the date. The older notes include past assumptions; the questions
+below do not treat those assumptions as confirmed company rules.
+
+### WhatsApp and working alongside your staff
+
+1. **Can WASEL connect through your Frinzo account? (T009)**
+   We understand that you use Frinzo, which advertises an API for sending messages.
+   Is that access enabled for your account, and can WASEL use your existing number?
+   Please connect us with the person who can provide the connection instructions
+   and examples of how new messages reach an outside system. How should work move
+   between customer service and WASEL? We need to use your actual setup and make
+   clear who handles each conversation.
+
+2. **Can Frinzo tell WASEL when staff take over a conversation? (T009)**
+   Frinzo supports assigning chats to staff. Can WASEL read that assignment and
+   receive updates when it changes? Can it also receive staff-sent messages,
+   including messages sent from WhatsApp Web if you use it? While staff are
+   handling a conversation, should WASEL stay silent, and how should staff hand
+   it back? We need to prevent overlapping or conflicting replies.
+
+3. **Does your WhatsApp tool show when someone is typing? (T009)**
+   Can a connected system receive that signal, or does it learn only when the next
+   message arrives? We need to know when WASEL should wait because someone may
+   still be writing their request.
+
+4. **Who can WASEL contact, and where are their contact details stored? (T009)**
+   Can it read the WhatsApp numbers of merchants, drivers, Branch Managers, and
+   branch staff? Which channels may it use, and are there limits on when or how
+   often it may contact them? We need to reach the right person for each order.
+
+5. **Which data may WASEL send to outside AI and map services? (T001/T006/T009)**
+   May it send messages, addresses, phone numbers, and company area information?
+   Are any providers or countries required or prohibited? Must the provider
+   guarantee that it does not keep the data after processing it? We need these
+   rules before using real company or customer data with those services. This is
+   separate from permission for WASEL itself to store data.
+
+### Cancellations, delays, and delivery follow-up
+
+6. **How does a cancellation request work today? (T009)**
+   Who starts it, who asks the merchant to approve it, and can it happen before a
+   delivery attempt? Does the order record show whether the driver, branch, or
+   merchant requested it? We need to identify the driver-requested cancellations
+   that WASEL should follow up on.
+
+7. **What happens when a merchant rejects a cancellation? (T009)**
+   Where are the rejection and the merchant's reason saved? How can WASEL receive
+   them? Who puts the order back into the delivery process? We need to start
+   follow-up from the actual rejection and understand what remains to be done.
+
+8. **What order history can WASEL read? (T009)**
+   Can it read every step, including status, time, reason, notes, who assigned the
+   step, who holds the parcel, and the delay and cancellation-request counts? Can
+   it also get the merchant's contact for a delayed order? What does “Dispatch
+   Date” mean, and does the recorded holder show the parcel's actual location?
+   We need to understand what happened and whom to ask next.
+
+9. **How will WASEL learn that an order has changed? (T009)**
+   Can your system send an update automatically, or must WASEL check for changes?
+   If it must check, how often is allowed? Please also provide the full list of
+   statuses and delay/cancellation reasons, with their meanings. We need to react
+   to real changes and avoid treating an unfamiliar status as something else.
+
+10. **Who is responsible when a parcel is at a branch or moving between branches? (T009)**
+    Is there a staff member who can confirm where it is and why it has not moved?
+    Is there one manager per branch? During a transfer, does the current branch's
+    manager or the delivery branch's manager decide what happens next? We need to
+    ask the right person for facts and send decisions to the right manager.
+
+11. **How do your 72-hour follow-up rules work? (T009)**
+    What starts each clock, and what action resets or stops it? Do weekends and
+    transfer schedules count? Do rules differ by branch, and does your system
+    already flag these orders? Are a reminder after 2 hours and escalation after
+    24 hours without a reply suitable? We need to avoid chasing people too early
+    or leaving orders unattended for too long.
+
+12. **What may each person decide or arrange? (T009)**
+    Our draft approach is that merchants speak for the customer, drivers and
+    parcel holders explain the situation, and Branch Managers decide and arrange
+    the next action. Where does this differ from your practice? For example, may
+    a driver arrange another delivery attempt or contact a warehouse directly?
+    We need WASEL to respect each person's authority.
+
+13. **What delivery arrangements are allowed? (T009)**
+    Can anyone agree a delivery time or time window? Can another person receive
+    the parcel, can the address change, or can the customer collect it from a
+    branch? Who approves each option? We need to avoid offering an arrangement
+    your team cannot provide.
+
+14. **How are decisions and corrections carried out? (T003/T009)**
+    After a manager decides on another delivery attempt, a return, or another
+    action, who records and carries it out? Who corrects wrong information such
+    as a phone number? Can WASEL read proof that the action happened, and would
+    it ever be allowed to make a change itself? We need to distinguish an agreed
+    action from a completed one.
+
+15. **Can you share examples of real follow-up work? (T009)**
+    Please provide about a month of order histories with delay and cancellation
+    counts and reasons, a few confirmed rejected-cancellation cases, and sample
+    customer-service conversations with merchants. Remove identifying details.
+    Roughly how many orders does customer service follow up on each day, and
+    which cases take most effort? We need to test on real patterns and focus on
+    work that would help your team.
+
+### Order entry and connection to your system
+
+16. **What information and checks are required to create an order? (T002)**
+    Please share the fields, allowed values, limits, and examples of rejected
+    entries. Include customer names, phone formats, extra phone numbers,
+    addresses, and orders with several parcels. Can your system check an order
+    without creating it? Which checks depend on the merchant or account? We need
+    WhatsApp orders to meet the same rules as orders entered on your website.
+
+17. **How can your website and WASEL work together? (T002/T005/T006)**
+    Can the website send WASEL an order for address and route checks before it is
+    created? What checked order details, staff or merchant identity, and approval
+    can it send? Which system would create the final order? If WASEL can receive
+    it only after creation, how can routing be updated? We need one clear flow
+    that preserves your checks and does not create the order twice.
+
+18. **What do your parcel sizes and service types mean? (T002/T006)**
+    What do “1X” and the other size codes mean? What makes a parcel normal or
+    bulky/heavy? Is the rule based on weight, dimensions, contents, or something
+    else, and does it apply to each parcel or the whole order? Who supplies the
+    category, and what should happen if it is unknown? Please show how your
+    system stores it. We need the right service and route without guessing a
+    size code or weight limit.
+
+19. **How do we identify users and check their permissions? (T005)**
+    Can a WhatsApp number be linked to a merchant or staff account, and can one
+    account act for several merchants? How do we read its permitted merchants,
+    current access, and order defaults such as currency? How are blocked accounts
+    and changed permissions handled? We need merchants to confirm their own
+    orders and staff to confirm staff-entered orders under their own accounts.
+
+20. **How can WASEL avoid creating duplicate orders? (T007)**
+    Can WASEL send a unique reference so that repeating the same request does not
+    create another order? If the connection stops before a reply arrives, can we
+    use that reference to find out whether the order was created? How long can
+    it take to appear, and what proves it was not created? Please show success
+    and error examples, the official order-number field, and any retry limits.
+    We need to recover from connection failures without losing or duplicating orders.
+
+21. **Which details can be changed after an order is created? (T003)**
+    Can WASEL update the existing order's phone number, address, amount, or parcel
+    details? Who may approve each change, and at which statuses? When is a
+    replacement order required? How are simultaneous edits and already printed
+    receipts handled? We need to correct the existing order safely and make sure
+    operations sees the latest information.
+
+22. **How are prices and delivery charges stored and calculated? (T004)**
+    Our understanding is that the merchant enters the price without delivery,
+    and the delivery charge is added when the receipt is printed. Which fields
+    store each amount and the final amount to collect? Who calculates the charge,
+    and how do merchant rates, currencies, conversion, rounding, and reprints
+    work? We need to preserve the merchant's price and avoid adding delivery twice.
+
+23. **Can you provide the current approved area and route list? (T006)**
+    Please include the system identifiers for areas, routes, branches, and
+    warehouses, their relationships, and which areas count as Beirut. Who
+    maintains the list, how do we receive changes, and can you resolve the
+    conflicting or unclear entries we found in the draft? We need current
+    company assignments rather than treating the draft as final.
+
+24. **What happens when an order is incomplete or its route is unresolved? (T001/T002/T006)**
+    Can your system save an incomplete order, or should it stay in WASEL until
+    ready? Can a confirmed order be created with a known area or branch but no
+    route, and how would operations see and resolve it? Can original addresses,
+    clarified addresses, and map links be kept separately? We need to know when
+    an order becomes official and how to pass on useful information when routing
+    cannot be completed. Our project owner has reported that Talabetak permits
+    storage in WASEL; how long should each kind of data be kept, and what should
+    happen when someone asks for their data to be deleted?
+
+### Pickup requests
+
+25. **How should WASEL request a pickup? (T008)**
+    Who receives pickup requests today? Can WASEL read all of a merchant's orders
+    awaiting pickup, including orders entered on the website? Which statuses mean
+    not yet collected? Where are the pickup address and branch stored, and can a
+    merchant have several locations? Are there cutoffs, time windows, or minimum
+    order counts? What should happen if the merchant gives a different pickup
+    address? We need to request pickup for the right orders, from the right place,
+    through the right person.
 
 ## Parcel-service questions — unresolved, 2026-10-31 (T002/T006)
 
@@ -254,9 +430,17 @@ The owner says branch- and merchant-requested cancellations are handled directly
 need WASEL (M97, 2026-11-14). Does the order record show who requested a cancellation (driver,
 branch or merchant), so WASEL can take only driver requests?
 
-**WhatsApp CRM.** Which product is it? Can WASEL read merchant replies and send through it,
-or does it need its own number? What is the plan for moving work from CS, and who owns a
-conversation during the move?
+**WhatsApp CRM — partly clarified, 2026-11-17.** The owner remembers the product
+as "Frinzo"; Talabetak's account/configuration has not been inspected. Frinzo's
+[official site](https://frinzo.com/) advertises a message-sending API, and its
+[chat support page](https://frinzo.com/features-details/7) describes staff chat
+assignments. Its [FAQ](https://frinzo.com/faq) advertises buttons/lists and webhook
+workflows, but does not establish inbound-message or staff-event delivery to WASEL.
+This narrows the product-name and basic-feature questions; it does not establish
+account access, existing-number use, external assignment visibility, staff-message
+events, or inbound typing signals. See [the sourced assessment](frinzo_integration_research_2026-11-17.md).
+Which features are enabled for Talabetak, and can we obtain the API/event documentation
+and sample messages? How should customer service and WASEL hand conversations over?
 
 **Contacting people.** The owner reports the agent may message merchants, drivers and
 Branch Managers. Through which channels and numbers, and with what limits? Is there a

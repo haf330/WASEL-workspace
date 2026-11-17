@@ -1,5 +1,12 @@
 # Workspace intentions
 
+## How this file is kept — 2026-11-15
+
+Completed entries up to 2026-11-15 were moved unchanged to
+`latest/history/workspace_intentions-2026-10-31-to-2026-11-15.md`; older ones are in
+`latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
+before substantive work, then add a short result to that entry when it finishes.
+
 ## Reply routing anchors - 2026-11-17 (Moustafa)
 
 Request: inspect customer-name and combined-message number routing, propose a general
@@ -53,12 +60,174 @@ verified H.264/AAC/subtitle streams and 30 chapters, and decoded the full MP4 wi
 No application changes; source capture/render artifacts stay temporary. Workspace commits
 remain local because remote synchronization is unavailable.
 
-## How this file is kept — 2026-11-15
+## Restore stopped meeting demo — intention, 2026-11-17
 
-Completed entries up to 2026-11-15 were moved unchanged to
-`latest/history/workspace_intentions-2026-10-31-to-2026-11-15.md`; older ones are in
-`latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
-before substantive work, then add a short result to that entry when it finishes.
+Owner reports the demo unavailable and asks whether Claude caused it. Health returns
+connection refused, port 8780 has no listener, saved PID 6493 is absent, and service
+log is empty. Cause unknown; no evidence attributes the stop to Claude. Restart the
+existing settings/data in a foreground tool session and check health/page responses.
+No code change or new reasoning test. Bases: app `dbf53a9`; workspace `1ee22ca`.
+
+**Result:** restarted the existing demo in foreground tool session 8398; health,
+test-chat and operations return HTTP 200, workers running with no errors. Uses current
+app `dbf53a9`; original data preserved. Stop cause remains unknown; no claim of a
+permanent process-lifecycle fix or automatic restart.
+
+## Launch meeting demo — intention, 2026-11-17
+
+Owner asks to launch the app for hands-on meeting navigation. Bases: app `636fff1`,
+workspace `f7ca803`. Start the existing service test chat with fresh invented data,
+real configured models, pickup, coordination and geography. Keep runtime files under
+ignored `scratch/`; do not change product behaviour or unrelated package edits.
+Check health and browser navigation, then record the local URL and operating limits.
+
+**Result:** launched app `636fff1` on `http://127.0.0.1:8780/test-chat`; fresh
+synthetic databases/settings/log/PID under ignored `scratch/meeting-demo/`. Real model,
+pickup, coordination and geography configured. Health shows workers running with no
+errors; browser New order opens the prompt; operations responds over HTTP. No new
+model reasoning run or full acceptance rerun. Browser automation timed out while
+opening a second tab; the test-chat page was visibly verified. Laptop-only; internet
+needed for model replies, and service must remain running. Product/docs/dashboard
+scope unchanged; unrelated technical-contract edit and workbook preserved.
+
+## Simplify coordination package wording — intention, 2026-11-17
+
+Owner requests concise, simple wording, no assigned respondents, no authoritative
+language and fewer titles/comments. Bases: app `eb217a0`, workspace `02ebe9b`.
+Shorten the four package documents while preserving useful payloads and open rules;
+remove internal implementation commentary and respondent assignments. Give a clearly
+conditional effort estimate in chat. No contract acceptance, runtime or scope change.
+Verify examples/links and diff, then commit and publish the workspace changes.
+
+**Result:** removed respondent assignments, sign-off language and internal code
+commentary. Shortened package from 5644 to 2842 words; all 13 JSON payloads
+are unchanged and valid, and package links resolve. Operations answers remain blank.
+No application, contract acceptance or dashboard-status change.
+
+## Coordination integration request package — intention, 2026-11-17
+
+Owner asks for concrete APIs/payloads and equally concrete non-API deliverables to
+make the coordination request easy for Talabetak to fulfil. Bases: app `eb217a0`,
+workspace `8a3ad7c`. Inspect current contracts; draft a short cover and technical
+annex with proposed requests/responses/events, contact/rule templates, setup details
+and acceptance cases. Mark all proposed external interfaces and unresolved company
+rules. Keep AI-provider question excluded as directed; no runtime/policy change,
+real API/model calls, or assumption that Frinzo supports the proposal. Verify example
+JSON, links and coverage; update affected workspace references, commit and publish.
+
+**Result:** four-document package in `latest/talabetak-coordination-package/`:
+short cover; proposed APIs/events with 13 JSON examples; operations forms; handover
+and joint tests. Current/original order details included from the existing read port.
+Questions now lead with the six-topic first request; broader bank retained. Living
+document references updated. All 13 JSON examples/local links checked; eight example
+translations validate against current records. No real integration,
+LLM calls, runtime behaviour, production acceptance or dashboard status change.
+
+## Record the recalled CRM name — intention, 2026-11-17
+
+Owner remembers Talabetak's CRM as "Frinzo". Bases: application `bba5736`, workspace
+`6b62638`. Record this as owner-reported recollection in T009 and revise the first
+sendable question to ask about the Frinzo connection. Keep integration capabilities
+unverified; no product change. Review, commit and publish.
+
+**Scope revised before the question edit:** owner clarifies: investigate what knowing
+Frinzo answers in our existing questions. Use the research skill and its background
+agent to check official sources, save a sourced note, and narrow questions only where
+the evidence supports it. Product features do not prove Talabetak's configuration
+or access. No account access, live integration calls, or product code changes.
+
+**Result:** researched official Frinzo pages with the research skill's background
+agent; sourced note in `frinzo_integration_research_2026-11-17.md`. Narrowed questions
+1–2 and recorded the owner recollection and evidence under T009. Sending API and
+staff assignments are advertised; integration event formats and Talabetak's setup
+remain unverified. Documentation checks only; no application/dashboard change.
+
+## Simplify the Talabetak questions — intention, 2026-11-17
+
+Owner asks for simple, descriptive questions that explain what we need and why.
+Bases: application `bba5736`, workspace `672f321`. Rewrite the sendable list in
+`questions_for_talabetak.md`; preserve the detailed T001–T009 record. Cover the
+current open topics, explain technical terms, and remove outdated priority/provider
+claims from the sendable text. No product or policy change. Review against the
+existing questions, then commit and publish the workspace changes.
+
+**Result:** sendable section rewritten as 25 plain-language questions with reasons,
+grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the plan
+reference to the typing question. Reviewed topic coverage, numbering and diff; no
+application or dashboard scope/status change.
+
+## SV45 save why a reading is refused — 2026-11-17
+
+Owner: "Yes, save the reason first". Bases: app `827c75a`, workspace `main` as published. When
+the code refuses a reading and asks the model again, save the reason with that call in the
+usage records (and in the turn's trace), and show it in the runner's report. Recording only;
+no behaviour change. Verify offline. Finding the cause needs a later paid run.
+
+## SV44 one model call on plain turns (step 3, option A) — 2026-11-17
+
+Owner: "Yes, option A" (after asking whether it could ruin anything). Bases: app `dbf53a9`,
+workspace `main` as published. The reading call also returns a draft reply. The code sends
+the draft only on a plain turn: every proposed change accepted as proposed, nothing refused,
+no lookup, no correction or repair, no review run, no summary, no approval/finish/cancel
+reading, no pending notice, and a non-empty draft. Otherwise the separate reply call runs as
+today. The draft is kept out of the review's input. Verify offline; paid S1, S2, S4 and S6
+need their own go-ahead; revert if any gets worse.
+
+**Result:** application `827c75a`. `Proposal.draft_reply`; `plain_turn` decides; the review's
+input excludes the draft; one sentence in both order instructions. 4 new checks; 2,400 app
+tests, Ruff, 11 README examples; offline run 24 of 24 (its scripted model writes no draft, so
+the old path ran). Paid S1, S2, S4, S6: 24 of 24, nothing worse, but the draft path never
+ran (both question turns had a local correction round). Kept; owner to decide next.
+
+## SV43 review writes its explanation before its verdict — 2026-11-17
+
+Owner: "Yes, explanation first". Bases: app `636fff1`, workspace `main` as published. In the
+SV42 paid S1 the review marked a clear approval "contradicted" while its explanation said
+"supported". Change the review's answer order so each entry's explanation comes before its
+verdict, and add one general sentence: the verdict must agree with the explanation. Nothing
+else (the summary still becomes invalid after a finding). Verify offline; paid S1 and S2 need
+their own go-ahead.
+
+**Result:** application `dbf53a9`. Each review entry is now field, source, evidence,
+explanation, verdict; one sentence says the verdict must agree with the explanation. 1 new
+check; 2,396 app tests; offline run 24 of 24. Paid S1 and S2 once: 13 of 13 passed; the
+approval was accepted at once in both.
+
+## SV42 service starts when any order-model route works — 2026-11-17
+
+Owner: "Yes, fix and retest". Bases: app `d3fc4de`, workspace `main` as published. The SV41
+paid S1 did not start: the startup check verified only the old default route (Azure global,
+marked unavailable by the provider) instead of the route chain the chat uses (OpenAI first).
+Fix: at startup, check the chain's routes in order and start when one passes; fail with every
+route's reason when none does. Verify offline, then run paid S1 once (SV41's retest).
+
+**Result:** application `636fff1`; 2 new checks, 2,395 app tests, offline 24 of 24; the real
+startup check picked OpenAI. Paid S1: stopped at the approval by a reviewer self-contradiction
+(details in the handoff). Keep or revert 4 s is the owner's call.
+
+## SV41 runner waits for running turns; retest 4 s — 2026-11-17
+
+Owner: "Yes, fix runner, retest". Bases: app `eb217a0`, workspace `main` as published. The
+connected runner, before restarting the service, waits until no held message is still being
+handled, so a restart never lands in the middle of a turn. Then put the 4-second wait back
+(re-apply `bba5736`), verify offline, and run paid S1 once. If S1 is still worse, revert again
+and report.
+
+## SV40 burst wait 7 s to 4 s (MB1 B1 revised) — 2026-11-17
+
+Owner: "Yes, 4 seconds" (step 2 of the faster-replies plan). Bases: app `1112942`, workspace
+`main` as published. Change the default wait after a person's last message from 7 to 4
+seconds; the 30-second longest wait (B2) and B3–B8 stay. Update the tests that depend on the
+value, the docs and the runner's live wait. Verify with all app tests, Ruff, README examples
+and the offline run; the paid rerun needs its own go-ahead.
+
+**Result:** application `bba5736`. Default wait 4 s; two burst tests adjusted to the new value;
+docs and the runner updated. 2,393 app tests, Ruff, 11 README examples; offline run 24 of 24.
+Not checked with a paid run.
+
+**Paid rerun (owner "Yes, rerun S1–S4"):** S1 stopped (price asked again after a mid-turn
+restart merged the correction into one burst); S2–S4 passed. Reverted under the owner's rule
+(application `eb217a0`); details in the handoff.
 
 ## SV39 review only on the summary turn — 2026-11-17
 
@@ -68,6 +237,10 @@ details are new since the last passed review (the turn that would produce a summ
 an earlier finding is still open. Turns with unchanged details (for example "that is all" or
 the approval) are not reviewed; the existing code gates on approval stay. Verify with all app
 tests, Ruff, README examples and the offline run; a paid rerun needs its own go-ahead.
+
+**Result: not done, by owner decision.** The change also removed the review of the approval
+turn (one existing test caught it). Owner: "Keep it on approval". The code change was undone
+before any commit; the application is unchanged at `1112942`. A2 stays as it was.
 
 ## SV38 faster replies, step 1: measure — 2026-11-17
 

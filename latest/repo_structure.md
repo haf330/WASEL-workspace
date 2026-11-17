@@ -15,6 +15,9 @@ cancellation question set, `coordination-delay-set/` delay question set,
 `coordination-reader-check/`, `coordination-prompt-check/`, geography and intake experiments);
 `archive/` (historical); ignored `scratch/` and `WASEL/`.
 `latest/observability_snapshot_2026-11-16.md` preserves the deferred observability inventory.
+`latest/talabetak-coordination-package/` holds the external handover cover, proposed
+technical contracts with JSON examples, operations forms and a joint-test checklist.
+These are workspace review documents, not product endpoints or runtime configuration.
 Retired 2026-11-17 (H1), unchanged and reversible: the intake playground (pages, host, live
 probes, tests, `cr4b_final_live_2026-11-15.md`), CP1 (`acceptance-checkpoint/`) and the
 dependent `review-context/` experiment are in `archive/2026-11-17-retired-test-tools/`. Their replacements are the service's

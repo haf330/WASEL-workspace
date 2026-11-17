@@ -36,6 +36,9 @@ The texts are in `scenarios.py`. In live mode S4 answers whoever the agent asks 
 invented driver, branch staff, Branch Manager) from fixed lines, up to 12 rounds, and
 checks that the Branch Manager received a report.
 
+Before each restart the runner waits until no held message is still waiting or being handled
+(SV41), so a restart falls between turns, as each scenario intends, never inside one.
+
 ## Timings (SV38)
 
 Each scenario in `report.md` ends with a timings table: every handled message or burst,

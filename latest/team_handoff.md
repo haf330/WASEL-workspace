@@ -54,7 +54,131 @@ network sockets/provider access were unavailable. Earlier live/geography evidenc
 not exercised here are labelled separately. No product changes or fresh live acceptance;
 SV39 remains pending. Intention/result commits are local while remote fetch fails.
 
-## SV38 paid baseline S1-S4 - 2026-11-17
+## Meeting demo restarted — 2026-11-17
+
+Owner found port 8780 down: no listener/process, empty log. Cause unknown; no evidence
+of Claude stopping it. Existing data/settings restarted on app `dbf53a9` in foreground
+tool session 8398. Health, test-chat and operations return HTTP 200; workers healthy.
+No code fix, paid reasoning run, persistent supervisor or automatic restart added.
+
+## Local meeting demo launched — 2026-11-17
+
+App `636fff1`, test chat `http://127.0.0.1:8780/test-chat`, operations `/operations`.
+Fresh invented data in ignored `scratch/meeting-demo/` (settings, databases, log and
+`service.pid`); real models, pickup, coordination and geography enabled. Health clean,
+New order prompt checked in browser; operations HTTP checked. No new reasoning or
+acceptance run. Local process only, not a deployment or auto-start service.
+
+## Coordination package wording simplified — 2026-11-17
+
+Owner requests simple, concise, non-authoritative language and no assigned respondents.
+The four package files now use a shorter cover, payload explanations, blank rule
+forms and an availability checklist. Internal source commentary and sign-off requests
+removed. All 13 JSON payloads unchanged/valid; local links checked. App remains
+`eb217a0`; no product scope or dashboard change.
+
+## Concrete coordination handover package — 2026-11-17
+
+Owner accepted coordination-first questions, removed the AI-provider item, and asked
+for specific interfaces/payloads plus non-API templates. `talabetak-coordination-package/`
+has a short cover, proposed company/message/event contracts, operations forms and
+handover/joint checks. Questions file now leads with the six first-round topics;
+broader bank and T001–T009 retained. New current/original order-details request follows
+the existing coordination port. All external paths/payloads are proposals; no API,
+model or runtime work. 13 JSON examples/links checked; eight example translations
+validate against current records. Real adapter and joint tests remain open.
+Application base `eb217a0`; no product scope/status or dashboard change.
+
+## Frinzo capability research — 2026-11-17
+
+Owner recalls Frinzo as Talabetak's CRM. Official product pages advertise sending
+API, staff assignments, buttons/lists and workflow webhooks; no public integration
+contract found for inbound messages, staff events or assignments. Questions 1–2 now
+ask about Talabetak's access and external event visibility, rather than basic feature
+existence. Sourced note: `frinzo_integration_research_2026-11-17.md`. Typing, order data,
+permissions and cancellation rules remain open. Application unchanged at `bba5736`.
+
+## Talabetak questions in plain language — 2026-11-17
+
+The sendable section of `questions_for_talabetak.md` now has 25 questions explaining
+what we need and why. It covers WhatsApp/staff handover, delivery follow-up, order
+entry/integration and pickups. Detailed T001–T009 notes are unchanged; old priority
+and provider claims removed from the sendable section. Plan references updated.
+Documentation only; application remains `bba5736`; no scope or dashboard status change.
+
+## SV44 one call on plain turns (step 3, option A) — 2026-11-17
+
+Application `827c75a`. Owner "Yes, option A". The reading call drafts the reply; the code sends
+it only when it saved exactly what was proposed on an ordinary turn (nothing refused, no
+lookup, correction, repair, review, summary, approval, finish, cancel or notice), else the
+reply call runs as before; trace `reply_from_draft`; the review never sees the draft. 2,400
+app tests; offline 24 of 24. **Paid S1, S2, S4, S6 once (owner "Yes, run them"): 24 of 24,
+nothing worse** (values, Arabic, the parcel question, restarts, no technical text, no
+repeats). **But the draft was never sent:** on both question turns (S4, S6) the first reading
+was refused by a local check and corrected in a second reading call, and the rule excludes
+any correction round, so the separate reply call ran. The corrected reading's drafts were
+good (S6: "I have Omar Haddad's name, phone number, address, and the price of USD 40. Is the
+parcel bulky or heavy?"). Why the first reading is refused is not recorded (the normalization
+note is not saved). Order chat 23 calls, USD 0.010548; coordination USD 0.220 reserved.
+
+## SV43 review explanation before verdict — 2026-11-17
+
+Application `dbf53a9`. Owner "Yes, explanation first". The review's answer order is now
+explanation then verdict, with one general sentence that the verdict must agree with its
+explanation (the SV42 approval was marked "contradicted" with a "supported" explanation).
+2,396 app tests; offline 24 of 24. **Paid S1 and S2 once (owner "Yes, run S1 and S2"):
+13 of 13, both passed.** S1's "ok" + "send it" was accepted on the first try (one review,
+14.6 s turn); the corrected price 25 USD was the only summary sent. S2 passed with no repair:
+both order turns about 14 s (wait 4.5 s, review 6.7 s). S1's first two turns still had a review
+finding and a repair (25 s and 40 s; the second waited 17 s behind the first); what was flagged
+is not visible after confirmation (the saved order state is cleared). Order chat 15 calls, USD
+0.008258.
+
+## SV41–SV42 4 s again, runner and startup fixed; paid S1 stopped — 2026-11-17
+
+Application `636fff1` (4 s wait re-applied in `d3fc4de`; startup needs any usable route in
+the chain, SV42, after the provider marked Azure global unavailable and the service would not
+start). The runner now waits for held messages to be handled before a restart. Paid S1 once:
+4 of 4 summary checks passed (corrected price, phone, mid-turn address), **stopped** at the
+company result. Why: on the approval turn ("ok", "send it") the review marked the approval
+"contradicted" while its own explanation said "Actually candidate proposal says approve, so
+supported."; the repair and second review passed, but the summary had been invalidated, so a
+fresh summary was sent and the approval could not apply. A reviewer error, the same kind as
+SV30, not the wait. Also seen: with 4 s the first burst produced a summary with the old price
+(20 USD) while the correction was already waiting; the 25 USD summary followed. Timings: wait
+about 4.1–4.4 s; turns 13–25 s. Order chat 9 calls, USD 0.005205. **Owner: "Keep 4 seconds"** (recorded in
+`message_bursts_discussion.md`). Next open item: the reviewer contradicting itself on approval.
+
+## SV40 paid rerun with 4 s — S1 worse, reverted — 2026-11-17
+
+Application `eb217a0` reverts `bba5736`; the wait is 7 s again (runner too). Live S1–S4 once:
+S2, S3, S4 passed (18 of 18 checks); **S1 stopped**: after the restart the agent replied "What
+price should I use for the order?" although the burst said "price 20 USD" then "wait, make the
+price 25 USD", and no summary came. Why: the first turn was slow (route checks 14.8 s), the
+runner's shorter waits (4 + 4 s) let the restart land mid-turn, the turn was lost and all seven
+messages were read as one turn; the model then kept the two prices open. So the cause is
+partly the runner timing, plus a real weakness: a correction inside the same burst. Other
+findings: the wait itself dropped to about 4.2 s per turn as expected; route checks were slow
+this run (5–15 s, outside our control); S2's first reply said the summary was ready but sent it
+only on the next turn; in S4 one merchant reply waited 39 s behind other turns. Order chat USD
+0.009294 reported; coordination USD 0.162 reserved. After the revert: 2,393 app tests, offline
+run 24 of 24.
+
+## SV40 burst wait 4 s (B1 revised) — 2026-11-17
+
+Application `bba5736`. Owner "Yes, 4 seconds".
+Default `BurstTimings.wait_seconds` 7 → 4; B2 (30 s) and B3–B8 unchanged; the runner's live
+wait follows. 2,393 app tests; offline run 24 of 24 (offline uses its own 0.5 s wait).
+**Not verified:** a paid rerun with the 4-second wait.
+
+## SV39 review stays on approval — 2026-11-17
+
+Owner chose "summary only", then "Keep it on approval" once told the skipped turns were
+mostly the approval itself. No application change (undone before commit); A2 unchanged, note
+in `service_build_plan.md`. Larger remaining gains: the double review when the first review
+finds something (S1 22 s, S2 30 s first turns), burst wait (step 2), one call (step 3).
+
+## SV38 paid baseline S1–S4 — 2026-11-17
 
 Application `1112942`, owner "run s1 through s4", once each: 25 of 25, all passed. Order chat
 21 calls, USD 0.009874 reported; coordination USD 0.150 and pickup USD 0.0015 reserved (upper

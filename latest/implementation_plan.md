@@ -23,8 +23,16 @@ their future scope remains, but neither is next. CH1 confirmed-order history is 
 **Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
 about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
 ordinary turns (details settled first), (4) check prompt caching. Not now: a typing signal
-(Talabetak question 12), a smaller model. Step 1 code is done and verified offline (timings in
-the usage folder and the runner's report); the paid baseline run waits for the owner.
+(Talabetak question 3: typing signal), a smaller model. Step 1 done: timings in the usage folder and the
+runner's report; paid baseline S1–S4 passed (order turns 17–37 s, the review 7–9 s per call
+on every turn of a complete order). The owner kept the review on approval (A2 unchanged).
+Step 2 done: burst wait 4 s (B1 revised; tried, reverted, re-applied after a runner fix and
+kept by the owner, SV40–SV42). Paid S1 then stopped on a reviewer error at the approval, which
+is open. Also SV42: the service starts when any order-model route passes its checks.
+Step 3 (SV44, owner "Yes, option A", 2026-11-17): the reading call also drafts the reply; the
+draft is sent only on a plain turn (all changes accepted as proposed; no refusal, lookup,
+correction, repair, review, summary, approval/finish/cancel or notice), otherwise the separate
+reply call runs. Fixed code-written replies (option B) were not chosen.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
@@ -100,8 +108,12 @@ playground, CP1 and the dependent review-context experiment are archived (H1). P
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
 
-**Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
-the owner to send.
+**Company questions:** `questions_for_talabetak.md` now leads with six coordination
+handover topics and links `talabetak-coordination-package/`: requested APIs/events,
+payload examples, operations forms and joint checks. The broader 25-question bank and
+T001–T009 remain for later rounds. Owner excluded the AI-provider question from the
+first request. This is external preparation only; runtime priority, product scope and
+integration completion status are unchanged.
 
 **Progress dashboard.** The browser-ready planning progress map is
 `latest/implementation_progress.html`, outside the application repository. Its editable inline

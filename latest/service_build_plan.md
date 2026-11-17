@@ -23,11 +23,11 @@ not an estimate). "Choices" are recommendations, not decisions. Nothing here is 
 
 Implementation of P1–P3 is authorized. Later parts settle their own choices.
 
-**A2 revised (SV39, owner "Yes, summary only", 2026-11-17).** The review stays on, but runs
-only when the order's details are new since the last passed review (the turn that would
-produce a summary) or an earlier finding is open. Unchanged turns, the approval included, are
-not reviewed; approval still needs the code checks (current summary, matching reference).
-Reason: the SV38 baseline showed the review on most order turns at 7–9 s per call.
+**A2 kept as is (SV39, 2026-11-17).** The owner first chose "summary only", then, once told
+that this mainly removed the second check of the merchant's approval (the code checks only
+that the approval quotes the merchant and points to the current summary, not what it means),
+chose "Keep it on approval". The review stays on every turn of a complete order, approval
+included; nothing changed in the application. The SV38 baseline: 7–9 s per review call.
 
 **Status 2026-11-16:** P1–P3 are implemented and verified offline (app `ab37444`). Differences
 from the plan: the company is used in process, not over HTTP; `serve` has a local console
