@@ -16,6 +16,11 @@ current open topics, explain technical terms, and remove outdated priority/provi
 claims from the sendable text. No product or policy change. Review against the
 existing questions, then commit and publish the workspace changes.
 
+**Result:** sendable section rewritten as 25 plain-language questions with reasons,
+grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the plan
+reference to the typing question. Reviewed topic coverage, numbering and diff; no
+application or dashboard scope/status change.
+
 ## SV40 burst wait 7 s to 4 s (MB1 B1 revised) — 2026-11-17
 
 Owner: "Yes, 4 seconds" (step 2 of the faster-replies plan). Bases: app `1112942`, workspace

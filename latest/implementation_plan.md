@@ -23,7 +23,7 @@ their future scope remains, but neither is next. CH1 confirmed-order history is 
 **Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
 about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
 ordinary turns (details settled first), (4) check prompt caching. Not now: a typing signal
-(Talabetak question 12), a smaller model. Step 1 done: timings in the usage folder and the
+(Talabetak question 3: typing signal), a smaller model. Step 1 done: timings in the usage folder and the
 runner's report; paid baseline S1–S4 passed (order turns 17–37 s, the review 7–9 s per call
 on every turn of a complete order). The owner kept the review on approval (A2 unchanged).
 Step 2 done offline: burst wait 4 s (B1 revised, SV40); paid rerun pending.
@@ -102,8 +102,9 @@ playground, CP1 and the dependent review-context experiment are archived (H1). P
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
 
-**Company questions:** `questions_for_talabetak.md` holds T001–T009 and a prioritised list for
-the owner to send.
+**Company questions:** `questions_for_talabetak.md` holds T001–T009 and a plain-language list of 25 questions for
+the owner to send. Each question explains the information needed and its purpose; grouping
+does not set development priority.
 
 **Progress dashboard.** The browser-ready planning progress map is
 `latest/implementation_progress.html`, outside the application repository. Its editable inline

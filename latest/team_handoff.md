@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Talabetak questions in plain language — 2026-11-17
+
+The sendable section of `questions_for_talabetak.md` now has 25 questions explaining
+what we need and why. It covers WhatsApp/staff handover, delivery follow-up, order
+entry/integration and pickups. Detailed T001–T009 notes are unchanged; old priority
+and provider claims removed from the sendable section. Plan references updated.
+Documentation only; application remains `bba5736`; no scope or dashboard status change.
+
 ## SV40 burst wait 4 s (B1 revised) — 2026-11-17
 
 Application `bba5736`. Owner "Yes, 4 seconds".
