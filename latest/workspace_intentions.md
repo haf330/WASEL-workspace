@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Simplify coordination package wording — intention, 2026-11-17
+
+Owner requests concise, simple wording, no assigned respondents, no authoritative
+language and fewer titles/comments. Bases: app `eb217a0`, workspace `02ebe9b`.
+Shorten the four package documents while preserving useful payloads and open rules;
+remove internal implementation commentary and respondent assignments. Give a clearly
+conditional effort estimate in chat. No contract acceptance, runtime or scope change.
+Verify examples/links and diff, then commit and publish the workspace changes.
+
 ## Coordination integration request package — intention, 2026-11-17
 
 Owner asks for concrete APIs/payloads and equally concrete non-API deliverables to
