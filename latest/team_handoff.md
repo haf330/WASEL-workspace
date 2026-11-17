@@ -86,8 +86,11 @@ Documentation only; application remains `bba5736`; no scope or dashboard status 
 
 Application `14bcbda`. When our checks refuse a reading and ask again, the reason is saved with
 that call (usage `refused`) and in the trace; the runner shows it. 2,401 app tests; offline
-24 of 24. Next: one paid run (S6 is enough) to see why first readings on question turns are
-refused.
+24 of 24. **Paid S6 once (owner "Yes, run S6"): passed, 4 of 4.** The refused first
+reading said: "intent_evidence requires exact merchant quotes when intent changes; otherwise
+omit intent and preserve its current state". The model marks a new order as "continue"
+without quoting the merchant; the second reading drops it. This costs one extra reading call
+(about 2.9 s) on question turns and blocks the SV44 shortcut. Order chat USD under 0.003.
 
 ## SV44 one call on plain turns (step 3, option A) — 2026-11-17
 
