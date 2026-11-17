@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Finish reply routing anchors - 2026-11-17 (Moustafa)
+
+Owner: continue and finish quickly after publishing workspace `04f881c`. App base
+`827c75a`; M138 already records the behaviour. Implement trusted customer/name and
+release-position context, preserve validation checks, run offline tests, then make
+separate app/workspace commits and retry pushes. No live calls or big bench.
+
 ## Reply routing anchors - 2026-11-17 (Moustafa)
 
 Request: inspect customer-name and combined-message number routing, propose a general
