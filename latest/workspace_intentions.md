@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV3 pickup in the service, part P5 — implementation, 2026-11-17
+
+Owner: "Yes, pickup". Bases: app `7298163`, workspace `main` as published. Build P5 of
+`service_build_plan.md`: save and load for the pickup conversation, an application pickup
+task behind the front door that keeps its state per topic (E1 as recommended: the existing
+per-topic task-state table), the sender's account per turn, the existing newer-message
+check, and the service wiring with an optional live pickup model. Verify offline with
+scripted model answers; no paid calls. Not in scope: coordination, operations view,
+test-chat rewrite, Docker. Preserve the workbook.
+
 ## SV2 web entry, part P4 — implementation, 2026-11-17
 
 Owner chose "Web entry" as the next part. Bases: app `ab37444`, workspace `main` as published.
