@@ -16,6 +16,10 @@ English), values stay exactly as recorded; exact-summary checks accept the fixed
 either language. Tighten the runner's Arabic check. Verify offline; paid rerun needs its own
 go-ahead.
 
+**Result:** application `010aaa7`; 2 new checks, 2,373 app tests, 105 playground and
+checkpoint tests pass; offline P9 24 of 24 with the stricter Arabic label check. Prices keep
+the recorded currency code (USD). Not yet rerun with a real model.
+
 ## SV16 paid S2 rerun — 2026-11-17
 
 Owner: "Yes, rerun S2". Bases: app `e2a456b`, workspace `main` as published. Run S2 once

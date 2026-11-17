@@ -313,9 +313,11 @@ def s2(run):
     )
     replies = order_texts(run)
     run.check("the company result reaches the merchant", bool(result))
+    english = re.compile(r"^[A-Za-z][A-Za-z ()/·]+:", re.MULTILINE)  # an English label line
     run.check(
-        "replies after the first Arabic message are in Arabic",
-        all(ARABIC.search(t) for t in replies[1:]),
+        "replies after the first Arabic message are in Arabic, labels included",
+        all(ARABIC.search(t) and not english.search(t) for t in replies[1:]),
+        "; ".join(m.group(0) for t in replies[1:] for m in english.finditer(t))[:200],
     )
 
 

@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV17 summary in the merchant's language — 2026-11-17
+
+Application `010aaa7`. Owner: "the summary should match what the merchant provided exactly".
+The summary's labels, heading ("فحوص شركة محاكاة · راجع هذا الطلب") and closing line follow
+the turn's reply language (Arabic or English); values exactly as recorded; prices keep the
+recorded currency code (USD). Stored reviews and history accept the exact summary in either
+language. The runner now fails S2 on any English label line. 2 new checks; 2,373 app tests;
+offline P9 24 of 24. Not rerun with a real model.
+
 ## SV16 paid S2 rerun — passed, 2026-11-17
 
 Application `e2a456b`, once. Arabic order to the company result with a restart: 5 of 5
