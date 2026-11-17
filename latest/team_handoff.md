@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## Coordination package wording simplified — 2026-11-17
+
+Owner requests simple, concise, non-authoritative language and no assigned respondents.
+The four package files now use a shorter cover, payload explanations, blank rule
+forms and an availability checklist. Internal source commentary and sign-off requests
+removed. All 13 JSON payloads unchanged/valid; local links checked. App remains
+`eb217a0`; no product scope or dashboard change.
+
 ## Concrete coordination handover package — 2026-11-17
 
 Owner accepted coordination-first questions, removed the AI-provider item, and asked
