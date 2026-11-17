@@ -192,6 +192,11 @@ restart; idle pickups still close after 24 hours.
 
 **Status 2026-11-17:** P5 is implemented offline (app `6acceb8`), with E1 as recommended.
 
+**Owner decisions for P6 — 2026-11-17 ("Yes, accept all").** F1: connect the coordination
+agent unchanged first, compare with its standalone behaviour, then fix what differs. F2: a
+non-merchant with nothing open gets one fixed sentence. F3: multi-case reply attribution is
+left as it is, still waiting on the owner's earlier decision about the clarification rate.
+
 ## P6 Real coordination agent in the service
 
 **Goal.** The real case investigator runs in the same service and shares the front door

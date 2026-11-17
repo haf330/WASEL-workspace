@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV4 coordination in the service, part P6 — implementation, 2026-11-17
+
+Owner accepted F1–F3 in `service_build_plan.md`. Bases: app `abb8618`, workspace `main` as
+published. Connect the existing case coordinator to the single service without changing
+its behaviour: build it in the composition root, send its messages through the merchant
+outbox, use its front-door entry, drive its polling and deadlines from a stoppable thread,
+and admit coordination participants who are not merchants (fixed sentence when nothing is
+open). Compare connected behaviour with the standalone tests offline using scripted model
+answers. No coordination behaviour changes, no paid calls. The check before a manager's
+decision and multi-case attribution stay as they are. Preserve the workbook.
+
 ## SN2 shared number: staff takeover core — implementation, 2026-11-17
 
 Owner accepted N1–N9 in `shared_number_discussion.md`. Bases: app `6acceb8`, workspace `main`
