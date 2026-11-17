@@ -317,6 +317,26 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
    price-correction fix, a two-message approval, a message arriving mid-turn, Arabic.
 3. Update the dashboard: the service and deployment items.
 
+**Proposal, 2026-11-17 (not yet accepted).**
+- *Runner.* One runner in `experiments/service-acceptance/` replaces CP1's hand-joined
+  runner. It starts the service as its own process, drives it only over HTTP (the channel
+  events and `/channel/sent`), stops and restarts the process mid-scenario on the same
+  database, and saves every message and check under ignored `scratch/`. Offline mode uses
+  scripted model answers; paid mode starts the real `serve` command.
+- *Scenarios, each run once.* S1 English order: a burst, a price correction ("make it 25"),
+  a message arriving while a turn runs, a two-message approval, a restart mid-order, the
+  company result. S2 short Arabic order to the result. S3 pickup with a restart mid-chat.
+  S4 a delay on a website order while the merchant is busy in an order chat; the question
+  waits, goes out after, the merchant answers, a restart mid-case, then the manager report.
+- *Estimated paid cost* from earlier live runs (order calls about USD 0.0004 each, a
+  coordination case 12–36 calls at USD 0.01–0.03): about USD 0.05–0.15 in reported cost;
+  reserved upper bounds will be higher. Every agent message is quoted in the report.
+- *Choices.* J1 real geography in `serve` (recommend no for P9: geography is measured
+  separately and adds Google costs; orders go to the simulator with unresolved geography).
+  J2 one number per invented merchant, so the order chat and coordination reach the same
+  person (recommend yes; only the invented example accounts change). J3 the paid run needs
+  a separate go-ahead after the offline run passes.
+
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
 Design and accepted choices N1–N9 are in `shared_number_discussion.md`. The core is

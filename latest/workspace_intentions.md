@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV7 connected acceptance run, part P9 — planning, 2026-11-17
+
+Owner: "Yes, plan P9", asking to see cost and scenario first. Bases: app `e221ad8`,
+workspace `main` as published. Planning only: write the runner design, four scenarios, a
+cost estimate from earlier live runs and choices J1–J3 into `service_build_plan.md`. No
+code, no paid calls.
+
 ## SV6 test chat as a service client, part P8 — implementation, 2026-11-17
 
 Owner accepted H1–H3 (`service_build_plan.md`). Bases: app `cfa13c8`, workspace `main` as
