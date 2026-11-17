@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Simplify the Talabetak questions — intention, 2026-11-17
+
+Owner asks for simple, descriptive questions that explain what we need and why.
+Bases: application `bba5736`, workspace `672f321`. Rewrite the sendable list in
+`questions_for_talabetak.md`; preserve the detailed T001–T009 record. Cover the
+current open topics, explain technical terms, and remove outdated priority/provider
+claims from the sendable text. No product or policy change. Review against the
+existing questions, then commit and publish the workspace changes.
+
 ## SV40 burst wait 7 s to 4 s (MB1 B1 revised) — 2026-11-17
 
 Owner: "Yes, 4 seconds" (step 2 of the faster-replies plan). Bases: app `1112942`, workspace
