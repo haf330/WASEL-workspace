@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV50 company connection plumbing, step 1 — 2026-11-17
+
+Owner: "Yes, start with the plumbing" then "yes to all, go ahead" (decisions CC1–CC5 in
+`company_connection_discussion.md`). Bases: app `0e2ca8b`, workspace `main` as published.
+Step 1 only: a company event feed in the app (saved position per merchant, page-by-page
+reading, catch-up, no repeated handling, expired-position recovery with a recorded warning),
+an HTTP client for our proposed contract (C1–C5) with retries and clear failure results, and
+a pretend Talabetak server with deliberate faults, all tested offline. Schema 25 for the
+saved position. No service wiring, alerts or Frinzo yet (step 2 and later). No paid calls.
+
 ## Audit AI cost estimate — intention, 2026-11-17
 
 Owner challenges the monthly AI estimate because live calls cost fractions of a cent.
