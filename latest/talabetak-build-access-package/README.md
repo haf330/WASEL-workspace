@@ -79,6 +79,7 @@ the operation/event name and example file where available.
 | Staff-sent messages, current chat assignment, takeover and hand-back events | |
 | Message acceptance, delivery and failure results | |
 | Event authentication, retries, duplicate IDs, ordering and recovery of missed messages/events | |
+| Can we read a conversation's earlier messages for a date range (for example since an order was registered), with sender, time and reply links? We would use this only as background for an open case, never to reply. | |
 
 ## 4. Working rules and example cases
 

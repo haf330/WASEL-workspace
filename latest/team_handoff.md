@@ -44,6 +44,14 @@ check; dashboard rebuilt (55 of 91, `service-container` and `deployment` kept wh
 was unavailable locally, so container build/smoke verification waits on GitHub Actions CI;
 live VPS hosting and `T001`–`T009` adapters remain open.
 
+## SV52 chat rules for the Frinzo step — 2026-11-17
+
+Planning only. CC8: WASEL answers only messages arriving after connection plus missed ones
+from the last 24 hours; never older. CC9: when a case opens, earlier messages about that
+order (since its registration, from the people on the case, naming the order or customer or
+replying to it) may be read as read-only background, size-limited. The connection form now
+asks whether Frinzo allows reading earlier messages by date range. Not built.
+
 ## SV51 start from now; catch-up limited to 24 hours — 2026-11-17
 
 Application `ebef29e`. CC6/CC7 in `company_connection_discussion.md`: the first connection

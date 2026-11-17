@@ -59,6 +59,28 @@ although WASEL was running and only missed them. With CC7's 24-hour limit, readi
 updates is bounded, so after an expired position WASEL reads from the oldest kept update, and
 only the last 24 hours can open cases. The first connection still starts from now.
 
+## Chats — owner, 2026-11-17 ("maybe we take the chats within the order lifecycle or
+something like that?", then "yes, record the rules and add the question")
+
+Not built yet; applies when the Frinzo connection is built. WASEL must never pull in all
+chats "from who knows when". Two separate rules (agent's judgment 7/10: useful context, but
+depends on Frinzo allowing reads of earlier messages, and matching messages to an order is
+imperfect):
+
+- **CC8 Answering messages.** WASEL answers only messages that arrive after it is
+  connected, plus missed messages from the last 24 hours (also WhatsApp's free-reply window).
+  It never answers anything older; older missed messages stay with staff in Frinzo, with a
+  warning on the operations page. A reply sent hours late says it is sorry for the delay.
+- **CC9 Earlier messages as background for a case.** When a case opens, WASEL may read what
+  was already said about that order, read-only and never answered:
+  - only from the order's registration until now;
+  - only from the people on the case (merchant, the driver or person who held the parcel,
+    branch staff, the Branch Manager);
+  - only messages about this order: they name its number or customer, or reply to a message
+    about it;
+  - shown to the agent labelled as earlier conversation, with a size limit.
+  Whether Frinzo allows this is asked in the connection form.
+
 ## Build order
 
 1. Plumbing and the pretend Talabetak (CC1–CC3), tested offline.

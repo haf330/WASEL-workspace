@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV52 chat rules recorded — 2026-11-17
+
+Owner: "yes, record the rules and add the question". Planning only, no code: decisions CC8
+(answer only new messages, plus missed ones from the last 24 hours) and CC9 (earlier
+messages within an order's life, from the people on the case and about that order, as
+read-only background) in `company_connection_discussion.md`; one question added to the
+connection form. Bases: app `ebef29e`, workspace `main` as published.
+
+**Result:** recorded as above; no application change.
+
 ## SV51 start from now; limit catch-up age — 2026-11-17
 
 Owner: "Yes, start from now and fix it, but be thoughtful on how much you have to go back in
