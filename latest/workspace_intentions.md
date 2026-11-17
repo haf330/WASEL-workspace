@@ -174,6 +174,15 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV47 investigate coordination's slow turns and odd questions — 2026-11-17
+
+Owner: "it is about time we investigate what is happening in coordination that we are getting
+these weird results" (coordination was parked under M135; the owner asks to look now). Bases:
+app `main` as published, workspace `main` as published. Read-only investigation of the saved
+S4 runs (SV38, SV40, SV44, SV46): where each coordination turn's time goes and why some
+questions look odd (repeated phone questions, "It is now 9:52 pm", questions after an answer).
+No product changes and no paid runs; findings reported to the owner first.
+
 ## SV46 ignore an unquoted "still in progress" — 2026-11-17
 
 Owner: "Yes, ignore it". Bases: app after SV45, workspace `main` as published. When a reading
