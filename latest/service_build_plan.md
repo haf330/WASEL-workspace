@@ -165,6 +165,9 @@ data it wants (recorded under T001), so sent messages are saved in the database,
 memory only. D1 (localhost plus shared secret) and D2 are used as recommended; the owner was
 asked about D1 and did not object or change it.
 
+**Status 2026-11-17:** P4 is implemented (app `7298163`). Sent messages are saved in the
+database (`channel_sent`); the service port is a setting (default 8780).
+
 ## P5 Pickup in the application, with saved state
 
 **Goal.** Pickup runs behind the front door from the application and survives a restart.

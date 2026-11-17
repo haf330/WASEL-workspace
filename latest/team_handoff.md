@@ -26,9 +26,24 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 48 of 82.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 49 of 83.
 
-**Bases:** application `main` `ab37444`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `7298163`; workspace `main` (read the SHA from Git).
+
+## SV2 web entry, P4 — implemented, 2026-11-17
+
+Application `7298163` (schema 21; new dependencies `fastapi`, `uvicorn`). `wasel_runtime/http.py`:
+`POST /channel/events` (our neutral event format, duplicates ignored, strict validation),
+`GET /channel/sent`, `GET /health`. `wasel_runtime/channel.py`: `LocalChannel` saves every sent
+message (`channel_sent`). Localhost only plus shared secret `WASEL_CHANNEL_SECRET`. `serve`
+now serves HTTP; `serve --console` is the terminal alternative. Owner stated on 2026-11-17
+that Talabetak agrees WASEL may store the data it wants (recorded under T001; no written
+confirmation or retention periods). 16 new checks; 2,308 app tests, 105 playground tests,
+Ruff, 11 README examples pass. Real server started once: health, 401 without secret, unknown
+sender's reply read back, clean stop; no paid calls. Dashboard 49/83.
+**Not done / not verified:** no order through the server with a real model; no provider
+signature check or real channel; `/health` is open on localhost; one third-party deprecation
+warning in the test client. Next: P5 pickup, then P6 coordination.
 
 ## SV1 single service, P1–P3 — implemented offline, 2026-11-16
 

@@ -38,7 +38,9 @@ and usage records; imported by the playground), `order_task.py` (durable order t
 
 Application: `wasel_runtime/service.py`, `order_host.py`, `serve.py` (command `serve`),
 `settings.py` (`ServiceSettings`), schema 20 (`jobs`), `docs/service.md`,
-`tests/integration/test_service.py`.
+`tests/integration/test_service.py`. Web entry (2026-11-17): `http.py`, `channel.py`,
+schema 21 (`channel_sent`), `tests/integration/test_http_entry.py`; dependencies `fastapi`
+and `uvicorn`.
 
 ## Service planning documents — 2026-11-16
 

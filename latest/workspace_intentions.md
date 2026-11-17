@@ -18,6 +18,11 @@ handlers. FastAPI and uvicorn were accepted earlier (S3). Add `POST /channel/eve
 paid calls. Not in scope: pickup, coordination, operations view, test-chat rewrite, Docker.
 Preserve the workbook.
 
+**Result:** application `7298163`; sent messages are saved in the database after the owner's
+storage statement. 16 new checks, 2,308 app tests, 105 playground tests, Ruff and 11 README
+examples pass; the real server was started once without paid calls. Docs and dashboard
+(49/83) updated. Gaps are in the handoff entry.
+
 ## SV1 single service, parts P1–P3 — implementation, 2026-11-16
 
 Owner accepted A1, A2, A3, B1, B2 and C1 in `service_build_plan.md` ("Yes to all"). Bases:
