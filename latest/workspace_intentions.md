@@ -90,6 +90,15 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV43 review writes its explanation before its verdict — 2026-11-17
+
+Owner: "Yes, explanation first". Bases: app `636fff1`, workspace `main` as published. In the
+SV42 paid S1 the review marked a clear approval "contradicted" while its explanation said
+"supported". Change the review's answer order so each entry's explanation comes before its
+verdict, and add one general sentence: the verdict must agree with the explanation. Nothing
+else (the summary still becomes invalid after a finding). Verify offline; paid S1 and S2 need
+their own go-ahead.
+
 ## SV42 service starts when any order-model route works — 2026-11-17
 
 Owner: "Yes, fix and retest". Bases: app `d3fc4de`, workspace `main` as published. The SV41
