@@ -13,6 +13,11 @@ Owner: "Yes, rerun S5". Bases: app `2ccbafa`, workspace `main` as published. Run
 with real geography; quote every agent message; report whether the Beirut order gets a route.
 No fixes in the same step. Estimated a few cents.
 
+**Result:** passed 5 of 5; resolved: El Hamra, route BM12, branch BEY-WH3 (reference row
+118), parcel normal. Order chat 10 calls USD 0.004980, geography USD 0.0046 reserved, no
+failed turns. The scripted merchant stated the parcel type unasked, so whether the real model
+asks the question was not tested. First reply 42 s.
+
 ## SV24 the order chat asks the parcel type — 2026-11-17
 
 Owner: "Yes, ask it" (after S5: Beirut has normal and bulky routes and the chat never asked).

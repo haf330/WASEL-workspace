@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV25 paid S5 with the parcel type — routed, 2026-11-17
+
+Application `2ccbafa`, once: 5 of 5. With "it is a normal parcel" the summary showed "Parcel
+service: Normal" and the worker resolved the Beirut address: El Hamra, route BM12, branch
+BEY-WH3. Order chat USD 0.004980, geography USD 0.0046 reserved. **Not tested:** the model
+asking the parcel question itself (the scripted merchant volunteered it). First reply 42 s.
+
 ## SV24 the order chat asks the parcel type — 2026-11-17
 
 Application `2ccbafa`. Owner: "Yes, ask it". The service's order chat requires the parcel type
