@@ -12,7 +12,13 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner remembers Talabetak's CRM as "Frinzo". Bases: application `bba5736`, workspace
 `6b62638`. Record this as owner-reported recollection in T009 and revise the first
 sendable question to ask about the Frinzo connection. Keep integration capabilities
-unverified; no product change or external research. Review, commit and publish.
+unverified; no product change. Review, commit and publish.
+
+**Scope revised before the question edit:** owner clarifies: investigate what knowing
+Frinzo answers in our existing questions. Use the research skill and its background
+agent to check official sources, save a sourced note, and narrow questions only where
+the evidence supports it. Product features do not prove Talabetak's configuration
+or access. No account access, live integration calls, or product code changes.
 
 ## Simplify the Talabetak questions — intention, 2026-11-17
 
