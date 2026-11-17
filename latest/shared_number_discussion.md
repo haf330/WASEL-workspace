@@ -69,6 +69,8 @@ authorized: the per-person hold, the new channel events, coordination waiting an
 automatic hand-back. The pause and hand-back *controls in the operations view* come with P7;
 until then they are channel events.
 
+**Status 2026-11-17:** the core is implemented and verified offline (app `abb8618`).
+
 ## What this needs when built
 
 - Channel events: two new kinds in our neutral format, "staff message" and "hand back".

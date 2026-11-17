@@ -41,6 +41,9 @@ Application: `wasel_runtime/service.py`, `order_host.py`, `serve.py` (command `s
 `tests/integration/test_service.py`. Web entry (2026-11-17): `http.py`, `channel.py`,
 schema 21 (`channel_sent`), `tests/integration/test_http_entry.py`; dependencies `fastapi`
 and `uvicorn`. Pickup (2026-11-17): `pickup_task.py`, `tests/integration/test_service_pickup.py`.
+Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 22
+(`staff_messages`, `staff_inbound`), `tests/integration/test_staff_takeover.py`; design in
+`latest/shared_number_discussion.md`.
 
 ## Service planning documents — 2026-11-16
 

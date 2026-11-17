@@ -26,16 +26,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 50 of 84.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 51 of 85.
 
-**Bases:** application `main` `6acceb8`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `abb8618`; workspace `main` (read the SHA from Git).
 
-## SN1 shared WhatsApp number — design awaiting owner, 2026-11-17
+## SN2 shared number, staff takeover core — implemented offline, 2026-11-17
 
-Owner raised that staff may text people from the agent's number. Facts, reviewed practice
-and choices N1–N9 are in `shared_number_discussion.md`: the agent steps back per person when
-staff write and returns on hand-back or after two quiet hours; results still go out;
-coordination waits. Question 13 added to the Talabetak list (not sent). Nothing built.
+Application `abb8618` (schema 22). Owner accepted N1–N9 (`shared_number_discussion.md`).
+Front door: per-person staff hold started by a reported staff message or manual pause, ended
+by hand-back, the person's menu choice or two quiet hours; held text and taps saved, not
+interpreted; pending burst text kept for staff; results still sent; coordination messages
+wait in the outbox without its notice; staff messages recorded. Web entry kinds
+`staff_message`, `pause`, `hand_back`; `/health` shows `held_by_staff`. 14 new checks; 2,330
+app tests, 105 playground tests, Ruff, 11 README examples pass. Dashboard 51/85. No paid calls.
+**Not done / not verified:** whether Talabetak's tool reports staff messages is unknown
+(question 13, not sent); operations-view controls wait for P7; a staff message arriving
+while a turn is running is handled after that turn; not run with the real coordination
+agent (P6 regression runs should include it).
 
 ## SV3 pickup in the service, P5 — implemented offline, 2026-11-17
 

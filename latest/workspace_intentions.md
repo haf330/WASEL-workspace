@@ -17,6 +17,10 @@ coordination messages waiting, staff messages recorded, and the matching channel
 the web entry. Operations-view controls wait for P7. Verify offline; no paid calls. No real
 channel behaviour is assumed. Preserve the workbook.
 
+**Result:** application `abb8618`; 14 new checks, 2,330 app tests, 105 playground tests, Ruff
+and 11 README examples pass. Docs and dashboard (51/85) updated. No paid calls. Gaps are in
+the handoff entry.
+
 ## SN1 shared WhatsApp number — design write-up, 2026-11-17
 
 Owner: the agent's WhatsApp number may also be used by company staff to text people; asked

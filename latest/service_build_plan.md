@@ -278,10 +278,11 @@ job to done exactly once and is recorded.
    price-correction fix, a two-message approval, a message arriving mid-turn, Arabic.
 3. Update the dashboard: the service and deployment items.
 
-## P10 Shared number: staff takeover (added 2026-11-17, not decided)
+## P10 Shared number: staff takeover (added 2026-11-17)
 
-Design and choices are in `shared_number_discussion.md` (N1–N9). Needs P4 (done) and is best
-built with P7. Settle N1–N9 before code.
+Design and accepted choices N1–N9 are in `shared_number_discussion.md`. The core is
+implemented offline (app `abb8618`); the pause and hand-back controls in the operations view
+come with P7.
 
 ## Parts outside the single service
 

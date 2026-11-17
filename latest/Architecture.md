@@ -13,7 +13,7 @@ lookup, reconciliation, submission, order review, case storage, memory, messagin
 pickup, coordination, policy and geography. `wasel_runtime` composes them for local use. The
 only company implementation is the simulator (`wasel_runtime/simulator/`, invented data,
 loopback HTTP); the only messaging adapter records messages and sends nothing. Durable state
-is SQLite (schema 21, `wasel_core/memory/`). Settings are strict TOML. Models are called
+is SQLite (schema 22, `wasel_core/memory/`). Settings are strict TOML. Models are called
 through OpenRouter with fixed model/provider candidates, budgets and a usage ledger.
 
 **Order intake (Stage 2), synthetic.** Collection checks, shared complete-order checking,
@@ -45,7 +45,9 @@ and timers from the runtime settings, on one application database. The order hos
 in the application. A FastAPI web entry (`wasel_runtime/http.py`) takes channel events in
 our own neutral format on localhost with a shared secret, and a local channel adapter saves
 sent messages. Pickup runs behind the same front door with its conversation saved per
-topic. Coordination and an operations view are not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
+topic. When staff write to a person from the same number, the front door holds that
+person's conversation for staff until a hand-back (`shared_number_discussion.md`).
+Coordination and an operations view are not in the service yet. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's
