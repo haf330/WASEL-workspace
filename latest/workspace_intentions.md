@@ -1,5 +1,13 @@
 # Workspace intentions
 
+## Improve walkthrough narration - 2026-11-17 (Moustafa)
+
+Request: replace the robotic/unnatural narration in the delivered video. Bases: app
+`1112942`, workspace `8910b3f`. Find an available natural voice, make the narration easier
+to listen to, and retime the existing captured demonstrations/captions/chapters to fit.
+Preserve the offline-replay labels and the original demonstration evidence. Validate audio
+and video, then replace the same delivered file. No product behavior or paid model calls.
+
 ## Recorded project walkthrough - 2026-11-17 (Moustafa)
 
 Request: record a video demonstrating the current project. Bases: application `1112942`,
