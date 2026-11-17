@@ -18,6 +18,12 @@ mark earlier allowances/stress figures as unmeasured. No new calls/config/deploy
 preserve concurrent work and unrelated local files. Bases: workspace `81a0235`,
 application `e33d22f`.
 
+**Result:** audited saved trace model costs without double-counting wake totals;
+S4 $0.01444347 for 17 calls versus $0.1829561 reserved. Added exact per-call/order/case
+and monthly arithmetic at the top of the cost note; explicitly superseded the earlier
+allowance-based recommendation. Reviewed current product/planning status: no scope,
+architecture, layout, README or dashboard change needed. No new paid/model calls.
+
 ## CTO operating-cost estimate — intention, 2026-11-17
 
 Owner asks to confirm preferred joint hosting and estimate operating costs from the

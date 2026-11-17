@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `e33d22f`; workspace `main` (read the SHA from Git).
 
+## AI cost audit correction — 2026-11-17
+
+The cost note now leads with actual reported charges and supersedes the earlier AI
+allowance as a meeting recommendation. S4: 17 calls, $0.01444347 reported versus
+$0.1829561 reserved (12.67×). S1/S2: $0.008257875 over 2 orders/15 calls. At the same
+S4 case cost, 190–500 cases/day projects to $82–$217/month AI, not a production mean
+or full lifecycle guarantee. All-order intake/geography AI plus these cases: about
+$239–$445/month before hosting/maps/messaging. Exact arithmetic checked, no new calls,
+product/config/deployment/status change. Earlier numbers retained as superseded context.
+
 ## CTO cost planning — 2026-11-17
 
 `cto_operating_cost_estimate_2026-11-17.md` separates coordination-only ($87–$825

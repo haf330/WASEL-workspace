@@ -1,5 +1,56 @@
 # CTO operating-cost estimate — 17 November 2026
 
+## Correction after audit of reported AI charges
+
+This section supersedes the AI budgeting recommendation below. The earlier
+$0.01–$0.05/case and $0.003–$0.01/order were planning assumptions, not calculated
+production averages. The $0.183/case stress example used a reservation, not reported
+spend, and must not be presented as measured operating cost. Hosting/maps calculations
+below are separate scenarios, not an all-in quote.
+
+| Saved run | Reported USD | Unit interpretation |
+| --- | ---: | --- |
+| S1/S2, `sv43-s1s2` | $0.008257875 total, 15 calls, 2 orders | $0.000550525/call; $0.0041289375/order |
+| S4, `sv48-s4` | $0.014443470 total, 17 coordination calls | $0.000849616/call; 1.444347 cents for this tested case |
+| R160 | $0.003505410, 6 calls | Silent-holder tested case |
+| R162 | $0.016255945, 16 calls | Repeat delay after agreement tested case |
+| R163 | $0.005402525, 11 calls | Cannot-act/manager tested case; known early-closure finding |
+| R164 | $0.007673715, 15 calls | Cannot-act/manager replay tested case |
+
+These are provider-reported charges saved by the application, not independently
+reconciled invoices. Individual calls are fractions of a cent. Cases and orders can
+need many calls. Runs cover different paths and versions, so do not pool them into
+a claimed production mean. The R163 path had a known defect; cheapness is not quality.
+
+S4's reservation was $0.1829561, approximately 12.67 times its reported $0.01444347.
+The corrected sum includes per-call reported_cost_usd once each from coordination
+trace model entries, without also adding the wake-level reported-cost summaries.
+S4 covers the tested path through an agreement, not the cost of every later lifecycle
+follow-up. No new calls were made for this audit.
+
+Monthly projection if each case follows this S4 path, using 30 days:
+
+| Daily cases | Arithmetic | AI USD/month |
+| --- | --- | ---: |
+| 190 | 190 × 30 × $0.01444347 | $82.33 |
+| 270 | 270 × 30 × $0.01444347 | $116.99 |
+| 350 | 350 × 30 × $0.01444347 | $151.66 |
+| 500 | 500 × 30 × $0.01444347 | $216.65 |
+
+Intake at the measured two-order mean: 33,000–48,000 orders × $0.0041289375
+= $136.25–$198.19/month, excluding geography. Geography's separate reported model
+mean below adds $20.89–$30.39 if all those orders use it once. Combining these with
+190–500 S4-like cases/day gives about $239–$445/month of AI, excluding hosting,
+Google, messaging, pickup, later/reopened work and other unmeasured paths. This is a
+sample-based projection, not a guaranteed production range or an approved budget.
+
+Raw source paths (invented test data): `scratch/service-acceptance/sv43-s1s2/report.md`,
+`scratch/service-acceptance/sv48-s4/S4/wasel.sqlite3` (`coordination_trace`), and
+`experiments/coordination-runs/runs/R160-*/results.json`, `R162-*/results.json`,
+`R163-*/results.json`, `R164-*/results.json`. Private source payloads are not copied here.
+
+## Earlier planning scenario — superseded AI recommendation
+
 Planning estimates in USD for 30 days, not a quote or production capacity guarantee.
 Preferred proposal: WASEL and the integration together on a cloud server we operate;
 Talabetak must agree access/location. Cloud account ownership/payment remain to settle.
