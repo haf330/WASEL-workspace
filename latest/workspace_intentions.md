@@ -174,6 +174,14 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV49 shortcut when the reading only lists missing details — 2026-11-17
+
+Owner: "Yes, make the shortcut fix". Bases: app and workspace `main` as published. In the
+SV44 plain-turn rule, accept `unresolved_fields` when every field it names is still not saved
+(the model uses it to list what is missing); a named field that has a saved value still sends
+the turn to the separate reply call. Issues and resolutions stay strict. Verify offline; a
+paid check needs its own go-ahead.
+
 ## SV48 make the coordination test fair — 2026-11-17
 
 Owner: "Yes, fix the test". Bases: app and workspace `main` as published. Runner only
