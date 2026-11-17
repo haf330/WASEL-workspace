@@ -30,7 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
-## SV38 paid baseline S1–S4 — 2026-11-17
+## Project video walkthrough - 2026-11-17 (Moustafa)
+
+Delivered a 6m24s narrated replay (`WASEL_Demo.mp4`, 30 chapters, English captions) of
+actual offline outputs at app `1112942`. 18 checks passed across service order/draft/pickup,
+coordination switching and staff takeover, plus a scripted cancellation report/decision case.
+Explicitly labelled scripted models, simulated company and reconstructed replay: local
+network sockets/provider access were unavailable. Earlier live/geography evidence and paths
+not exercised here are labelled separately. No product changes or fresh live acceptance;
+SV39 remains pending. Intention/result commits are local while remote fetch fails.
+
+## SV38 paid baseline S1-S4 - 2026-11-17
 
 Application `1112942`, owner "run s1 through s4", once each: 25 of 25, all passed. Order chat
 21 calls, USD 0.009874 reported; coordination USD 0.150 and pickup USD 0.0015 reserved (upper

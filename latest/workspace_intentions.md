@@ -10,6 +10,18 @@ model responses and distinguish prior recorded live evidence from this recording
 change product behavior or the pending SV39 work. Keep captures, databases and video in scratch;
 save the finished video for the user. Local intention commit only while remote fetch fails.
 
+**Result:** delivered `WASEL_Demo.mp4`, a 6m24s narrated offline replay with 30 chapters
+and English captions. Local sockets and provider access were blocked, so this is explicitly
+not a screen recording. Captured the actual service/test-chat path in process with scripted
+models and invented company data, plus a scripted cancellation investigator case: 18 checks
+passed. Covers corrected English/Arabic orders, reconstruction on saved SQLite state,
+confirmation/result/history, drafts, pickup, busy-merchant coordination, staff takeover,
+manager report and decision forwarding. Earlier geography/live results and unexercised
+recovery paths are labelled separately. Reviewed representative frames (including Arabic),
+verified H.264/AAC/subtitle streams and 30 chapters, and decoded the full MP4 without errors.
+No application changes; source capture/render artifacts stay temporary. Workspace commits
+remain local because remote synchronization is unavailable.
+
 ## How this file is kept — 2026-11-15
 
 Completed entries up to 2026-11-15 were moved unchanged to
