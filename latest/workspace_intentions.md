@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV9 connected acceptance run, part P9 offline — implementation, 2026-11-17
+
+Recorded after the work: the pre-work entry was meant to be committed with the J2 decision
+but only the build-plan note was saved (record gap). Scope as noted there: owner accepted J1
+and J2, J3 stands; bases app `57ebc89`. One number per invented merchant; a runner in
+`experiments/service-acceptance/` that drives the service over HTTP with restarts; S1–S4
+offline; no paid calls.
+
+**Result:** application `aa80596`; offline run S1–S4 passes 16 of 16 checks twice; 2,358 app
+tests and 105 playground and checkpoint tests pass. Finding: failed order turns send the
+technical error line to the merchant. Paid run not started. No paid calls.
+
 ## SV8 real geography option for the service — implementation, 2026-11-17
 
 Owner: "yes, connect it and add the geography order" (J1). Bases: app `e221ad8`, workspace
