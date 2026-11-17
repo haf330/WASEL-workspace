@@ -16,6 +16,14 @@ prices, distinguish reservations from billed usage and avoid adding overlapping
 triggers as unique cases. Save a short scenario estimate with exclusions and give
 CTO talking points. No real customer records, paid calls, deployment or new policy.
 
+## First deployment increment (S2) — intention, 2026-11-17
+
+Request: unblock Decision S2 and make WASEL runnable reliably as a deployed single-container service.
+Bases: application `e33d22f`, workspace `93ba097`.
+Decisions (owner "ok go"): local verification targeting a small cloud VPS in simulator mode; one non-root `Dockerfile` + `docker-compose.yml` (named SQLite volume, `/health`, `restart: unless-stopped`, automatic missing DB/ledger init) + CI container test; `127.0.0.1:8780` behind TLS proxy for `/channel/events` + `/health`, `/operations` via host localhost/SSH tunnel only; `--test-chat` off by default and simulator tools behind an optional Compose `sim` profile.
+Planned actions: record S2 decisions, implement startup/logging/bind/health/access updates and container packaging in `WASEL/`, add offline tests and CI container checks, then update `WASEL/README.md`, `WASEL/docs/service.md`, living docs, and dashboard.
+Constraints: no live model calls; preserve untracked local files; commit app and workspace separately in Moustafa's name only.
+
 ## CTO discussion preparation — intention, 2026-11-17
 
 Owner wants help explaining built behaviour, unfinished work and company inputs in

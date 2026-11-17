@@ -182,6 +182,24 @@ Section 5's order becomes: single service; then the container discussion; tracin
 observability is reopened. Each service increment still settles its own material choices
 with the owner before code.
 
+## Owner decisions for S2 (first deployment increment) — 2026-11-17
+
+Source: owner "ok go" to the four S2 alignment recommendations.
+
+- **S2 accepted (revises the 2026-11-16 pause):** package the single service with one non-root
+  `Dockerfile` (Python 3.12, `uv.lock`) and one `docker-compose.yml` (`app` service, local named
+  SQLite volume, `/health` check, `restart: unless-stopped`, automatic first-start init for
+  missing databases/ledgers) plus a CI container check.
+- **Target:** verify locally first, targeting one small cloud server (VPS) in simulator/demo
+  mode until Talabetak company contracts (`T001`–`T009`) are ready.
+- **Exposure and protection:** container binds `0.0.0.0:8780` internally and publishes only to
+  host loopback (`127.0.0.1:8780:8780`) behind a TLS reverse proxy for `POST /channel/events`
+  (`X-Wasel-Secret`) and `GET /health`. `/operations` and `--test-chat` stay unexposed publicly
+  and are reached via host localhost or an SSH tunnel (keeping `Host` loopback, same-origin,
+  and per-process token checks; container bridge client IPs allowed only when configured).
+- **Simulator / test tools:** `--test-chat` stays off in deployment config; optional simulator
+  test chat runs behind a separate Compose `sim` profile on its own volume.
+
 ## Sources (reviewed 2026-11-16)
 
 - LangGraph persistence and durable execution: https://docs.langchain.com/oss/python/langgraph/durable-execution
