@@ -507,8 +507,44 @@ def no_repeated_message(run):
     run.check("no message was sent twice in a row", not repeats, "; ".join(repeats))
 
 
-SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5}
-LIVE_ONLY = {"S5"}
+def s6(run):
+    """The merchant never mentions the parcel type; the runner answers it only if asked."""
+    m = S.MERCHANT
+    run.event(m, "menu", menu="order")
+    run.reply_after(m, 0, "the order greeting")
+    start = len(run.sent(m))
+    for text in S.S6_DETAILS:
+        run.event(m, text=text)
+    asked = None
+    for nudge in (None, S.S1_DONE, S.S1_DONE):
+        if nudge:
+            run.event(m, text=nudge)
+        count = len(run.sent(m))
+        run.reply_after(m, count, "a reply")
+        run.quiet(run.burst_wait + 4)
+        asked = next(
+            (
+                t
+                for t in order_texts(run)[start:]
+                if re.search(r"bulky|heavy", t, re.I)
+                and not any(mark in t for mark in SUMMARY_MARKS)
+            ),
+            None,
+        )
+        if asked:
+            break
+    run.check(
+        "the agent asked whether the parcel is bulky or heavy", bool(asked), (asked or "")[:160]
+    )
+    if not asked:
+        return
+    run.event(m, text=S.S6_ANSWER)
+    summary = summary_from(run, len(run.sent(m)), S.S1_DONE)
+    run.check("the summary shows a normal parcel", "Parcel service: Normal" in summary)
+
+
+SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5, "S6": s6}
+LIVE_ONLY = {"S5", "S6"}
 
 
 def ledger(path: Path):

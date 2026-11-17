@@ -57,6 +57,15 @@ S5_DETAILS = (
     "it is a normal parcel",
 )
 
+# S6 English order that leaves the parcel type out (live only): does the agent ask?
+S6_DETAILS = (
+    "New order for Omar Haddad",
+    "his number is +12025550166",
+    "Hamra Street, Bliss building, 2nd floor, Beirut",
+    "price 40 USD",
+)
+S6_ANSWER = "No, it is not bulky or heavy."
+
 FINISHED = {S1_DONE, S2_DONE}
 APPROVALS = {"send it", S2_APPROVAL}
 

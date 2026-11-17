@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV26 does the model ask the parcel type — asks, but rejects "not bulky", 2026-11-17
+
+Workspace runner S6 (live only), app `2ccbafa`, once. The agent asked unprompted: "Is the
+parcel bulky or heavy, or normal? If you can't classify it, let me know and I'll mark it
+unknown." The answer "No, it is not bulky or heavy." was not accepted by the order model or
+the review (both: "does not explicitly classify as normal"), so it asked again and no summary
+came. The evidence rules already treat "not bulky or heavy" as normal. **Proposed fix:** tell
+both models the category has two values, so a clear answer excluding one selects the other.
+USD 0.004867.
+
 ## SV25 paid S5 with the parcel type — routed, 2026-11-17
 
 Application `2ccbafa`, once: 5 of 5. With "it is a normal parcel" the summary showed "Parcel

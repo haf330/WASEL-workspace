@@ -14,6 +14,13 @@ scenario S6 to the runner: an English order that leaves the parcel type out; the
 answers only if the agent asks whether it is bulky or heavy. Run once live, quote every
 agent message, no product changes. Estimated USD 0.005.
 
+**Result:** the model asked by itself ("Is the parcel bulky or heavy, or normal?…"), but did
+not accept "No, it is not bulky or heavy." as normal; the reviewer also marked it uncertain
+("negating bulky/heavy does not explicitly classify the parcel as normal") and the agent asked
+again; no summary. The app's own evidence rules already map "not bulky or heavy" to normal;
+the instructions do not say the two categories are exhaustive. 11 calls, OpenAI, USD 0.004867.
+Not fixed (owner's call). Runner gained live-only S6.
+
 ## SV25 paid S5 rerun with the parcel type — 2026-11-17
 
 Owner: "Yes, rerun S5". Bases: app `2ccbafa`, workspace `main` as published. Run S5 once live
