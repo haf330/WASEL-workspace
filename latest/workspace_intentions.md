@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV19 paid P9 run, scenario S3 (pickup) — 2026-11-17
+
+Owner: "Yes, run S3". Bases: app `010aaa7`, workspace `main` as published. Run S3 once live
+(real pickup model from `examples/pickup-luna.toml`, its own ledger), quote every agent
+message, no fixes in the same step. Estimated under USD 0.01.
+
 ## SV18 paid S2 rerun after the summary language fix — 2026-11-17
 
 Owner: "Yes, rerun S2". Bases: app `010aaa7`, workspace `main` as published. Run S2 once
