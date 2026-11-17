@@ -106,6 +106,23 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV46 unquoted "still in progress" ignored — 2026-11-17
+
+Application `3620ad5`. Owner "Yes, ignore it". A reading with intent "continue" and no quotes is
+read as no change instead of being refused; finished, cancel and unclear still need quotes.
+2,403 app tests; offline 24 of 24. **Not verified:** paid S6 and S4 (expect one reading call
+fewer on question turns and the SV44 drafted reply to be used).
+
+## SV45 refusal reasons saved — 2026-11-17
+
+Application `14bcbda`. When our checks refuse a reading and ask again, the reason is saved with
+that call (usage `refused`) and in the trace; the runner shows it. 2,401 app tests; offline
+24 of 24. **Paid S6 once (owner "Yes, run S6"): passed, 4 of 4.** The refused first
+reading said: "intent_evidence requires exact merchant quotes when intent changes; otherwise
+omit intent and preserve its current state". The model marks a new order as "continue"
+without quoting the merchant; the second reading drops it. This costs one extra reading call
+(about 2.9 s) on question turns and blocks the SV44 shortcut. Order chat USD under 0.003.
+
 ## SV44 one call on plain turns (step 3, option A) — 2026-11-17
 
 Application `827c75a`. Owner "Yes, option A". The reading call drafts the reply; the code sends

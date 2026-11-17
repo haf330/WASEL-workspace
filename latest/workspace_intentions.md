@@ -156,12 +156,26 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV46 ignore an unquoted "still in progress" — 2026-11-17
+
+Owner: "Yes, ignore it". Bases: app after SV45, workspace `main` as published. When a reading
+sets intent "continue" without merchant quotes, treat it as no change (keep the current
+state) instead of refusing the reading and asking again. "finished", "cancel" and "unclear"
+still need quotes; other quote rules unchanged. Verify offline; paid S6 and S4 need their own
+go-ahead.
+
+**Result:** application `3620ad5`. 1 new check (finished and cancel still need quotes); 2,403
+app tests; offline 24 of 24. Not checked with real models.
+
 ## SV45 save why a reading is refused — 2026-11-17
 
 Owner: "Yes, save the reason first". Bases: app `827c75a`, workspace `main` as published. When
 the code refuses a reading and asks the model again, save the reason with that call in the
 usage records (and in the turn's trace), and show it in the runner's report. Recording only;
 no behaviour change. Verify offline. Finding the cause needs a later paid run.
+
+**Result:** application `14bcbda`. Usage column `refused`, trace `refused_readings`, runner
+marks REFUSED and lists reasons. 1 new check; 2,401 app tests; offline 24 of 24.
 
 ## SV44 one model call on plain turns (step 3, option A) — 2026-11-17
 

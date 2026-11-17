@@ -45,7 +45,8 @@ Each scenario in `report.md` ends with a timings table: every handled message or
 who sent it, the burst wait after their last message, how long the turn took (replies
 included), and the order-model calls made inside it (phase, seconds, route-check seconds,
 and reused prompt tokens when the provider reports them). A line under the table splits the
-time into burst wait, order-model calls and everything else. Offline, model calls are
+time into burst wait, order-model calls and everything else. A reading our checks refused
+(the model was asked again) is marked REFUSED, with its reason listed under the table (SV45). Offline, model calls are
 scripted and not recorded, so only the wait and turn columns mean anything there.
 
 ## Limits

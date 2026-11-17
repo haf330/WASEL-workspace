@@ -683,8 +683,8 @@ def timings(folder: Path) -> dict:
     turns = _read(usage / "turns.sqlite3", "SELECT * FROM turns ORDER BY id")
     calls = _read(
         usage / "calls.sqlite3",
-        "SELECT phase, started_at, seconds, check_seconds, prompt_tokens, cached_tokens "
-        "FROM attempts ORDER BY id",
+        "SELECT phase, started_at, seconds, check_seconds, prompt_tokens, cached_tokens, "
+        "refused FROM attempts ORDER BY id",
     )
     for call in calls:
         call["at"] = datetime.fromisoformat(call["started_at"]) if call["started_at"] else None
@@ -710,6 +710,8 @@ def _phases(calls) -> str:
         part = f"{call['phase'] or 'call'} {call['seconds'] or 0:.1f}"
         if call["check_seconds"]:
             part += f" (+{call['check_seconds']:.1f} checks)"
+        if call.get("refused"):
+            part += " REFUSED"
         if call["cached_tokens"] is not None and call["prompt_tokens"]:
             part += f" [{call['cached_tokens']}/{call['prompt_tokens']} cached]"
         parts.append(part)
@@ -746,6 +748,10 @@ def timing_lines(result: dict) -> list[str]:
         f"{model:.1f}, everything else {other:.1f} (includes pickup and coordination model "
         f"calls). Per turn: median {statistics.median(totals):.1f}, longest {totals[-1]:.1f}."
     )
+    refused = [c["refused"] for t in turns for c in t["calls"] if c.get("refused")]
+    if refused:
+        lines.append("Readings refused by our checks (the model was asked again):")
+        lines += [f"- `{reason[:400]}`" for reason in refused]
     outside = result["timings"]["calls_outside_turns"]
     if outside:
         lines.append(f"Order-model calls outside any turn: {_phases(outside)}.")
