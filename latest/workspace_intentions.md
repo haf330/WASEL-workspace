@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV34 retire the old playground and CP1 (H1) — 2026-11-17
+
+Owner: "Yes, retire them" (H1, after P9 passed on the current application). Bases: app
+`813a17e`, workspace `main` as published. Move `experiments/intake-playground/` (pages,
+host, probes, tests), `experiments/acceptance-checkpoint/` (CP1) and the dependent one-off
+`experiments/review-context/` unchanged into `archive/2026-11-17-retired-test-tools/` with a
+note; update current instructions and living documents to point to the service's test chat
+and the connected runner. Reversible move, no deletion; no application change.
+
 ## SV33 paid recheck of S1, S2 and S5 — 2026-11-17
 
 Owner: "Yes, rerun them". Bases: app `813a17e`, workspace `main` as published. Run S1, S2
