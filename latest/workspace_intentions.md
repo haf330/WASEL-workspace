@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV24 the order chat asks the parcel type — 2026-11-17
+
+Owner: "Yes, ask it" (after S5: Beirut has normal and bulky routes and the chat never asked).
+Bases: app `010aaa7`, workspace `main` as published. In the service's order chat the parcel
+type (normal or bulky/heavy) becomes a required detail; the chat asks "Is the parcel bulky
+or heavy?"; "unknown" when the merchant cannot tell still counts as answered (2026-10-31
+rule unchanged). Other hosts unchanged. Update the runner's scenarios; verify offline; paid
+rerun needs its own go-ahead.
+
 ## SV23 paid S5 rerun with the fixed runner — 2026-11-17
 
 Owner: "Yes, rerun S5". Bases: app `010aaa7`, workspace `main` as published. Run S5 once live
