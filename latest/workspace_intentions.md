@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Record the recalled CRM name — intention, 2026-11-17
+
+Owner remembers Talabetak's CRM as "Frinzo". Bases: application `bba5736`, workspace
+`6b62638`. Record this as owner-reported recollection in T009 and revise the first
+sendable question to ask about the Frinzo connection. Keep integration capabilities
+unverified; no product change or external research. Review, commit and publish.
+
 ## Simplify the Talabetak questions — intention, 2026-11-17
 
 Owner asks for simple, descriptive questions that explain what we need and why.
