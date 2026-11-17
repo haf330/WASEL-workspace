@@ -14,6 +14,16 @@ Owner: continue and finish quickly after publishing workspace `04f881c`. App bas
 release-position context, preserve validation checks, run offline tests, then make
 separate app/workspace commits and retry pushes. No live calls or big bench.
 
+**Result:** implemented and committed on app `b2052be` (merged onto `b9e87c9`). Added
+`anchored_case_ids` to `SQLiteCoordinationStore.resolve_hold` and a `message.choice is None`
+guard in `CaseCoordinator.receive` so customer-name hold clarifications pass the storage
+check without relaxing un-anchored checks. Verified after final edit: Ruff lint/format
+(251 files), 11 README examples, and 118 targeted tests (`test_coordination_routing.py`,
+`test_reply_attribution.py`, `test_front_door.py`, `test_coordination_records.py`) pass.
+Full suite ran before the new test's `joined(store, second)` fix (2,407 passed; 2
+pre-existing Windows-only failures in `test_reply_timings.py` and
+`test_coordination_decisions.py`). No live model calls; dashboard remains unchanged.
+
 ## Build-our-own integration request package — intention, 2026-11-17
 
 Owner asks for a companion to the API package: what Talabetak would need to provide

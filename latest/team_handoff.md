@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `b2052be`; workspace `main` (read the SHA from Git).
+
+## M138 customer and numbered-message reply anchors — 2026-11-17 (Moustafa)
+
+App `b2052be` (`WASEL` `main`, integrated cleanly onto `b9e87c9`). `FrontDoor` passes
+`released_references` on combined outbox replies; `CaseCoordinator` builds `OrderAnchors`
+(unique customer names and original `(n)` positions) for `ReplyRouter`, `validate_decision`,
+and `SQLiteCoordinationStore.resolve_hold(..., anchored_case_ids=...)`. Verified after
+final edit: Ruff check/format (251 files), 11 README examples, and 118 targeted offline
+tests pass (routing, reply attribution, front door, coordination records). Earlier full
+suite ran 2,407 passed + 2 pre-existing Windows-only failures (`test_reply_timings.py`
+SQLite unlink lock, `test_coordination_decisions.py` TOML backslash escape) before fixing
+`joined(store, second)` in the new record test. Live routing acceptance remains open.
 
 ## Self-built integration request package — 2026-11-17
 
