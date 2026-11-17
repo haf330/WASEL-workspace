@@ -116,6 +116,27 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV47 coordination investigation (read-only) — 2026-11-17
+
+Owner asked to investigate coordination's slow turns and odd questions. From the saved S4
+runs (SV38, SV40, SV44, SV46; coordination code unchanged across them):
+- **Time.** Each coordination turn is one short reading call (about 3 s) plus one or two
+  decision calls (7–21 s); the closing manager report took 51 s (4,388 output tokens). Decision
+  calls grow with the case: prompt 6k → 10.7k tokens, output (mostly reasoning) 245 → 2,800.
+  Runs got heavier through the day: 5 wakes / 106 s of model time (SV38) → 8 wakes / 269 s
+  (SV46).
+- **Odd questions come mainly from the test.** (1) The runner's people answer from a fixed
+  list in order, not the question asked (asked whether the phone rang, the driver gives call
+  times; the agent asks again). (2) The script says "after 5 pm today", but the runs were in
+  the evening (the last at 9:52 pm on the simulator's clock), so the agreed time had already
+  passed; the agent noticed ("It is now 9:52 pm") and kept checking. Later runs, more of this.
+  (3) "I have nothing more to add" answers nothing, so more questions follow.
+- **Real issues.** Long decision and report calls (people wait 20–80 s); the runner's 60 s
+  wait on a test control gave up behind a 76 s coordination turn (test tool, not the channel
+  entry, which only stores the text).
+Proposed next: make S4 fair first (fixed simulated daytime, answers that match the question),
+then measure coordination's real speed. Not done: any change.
+
 ## SV46 unquoted "still in progress" ignored — 2026-11-17
 
 Application `3620ad5`. Owner "Yes, ignore it". A reading with intent "continue" and no quotes is

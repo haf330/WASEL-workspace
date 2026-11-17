@@ -183,6 +183,10 @@ S4 runs (SV38, SV40, SV44, SV46): where each coordination turn's time goes and w
 questions look odd (repeated phone questions, "It is now 9:52 pm", questions after an answer).
 No product changes and no paid runs; findings reported to the owner first.
 
+**Result (read-only):** see the handoff entry SV47. Main causes: the S4 test itself (fixed
+answers in a fixed order, and "after 5 pm today" while runs happened in the evening), plus
+long decision calls that grow with the case.
+
 ## SV46 ignore an unquoted "still in progress" — 2026-11-17
 
 Owner: "Yes, ignore it". Bases: app after SV45, workspace `main` as published. When a reading
