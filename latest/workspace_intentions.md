@@ -14,6 +14,14 @@ Owner: "Yes, run S4". Bases: app `010aaa7`, workspace `main` as published. Run S
 scripted replies for merchant, invented driver, branch staff and manager, up to 12 rounds.
 Quote every agent message; no fixes in the same step. Estimated USD 0.01–0.03.
 
+**Result:** inconclusive, 5 of 7. Coordination reserved USD 0.108 (upper bound; reported cost
+not found in diagnostics), order chat 7 calls USD 0.000878. The agent asked the invented
+driver first, held its merchant question behind a notice until "Answer now", kept the case
+across the restart, and asked follow-ups. No manager report: the runner's scripted merchant
+answered order-chat replies with its coordination lines (they entered the order), and the
+scripted driver ran out of answers while the agent still asked when the calls were made.
+Runner fault, not product. Fixing the runner (free) before any paid rerun.
+
 ## SV19 paid P9 run, scenario S3 (pickup) — 2026-11-17
 
 Owner: "Yes, run S3". Bases: app `010aaa7`, workspace `main` as published. Run S3 once live

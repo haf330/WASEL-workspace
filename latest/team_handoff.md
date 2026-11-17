@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV20 paid S4 (coordination while busy) — inconclusive, 2026-11-17
+
+Application `010aaa7`, once. Worked: the agent asked the invented driver first; the merchant's
+question waited behind the notice until "Answer now", then "Back to my task"; the case
+survived the restart; follow-up questions were sensible. Not reached: the manager report.
+Cause in the runner: the scripted merchant answered order-chat replies with coordination
+lines (they became order notes) and the scripted driver ran out of lines. Coordination
+reserved USD 0.108 (upper bound). Product findings: the driver was asked twice to "confirm
+the order details we sent you". Runner fix next; paid rerun needs the owner's go-ahead.
+
 ## SV19 paid S3 (pickup) — passed, 2026-11-17
 
 Application `010aaa7`, once: 5 of 5. The pickup chat survived a restart; after "yes, please
