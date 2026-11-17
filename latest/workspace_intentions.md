@@ -103,6 +103,14 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV46 ignore an unquoted "still in progress" — 2026-11-17
+
+Owner: "Yes, ignore it". Bases: app after SV45, workspace `main` as published. When a reading
+sets intent "continue" without merchant quotes, treat it as no change (keep the current
+state) instead of refusing the reading and asking again. "finished", "cancel" and "unclear"
+still need quotes; other quote rules unchanged. Verify offline; paid S6 and S4 need their own
+go-ahead.
+
 ## SV45 save why a reading is refused — 2026-11-17
 
 Owner: "Yes, save the reason first". Bases: app `827c75a`, workspace `main` as published. When
