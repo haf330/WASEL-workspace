@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SN2 shared number: staff takeover core — implementation, 2026-11-17
+
+Owner accepted N1–N9 in `shared_number_discussion.md`. Bases: app `6acceb8`, workspace `main`
+as published. Build in the application: a per-person "staff hold this conversation" state in
+the front door (started by a reported staff message or a manual pause, ended by hand-back, a
+menu choice or two quiet hours), held text saved and not interpreted, results still sent,
+coordination messages waiting, staff messages recorded, and the matching channel events in
+the web entry. Operations-view controls wait for P7. Verify offline; no paid calls. No real
+channel behaviour is assumed. Preserve the workbook.
+
 ## SN1 shared WhatsApp number — design write-up, 2026-11-17
 
 Owner: the agent's WhatsApp number may also be used by company staff to text people; asked

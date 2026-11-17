@@ -1,8 +1,8 @@
 # SN1 shared WhatsApp number — discussion
 
 Started 2026-11-17 by the owner: the WhatsApp number the agent uses may also be used by
-company staff to text people. What balance should we strike? Bases: app `6acceb8`. Nothing
-here is implemented. Choices N1–N9 are recommendations until the owner accepts them. No
+company staff to text people. What balance should we strike? Bases: app `6acceb8`. Choices N1–N9
+were accepted on 2026-11-17 (see below); implementation status is in the handoff. No
 capability of Talabetak's WhatsApp tool is assumed.
 
 ## What the code does today (facts)
@@ -61,6 +61,13 @@ person wrote is lost, and facts they are waiting for still reach them.
   for themselves; agent messages keep their labels.
 - **N9 Record.** Staff messages that the channel reports are saved with the conversation, so
   the history and the operations view show who said what.
+
+## Accepted — owner, 2026-11-17
+
+The owner accepted N1–N9 as written ("Yes, accept all"). Implementation of the core is
+authorized: the per-person hold, the new channel events, coordination waiting and the
+automatic hand-back. The pause and hand-back *controls in the operations view* come with P7;
+until then they are channel events.
 
 ## What this needs when built
 
