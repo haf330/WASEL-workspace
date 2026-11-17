@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## CTO operating-cost estimate — intention, 2026-11-17
+
+Owner asks to confirm preferred joint hosting and estimate operating costs from the
+recorded daily order/problem volumes. Bases: workspace `7153039`, app `e33d22f`.
+Use recorded aggregate volumes and measured model usage, verify current hosting/maps
+prices, distinguish reservations from billed usage and avoid adding overlapping
+triggers as unique cases. Save a short scenario estimate with exclusions and give
+CTO talking points. No real customer records, paid calls, deployment or new policy.
+
 ## CTO discussion preparation — intention, 2026-11-17
 
 Owner wants help explaining built behaviour, unfinished work and company inputs in
