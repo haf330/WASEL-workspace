@@ -87,8 +87,8 @@ supported."; the repair and second review passed, but the summary had been inval
 fresh summary was sent and the approval could not apply. A reviewer error, the same kind as
 SV30, not the wait. Also seen: with 4 s the first burst produced a summary with the old price
 (20 USD) while the correction was already waiting; the 25 USD summary followed. Timings: wait
-about 4.1–4.4 s; turns 13–25 s. Order chat 9 calls, USD 0.005205. **Open, owner to decide:**
-keep 4 s or revert.
+about 4.1–4.4 s; turns 13–25 s. Order chat 9 calls, USD 0.005205. **Owner: "Keep 4 seconds"** (recorded in
+`message_bursts_discussion.md`). Next open item: the reviewer contradicting itself on approval.
 
 ## SV40 paid rerun with 4 s — S1 worse, reverted — 2026-11-17
 
