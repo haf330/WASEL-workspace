@@ -336,6 +336,11 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   J2 one number per invented merchant, so the order chat and coordination reach the same
   person (recommend yes; only the invented example accounts change). J3 the paid run needs
   a separate go-ahead after the offline run passes.
+- **Owner decision J1, 2026-11-17 (revised from the recommendation).** Connect the real
+  geographic resolver to `serve` as an option, off by default, and add one English order
+  with real geography (S5) to the paid run; S1–S4 run without it. Why it was missing: P1
+  made geography a service input but `serve` never passed it; that open step was noted only
+  in the P1 status line and not carried forward. J2 still to ask.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 

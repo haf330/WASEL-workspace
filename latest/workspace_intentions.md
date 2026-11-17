@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV8 real geography option for the service — implementation, 2026-11-17
+
+Owner: "yes, connect it and add the geography order" (J1). Bases: app `e221ad8`, workspace
+`main` as published. Add an optional service setting naming the routing settings file; when
+set, `serve` builds the real resolver and passes it to the service's background worker; off
+by default. Verify offline (setting load, wiring, refusal without its data); no paid calls,
+no Google calls. Keep geography's own settings, keys, private reference and ledger as they are.
+
 ## SV7 connected acceptance run, part P9 — planning, 2026-11-17
 
 Owner: "Yes, plan P9", asking to see cost and scenario first. Bases: app `e221ad8`,
