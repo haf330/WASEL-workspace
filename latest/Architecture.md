@@ -56,7 +56,9 @@ told, record an outcome after a manual check, pause, hand back). No sign-in. Wit
 `serve --test-chat` the service also serves a simulator test chat (P8) that sends events as
 any invented sender through the channel-event path and has simulator controls; the older
 playground keeps its own wiring until P9. Real geography is an off-by-default service
-option (`service.geography_settings`, J1): the worker then uses the real resolver. See `service_build_plan.md` and `WASEL/docs/service.md`.
+option (`service.geography_settings`, J1): the worker then uses the real resolver. Failed
+turns are retried by the front door with a team hand-off (K3), and the order model falls
+back across zero-data-retention routes (K1, K2). See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's

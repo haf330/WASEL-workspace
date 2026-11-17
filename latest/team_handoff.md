@@ -28,7 +28,24 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `f183e2c`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
+
+## SV12 resilient order turns, K1–K5 — implemented offline, 2026-11-17
+
+Application `bd7e34d` (schema 24). Owner: "yes, agreed with all" after the stopped paid S1.
+K1: the OpenAI route is not zero-data-retention on OpenRouter, so it is not used; the order
+model tries Azure, Azure EU, Azure US, retrying a rate-limited route once after 3 s. K2:
+Claude Haiku 5.5 (Google Vertex Europe, zero-data-retention, same price) as an optional last
+route, off. K3: failed order and pickup turns save nothing and are retried by the front door
+after 10 s, 30 s, 2 min; a "slow" note after the second failure, "a team member will follow
+up" after the last, operations list and "retry now"; every failure kept append-only
+(`turn_failures`). Replaces the SV10 apology. K4: the review's repair step gets one
+correction. K5: double apology not reproduced; the runner now flags repeats. 12 new checks;
+2,370 app tests, 105 playground and checkpoint tests, Ruff, 11 README examples; offline P9
+24 of 24. No paid calls. Owner data note recorded under T001 (storage required for
+accountability; identifier-replacement layer offered, not built).
+**Not verified:** with real models; Haiku never called; taps and menu choices that fail
+still go back to the channel; K5 cause unknown.
 
 ## SV11 P9 paid run S1 — stopped, 2026-11-17
 

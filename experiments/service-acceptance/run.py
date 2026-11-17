@@ -454,6 +454,21 @@ def no_technical_text(run):
     run.check("no technical text reached anyone", not leaked, "; ".join(leaked))
 
 
+def no_repeated_message(run):
+    """K5: the same text twice in a row to the same person is a duplicate send."""
+    last, repeats = {}, []
+    for entry in run.transcript:
+        if entry["kind"] == "in":
+            last.pop(entry["who"], None)  # the person wrote in between: a new answer
+            continue
+        if entry["kind"] != "out":
+            continue
+        if last.get(entry["who"]) == entry["text"]:
+            repeats.append(f"{entry['who']}: {entry['text'][:60]}")
+        last[entry["who"]] = entry["text"]
+    run.check("no message was sent twice in a row", not repeats, "; ".join(repeats))
+
+
 SCENARIOS = {"S1": s1, "S2": s2, "S3": s3, "S4": s4, "S5": s5}
 LIVE_ONLY = {"S5"}
 
@@ -545,6 +560,7 @@ def main(argv=None):
             SCENARIOS[name](run)
             run.observe()
             no_technical_text(run)
+            no_repeated_message(run)
         except Exception as error:  # report every failure, keep going
             result |= {"status": "stopped", "error": f"{type(error).__name__}: {error}"}
         finally:

@@ -97,6 +97,14 @@ Decision pending: Whether incomplete orders may exist as drafts, where they are 
 
 Stage 0 foundation update — 2026-10-26: synthetic case/conversation/audit/request journals and a fake company now exist. The owner's 100-question design acceptance does not answer T001 or grant real-data retention permission. Runnable Stage 0 rejects real-data saving. No real retention periods are selected; simulated accounts/orders are not company evidence.
 
+Owner statement — 2026-11-17 (later the same day): all the data we work with may be stored,
+and storing it is required for accountability if anything goes wrong. Recorded as the
+owner's report; no written company requirement or retention period is on file. Design
+consequence: failures and actions are kept append-only (turn failures, operations actions).
+Sending data to outside model providers stays limited to zero-data-retention routes for the
+order chat; the owner offered a layer that replaces identifiers in message metadata with fake
+ones (not message content, no extra model call) if needed. Not built.
+
 Owner statement — 2026-11-17: "we have agreed previously that we can store all the data we
 want, talabetak agrees." Recorded as the owner's report of Talabetak's position; no written
 confirmation, scope or retention periods are on file, and the earlier records above show no

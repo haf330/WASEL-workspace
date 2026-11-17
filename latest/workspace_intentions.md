@@ -15,6 +15,9 @@ automatic turn retries with a team hand-off and operations entry, failures saved
 correction for a rejected repair answer, and the double-apology investigation. Verify offline
 and with the offline P9 run; no paid calls. OpenAI route not used (not zero-data-retention).
 
+**Result:** application `bd7e34d`; 12 new checks, 2,370 app tests, 105 playground and
+checkpoint tests pass; offline P9 run 24 of 24. K5 not reproduced. No paid calls.
+
 ## SV11 P9 paid run, scenario S1 — live run, 2026-11-17
 
 Owner: "Yes, run S1". Bases: app `f183e2c`, workspace `main` as published. Run S1 once in

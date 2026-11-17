@@ -367,6 +367,10 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   "retry now"; never ask the person to resend; failures saved for accountability (this
   supersedes the SV10 apology). K4 one correction with the reason for any rejected model
   answer, including the review's repair step. K5 investigate the double apology.
+  *Done 2026-11-17 (app `bd7e34d`):* K1 and K2 (all four routes pass our checks; Haiku off),
+  K3 (schema 24, order and pickup), K4. K5 not reproduced from the records; the apology path
+  no longer exists and the runner now flags any identical message sent twice in a row.
+  Offline P9 run 24 of 24 checks. The paid run waits for the go-ahead.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
