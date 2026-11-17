@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV29 parcel answers as full sentences — fix, 2026-11-17
+
+Owner: "Yes, fix it". Bases: app `8a8adac`, workspace `main` as published. The grounding
+check accepts a full answer that states one parcel type plainly (leading yes/no and filler
+words around a known phrase, English and Arabic); a leading yes/no must agree with the phrase
+when it answers the bulky-or-heavy question; contradictions are refused. Verify offline;
+paid S6 rerun needs its own go-ahead.
+
 ## SV28 paid S6 rerun after the two-value fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `8a8adac`, workspace `main` as published. Run S6 once
