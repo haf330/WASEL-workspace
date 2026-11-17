@@ -117,7 +117,7 @@ class Run:
         self.checks: list[dict] = []
         self.after = 0
         self.token = None
-        self.burst_wait = 0.5 if mode == "offline" else 7
+        self.burst_wait = 0.5 if mode == "offline" else 4
         self.patience = 30 if mode == "offline" else 180
 
     # The service process.
@@ -160,7 +160,17 @@ class Run:
             self.process.wait()
         self.process = None
 
+    def unhandled(self) -> int:
+        """Held messages not yet handled (waiting for their burst, or in a running turn).
+        A burst whose turn failed stays held with a try counted; it is not waited for."""
+        path = self.folder / "wasel.sqlite3"
+        with sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True) as db:
+            return db.execute("SELECT COUNT(*) FROM topic_pending WHERE attempts=0").fetchone()[0]
+
     def restart(self):
+        # SV41: a restart in the middle of a turn loses that turn and merges its messages
+        # with later ones; the scenarios mean to restart between turns, so wait for them.
+        self.wait("held messages handled before the restart", lambda: self.unhandled() == 0)
         self.observe()
         self.stop()
         self.note("service stopped (restart)")
