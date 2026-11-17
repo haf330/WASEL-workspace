@@ -378,6 +378,11 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   project are to be listed for the owner; guards that also keep invented and real data apart
   are not removed without asking. Rerun of paid S1 authorized.
 
+**P9 status 2026-11-17:** offline connected run passes (24 of 24). Paid runs, once each after
+fixes: S1, S2, S3, S4 (ends in an agreed next step, by design) and S5 (real geography: area
+found, no route without the parcel category) all pass. Step 3 (dashboard) done. H1 (retire
+the old playground pages and CP1) is now due; not done.
+
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
 Design and accepted choices N1–N9 are in `shared_number_discussion.md`. The core is

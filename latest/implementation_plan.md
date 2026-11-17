@@ -85,8 +85,9 @@ offline. P6 (the case coordinator inside the service, behaviour unchanged) is co
 and checked offline on one scripted case. P7 (operations view, G1–G2) is implemented
 offline (2026-11-17). P8 (the service's own test chat, H1–H3) is implemented (2026-11-17);
 the older playground is retired after P9. Real geography is now an off-by-default service
-option (J1, 2026-11-17). P9: the offline connected run passes (S1–S4); the paid run waits
-for the owner's go-ahead. Plan and finding in `service_build_plan.md`.
+option (J1, 2026-11-17). P9: the offline connected run passes and every scenario (S1–S5) has passed once with real
+models after fixes (2026-11-17); retiring the old playground (H1) is next. Plan and findings in
+`service_build_plan.md`.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
@@ -102,7 +103,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 54 of 88 tracked items. Item counts are not estimates of effort or production
+count is 55 of 89 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

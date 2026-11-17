@@ -13,6 +13,12 @@ Owner: "Yes, rerun S5". Bases: app `010aaa7`, workspace `main` as published. Run
 with real geography; quote every agent message and report the geographic result; no fixes in
 the same step. Estimated a few cents.
 
+**Result:** passed 5 of 5. Order created; the worker ran the real resolver: area found
+("El Hamra - حمرا", reference row 118) but status unresolved / missing_mapping, because
+Beirut has two assignments and the parcel category (normal or bulky/heavy) was never asked
+(rule of 2026-10-31). Order chat 9 calls USD 0.004976; geography 2 model calls, USD 0.0046
+reserved (upper bound), 7 s.
+
 ## SV22 paid P9 run, scenario S5 (real geography) — 2026-11-17
 
 Owner: "Yes, run S5". Bases: app `010aaa7`, workspace `main` as published. Run S5 once live

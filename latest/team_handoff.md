@@ -30,6 +30,20 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV23 paid S5 rerun — passed; P9 paid runs complete, 2026-11-17
+
+Application `010aaa7`, once: 5 of 5. With real geography on, the worker found the area
+("El Hamra - حمرا") but left it unresolved / missing_mapping: Beirut has a normal and a
+bulky route and the order chat never asks the parcel category, so by the 2026-10-31 rule no
+route is chosen. Every Beirut order will reach the company without a route until the chat
+asks (owner's call). Order chat USD 0.004976; geography USD 0.0046 reserved.
+**P9 status:** every scenario has now passed once with real models (S1 rerun, S2 third run,
+S3, S4 rerun, S5 rerun), each after fixes listed above. Total reported or reserved spend for
+all P9 paid runs about USD 0.20, most of it coordination's reserved upper bound. Open: speed
+(15–36 s turns), the repeated confirmation request, the driver asked twice to confirm
+details, pickup still single-route, watching an agreed step past its time untested, H1
+retirement of the old playground and CP1.
+
 ## SV22 paid S5 (real geography) — stopped by the runner, 2026-11-17
 
 Application `010aaa7`, once. The agent summarised as soon as the details were complete
