@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV37 follow up when an agreed step is overdue (M137) — 2026-11-17
+
+Application `c76cdba`. The first timeline check after an agreement (24 hours) that finds no newer
+company step wakes the agent once (`agreed_step_due`); the delay card says to ask the person who
+committed, then wait for the record or report (`cannot_or_silent`). Follow-up timing is the 24-hour
+check, not the agreed time itself. 2,385 app tests; offline run 24 of 24. **Not verified:** with a
+real model (paid S7 rerun).
+
 ## SV36 coordination after the agreed time — quiet by design, 2026-11-17
 
 Application `b3a04b1`, workspace runner S7 (live only), once. Agreement reached ("driver will

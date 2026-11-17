@@ -17,6 +17,10 @@ happened, then wait for the company record, or report (`cannot_or_silent`). Revi
 watch of the parked coordination area (M135) by owner decision. Verify offline; paid S7
 rerun needs its own go-ahead.
 
+**Result:** application `c76cdba`; decision recorded as M137; the existing quiet-watch test now
+checks one wake, then quiet, then closure on Delivered; 2,385 app tests; offline connected run
+24 of 24. Not checked with a real model.
+
 ## SV36 coordination after the agreed time — live test, 2026-11-17
 
 Owner: "Yes, test it". Bases: app `b3a04b1`, workspace `main` as published. Add live-only
