@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV29 parcel answers as full sentences — 2026-11-17
+
+Application `0176881`. The grounding check accepts a full answer stating one parcel type
+(leading yes/no and filler words, English and Arabic); after the bulky-or-heavy question the
+yes/no must agree, otherwise held as contradictory. 10 new checks; 2,384 app tests. Not rerun
+with a real model.
+
 ## SV28 paid S6 rerun — stopped by the evidence check, 2026-11-17
 
 Application `8a8adac`, once. The agent asked "Is the parcel bulky or heavy?"; the model then

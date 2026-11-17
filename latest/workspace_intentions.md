@@ -15,6 +15,9 @@ words around a known phrase, English and Arabic); a leading yes/no must agree wi
 when it answers the bulky-or-heavy question; contradictions are refused. Verify offline;
 paid S6 rerun needs its own go-ahead.
 
+**Result:** application `0176881`; 10 new checks, 2,384 app tests and 98 playground tests pass.
+Not rerun with a real model.
+
 ## SV28 paid S6 rerun after the two-value fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `8a8adac`, workspace `main` as published. Run S6 once
