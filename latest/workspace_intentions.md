@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV35 small issues after P9 — 2026-11-17
+
+Owner: "Fix small issues". Bases: app `462f291`, workspace `main` as published. (1) After
+the summary, stop sending a second "please confirm" message; the summary's own closing line
+asks. (2) Pickup model: OpenAI first, Azure as fallback (owner direction). (3) Check why the
+driver was asked twice to confirm details; change only if it is a defect. (4) Watching an
+agreed coordination step past its time needs a paid run; propose, do not run. Verify
+offline; no paid calls.
+
 ## SV34 retire the old playground and CP1 (H1) — 2026-11-17
 
 Owner: "Yes, retire them" (H1, after P9 passed on the current application). Bases: app
