@@ -255,6 +255,14 @@ code. The read-only history viewer shows how such a page can be built.
 - G1 Recommend read-only first, then only the two actions above.
 - G2 Access. Recommend localhost only until real authentication is designed.
 
+**Owner decisions, 2026-11-17.** G1 accepted: read-only first (stopped jobs with reason,
+failed bursts, timer errors, held coordination messages, conversations held by staff, model
+spending), then only these actions: resend a result once, mark a result as told, record an
+outcome after a manual check, pause and hand back a conversation; each recorded with who and
+when. "Who" is a typed name, a record and not proof. G2 accepted: this machine only until
+real sign-in is designed. Observability stays separate and deferred; P7 shows only simple
+totals from data already saved, read through a layer a later dashboard can reuse.
+
 **Done when.** Each stopped state from the tests appears on the page; each action moves the
 job to done exactly once and is recorded.
 

@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV5 operations view, part P7 — implementation, 2026-11-17
+
+Owner accepted G1 and G2 (`service_build_plan.md`). Bases: app `e129b1c`, workspace `main`
+as published. Build in the application a local-only operations page in the service's web
+entry: read-only lists of stopped jobs with reason, failed bursts, timer errors, held
+coordination messages, conversations held by staff and model spending; then the recorded
+actions resend once, mark as told, record an outcome after a manual check, pause and hand
+back. Each action recorded with a typed name and time and applied exactly once. Verify
+offline with scripted answers; no paid calls. Not in scope: sign-in, observability,
+tracing, test-chat rewrite, Docker. Preserve the workbook.
+
 ## SV4 coordination in the service, part P6 — implementation, 2026-11-17
 
 Owner accepted F1–F3 in `service_build_plan.md`. Bases: app `abb8618`, workspace `main` as
