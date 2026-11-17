@@ -174,6 +174,15 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV48 make the coordination test fair — 2026-11-17
+
+Owner: "Yes, fix the test". Bases: app and workspace `main` as published. Runner only
+(`experiments/service-acceptance/`), no product change: (1) S4 and S7 move the simulator
+clock to a fixed daytime (10:00 Beirut time) before the case starts, so "after 5 pm today" is
+still ahead; (2) the scripted people answer what they are asked: each person has a few facts
+matched to the question's words, several matches combine, and nothing matching gets "I don't
+know." instead of a filler line. Verify offline; one paid S4 run needs its own go-ahead.
+
 ## SV47 investigate coordination's slow turns and odd questions — 2026-11-17
 
 Owner: "it is about time we investigate what is happening in coordination that we are getting
