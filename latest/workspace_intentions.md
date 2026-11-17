@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV26 does the model ask the parcel type itself — 2026-11-17
+
+Owner: "Yes, test it". Bases: app `2ccbafa`, workspace `main` as published. Add live-only
+scenario S6 to the runner: an English order that leaves the parcel type out; the runner
+answers only if the agent asks whether it is bulky or heavy. Run once live, quote every
+agent message, no product changes. Estimated USD 0.005.
+
 ## SV25 paid S5 rerun with the parcel type — 2026-11-17
 
 Owner: "Yes, rerun S5". Bases: app `2ccbafa`, workspace `main` as published. Run S5 once live
