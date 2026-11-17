@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV15 review checks only what the chat decides — fix, 2026-11-17
+
+Owner: "Yes, fix it" (after paid S2). Bases: app `bbb9a68`, workspace `main` as published.
+When geography is deferred (collection profile A1), the second-model review no longer
+judges address quality, so a deferred field cannot block the summary. General rule, not an
+Arabic-case patch. Verify offline (tests and the offline P9 run); paid S2 rerun needs its own
+go-ahead.
+
 ## SV14 paid P9 run, scenario S2 (Arabic order) — 2026-11-17
 
 Owner: "Yes, run S2". Bases: app `bbb9a68`, workspace `main` as published. Run S2 once live
