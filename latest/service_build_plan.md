@@ -343,6 +343,9 @@ waits for P9 as decided. What the page typed is kept in memory only and is lost 
   in the P1 status line and not carried forward. J2 still to ask. *Done 2026-11-17:*
   `service.geography_settings` (app `57ebc89`); checked offline with a stand-in resolver and
   by loading the real one locally without calls. S5: one English order with the option on.
+- **Owner decision J2, 2026-11-17.** Each invented merchant uses one number for order chat
+  and coordination; only the invented example accounts change. J3 (the paid run needs its
+  own go-ahead after the offline run passes) stands as proposed. Offline runner authorized.
 
 ## P10 Shared number: staff takeover (added 2026-11-17)
 
