@@ -114,7 +114,8 @@ their own go-ahead.
 
 **Result:** application `dbf53a9`. Each review entry is now field, source, evidence,
 explanation, verdict; one sentence says the verdict must agree with the explanation. 1 new
-check; 2,396 app tests; offline run 24 of 24. Not checked with a real model.
+check; 2,396 app tests; offline run 24 of 24. Paid S1 and S2 once: 13 of 13 passed; the
+approval was accepted at once in both.
 
 ## SV42 service starts when any order-model route works — 2026-11-17
 

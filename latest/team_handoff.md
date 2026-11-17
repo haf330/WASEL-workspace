@@ -87,7 +87,13 @@ Documentation only; application remains `bba5736`; no scope or dashboard status 
 Application `dbf53a9`. Owner "Yes, explanation first". The review's answer order is now
 explanation then verdict, with one general sentence that the verdict must agree with its
 explanation (the SV42 approval was marked "contradicted" with a "supported" explanation).
-2,396 app tests; offline 24 of 24. **Not verified:** paid S1 and S2.
+2,396 app tests; offline 24 of 24. **Paid S1 and S2 once (owner "Yes, run S1 and S2"):
+13 of 13, both passed.** S1's "ok" + "send it" was accepted on the first try (one review,
+14.6 s turn); the corrected price 25 USD was the only summary sent. S2 passed with no repair:
+both order turns about 14 s (wait 4.5 s, review 6.7 s). S1's first two turns still had a review
+finding and a repair (25 s and 40 s; the second waited 17 s behind the first); what was flagged
+is not visible after confirmation (the saved order state is cleared). Order chat 15 calls, USD
+0.008258.
 
 ## SV41–SV42 4 s again, runner and startup fixed; paid S1 stopped — 2026-11-17
 
