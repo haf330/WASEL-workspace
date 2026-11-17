@@ -116,7 +116,8 @@ need their own go-ahead; revert if any gets worse.
 **Result:** application `827c75a`. `Proposal.draft_reply`; `plain_turn` decides; the review's
 input excludes the draft; one sentence in both order instructions. 4 new checks; 2,400 app
 tests, Ruff, 11 README examples; offline run 24 of 24 (its scripted model writes no draft, so
-the old path ran). Not checked with real models.
+the old path ran). Paid S1, S2, S4, S6: 24 of 24, nothing worse, but the draft path never
+ran (both question turns had a local correction round). Kept; owner to decide next.
 
 ## SV43 review writes its explanation before its verdict — 2026-11-17
 

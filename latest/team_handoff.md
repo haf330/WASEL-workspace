@@ -88,9 +88,14 @@ Application `827c75a`. Owner "Yes, option A". The reading call drafts the reply;
 it only when it saved exactly what was proposed on an ordinary turn (nothing refused, no
 lookup, correction, repair, review, summary, approval, finish, cancel or notice), else the
 reply call runs as before; trace `reply_from_draft`; the review never sees the draft. 2,400
-app tests; offline 24 of 24. **Not verified:** paid S1, S2, S4, S6 (S6 for the parcel
-question). Risks named to the owner: reading quality with the extra field, draft wording not
-checked by code.
+app tests; offline 24 of 24. **Paid S1, S2, S4, S6 once (owner "Yes, run them"): 24 of 24,
+nothing worse** (values, Arabic, the parcel question, restarts, no technical text, no
+repeats). **But the draft was never sent:** on both question turns (S4, S6) the first reading
+was refused by a local check and corrected in a second reading call, and the rule excludes
+any correction round, so the separate reply call ran. The corrected reading's drafts were
+good (S6: "I have Omar Haddad's name, phone number, address, and the price of USD 40. Is the
+parcel bulky or heavy?"). Why the first reading is refused is not recorded (the normalization
+note is not saved). Order chat 23 calls, USD 0.010548; coordination USD 0.220 reserved.
 
 ## SV43 review explanation before verdict — 2026-11-17
 
