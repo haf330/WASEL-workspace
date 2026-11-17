@@ -114,7 +114,11 @@ playground, CP1 and the dependent review-context experiment are archived (H1). P
 (`Dockerfile`, `docker-compose.yml`, `deploy/service.toml`, `deploy/Caddyfile.example`),
 `/health` 503 on worker/timer failures, `serve --auto-init` and automatic missing usage-ledger
 init, bind/logging/bridge-CIDR updates, and CI `container` job; checked offline locally (Docker
-was not installed locally, so container build/smoke verification runs in CI).
+was not installed locally, so container build/smoke verification runs in CI). S2b (2026-11-18):
+adds online `db-backup` (`sqlite3.Connection.backup()` across all existing configured SQLite
+files), container-ready `deploy/*.toml` model configs persisting ledgers/logs in `/data`, early
+schema-mismatch failure before model checks (keeping `db-upgrade` explicit), and CI container
+`db-backup` check; `/operations` remains SSH-tunnel-only.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when

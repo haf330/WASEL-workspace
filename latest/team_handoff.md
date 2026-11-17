@@ -28,7 +28,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 55 of 91.
 
-**Bases:** application `main` `0e2ca8b`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `7f9be32`; workspace `main` (read the SHA from Git).
+
+## S2b day-2 VPS SQLite operations — 2026-11-18 (Moustafa)
+
+App `7f9be32` (`WASEL` `main`). Owner S2b decisions (`service_architecture_plan.md`):
+`src/wasel_runtime/backup.py` and `db-backup` CLI (`sqlite3.Connection.backup()` + `PRAGMA
+quick_check` across all existing configured SQLite databases, defaulting to
+`<data>/backups/<UTC timestamp>`, refusing overwrites), container-ready
+`deploy/{pickup-luna,coordination-decision,geography-luna}.toml` (ledgers/logs in `/data`),
+pickup/coordination wired in `deploy/service.toml` (`examples/*.toml` unchanged), early
+schema check in `ensure_service_storage` before `live_endpoint` (keeping `db-upgrade`
+explicit), SSH-tunnel-only `/operations` kept in `deploy/Caddyfile.example`, and CI
+`db-backup` check in `.github/workflows/checks.yml`. Verified offline after final edit: Ruff
+check/format (260 files), 11 README examples, `config-check` on `deploy/service.toml`, 59
+targeted tests, 2,445 full-suite passes (+ 2 pre-existing Windows-only failures), and
+`uv build --offline`. Dashboard updated (56 of 92; `service-container` kept white until CI
+`container` job confirmation). No live calls; VPS hosting and `T001`–`T009` remain open.
 
 ## S2 first deployment increment — 2026-11-17 (Moustafa)
 
@@ -1169,7 +1185,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `fcd1785`, workspace `66b681b` | In progress |
+| Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Complete offline; CI container job & live VPS hosting pending |
 | Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `fcd1785` | Steps 1–2 complete offline; Frinzo sending next |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated and pushed at `ef2e153`; publication authorized |

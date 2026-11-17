@@ -200,6 +200,26 @@ Source: owner "ok go" to the four S2 alignment recommendations.
 - **Simulator / test tools:** `--test-chat` stays off in deployment config; optional simulator
   test chat runs behind a separate Compose `sim` profile on its own volume.
 
+## Owner decisions for S2b (day-2 VPS SQLite operations) — 2026-11-18
+
+Source: owner "ok go" to the four S2b recommendations.
+
+- **Container-ready model configs:** add `deploy/pickup-luna.toml`,
+  `deploy/coordination-decision.toml`, and `deploy/geography-luna.toml` writing ledgers and
+  diagnostics under `/data/usage/` and `/data/logs/`, and wire pickup and coordination into
+  `deploy/service.toml` (leaving `geography_settings` commented out since the private routing
+  reference is not in Git, and keeping `examples/*.toml` intact for local tests and docs).
+- **Online SQLite backup (`db-backup`):** `python -m wasel_runtime --settings ... db-backup`
+  backs up all existing configured SQLite files (`application_database`, `simulator_database`,
+  `usage/` files, and configured model `usage_ledger`s) via `sqlite3.Connection.backup()` and
+  `PRAGMA quick_check` into `--output-dir` (or `<data>/backups/<UTC timestamp>`) without
+  overwriting existing backups.
+- **Explicit schema upgrades:** keep `db-upgrade` manual (`db-backup` then `db-upgrade` before
+  starting a newer image); `serve` checks the existing application schema before calling model
+  endpoints and fails fast with upgrade guidance if `user_version != SCHEMA_VERSION`.
+- **`/operations` access:** keep `/operations` SSH-tunnel-only (`deploy/Caddyfile.example` keeps
+  404 outside `/channel/events` and `/health`, no reverse-proxy Basic Auth snippet).
+
 ## Sources (reviewed 2026-11-16)
 
 - LangGraph persistence and durable execution: https://docs.langchain.com/oss/python/langgraph/durable-execution

@@ -81,7 +81,13 @@ back across zero-data-retention routes (K1, K2). S2 container packaging (2026-11
 `Host` loopback checks), HTTP 503 on `/health` when managed worker/timer/coordination threads stop,
 automatic missing-ledger init plus `serve --auto-init`, `Dockerfile`, `docker-compose.yml`
 (named SQLite volume, `restart: unless-stopped`, `--test-chat` off by default, optional `sim-chat`
-profile), `deploy/service.toml`, and `deploy/Caddyfile.example`. See `service_build_plan.md` and `WASEL/docs/service.md`.
+profile), `deploy/service.toml`, and `deploy/Caddyfile.example`. S2b (2026-11-18) adds online
+SQLite backup (`wasel_runtime/backup.py`, `db-backup` via `sqlite3.Connection.backup()` and
+`PRAGMA quick_check` across all existing configured SQLite databases), container-ready model
+configs under `deploy/` (`deploy/pickup-luna.toml`, `deploy/coordination-decision.toml`,
+`deploy/geography-luna.toml` persisting ledgers/logs under `/data`), early fail-fast schema
+checks before model-endpoint verification (keeping `db-upgrade` explicit), and an in-container
+`db-backup` check in CI. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's
