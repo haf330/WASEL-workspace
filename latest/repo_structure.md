@@ -35,7 +35,8 @@ raw run artifacts stay under `scratch/`.
 (front door, topic records and merchant outbox, CR-1/CR-2), `coordination/` (coordinator, clocks, contacts, reply
 routing, tools, watching, `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
 role limits). `src/wasel_runtime/`: settings, composition modules for each workflow,
-`coordination_agent.py` (live models), `intake_turn.py` (order-message loop, model client
+`coordination_agent.py` (live models), `company_api/` (client for the proposed company
+contract and a pretend Talabetak, SV50), `intake_turn.py` (order-message loop, model client
 and usage records; imported by the playground), `order_task.py` (durable order task),
 `front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).

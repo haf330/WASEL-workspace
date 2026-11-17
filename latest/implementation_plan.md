@@ -34,6 +34,13 @@ draft is sent only on a plain turn (all changes accepted as proposed; no refusal
 correction, repair, review, summary, approval/finish/cancel or notice), otherwise the separate
 reply call runs. Fixed code-written replies (option B) were not chosen.
 
+**Company connection (SV50, 2026-11-17).** Coordination-first connection, built before
+Talabetak replies (decisions CC1–CC5, `company_connection_discussion.md`). Step 1 done
+offline: saved-position update reading, catch-up, repeats ignored, expired-position recovery,
+a client for our proposed contract and a pretend Talabetak. Next: service wiring with the
+60-second check and outage alert (step 2), then safe Frinzo sending. Real translation waits
+for Talabetak's access route and form.
+
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
 messages for busy merchants behind one notice; CR-3 keeps, reopens, reminds about and deletes

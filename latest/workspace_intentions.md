@@ -17,6 +17,11 @@ an HTTP client for our proposed contract (C1–C5) with retries and clear failur
 a pretend Talabetak server with deliberate faults, all tested offline. Schema 25 for the
 saved position. No service wiring, alerts or Frinzo yet (step 2 and later). No paid calls.
 
+**Result:** application `28c44af`. `CaseCoordinator.poll_events`, `CompanyEventsPage`,
+schema 25 (positions, handled updates, gaps), `ContractCompany` (C1–C5) and
+`PretendTalabetak`. 11 new checks; 2,434 app tests, Ruff, 11 README examples; offline run 24
+of 24. Not wired into the service; not tested against any real company.
+
 ## Audit AI cost estimate — intention, 2026-11-17
 
 Owner challenges the monthly AI estimate because live calls cost fractions of a cent.

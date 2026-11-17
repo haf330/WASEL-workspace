@@ -44,6 +44,17 @@ check; dashboard rebuilt (55 of 91, `service-container` and `deployment` kept wh
 was unavailable locally, so container build/smoke verification waits on GitHub Actions CI;
 live VPS hosting and `T001`–`T009` adapters remain open.
 
+## SV50 company connection plumbing, step 1 — 2026-11-17
+
+Application `28c44af` (schema 25). Decisions CC1–CC5 in `company_connection_discussion.md`.
+Coordination can read company updates from a saved position per merchant, page by page:
+catch-up after downtime or restart, repeats ignored, failed reads keep the position, an
+expired position restarts from the oldest kept update with a recorded gap and an active-order
+re-read. `ContractCompany` reads our proposed contract (C1–C5) with bounded retries and the
+five agreed results; `PretendTalabetak` serves it with deliberate faults. 11 new checks;
+2,434 app tests; offline run 24 of 24. **Not done:** service wiring, the 60 s check, the
+operations warning and WhatsApp alert (step 2); Frinzo sending; anything real from Talabetak.
+
 ## AI cost audit correction — 2026-11-17
 
 The cost note now leads with actual reported charges and supersedes the earlier AI
@@ -1131,7 +1142,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
 | Deployment increment (S2) | Moustafa's session | Single-container packaging (`Dockerfile`, `docker-compose.yml`, CI container check) and runtime startup/bind/logging/health/operations-bridge fixes in `WASEL/`; excludes real company adapters (`T001`–`T009`) and coordination logic | Both `main`, app `0e2ca8b` | Complete offline; CI container job & live VPS hosting pending |
-| Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `0e2ca8b` | In progress |
+| Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `28c44af` | Step 1 complete offline; step 2 (wiring, alert) next |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated and pushed at `ef2e153`; publication authorized |
 | `geo-providers` | Same geography session | Minimal resolver-only Google-off switch in `IntakeGeography` and agentic runner, paired scoring, request/cost evidence; production default stays enabled | Same branches and bases as `geo-engine` | Complete: paired comparison recorded; Google remains enabled; publication authorized |

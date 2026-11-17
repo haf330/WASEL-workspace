@@ -18,6 +18,11 @@ Frinzo adapters and production ingress remain unimplemented. No runtime change.
 seconds and reused prompt tokens. Recording only; no behaviour change. SV44: on plain order turns the reading call's
 drafted reply is sent without a second call; other turns keep the separate reply call.
 
+**Company connection (SV50, 2026-11-17).** An optional `CompanyEventFeedPort`
+(`read_company_events`) gives coordination company updates from a saved position
+(`CaseCoordinator.poll_events`, schema 25). `wasel_runtime.company_api` holds the client for
+WASEL's proposed contract and a pretend company; neither is wired into the service yet.
+
 **Shape.** `wasel_core` holds the domain records, ports and agent logic; it imports no
 company or channel code. Ports (`wasel_core/ports/`) cover accounts, validation, creation,
 lookup, reconciliation, submission, order review, case storage, memory, messaging, logistics,
