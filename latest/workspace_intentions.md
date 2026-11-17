@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Restore stopped meeting demo — intention, 2026-11-17
+
+Owner reports the demo unavailable and asks whether Claude caused it. Health returns
+connection refused, port 8780 has no listener, saved PID 6493 is absent, and service
+log is empty. Cause unknown; no evidence attributes the stop to Claude. Restart the
+existing settings/data in a foreground tool session and check health/page responses.
+No code change or new reasoning test. Bases: app `dbf53a9`; workspace from current Git.
+
 ## Launch meeting demo — intention, 2026-11-17
 
 Owner asks to launch the app for hands-on meeting navigation. Bases: app `636fff1`,
