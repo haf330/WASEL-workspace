@@ -81,6 +81,12 @@ B1 revised by the owner to **7 seconds**; B2 revised to **30 seconds**; B3–B8 
 written ("all the rest is yes"). The numbers above in B1 and B2 are superseded by these.
 Implementation is authorized within this scope.
 
+## Revised — owner, 2026-11-17 (SV40)
+
+B1 revised again to **4 seconds** ("Yes, 4 seconds"), superseding the 7 seconds above, to make
+replies faster: the SV38 paid baseline showed the 7-second wait on every turn. B2 (30 seconds)
+and B3–B8 are unchanged.
+
 ## Implemented — 2026-11-16
 
 Built and verified offline; see the handoff entry and `WASEL/docs/message-bursts.md`.

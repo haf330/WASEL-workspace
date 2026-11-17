@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV40 burst wait 7 s to 4 s (MB1 B1 revised) — 2026-11-17
+
+Owner: "Yes, 4 seconds" (step 2 of the faster-replies plan). Bases: app `1112942`, workspace
+`main` as published. Change the default wait after a person's last message from 7 to 4
+seconds; the 30-second longest wait (B2) and B3–B8 stay. Update the tests that depend on the
+value, the docs and the runner's live wait. Verify with all app tests, Ruff, README examples
+and the offline run; the paid rerun needs its own go-ahead.
+
 ## SV39 review only on the summary turn — 2026-11-17
 
 Owner: "Yes, summary only" (after the SV38 baseline). Bases: app `1112942`, workspace `main`
