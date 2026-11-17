@@ -52,6 +52,10 @@ and the offline run; the paid rerun needs its own go-ahead.
 docs and the runner updated. 2,393 app tests, Ruff, 11 README examples; offline run 24 of 24.
 Not checked with a paid run.
 
+**Paid rerun (owner "Yes, rerun S1–S4"):** S1 stopped (price asked again after a mid-turn
+restart merged the correction into one burst); S2–S4 passed. Reverted under the owner's rule
+(application `eb217a0`); details in the handoff.
+
 ## SV39 review only on the summary turn — 2026-11-17
 
 Owner: "Yes, summary only" (after the SV38 baseline). Bases: app `1112942`, workspace `main`

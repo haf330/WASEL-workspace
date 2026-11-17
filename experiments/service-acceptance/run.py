@@ -117,7 +117,7 @@ class Run:
         self.checks: list[dict] = []
         self.after = 0
         self.token = None
-        self.burst_wait = 0.5 if mode == "offline" else 4
+        self.burst_wait = 0.5 if mode == "offline" else 7
         self.patience = 30 if mode == "offline" else 180
 
     # The service process.

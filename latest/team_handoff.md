@@ -47,6 +47,21 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV40 paid rerun with 4 s — S1 worse, reverted — 2026-11-17
+
+Application `eb217a0` reverts `bba5736`; the wait is 7 s again (runner too). Live S1–S4 once:
+S2, S3, S4 passed (18 of 18 checks); **S1 stopped**: after the restart the agent replied "What
+price should I use for the order?" although the burst said "price 20 USD" then "wait, make the
+price 25 USD", and no summary came. Why: the first turn was slow (route checks 14.8 s), the
+runner's shorter waits (4 + 4 s) let the restart land mid-turn, the turn was lost and all seven
+messages were read as one turn; the model then kept the two prices open. So the cause is
+partly the runner timing, plus a real weakness: a correction inside the same burst. Other
+findings: the wait itself dropped to about 4.2 s per turn as expected; route checks were slow
+this run (5–15 s, outside our control); S2's first reply said the summary was ready but sent it
+only on the next turn; in S4 one merchant reply waited 39 s behind other turns. Order chat USD
+0.009294 reported; coordination USD 0.162 reserved. After the revert: 2,393 app tests, offline
+run 24 of 24.
+
 ## SV40 burst wait 4 s (B1 revised) — 2026-11-17
 
 Application `bba5736`. Owner "Yes, 4 seconds".

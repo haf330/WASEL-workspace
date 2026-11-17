@@ -26,7 +26,8 @@ ordinary turns (details settled first), (4) check prompt caching. Not now: a typ
 (Talabetak question 3: typing signal), a smaller model. Step 1 done: timings in the usage folder and the
 runner's report; paid baseline S1–S4 passed (order turns 17–37 s, the review 7–9 s per call
 on every turn of a complete order). The owner kept the review on approval (A2 unchanged).
-Step 2 done offline: burst wait 4 s (B1 revised, SV40); paid rerun pending.
+Step 2: 4 s was tried (SV40) and reverted after the paid rerun stopped S1; the wait is 7 s
+again, cause not settled (see the handoff).
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination
