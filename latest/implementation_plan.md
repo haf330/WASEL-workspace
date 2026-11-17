@@ -29,6 +29,10 @@ on every turn of a complete order). The owner kept the review on approval (A2 un
 Step 2 done: burst wait 4 s (B1 revised; tried, reverted, re-applied after a runner fix and
 kept by the owner, SV40–SV42). Paid S1 then stopped on a reviewer error at the approval, which
 is open. Also SV42: the service starts when any order-model route passes its checks.
+Step 3 (SV44, owner "Yes, option A", 2026-11-17): the reading call also drafts the reply; the
+draft is sent only on a plain turn (all changes accepted as proposed; no refusal, lookup,
+correction, repair, review, summary, approval/finish/cancel or notice), otherwise the separate
+reply call runs. Fixed code-written replies (option B) were not chosen.
 
 **Conversation routing (CR-1, 2026-11-16).** One front door routes every incoming message by
 code rules and keeps each person's current topic in SQLite. CR-2 (2026-11-16) holds coordination

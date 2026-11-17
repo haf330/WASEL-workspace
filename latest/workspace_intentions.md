@@ -103,6 +103,16 @@ grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the pl
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
 
+## SV44 one model call on plain turns (step 3, option A) — 2026-11-17
+
+Owner: "Yes, option A" (after asking whether it could ruin anything). Bases: app `dbf53a9`,
+workspace `main` as published. The reading call also returns a draft reply. The code sends
+the draft only on a plain turn: every proposed change accepted as proposed, nothing refused,
+no lookup, no correction or repair, no review run, no summary, no approval/finish/cancel
+reading, no pending notice, and a non-empty draft. Otherwise the separate reply call runs as
+today. The draft is kept out of the review's input. Verify offline; paid S1, S2, S4 and S6
+need their own go-ahead; revert if any gets worse.
+
 ## SV43 review writes its explanation before its verdict — 2026-11-17
 
 Owner: "Yes, explanation first". Bases: app `636fff1`, workspace `main` as published. In the
