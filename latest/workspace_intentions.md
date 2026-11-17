@@ -111,6 +111,9 @@ state) instead of refusing the reading and asking again. "finished", "cancel" an
 still need quotes; other quote rules unchanged. Verify offline; paid S6 and S4 need their own
 go-ahead.
 
+**Result:** application `3620ad5`. 1 new check (finished and cancel still need quotes); 2,403
+app tests; offline 24 of 24. Not checked with real models.
+
 ## SV45 save why a reading is refused — 2026-11-17
 
 Owner: "Yes, save the reason first". Bases: app `827c75a`, workspace `main` as published. When

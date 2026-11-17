@@ -82,6 +82,13 @@ entry/integration and pickups. Detailed T001–T009 notes are unchanged; old pri
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
 
+## SV46 unquoted "still in progress" ignored — 2026-11-17
+
+Application `3620ad5`. Owner "Yes, ignore it". A reading with intent "continue" and no quotes is
+read as no change instead of being refused; finished, cancel and unclear still need quotes.
+2,403 app tests; offline 24 of 24. **Not verified:** paid S6 and S4 (expect one reading call
+fewer on question turns and the SV44 drafted reply to be used).
+
 ## SV45 refusal reasons saved — 2026-11-17
 
 Application `14bcbda`. When our checks refuse a reading and ask again, the reason is saved with
