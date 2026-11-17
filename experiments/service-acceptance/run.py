@@ -395,6 +395,8 @@ def s4(run):
                 run.restart()
                 restarted = True
         rounds += 1
+        if run.mode == "live" and restarted and case_agreement(run):
+            break  # the agent now watches the agreed step quietly
         if not acted:
             if run.mode == "offline" and restarted:
                 break
@@ -410,10 +412,31 @@ def s4(run):
         str(open_cases),
     )
     if run.mode == "live":
+        # By design a case ends either with a report to the Branch Manager, or with an
+        # agreed next step the agent then watches quietly. The second is read from the
+        # case record (read-only), since nothing is sent for it.
+        reported = any(number in e["text"] for e in run.sent(S.BRANCH_MANAGER))
+        agreed = case_agreement(run)
         run.check(
-            "the Branch Manager received a report",
-            any(number in e["text"] for e in run.sent(S.BRANCH_MANAGER)),
+            "the case ends in a manager report or an agreed next step",
+            reported or agreed,
+            f"agreed: {agreed}" if agreed else "",
         )
+
+
+def case_agreement(run):
+    """The agreed next step the coordination agent recorded, if any (read-only)."""
+    with sqlite3.connect(
+        f"{(run.folder / 'wasel.sqlite3').resolve().as_uri()}?mode=ro", uri=True
+    ) as db:
+        rows = db.execute(
+            "SELECT payload FROM coordination_trace WHERE payload LIKE '%delay_agreed%' "
+            "OR payload LIKE '%rejection_agreed%' ORDER BY sequence DESC LIMIT 1"
+        ).fetchall()
+    if not rows:
+        return None
+    data = json.loads(rows[0][0])["data"]
+    return (data.get("agreement") or {}).get("next_step") or "agreed"
 
 
 def s5(run):

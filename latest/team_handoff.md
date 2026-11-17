@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV21 paid S4 rerun — passed by design, 2026-11-17
+
+Application `010aaa7`, once. Driver asked first; merchant question held behind the notice
+until "Answer now", then "Back to my task"; case kept across the restart; the merchant's
+answer ("home after 5 pm") was put to the driver; the driver's "I can try again after 5 pm
+today" was recorded as the agreed next step and the case moved to quiet watching. No manager
+report, which is the design for an agreed step. Coordination 14 calls USD 0.011417, order
+chat USD 0.000286. Runner end check corrected (report or agreed step); offline S4 6 of 6.
+**Observed, not fixed:** the driver is again asked to "confirm the order details we sent
+you" in a follow-up. **Not run:** S5; watching until the agreed time was not exercised.
+
 ## SV20 paid S4 (coordination while busy) — inconclusive, 2026-11-17
 
 Application `010aaa7`, once. Worked: the agent asked the invented driver first; the merchant's

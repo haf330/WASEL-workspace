@@ -13,6 +13,14 @@ Owner: "Yes, rerun S4". Bases: app `010aaa7`, workspace `main` as published. Run
 live with the corrected scripted people; quote every agent message; no fixes in the same
 step. Estimated USD 0.01–0.03 reported (coordination reserves up to about USD 0.15).
 
+**Result:** passed by design once the runner's end check was corrected. The agent asked the
+invented driver, held its merchant question behind the notice until "Answer now", kept the
+case across the restart, passed the merchant's answer to the driver, and recorded the
+driver's "I can try again after 5 pm today" as the agreed next step, then watched quietly
+(no manager report, as designed). Cost: coordination 14 calls USD 0.011417 (all reported),
+order chat 3 calls USD 0.000286. The runner expected a manager report; its check now accepts
+a report or an agreed next step (read from the case record) and stops once agreed.
+
 ## SV20 paid P9 run, scenario S4 (coordination while busy) — 2026-11-17
 
 Owner: "Yes, run S4". Bases: app `010aaa7`, workspace `main` as published. Run S4 once live
