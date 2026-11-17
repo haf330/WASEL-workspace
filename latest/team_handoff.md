@@ -30,6 +30,19 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV38 paid baseline S1–S4 — 2026-11-17
+
+Application `1112942`, owner "run s1 through s4", once each: 25 of 25, all passed. Order chat
+21 calls, USD 0.009874 reported; coordination USD 0.150 and pickup USD 0.0015 reserved (upper
+bounds). Order turns took 17–37 s: burst wait about 7 s, then model calls. **Finding:** the
+second-model review runs on every order turn that changes the order, not only the summary
+turn, and twice when it sends the proposal back for repair (S1 and S2 first turns: proposal,
+review, proposal, review). Each review call took 7–9 s, the largest single cost; proposal
+calls 2–5 s; the reply call 2–7 s, written only on some turns. Route checks add 0.4–1.0 s to
+the first call of each kind. The provider already reuses about 1,800 prompt tokens of the
+fixed instructions after the first call. Coordination turns took 19–33 s plus the 7 s wait
+(its model calls are not split out). Raw report: ignored `scratch/service-acceptance/sv38-baseline/`.
+
 ## SV38 faster replies, step 1: timings recorded — 2026-11-17
 
 Application `1112942`. Owner-agreed plan: measure; burst wait 7 s to about 4 s (revises MB1,

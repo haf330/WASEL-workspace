@@ -23,6 +23,10 @@ seconds and reused prompt tokens; every handled message or burst is timed in
 tests, Ruff and 11 README examples pass; offline connected run 24 of 24 with timings. The
 paid baseline run is not done (waits for the owner).
 
+**Baseline (owner: "run s1 through s4 and report once"):** S1–S4 live once, 25 of 25. Order
+turns 17–37 s; the review runs on every changing order turn (7–9 s per call, sometimes twice).
+Details in the handoff.
+
 ## SV37 follow up when an agreed step is overdue — 2026-11-17
 
 Owner: "Yes, follow up" (after S7). Bases: app `b3a04b1`, workspace `main` as published.
