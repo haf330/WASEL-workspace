@@ -13,6 +13,10 @@ Owner: "Yes, rerun them". Bases: app `813a17e`, workspace `main` as published. R
 and S5 once each live after the parcel and review changes; quote every agent message; no
 fixes in the same step. Estimated USD 0.02.
 
+**Result:** all three passed, 18 of 18; no failed turns. S1 kept the corrected 25 USD and
+the mid-turn address; S2 all Arabic with "نوع الخدمة: عادي"; S5 resolved El Hamra, route
+BM12, branch BEY-WH3. Order chat 29 calls USD 0.014260; geography USD 0.0095 reserved.
+
 ## SV32 paid S6 rerun after the review scope fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `813a17e`, workspace `main` as published. Run S6 once

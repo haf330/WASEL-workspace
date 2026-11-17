@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV33 paid recheck of S1, S2, S5 — all passed, 2026-11-17
+
+Application `813a17e`, once each after the parcel and review changes: 18 of 18, no failed
+turns. S1 English order with correction, mid-turn address, two-message approval and restart;
+S2 Arabic order, Arabic summary with the parcel type; S5 Beirut order resolved (El Hamra,
+BM12, BEY-WH3). Order chat USD 0.014260, geography USD 0.0095 reserved. With S3, S4 and S6,
+every P9 scenario now passes on the current application. Still open: speed (about 15–40 s
+per turn), the repeated confirmation request after the summary, the driver asked twice to
+confirm details, pickup's single route, H1 retirement.
+
 ## SV32 paid S6, fourth run — passed, 2026-11-17
 
 Application `813a17e`, once: 4 of 4. The agent asked the parcel question itself, accepted
