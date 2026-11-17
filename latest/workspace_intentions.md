@@ -18,6 +18,10 @@ back. Each action recorded with a typed name and time and applied exactly once. 
 offline with scripted answers; no paid calls. Not in scope: sign-in, observability,
 tracing, test-chat rewrite, Docker. Preserve the workbook.
 
+**Result:** application `cfa13c8`; 12 new checks, 2,349 app tests, 105 playground and
+checkpoint tests, Ruff and 11 README examples pass; one browser click-through on invented
+data. Docs and dashboard (53/87) updated. No paid calls. Gaps are in the handoff entry.
+
 ## SV4 coordination in the service, part P6 — implementation, 2026-11-17
 
 Owner accepted F1–F3 in `service_build_plan.md`. Bases: app `abb8618`, workspace `main` as

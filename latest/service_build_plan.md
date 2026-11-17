@@ -266,6 +266,14 @@ totals from data already saved, read through a layer a later dashboard can reuse
 **Done when.** Each stopped state from the tests appears on the page; each action moves the
 job to done exactly once and is recorded.
 
+**Status 2026-11-17:** implemented and checked offline. Differences from the plan: jobs now
+keep a reason code and the claimed message (schema 23) so the action follows from the stop;
+"record outcome" also covers our own unconfirmed submission and lookup records; a failed
+manual result can itself be resent once. Stops with no safe action yet (company validation
+blocked after confirmation, a changed confirmation, unexpected errors) are shown only; for
+a validation block the merchant is not told. Spending for pickup and coordination shows
+only their ledgers' reserved upper bounds.
+
 ## P8 Test chat becomes a client
 
 **Goal.** One composition, not two. The test chat shows and drives the service.

@@ -44,7 +44,9 @@ and `uvicorn`. Pickup (2026-11-17): `pickup_task.py`, `tests/integration/test_se
 Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 22
 (`staff_messages`, `staff_inbound`), `tests/integration/test_staff_takeover.py`; design in
 `latest/shared_number_discussion.md`. Coordination in the service (2026-11-17): wiring in
-`service.py` and `serve.py`, `tests/integration/test_service_coordination.py`.
+`service.py` and `serve.py`, `tests/integration/test_service_coordination.py`. Operations
+view (2026-11-17): `operations.py`, `operations_page.py`, routes in `http.py`, schema 23
+(`jobs` reason/claim/resends, `operations_actions`), `tests/integration/test_operations.py`.
 
 ## Service planning documents — 2026-11-16
 

@@ -26,9 +26,29 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 52 of 86.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 53 of 87.
 
-**Bases:** application `main` `e129b1c`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `cfa13c8`; workspace `main` (read the SHA from Git).
+
+## SV5 operations view, P7 — implemented offline, 2026-11-17
+
+Application `cfa13c8` (schema 23). Owner accepted G1 and G2; observability stays separate
+and deferred. `wasel_runtime/operations.py` (data and actions), `operations_page.py` (plain
+HTML), routes `GET /operations`, `GET /operations/state`, `POST /operations/actions`. Lists
+stopped jobs with a reason, failed bursts, timer errors, waiting coordination messages,
+staff-held conversations, model spending and recent actions. Actions: resend once and mark
+as told (unknown delivery), record created / not created after a manual check (unverified
+outcome, or our own unconfirmed submission or lookup record), pause, hand back. Each is
+recorded append-only with the typed name and time; a repeated form changes nothing. Jobs
+keep a reason code and the claimed message. This machine only (loopback client, localhost
+Host), per-process form token, foreign Origin refused. 12 new checks; 2,349 app tests, 105
+playground and checkpoint tests, Ruff, 11 README examples pass. Clicked through once in a
+browser on invented data (resend once). Dashboard 53/87. No paid calls.
+**Not done / not verified:** no sign-in, so the name is not proof; validation-blocked,
+changed-confirmation and unexpected stops have no action (merchant not told for a
+validation block); jobs stopped before schema 23 get no action; pickup and coordination
+spending shows reserved upper bounds only; no real model or real channel. Next: P8 (the
+test chat becomes a client), then P9.
 
 ## SV4 coordination in the service, P6 — connected offline, 2026-11-17
 
