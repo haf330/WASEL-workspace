@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SN1 shared WhatsApp number — design write-up, 2026-11-17
+
+Owner: the agent's WhatsApp number may also be used by company staff to text people; asked
+what balance to strike, then "Yes, write it up". Planning only: record the facts in the
+code, the reviewed common practice, a proposal (the agent steps back per person when staff
+write, and returns on hand-back or after a quiet period) and the choices for the owner in
+`latest/shared_number_discussion.md`; add the external question to the Talabetak list. No
+product code and no paid calls. No capability of Talabetak's WhatsApp tool is assumed.
+
 ## SV3 pickup in the service, part P5 — implementation, 2026-11-17
 
 Owner: "Yes, pickup". Bases: app `7298163`, workspace `main` as published. Build P5 of
