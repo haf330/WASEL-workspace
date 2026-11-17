@@ -28,19 +28,31 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `b2052be`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `e33d22f`; workspace `main` (read the SHA from Git).
 
 ## M138 customer and numbered-message reply anchors — 2026-11-17 (Moustafa)
 
-App `b2052be` (`WASEL` `main`, integrated cleanly onto `b9e87c9`). `FrontDoor` passes
+App `e33d22f` (`WASEL` `main`, rebased cleanly onto `18f8fa3`). `FrontDoor` passes
 `released_references` on combined outbox replies; `CaseCoordinator` builds `OrderAnchors`
 (unique customer names and original `(n)` positions) for `ReplyRouter`, `validate_decision`,
 and `SQLiteCoordinationStore.resolve_hold(..., anchored_case_ids=...)`. Verified after
 final edit: Ruff check/format (251 files), 11 README examples, and 118 targeted offline
 tests pass (routing, reply attribution, front door, coordination records). Earlier full
 suite ran 2,407 passed + 2 pre-existing Windows-only failures (`test_reply_timings.py`
-SQLite unlink lock, `test_coordination_decisions.py` TOML backslash escape) before fixing
-`joined(store, second)` in the new record test. Live routing acceptance remains open.
+SQLite unlink lock, `test_coordination_decisions.py` TOML backslash escape) before the
+rebase and fixing `joined(store, second)` in the new record test. Live routing acceptance
+remains open.
+
+## Single-response build handover — 2026-11-17
+
+`talabetak-build-access-package/README.md` now contains the complete fill-in request:
+source/hosting/authentication, record mapping, changes, messaging, rules, exact sample
+attachments and later live checks. Other package files are supporting references.
+Owner wants independent preparation then one return for connection/testing; no promise
+of zero clarification if essential inputs are missing. Hosting with WASEL is proposed,
+not company-approved. Coordination scope unchanged. Application base `b9e87c9`;
+links/coverage/whitespace checked, no runtime tests or deployment. Unrelated app edits,
+technical-contract edit and workbook preserved.
 
 ## Self-built integration request package — 2026-11-17
 
@@ -127,6 +139,26 @@ what we need and why. It covers WhatsApp/staff handover, delivery follow-up, ord
 entry/integration and pickups. Detailed T001–T009 notes are unchanged; old priority
 and provider claims removed from the sendable section. Plan references updated.
 Documentation only; application remains `bba5736`; no scope or dashboard status change.
+
+## SV48 fair coordination test — 2026-11-17
+
+Runner only (owner "Yes, fix the test"). S4 and S7 start at 10:00 Beirut time on the
+simulator's clock; the scripted people answer what each message asks from a few facts
+(`S4_FACTS`), combining matches, else "I don't know." (no more fixed lines in order, no filler).
+Offline 24 of 24. **Paid S4 once (owner "Yes, run S4"): 7 of 7, passed.** The case read
+naturally: 5 questions, each answered, ending in an agreed step ("The driver will try again
+after 5 pm today"). The order question turn used one call (drafted reply): 6.5 s in all
+(14.5 s at the baseline). Coordination: 6 replies handled, 17 calls, 187 s of model time;
+each reply is a short reading call (3–4 s), a deciding call (10–41 s; output up to 4,147
+tokens, mostly reasoning) and usually a second long call (5–18 s). People waited 22–63 s.
+Coordination USD 0.183 reserved (upper bound).
+
+## SV49 shortcut when the reading only lists missing details — 2026-11-17
+
+Application `18f8fa3`. A reading that lists only still-missing fields in `unresolved_fields`
+no longer blocks the drafted reply; a listed field with a saved value still does. 2 new checks;
+2,406 app tests; offline 24 of 24. Not yet checked with real models (the S4 run above
+started before this change).
 
 ## SV47 coordination investigation (read-only) — 2026-11-17
 

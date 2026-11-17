@@ -14,15 +14,34 @@ Owner: continue and finish quickly after publishing workspace `04f881c`. App bas
 release-position context, preserve validation checks, run offline tests, then make
 separate app/workspace commits and retry pushes. No live calls or big bench.
 
-**Result:** implemented and committed on app `b2052be` (merged onto `b9e87c9`). Added
+**Result:** implemented and committed on app `e33d22f` (rebased onto `18f8fa3`). Added
 `anchored_case_ids` to `SQLiteCoordinationStore.resolve_hold` and a `message.choice is None`
 guard in `CaseCoordinator.receive` so customer-name hold clarifications pass the storage
 check without relaxing un-anchored checks. Verified after final edit: Ruff lint/format
 (251 files), 11 README examples, and 118 targeted tests (`test_coordination_routing.py`,
 `test_reply_attribution.py`, `test_front_door.py`, `test_coordination_records.py`) pass.
-Full suite ran before the new test's `joined(store, second)` fix (2,407 passed; 2
-pre-existing Windows-only failures in `test_reply_timings.py` and
+Full suite ran before the rebase and the new test's `joined(store, second)` fix (2,407
+passed; 2 pre-existing Windows-only failures in `test_reply_timings.py` and
 `test_coordination_decisions.py`). No live model calls; dashboard remains unchanged.
+
+## One-response Talabetak build handover — intention, 2026-11-17
+
+Owner wants one simple fill-in package sufficient for independent preparation, then
+one return for live setup/testing, minimizing repeated questions. Bases: workspace
+`c31e44f`, application `b9e87c9`. Consolidate the build-access cover into one standalone
+form with precise attachment requests, record mappings, messaging examples, working
+rules and connection/hosting choices. Keep coordination-first scope and hosting with
+WASEL as a proposal pending company agreement. Separate build-now inputs from later
+credentials/live checks; do not promise unknowns can be implemented or zero follow-up.
+Retain supporting references; preserve unrelated application edits, contract edit
+and workbook. Documentation only; verify completeness/links and publish workspace.
+
+**Result:** consolidated the sendable request into one standalone form with five
+sections and an attachment checklist; marked earlier annexes as reference-only and
+updated entry links. Covers independent source-format preparation and later live
+setup, with unknowns explicitly blocking affected work. Reviewed all three living
+documents and product README; no product scope, status or dashboard change. Local
+links, coverage and staged whitespace/diff checked. No real company/model calls.
 
 ## Build-our-own integration request package — intention, 2026-11-17
 
@@ -190,6 +209,29 @@ existing questions, then commit and publish the workspace changes.
 grouped by topic. Detailed T001–T009 notes preserved unchanged. Updated the plan
 reference to the typing question. Reviewed topic coverage, numbering and diff; no
 application or dashboard scope/status change.
+
+## SV49 shortcut when the reading only lists missing details — 2026-11-17
+
+Owner: "Yes, make the shortcut fix". Bases: app and workspace `main` as published. In the
+SV44 plain-turn rule, accept `unresolved_fields` when every field it names is still not saved
+(the model uses it to list what is missing); a named field that has a saved value still sends
+the turn to the separate reply call. Issues and resolutions stay strict. Verify offline; a
+paid check needs its own go-ahead.
+
+**Result:** application `18f8fa3`; 2 new checks; 2,406 app tests; offline 24 of 24. Not
+checked with real models.
+
+## SV48 make the coordination test fair — 2026-11-17
+
+Owner: "Yes, fix the test". Bases: app and workspace `main` as published. Runner only
+(`experiments/service-acceptance/`), no product change: (1) S4 and S7 move the simulator
+clock to a fixed daytime (10:00 Beirut time) before the case starts, so "after 5 pm today" is
+still ahead; (2) the scripted people answer what they are asked: each person has a few facts
+matched to the question's words, several matches combine, and nothing matching gets "I don't
+know." instead of a filler line. Verify offline; one paid S4 run needs its own go-ahead.
+
+**Result:** runner only. Offline run 24 of 24; the S4 simulator clock read 10:00 Beirut time.
+Not yet run with real models.
 
 ## SV47 investigate coordination's slow turns and odd questions — 2026-11-17
 

@@ -7,7 +7,7 @@ number to ReplyRouter and its validator. Accept them alongside order numbers onl
 when they identify one of this person's open orders uniquely; support split replies
 and held-reply clarification by customer name. Keep exact-span and cross-case checks.
 Cover names, (1)/(2), and held clarification offline; no live run authorized.
-Implemented offline on app `b2052be` (`OrderAnchors`, front-door `released_references`,
+Implemented offline on app `e33d22f` (`OrderAnchors`, front-door `released_references`,
 `SQLiteCoordinationStore.resolve_hold(..., anchored_case_ids=...)`); live model check
 remains open.
 

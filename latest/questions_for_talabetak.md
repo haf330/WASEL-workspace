@@ -13,9 +13,10 @@ with the [proposed APIs/payloads](talabetak-coordination-package/technical-contr
 [handover/test checklist](talabetak-coordination-package/handover.md).
 
 If Talabetak would prefer us to build the data connection, use the
-[access and setup request](talabetak-build-access-package/README.md). It asks for
-source access, record definitions, update recovery, messaging and hosting arrangements;
-it does not assume these are available or replace the working-rule questions.
+[single fill-in handover](talabetak-build-access-package/README.md). Return that form
+with its requested attachments in one response. It includes source access, record
+mappings, messaging, working rules and hosting/setup; live credentials and joint
+connection checks can follow after preparation. Essential gaps remain explicit.
 
 The first round asks for six things:
 

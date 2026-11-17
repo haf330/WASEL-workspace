@@ -33,20 +33,62 @@ S3_YES = "yes, please send it"
 
 # S4 coordination while the merchant is busy.
 S4_ORDER = "New order for Karim Saad"
-S4_ANSWERS = {  # each person answers only messages about the case, in order
+# SV48: each person knows a few facts and answers what a message actually asks. A fact is
+# given when any of its words appear in the message (lower case); several facts combine.
+# Words are chosen so the message heading ("delivery delay") never matches by itself.
+# Nothing matching gets an honest "I don't know." The manager answers any message.
+S4_FACTS = {
     MERCHANT: (
-        "The customer told me she will be home after 5 pm today. The details you sent are correct.",
-        "Yes, delivering after 5 pm today is fine with her.",
+        (
+            (
+                "customer told",
+                "customer tell",
+                "customer say",
+                "customer said",
+                "what has the customer",
+            ),
+            "The customer told me she will be home after 5 pm today.",
+        ),
+        (("details", "correct", "wrong"), "The details you sent are correct."),
+        (
+            ("fine with", "ok with", "limit", "when can", "receive", "available"),
+            "Delivering after 5 pm today is fine with her; she gave no other limits.",
+        ),
     ),
     DRIVER: (
-        "I called the customer twice and nobody answered, so I kept the parcel.",
-        "I called at about 2 pm and again at 2:30 pm. The details you sent are correct.",
-        "I can try again after 5 pm today.",
+        (
+            ("what happened", "describe", "tell me what", "delivery attempt"),
+            "I called the customer twice and nobody answered, so I kept the parcel.",
+        ),
+        (("what time", "when did", "time did"), "I called at about 2 pm and again at 2:30 pm."),
+        (("ring", "busy", "switched off", "out of service"), "It rang with no answer both times."),
+        (("details", "correct", "wrong"), "The details you sent are correct."),
+        (
+            ("reach", "try again", "another attempt", "after 5", "go back", "still go"),
+            "I can try again after 5 pm today.",
+        ),
     ),
-    BRANCH_STAFF: ("The parcel is still with the driver, not on our shelf.",),
-    BRANCH_MANAGER: ("OK, have the driver try again after 5 pm today.",),
+    BRANCH_STAFF: (
+        (
+            ("shelf", "branch", "parcel", "where"),
+            "The parcel is still with the driver, not on our shelf.",
+        ),
+    ),
+    BRANCH_MANAGER: (((), "OK, have the driver try again after 5 pm today."),),
 }
-S4_NOTHING_MORE = "I have nothing more to add."  # once each list is used up, at most twice
+S4_UNKNOWN = "I don't know."
+S4_MAX_REPLIES = 6  # per person, so a run always ends
+DAYTIME_HOUR = 10  # S4 and S7 start at 10:00 Beirut time on the simulator's clock
+
+
+def s4_reply(who, message):
+    """What this person says to `message`, from their facts only."""
+    text = message.lower()
+    found = [
+        answer for words, answer in S4_FACTS[who] if not words or any(w in text for w in words)
+    ]
+    return " ".join(dict.fromkeys(found)) or S4_UNKNOWN
+
 
 # S5 English order with real geography (paid run only).
 S5_DETAILS = (

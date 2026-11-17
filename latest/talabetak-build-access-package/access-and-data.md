@@ -1,5 +1,8 @@
 # Access and information
 
+Supporting reference only. The [single fill-in handover](README.md) now contains the
+complete request to send and return; this file does not need to be filled separately.
+
 ## The systems and available access
 
 | Question | Answer or existing document |

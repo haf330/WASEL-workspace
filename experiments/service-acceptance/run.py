@@ -95,10 +95,27 @@ def write_settings(folder: Path, mode: str, port: int, *, geography: bool) -> Pa
     return path
 
 
+def set_daytime(path: Path) -> None:
+    """SV48: move the fresh simulator's clock to the next 10:00 Beirut time, so a scripted
+    "after 5 pm today" is still ahead whenever the run happens."""
+    from zoneinfo import ZoneInfo
+
+    beirut = ZoneInfo("Asia/Beirut")
+    now = datetime.now(beirut)
+    target = now.replace(hour=S.DAYTIME_HOUR, minute=0, second=0, microsecond=0)
+    if target <= now:
+        target += timedelta(days=1)
+    with sqlite3.connect(path) as db:
+        db.execute(
+            "UPDATE meta SET value=? WHERE key='offset'",
+            (str(int((target - now).total_seconds())),),
+        )
+
+
 class Run:
     """One scenario: its folder, its service process and what was said."""
 
-    def __init__(self, folder: Path, mode: str, *, geography=False):
+    def __init__(self, folder: Path, mode: str, *, geography=False, daytime=False):
         from wasel_core.memory.database import SQLiteDatabase
         from wasel_runtime.simulator.state import SimulatorState
 
@@ -108,6 +125,8 @@ class Run:
         self.settings = write_settings(folder, mode, self.port, geography=geography)
         SQLiteDatabase.initialize(folder / "wasel.sqlite3", dataset="synthetic")
         SimulatorState.initialize(folder / "simulator.sqlite3")
+        if daytime:
+            set_daytime(folder / "simulator.sqlite3")
         self.secret = secrets.token_urlsafe(24)
         self.base = f"http://127.0.0.1:{self.port}"
         self.http = httpx.Client(base_url=self.base, timeout=60)
@@ -371,8 +390,7 @@ def s4(run):
     run.quiet(run.burst_wait + 4)
     busy_from = len(run.sent(m))
     run.control("delay", number=number, reason="No Answer")
-    answers = {who: list(texts) for who, texts in S.S4_ANSWERS.items()}
-    spare = dict.fromkeys(answers, 2)  # "nothing more to add" at most twice each
+    answers = dict.fromkeys(S.S4_FACTS, 0)  # replies so far, per person (SV48)
     seen = {who: len(run.sent(who)) for who in answers}
     seen[m] = busy_from
     about = lambda entry: number in entry["text"]  # noqa: E731  (a message about the case)
@@ -400,16 +418,11 @@ def s4(run):
                 run.event(m, "tap", choice=ANSWER_NOW)
                 tapped = acted = True
                 continue
-            if not any(about(e) for e in new):
-                continue  # nothing asked about the case
-            if answers[who]:
-                text = answers[who].pop(0)
-            elif spare[who]:
-                spare[who] -= 1
-                text = S.S4_NOTHING_MORE
-            else:
-                continue
-            run.event(who, text=text)
+            asked = [e for e in new if about(e)]
+            if not asked or answers[who] >= S.S4_MAX_REPLIES:
+                continue  # nothing asked about the case, or this person has said enough
+            answers[who] += 1
+            run.event(who, text=S.s4_reply(who, asked[-1]["text"]))
             acted = True
             if who == S.BRANCH_MANAGER:
                 reported = True
@@ -557,8 +570,8 @@ def s6(run):
     run.check("the summary shows a normal parcel", "Parcel service: Normal" in summary)
 
 
-def answer_case(run, number, answers, spare, seen, *, rounds, until):
-    """Each scripted person answers messages about the case, in order, until `until()`."""
+def answer_case(run, number, answers, seen, *, rounds, until):
+    """Each scripted person answers what messages about the case ask, until `until()`."""
     about = lambda entry: number in entry["text"]  # noqa: E731
     for _ in range(rounds):
         run.quiet(run.burst_wait + 8)
@@ -568,16 +581,11 @@ def answer_case(run, number, answers, spare, seen, *, rounds, until):
         for who in answers:
             new = run.sent(who)[seen[who] :]
             seen[who] = len(run.sent(who))
-            if not any(about(e) for e in new):
+            asked = [e for e in new if about(e)]
+            if not asked or answers[who] >= S.S4_MAX_REPLIES:
                 continue
-            if answers[who]:
-                text = answers[who].pop(0)
-            elif spare[who]:
-                spare[who] -= 1
-                text = S.S4_NOTHING_MORE
-            else:
-                continue
-            run.event(who, text=text)
+            answers[who] += 1
+            run.event(who, text=S.s4_reply(who, asked[-1]["text"]))
             acted = True
         if not acted:
             run.control("run_now")
@@ -603,24 +611,20 @@ def s7(run):
     run.control("website_order", merchant="fixture-merchant")
     number = run.state()["company_orders"][-1]["number"]
     run.control("delay", number=number, reason="No Answer")
-    answers = {who: list(texts) for who, texts in S.S4_ANSWERS.items()}
-    spare = dict.fromkeys(answers, 2)
+    answers = dict.fromkeys(S.S4_FACTS, 0)
     seen = {who: len(run.sent(who)) for who in answers}
-    agreed = answer_case(
-        run, number, answers, spare, seen, rounds=12, until=lambda: case_agreement(run)
-    )
+    agreed = answer_case(run, number, answers, seen, rounds=12, until=lambda: case_agreement(run))
     run.check("the case reaches an agreed next step", bool(agreed), str(case_agreement(run)))
     if not agreed:
         return
     mark = max((seq for seq, _, _ in trace_kinds(run)), default=0)
     sent_before = run.after
     run.control("advance", hours=25)  # well past "after 5 pm today"; no company step added
-    answers[S.BRANCH_MANAGER] = list(S.S4_ANSWERS[S.BRANCH_MANAGER])
+    answers = dict.fromkeys(S.S4_FACTS, 0)  # a fresh allowance after the time passes
     answer_case(
         run,
         number,
         answers,
-        spare,
         seen,
         rounds=8,
         until=lambda: any(number in e["text"] for e in run.sent(S.BRANCH_MANAGER)),
@@ -814,7 +818,7 @@ def main(argv=None):
     before = ledgers() if args.mode == "live" else {}
     results = []
     for name in names:
-        run = Run(output / name, args.mode, geography=name == "S5")
+        run = Run(output / name, args.mode, geography=name == "S5", daytime=name in ("S4", "S7"))
         result = {"scenario": name, "status": "passed"}
         try:
             run.start()
