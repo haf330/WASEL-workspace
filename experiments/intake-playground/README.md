@@ -10,6 +10,11 @@ Dated notes from earlier previews (old ports, models, budgets and evidence) are 
 [HISTORY.md](HISTORY.md). Product intent and screen layout: [PRODUCT.md](PRODUCT.md),
 [DESIGN.md](DESIGN.md).
 
+**Newer test chat (2026-11-17, P8):** the application's single service now serves its own
+test chat (`python -m wasel_runtime --settings FILE serve --test-chat`, page `/test-chat`).
+It drives the real service; see `WASEL/docs/service.md`. This playground and its pages stay
+unchanged until the connected acceptance run (P9) passes, then they are retired (H1).
+
 ## Start
 
 From the workspace root, with the application's environment (`uv sync` in `WASEL/`):

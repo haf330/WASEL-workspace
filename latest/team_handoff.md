@@ -26,9 +26,26 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 53 of 87.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 54 of 88.
 
-**Bases:** application `main` `cfa13c8`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `e221ad8`; workspace `main` (read the SHA from Git).
+
+## SV6 test chat served by the service, P8 — implemented offline, 2026-11-17
+
+Application `e221ad8` (schema unchanged, 23). Owner accepted H1–H3. `serve --test-chat`
+serves `/test-chat` on this machine only: choose any invented sender, menu buttons, typing,
+taps and reply-to, all through the channel-event path; replies read from the saved channel;
+a small state and spending panel with a link to the operations page; simulator controls
+(handle waiting now, move the clock up to 240 h, add a website order, mark delayed, reject
+a cancel request). Same local-only rule as the operations page plus a per-process token.
+7 new checks; 2,356 app tests, 105 playground and checkpoint tests, Ruff, 11 README
+examples pass. One full invented order, a website order and a delay run in a browser with
+the scripted test model. Dashboard 54/88. No paid calls.
+**Not done / not verified:** no real-model use of the test chat; what the page typed is in
+memory only (lost on restart); the old playground and its tests stay until P9 (H1), so two
+compositions still exist; coordination reacts to the event buttons only when started with
+its paid model settings. Next: P9, one connected acceptance run (needs your go-ahead for
+paid calls).
 
 ## SV5 operations view, P7 — implemented offline, 2026-11-17
 

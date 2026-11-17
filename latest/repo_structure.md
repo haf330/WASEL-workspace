@@ -47,6 +47,9 @@ Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 2
 `service.py` and `serve.py`, `tests/integration/test_service_coordination.py`. Operations
 view (2026-11-17): `operations.py`, `operations_page.py`, routes in `http.py`, schema 23
 (`jobs` reason/claim/resends, `operations_actions`), `tests/integration/test_operations.py`.
+Test chat (2026-11-17): `test_chat.py`, `test_chat_page.py`, routes in `http.py`,
+`serve --test-chat`, `tests/integration/test_test_chat.py`. The workspace playground in
+`experiments/intake-playground/` stays until P9.
 
 ## Service planning documents — 2026-11-16
 

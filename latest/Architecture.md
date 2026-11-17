@@ -52,7 +52,10 @@ driver thread for company events and deadlines, serialized with merchant turns. 
 operations page (`wasel_runtime/operations.py`, P7) on this machine only lists stopped jobs
 with their reason, failed bursts, timer errors, waiting coordination messages, staff-held
 conversations and model spending, and offers only recorded actions (resend once, mark as
-told, record an outcome after a manual check, pause, hand back). No sign-in. See `service_build_plan.md` and `WASEL/docs/service.md`.
+told, record an outcome after a manual check, pause, hand back). No sign-in. With
+`serve --test-chat` the service also serves a simulator test chat (P8) that sends events as
+any invented sender through the channel-event path and has simulator controls; the older
+playground keeps its own wiring until P9. See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's

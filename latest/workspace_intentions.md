@@ -18,6 +18,10 @@ waiting messages now, move the simulator clock, create a cancellation rejection 
 in the simulator). Verify offline with scripted answers and in a browser; no paid calls.
 Old playground pages and their tests stay unchanged until P9. Preserve the workbook.
 
+**Result:** application `e221ad8`; 7 new checks, 2,356 app tests, 105 playground and
+checkpoint tests, Ruff and 11 README examples pass; one browser run with the scripted test
+model. Docs and dashboard (54/88) updated. No paid calls. Gaps are in the handoff entry.
+
 ## SV5 operations view, part P7 — implementation, 2026-11-17
 
 Owner accepted G1 and G2 (`service_build_plan.md`). Bases: app `e129b1c`, workspace `main`

@@ -301,6 +301,11 @@ data the service already saves (state, spending, a link to the operations page) 
 sender choice so other invented people can be played; the old field, check and geography
 trace panels stay only in the old pages.
 
+**Status 2026-11-17:** steps 1 and 2 implemented and checked offline and in a browser with
+the scripted test model. Controls: handle waiting now, move the simulator clock, add a
+website order, mark an order delayed, reject a cancel request. Step 3 (dropping old tests)
+waits for P9 as decided. What the page typed is kept in memory only and is lost on restart.
+
 ## P9 Connected acceptance run
 
 **Goal.** One repeatable run proves the whole service, replacing CP1's hand-joined runner.
