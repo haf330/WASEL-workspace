@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Second deployment increment (S2b) — intention, 2026-11-18
+
+Request: make the deployed SQLite container service safe to operate and upgrade on a cloud VPS.
+Bases: application `fcd1785`, workspace `66b681b`.
+Decisions (owner "ok go" to all four S2b recommendations):
+1. Add container-ready model configs under `deploy/` (`deploy/pickup-luna.toml`, `deploy/coordination-decision.toml`, `deploy/geography-luna.toml` writing ledgers/logs under `/data/usage/` and `/data/logs/`) and wire pickup and coordination into `deploy/service.toml` (leaving `geography_settings` commented out since the private routing reference is not in Git, and keeping `examples/*.toml` intact for local tests/docs).
+2. Add `db-backup` (`python -m wasel_runtime --settings ... db-backup`) using `sqlite3.Connection.backup()` to back up all existing configured SQLite files (`application_database`, `simulator_database`, `usage/` files, and configured model `usage_ledger`s) safely while the service is running.
+3. Keep schema upgrades explicit/manual (`db-backup` then `db-upgrade` before restarting with a newer image; fail fast at startup if `user_version != SCHEMA_VERSION` rather than auto-upgrading in `serve`).
+4. Keep `/operations` SSH-tunnel-only (`deploy/Caddyfile.example` keeps 404 outside `/channel/events` and `/health`, no reverse-proxy Basic Auth snippet).
+Planned actions: implement `db-backup`, container-ready `deploy/*.toml` configs, and offline tests in `WASEL/`; update `WASEL/README.md`, `WASEL/docs/service.md`, `latest/service_architecture_plan.md`, `latest/Architecture.md`, `latest/repo_structure.md`, `latest/implementation_plan.md`, `latest/team_handoff.md`, and `latest/implementation-progress-source.html` (keeping `service-container` white until the GitHub Actions `container` job is confirmed passing).
+Constraints: no live model calls; preserve untracked local files and `haf330`'s SV50–SV53 work (`service.py`/`operations.py`); commit app and workspace separately in Moustafa's name only.
+
 ## SV53 company connection step 2: switch it on — 2026-11-17
 
 Owner: "go ahead with step 2". Bases: app `ebef29e`, workspace `main` as published.
