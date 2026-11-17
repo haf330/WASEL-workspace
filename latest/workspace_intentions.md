@@ -12,6 +12,11 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, rerun S2". Bases: app `e2a456b`, workspace `main` as published. Run S2 once
 live, quote every agent message, no fixes in the same step. Estimated USD 0.01.
 
+**Result:** passed 5 of 5 checks; 9 calls, all OpenAI, USD 0.004620, no failed turns. The
+summary reached the merchant and the order was created. Observed: the summary's labels and
+headings are English for an Arabic-writing merchant (the runner's language check passed only
+because the Arabic name appears); first reply after 33 s.
+
 ## SV15 review checks only what the chat decides — fix, 2026-11-17
 
 Owner: "Yes, fix it" (after paid S2). Bases: app `bbb9a68`, workspace `main` as published.

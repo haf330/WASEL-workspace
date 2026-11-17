@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV16 paid S2 rerun — passed, 2026-11-17
+
+Application `e2a456b`, once. Arabic order to the company result with a restart: 5 of 5
+checks, 9 calls, OpenAI, USD 0.004620, no failed turns. The SV15 fix let the summary go out.
+**Observed, not fixed:** the order summary is in English (labels "Customer", "Phone",
+"Original address", "Order price", headings "SIMULATED COMPANY CHECKS · Review this order")
+while every other reply was Arabic; the runner's Arabic check is too weak to catch it. First
+reply after 33 s. **Not run:** S3, S4, S5.
+
 ## SV15 review scope fix — 2026-11-17
 
 Application `e2a456b`. With geography deferred, the review is told the address is checked
