@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV33 paid recheck of S1, S2 and S5 — 2026-11-17
+
+Owner: "Yes, rerun them". Bases: app `813a17e`, workspace `main` as published. Run S1, S2
+and S5 once each live after the parcel and review changes; quote every agent message; no
+fixes in the same step. Estimated USD 0.02.
+
 ## SV32 paid S6 rerun after the review scope fix — 2026-11-17
 
 Owner: "Yes, rerun S6". Bases: app `813a17e`, workspace `main` as published. Run S6 once
