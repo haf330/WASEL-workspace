@@ -12,6 +12,10 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, rerun S2". Bases: app `010aaa7`, workspace `main` as published. Run S2 once
 live, quote every agent message, no fixes in the same step. Estimated USD 0.005.
 
+**Result:** passed 5 of 5 (stricter Arabic label check included); 9 calls, OpenAI, USD
+0.004459, no failed turns. The whole summary was Arabic. Observed: the summary's closing line
+and the next message both ask for confirmation (in English chats too); first reply 33 s.
+
 ## SV17 summary in the merchant's language — fix, 2026-11-17
 
 Owner: "the summary should match what the merchant provided exactly" (after paid S2: Arabic

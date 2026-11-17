@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `bd7e34d`; workspace `main` (read the SHA from Git).
 
+## SV18 paid S2 after the language fix — passed, 2026-11-17
+
+Application `010aaa7`, once: 5 of 5, every message after the greeting in Arabic, labels
+included; 9 calls, OpenAI, USD 0.004459, no failed turns. **Observed, not fixed:** the
+summary ends with "confirm these details…" and the next message asks the same again (also
+in English); first reply after 33 s. **Not run:** S3, S4, S5.
+
 ## SV17 summary in the merchant's language — 2026-11-17
 
 Application `010aaa7`. Owner: "the summary should match what the merchant provided exactly".
