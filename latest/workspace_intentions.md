@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## SV25 paid S5 rerun with the parcel type — 2026-11-17
+
+Owner: "Yes, rerun S5". Bases: app `2ccbafa`, workspace `main` as published. Run S5 once live
+with real geography; quote every agent message; report whether the Beirut order gets a route.
+No fixes in the same step. Estimated a few cents.
+
 ## SV24 the order chat asks the parcel type — 2026-11-17
 
 Owner: "Yes, ask it" (after S5: Beirut has normal and bulky routes and the chat never asked).
