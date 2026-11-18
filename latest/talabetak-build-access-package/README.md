@@ -58,7 +58,7 @@ Please attach the complete status/reason list with meanings. Also explain:
 | Changes and recovery | Answer or reference |
 | --- | --- |
 | How can we retrieve new changes: automatic notifications, saved change log or checking records? Include formats, stable event/step IDs and ordering. | |
-| Can we recover every relevant change after a disconnection? State retention, how to resume, and what happens when the saved position is too old. |
+| Can we recover every relevant change after a disconnection? State retention, how to resume, and what happens when the saved position is too old. | |
 | Can we ask for the current position, so a first connection starts from now and never reads past changes? | |
 | How are corrections, deletions and several changes between checks represented? Are earlier steps retained? | |
 | How do we read large lists/histories in pages without missing records while data changes? How are unavailable, empty and failed reads distinguished? | |
@@ -94,6 +94,7 @@ Please describe the actual process. If a rule does not exist, mark it as undecid
 | Authority: who may agree another attempt/time, alternate receiver/address, branch collection, transfer, correction, return or cancellation; required approvals | |
 | Manager decision: how it is received, who carries it out, what company evidence proves completion, and overdue/conflicting-account handling | |
 | Staff takeover: when WASEL pauses, whether it may send anything during takeover, and how work is handed back | |
+| Messages: which language(s) to use with merchants, drivers and staff, and how WASEL should introduce itself | |
 
 ## 5. Attachments and final connection
 
