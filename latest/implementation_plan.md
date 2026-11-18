@@ -118,7 +118,12 @@ was not installed locally, so container build/smoke verification runs in CI). S2
 adds online `db-backup` (`sqlite3.Connection.backup()` across all existing configured SQLite
 files), container-ready `deploy/*.toml` model configs persisting ledgers/logs in `/data`, early
 schema-mismatch failure before model checks (keeping `db-upgrade` explicit), and CI container
-`db-backup` check; `/operations` remains SSH-tunnel-only.
+`db-backup` check; `/operations` remains SSH-tunnel-only. S2c (2026-11-18, app `60db56a`):
+adds versioned `manifest.json` on `db-backup`, offline `db-backup-verify`, safe `db-restore`
+(paired with a `serve` OS lock file, `--confirm-stopped`, schema checks, recovery dir,
+sidecar cleanup, and rollback), optional `WASEL_COMPANY_TOKEN` Compose forwarding + commented
+`[service.company_connection]` in `deploy/service.toml` (simulator stays default), and the
+VPS operations/recovery runbook with offline synthetic drills.
 
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
@@ -138,7 +143,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 55 of 91 tracked items (plus unverified container packaging kept white). Item counts are not estimates of effort or production
+count is 56 of 92 tracked items (plus unverified container packaging kept white). Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

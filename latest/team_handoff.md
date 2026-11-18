@@ -26,15 +26,36 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 55 of 91.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 56 of 92.
 
-**Bases:** application `main` `7f9be32`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `60db56a`; workspace `main` (read the SHA from Git).
 
-## Proposed S2c deployment recovery - 2026-11-18
+## S2c deployment recovery — 2026-11-18 (Moustafa)
 
-Scope confirmed by owner ("ok go"). Active reservation added below; implementation starting
-from app `7f9be32` and workspace `0c6c7f0` (`next_deployment_increment_prompt_2026-11-18.md`,
-`service_architecture_plan.md`).
+App `60db56a` (`WASEL` `main`). Owner S2c decisions (`service_architecture_plan.md`):
+`src/wasel_runtime/backup.py` and `__main__.py` add versioned `manifest.json` on `db-backup`
+(written only after all SQLite backups succeed, recording roles, relative paths, sizes,
+SHA-256 checksums, and actual SQLite schema/package headers), offline `db-backup-verify`
+(manifest, path-safety, checksum, and `PRAGMA integrity_check`), and safe `db-restore`
+(paired with `serve` exclusive OS lock `.wasel.sqlite3.serve.lock` in `serve.py`,
+`--confirm-stopped`, SQLite `BEGIN EXCLUSIVE` lock checks, exact schema enforcement by
+default plus `--allow-older-schema`, staged copies, recovery dir for replaced targets,
+`-wal`/`-shm`/`-journal` sidecars, and unbacked-up configured SQLite files, with automatic
+rollback or manual recovery reporting). `docker-compose.yml` and `.env.example` forward
+optional `WASEL_COMPANY_TOKEN` (default unset), `deploy/service.toml` adds a commented
+`[service.company_connection]` example (simulator stays default), `docs/service.md` and
+`README.md` add the VPS operations/recovery runbook, and `.github/workflows/checks.yml` adds
+`db-backup-verify` and stopped-writer `db-restore` CI checks. Verified offline: full suite on
+final Python code (2,451 passed + 2 pre-existing Windows-only failures in
+`test_reply_timings.py` and `test_coordination_decisions.py`); after final `checks.yml` edit,
+Ruff check/format (260 files), `deploy/service.toml config-check`, 11 README examples, 65
+targeted tests (`test_service.py`, `test_http_entry.py`, `test_operations.py`,
+`test_service_deployment.py`), and `uv build --offline` pass. Limits: Docker unavailable
+locally (`container` CI confirmation pending, so `service-container` stays white at 56 of
+92); automatic pruning, VPS provisioning, real company/Frinzo adapters, and live calls
+excluded. Note: standalone `test_service_company_connection.py` (untouched, `haf330` scope)
+showed a sub-millisecond `time.monotonic()` flake on `events_seconds=0.001` once before
+passing inside the full suite.
 
 ## S2b day-2 VPS SQLite operations — 2026-11-18 (Moustafa)
 
@@ -1191,7 +1212,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `7f9be32`, workspace `0c6c7f0` | Reserved; implementation starting |
+| Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Complete offline; CI container job & live VPS hosting pending |
 | Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Complete offline; CI container job & live VPS hosting pending |
 | Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `fcd1785` | Steps 1–2 complete offline; Frinzo sending next |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |

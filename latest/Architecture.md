@@ -87,7 +87,16 @@ SQLite backup (`wasel_runtime/backup.py`, `db-backup` via `sqlite3.Connection.ba
 configs under `deploy/` (`deploy/pickup-luna.toml`, `deploy/coordination-decision.toml`,
 `deploy/geography-luna.toml` persisting ledgers/logs under `/data`), early fail-fast schema
 checks before model-endpoint verification (keeping `db-upgrade` explicit), and an in-container
-`db-backup` check in CI. See `service_build_plan.md` and `WASEL/docs/service.md`.
+`db-backup` check in CI. S2c (2026-11-18, app `60db56a`) adds a versioned backup
+`manifest.json` (roles, relative paths, sizes, SHA-256 checksums, schema/package metadata),
+offline `db-backup-verify` (`PRAGMA integrity_check`), safe `db-restore` (exclusive `serve`
+OS lock file `.wasel.sqlite3.serve.lock` + `--confirm-stopped` + SQLite lock checks, schema
+compatibility enforcement with `--allow-older-schema`, staged replacement, recovery directory
+for replaced files, `-wal`/`-shm`/`-journal` sidecars, and unbacked-up configured SQLite files,
+plus rollback/manual recovery reporting), optional `WASEL_COMPANY_TOKEN` forwarding in
+`docker-compose.yml` / `.env.example` with a commented `[service.company_connection]` example
+in `deploy/service.toml`, and the VPS operations/recovery runbook. See `service_build_plan.md`
+and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's
