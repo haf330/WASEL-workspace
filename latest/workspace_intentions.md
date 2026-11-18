@@ -136,6 +136,14 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Live coordination load test — intention, 2026-11-18
+
+Owner (haf330): "Yes, build and run" the plan in `live_load_test_plan_2026-11-18.md`. Build a
+live load runner (real Luna, simulated company and messaging, scripted people answering from
+case facts) with average, peak and morning-burst phases; dry run with scripted models first,
+then one paid run (about 30 cases, USD 0.5–1). Measure reply waits, workers and queues, rate
+limits, cost and cache, correctness. No product change planned. Base app `2ffc09e`.
+
 ## Coordination prompt caching, backed by sources — intention, 2026-11-18
 
 Owner (haf330): "start with coordination first", and back the caching approach with official
