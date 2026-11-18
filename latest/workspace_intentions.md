@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M139 sustained load and independent recovery — intention, 2026-11-18
+
+Request (Moustafa): reproduce the completed `04b882c` runner (from `dd9a1aa`),
+then measure scheduled mixed intake and wake load on pinned app `009ea93`.
+Find the tested capacity bracket, compare one worker setting in alternating runs,
+and reconcile a fresh-process restart against prewritten expectations with a
+read-only checker. Workspace base `99de66c`. Use scripted models, invented workload,
+isolated SQLite and ignored evidence. Excludes app changes, SV61, service-acceptance
+and live providers.
+
 ## M139 saturation and process restart — intention, 2026-11-18
 
 Request (Moustafa): extend the workspace's offline load runner from `dd9a1aa`
