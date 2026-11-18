@@ -1,5 +1,30 @@
 # Stage 4 coordination discussion
 
+## M139 — bounded concurrency and per-person/per-case locking, 2026-11-18
+
+Owner: "ok go", accepting the three bounded-concurrency recommendations (app base `8f9f0d3`).
+- **Per-person & per-case locking (revises the global runtime/coordinator lock serialization):**
+  replace `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person `RLock`s
+  (`person_key`) for front-door turns, staff holds, and outbox hold/release, per-case `RLock`s
+  (`case_id`) for coordination wakes, and per-merchant poll locks (`merchant_id`). Enforce
+  strict lock order `case_lock` -> `person_lock` (never reverse): `coordination.receive`
+  releases `person_lock` after saving/attributing the reply and before acquiring `case_lock`.
+  Shared contacts serialize only attribution, outbound send/outbox, and silence-timer arming,
+  letting unrelated cases sharing a contact (e.g., Branch Manager) think concurrently. Keep a
+  mid-wake watermark re-check before cancelling a `WAKE` deadline and non-blocking claim-and-skip
+  in timer sweeps.
+- **Bounded pools & backpressure:** default `max_turn_workers = 8` (order/pickup turns) and
+  `max_coordination_workers = 4` (coordination wakes) in `ServiceSettings`, keeping `serve`
+  single-process (`.wasel.sqlite3.serve.lock` stays). Excess bursts/wakes stay queued durably
+  in `topic_pending` and `coordination_deadlines` without rejecting messages or spawning
+  unbounded threads.
+- **SQLite WAL & observability:** enable `PRAGMA journal_mode=WAL` and a `5.0 s` default busy
+  timeout on service SQLite files (`application_database`, `simulator_database`, usage/timing
+  DBs; explicit test overrides intact), wrap direct-connect writes (`ConfirmedOrders._phase`,
+  `IntakeUsage`) in `BEGIN IMMEDIATE` without adding hidden commit retries (`UnknownCommit`
+  stays strict), and expose aggregate-only worker/queue/lock-wait metrics on `/health` and
+  `/operations`. Verify offline first; any live model call needs separate approval.
+
 ## M138 - customer and numbered-message reply anchors, 2026-11-17
 
 Owner request: pass each open case's customer name and any combined-message item

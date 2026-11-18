@@ -252,6 +252,23 @@ Source: owner "ok go" to the S2c deployment recovery plan and safety choices.
   and verify backup, verification, upgrade, and rollback restore offline with synthetic
   SQLite data.
 
+## Owner decisions for bounded concurrency (M139) — 2026-11-18
+
+Source: owner "ok go" to the bounded-concurrency and per-person/per-case locking choices.
+
+- **Deployment settings (`ServiceSettings`):** add `max_turn_workers = 8` (concurrent
+  order/pickup turns across distinct people) and `max_coordination_workers = 4` (concurrent
+  coordination case wakes across distinct cases) under `[service]`, while keeping `serve`
+  single-process (`.wasel.sqlite3.serve.lock` stays) and `ConfirmedOrders` single-worker by
+  default. Excess bursts and wakes stay durably queued in `topic_pending` / `coordination_deadlines`.
+- **SQLite concurrency:** `Service` startup enables `PRAGMA journal_mode=WAL` on
+  `application_database`, `simulator_database`, `UsageLedger`, `IntakeUsage`, and `TurnTimings`,
+  with a `5.0 s` default busy timeout (`UnknownCommit` / no-hidden-commit-retry preserved).
+- **Observability:** `/health` (aggregate-only, no customer/order data) and `/operations`
+  expose `active_turn_workers`, `max_turn_workers`, `pending_burst_people`,
+  `active_coordination_workers`, `max_coordination_workers`, `pending_coordination_wakes`, and
+  `lock_wait_failures`.
+
 ## Sources (reviewed 2026-11-16)
 
 - LangGraph persistence and durable execution: https://docs.langchain.com/oss/python/langgraph/durable-execution
