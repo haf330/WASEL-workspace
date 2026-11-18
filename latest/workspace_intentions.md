@@ -13,6 +13,8 @@ Request (Moustafa): find independent work while M139 verification runs and provi
 Bases: app 8f9f0d3, workspace f13ff7f. Draft a workspace-only offline capacity-test
 prompt in chat. Keep the running verification and application checkout untouched.
 
+**Result:** drafted an isolated scripted workload and report prompt. Baseline and M139 comparison runs are future work.
+
 ## Bounded concurrency & per-person/per-case locking — intention, 2026-11-18
 
 Request (Moustafa): replace the global `FrontDoorRuntime.lock` and `CaseCoordinator.lock`
