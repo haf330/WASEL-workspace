@@ -22,6 +22,22 @@ C1–C5 already work against the simulator, `after=LATEST` and `after=START`, an
 matter. Checklist gets a response header and clear W1 labels; rules form asks message
 language and how WASEL introduces itself. 13 JSON examples and all links checked.
 
+## Talabetak meeting changes (TM1–TM6) — intention, 2026-11-18
+
+Owner, after the Talabetak meeting (2026-11-18): Frinzo is confirmed and Talabetak will build
+real APIs. Decisions: TM1 order intake needs only name, phone, address and amount; WASEL no
+longer asks or requires bulky/heavy (Talabetak staff decide on receipt); if the merchant says
+it, it is kept as a note. TM2 the merchant may give special instructions; kept in their words,
+optional, shown in the summary and sent with the order. TM3 geography stays but gets an on/off
+switch on the operations page, off by default, remembered across restarts, affecting orders
+confirmed after a change; when off, orders go without area/route for staff to route. TM4 a
+pickup request needs the ready time and the vehicle (car or motorcycle, two buttons) before
+it is sent. TM5 then WASEL sends orders, time and vehicle and tells the merchant it was sent;
+driver-assignment updates wait for Talabetak's API. TM6 supersedes the required parcel
+question (order_host `require_parcel_service=True`). Plan: implement TM1–TM5 with offline
+tests, one live real-model run each for intake and pickup, docs and dashboard. Bases: app
+`055faed`, workspace `f85a5c3`.
+
 ## WhatsApp test bridge (SV60) — intention, 2026-11-18
 
 Request (haf330): test WASEL from real WhatsApp phones before showing Talabetak. Owner
