@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Standalone offline service load test - intention, 2026-11-18
+
+Bases: app 8f9f0d3, workspace 027ae25. Build an isolated workspace runner with scripted
+models and a fixed HTTP workload. Verify a small fixture, then compare the committed
+baseline and published M139 with matching settings. Keep output in scratch. Zero live
+calls and no edits to the shared app checkout, acceptance runner, or verification jobs.
+
 ## Parallel capacity-test prompt - intention, 2026-11-18
 
 Request (Moustafa): find independent work while M139 verification runs and provide a prompt.
