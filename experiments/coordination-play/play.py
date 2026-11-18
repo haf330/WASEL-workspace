@@ -282,6 +282,18 @@ class Play:
                 "UPDATE meta SET value=CAST(value AS INTEGER)-? WHERE key='offset'", (elapsed,)
             )
 
+    def _person(self, role):
+        """The contact the agent writes to for this role. Since app fc85ab3 the simulated company
+        gives the merchant its chat number for delays, while rejections keep the synthetic contact
+        (SV63 runner fix); use whichever thread exists."""
+        if role == "merchant":
+            for candidate in (person(role), probe.person(role).model_copy(
+                update={"recipient_reference": "fixture-merchant-sender"}
+            )):
+                if self.store.find_thread(candidate) is not None:
+                    return candidate
+        return person(role)
+
     def _coordinator(self):
         return self.factory(
             self.store, self.messaging, self.company, self.policy, self.company.state.now
@@ -357,7 +369,7 @@ class Play:
 
     def _threads(self):
         for role in PEOPLE.values():
-            thread = self.store.find_thread(person(role))
+            thread = self.store.find_thread(self._person(role))
             if thread is not None:
                 yield role, self.store.thread_messages(thread.thread_id)
 
@@ -443,7 +455,7 @@ class Play:
         waiting = [
             LABELS[role]
             for role in PEOPLE.values()
-            if (thread := self.store.find_thread(person(role))) and thread.thread_id in threads
+            if (thread := self.store.find_thread(self._person(role))) and thread.thread_id in threads
         ]
         lines.append(f"Agent is waiting on: {', '.join(waiting) or 'nobody'}")
         for deadline in self._pending():
@@ -717,7 +729,7 @@ class Play:
     async def reply(self, who: str, text: str) -> str:
         """Returns an explanation if the reply did not reach the case."""
         result = await self._coordinator().receive(
-            person(PEOPLE[who]), text, dedupe_key=str(uuid4())
+            self._person(PEOPLE[who]), text, dedupe_key=str(uuid4())
         )
         self.save()
         if result.status == "unknown_person":

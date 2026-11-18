@@ -58,4 +58,7 @@ written tokens and real cost per kind of work.
   reuse across wakes will be lower than in S4; reuse within a wake (two decide calls in a
   row) stays. The instructions stay warm while traffic is steady.
 - The order chat is unchanged (smaller prompts, separate decision). The same method applies.
-- Not yet run: the coordination question sets (they need the owner's go-ahead).
+- Decision check (owner "Yes, run them"): the three question sets, 3 samples each, after the
+  change: cancellation R169 36 of 36 acceptable (before 35 of 36), delay R170 22 acceptable and
+  2 other (an extra company read; before 24 of 24), over-asking R171 15 of 15 (before 13 of 15).
+  No unacceptable answer. Reuse 80–86%; USD 0.057 for 75 calls.

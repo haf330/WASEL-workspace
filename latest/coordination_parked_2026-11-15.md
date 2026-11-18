@@ -28,9 +28,9 @@ Build first (free; rebuild after CR9 added labels to coordination messages, 2026
 
 | Set | Build | Last result |
 | --- | --- | --- |
-| Cancellation, 12 points | `experiments/coordination-chain/open/question_set/build.py OUT` | R157: 35 of 36 acceptable |
-| Delay, 8 points | `experiments/coordination-delay-set/build.py OUT` | R167: 24 of 24 |
-| Over-asking, 5 points | `... build.py OUT --points .../overasking.json` | R166: 13 of 15 |
+| Cancellation, 12 points | `experiments/coordination-chain/open/question_set/build.py OUT` | R169 (SV63): 36 of 36 acceptable |
+| Delay, 8 points | `experiments/coordination-delay-set/build.py OUT` | R170 (SV63): 22 acceptable, 2 other |
+| Over-asking, 5 points | `... build.py OUT --points .../overasking.json` | R171 (SV63): 15 of 15 |
 | Router, 21 + 18 replies | `experiments/coordination-router-set/run.py OUT --luna-only [--set heldout.json]` | M127: 11/14 and 8/12 right, 0 wrong |
 
 Offline: `uv run pytest -q` in `WASEL/` (2,146) and the play runner tests (27).

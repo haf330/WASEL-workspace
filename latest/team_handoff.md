@@ -39,7 +39,11 @@ USD 0.004) confirmed it on Azure. Decide/report calls now send background, each 
 then the current state, with a `cache_control` marker before the state; same keys and values.
 The adapter records `cache_write_tokens`; the runner adds a written column. 2,492 tests; offline
 S1–S4 pass; **paid S4 once: 7/7, reuse 77% (44% before), input cost about halved, total about
-the same (more output this run).** Not run: coordination question sets (owner go-ahead).
+the same (more output this run).** Question sets (owner "Yes, run them", 3 samples): R169
+cancellation 36/36, R170 delay 22 acceptable + 2 other (extra company read), R171 over-asking
+15/15; no unacceptable; reuse 80–86%; USD 0.057. The delay sets had stopped building after
+`fc85ab3` (play tool answered as the old merchant contact); `play.py` now uses the contact the
+agent wrote to. Pre-existing play test failure (d5 call count) left as is.
 Order chat unchanged. The service-load runner's fake reads the split input.
 
 ## SV62 prompt caching finding and run fixes — 2026-11-18 (haf330)

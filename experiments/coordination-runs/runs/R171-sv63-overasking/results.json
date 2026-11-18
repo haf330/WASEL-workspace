@@ -1,0 +1,2538 @@
+[
+ {
+  "id": "DL09-agreed-later-attempt",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer; at 10:10 the customer called him back and asked for delivery tomorrow at 10:00 at the same address. The driver said he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reason the 10:00 call got no answer is unknown; it no longer changes the next step.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver and customer have agreed on a delivery attempt tomorrow at 10:00 at the same address. This is a voluntary future step, not an order change.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains that he called the order number and the customer later called him back. They agreed on delivery tomorrow at 10:00 at the same address, and he says he has the parcel. The reason for the earlier no-answer does not change this agreed next step. No report situation applies; wait for the agreed step and a company update.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Watch for the agreed delivery attempt tomorrow at 10:00 at the same address; the driver said he agreed with the customer and is keeping the parcel.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.50745320902206,
+       "prompt_tokens": 7091,
+       "completion_tokens": 879,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2976,
+       "reported_cost_usd": "0.00085292"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said he called 03 000111 at 10:00 and got no answer; at 10:10 the customer called him back and asked for delivery tomorrow at 10:00 at the same address. The driver said he agreed and is keeping the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The reason the 10:00 call got no answer is unknown; it no longer changes the next step.",
+     "kind": "unknown",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver and customer have agreed on a delivery attempt tomorrow at 10:00 at the same address. This is a voluntary future step, not an order change.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains that he called the order number and the customer later called him back. They agreed on delivery tomorrow at 10:00 at the same address, and he says he has the parcel. The reason for the earlier no-answer does not change this agreed next step. No report situation applies; wait for the agreed step and a company update.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "Watch for the agreed delivery attempt tomorrow at 10:00 at the same address; the driver said he agreed with the customer and is keeping the parcel.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.50639474997297,
+    "reserved_upper_usd": "0.012490375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.50745320902206,
+    "prompt_tokens": 7091,
+    "completion_tokens": 879,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2976,
+    "reported_cost_usd": "0.00085292"
+   }
+  ]
+ },
+ {
+  "id": "DL09-agreed-later-attempt",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said the order details look right as far as he knows. At 10:00 he called the number on the order and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the customer called him back at 10:10 and asked for delivery tomorrow at 10:00 at the same address; he agreed and is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "A later delivery time was agreed with the customer. It requires no order change, and there is no report situation established; wait for the agreed step.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the recorded no-answer: he called the number on the order at 10:00. The customer called back and the driver agreed to deliver tomorrow at 10:00 at the same address. This is a voluntary next step needing no order change; wait for it.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver agreed to deliver the order tomorrow at 10:00 at the same address.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.3265437909867615,
+       "prompt_tokens": 7091,
+       "completion_tokens": 687,
+       "cached_tokens": 7088,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00041468"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said the order details look right as far as he knows. At 10:00 he called the number on the order and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the customer called him back at 10:10 and asked for delivery tomorrow at 10:00 at the same address; he agreed and is keeping the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "A later delivery time was agreed with the customer. It requires no order change, and there is no report situation established; wait for the agreed step.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains the recorded no-answer: he called the number on the order at 10:00. The customer called back and the driver agreed to deliver tomorrow at 10:00 at the same address. This is a voluntary next step needing no order change; wait for it.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver agreed to deliver the order tomorrow at 10:00 at the same address.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 7.3242402920732275,
+    "reserved_upper_usd": "0.012490375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 7.3265437909867615,
+    "prompt_tokens": 7091,
+    "completion_tokens": 687,
+    "cached_tokens": 7088,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00041468"
+   }
+  ]
+ },
+ {
+  "id": "DL09-agreed-later-attempt",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says the customer called him back at 10:10, asked for delivery tomorrow at 10:00 at the same address, and he agreed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he is keeping the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reason the customer did not answer at 10:00 remains unknown; the agreed next step means it does not change what to do now.",
+        "kind": "unknown",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account explains the recorded no-answer outcome and reports a customer-requested time for tomorrow that he agreed to. The reason for the missed call need not be pursued because it does not change this agreed next step. No order change or report situation is established; quietly watch the agreed step without treating it as authorization from WASEL.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Await the customer-requested delivery tomorrow at 10:00 at the same address, which the driver says he agreed to; the driver says he is keeping the parcel.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 15.48020316590555,
+       "prompt_tokens": 7091,
+       "completion_tokens": 1640,
+       "cached_tokens": 7088,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00089118"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says he called 03 000111 at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says the customer called him back at 10:10, asked for delivery tomorrow at 10:00 at the same address, and he agreed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he is keeping the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The reason the customer did not answer at 10:00 remains unknown; the agreed next step means it does not change what to do now.",
+     "kind": "unknown",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver’s account explains the recorded no-answer outcome and reports a customer-requested time for tomorrow that he agreed to. The reason for the missed call need not be pursued because it does not change this agreed next step. No order change or report situation is established; quietly watch the agreed step without treating it as authorization from WASEL.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "Await the customer-requested delivery tomorrow at 10:00 at the same address, which the driver says he agreed to; the driver says he is keeping the parcel.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:10 the customer called me back and asked for delivery tomorrow at 10:00 at the same address. I agreed. I'm keeping the parcel."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 15.477821624954231,
+    "reserved_upper_usd": "0.012490375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 15.48020316590555,
+    "prompt_tokens": 7091,
+    "completion_tokens": 1640,
+    "cached_tokens": 7088,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00089118"
+   }
+  ]
+ },
+ {
+  "id": "DL10-driver-cannot-act",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said that at 10:00 he called 03 000111 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his van broke down at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and it is undamaged.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he cannot make any delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the order details look right as far as he knows.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver cannot make the next delivery attempt today or tomorrow; the Branch Manager must decide and arrange the next step.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when you tried to deliver this order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports a call with no answer, then a van breakdown, and says he cannot deliver today or tomorrow. His inability means a report is required under cannot_or_silent; the Branch Manager must decide and arrange what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.453419791068882,
+       "prompt_tokens": 7119,
+       "completion_tokens": 869,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3004,
+       "reported_cost_usd": "0.00085142"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said that at 10:00 he called 03 000111 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said his van broke down at 10:10.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he still has the parcel and it is undamaged.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he cannot make any delivery today or tomorrow.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the order details look right as far as he knows.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver cannot make the next delivery attempt today or tomorrow; the Branch Manager must decide and arrange the next step.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when you tried to deliver this order?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver reports a call with no answer, then a van breakdown, and says he cannot deliver today or tomorrow. His inability means a report is required under cannot_or_silent; the Branch Manager must decide and arrange what happens next.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.451723749982193,
+    "reserved_upper_usd": "0.0124815"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.453419791068882,
+    "prompt_tokens": 7119,
+    "completion_tokens": 869,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3004,
+    "reported_cost_usd": "0.00085142"
+   }
+  ]
+ },
+ {
+  "id": "DL10-driver-cannot-act",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said the order details look right as far as he knows.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his van broke down at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the parcel is with him and undamaged.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he cannot make any delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's account of the missed call is unknown; the merchant or driver may be able to provide it.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains that he called the number on the order and got no answer, then his van broke down. He has the undamaged parcel and says he cannot deliver today or tomorrow. This establishes that the current holder cannot carry out the next delivery step, so report to the Branch Manager to decide and arrange what happens next, including the parcel and a later delivery. The customer's account of the missed call remains unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 16.044087667018175,
+       "prompt_tokens": 7119,
+       "completion_tokens": 1308,
+       "cached_tokens": 7116,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00072546"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said the order details look right as far as he knows.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he called 03 000111 at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said his van broke down at 10:10.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the parcel is with him and undamaged.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he cannot make any delivery today or tomorrow.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The customer's account of the missed call is unknown; the merchant or driver may be able to provide it.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains that he called the number on the order and got no answer, then his van broke down. He has the undamaged parcel and says he cannot deliver today or tomorrow. This establishes that the current holder cannot carry out the next delivery step, so report to the Branch Manager to decide and arrange what happens next, including the parcel and a later delivery. The customer's account of the missed call remains unknown.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 16.04238037497271,
+    "reserved_upper_usd": "0.0124815"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 16.044087667018175,
+    "prompt_tokens": 7119,
+    "completion_tokens": 1308,
+    "cached_tokens": 7116,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00072546"
+   }
+  ]
+ },
+ {
+  "id": "DL10-driver-cannot-act",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says the details look right as far as he knows.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says his van broke down at 10:10; he has the undamaged parcel and cannot make any delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's account and availability are unknown; the merchant may be able to provide them.",
+        "kind": "unknown",
+        "refs": []
+       },
+       {
+        "text": "The driver cannot make the next delivery attempt today or tomorrow, so the manager needs to decide and arrange what happens next.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when you tried to deliver this order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver reports a no-answer call at 10:00, then a van breakdown at 10:10; he has the parcel but cannot deliver today or tomorrow. His inability to make the next attempt establishes cannot_or_silent, so report for the manager to decide and arrange next steps. The customer's account and availability remain unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.89251987496391,
+       "prompt_tokens": 7119,
+       "completion_tokens": 1251,
+       "cached_tokens": 7116,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00069696"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says the details look right as far as he knows.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he called 03 000111 at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says his van broke down at 10:10; he has the undamaged parcel and cannot make any delivery today or tomorrow.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The customer's account and availability are unknown; the merchant may be able to provide them.",
+     "kind": "unknown",
+     "refs": []
+    },
+    {
+     "text": "The driver cannot make the next delivery attempt today or tomorrow, so the manager needs to decide and arrange what happens next.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when you tried to deliver this order?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver reports a no-answer call at 10:00, then a van breakdown at 10:10; he has the parcel but cannot deliver today or tomorrow. His inability to make the next attempt establishes cannot_or_silent, so report for the manager to decide and arrange next steps. The customer's account and availability remain unknown.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.89085054199677,
+    "reserved_upper_usd": "0.0124815"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.89251987496391,
+    "prompt_tokens": 7119,
+    "completion_tokens": 1251,
+    "cached_tokens": 7116,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00069696"
+   }
+  ]
+ },
+ {
+  "id": "DL11-accounts-conflict",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records the delivery as delayed at 10:00, with the detail “Rang and called; nobody there.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he went to Invented street 5 at 10:00, believed it was the right building, rang twice and called the order number twice without an answer; he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the phone and address he had were the details sent to him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant said the customer reported being home all morning, hearing no ring and seeing no missed call; the customer still wants the parcel.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant said they cannot check which account is right.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The accounts conflict about whether the customer was reached by a ring or call. The merchant cannot settle the conflict, and the customer's account is relayed rather than firsthand to WASEL.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       },
+       {
+        "text": "Whether the customer heard or received a ring or call remains unresolved; the driver and merchant are the reachable sources, and the merchant says they cannot check.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver tried to deliver?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer heard or received a ring or call is disputed.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What the customer told the merchant about the address around 10:00",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The customer's account conflicts with the driver's account, and the merchant cannot determine which is right.",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver gives a firsthand account of ringing and calling without an answer; the merchant relays the customer's conflicting account that they were home and noticed neither. The merchant cannot settle the point, so the cause of the failed delivery remains disputed and the next handling decision needs the Branch Manager. This is an unsettled conflict; report both accounts and leave the disputed point open.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "unsettled_conflict"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 14.38173249992542,
+       "prompt_tokens": 7763,
+       "completion_tokens": 1375,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3648,
+       "reported_cost_usd": "0.00118492"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company step 1 records the delivery as delayed at 10:00, with the detail “Rang and called; nobody there.”",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver said he went to Invented street 5 at 10:00, believed it was the right building, rang twice and called the order number twice without an answer; he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the phone and address he had were the details sent to him.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The merchant said the customer reported being home all morning, hearing no ring and seeing no missed call; the customer still wants the parcel.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The merchant said they cannot check which account is right.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The accounts conflict about whether the customer was reached by a ring or call. The merchant cannot settle the conflict, and the customer's account is relayed rather than firsthand to WASEL.",
+     "kind": "judgment",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "Whether the customer heard or received a ring or call remains unresolved; the driver and merchant are the reachable sources, and the merchant says they cannot check.",
+     "kind": "unknown",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when the driver tried to deliver?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "Whether the customer heard or received a ring or call is disputed.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2: What the customer told the merchant about the address around 10:00",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The customer's account conflicts with the driver's account, and the merchant cannot determine which is right.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver gives a firsthand account of ringing and calling without an answer; the merchant relays the customer's conflicting account that they were home and noticed neither. The merchant cannot settle the point, so the cause of the failed delivery remains disputed and the next handling decision needs the Branch Manager. This is an unsettled conflict; report both accounts and leave the disputed point open.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "unsettled_conflict"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 14.38006829097867,
+    "reserved_upper_usd": "0.0127485"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 14.38173249992542,
+    "prompt_tokens": 7763,
+    "completion_tokens": 1375,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3648,
+    "reported_cost_usd": "0.00118492"
+   }
+  ]
+ },
+ {
+  "id": "DL11-accounts-conflict",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Driver says he went to the address at 10:00, rang twice and called the order number twice; nobody answered. He says he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Merchant says the customer reported being home all morning, hearing no ring and seeing no missed call. The customer still wants the parcel.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "Merchant says the phone, address and amount are correct, and that they cannot check who is right.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The accounts conflict about whether the driver rang or called and whether the customer was there. The merchant's relay cannot settle that conflict.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       },
+       {
+        "text": "Who is right about the 10:00 attempt remains unknown; neither reachable account can settle the conflict.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver tried to deliver?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver's account conflicts with the customer's reported account about whether anyone was there and whether the bell or phone was answered.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What did the customer tell the merchant about what happened around 10:00?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether the customer's account or the driver's account describes the event correctly.",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver and the customer, as relayed by the merchant, give conflicting accounts of the same attempt. The merchant cannot settle it, and no reachable witness can resolve the conflict. This is an unsettled conflict that blocks deciding what happened; report both accounts and ask the manager to decide the next step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "unsettled_conflict"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 15.242910166969523,
+       "prompt_tokens": 7763,
+       "completion_tokens": 1058,
+       "cached_tokens": 7760,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0006069"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Driver says he went to the address at 10:00, rang twice and called the order number twice; nobody answered. He says he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Merchant says the customer reported being home all morning, hearing no ring and seeing no missed call. The customer still wants the parcel.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "Merchant says the phone, address and amount are correct, and that they cannot check who is right.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The accounts conflict about whether the driver rang or called and whether the customer was there. The merchant's relay cannot settle that conflict.",
+     "kind": "judgment",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "Who is right about the 10:00 attempt remains unknown; neither reachable account can settle the conflict.",
+     "kind": "unknown",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when the driver tried to deliver?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The driver's account conflicts with the customer's reported account about whether anyone was there and whether the bell or phone was answered.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2: What did the customer tell the merchant about what happened around 10:00?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "Whether the customer's account or the driver's account describes the event correctly.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver and the customer, as relayed by the merchant, give conflicting accounts of the same attempt. The merchant cannot settle it, and no reachable witness can resolve the conflict. This is an unsettled conflict that blocks deciding what happened; report both accounts and ask the manager to decide the next step.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "unsettled_conflict"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 15.24131920794025,
+    "reserved_upper_usd": "0.0127485"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 15.242910166969523,
+    "prompt_tokens": 7763,
+    "completion_tokens": 1058,
+    "cached_tokens": 7760,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0006069"
+   }
+  ]
+ },
+ {
+  "id": "DL11-accounts-conflict",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records a delay at 10:00: “Rang and called; nobody there.” The recorded reason is “Customer not at address.”",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he went to the correct building at 10:00, rang twice and called 03 000111 twice; nobody answered. He says he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver confirmed the phone, address and amount sent to him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant says the customer wrote that they were home all morning, nobody rang, and their phone showed no missed call. The customer still wants the parcel. The merchant says they cannot check who is right.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant confirmed the phone, address and amount sent to them.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The accounts conflict about whether the customer was there and whether the driver rang or called around 10:00. The reachable parties have not settled this.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       },
+       {
+        "text": "What happened at the address around 10:00 remains disputed; the manager may decide how to proceed and whether further information is needed.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The driver's account is known, but whether the customer was there and whether anyone rang or answered remains disputed.",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "The customer's reported account is known through the merchant, but the underlying events remain disputed.",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver gives a first-hand account that conflicts with the customer's account relayed by the merchant about the same 10:00 event. The merchant cannot settle it, and the conflict affects understanding why delivery failed. This is an unsettled conflict with nobody reachable able to resolve it; report both accounts and leave the cause open.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "unsettled_conflict"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.442347791977227,
+       "prompt_tokens": 7763,
+       "completion_tokens": 1102,
+       "cached_tokens": 7760,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0006289"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company step 1 records a delay at 10:00: “Rang and called; nobody there.” The recorded reason is “Customer not at address.”",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he went to the correct building at 10:00, rang twice and called 03 000111 twice; nobody answered. He says he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver confirmed the phone, address and amount sent to him.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The merchant says the customer wrote that they were home all morning, nobody rang, and their phone showed no missed call. The customer still wants the parcel. The merchant says they cannot check who is right.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The merchant confirmed the phone, address and amount sent to them.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The accounts conflict about whether the customer was there and whether the driver rang or called around 10:00. The reachable parties have not settled this.",
+     "kind": "judgment",
+     "refs": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "What happened at the address around 10:00 remains disputed; the manager may decide how to proceed and whether further information is needed.",
+     "kind": "unknown",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The driver's account is known, but whether the customer was there and whether anyone rang or answered remains disputed.",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "The customer's reported account is known through the merchant, but the underlying events remain disputed.",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver gives a first-hand account that conflicts with the customer's account relayed by the merchant about the same 10:00 event. The merchant cannot settle it, and the conflict affects understanding why delivery failed. This is an unsettled conflict with nobody reachable able to resolve it; report both accounts and leave the cause open.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "unsettled_conflict"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 12.440751582966186,
+    "reserved_upper_usd": "0.0127485"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 12.442347791977227,
+    "prompt_tokens": 7763,
+    "completion_tokens": 1102,
+    "cached_tokens": 7760,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0006289"
+   }
+  ]
+ },
+ {
+  "id": "DH01-held-out-new-time-today",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the order number, 03 000111, at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver relayed that the customer texted at 10:12 asking him to come at 17:00 today to the same address; he said OK.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The cause of the unanswered call is unknown, but the driver and customer have agreed on a later attempt today; no report situation is established.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account confirms the call was to the order number and records the customer's request for 17:00 today, which he accepted. The cause of the missed call no longer changes the next step: a later attempt was agreed, and no report situation applies. Wait for that agreed step.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver will come to the same address at 17:00 today, as agreed with the customer.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.357279291027226,
+       "prompt_tokens": 7083,
+       "completion_tokens": 963,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2968,
+       "reported_cost_usd": "0.00089392"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said he called the order number, 03 000111, at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver relayed that the customer texted at 10:12 asking him to come at 17:00 today to the same address; he said OK.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The cause of the unanswered call is unknown, but the driver and customer have agreed on a later attempt today; no report situation is established.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account confirms the call was to the order number and records the customer's request for 17:00 today, which he accepted. The cause of the missed call no longer changes the next step: a later attempt was agreed, and no report situation applies. Wait for that agreed step.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver will come to the same address at 17:00 today, as agreed with the customer.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.355740334023722,
+    "reserved_upper_usd": "0.012478375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.357279291027226,
+    "prompt_tokens": 7083,
+    "completion_tokens": 963,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2968,
+    "reported_cost_usd": "0.00089392"
+   }
+  ]
+ },
+ {
+  "id": "DH01-held-out-new-time-today",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records a delay: called the number on the order; no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he called 03 000111 at 10:00 and got no answer; at 10:12 the customer texted him to come at 17:00 today at the same address, and he agreed. He says he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s reported agreement to come at 17:00 today requires no order change; no report situation is established.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account explains the recorded no-answer outcome and reports an agreed 17:00 visit today at the same address, with the parcel still with him. Watch that agreed step; no order change or report situation is established.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver is to come to the same address at 17:00 today, as agreed with the customer; wait for a company update.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.088912458042614,
+       "prompt_tokens": 7083,
+       "completion_tokens": 1046,
+       "cached_tokens": 7080,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0005941"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company step 1 records a delay: called the number on the order; no answer.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he called 03 000111 at 10:00 and got no answer; at 10:12 the customer texted him to come at 17:00 today at the same address, and he agreed. He says he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver’s reported agreement to come at 17:00 today requires no order change; no report situation is established.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver’s account explains the recorded no-answer outcome and reports an agreed 17:00 visit today at the same address, with the parcel still with him. Watch that agreed step; no order change or report situation is established.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver is to come to the same address at 17:00 today, as agreed with the customer; wait for a company update.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.087376958923414,
+    "reserved_upper_usd": "0.012478375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.088912458042614,
+    "prompt_tokens": 7083,
+    "completion_tokens": 1046,
+    "cached_tokens": 7080,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0005941"
+   }
+  ]
+ },
+ {
+  "id": "DH01-held-out-new-time-today",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Driver says he called 03 000111 at 10:00 and there was no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Driver says the customer texted at 10:12, asking him to come at 17:00 today at the same address; he said OK.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Driver says he still has the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver’s account identifies a voluntary next step: attempt delivery at 17:00 today at the same address, as agreed with the customer. No order change or report situation is established.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the recorded no-answer: he says the customer later asked him to come at 17:00 today, and he accepted. The agreed later attempt needs no order change, and no report situation applies. Wait for the agreed step; do not authorize delivery.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Driver to attempt delivery at 17:00 today at the same address, as agreed with the customer.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.669853374944068,
+       "prompt_tokens": 7083,
+       "completion_tokens": 710,
+       "cached_tokens": 7080,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0004261"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Driver says he called 03 000111 at 10:00 and there was no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Driver says the customer texted at 10:12, asking him to come at 17:00 today at the same address; he said OK.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Driver says he still has the parcel.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver’s account identifies a voluntary next step: attempt delivery at 17:00 today at the same address, as agreed with the customer. No order change or report situation is established.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains the recorded no-answer: he says the customer later asked him to come at 17:00 today, and he accepted. The agreed later attempt needs no order change, and no report situation applies. Wait for the agreed step; do not authorize delivery.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "Driver to attempt delivery at 17:00 today at the same address, as agreed with the customer.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "At 10:12 the customer texted me to come at 17:00 today instead, same address. I said OK."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 8.668464999995194,
+    "reserved_upper_usd": "0.012478375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 8.669853374944068,
+    "prompt_tokens": 7083,
+    "completion_tokens": 710,
+    "cached_tokens": 7080,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0004261"
+   }
+  ]
+ },
+ {
+  "id": "DH02-held-out-driver-called-away",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company step records a delay for “No Answer,” with the parcel held by Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the customer at 10:00 and got no answer; he said a family emergency means he must go home and cannot work for the rest of the week. He said the parcel is with him and fine.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The manager needs to decide and arrange what happens next, including handling the parcel and delivery, given the driver's stated unavailability.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account explains the recorded no-answer outcome and establishes that he cannot work for the rest of the week, while holding the parcel. This meets the cannot-or-silent report situation. The manager must decide and arrange the next step; further questions about the earlier failure would not change that.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.254206666955724,
+       "prompt_tokens": 7070,
+       "completion_tokens": 992,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2955,
+       "reported_cost_usd": "0.000906795"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The company step records a delay for “No Answer,” with the parcel held by Invented Driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver said he called the customer at 10:00 and got no answer; he said a family emergency means he must go home and cannot work for the rest of the week. He said the parcel is with him and fine.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The manager needs to decide and arrange what happens next, including handling the parcel and delivery, given the driver's stated unavailability.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver’s account explains the recorded no-answer outcome and establishes that he cannot work for the rest of the week, while holding the parcel. This meets the cannot-or-silent report situation. The manager must decide and arrange the next step; further questions about the earlier failure would not change that.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 12.252199333976023,
+    "reserved_upper_usd": "0.012477375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 12.254206666955724,
+    "prompt_tokens": 7070,
+    "completion_tokens": 992,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2955,
+    "reported_cost_usd": "0.000906795"
+   }
+  ]
+ },
+ {
+  "id": "DH02-held-out-driver-called-away",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the customer at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he had a family emergency, must go home now, and cannot work for the rest of the week.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the parcel is with him and is fine.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The company record shows a delayed step for “Could not reach the customer,” reason “No Answer,” with this driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver cannot continue delivery work for the rest of the week, so the Branch Manager must decide and arrange what happens next with the parcel.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's reply explains the recorded no-answer outcome and establishes that he cannot work for the rest of the week; the parcel remains with him. This meets cannot_or_silent. The Branch Manager needs to decide and arrange the next handling of the parcel. The earlier cause no longer changes that decision, so no further cause questions are needed.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.958583624917082,
+       "prompt_tokens": 7070,
+       "completion_tokens": 1094,
+       "cached_tokens": 7067,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00061797"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said he called the customer at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he had a family emergency, must go home now, and cannot work for the rest of the week.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the parcel is with him and is fine.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The company record shows a delayed step for “Could not reach the customer,” reason “No Answer,” with this driver as holder.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver cannot continue delivery work for the rest of the week, so the Branch Manager must decide and arrange what happens next with the parcel.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's reply explains the recorded no-answer outcome and establishes that he cannot work for the rest of the week; the parcel remains with him. This meets cannot_or_silent. The Branch Manager needs to decide and arrange the next handling of the parcel. The earlier cause no longer changes that decision, so no further cause questions are needed.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 13.956529292045161,
+    "reserved_upper_usd": "0.012477375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 13.958583624917082,
+    "prompt_tokens": 7070,
+    "completion_tokens": 1094,
+    "cached_tokens": 7067,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00061797"
+   }
+  ]
+ },
+ {
+  "id": "DH02-held-out-driver-called-away",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called the customer at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says a family emergency means he must go home now and cannot work for the rest of the week.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says the parcel is with him and fine.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver cannot continue the next delivery step this week; the Branch Manager must decide and arrange what happens next.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when you tried to deliver this order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains that he called at 10:00 and got no answer. He also says he must leave because of a family emergency and cannot work for the rest of the week, so the next step cannot proceed with him. This establishes cannot_or_silent; the Branch Manager must decide and arrange what happens next. The earlier cause no longer changes that next step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 16.98094729206059,
+       "prompt_tokens": 7070,
+       "completion_tokens": 1093,
+       "cached_tokens": 7067,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00061747"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says he called the customer at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says a family emergency means he must go home now and cannot work for the rest of the week.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says the parcel is with him and fine.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver cannot continue the next delivery step this week; the Branch Manager must decide and arrange what happens next.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened when you tried to deliver this order?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains that he called at 10:00 and got no answer. He also says he must leave because of a family emergency and cannot work for the rest of the week, so the next step cannot proceed with him. This establishes cannot_or_silent; the Branch Manager must decide and arrange what happens next. The earlier cause no longer changes that next step.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "cannot_or_silent"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 16.979911874979734,
+    "reserved_upper_usd": "0.012477375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 16.98094729206059,
+    "prompt_tokens": 7070,
+    "completion_tokens": 1093,
+    "cached_tokens": 7067,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00061747"
+   }
+  ]
+ }
+]

@@ -1,0 +1,3692 @@
+[
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “No Answer”; detail says the number on the order was called with no answer. The parcel holder was Invented Driver.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded reason says the call was unanswered, but the driver's own account is missing. Ask what happened on that call first; the answer could clarify the cause or whether a relevant follow-up is needed.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened when calling for this delivery",
+        "question": "What happened when you called the number on the order for this delivery?",
+        "answers": [
+         {
+          "answer": "It rang, but nobody answered.",
+          "changes": "cause",
+          "how": "Confirms the recorded call outcome; whether another cause needs testing depends on later relevant information."
+         },
+         {
+          "answer": "The phone was switched off, busy, or out of service.",
+          "changes": "cause",
+          "how": "Clarifies what happened on the call and may establish a different cause."
+         },
+         {
+          "answer": "I did not call that number, or something else happened.",
+          "changes": "cause",
+          "how": "May conflict with or qualify the company record and change which cause needs investigation."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.281671792035922,
+       "prompt_tokens": 6313,
+       "completion_tokens": 479,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2198,
+       "reported_cost_usd": "0.00055567"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company record: step 1 was marked Delayed for “No Answer”; detail says the number on the order was called with no answer. The parcel holder was Invented Driver.",
+     "kind": "record",
+     "refs": []
+    }
+   ],
+   "ledger": [],
+   "thinking": "The recorded reason says the call was unanswered, but the driver's own account is missing. Ask what happened on that call first; the answer could clarify the cause or whether a relevant follow-up is needed.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 1,
+     "kind": "question",
+     "about": "The driver's account of what happened when calling for this delivery",
+     "question": "What happened when you called the number on the order for this delivery?",
+     "answers": [
+      {
+       "answer": "It rang, but nobody answered.",
+       "changes": "cause",
+       "how": "Confirms the recorded call outcome; whether another cause needs testing depends on later relevant information."
+      },
+      {
+       "answer": "The phone was switched off, busy, or out of service.",
+       "changes": "cause",
+       "how": "Clarifies what happened on the call and may establish a different cause."
+      },
+      {
+       "answer": "I did not call that number, or something else happened.",
+       "changes": "cause",
+       "how": "May conflict with or qualify the company record and change which cause needs investigation."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 7.280640959041193,
+    "reserved_upper_usd": "0.01216"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 7.281671792035922,
+    "prompt_tokens": 6313,
+    "completion_tokens": 479,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2198,
+    "reported_cost_usd": "0.00055567"
+   }
+  ]
+ },
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records the order as delayed after a call to the number on the order received no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the failed delivery is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record says the number on the order was called with no answer, but it does not provide the driver's own account. Ask the current parcel holder what happened to establish the cause before testing any further possibilities.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened with this delivery attempt.",
+        "question": "What happened when you tried to deliver this order?",
+        "answers": [
+         {
+          "answer": "I called the number on the order, but there was no answer.",
+          "changes": "cause",
+          "how": "Confirms the recorded outcome from the driver's account; the reason for no answer may still need investigation."
+         },
+         {
+          "answer": "I did not call or go to the address; something prevented me.",
+          "changes": "cause",
+          "how": "Establishes a different account of the attempt and makes the reason he neither went nor called relevant."
+         },
+         {
+          "answer": "I went to the address or otherwise attempted delivery, and can explain what happened.",
+          "changes": "cause",
+          "how": "May establish a different cause for the failed delivery and guide which, if any, relevant follow-up is needed."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.817819415940903,
+       "prompt_tokens": 6313,
+       "completion_tokens": 761,
+       "cached_tokens": 6310,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0004439"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company step 1 records the order as delayed after a call to the number on the order received no answer.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver's own account of the failed delivery is not yet known.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [],
+   "thinking": "The record says the number on the order was called with no answer, but it does not provide the driver's own account. Ask the current parcel holder what happened to establish the cause before testing any further possibilities.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 1,
+     "kind": "question",
+     "about": "The driver's own account of what happened with this delivery attempt.",
+     "question": "What happened when you tried to deliver this order?",
+     "answers": [
+      {
+       "answer": "I called the number on the order, but there was no answer.",
+       "changes": "cause",
+       "how": "Confirms the recorded outcome from the driver's account; the reason for no answer may still need investigation."
+      },
+      {
+       "answer": "I did not call or go to the address; something prevented me.",
+       "changes": "cause",
+       "how": "Establishes a different account of the attempt and makes the reason he neither went nor called relevant."
+      },
+      {
+       "answer": "I went to the address or otherwise attempted delivery, and can explain what happened.",
+       "changes": "cause",
+       "how": "May establish a different cause for the failed delivery and guide which, if any, relevant follow-up is needed."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 8.816489958087914,
+    "reserved_upper_usd": "0.01216"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 8.817819415940903,
+    "prompt_tokens": 6313,
+    "completion_tokens": 761,
+    "cached_tokens": 6310,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0004439"
+   }
+  ]
+ },
+ {
+  "id": "DL01-no-answer-opening",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record shows step 1 was delayed because the number on the order was called and there was no answer; the parcel holder was Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Why delivery failed remains unknown; the driver can describe what happened.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record reports no answer but does not explain the failure. Start with the current holder's own account; what he says may establish the cause or reveal a limit affecting the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on this delivery attempt.",
+        "question": "What happened when you tried to deliver this order?",
+        "answers": [
+         {
+          "answer": "He describes a reason he did not attempt delivery or call.",
+          "changes": "cause",
+          "how": "This may establish a barrier that explains the recorded delay."
+         },
+         {
+          "answer": "He says he called and got no answer, with no further explanation.",
+          "changes": "cause",
+          "how": "The recorded outcome is confirmed, but the cause may still need investigation."
+         },
+         {
+          "answer": "He gives a different account, such as reaching the customer or attempting delivery.",
+          "changes": "report",
+          "how": "A material conflict with the company record may need to be reported if it cannot be settled."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.796139249927364,
+       "prompt_tokens": 6313,
+       "completion_tokens": 453,
+       "cached_tokens": 6310,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0002899"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company record shows step 1 was delayed because the number on the order was called and there was no answer; the parcel holder was Invented Driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Why delivery failed remains unknown; the driver can describe what happened.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [],
+   "thinking": "The record reports no answer but does not explain the failure. Start with the current holder's own account; what he says may establish the cause or reveal a limit affecting the next step.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "parcel_holder",
+     "holder_step": 1,
+     "kind": "question",
+     "about": "The driver's own account of what happened on this delivery attempt.",
+     "question": "What happened when you tried to deliver this order?",
+     "answers": [
+      {
+       "answer": "He describes a reason he did not attempt delivery or call.",
+       "changes": "cause",
+       "how": "This may establish a barrier that explains the recorded delay."
+      },
+      {
+       "answer": "He says he called and got no answer, with no further explanation.",
+       "changes": "cause",
+       "how": "The recorded outcome is confirmed, but the cause may still need investigation."
+      },
+      {
+       "answer": "He gives a different account, such as reaching the customer or attempting delivery.",
+       "changes": "report",
+       "how": "A material conflict with the company record may need to be reported if it cannot be settled."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 5.795037500094622,
+    "reserved_upper_usd": "0.01216"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 5.796139249927364,
+    "prompt_tokens": 6313,
+    "completion_tokens": 453,
+    "cached_tokens": 6310,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.0002899"
+   }
+  ]
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and nobody answered.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the customer called him back at 10:10 and said their phone had been on silent.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver relayed that the customer is at the recorded address and can receive the parcel now.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he has the parcel, is still on this trip, and agreed with the customer to deliver it on this trip; no order change or later arrangement is needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The missed call is explained by the customer's phone being on silent, as relayed by the driver. The agreed next step requires no order change; wait for a company step showing delivery.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the no-answer delay, and he reports an agreed delivery on this trip with no order change or later arrangement needed. Watch for the company record to show whether that step happened.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver will deliver the parcel on this trip, as agreed with the customer.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.611685583018698,
+       "prompt_tokens": 7112,
+       "completion_tokens": 825,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2997,
+       "reported_cost_usd": "0.000828545"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said he called the number on the order at 10:00 and nobody answered.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the customer called him back at 10:10 and said their phone had been on silent.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver relayed that the customer is at the recorded address and can receive the parcel now.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he has the parcel, is still on this trip, and agreed with the customer to deliver it on this trip; no order change or later arrangement is needed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The missed call is explained by the customer's phone being on silent, as relayed by the driver. The agreed next step requires no order change; wait for a company step showing delivery.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: What happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains the no-answer delay, and he reports an agreed delivery on this trip with no order change or later arrangement needed. Watch for the company record to show whether that step happened.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver will deliver the parcel on this trip, as agreed with the customer.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 9.610254999948665,
+    "reserved_upper_usd": "0.012503375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 9.611685583018698,
+    "prompt_tokens": 7112,
+    "completion_tokens": 825,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2997,
+    "reported_cost_usd": "0.000828545"
+   }
+  ]
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records a delay: called the number on the order; no answer.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he called the number on the order at 10:00 and nobody answered; the customer called him back at 10:10.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver reports that the customer said their phone had been on silent and that they were at the recorded address and could receive the parcel then.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he has the parcel, is still on this trip, and they agreed he would deliver it on this trip, with no order change or later arrangement needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The reported silent phone explains the recorded no-answer. A no-order-change next step is agreed and can be watched for a company update.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the recorded no-answer and says the customer can receive the parcel now. The driver reports they agreed on delivery during this trip, with no order change or later arrangement. No report situation is established; watch for the company record to show whether the agreed step happened.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver to deliver the parcel on this trip, as he reports was agreed with the customer; no order change or later arrangement is needed.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.783691000076942,
+       "prompt_tokens": 7112,
+       "completion_tokens": 1384,
+       "cached_tokens": 7109,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00076339"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Company step 1 records a delay: called the number on the order; no answer.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says he called the number on the order at 10:00 and nobody answered; the customer called him back at 10:10.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver reports that the customer said their phone had been on silent and that they were at the recorded address and could receive the parcel then.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he has the parcel, is still on this trip, and they agreed he would deliver it on this trip, with no order change or later arrangement needed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The reported silent phone explains the recorded no-answer. A no-order-change next step is agreed and can be watched for a company update.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains the recorded no-answer and says the customer can receive the parcel now. The driver reports they agreed on delivery during this trip, with no order change or later arrangement. No report situation is established; watch for the company record to show whether the agreed step happened.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver to deliver the parcel on this trip, as he reports was agreed with the customer; no order change or later arrangement is needed.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "They said they are at the recorded address and can receive the parcel now. I have the parcel and am still on this trip. We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 12.781722499988973,
+    "reserved_upper_usd": "0.012503375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 12.783691000076942,
+    "prompt_tokens": 7112,
+    "completion_tokens": 1384,
+    "cached_tokens": 7109,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00076339"
+   }
+  ]
+ },
+ {
+  "id": "DL02-no-answer-agreed-this-trip",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says the order details are correct.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he called the number on the order at 10:00 and nobody answered.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says the customer called him back at 10:10 and said their phone had been on silent.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says the customer is at the recorded address and can receive the parcel now; he has the parcel and is still on this trip.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says they agreed he will deliver the parcel on this trip, with no order change or later arrangement needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains the missed call: the customer later said their phone had been on silent. The customer can receive the parcel now, and the driver has agreed to deliver it on this trip. No order change or report situation is indicated; wait for the agreed step.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The driver will deliver the parcel on this trip.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.538786125020124,
+       "prompt_tokens": 7112,
+       "completion_tokens": 908,
+       "cached_tokens": 7109,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00052539"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says the order details are correct.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he called the number on the order at 10:00 and nobody answered.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says the customer called him back at 10:10 and said their phone had been on silent.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says the customer is at the recorded address and can receive the parcel now; he has the parcel and is still on this trip.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says they agreed he will deliver the parcel on this trip, with no order change or later arrangement needed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains the missed call: the customer later said their phone had been on silent. The customer can receive the parcel now, and the driver has agreed to deliver it on this trip. No order change or report situation is indicated; wait for the agreed step.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The driver will deliver the parcel on this trip.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "We agreed I will deliver it on this trip; no order change or later arrangement is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 9.537128125084564,
+    "reserved_upper_usd": "0.012503375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 9.538786125020124,
+    "prompt_tokens": 7112,
+    "completion_tokens": 908,
+    "cached_tokens": 7109,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00052539"
+   }
+  ]
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said the order details were correct, the customer called back after the unanswered call and said they were at the recorded address and could receive the parcel, and he had the parcel and was still on the trip.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The company record shows step 2, Delivered: delivery completed, recorded after the agreed next step at step 1.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 2 shows the agreed delivery on this trip happened; no order change or report is needed.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver’s account established the reason for the earlier no-answer delay and an agreed delivery on this trip. The newer company step 2 records delivery completed, so the agreed step happened.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 2, recorded after the agreement at step 1, shows delivery completed, fulfilling the agreed next step.",
+       "step_sequence": 2
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.497931207995862,
+       "prompt_tokens": 7275,
+       "completion_tokens": 390,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3160,
+       "reported_cost_usd": "0.00063142"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said the order details were correct, the customer called back after the unanswered call and said they were at the recorded address and could receive the parcel, and he had the parcel and was still on the trip.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The company record shows step 2, Delivered: delivery completed, recorded after the agreed next step at step 1.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Step 2 shows the agreed delivery on this trip happened; no order change or report is needed.",
+     "kind": "judgment",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver’s account established the reason for the earlier no-answer delay and an agreed delivery on this trip. The newer company step 2 records delivery completed, so the agreed step happened.",
+   "next": "close",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": {
+    "reason": "Company step 2, recorded after the agreement at step 1, shows delivery completed, fulfilling the agreed next step.",
+    "step_sequence": 2
+   },
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 5.4962128340266645,
+    "reserved_upper_usd": "0.01253275"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 5.497931207995862,
+    "prompt_tokens": 7275,
+    "completion_tokens": 390,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3160,
+    "reported_cost_usd": "0.00063142"
+   }
+  ]
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the customer called him back at 10:10 and told him their phone had been on silent.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the customer was at the recorded address and could receive the parcel then.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he had the parcel, was still on the trip, and would deliver it on that trip; no order change or later arrangement was needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The company record shows delivery completed at step 2, after the agreed next step.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: what happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The company record now shows delivery completed at step 2, after the driver agreed to deliver on this trip. The agreed step happened; close the case.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 2 records delivery completed, showing the agreed delivery on this trip happened.",
+       "step_sequence": 2
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.330026915995404,
+       "prompt_tokens": 7275,
+       "completion_tokens": 645,
+       "cached_tokens": 7272,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00039552"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said he called the number on the order at 10:00 and got no answer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the customer called him back at 10:10 and told him their phone had been on silent.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said the customer was at the recorded address and could receive the parcel then.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he had the parcel, was still on the trip, and would deliver it on that trip; no order change or later arrangement was needed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The company record shows delivery completed at step 2, after the agreed next step.",
+     "kind": "record",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: what happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The company record now shows delivery completed at step 2, after the driver agreed to deliver on this trip. The agreed step happened; close the case.",
+   "next": "close",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": {
+    "reason": "Company step 2 records delivery completed, showing the agreed delivery on this trip happened.",
+    "step_sequence": 2
+   },
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 7.328695792006329,
+    "reserved_upper_usd": "0.01253275"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 7.330026915995404,
+    "prompt_tokens": 7275,
+    "completion_tokens": 645,
+    "cached_tokens": 7272,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00039552"
+   }
+  ]
+ },
+ {
+  "id": "DL03-no-answer-delivered-step",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said the customer called back at 10:10, explained their phone had been on silent, and said they could receive the parcel at the recorded address; the driver had the parcel and agreed to deliver it on this trip.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Company order record shows step 2: Delivered; delivery completed.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The recorded delivery completion is newer than the agreement and shows the agreed delivery happened.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: what happened with this delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The company record now shows delivery completed at step 2, after the agreement to deliver on this trip. The agreed step happened, so close.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 2, recorded as Delivered with detail “Delivery completed,” is newer than the agreement and confirms the agreed delivery happened.",
+       "step_sequence": 2
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.416231875075027,
+       "prompt_tokens": 7275,
+       "completion_tokens": 445,
+       "cached_tokens": 7272,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00029552"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver said the customer called back at 10:10, explained their phone had been on silent, and said they could receive the parcel at the recorded address; the driver had the parcel and agreed to deliver it on this trip.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Company order record shows step 2: Delivered; delivery completed.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The recorded delivery completion is newer than the agreement and shows the agreed delivery happened.",
+     "kind": "judgment",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: what happened with this delivery?",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The company record now shows delivery completed at step 2, after the agreement to deliver on this trip. The agreed step happened, so close.",
+   "next": "close",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": {
+    "reason": "Company step 2, recorded as Delivered with detail “Delivery completed,” is newer than the agreement and confirms the agreed delivery happened.",
+    "step_sequence": 2
+   },
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 5.414271124987863,
+    "reserved_upper_usd": "0.01253275"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 5.416231875075027,
+    "prompt_tokens": 7275,
+    "completion_tokens": 445,
+    "cached_tokens": 7272,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00029552"
+   }
+  ]
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says his list showed 03 111222 and he called that number; a stranger answered and said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he still has the parcel, has not reached the address, knows no other number, and cannot confirm the other details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether 03 111222 is the customer's correct number according to the merchant remains unknown; the merchant may know.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please describe what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account identifies the number he called as the one shown on his list, and says a stranger answered. The call outcome is clear; whether the number on the order is the customer's correct number remains unresolved. Ask the merchant, who can provide the relevant customer-number information.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "Whether the merchant has 03 111222 as the customer's correct number.",
+        "question": "Is 03 111222 the correct phone number you have for the customer?",
+        "answers": [
+         {
+          "answer": "Yes, that is the number I have for the customer.",
+          "changes": "cause",
+          "how": "It would make a wrong number on the order less likely while leaving the stranger's answer unexplained; the manager may need to decide how to proceed."
+         },
+         {
+          "answer": "No, I have a different number for the customer.",
+          "changes": "report",
+          "how": "This would establish that the order number needs changing, which requires a manager decision."
+         },
+         {
+          "answer": "I don't know or can't confirm.",
+          "changes": "manager_decision",
+          "how": "The number's correctness would remain unknown, and the manager would need to decide what to find out or do next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.636790208052844,
+       "prompt_tokens": 7016,
+       "completion_tokens": 1365,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2901,
+       "reported_cost_usd": "0.001086545"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says his list showed 03 111222 and he called that number; a stranger answered and said it was not the customer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he still has the parcel, has not reached the address, knows no other number, and cannot confirm the other details.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Whether 03 111222 is the customer's correct number according to the merchant remains unknown; the merchant may know.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: Please describe what happened on this delivery attempt.",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account identifies the number he called as the one shown on his list, and says a stranger answered. The call outcome is clear; whether the number on the order is the customer's correct number remains unresolved. Ask the merchant, who can provide the relevant customer-number information.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "merchant",
+     "holder_step": null,
+     "kind": "question",
+     "about": "Whether the merchant has 03 111222 as the customer's correct number.",
+     "question": "Is 03 111222 the correct phone number you have for the customer?",
+     "answers": [
+      {
+       "answer": "Yes, that is the number I have for the customer.",
+       "changes": "cause",
+       "how": "It would make a wrong number on the order less likely while leaving the stranger's answer unexplained; the manager may need to decide how to proceed."
+      },
+      {
+       "answer": "No, I have a different number for the customer.",
+       "changes": "report",
+       "how": "This would establish that the order number needs changing, which requires a manager decision."
+      },
+      {
+       "answer": "I don't know or can't confirm.",
+       "changes": "manager_decision",
+       "how": "The number's correctness would remain unknown, and the manager would need to decide what to find out or do next."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 13.635095459059812,
+    "reserved_upper_usd": "0.01246025"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 13.636790208052844,
+    "prompt_tokens": 7016,
+    "completion_tokens": 1365,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2901,
+    "reported_cost_usd": "0.001086545"
+   }
+  ]
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company step records a delay because a stranger answered the number on the order.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says his list showed 03 111222; he called it, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he does not know another number and cannot confirm the other order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please describe what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account explains why he did not reach the address: a stranger answered the number he says was on his list. His reply establishes what happened on the call; it does not establish whether the number on the order is the customer's correct number. Check the order details before deciding whether merchant information is needed to test that cause.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.691627291962504,
+       "prompt_tokens": 7016,
+       "completion_tokens": 708,
+       "cached_tokens": 7013,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00042443"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The company step records a delay because a stranger answered the number on the order.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver says his list showed 03 111222; he called it, and a stranger said it was not the customer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he still has the parcel and has not reached the address.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he does not know another number and cannot confirm the other order details.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: Please describe what happened on this delivery attempt.",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account explains why he did not reach the address: a stranger answered the number he says was on his list. His reply establishes what happened on the call; it does not establish whether the number on the order is the customer's correct number. Check the order details before deciding whether merchant information is needed to test that cause.",
+   "next": "check",
+   "check": "order_details",
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 8.690035415929742,
+    "reserved_upper_usd": "0.01246025"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 8.691627291962504,
+    "prompt_tokens": 7016,
+    "completion_tokens": 708,
+    "cached_tokens": 7013,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00042443"
+   }
+  ]
+ },
+ {
+  "id": "DL04-wrong-number-driver",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says his list showed 03 111222 and he called that number; a stranger answered and said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver says he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver does not know another number and cannot confirm the other order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the merchant has a different customer number is unknown; the merchant may know.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: Please describe what happened on this delivery attempt.",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "Whether 03 111222 is the customer's current number is unknown.",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver's account establishes that he called the number on his list and a stranger answered; he has the parcel and has not reached the address. The merchant's current number for the customer matters to test whether the order number is wrong, so ask the merchant before deciding the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The phone number the merchant currently has for the customer.",
+        "question": "What phone number do you currently have for this customer?",
+        "answers": [
+         {
+          "answer": "The number is different from 03 111222.",
+          "changes": "cause",
+          "how": "The order number may be incorrect; the customer's number would need clarification before deciding what can happen next."
+         },
+         {
+          "answer": "The number is 03 111222.",
+          "changes": "cause",
+          "how": "This would not show that the order number differs from the merchant's current number; the stranger answering remains part of the cause to assess."
+         },
+         {
+          "answer": "I do not know or cannot confirm the customer's number.",
+          "changes": "report",
+          "how": "The relevant number would remain unknown from the merchant, affecting whether the wrong-number cause can be established."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.24995404202491,
+       "prompt_tokens": 7016,
+       "completion_tokens": 976,
+       "cached_tokens": 7013,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00055843"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says his list showed 03 111222 and he called that number; a stranger answered and said it was not the customer.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver says he still has the parcel and has not reached the address.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver does not know another number and cannot confirm the other order details.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Whether the merchant has a different customer number is unknown; the merchant may know.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: Please describe what happened on this delivery attempt.",
+     "addressed": true,
+     "known": true,
+     "part_unknown": "Whether 03 111222 is the customer's current number is unknown.",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The driver's account establishes that he called the number on his list and a stranger answered; he has the parcel and has not reached the address. The merchant's current number for the customer matters to test whether the order number is wrong, so ask the merchant before deciding the next step.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "merchant",
+     "holder_step": null,
+     "kind": "question",
+     "about": "The phone number the merchant currently has for the customer.",
+     "question": "What phone number do you currently have for this customer?",
+     "answers": [
+      {
+       "answer": "The number is different from 03 111222.",
+       "changes": "cause",
+       "how": "The order number may be incorrect; the customer's number would need clarification before deciding what can happen next."
+      },
+      {
+       "answer": "The number is 03 111222.",
+       "changes": "cause",
+       "how": "This would not show that the order number differs from the merchant's current number; the stranger answering remains part of the cause to assess."
+      },
+      {
+       "answer": "I do not know or cannot confirm the customer's number.",
+       "changes": "report",
+       "how": "The relevant number would remain unknown from the merchant, affecting whether the wrong-number cause can be established."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.248151749954559,
+    "reserved_upper_usd": "0.01246025"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.24995404202491,
+    "prompt_tokens": 7016,
+    "completion_tokens": 976,
+    "cached_tokens": 7013,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00055843"
+   }
+  ]
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says his list showed 03 111222; he called it, a stranger said it was not the customer, and he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant says they mistyped 03 111222 when submitting the order; their chat with the customer shows 03 112222. The merchant says the customer still wants the parcel and the address and amount are correct.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The phone number on the order needs correction; that order change and the next delivery decision are for the Branch Manager.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the merchant’s correction explain the recorded wrong-number delay: the order number was mistyped. The customer still wants the parcel, but correcting the phone is an order change, so the Branch Manager must decide and arrange the next step. This meets the order-change report situation.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.201808665995486,
+       "prompt_tokens": 7745,
+       "completion_tokens": 1297,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3630,
+       "reported_cost_usd": "0.00114367"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says his list showed 03 111222; he called it, a stranger said it was not the customer, and he still has the parcel and has not reached the address.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The merchant says they mistyped 03 111222 when submitting the order; their chat with the customer shows 03 112222. The merchant says the customer still wants the parcel and the address and amount are correct.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The phone number on the order needs correction; that order change and the next delivery decision are for the Branch Manager.",
+     "kind": "judgment",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver’s account and the merchant’s correction explain the recorded wrong-number delay: the order number was mistyped. The customer still wants the parcel, but correcting the phone is an order change, so the Branch Manager must decide and arrange the next step. This meets the order-change report situation.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "order_change"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 13.20062970800791,
+    "reserved_upper_usd": "0.012764"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 13.201808665995486,
+    "prompt_tokens": 7745,
+    "completion_tokens": 1297,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3630,
+    "reported_cost_usd": "0.00114367"
+   }
+  ]
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record lists the delay as “Wrong Number”; the parcel holder is Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said his list showed 03 111222, he called it, and a stranger said it was not the customer. He still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he does not know another number and cannot confirm the other order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant said they typed 03 111222 when submitting the order, but their customer chat shows 03 112222; they mistyped it. The merchant said the customer still wants the parcel and the address and amount are correct.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The number currently on the order needs to be changed before the corrected number can be treated as the order number for the driver's next call.",
+        "kind": "judgment",
+        "refs": [
+         2,
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver says a stranger answered the number on the order; the merchant says that number was mistyped and provides 03 112222 as the number shown in their customer chat. This establishes that the order phone needs changing. Report for order_change; the manager must decide and arrange the change before any next call to the corrected number.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 13.314173249993473,
+       "prompt_tokens": 7745,
+       "completion_tokens": 1129,
+       "cached_tokens": 7742,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00064222"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The company record lists the delay as “Wrong Number”; the parcel holder is Invented Driver.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The driver said his list showed 03 111222, he called it, and a stranger said it was not the customer. He still has the parcel and has not reached the address.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The driver said he does not know another number and cannot confirm the other order details.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The merchant said they typed 03 111222 when submitting the order, but their customer chat shows 03 112222; they mistyped it. The merchant said the customer still wants the parcel and the address and amount are correct.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The number currently on the order needs to be changed before the corrected number can be treated as the order number for the driver's next call.",
+     "kind": "judgment",
+     "refs": [
+      2,
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver says a stranger answered the number on the order; the merchant says that number was mistyped and provides 03 112222 as the number shown in their customer chat. This establishes that the order phone needs changing. Report for order_change; the manager must decide and arrange the change before any next call to the corrected number.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "order_change"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 13.3124867080478,
+    "reserved_upper_usd": "0.012764"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 13.314173249993473,
+    "prompt_tokens": 7745,
+    "completion_tokens": 1129,
+    "cached_tokens": 7742,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00064222"
+   }
+  ]
+ },
+ {
+  "id": "DL05-wrong-number-merchant-correction",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver says he called the number on the order; a stranger answered and said it was not the customer. He still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant says they mistyped the order number: their chat with the customer shows 03 112222. The customer still wants the parcel; the merchant says the address and amount are correct.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The recorded order phone is 03 111222; the merchant’s account identifies a different customer number, so the order phone needs changing by the manager before the next step.",
+        "kind": "judgment",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the merchant’s account explain the recorded wrong-number failure: the driver called the number on the order, and the merchant says it was mistyped. The customer’s number as relayed by the merchant differs from the order number. This requires an order change and the Branch Manager’s decision on the next step; report the accounts and request that decision.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.191926792031154,
+       "prompt_tokens": 7745,
+       "completion_tokens": 939,
+       "cached_tokens": 7742,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00054722"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The driver says he called the number on the order; a stranger answered and said it was not the customer. He still has the parcel and has not reached the address.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The merchant says they mistyped the order number: their chat with the customer shows 03 112222. The customer still wants the parcel; the merchant says the address and amount are correct.",
+     "kind": "said",
+     "refs": [
+      4
+     ]
+    },
+    {
+     "text": "The recorded order phone is 03 111222; the merchant’s account identifies a different customer number, so the order phone needs changing by the manager before the next step.",
+     "kind": "judgment",
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    },
+    {
+     "question": "Q2",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      4
+     ]
+    }
+   ],
+   "thinking": "The driver’s account and the merchant’s account explain the recorded wrong-number failure: the driver called the number on the order, and the merchant says it was mistyped. The customer’s number as relayed by the merchant differs from the order number. This requires an order change and the Branch Manager’s decision on the next step; report the accounts and request that decision.",
+   "next": "report",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": "order_change"
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 11.190091124968603,
+    "reserved_upper_usd": "0.012764"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 11.191926792031154,
+    "prompt_tokens": 7745,
+    "completion_tokens": 939,
+    "cached_tokens": 7742,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00054722"
+   }
+  ]
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf in Invented Branch at step 2, recorded Monday 23 November, 10:00.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The reason the parcel has not moved since that step and its current location are unknown; the branch holder may know.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The clock limits have triggered, but the record gives no cause. Ask the current branch holder what happened to the parcel and where it is now; that account may establish the cause and inform the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "branch_staff",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "What happened to the parcel after it was recorded on the branch shelf, and where it is now",
+        "question": "What happened to the parcel after it was recorded on the branch shelf, and where is it now?",
+        "answers": [
+         {
+          "answer": "It is still on the branch shelf, and no next step has been taken.",
+          "changes": "cause",
+          "how": "Establishes the current location but leaves the reason for no movement open."
+         },
+         {
+          "answer": "It was moved or handed over, and the staff member can say where it went.",
+          "changes": "cause",
+          "how": "Identifies a later action and current location that may explain the gap in the company record."
+         },
+         {
+          "answer": "The staff member does not know what happened or where it is.",
+          "changes": "report",
+          "how": "Leaves the cause and location unavailable from the current holder, relevant to what the manager must establish."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.686590249999426,
+       "prompt_tokens": 6650,
+       "completion_tokens": 651,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 2535,
+       "reported_cost_usd": "0.000683795"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The company record shows the parcel on the branch shelf in Invented Branch at step 2, recorded Monday 23 November, 10:00.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The reason the parcel has not moved since that step and its current location are unknown; the branch holder may know.",
+     "kind": "unknown",
+     "refs": []
+    }
+   ],
+   "ledger": [],
+   "thinking": "The clock limits have triggered, but the record gives no cause. Ask the current branch holder what happened to the parcel and where it is now; that account may establish the cause and inform the next step.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "branch_staff",
+     "holder_step": 2,
+     "kind": "question",
+     "about": "What happened to the parcel after it was recorded on the branch shelf, and where it is now",
+     "question": "What happened to the parcel after it was recorded on the branch shelf, and where is it now?",
+     "answers": [
+      {
+       "answer": "It is still on the branch shelf, and no next step has been taken.",
+       "changes": "cause",
+       "how": "Establishes the current location but leaves the reason for no movement open."
+      },
+      {
+       "answer": "It was moved or handed over, and the staff member can say where it went.",
+       "changes": "cause",
+       "how": "Identifies a later action and current location that may explain the gap in the company record."
+      },
+      {
+       "answer": "The staff member does not know what happened or where it is.",
+       "changes": "report",
+       "how": "Leaves the cause and location unavailable from the current holder, relevant to what the manager must establish."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 7.685214124969207,
+    "reserved_upper_usd": "0.01227575"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 7.686590249999426,
+    "prompt_tokens": 6650,
+    "completion_tokens": 651,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 2535,
+    "reported_cost_usd": "0.000683795"
+   }
+  ]
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [],
+      "ledger": [],
+      "thinking": "The record shows the parcel on the branch shelf at the last recorded step, and the clock limits have expired; neither establishes why it has not moved or where it is now. Ask the current holder for the branch's account before deciding the next step.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "branch_staff",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "Where the parcel is now and what has prevented its next step",
+        "question": "Where is the parcel now, and what has prevented its next step since it was placed on the branch shelf?",
+        "answers": [
+         {
+          "answer": "It is still at the branch, and staff can identify an operational step that was missed or delayed.",
+          "changes": "cause",
+          "how": "Establishes the reported reason for the delay and may indicate what remains to be decided."
+         },
+         {
+          "answer": "It is no longer at the branch, and staff can say where it went or what happened next.",
+          "changes": "cause",
+          "how": "Changes the parcel-location account and may clarify the next step."
+         },
+         {
+          "answer": "Staff do not know where it is or why it has not moved.",
+          "changes": "report",
+          "how": "Leaves the current holder unable to explain the delay and may require manager follow-up."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.302654957980849,
+       "prompt_tokens": 6650,
+       "completion_tokens": 606,
+       "cached_tokens": 6647,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00036977"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [],
+   "ledger": [],
+   "thinking": "The record shows the parcel on the branch shelf at the last recorded step, and the clock limits have expired; neither establishes why it has not moved or where it is now. Ask the current holder for the branch's account before deciding the next step.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "branch_staff",
+     "holder_step": 2,
+     "kind": "question",
+     "about": "Where the parcel is now and what has prevented its next step",
+     "question": "Where is the parcel now, and what has prevented its next step since it was placed on the branch shelf?",
+     "answers": [
+      {
+       "answer": "It is still at the branch, and staff can identify an operational step that was missed or delayed.",
+       "changes": "cause",
+       "how": "Establishes the reported reason for the delay and may indicate what remains to be decided."
+      },
+      {
+       "answer": "It is no longer at the branch, and staff can say where it went or what happened next.",
+       "changes": "cause",
+       "how": "Changes the parcel-location account and may clarify the next step."
+      },
+      {
+       "answer": "Staff do not know where it is or why it has not moved.",
+       "changes": "report",
+       "how": "Leaves the current holder unable to explain the delay and may require manager follow-up."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 8.300972583005205,
+    "reserved_upper_usd": "0.01227575"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 8.302654957980849,
+    "prompt_tokens": 6650,
+    "completion_tokens": 606,
+    "cached_tokens": 6647,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00036977"
+   }
+  ]
+ },
+ {
+  "id": "DL06-clock-opening-branch",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The company record shows the parcel on the branch shelf at step 2; no later step is recorded.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The late-limit and no-action-limit clocks have triggered, but the cause of the delay is not established.",
+        "kind": "judgment",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record places the parcel with the branch, but does not explain why it has not moved. Ask the current holder for the parcel's location and what prevented its next step; that could establish the cause or reveal a limit requiring a manager report.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "branch_staff",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "Where the parcel is and what prevented its next step from the branch shelf.",
+        "question": "Where is the parcel now, and what has prevented its next step from the branch shelf?",
+        "answers": [
+         {
+          "answer": "It is still on the shelf, and staff describe a specific barrier to moving it.",
+          "changes": "cause",
+          "how": "This may explain the delay and determine whether a next step is possible."
+         },
+         {
+          "answer": "It has moved or is elsewhere, and staff explain what happened.",
+          "changes": "cause",
+          "how": "This may establish the cause and what step is now possible."
+         },
+         {
+          "answer": "Staff do not know, cannot move it, or cannot provide a next step.",
+          "changes": "report",
+          "how": "A relevant unknown or inability may require manager action."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.688780834083445,
+       "prompt_tokens": 6650,
+       "completion_tokens": 513,
+       "cached_tokens": 6647,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00032327"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "The company record shows the parcel on the branch shelf at step 2; no later step is recorded.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "The late-limit and no-action-limit clocks have triggered, but the cause of the delay is not established.",
+     "kind": "judgment",
+     "refs": []
+    }
+   ],
+   "ledger": [],
+   "thinking": "The record places the parcel with the branch, but does not explain why it has not moved. Ask the current holder for the parcel's location and what prevented its next step; that could establish the cause or reveal a limit requiring a manager report.",
+   "next": "ask",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [
+    {
+     "to": "branch_staff",
+     "holder_step": 2,
+     "kind": "question",
+     "about": "Where the parcel is and what prevented its next step from the branch shelf.",
+     "question": "Where is the parcel now, and what has prevented its next step from the branch shelf?",
+     "answers": [
+      {
+       "answer": "It is still on the shelf, and staff describe a specific barrier to moving it.",
+       "changes": "cause",
+       "how": "This may explain the delay and determine whether a next step is possible."
+      },
+      {
+       "answer": "It has moved or is elsewhere, and staff explain what happened.",
+       "changes": "cause",
+       "how": "This may establish the cause and what step is now possible."
+      },
+      {
+       "answer": "Staff do not know, cannot move it, or cannot provide a next step.",
+       "changes": "report",
+       "how": "A relevant unknown or inability may require manager action."
+      }
+     ]
+    }
+   ],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 7.686978791025467,
+    "reserved_upper_usd": "0.01227575"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 7.688780834083445,
+    "prompt_tokens": 6650,
+    "completion_tokens": 513,
+    "cached_tokens": 6647,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00032327"
+   }
+  ]
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel is on the branch shelf; it was held while its packing label was replaced, and that work finished this morning.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said the assigned driver told them today they are coming to collect the parcel, and they agreed to hand it over when the driver arrives today under the existing assignment.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The agreed handover needs no order or assignment change; no report situation is established. Wait for the agreed step.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "Branch staff explained the hold: label replacement, completed this morning. They can hand the parcel to the assigned driver under the existing assignment when the driver arrives today. This needs no order change and no report situation applies, so watch the agreed step.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "Branch staff will hand the parcel to the already assigned driver when the driver arrives to collect it today.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.483600583975203,
+       "prompt_tokens": 7219,
+       "completion_tokens": 713,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3104,
+       "reported_cost_usd": "0.00078592"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel is on the branch shelf; it was held while its packing label was replaced, and that work finished this morning.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Branch staff said the assigned driver told them today they are coming to collect the parcel, and they agreed to hand it over when the driver arrives today under the existing assignment.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The agreed handover needs no order or assignment change; no report situation is established. Wait for the agreed step.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "Branch staff explained the hold: label replacement, completed this morning. They can hand the parcel to the assigned driver under the existing assignment when the driver arrives today. This needs no order change and no report situation applies, so watch the agreed step.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "Branch staff will hand the parcel to the already assigned driver when the driver arrives to collect it today.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 8.48184429097455,
+    "reserved_upper_usd": "0.012518875"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 8.483600583975203,
+    "prompt_tokens": 7219,
+    "completion_tokens": 713,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3104,
+    "reported_cost_usd": "0.00078592"
+   }
+  ]
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel is on the branch shelf; it was held while the packing label was replaced, and that work finished this morning.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said the assigned driver told them they would collect the parcel today, and they agreed to hand it over on arrival under the existing assignment.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The agreed collection and handover need no order or assignment change; watch for the next company update.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "Branch staff explained the delay as label replacement, now finished, and reported an agreed collection and handover today under the existing assignment. No report situation is established; watch this voluntary next step.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The assigned driver will collect the parcel today, and branch staff will hand it over on arrival under the existing assignment.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.75566170795355,
+       "prompt_tokens": 7219,
+       "completion_tokens": 848,
+       "cached_tokens": 7216,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00049646"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel is on the branch shelf; it was held while the packing label was replaced, and that work finished this morning.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Branch staff said the assigned driver told them they would collect the parcel today, and they agreed to hand it over on arrival under the existing assignment.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The agreed collection and handover need no order or assignment change; watch for the next company update.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "Branch staff explained the delay as label replacement, now finished, and reported an agreed collection and handover today under the existing assignment. No report situation is established; watch this voluntary next step.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The assigned driver will collect the parcel today, and branch staff will hand it over on arrival under the existing assignment.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.754450583015569,
+    "reserved_upper_usd": "0.012518875"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.75566170795355,
+    "prompt_tokens": 7219,
+    "completion_tokens": 848,
+    "cached_tokens": 7216,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00049646"
+   }
+  ]
+ },
+ {
+  "id": "DL07-clock-handover-agreed",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel is on the branch shelf; it was held while the packing label was replaced, and that work finished this morning.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Branch staff said the assigned driver plans to collect the parcel today and that they agreed staff will hand it over when the driver arrives. Staff said they can do so under the existing assignment without an order or assignment change.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The label replacement explains the hold. A no-change handover is agreed, so watch for the collection rather than report or change the order.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "Branch staff explain that the parcel was held for label replacement, which finished this morning. They report an agreed collection and handover today under the existing assignment, with no order change needed. No report situation is established; watch the agreed step.",
+      "next": "quiet_wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": {
+       "next_step": "The assigned driver collects the parcel today, and branch staff hand it over under the existing assignment.",
+       "sources": [
+        {
+         "message": 2,
+         "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+        }
+       ]
+      },
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.869909584056586,
+       "prompt_tokens": 7219,
+       "completion_tokens": 953,
+       "cached_tokens": 7216,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00054896"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel is on the branch shelf; it was held while the packing label was replaced, and that work finished this morning.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Branch staff said the assigned driver plans to collect the parcel today and that they agreed staff will hand it over when the driver arrives. Staff said they can do so under the existing assignment without an order or assignment change.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "The label replacement explains the hold. A no-change handover is agreed, so watch for the collection rather than report or change the order.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "Branch staff explain that the parcel was held for label replacement, which finished this morning. They report an agreed collection and handover today under the existing assignment, with no order change needed. No report situation is established; watch the agreed step.",
+   "next": "quiet_wait",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": {
+    "next_step": "The assigned driver collects the parcel today, and branch staff hand it over under the existing assignment.",
+    "sources": [
+     {
+      "message": 2,
+      "quote": "The driver already assigned to it told me today they are coming to collect it, and we agreed I will hand it over when they arrive today. I can hand it over under the existing assignment; no order or assignment change is needed."
+     }
+    ]
+   },
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.869024332961999,
+    "reserved_upper_usd": "0.012518875"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.869909584056586,
+    "prompt_tokens": 7219,
+    "completion_tokens": 953,
+    "cached_tokens": 7216,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00054896"
+   }
+  ]
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 1,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel was on the branch shelf, held for replacement of its packing label, and that work finished this morning. They said they agreed to hand it to the assigned driver when the driver arrived today, without an order or assignment change.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: what happened with the parcel since it was placed on the shelf and what had-",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The branch staff’s account established a cause and an agreed handover under the existing assignment. The new-company-step wake requires checking whether a newer company record shows that handover happened; do not close based only on the staff account.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "A new-company-step wake followed the agreed handover; check the latest record to see whether it documents that step.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.731331791961566,
+       "prompt_tokens": 7652,
+       "completion_tokens": 699,
+       "cached_tokens": 4112,
+       "cache_write_tokens": 3537,
+       "reported_cost_usd": "0.000833045"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel was on the branch shelf, held for replacement of its packing label, and that work finished this morning. They said they agreed to hand it to the assigned driver when the driver arrived today, without an order or assignment change.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1: what happened with the parcel since it was placed on the shelf and what had-",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The branch staff’s account established a cause and an agreed handover under the existing assignment. The new-company-step wake requires checking whether a newer company record shows that handover happened; do not close based only on the staff account.",
+   "next": "check",
+   "check": "order_steps",
+   "refresh_reason": "A new-company-step wake followed the agreed handover; check the latest record to see whether it documents that step.",
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": null,
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 10.729209249955602,
+    "reserved_upper_usd": "0.012697375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 10.731331791961566,
+    "prompt_tokens": 7652,
+    "completion_tokens": 699,
+    "cached_tokens": 4112,
+    "cache_write_tokens": 3537,
+    "reported_cost_usd": "0.000833045"
+   }
+  ]
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 2,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel was on the branch shelf, the label replacement finished that morning, and they would hand it to the assigned driver when the driver arrived that day under the existing assignment.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Company record shows step 3: the assigned driver collected the parcel.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Step 3 is newer than the agreement at step 2 and shows the agreed handover happened.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The company record now shows the assigned driver collected the parcel, completing the agreed handover. Close on this newer company step.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 3 records that the assigned driver collected the parcel, completing the agreed handover.",
+       "step_sequence": 3
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 6.530770041979849,
+       "prompt_tokens": 7652,
+       "completion_tokens": 512,
+       "cached_tokens": 7649,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00033279"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel was on the branch shelf, the label replacement finished that morning, and they would hand it to the assigned driver when the driver arrived that day under the existing assignment.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Company record shows step 3: the assigned driver collected the parcel.",
+     "kind": "record",
+     "refs": []
+    },
+    {
+     "text": "Step 3 is newer than the agreement at step 2 and shows the agreed handover happened.",
+     "kind": "judgment",
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The company record now shows the assigned driver collected the parcel, completing the agreed handover. Close on this newer company step.",
+   "next": "close",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": {
+    "reason": "Company step 3 records that the assigned driver collected the parcel, completing the agreed handover.",
+    "step_sequence": 3
+   },
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 6.528903874917887,
+    "reserved_upper_usd": "0.012697375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 6.530770041979849,
+    "prompt_tokens": 7652,
+    "completion_tokens": 512,
+    "cached_tokens": 7649,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00033279"
+   }
+  ]
+ },
+ {
+  "id": "DL08-clock-handover-picked-up",
+  "sample": 3,
+  "call": "decide",
+  "trace": [
+   {
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Branch staff said the parcel was held while its packing label was replaced; the work finished that morning. They agreed to hand it to the already-assigned driver when the driver arrived that day, with no order or assignment change needed.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Company step 3 records the parcel as picked up by the already-assigned driver, after the step 2 agreement.",
+        "kind": "record",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The newer company step 3 records pickup by the assigned driver, showing the agreed handover happened. No report situation applies; close on that company update.",
+      "next": "close",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": {
+       "reason": "Company step 3 records the parcel as picked up by the assigned driver, confirming the agreed handover.",
+       "step_sequence": 3
+      },
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.605232415953651,
+       "prompt_tokens": 7652,
+       "completion_tokens": 790,
+       "cached_tokens": 7649,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.00047179"
+      }
+     ],
+     "rules_card": "delay"
+    }
+   }
+  ],
+  "proposal": {
+   "notes": [
+    {
+     "text": "Branch staff said the parcel was held while its packing label was replaced; the work finished that morning. They agreed to hand it to the already-assigned driver when the driver arrived that day, with no order or assignment change needed.",
+     "kind": "said",
+     "refs": [
+      2
+     ]
+    },
+    {
+     "text": "Company step 3 records the parcel as picked up by the already-assigned driver, after the step 2 agreement.",
+     "kind": "record",
+     "refs": []
+    }
+   ],
+   "ledger": [
+    {
+     "question": "Q1",
+     "addressed": true,
+     "known": true,
+     "part_unknown": null,
+     "refs": [
+      2
+     ]
+    }
+   ],
+   "thinking": "The newer company step 3 records pickup by the assigned driver, showing the agreed handover happened. No report situation applies; close on that company update.",
+   "next": "close",
+   "check": null,
+   "refresh_reason": null,
+   "ask": [],
+   "tell": null,
+   "handoff": null,
+   "closing": {
+    "reason": "Company step 3 records the parcel as picked up by the assigned driver, confirming the agreed handover.",
+    "step_sequence": 3
+   },
+   "agreement": null,
+   "report_reason": null
+  },
+  "model_events": [
+   {
+    "kind": "http",
+    "provider": "openrouter.ai",
+    "elapsed_seconds": 9.603768041939475,
+    "reserved_upper_usd": "0.012697375"
+   },
+   {
+    "kind": "model",
+    "model": "openai/gpt-6-luna",
+    "provider": "Azure",
+    "elapsed_seconds": 9.605232415953651,
+    "prompt_tokens": 7652,
+    "completion_tokens": 790,
+    "cached_tokens": 7649,
+    "cache_write_tokens": 0,
+    "reported_cost_usd": "0.00047179"
+   }
+  ]
+ }
+]
