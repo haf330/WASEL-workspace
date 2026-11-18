@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `befb236`; workspace `main` (read the SHA from Git).
 
+## Live pickup scenario — 2026-11-18 (haf330)
+
+Local test chat on port 8780 runs committed app `befb236` with real model settings,
+simulated company data and three invented orders. Pickup prompt verified. Merchant
+reply pending. Runtime data stays in ignored `scratch/`.
+
 ## Coordination package review — 2026-11-18 (haf330)
 
 `talabetak-coordination-package/` made complete and easier to read (see the intention entry).

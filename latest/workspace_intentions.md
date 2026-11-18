@@ -14,6 +14,11 @@ Owner asks to play a scenario with the running WASEL agent. Bases: application
 application with real model settings and fresh simulator data. Verify a pickup
 reply and leave the service available for interactive play.
 
+**Result:** test chat started on loopback port 8780 with real model settings and
+fresh simulator data. Seeded three invented orders and verified that the pickup
+menu opened the conversation and asked for ready time and vehicle. The first
+merchant reply is pending, so no pickup model turn has been verified yet.
+
 ## Coordination package review — intention, 2026-11-18
 
 Request (haf330): make sure `talabetak-coordination-package/` is complete, readable and
