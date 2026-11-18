@@ -25,6 +25,15 @@ Constraints: zero live model calls before explicit owner approval; one scenario 
 preserve untracked local files; commit app and workspace separately in Moustafa's name only,
 with no AI attribution.
 
+**Result:** verified placeholder-key persistence (`smoke-test.txt` and existing website order
+`SIM-fe46ccc66a6945649b8e4650a602db47-000001` survived `sim-chat` recreation), backed up
+and verified the volume, rebuilt `sim-chat` to app `8f9f0d3`, and ran `db-upgrade` to schema
+`27`. With owner approval, sent `S2` through `/test-chat` (`openai/gpt-6-luna`, `9` calls,
+`$0.005397490` reported USD): WASEL created exactly one new shipment
+(`SIM-fe46ccc66a6945649b8e4650a602db47-000002`), returned that exact number to the
+merchant, and still served the same order number and messages after recreating the container.
+No app code changes needed.
+
 ## Owner-played live coordination scenario — intention, 2026-11-18
 
 Owner asks to play one coordination case with the real WASEL agent, with the

@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `8f9f0d3`; workspace `main` (read the SHA from Git).
 
+## Docker simulator shipment check — 2026-11-18 (Moustafa)
+
+Local `sim-chat` container (`wasel_wasel_sim_data` volume) verified end-to-end on app
+`8f9f0d3`: placeholder-key recreation preserved `smoke-test.txt` and existing portal order
+`SIM-fe46ccc66a6945649b8e4650a602db47-000001`; `db-backup` + `db-backup-verify` + rebuild +
+`db-upgrade` migrated to schema `27`; owner-approved live `S2` order through `/test-chat`
+(`9` `openai/gpt-6-luna` calls, `$0.005397490` reported) created 1 new shipment
+(`SIM-fe46ccc66a6945649b8e4650a602db47-000002`), returned the matching order number, and
+persisted across container recreation. No app changes (`service-container` dashboard item stays
+white pending CI `container` confirmation).
+
 ## Live coordination play R168 — 2026-11-18 (haf330)
 
 Owner played the roles in a rejected cancellation with live Luna and simulated
