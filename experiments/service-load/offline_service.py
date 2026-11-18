@@ -9,8 +9,9 @@ import socket
 import sys
 import threading
 import time
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from uuid import UUID, uuid4
 
 from workload import (
     APPROVAL,
@@ -44,9 +45,11 @@ def expand(value, shared, key):
 
 class OrderModel:
     def __init__(self, count, delay):
-        self.fields = tuple(
-            field for index in range(1, count + 1) for field in Merchant(index).fields
-        )
+        self.fields = {
+            line: (field, value, excerpt)
+            for index in range(1, count + 1)
+            for field, value, line, excerpt in Merchant(index).fields
+        }
         self.delay = delay
         self.first_proposal = None
         self.on_approval = None
@@ -99,18 +102,19 @@ class OrderModel:
                 review_evidence=[{"message_id": latest["id"], "excerpt": APPROVAL}],
             )
         else:
-            for field, value, line, excerpt in self.fields:
-                source = next(
-                    (item["id"] for item in merchant if line in item["text"].splitlines()),
-                    None,
-                )
-                if source:
+            seen = set()
+            for item in merchant:
+                for line in item["text"].splitlines():
+                    if line in seen or line not in self.fields:
+                        continue
+                    seen.add(line)
+                    field, value, excerpt = self.fields[line]
                     answer["changes"].append(
                         {
                             "field": field,
                             "value": value,
                             "kind": "addition",
-                            "evidence": [{"message_id": source, "excerpt": excerpt}],
+                            "evidence": [{"message_id": item["id"], "excerpt": excerpt}],
                         }
                     )
             if FINISHED in latest["text"].splitlines():
@@ -141,9 +145,12 @@ class CaseModel:
     async def complete(self, messages, context):
         target, question = "merchant", SEED_QUESTION
         if self.wake_delay:
-            from wasel_core.coordination.investigation.agent import case_file_content
+            from wasel_core.coordination.investigation import agent
 
-            case_file = case_file_content(messages)
+            if hasattr(agent, "case_file_content"):
+                case_file = agent.case_file_content(messages)
+            else:
+                case_file = json.loads(messages[1]["content"])
             if case_file["wake"]["reason"] == WAKE_NOTE:
                 target, question = "parcel_holder", WAKE_QUESTION
             already_asked = any(
@@ -331,15 +338,30 @@ def seed_saturation(service, count):
     service.coordinate_once()
     for order in orders:
         (case,) = service.coordinator.store.cases_for_order(CASE_MERCHANT, order["number"])
-        order["case_id"] = str(case.case_id)
+        order.update(case_id=str(case.case_id), id=str(uuid4()))
     return orders
 
 
-def arm_on_first_approval(service, folder, orders, gate):
-    from uuid import UUID
-
+def schedule_wake(service, order, due_at):
     from wasel_core.domain.coordination import CaseDeadline, DeadlineKind
 
+    _, created = service.coordinator.store.schedule_deadline(
+        CASE_MERCHANT,
+        CaseDeadline(
+            deadline_id=UUID(order["id"]),
+            case_id=UUID(order["case_id"]),
+            kind=DeadlineKind.WAKE,
+            due_at=due_at,
+            created_at=service.clock(),
+            note=WAKE_NOTE,
+        ),
+    )
+    if not created:
+        raise RuntimeError(f"Fixture wake already pending for {order['number']}")
+    return order | {"due_at": due_at.isoformat()}
+
+
+def arm_on_first_approval(service, folder, orders, gate):
     lock = threading.Lock()
     armed = False
 
@@ -347,27 +369,9 @@ def arm_on_first_approval(service, folder, orders, gate):
         nonlocal armed
         with lock:
             if not armed:
-                store = service.coordinator.store
-                now = service.clock()
                 # Give the whole batch time to commit before the scheduler can claim any wake.
-                due_at = now + timedelta(seconds=2)
-                wakes = []
-                for order in orders:
-                    marker, created = store.schedule_deadline(
-                        CASE_MERCHANT,
-                        CaseDeadline(
-                            case_id=UUID(order["case_id"]),
-                            kind=DeadlineKind.WAKE,
-                            due_at=due_at,
-                            created_at=now,
-                            note=WAKE_NOTE,
-                        ),
-                    )
-                    if not created:
-                        raise RuntimeError(f"Fixture wake already pending for {order['number']}")
-                    wakes.append(
-                        order | {"id": str(marker.deadline_id), "due_at": due_at.isoformat()}
-                    )
+                due_at = service.clock() + timedelta(seconds=2)
+                wakes = [schedule_wake(service, order, due_at) for order in orders]
                 if service.clock() >= due_at:
                     raise RuntimeError(
                         "Fixture did not finish enqueueing before the wakes were due"
@@ -406,7 +410,7 @@ def create_fixture(args, port, secret):
         SimulatorState.initialize(settings.simulator_database)
     channel = LocalChannel(SQLiteDatabase(settings.application_database, dataset="synthetic"))
     order_model = OrderModel(args.merchants, args.delay)
-    gate = SaturationGate(args.folder) if args.wakes and not args.resume else None
+    gate = SaturationGate(args.folder) if args.wakes and not (args.resume or args.stream) else None
     case_model = CaseModel(wake_delay=args.delay if args.wakes else 0, wake_gate=gate)
 
     def coordinator(store, messaging, company, policy, clock):
@@ -429,7 +433,17 @@ def create_fixture(args, port, secret):
         "resumed": args.resume,
         "worker_settings_supported": supports_workers,
     }
-    if gate is not None:
+    if args.stream:
+        offsets = json.loads(args.stream.read_text(encoding="utf-8"))
+        orders = seed_saturation(service, len(offsets))
+        # Allow the parent to observe HTTP readiness and save expectations before traffic.
+        start = time.time() + 4
+        launch["start_at"] = start
+        launch["portal_orders"] = [
+            schedule_wake(service, order, datetime.fromtimestamp(start + offset, UTC))
+            for order, offset in zip(orders, offsets, strict=True)
+        ]
+    elif gate is not None:
         orders = seed_saturation(service, args.wakes)
         order_model.on_approval = arm_on_first_approval(service, args.folder, orders, gate)
         launch["portal_orders"] = orders
@@ -448,6 +462,7 @@ def main():
     parser.add_argument("turn_workers", type=int)
     parser.add_argument("coordination_workers", type=int)
     parser.add_argument("--wakes", type=int, default=0)
+    parser.add_argument("--stream", type=Path)
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if args.resume and not args.wakes:
@@ -466,7 +481,7 @@ def main():
         def stop_on_eof():
             sys.stdin.buffer.read()
             server.should_exit = True
-            if args.wakes and not args.resume:
+            if args.wakes and not (args.resume or args.stream):
                 (args.folder / "release").touch()
 
         stop = threading.Thread(target=stop_on_eof, daemon=True)

@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `2ffc09e`; workspace `main` (read the SHA from Git).
 
+## M139 sustained load and independent recovery — 2026-11-18 (Moustafa)
+
+Pinned app `009ea93` on Windows with scripted models and isolated SQLite. Default
+8/4 kept up at 50 orders/min. At 60/min, due wakes were the first growing queue
+(window medians 4, 5, 6). Three alternating pairs at 60/min moved median throughput
+from 51.7 to 56.7 orders/min at 8/6, within run-to-run variation. Both settings passed
+delivery reconciliation and fresh-process recovery after a kill before shipment
+creation. The standalone checker rejected the deliberately missing receipt.
+See [M139 results and reproduction](../experiments/service-load/results.md).
+
 ## Live load test plan — 2026-11-18 (haf330, proposal)
 
 Owner: Talabetak expects about 100 rejected cancellations and 100 delays a day. Estimate and

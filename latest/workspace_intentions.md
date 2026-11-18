@@ -17,6 +17,12 @@ read-only checker. Workspace base `99de66c`. Use scripted models, invented workl
 isolated SQLite and ignored evidence. Excludes app changes, SV61, service-acceptance
 and live providers.
 
+**Result:** reproduced all three archived fixture runs. Default 8/4 kept up at
+50 orders/min, with the first growing queue at 60/min. Three paired 8/4 and 8/6
+comparisons at 60/min gave an inconclusive performance result. Both limits passed
+independent recovery and the missing-receipt check. See
+[`experiments/service-load/results.md`](../experiments/service-load/results.md).
+
 ## M139 saturation and process restart — intention, 2026-11-18
 
 Request (Moustafa): extend the workspace's offline load runner from `dd9a1aa`

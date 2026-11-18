@@ -3,16 +3,17 @@
 import argparse
 import json
 import math
-import re
+import os
 import sqlite3
 import tempfile
 import time
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 
 import httpx
+from check import LOCK_FAILURE, POOLS, check, read_json
 from offline_service import write_json
 from run import (
     WORKSPACE,
@@ -23,16 +24,12 @@ from run import (
     wait_for,
 )
 from workload import (
-    ACKNOWLEDGMENT,
     APPROVAL,
     BURST_WAIT,
-    CASE_MERCHANT,
     CASE_SENDER,
     GREETING,
-    RECEIPT,
     SEED_QUESTION,
     SUMMARY,
-    WAKE_QUESTION,
     WORKER_INTERVAL,
     Merchant,
 )
@@ -42,15 +39,6 @@ PROFILES = {
     "restart": (12, 8, 8, 4),
     "control": (12, 8, 8, 4),
 }
-POOLS = (
-    ("active_turn_workers", "max_turn_workers", "pending_burst_people", "turn_workers"),
-    (
-        "active_coordination_workers",
-        "max_coordination_workers",
-        "pending_coordination_wakes",
-        "coordination_workers",
-    ),
-)
 
 
 class SaturationRun(ServiceRun):
@@ -142,7 +130,7 @@ def checkpoint(run, approvals, orders):
     if any(signal["pid"] != run.process.pid for signal in script_signals.values()):
         raise RuntimeError("A checkpoint signal came from a different process")
     state = run.durable_queues()
-    wakes = json.loads((run.folder / "wakes.json").read_text(encoding="utf-8"))
+    wakes = read_json(run.folder / "wakes.json")
     expected_wakes = sorted(
         ({key: wake[key] for key in ("id", "case_id", "due_at")} for wake in wakes),
         key=lambda item: item["id"],
@@ -150,20 +138,27 @@ def checkpoint(run, approvals, orders):
     # The store serializes SQLite due_at values at fixed microsecond precision.
     for wake in expected_wakes:
         wake["due_at"] = datetime.fromisoformat(wake["due_at"]).isoformat(timespec="microseconds")
+    shipment_count = run.sql(
+        "simulator.sqlite3", "SELECT COUNT(*) FROM orders WHERE source='wasel'"
+    )[0][0]
     if (
         state["intake"] != expected_intake
         or state["wakes"] != expected_wakes
         or len(wakes) != run.args.wakes
-        or {wake["case_id"] for wake in wakes} != {order["case_id"] for order in orders}
+        or {(wake["id"], wake["case_id"]) for wake in wakes}
+        != {(order["id"], order["case_id"]) for order in orders}
         or any(datetime.fromisoformat(wake["due_at"]).timestamp() > time.time() for wake in wakes)
         or health["jobs"]
+        or shipment_count
     ):
         raise RuntimeError(f"Saturation checkpoint did not match the accepted work: {state}")
     run.report["wakes"] = wakes
     run.report["checkpoint"] = {
+        "at": time.time(),
         "health": health,
         "signals": script_signals,
         "durable": state,
+        "wasel_shipments": shipment_count,
     }
     write_json(run.folder / "checkpoint.json", run.report["checkpoint"])
     return state
@@ -173,6 +168,17 @@ def exercise(run, *, restart):
     report = run.report
     orders = run.start_phase()["portal_orders"]
     merchants = [Merchant(index) for index in range(1, run.args.merchants + 1)]
+    write_json(
+        run.folder / "expected.json",
+        {
+            "orders": [merchant.expected_order() for merchant in merchants],
+            "wakes": orders,
+            "limits": {
+                "turn_workers": run.args.turn_workers,
+                "coordination_workers": run.args.coordination_workers,
+            },
+        },
+    )
     report["inputs"].extend(
         run.event(merchant, "menu", kind="menu", menu="order") for merchant in merchants
     )
@@ -215,14 +221,19 @@ def exercise(run, *, restart):
         original_pid = run.process.pid
         report["abrupt_exit"] = {
             "pid": original_pid,
+            "kill_requested_at": time.time(),
             "returncode": run.close(abrupt=True),
+            "exit_observed_at": time.time(),
         }
         if not report["abrupt_exit"]["returncode"]:
             raise RuntimeError("The original service did not exit with an abrupt-stop status")
         after_kill = run.durable_queues()
         report["durable_after_kill"] = after_kill
-        if state != after_kill:
-            raise RuntimeError("The durable queues changed across abrupt termination")
+        report["wasel_shipments_after_kill"] = run.sql(
+            "simulator.sqlite3", "SELECT COUNT(*) FROM orders WHERE source='wasel'"
+        )[0][0]
+        if state != after_kill or report["wasel_shipments_after_kill"]:
+            raise RuntimeError("Queues changed or a shipment was created before the restart")
         restart_started = time.monotonic()
         launch = run.start_phase(resume=True)
         if launch["pid"] == original_pid:
@@ -255,89 +266,57 @@ def exercise(run, *, restart):
     # Observe another scheduler cycle before checking for extra replies or queue entries.
     time.sleep(BURST_WAIT + 2 * WORKER_INTERVAL)
     run.sample()
-    verify(run, merchants, orders)
-
-
-def verify(run, merchants, orders):
-    report = run.report
-    errors = report["errors"]
-    evidence = report["evidence"] = run.evidence()
-    evidence["final_queues"] = run.durable_queues()
-    last_health = report["last_health"]
-    if any(evidence["final_queues"].values()) or any(
-        last_health[active] or last_health[pending] for active, _, pending, _ in POOLS
+    report["evidence"] = run.evidence() | {"final_queues": run.durable_queues()}
+    if any(report["evidence"]["final_queues"].values()) or any(
+        report["last_health"][active] or report["last_health"][pending]
+        for active, _, pending, _ in POOLS
     ):
-        errors.append("Work remains after the drain check")
-    if last_health["jobs"] != {"done": len(merchants)}:
-        errors.append(f"Unexpected final shipment jobs: {last_health['jobs']}")
-
-    deliveries = evidence["shipments"]
-    shipments = [order for order in deliveries if order["source"] == "wasel"]
-    if Counter(order["merchant"] for order in shipments) != Counter(
-        m.merchant_id for m in merchants
-    ):
-        errors.append(f"Expected exactly one shipment per approved merchant, got {shipments}")
-    if Counter(
-        (order["number"], order["merchant"], order["source"])
-        for order in deliveries
-        if order["source"] != "wasel"
-    ) != Counter((order["number"], CASE_MERCHANT, "portal") for order in orders):
-        errors.append("The original website order set changed")
-
-    replies = [m for m in report["replies"] if m["sequence"] > report["setup_through_sequence"]]
-    expected_recipients = Counter({f"whatsapp:{merchant.sender}": 3 for merchant in merchants})
-    expected_recipients.update(order["recipient"] for order in orders)
-    if Counter(reply["recipient"] for reply in replies) != expected_recipients:
-        errors.append("Unexpected, missing or extra recipients in the local channel")
-    for merchant in merchants:
-        personal = [
-            reply["text"]
-            for reply in replies
-            if reply["recipient"] == f"whatsapp:{merchant.sender}"
-        ]
-        numbers = [
-            order["number"] for order in shipments if order["merchant"] == merchant.merchant_id
-        ]
-        if (
-            len(personal) != 3
-            or SUMMARY not in personal[0]
-            or not all(excerpt in personal[0] for _, _, _, excerpt in merchant.fields)
-            or ACKNOWLEDGMENT not in personal[1]
-            or len(numbers) != 1
-            or personal[2].partition(RECEIPT)[2].split()[:1] != numbers
-        ):
-            errors.append(f"{merchant.sender}: missing, duplicate or misdirected order reply")
-
-    evidence["combined_detail_bursts"] = run.sql(
+        raise RuntimeError("Work remains after the drain check")
+    if report["last_health"]["jobs"] != {"done": len(merchants)}:
+        raise RuntimeError(f"Unexpected final shipment jobs: {report['last_health']['jobs']}")
+    combined = run.sql(
         "usage/turns.sqlite3",
         "SELECT COUNT(*) FROM turns WHERE person=? AND messages=2 AND outcome='task'",
         (f"whatsapp:{merchants[0].sender}",),
     )[0][0]
-    if evidence["combined_detail_bursts"] != 1:
-        errors.append("Expected the first merchant's two details in one turn")
+    report["evidence"]["combined_detail_bursts"] = combined
+    if combined != 1:
+        raise RuntimeError("Expected the first merchant's two details in one turn")
 
-    deadline_rows = {
-        deadline_id: (case_id, state, json.loads(payload)["resolved_at"])
-        for deadline_id, case_id, state, payload in run.sql(
-            "wasel.sqlite3",
-            "SELECT deadline_id, case_id, state, payload FROM coordination_deadlines "
-            "WHERE kind='wake'",
-        )
-    }
-    for wake in report["wakes"]:
-        case_id, state, resolved = deadline_rows.get(wake["id"], (None, None, None))
-        wake.update(state=state, resolved_at=resolved)
-        delivered = [m for m in replies if m["recipient"] == wake["recipient"]]
-        # This app retires successful wake markers as cancelled after the case work returns.
-        if (
-            case_id != wake["case_id"]
-            or state not in {"cancelled", "fired"}
-            or resolved is None
-            or len(delivered) != 1
-            or WAKE_QUESTION not in delivered[0]["text"]
-            or wake["number"] not in delivered[0]["text"]
+
+def missing_receipt_check(folder, report, clean):
+    from shutil import copyfile
+
+    from workload import RECEIPT
+
+    copy = folder / "missing-receipt"
+    copy.mkdir()
+    for name in ("expected.json", "service.log"):
+        copyfile(folder / name, copy / name)
+    for name in ("wasel.sqlite3", "simulator.sqlite3"):
+        uri = (folder / name).as_uri() + "?mode=ro"
+        with (
+            closing(sqlite3.connect(uri, uri=True)) as source,
+            closing(sqlite3.connect(copy / name)) as destination,
         ):
-            errors.append(f"Wake {wake['id']} did not resolve with one reply for {wake['number']}")
+            source.backup(destination)
+    receipt = next(message for message in report["replies"] if RECEIPT in message["text"])
+    with closing(sqlite3.connect(copy / "wasel.sqlite3")) as connection, connection:
+        deleted = connection.execute(
+            "DELETE FROM channel_sent WHERE sequence=?", (receipt["sequence"],)
+        ).rowcount
+    write_json(copy / "result.json", report)
+    result = check(copy, report)
+    result["removed_receipt_sequence"] = receipt["sequence"]
+    result["removed_receipt_recipient"] = receipt["recipient"]
+    result["caught"] = (
+        deleted == 1
+        and result.get("messages") == clean["messages"] - 1
+        and result["errors"]
+        == [f"{receipt['recipient']}: expected greeting, summary, acknowledgment and receipt"]
+    )
+    write_json(copy / "check.json", result)
+    return result
 
 
 def run_profile(args, scratch, sha, source, name):
@@ -350,8 +329,15 @@ def run_profile(args, scratch, sha, source, name):
         profile.turn_workers,
         profile.coordination_workers,
     ) = PROFILES[name]
+    if args.turn_workers is not None:
+        profile.turn_workers = args.turn_workers
+        profile.merchants = max(profile.merchants, profile.turn_workers + 1)
+    if args.coordination_workers is not None:
+        profile.coordination_workers = args.coordination_workers
+        profile.wakes = max(profile.wakes, profile.coordination_workers + 1)
     report = {
         "app_sha": sha,
+        "driver_pid": os.getpid(),
         "profile": name,
         "settings": {
             key: getattr(profile, key)
@@ -387,10 +373,22 @@ def run_profile(args, scratch, sha, source, name):
         run.close()
     if (folder / "service.log").is_file():
         log = (folder / "service.log").read_text(encoding="utf-8", errors="replace")
-        if re.search(
-            r"database (?:table |schema )?is locked|SQLITE_(?:BUSY|LOCKED)", log, re.IGNORECASE
-        ):
+        if LOCK_FAILURE.search(log):
             report["errors"].append("SQLite lock failure reported in service.log")
+    if (folder / "expected.json").exists():
+        checked = check(folder, report)
+        write_json(folder / "check.json", checked)
+        report["errors"].extend(checked["errors"])
+        if name == "restart" and not report["errors"]:
+            try:
+                negative = missing_receipt_check(folder, report, checked)
+                report["missing_receipt_detected"] = negative["caught"]
+                if not negative["caught"]:
+                    report["errors"].append(
+                        "Checker did not detect the deliberately missing receipt"
+                    )
+            except (OSError, sqlite3.Error, StopIteration) as error:
+                report["errors"].append(f"Could not exercise the missing-receipt check: {error}")
     report["peaks"] = {
         key: max(sample[key] for sample in report["worker_samples"])
         for active, _, pending, _ in POOLS
@@ -456,9 +454,15 @@ def main():
     parser.add_argument("--profile", choices=["all", *PROFILES], default="all")
     parser.add_argument("--delay", type=float, default=0.6, help="Seconds per scripted call")
     parser.add_argument("--timeout", type=float, default=90, help="Seconds per workload phase")
+    limits = parser.add_mutually_exclusive_group()
+    limits.add_argument("--turn-workers", type=int)
+    limits.add_argument("--coordination-workers", type=int)
     args = parser.parse_args()
     if any(not math.isfinite(value) or value <= 0 for value in (args.delay, args.timeout)):
         parser.error("Delay and timeout must be positive and finite")
+    changed = args.turn_workers if args.turn_workers is not None else args.coordination_workers
+    if changed is not None and (args.profile != "restart" or not 1 <= changed <= 50):
+        parser.error("A worker override requires --profile restart and a limit in 1..50")
 
     root = WORKSPACE / "scratch" / "service-load"
     root.mkdir(parents=True, exist_ok=True)

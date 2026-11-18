@@ -67,3 +67,22 @@ class Merchant:
         if self.index == 1:
             return ("\n".join(lines[:2]), "\n".join(lines[2:]))
         return ("\n".join(lines),)
+
+    def event(self, stage, **payload):
+        return {"sender": self.sender, "message_id": f"{self.sender}-{stage}", **payload}
+
+    def expected_order(self):
+        return {
+            "merchant": self.merchant_id,
+            "recipient": f"whatsapp:{self.sender}",
+            "summary_excerpts": [excerpt for _, _, _, excerpt in self.fields],
+            "shipment_fields": {field: value for field, value, _, _ in self.fields},
+            "events": [
+                self.event("menu", kind="menu", menu="order"),
+                *(
+                    self.event(f"details-{index}", kind="text", text=details)
+                    for index, details in enumerate(self.details())
+                ),
+                self.event("approve", kind="text", text=APPROVAL),
+            ],
+        }

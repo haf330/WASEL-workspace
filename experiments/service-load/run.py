@@ -128,6 +128,7 @@ class ServiceRun:
                 stdout=log,
                 stderr=subprocess.STDOUT,
             )
+        self.report.setdefault("spawned_pids", []).append(self.process.pid)
 
         def launched():
             self.check_process()
@@ -186,17 +187,17 @@ class ServiceRun:
         return process.returncode
 
     def event(self, merchant, stage, **payload):
-        event = {
-            "sender": merchant.sender,
-            "message_id": f"{merchant.sender}-{stage}",
-            **payload,
-        }
-        return self.post_event(event)
+        return self.post_event(merchant.event(stage, **payload))
 
     def post_event(self, event):
         started = time.time()
         response = self.client.post("/channel/events", json=event).raise_for_status()
-        return {"event": event, "sent_at": started, "route": response.json()["route"]}
+        return {
+            "event": event,
+            "sent_at": started,
+            "accepted_at": time.time(),
+            "route": response.json()["route"],
+        }
 
     def sample(self):
         self.check_process()
