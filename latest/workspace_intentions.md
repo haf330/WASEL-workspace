@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Offline load and restart follow-up prompt — intention, 2026-11-18
+
+Request (Moustafa): draft the next increment prompt after publishing the offline load runner.
+Bases: workspace `dd9a1aa`, application `009ea93`. Use the M139 and load-test evidence to
+scope an independent offline follow-up in chat, leaving SV61 and product implementation to
+their existing owners.
+
 ## Standalone offline service load test - intention, 2026-11-18
 
 Bases: app 8f9f0d3, workspace 027ae25. Build an isolated workspace runner with scripted
