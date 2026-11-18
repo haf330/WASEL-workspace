@@ -96,9 +96,17 @@ class ServiceRun:
         self.cursor = 0
         self.recipient_messages = {}
 
-    def start(self):
+    def start(self, *fixture_options):
+        launch_file = self.folder / "launch.json"
+        launch_file.unlink(missing_ok=True)
+        environment = child_environment(self.secret)
+        executable = sys.executable
+        if os.name == "nt" and sys.prefix != sys.base_prefix:
+            # The Windows venv redirector otherwise starts a grandchild we cannot kill via Popen.
+            environment["__PYVENV_LAUNCHER__"] = executable
+            executable = sys._base_executable
         command = [
-            sys.executable,
+            executable,
             "-B",
             str(HERE / "offline_service.py"),
             str(self.source),
@@ -107,17 +115,19 @@ class ServiceRun:
             str(self.args.delay),
             str(self.args.turn_workers),
             str(self.args.coordination_workers),
+            *fixture_options,
         ]
-        with (self.folder / "service.log").open("w", encoding="utf-8") as log:
+        with (self.folder / "service.log").open("a", encoding="utf-8") as log:
+            log.write(f"\nStarting offline service ({' '.join(fixture_options) or 'load'})\n")
+            log.flush()
             self.process = subprocess.Popen(
                 command,
                 cwd=self.folder,
-                env=child_environment(self.secret),
+                env=environment,
                 stdin=subprocess.PIPE,
                 stdout=log,
                 stderr=subprocess.STDOUT,
             )
-        launch_file = self.folder / "launch.json"
 
         def launched():
             self.check_process()
@@ -142,28 +152,48 @@ class ServiceRun:
 
         wait_for("HTTP readiness", self.args.timeout, ready)
         self.report["launcher"] = launch
+        self.report.setdefault("launches", []).append(launch)
 
     def check_process(self):
         if self.process is not None and self.process.poll() is not None:
             raise RuntimeError(f"Offline service exited with code {self.process.returncode}")
 
-    def close(self):
+    def close(self, *, abrupt=False):
         if self.client is not None:
             self.client.close()
+            self.client = None
         if self.process is None:
-            return
-        self.process.stdin.close()
-        try:
-            self.process.wait(timeout=12)
-        except subprocess.TimeoutExpired:
-            self.process.kill()
-            self.process.wait()
-            self.report["errors"].append("Offline service did not shut down after closing stdin")
-        if self.process.returncode:
-            self.report["errors"].append(f"Offline service exit code {self.process.returncode}")
+            return None
+        process = self.process
+        if abrupt:
+            self.check_process()
+            process.kill()  # Keep stdin open until the OS has terminated the child.
+            process.wait(timeout=12)
+            process.stdin.close()
+        else:
+            process.stdin.close()
+            try:
+                process.wait(timeout=12)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
+                self.report["errors"].append(
+                    "Offline service did not shut down after closing stdin"
+                )
+            if process.returncode:
+                self.report["errors"].append(f"Offline service exit code {process.returncode}")
+        self.process = None
+        return process.returncode
 
     def event(self, merchant, stage, **payload):
-        event = {"sender": merchant.sender, "message_id": f"{merchant.sender}-{stage}", **payload}
+        event = {
+            "sender": merchant.sender,
+            "message_id": f"{merchant.sender}-{stage}",
+            **payload,
+        }
+        return self.post_event(event)
+
+    def post_event(self, event):
         started = time.time()
         response = self.client.post("/channel/events", json=event).raise_for_status()
         return {"event": event, "sent_at": started, "route": response.json()["route"]}
@@ -172,15 +202,17 @@ class ServiceRun:
         self.check_process()
         status = self.client.get("/health")
         health = status.json()
-        if status.is_error or health["burst_errors"]:
-            raise RuntimeError(f"Service reported errors: {health}")
         workers = {key: health[key] for key in METRICS if key in health}
         if workers:
-            self.report["worker_samples"].append({"at": time.time(), **workers})
+            self.report["worker_samples"].append(
+                {"at": time.time(), "pid": self.process.pid, **workers}
+            )
         if health.get("lock_wait_failures"):
             raise RuntimeError(
                 f"Service reported {health['lock_wait_failures']} lock wait failures"
             )
+        if status.is_error or health["burst_errors"] or health.get("turn_timing_failures"):
+            raise RuntimeError(f"Service reported errors: {health}")
         while True:
             messages = (
                 self.client.get(
@@ -390,8 +422,10 @@ def write_report(folder, report):
         f"Settings {json.dumps(report['settings'], sort_keys=True)}",
         "",
         f"Backlog clear time {report.get('backlog_clear_seconds', 'unavailable')} seconds.",
-        f"Coordination wake reply {report.get('wake', {}).get('reply_seconds', 'unavailable')} "
-        "seconds after it was due.",
+        (
+            f"Coordination wake reply {report.get('wake', {}).get('reply_seconds', 'unavailable')} "
+            "seconds after it was due."
+        ),
         f"Peak sampled worker and queue counts {peak or 'unavailable on this version'}.",
     ]
     if timing:
@@ -404,7 +438,10 @@ def write_report(folder, report):
         lines.append(
             "- One coordination wake reply to the intended driver. Zero duplicate replies."
         )
-    lines += ["", "Exact HTTP inputs, agent replies and sampled metrics are in result.json."]
+    lines += [
+        "",
+        "Exact HTTP inputs, agent replies and sampled metrics are in result.json.",
+    ]
     (folder / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{status} {report['app_sha']} {folder / 'report.md'}")
 

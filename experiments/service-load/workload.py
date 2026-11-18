@@ -7,13 +7,19 @@ CASE_SENDER = "fixture-merchant-sender"
 DRIVER = "synthetic:driver-7"
 SEED_QUESTION = "What did the customer tell you?"
 WAKE_QUESTION = "What happened on the delivery attempt?"
+WAKE_NOTE = "service_load_fixture"
 APPROVAL = "Yes, send this order."
 FINISHED = "That is all."
+GREETING = "Please send the order details: customer, phone, address and price."
 SUMMARY = "Full order summary"
 ACKNOWLEDGMENT = "Your order is saved."
 RECEIPT = "Official order number: "
 BURST_WAIT = 0.5
 WORKER_INTERVAL = 0.2
+
+
+def driver_reference(index):
+    return f"load-driver-{index:03}"
 
 
 @dataclass(frozen=True)

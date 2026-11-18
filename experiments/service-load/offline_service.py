@@ -1,6 +1,7 @@
 """Launch an archived WASEL revision with local-only, scripted dependencies."""
 
 import argparse
+import asyncio
 import json
 import os
 import re
@@ -8,6 +9,7 @@ import socket
 import sys
 import threading
 import time
+from datetime import timedelta
 from pathlib import Path
 
 from workload import (
@@ -16,9 +18,11 @@ from workload import (
     CASE_MERCHANT,
     FINISHED,
     SEED_QUESTION,
+    WAKE_NOTE,
     WAKE_QUESTION,
     WORKER_INTERVAL,
     Merchant,
+    driver_reference,
 )
 
 
@@ -45,6 +49,7 @@ class OrderModel:
         )
         self.delay = delay
         self.first_proposal = None
+        self.on_approval = None
         self.lock = threading.Lock()
 
     def generate(self, messages, *, proposal, audit=False, **kwargs):
@@ -83,6 +88,8 @@ class OrderModel:
         latest = merchant[-1]
         answer = {"changes": [], "response_language": "en"}
         if latest["text"] == APPROVAL:
+            if self.on_approval is not None:
+                self.on_approval()
             summary = next(
                 item["id"] for item in reversed(conversation) if item["id"].startswith("summary-")
             )
@@ -94,7 +101,8 @@ class OrderModel:
         else:
             for field, value, line, excerpt in self.fields:
                 source = next(
-                    (item["id"] for item in merchant if line in item["text"].splitlines()), None
+                    (item["id"] for item in merchant if line in item["text"].splitlines()),
+                    None,
                 )
                 if source:
                     answer["changes"].append(
@@ -114,29 +122,49 @@ class OrderModel:
             "tool_calls": [
                 {
                     "id": "load-script",
-                    "function": {"name": "propose_order_changes", "arguments": json.dumps(answer)},
+                    "function": {
+                        "name": "propose_order_changes",
+                        "arguments": json.dumps(answer),
+                    },
                 }
             ]
         }, {}
 
 
 class CaseModel:
-    def __init__(self):
+    def __init__(self, *, wake_delay=0, wake_gate=None):
         self.armed = threading.Event()
         self.asked = set()
+        self.wake_delay = wake_delay
+        self.wake_gate = wake_gate
 
     async def complete(self, messages, context):
-        target, question = (
-            ("parcel_holder", WAKE_QUESTION) if self.armed.is_set() else ("merchant", SEED_QUESTION)
-        )
+        target, question = "merchant", SEED_QUESTION
+        if self.wake_delay:
+            case_file = json.loads(messages[1]["content"])
+            if case_file["wake"]["reason"] == WAKE_NOTE:
+                target, question = "parcel_holder", WAKE_QUESTION
+            already_asked = any(
+                question in message["text"] and message["to"] == target
+                for message in case_file["messages"]
+                if "to" in message
+            )
+            if not already_asked and target == "parcel_holder":
+                if self.wake_gate is not None:
+                    self.wake_gate.wait("coordination")
+                await asyncio.sleep(self.wake_delay)
+        else:
+            if self.armed.is_set():
+                target, question = "parcel_holder", WAKE_QUESTION
+            already_asked = target in self.asked
+            self.asked.add(target)
         step = {
             "notes": [{"text": "Nothing known yet.", "kind": "unknown", "refs": []}],
             "ledger": [],
             "thinking": "Scripted fixture decision.",
             "next": "wait",
         }
-        if target not in self.asked:
-            self.asked.add(target)
+        if not already_asked:
             step.update(
                 next="ask",
                 ask=[
@@ -151,7 +179,11 @@ class CaseModel:
                                 "changes": "cause",
                                 "how": "Cause.",
                             },
-                            {"answer": "I don't know.", "changes": "nothing", "how": "No change."},
+                            {
+                                "answer": "I don't know.",
+                                "changes": "nothing",
+                                "how": "No change.",
+                            },
                         ],
                     }
                 ],
@@ -170,7 +202,11 @@ def settings_for(args, port, supports_workers):
     for index in range(1, args.merchants + 1):
         merchant = Merchant(index)
         accounts["merchants"].append(
-            {"merchant_id": merchant.merchant_id, "display_name": merchant.name, "defaults": {}}
+            {
+                "merchant_id": merchant.merchant_id,
+                "display_name": merchant.name,
+                "defaults": {},
+            }
         )
         accounts["accounts"].append(
             {
@@ -207,7 +243,9 @@ def settings_for(args, port, supports_workers):
         'coordination_actor = "fixture-coordination-sender"',
         f"coordination_merchants = [{json.dumps(CASE_MERCHANT)}]",
     ]
-    if supports_workers:
+    if supports_workers and (
+        not args.wakes or (args.turn_workers, args.coordination_workers) != (8, 4)
+    ):
         lines += [
             f"max_turn_workers = {args.turn_workers}",
             f"max_coordination_workers = {args.coordination_workers}",
@@ -249,10 +287,103 @@ def seed_case(service, channel, folder, model):
     return portal, wake
 
 
+class SaturationGate:
+    """Hold scripted calls in their real service workers until the parent releases them."""
+
+    def __init__(self, folder):
+        self.folder = folder
+        self.lock = threading.Lock()
+        self.signalled = set()
+
+    def wait(self, pool):
+        with self.lock:
+            if pool not in self.signalled:
+                write_json(
+                    self.folder / f"{pool}-entered.json",
+                    {"pid": os.getpid(), "at": time.time()},
+                )
+                self.signalled.add(pool)
+        while not (self.folder / "release").exists():
+            time.sleep(0.025)
+
+
+def seed_saturation(service, count):
+    from wasel_core.domain.logistics import ParcelHolder
+    from wasel_runtime.test_chat import TEST_DETAILS
+
+    company = service.company
+    orders = []
+    for index in range(1, count + 1):
+        reference = driver_reference(index)
+        number = company.state.add_portal_order(CASE_MERCHANT)
+        company.coordination.set_delivery_branch(number, "fixture-branch")
+        company.coordination.set_order_details(number, TEST_DETAILS)
+        company.coordination.add_step(
+            number,
+            "Delayed",
+            holder=ParcelHolder(kind="person", reference=reference),
+            branch_id="fixture-branch",
+            reason="No Answer",
+        )
+        orders.append({"number": number, "recipient": f"whatsapp:synthetic:{reference}"})
+    service.coordinate_once()
+    for order in orders:
+        (case,) = service.coordinator.store.cases_for_order(CASE_MERCHANT, order["number"])
+        order["case_id"] = str(case.case_id)
+    return orders
+
+
+def arm_on_first_approval(service, folder, orders, gate):
+    from uuid import UUID
+
+    from wasel_core.domain.coordination import CaseDeadline, DeadlineKind
+
+    lock = threading.Lock()
+    armed = False
+
+    def approve():
+        nonlocal armed
+        with lock:
+            if not armed:
+                store = service.coordinator.store
+                now = service.clock()
+                # Give the whole batch time to commit before the scheduler can claim any wake.
+                due_at = now + timedelta(seconds=2)
+                wakes = []
+                for order in orders:
+                    marker, created = store.schedule_deadline(
+                        CASE_MERCHANT,
+                        CaseDeadline(
+                            case_id=UUID(order["case_id"]),
+                            kind=DeadlineKind.WAKE,
+                            due_at=due_at,
+                            created_at=now,
+                            note=WAKE_NOTE,
+                        ),
+                    )
+                    if not created:
+                        raise RuntimeError(f"Fixture wake already pending for {order['number']}")
+                    wakes.append(
+                        order | {"id": str(marker.deadline_id), "due_at": due_at.isoformat()}
+                    )
+                if service.clock() >= due_at:
+                    raise RuntimeError(
+                        "Fixture did not finish enqueueing before the wakes were due"
+                    )
+                write_json(folder / "wakes.json", wakes)
+                armed = True
+        gate.wait("intake")
+
+    return approve
+
+
 def create_fixture(args, port, secret):
     sys.path.insert(0, str(args.source / "src"))
 
-    from wasel_core.coordination.investigation.agent import ModelCalls, investigation_coordinator
+    from wasel_core.coordination.investigation.agent import (
+        ModelCalls,
+        investigation_coordinator,
+    )
     from wasel_core.geography.execution import GeographicLimits
     from wasel_core.memory.database import SQLiteDatabase
     from wasel_runtime.channel import LocalChannel
@@ -262,12 +393,19 @@ def create_fixture(args, port, secret):
     from wasel_runtime.simulator.state import SimulatorState
 
     supports_workers = "max_turn_workers" in ServiceSettings.model_fields
-    settings = load_settings(settings_for(args, port, supports_workers))
-    SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
-    SimulatorState.initialize(settings.simulator_database)
+    if args.wakes and not supports_workers:
+        raise ValueError("Saturation requires an app with M139 worker settings")
+    settings_path = (
+        args.folder / "settings.toml" if args.resume else settings_for(args, port, supports_workers)
+    )
+    settings = load_settings(settings_path)
+    if not args.resume:
+        SQLiteDatabase.initialize(settings.application_database, dataset="synthetic")
+        SimulatorState.initialize(settings.simulator_database)
     channel = LocalChannel(SQLiteDatabase(settings.application_database, dataset="synthetic"))
     order_model = OrderModel(args.merchants, args.delay)
-    case_model = CaseModel()
+    gate = SaturationGate(args.folder) if args.wakes and not args.resume else None
+    case_model = CaseModel(wake_delay=args.delay if args.wakes else 0, wake_gate=gate)
 
     def coordinator(store, messaging, company, policy, clock):
         return investigation_coordinator(
@@ -283,8 +421,19 @@ def create_fixture(args, port, secret):
         )
 
     service = Service(settings, endpoint=order_model, messaging=channel, coordinator=coordinator)
-    portal, order_model.first_proposal = seed_case(service, channel, args.folder, case_model)
-    launch = {"port": port, "portal_order": portal, "worker_settings_supported": supports_workers}
+    launch = {
+        "port": port,
+        "pid": os.getpid(),
+        "resumed": args.resume,
+        "worker_settings_supported": supports_workers,
+    }
+    if gate is not None:
+        orders = seed_saturation(service, args.wakes)
+        order_model.on_approval = arm_on_first_approval(service, args.folder, orders, gate)
+        launch["portal_orders"] = orders
+    elif not args.wakes:
+        portal, order_model.first_proposal = seed_case(service, channel, args.folder, case_model)
+        launch["portal_order"] = portal
     return create_app(service, secret=secret, channel=channel), launch
 
 
@@ -296,7 +445,11 @@ def main():
     parser.add_argument("delay", type=float)
     parser.add_argument("turn_workers", type=int)
     parser.add_argument("coordination_workers", type=int)
+    parser.add_argument("--wakes", type=int, default=0)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    if args.resume and not args.wakes:
+        parser.error("--resume requires --wakes")
 
     import uvicorn
 
@@ -311,6 +464,8 @@ def main():
         def stop_on_eof():
             sys.stdin.buffer.read()
             server.should_exit = True
+            if args.wakes and not args.resume:
+                (args.folder / "release").touch()
 
         stop = threading.Thread(target=stop_on_eof, daemon=True)
         stop.start()

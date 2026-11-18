@@ -30,14 +30,26 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `009ea93`; workspace `main` (read the SHA from Git).
 
+## M139 saturated queues and abrupt restart — 2026-11-18 (Moustafa)
+
+Workspace `experiments/service-load/saturation.py` passed on app `009ea93` over local
+HTTP with scripted models and isolated SQLite. Peaks (active/pending) were intake 1/3
+and coordination 1/3 in the reduced fixture, then 8/12 and 4/8 in both default runs.
+First summary took 2.990 s reduced, 3.388 s default restart, and 3.351 s control.
+Fresh processes drained in 18.203 s reduced and 21.344 s default. Both reopened the
+original databases after a kill while approvals and due wakes were still queued.
+The default restart ignored six replayed approval IDs. Both default runs delivered
+64 replies to their intended recipients, created 12 unique shipments, resolved eight
+wakes, and drained both queues with zero reported lock failures. This checkpoint
+precedes shipment creation. Evidence is in ignored
+`scratch/service-load/saturation-7nxlwxpz/`.
+
 ## Offline service load test - 2026-11-18 (Moustafa)
 
 `experiments/service-load/` compares immutable app snapshots. On the 12-merchant scripted
 workload, `8f9f0d3` cleared the backlog in 48.732 s and M139 `009ea93` in 21.212 s.
 Both passed reply, shipment and wake checks. Timings use in-process HTTP; this shell
 denied loopback for the standalone TCP launcher. Reports are in scratch.
-Proposed follow-up: verify that saturated queues drain after an abrupt process restart,
-including replay of accepted events. This run has not started.
 
 ## SV61 speed and cache measurement — 2026-11-18 (haf330)
 

@@ -16,6 +16,10 @@ Check both queue bounds, persist evidence before an abrupt stop, replay selected
 accepted IDs, and verify replies, shipments, deadlines, and drain. Keep run
 evidence in scratch. Excludes live providers, SV61 and service-acceptance.
 
+**Result:** the reduced restart, default restart and default control passed at app
+`009ea93`. See the measured handoff and `scratch/service-load/saturation-7nxlwxpz/`.
+The original revision comparison also passed its two-merchant smoke check.
+
 ## Offline load and restart follow-up prompt — intention, 2026-11-18
 
 Request (Moustafa): draft the next increment prompt after publishing the offline load runner.
