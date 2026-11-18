@@ -32,9 +32,9 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 ## Proposed S2c deployment recovery - 2026-11-18
 
-Next-session prompt: [S2c deployment recovery](next_deployment_increment_prompt_2026-11-18.md).
-Scope needs confirmation. Drafted from local app `7f9be32`; recheck both remotes
-before reserving implementation.
+Scope confirmed by owner ("ok go"). Active reservation added below; implementation starting
+from app `7f9be32` and workspace `0c6c7f0` (`next_deployment_increment_prompt_2026-11-18.md`,
+`service_architecture_plan.md`).
 
 ## S2b day-2 VPS SQLite operations — 2026-11-18 (Moustafa)
 
@@ -1191,6 +1191,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `7f9be32`, workspace `0c6c7f0` | Reserved; implementation starting |
 | Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Complete offline; CI container job & live VPS hosting pending |
 | Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `fcd1785` | Steps 1–2 complete offline; Frinzo sending next |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |

@@ -220,6 +220,38 @@ Source: owner "ok go" to the four S2b recommendations.
 - **`/operations` access:** keep `/operations` SSH-tunnel-only (`deploy/Caddyfile.example` keeps
   404 outside `/channel/events` and `/health`, no reverse-proxy Basic Auth snippet).
 
+## Owner decisions for S2c (deployment recovery) — 2026-11-18
+
+Source: owner "ok go" to the S2c deployment recovery plan and safety choices.
+
+- **Backup manifest and `db-backup-verify`:** `db-backup` writes a versioned manifest file
+  only after the full backup succeeds, recording database roles, relative file paths, byte
+  sizes, SHA-256 checksums, and schema/image metadata (`application` and `simulator`
+  `user_version` / `application_id` plus app version) to select a matching image.
+  `db-backup-verify` verifies the full backup set offline against its manifest, including
+  `PRAGMA integrity_check` and unsafe-path rejection.
+- **Safe `db-restore`:** requires an explicit backup directory and stopped writers. To detect
+  an idle `serve` process between short-lived SQLite transactions, `serve` holds an
+  exclusive OS lock file beside `application_database`, and `db-restore` checks that lock,
+  requires `--confirm-stopped`, and verifies exclusive SQLite access on existing target files.
+  `db-restore` validates every backup file and manifest field before touching live data,
+  resolves targets from trusted `RuntimeSettings` by role, rejects unsafe paths and
+  incompatible sets, requires an exact `application` `SCHEMA_VERSION` match by default
+  (with `--allow-older-schema` for restore-then-upgrade, never restoring a schema newer than
+  the running code), stages copies, preserves existing targets (and any active configured
+  SQLite files absent from the backup) in a recovery directory, clears `-wal`/`-shm`/`-journal`
+  sidecars, replaces atomically, and rolls back or reports exact recovery steps on partial
+  failure. Automatic backup pruning stays deferred.
+- **Optional company settings:** forward optional `WASEL_COMPANY_TOKEN` in
+  `docker-compose.yml` (and `.env.example`) and add a commented `[service.company_connection]`
+  example in `deploy/service.toml` using SV53 defaults, keeping simulator mode the default
+  and leaving `service.py`, `company_api/`, and Frinzo adapters untouched.
+- **VPS runbook and drills:** document `.env`, pinned images, persistent named volumes,
+  Caddy TLS, SSH-tunnel `/operations`, `/health` checks, off-VPS backup export, paired
+  upgrade/rollback steps, and online per-database snapshot caveats in `WASEL/docs/service.md`,
+  and verify backup, verification, upgrade, and rollback restore offline with synthetic
+  SQLite data.
+
 ## Sources (reviewed 2026-11-16)
 
 - LangGraph persistence and durable execution: https://docs.langchain.com/oss/python/langgraph/durable-execution

@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Third deployment increment (S2c) — intention, 2026-11-18
+
+Request: work on the next increment (S2c deployment recovery) from [next_deployment_increment_prompt_2026-11-18.md](next_deployment_increment_prompt_2026-11-18.md).
+Bases: application `7f9be32`, workspace `0c6c7f0`.
+Decisions (owner "ok go" to the S2c plan and safety choices):
+1. Verify and restore backups: `db-backup` writes a versioned manifest after all SQLite backups succeed (roles, relative paths, sizes, SHA-256 checksums, and schema/image metadata); `db-backup-verify` checks the set offline including `PRAGMA integrity_check`; `db-restore` requires an explicit backup, stopped writers (enforced via an exclusive OS file lock held by `serve`, `--confirm-stopped`, and exclusive SQLite locks), and compatible schema (exact `application` `SCHEMA_VERSION` by default, `--allow-older-schema` for restore-then-upgrade, never newer schemas), verifies before touching live files, resolves targets from trusted settings by role, stages copies, moves existing targets (plus unbacked-up configured SQLite files) and removes stale `-wal`/`-shm`/`-journal` files into a recovery directory, replaces atomically, and rolls back or prints an exact recovery report on partial failure. Automatic pruning stays deferred.
+2. Optional company settings: forward `WASEL_COMPANY_TOKEN` (default unset) in `docker-compose.yml` (and `.env.example`) and add a commented `[service.company_connection]` example in `deploy/service.toml` using SV53 defaults, keeping simulator mode the default and leaving `service.py`, `company_api/`, and Frinzo adapters untouched.
+3. VPS operations & recovery runbook: document `.env`, pinned images, persistent storage, Caddy TLS, SSH-only `/operations`, `/health` checks, off-VPS backup export, upgrade/rollback paired workflows, and online per-database snapshot caveats in `WASEL/docs/service.md` (with README link), and drill backup -> verify -> upgrade -> rollback restore offline with synthetic data.
+Constraints: zero live model calls; preserve untracked local files and `haf330`'s SV50–SV53 ownership; commit app and workspace separately in Moustafa's name only.
+
 ## Next increment prompt - intention, 2026-11-18
 
 Request: draft the next WASEL implementation prompt. Bases: app `7f9be32`,
