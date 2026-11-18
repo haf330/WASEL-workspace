@@ -14,6 +14,9 @@ models and a fixed HTTP workload. Verify a small fixture, then compare the commi
 baseline and published M139 with matching settings. Keep output in scratch. Zero live
 calls and no edits to the shared app checkout, acceptance runner, or verification jobs.
 
+**Result:** added `experiments/service-load/` and verified the two-merchant fixture and
+12-merchant comparison through in-process HTTP. TCP loopback was denied in this shell.
+
 ## Parallel capacity-test prompt - intention, 2026-11-18
 
 Request (Moustafa): find independent work while M139 verification runs and provide a prompt.

@@ -28,6 +28,7 @@ probes, tests, `cr4b_final_live_2026-11-15.md`), CP1 (`acceptance-checkpoint/`) 
 dependent `review-context/` experiment are in `archive/2026-11-17-retired-test-tools/`. Their replacements are the service's
 test chat (`serve --test-chat`) and `experiments/service-acceptance/`. Runtime databases and
 raw run artifacts stay under `scratch/`.
+`experiments/service-load/` runs a scripted load against an exported application commit.
 
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`

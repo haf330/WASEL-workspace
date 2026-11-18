@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `009ea93`; workspace `main` (read the SHA from Git).
 
+## Offline service load test - 2026-11-18 (Moustafa)
+
+`experiments/service-load/` compares immutable app snapshots. On the 12-merchant scripted
+workload, `8f9f0d3` cleared the backlog in 48.732 s and M139 `009ea93` in 21.212 s.
+Both passed reply, shipment and wake checks. Timings use in-process HTTP; this shell
+denied loopback for the standalone TCP launcher. Reports are in scratch.
+
 ## Bounded concurrency & per-person/per-case locking (M139) — 2026-11-18 (Moustafa)
 
 App `009ea93`, `M139` ledger decisions (`stage4_coordination_discussion.md`). Replaced global
