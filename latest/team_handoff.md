@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `60db56a`; workspace `main` (read the SHA from Git).
 
+## Scale assessment — 2026-11-18
+
+`scaling_assessment_2026-11-18.md`: modular single service is a plausible growth path,
+but full-volume capacity is unproven. Front-door turns and coordination share a global
+runtime lock; coordinator/burst loops also serialize work. At S4's 187 seconds model
+time, 500 such cases/day imply 26 serial hours before intake. Proposal: bounded parallel
+work with person/case ordering and durable ownership, then peak/recovery tests. No
+product/policy/scope/dashboard change or load/model test. Reviewed app `fcd1785`, relevant
+files identical at fetched `60db56a`; checkout sync pending during assessment.
+
 ## S2c deployment recovery — 2026-11-18 (Moustafa)
 
 App `60db56a` (`WASEL` `main`). Owner S2c decisions (`service_architecture_plan.md`):
