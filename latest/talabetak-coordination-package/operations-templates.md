@@ -17,6 +17,8 @@ set of answers would help us keep track of changes.
 | What happens if the holder/contact is unknown or unavailable? | |
 | What should happen when accounts conflict? | |
 | Which working hours and contact-frequency limits apply? | |
+| Which language(s) should WASEL use with merchants, drivers and staff (for example Arabic, English, or Arabic in Latin letters)? | |
+| How should WASEL introduce itself, and should people be told before launch that messages may come from an assistant? | |
 
 For contacts, an API or maintained file with these fields would help:
 `contact_id, person_id, display_name, role, merchant_ids, branch_ids, channel,

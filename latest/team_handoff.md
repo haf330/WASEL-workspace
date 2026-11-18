@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `055faed`; workspace `main` (read the SHA from Git).
 
+## Coordination package review — 2026-11-18 (haf330)
+
+`talabetak-coordination-package/` made complete and easier to read (see the intention entry).
+Added the missing start-from-now position (`after=LATEST`, CC6) and oldest kept update
+(`after=START`) to the contract, plus message language and introduction questions. Includes
+the owner's earlier edit removing the inline webhook definition (now in the cover's glossary).
+No product or dashboard change.
+
 ## WhatsApp test bridge (SV60) — 2026-11-18 (haf330)
 
 App `055faed`. Owner decisions W1–W4: test only (simulator), private phone list maps real

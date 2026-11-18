@@ -16,6 +16,12 @@ missing (start-from-now position, what WASEL does with the data, how to reply, m
 language), fix unclear labels, keep the owner's uncommitted edit removing the inline webhook
 definition. Workspace documents only; no product, policy or dashboard change.
 
+**Result:** cover now says what WASEL does with the data, which file is for whom, how to
+reply, Frinzo by name and a short glossary. Contract adds the read/send/notify split, that
+C1–C5 already work against the simulator, `after=LATEST` and `after=START`, and why counts
+matter. Checklist gets a response header and clear W1 labels; rules form asks message
+language and how WASEL introduces itself. 13 JSON examples and all links checked.
+
 ## WhatsApp test bridge (SV60) — intention, 2026-11-18
 
 Request (haf330): test WASEL from real WhatsApp phones before showing Talabetak. Owner

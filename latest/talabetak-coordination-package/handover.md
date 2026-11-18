@@ -1,7 +1,14 @@
 # Availability and testing
 
 Each item can be marked “available”, “alternative”, “unavailable”, or “unknown”.
-Links to existing documentation and examples are enough to start.
+Links to existing documentation and examples are enough to start. The references
+(C1, M1, W1…) match the [API and event examples](technical-contract.md).
+
+| About this response | Answer |
+| --- | --- |
+| Date; system/documentation version | |
+| Technical contact; operations contact | |
+| Missing items and expected availability | |
 
 | Item | Status | Link, example or alternative |
 | --- | --- | --- |
@@ -9,12 +16,12 @@ Links to existing documentation and examples are enough to start.
 | C2 Full order history and counts | | |
 | C3 Current/original order details | | |
 | C4 Contacts and branch assignments | | |
-| C5 Cases, updates and missed-event recovery | | |
+| C5 Cases, updates and missed-event recovery; start from the current position | | |
 | M1 Sending messages, choices and templates | | |
 | M2 Checking an uncertain send | | |
 | W1 Incoming messages and reply/choice IDs | | |
-| W1 Staff replies, current assignment and changes | | |
-| W1 Delivery/failure results | | |
+| W1 Staff messages, current assignment and changes | | |
+| W1 Message delivery/failure results | | |
 | W2 Immediate company events, if available | | |
 | Working rules and example cases | | |
 
@@ -29,7 +36,7 @@ Useful connection details:
 - Test/production URLs, API versions and authentication/scopes.
 - Page sizes, request limits, timeouts and polling intervals.
 - Webhook authentication, receipts, retries and replay.
-- Data visibility delays, versions, corrections and cursor expiry.
+- Data visibility delays, versions, corrections, cursor expiry and how to get the current position.
 - Send-reference guarantees, lookup delays and message/template limits.
 - Test accounts, number and orders, with a reset procedure.
 - A contact for connection issues and a way to hear about changes.

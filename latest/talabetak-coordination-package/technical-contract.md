@@ -1,7 +1,12 @@
 # API and event examples
 
 These are proposed paths and payloads. Existing equivalents are welcome. The data is
-invented. A webhook is an automatic notification sent from one system to another.
+invented.
+
+C1–C5 are reads from your systems. M1–M2 send messages through Frinzo. W1–W2 are
+notifications sent to WASEL. WASEL already reads C1–C5 in exactly this format from a
+test simulator, so matching or mapping these reads lets us connect quickly. The
+messaging connection (M1–M2, W1) will be built once Frinzo's interface is known.
 
 | Reference | Example request | What we need |
 | --- | --- | --- |
@@ -136,7 +141,8 @@ The [rules form](operations-templates.md) asks what “active” and “register
 
 We need the full history, oldest first, with stable step numbers. Larger histories
 can use pages. Details, reasons, assigners and contact/branch IDs may be unknown.
-Unavailable counts stay unknown rather than becoming zero.
+Unavailable counts stay unknown rather than becoming zero; WASEL then reports the
+order as unreadable instead of guessing, so counts are needed for follow-up.
 
 Holder kinds in this example are `person`, `branch`, `virtual`, or `unknown`.
 A virtual holder could be a transfer line. The original status/reason wording helps
@@ -230,6 +236,13 @@ C5 returns pages like this. W2 could send each event as it happens.
 Common fields identify the event, order, merchant, time, source and record version.
 `next_cursor` continues the feed even when `has_more` is false. An empty page contains
 `events: []`. How long are events available, and how can we recover an expired cursor?
+
+To start from now, WASEL asks with `after=LATEST`. The answer has `events: []` and a
+`next_cursor` for the current position, so a first connection does not replay old
+updates. If a saved cursor has expired, WASEL reads again from the oldest update you
+still keep (`after=START`), and only updates from the last 24 hours can open new
+cases; active orders (C1) still show what is late or stuck now. Is there an
+equivalent way to ask for the current position and the oldest kept update?
 
 | Event type | Data we need |
 | --- | --- |
