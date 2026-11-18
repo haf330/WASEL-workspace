@@ -58,8 +58,10 @@ scripted and not recorded, so only the wait and turn columns mean anything there
 
 In live mode each scenario also ends with a table per kind of model work (order chat from the
 usage folder, coordination from the case trace): calls, seconds, prompt tokens, how many the
-provider reused from its cache, output tokens and the cost the provider reported. Use it to
-compare caching before and after a change. Measured 2026-11-18 on Azure: the provider reuses
+provider reused from its cache, tokens newly saved for reuse (coordination only), output tokens
+and the cost the provider reported. Use it to compare caching before and after a change. Since
+SV63 the coordination case file is sent in parts with a cache marker (see
+`latest/prompt_caching_research_2026-11-18.md`); the measurements below are from before. Measured 2026-11-18 on Azure: the provider reuses
 only whole messages that are unchanged from an earlier call (a message with text added counts
 as new), so today only the fixed instructions are reused (coordination 4,112 tokens per call,
 order chat 1,701–1,943). Reused tokens cost 0.01 per million; new input is billed at the

@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `e4d8007`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `2ffc09e`; workspace `main` (read the SHA from Git).
+
+## SV63 coordination prompt caching — 2026-11-18 (haf330)
+
+App `2ffc09e`. Owner: coordination first, backed by sources. OpenAI's caching guide and
+OpenRouter's page (summarised with links in `prompt_caching_research_2026-11-18.md`) explain
+SV62's finding: reusable copies are saved only at message ends and markers. Two probes (under
+USD 0.004) confirmed it on Azure. Decide/report calls now send background, each case message,
+then the current state, with a `cache_control` marker before the state; same keys and values.
+The adapter records `cache_write_tokens`; the runner adds a written column. 2,492 tests; offline
+S1–S4 pass; **paid S4 once: 7/7, reuse 77% (44% before), input cost about halved, total about
+the same (more output this run).** Not run: coordination question sets (owner go-ahead).
+Order chat unchanged. The service-load runner's fake reads the split input.
 
 ## SV62 prompt caching finding and run fixes — 2026-11-18 (haf330)
 

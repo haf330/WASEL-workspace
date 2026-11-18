@@ -781,6 +781,7 @@ def cache_use(folder: Path) -> dict:
                     "seconds": call.get("elapsed_seconds"),
                     "prompt_tokens": call.get("prompt_tokens"),
                     "cached_tokens": call.get("cached_tokens"),
+                    "written_tokens": call.get("cache_write_tokens"),
                     "completion_tokens": call.get("completion_tokens"),
                     "reported": call.get("reported_cost_usd"),
                 }
@@ -794,6 +795,10 @@ def cache_use(folder: Path) -> dict:
             "seconds": round(sum(c["seconds"] or 0 for c in calls), 1),
             "prompt_tokens": sum(c["prompt_tokens"] or 0 for c in calls),
             "cached_tokens": sum(c["cached_tokens"] or 0 for c in calls),
+            # SV63: tokens newly saved for reuse; not recorded for order chat (shown as -).
+            "written_tokens": sum(c["written_tokens"] or 0 for c in calls)
+            if any(c.get("written_tokens") is not None for c in calls)
+            else None,
             "output_tokens": sum(c["completion_tokens"] or 0 for c in calls),
             "reported_usd": str(
                 sum((Decimal(c["reported"]) for c in calls if c["reported"]), Decimal(0))
@@ -807,17 +812,20 @@ def cache_lines(result: dict) -> list[str]:
     if not summary:
         return []
     lines = [
-        "Model use and prompt cache (cached = prompt tokens the provider reused, about a tenth "
-        "of the input price; cost = what the provider reported):",
+        "Model use and prompt cache (cached = prompt tokens the provider reused, a tenth of the "
+        "input price; written = tokens newly saved for reuse, 1.25 times the input price; cost = "
+        "what the provider reported):",
         "",
-        "| work | calls | seconds | prompt tokens | cached | output tokens | cost USD |",
-        "|---|---|---|---|---|---|---|",
+        "| work | calls | seconds | prompt tokens | cached | written | output tokens | cost USD |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for kind, row in summary.items():
         share = 100 * row["cached_tokens"] / row["prompt_tokens"] if row["prompt_tokens"] else 0
         lines.append(
             f"| {kind} | {row['calls']} | {row['seconds']} | {row['prompt_tokens']} | "
-            f"{row['cached_tokens']} ({share:.0f}%) | {row['output_tokens']} | "
+            f"{row['cached_tokens']} ({share:.0f}%) | "
+            f"{'-' if row['written_tokens'] is None else row['written_tokens']} | "
+            f"{row['output_tokens']} | "
             f"{row['reported_usd']} |"
         )
     return [*lines, ""]

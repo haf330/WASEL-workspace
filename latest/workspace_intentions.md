@@ -145,6 +145,9 @@ split the coordination decide input into messages (background, conversation, cur
 without changing wording; offline tests, one paid S4, and the coordination question sets only
 with the owner's go-ahead. Base app `e4d8007`.
 
+**Result:** app `2ffc09e`; sourced note `prompt_caching_research_2026-11-18.md`. Split case file
+with one marker; paid S4 7/7, reuse 77% (was 44%), input cost about halved. Question sets not run.
+
 ## Prompt caching and the SV61 run issues — intention, 2026-11-18
 
 Owner (haf330): "yes build it, and make sure we can track it and measure it later. also do

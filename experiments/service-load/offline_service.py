@@ -141,7 +141,9 @@ class CaseModel:
     async def complete(self, messages, context):
         target, question = "merchant", SEED_QUESTION
         if self.wake_delay:
-            case_file = json.loads(messages[1]["content"])
+            from wasel_core.coordination.investigation.agent import case_file_content
+
+            case_file = case_file_content(messages)
             if case_file["wake"]["reason"] == WAKE_NOTE:
                 target, question = "parcel_holder", WAKE_QUESTION
             already_asked = any(
