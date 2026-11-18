@@ -113,6 +113,14 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Faster replies: measure again and prompt caching — intention, 2026-11-18
+
+Owner (haf330): "run s1 and s4" (paid, once each) to measure speed at app `009ea93`, then
+implement prompt caching to save money, and explain how it works. Plan: offline run first,
+live S1 then S4 once, read timings and reused (cached) prompt tokens; study how each model
+prompt is built; explain caching and propose the change before code. Base: workspace
+`b489b5a`.
+
 ## Coordination package review — intention, 2026-11-18
 
 Request (haf330): make sure `talabetak-coordination-package/` is complete, readable and
