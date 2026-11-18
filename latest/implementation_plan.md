@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Talabetak meeting changes (TM1–TM5, 2026-11-18).** Frinzo confirmed; Talabetak builds real
+APIs. Owner decisions: orders need only name, phone, address and amount (supersedes SV24's
+parcel question); special instructions kept and sent; geography on/off switch on the
+operations page, off by default; pickup needs the ready time, the vehicle (car/motorcycle) and
+a yes, then the merchant is told what was sent. Built at app `befb236` with offline tests and
+one live real-model order and pickup. Driver-assignment updates wait for Talabetak's API.
+
 **WhatsApp test bridge (SV60, 2026-11-18).** Owner decisions W1–W4: test only (simulator),
 phones mapped to simulator people, Meta test number first, real model on. Built with offline
 tests (mock Meta) and live-checked from the owner's phone (menu and the first order reply).

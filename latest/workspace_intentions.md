@@ -38,6 +38,12 @@ question (order_host `require_parcel_service=True`). Plan: implement TM1–TM5 w
 tests, one live real-model run each for intake and pickup, docs and dashboard. Bases: app
 `055faed`, workspace `f85a5c3`.
 
+**Result:** app `befb236`. TM1–TM5 built; 2,466 tests pass. Live real-model runs: the model
+first held an order to ask what was in the parcel (instructions made general: the four
+details are the whole order), then passed; a lone Motorcycle tap was read as yes (code now
+asks "send now?"); final runs passed. Geography switch checked offline only. Dashboard
+unchanged at 57/93 (evidence updated).
+
 ## WhatsApp test bridge (SV60) — intention, 2026-11-18
 
 Request (haf330): test WASEL from real WhatsApp phones before showing Talabetak. Owner

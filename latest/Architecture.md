@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Talabetak meeting changes (TM1–TM5, 2026-11-18).** `CanonicalOrderDraft.special_instructions`
+(optional, left out of dumps when absent, so earlier fingerprints hold). Real geography sits
+behind a switch read per checked order (`Service.geography_on`, recorded operations actions;
+no schema change). Tasks can attach buttons to replies (`TaskReply.choices`); a tap on a
+`topic:say:` button reaches the task as those words. Pickup holds a confirmation until the
+ready time and vehicle are known.
+
 **WhatsApp test bridge (SV60, 2026-11-18).** `wasel_runtime/whatsapp.py`: a test-only channel
 (simulator mode, `serve --whatsapp`) that takes Meta's signed Cloud API webhook into the usual
 channel events and sends WASEL's messages to real test phones, mapped to simulator people by a

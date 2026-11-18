@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 57 of 93.
 
-**Bases:** application `main` `055faed`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `befb236`; workspace `main` (read the SHA from Git).
 
 ## Coordination package review — 2026-11-18 (haf330)
 
@@ -40,6 +40,15 @@ No product or dashboard change.
 Later (owner): send only README, technical contract and handover (zip in ignored `scratch/`);
 the README no longer lists files or terms; working rules are to be worked out with Talabetak
 together, so `operations-templates.md` is kept but no longer linked.
+
+## Talabetak meeting changes (TM1–TM5) — 2026-11-18 (haf330)
+
+App `befb236`. Frinzo confirmed; Talabetak builds real APIs. Orders: four required details,
+no parcel questions, special instructions kept. Geography: on/off switch on the operations
+page, off by default. Pickup: ready time + vehicle (two buttons) + yes before sending; the
+merchant is told what was sent. Checked: 2,466 tests; live real-model order and pickup (one
+model slip fixed in code: a lone vehicle tap was taken as yes). Open: driver-assignment
+updates (Talabetak API), the operations page switch not checked in a browser.
 
 ## WhatsApp test bridge (SV60) — 2026-11-18 (haf330)
 
