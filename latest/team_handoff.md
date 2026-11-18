@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `2ffc09e`; workspace `main` (read the SHA from Git).
 
+## Live load test plan — 2026-11-18 (haf330, proposal)
+
+Owner: Talabetak expects about 100 rejected cancellations and 100 delays a day. Estimate and
+test plan in `live_load_test_plan_2026-11-18.md`: 22 cases/hour on a 9-hour day, 1–2.4 of 4
+coordination workers busy on average, up to about 5 at a peak hour; 08:00 burst risk (M42);
+provider rate limits unknown; about USD 3–6 a day. Proposed test: average, peak and morning
+burst phases, about 30 cases, USD 0.5–1, as a live profile of `experiments/service-load/`
+(Moustafa's runner). Nothing built or run yet.
+
 ## SV63 coordination prompt caching — 2026-11-18 (haf330)
 
 App `2ffc09e`. Owner: coordination first, backed by sources. OpenAI's caching guide and
