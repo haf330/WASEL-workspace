@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## WhatsApp test bridge (SV60) — intention, 2026-11-18
+
+Request (haf330): test WASEL from real WhatsApp phones before showing Talabetak. Owner
+accepted, 2026-11-18: W1 test only (simulator mode, beside the test chat; does not replace
+the planned Frinzo sending CC8–CC9); W2 a private list maps real test phones to simulator
+people, other numbers get the existing unknown-sender reply; W3 Meta's Cloud API test number
+first, the owner's Business number later; W4 real model calls on. Plan: `serve --whatsapp`
+adds a signed Meta webhook (verify + messages, taps, replies) and a channel that sends text,
+buttons and lists to mapped phones and saves everything like the local channel. Secrets and
+phone numbers stay in the ignored `WASEL/.env`. Offline tests, then one live run from the
+owner's phone. Bases: app `60db56a`, workspace `a18893f`. Preserve the unrelated edit to
+`talabetak-coordination-package/technical-contract.md`.
+
 ## Talabetak scale assessment — intention, 2026-11-18
 
 Owner asks if the adopted/target architecture can handle Talabetak volume. Inspect
