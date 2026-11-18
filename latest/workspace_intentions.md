@@ -110,6 +110,17 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Prompt caching and the SV61 run issues — intention, 2026-11-18
+
+Owner (haf330): "yes build it, and make sure we can track it and measure it later. also do
+not forget about the issues that appeared in the run". Scope: (1) coordination and order-chat
+model inputs put unchanging parts first and changing parts (time, wake, latest state) last so
+the provider reuses more; no wording change. (2) Tracking: runner report shows coordination
+calls with seconds, cached share and real cost, beside order chat. (3) Run issues: summary
+with the old price sent before a waiting correction; refused price reading; S3 script out of
+date after the pickup questions; model input price 0.1 vs billed 0.125. Checks: offline
+suite and runner, then paid S1 and S4 once (approved in the same request). Base app `009ea93`.
+
 ## Faster replies: measure again and prompt caching — intention, 2026-11-18
 
 Owner (haf330): "run s1 and s4" (paid, once each) to measure speed at app `009ea93`, then
