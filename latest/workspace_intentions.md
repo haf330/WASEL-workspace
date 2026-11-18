@@ -7,6 +7,24 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Docker simulator shipment persistence check — intention, 2026-11-18
+
+Request (Moustafa): verify one invented shipment end-to-end in the local WASEL Docker
+simulator (`/test-chat` -> confirmation -> one company order -> matching order number back
+to the merchant -> persistence across container recreation), finishing any pending fake
+website order persistence check with the placeholder key first.
+Bases: application `8f9f0d3`, workspace `571fa71` (existing `wasel-sim-chat-1` container is
+currently on image `60db56a`, schema 26).
+Plan: finish/verify the placeholder-key fake website order persistence check, select one
+simple invented order from `experiments/service-acceptance/` (`S2`), ask owner approval with
+model, expected/max call counts, and rough cost before any live model call, then run through
+`/test-chat`, recreate the container, verify persistence, and quote every WASEL message word
+for word. Record owner decisions in the ledger (next free M-number `M139`; `M126`–`M138`
+are taken) before any app code change if a failure requires a fix.
+Constraints: zero live model calls before explicit owner approval; one scenario at a time;
+preserve untracked local files; commit app and workspace separately in Moustafa's name only,
+with no AI attribution.
+
 ## Owner-played live coordination scenario — intention, 2026-11-18
 
 Owner asks to play one coordination case with the real WASEL agent, with the
