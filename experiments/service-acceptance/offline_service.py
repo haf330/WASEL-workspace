@@ -84,7 +84,14 @@ class PickupModel:
         from test_pickup_conversation import turn
 
         # The scenario's only merchant message is the second message of the pickup chat.
-        return turn("confirm", cited=2, evidence="yes")
+        return turn(
+            "confirm",
+            cited=2,
+            evidence="yes, please send it",
+            ready_time="ready at 3 pm",
+            vehicle="car",
+            vehicle_evidence="send a car",
+        )
 
 
 def coordinator_models():

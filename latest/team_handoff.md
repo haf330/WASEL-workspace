@@ -28,7 +28,25 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `009ea93`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `e4d8007`; workspace `main` (read the SHA from Git).
+
+## SV62 prompt caching finding and run fixes — 2026-11-18 (haf330)
+
+App `e4d8007`. **Caching:** reordering inputs (unchanging parts first) was built, tested and
+paid-checked, then reverted: cached tokens stayed exactly 4,112 per coordination call. A
+4-call probe (USD 0.002) showed Azure reuses **only whole unchanged messages**: text added to
+a message makes all of it new; a separate new message keeps everything before it reused. So
+saving more needs the case split into several messages (background, then each conversation
+message, then the current state); this changes the model's input shape and waits for the
+owner. Also seen: one paid S1 with the reordering stopped (the reading model called "ok" +
+"send it" no decision; the review called it approval). **Fixed:** the instructions say an
+amount's quote is just the number with its currency or unit (paid S1 rerun 8/8, no refused
+reading); upper-bound input price 0.125 in the six Luna settings (uncached input is billed at
+the cache-write price; listed 0.1, cache reads 0.01). **Runner:** live reports add a model-use
+and cache table (order chat and coordination: calls, seconds, prompt, cached, output, cost);
+S3 answers the TM4 ready time and vehicle (offline S1–S4 pass). **Not changed, owner choice:**
+B5 sends a summary even when a correction waits (accepted cost, SV42). 2,491 app tests pass.
+Reports: ignored `scratch/service-acceptance/20261118T220727-live/`, `20261118T221809-live/`.
 
 ## Offline service load test - 2026-11-18 (Moustafa)
 

@@ -28,7 +28,7 @@ unless every scenario passes.
 |---|---|---|
 | S1 | English order: a burst, a message while a turn runs, a price correction, a two-message approval, the company result | before finishing |
 | S2 | Arabic order to the company result | after the details |
-| S3 | Pickup to one branch notice | after the summary |
+| S3 | Pickup with a ready time and a vehicle, to one branch notice | after the summary |
 | S4 | A delay on a website order while the merchant is in an order chat: a notice, not the question; the question after "answer now"; the people asked answer from a script | after the merchant's answer |
 | S5 | English order with real geography (live only) | none |
 
@@ -53,6 +53,17 @@ and reused prompt tokens when the provider reports them). A line under the table
 time into burst wait, order-model calls and everything else. A reading our checks refused
 (the model was asked again) is marked REFUSED, with its reason listed under the table (SV45). Offline, model calls are
 scripted and not recorded, so only the wait and turn columns mean anything there.
+
+## Model use and prompt cache (SV62)
+
+In live mode each scenario also ends with a table per kind of model work (order chat from the
+usage folder, coordination from the case trace): calls, seconds, prompt tokens, how many the
+provider reused from its cache, output tokens and the cost the provider reported. Use it to
+compare caching before and after a change. Measured 2026-11-18 on Azure: the provider reuses
+only whole messages that are unchanged from an earlier call (a message with text added counts
+as new), so today only the fixed instructions are reused (coordination 4,112 tokens per call,
+order chat 1,701–1,943). Reused tokens cost 0.01 per million; new input is billed at the
+cache-write price 0.125 (listed 0.1).
 
 ## Limits
 

@@ -762,6 +762,67 @@ def timing_lines(result: dict) -> list[str]:
     return [*lines, ""]
 
 
+def cache_use(folder: Path) -> dict:
+    """SV62: per kind of model work, calls, seconds, prompt tokens, how many the provider reused
+    from its cache, output tokens and the real reported cost. Order chat comes from the usage
+    folder, coordination from the case trace (every call records its model usage)."""
+    order = _read(
+        folder / "usage" / "calls.sqlite3",
+        "SELECT seconds, prompt_tokens, cached_tokens, completion_tokens, reported FROM attempts",
+    )
+    rows = {"order chat": order, "coordination": []}
+    for entry in _read(folder / "wasel.sqlite3", "SELECT payload FROM coordination_trace"):
+        payload = json.loads(entry["payload"])
+        if payload.get("kind") != "call":
+            continue
+        for call in payload["data"].get("model") or ():
+            rows["coordination"].append(
+                {
+                    "seconds": call.get("elapsed_seconds"),
+                    "prompt_tokens": call.get("prompt_tokens"),
+                    "cached_tokens": call.get("cached_tokens"),
+                    "completion_tokens": call.get("completion_tokens"),
+                    "reported": call.get("reported_cost_usd"),
+                }
+            )
+    summary = {}
+    for kind, calls in rows.items():
+        if not calls:
+            continue
+        summary[kind] = {
+            "calls": len(calls),
+            "seconds": round(sum(c["seconds"] or 0 for c in calls), 1),
+            "prompt_tokens": sum(c["prompt_tokens"] or 0 for c in calls),
+            "cached_tokens": sum(c["cached_tokens"] or 0 for c in calls),
+            "output_tokens": sum(c["completion_tokens"] or 0 for c in calls),
+            "reported_usd": str(
+                sum((Decimal(c["reported"]) for c in calls if c["reported"]), Decimal(0))
+            ),
+        }
+    return summary
+
+
+def cache_lines(result: dict) -> list[str]:
+    summary = result.get("cache_use") or {}
+    if not summary:
+        return []
+    lines = [
+        "Model use and prompt cache (cached = prompt tokens the provider reused, about a tenth "
+        "of the input price; cost = what the provider reported):",
+        "",
+        "| work | calls | seconds | prompt tokens | cached | output tokens | cost USD |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for kind, row in summary.items():
+        share = 100 * row["cached_tokens"] / row["prompt_tokens"] if row["prompt_tokens"] else 0
+        lines.append(
+            f"| {kind} | {row['calls']} | {row['seconds']} | {row['prompt_tokens']} | "
+            f"{row['cached_tokens']} ({share:.0f}%) | {row['output_tokens']} | "
+            f"{row['reported_usd']} |"
+        )
+    return [*lines, ""]
+
+
 def write_report(output: Path, mode: str, results: list[dict], spend: dict):
     lines = [f"# P9 connected run ({mode})", ""]
     total = sum(len(r["checks"]) for r in results)
@@ -784,7 +845,7 @@ def write_report(output: Path, mode: str, results: list[dict], spend: dict):
                 lines += ["  > " + line for line in entry["text"].split("\n")]
                 if entry.get("choices"):
                     lines.append("  > [" + " | ".join(c["title"] for c in entry["choices"]) + "]")
-        lines += ["", *timing_lines(result), "Checks:"]
+        lines += ["", *timing_lines(result), *cache_lines(result), "Checks:"]
         lines += [
             f"- {'PASS' if c['passed'] else 'FAIL'} {c['check']}"
             + (f" ({c['detail']})" if c["detail"] else "")
@@ -834,6 +895,7 @@ def main(argv=None):
             result["status"] = "failed"
         result |= {"checks": run.checks, "transcript": run.transcript, "starts": run.starts}
         result["timings"] = timings(run.folder)
+        result["cache_use"] = cache_use(run.folder) if args.mode == "live" else {}
         if args.mode == "live":
             result["order_chat_calls"], result["order_chat_usd"] = reported(run.folder)
         results.append(result)

@@ -29,7 +29,8 @@ S2_DONE = "هذا كل شيء"
 S2_APPROVAL = "نعم أرسله"
 
 # S3 pickup.
-S3_YES = "yes, please send it"
+# TM4: a pickup needs the ready time and the vehicle before it is sent (SV62 runner fix).
+S3_YES = "ready at 3 pm, send a car. yes, please send it"
 
 # S4 coordination while the merchant is busy.
 S4_ORDER = "New order for Karim Saad"
