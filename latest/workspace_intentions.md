@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M139 saturation and process restart — intention, 2026-11-18
+
+Request (Moustafa): extend the workspace's offline load runner from `dd9a1aa`
+against app `009ea93`. Use invented orders, scripted models and separate SQLite
+runs for a reduced-worker fixture and default-worker restart and control runs.
+Check both queue bounds, persist evidence before an abrupt stop, replay selected
+accepted IDs, and verify replies, shipments, deadlines, and drain. Keep run
+evidence in scratch. Excludes live providers, SV61 and service-acceptance.
+
 ## Offline load and restart follow-up prompt — intention, 2026-11-18
 
 Request (Moustafa): draft the next increment prompt after publishing the offline load runner.
