@@ -55,3 +55,21 @@ clear time includes both details and approvals and ends when receipts, jobs, the
 and queued messages have been accounted for. A missing, duplicate, or misdirected
 expected reply or shipment fails the run. Worker and queue counts are sampled from
 `/health` when available. Timings describe this scripted workload on this machine.
+
+## Live coordination load test (SV64)
+
+```sh
+WASEL/.venv/bin/python experiments/service-load/live.py --profile dry   # scripted models, free
+WASEL/.venv/bin/python experiments/service-load/live.py --profile live  # PAID, owner go-ahead
+```
+
+Real service on the simulator with invented merchants and drivers (one each per case; shared
+branch staff and Branch Manager). Cases alternate between a No Answer delay and a rejected
+cancellation and open in three phases (live: 7 in 20 minutes, 15 in 20 minutes with 5 order
+chats, then 8 in one minute). Scripted people answer what each message asks after 30–120 s,
+quoting it. Company events are only recorded (`run_now: false`), so the service's own loop
+handles them. The report gives reply waits, first-contact times, model calls, retries and
+rate-limit lines, worker and queue peaks from `/health`, cost and cache reuse, and checks. The
+dry profile only proves the wiring: its scripted agent asks once and waits, and its scripted
+order model repeats "Noted.", so cases do not end and the repeat check fails there. Plan:
+`latest/live_load_test_plan_2026-11-18.md`.
