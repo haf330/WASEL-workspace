@@ -15,6 +15,9 @@ and relevant decisions, then prepare a scoped prompt with offline checks.
 Planning only. Keep unresolved decisions open, preserve other work, and
 ask before any live model call.
 
+**Result:** drafted the S2c deployment recovery prompt. Scope awaits owner
+confirmation. No application edits or live calls.
+
 ## Second deployment increment (S2b) — intention, 2026-11-18
 
 Request: make the deployed SQLite container service safe to operate and upgrade on a cloud VPS.

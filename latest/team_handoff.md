@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `7f9be32`; workspace `main` (read the SHA from Git).
 
+## Proposed S2c deployment recovery - 2026-11-18
+
+Next-session prompt: [S2c deployment recovery](next_deployment_increment_prompt_2026-11-18.md).
+Scope needs confirmation. Drafted from local app `7f9be32`; recheck both remotes
+before reserving implementation.
+
 ## S2b day-2 VPS SQLite operations — 2026-11-18 (Moustafa)
 
 App `7f9be32` (`WASEL` `main`). Owner S2b decisions (`service_architecture_plan.md`):
