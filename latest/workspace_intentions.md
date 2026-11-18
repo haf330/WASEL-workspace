@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination package review — intention, 2026-11-18
+
+Request (haf330): make sure `talabetak-coordination-package/` is complete, readable and
+informative for Talabetak. Bases: app `055faed`, workspace `ca89ed8`. Plan: check the four
+files against the app's company client (SV53) and the start-from-now decision; add what is
+missing (start-from-now position, what WASEL does with the data, how to reply, message
+language), fix unclear labels, keep the owner's uncommitted edit removing the inline webhook
+definition. Workspace documents only; no product, policy or dashboard change.
+
 ## WhatsApp test bridge (SV60) — intention, 2026-11-18
 
 Request (haf330): test WASEL from real WhatsApp phones before showing Talabetak. Owner
