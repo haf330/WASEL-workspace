@@ -30,35 +30,18 @@ follow in a later connection.
 | WhatsApp connection | Sending/receiving, replies, choices, delivery results and staff takeover | [M1–M2, W1](technical-contract.md#m1m2-sending-messages) |
 | Order information | Active orders, full history, current/original details and contacts | [C1–C4](technical-contract.md#c1-active-orders) |
 | Updates | Rejected cancellations, delays, later changes and missed-event recovery | [C5/W2](technical-contract.md#c5w2-company-updates) |
-| Working rules | Responsibilities, time limits, reminders and evidence of completion | [Rules form](operations-templates.md) |
+| Working rules | Responsibilities, time limits, reminders and evidence of completion | To go through together |
 | Test setup | Access, a few anonymized cases and connection limits | [Checklist](handover.md) |
 
 We understand that your WhatsApp conversations run through Frinzo. Please correct
 us if another system is used.
 
-## The files
+Please mark each item in the [checklist](handover.md) and add links to existing
+documentation. The paths and payloads in the [API examples](technical-contract.md)
+are proposals; they can be mapped to your existing interfaces. The working rules
+(responsibilities, time limits and decisions) we would like to go through with your
+operations team together.
 
-| File | For | What it contains |
-| --- | --- | --- |
-| [API and event examples](technical-contract.md) | Technical team | Proposed requests and responses with invented data |
-| [Rules and example cases](operations-templates.md) | Operations team | Questions about responsibilities, timing and decisions |
-| [Availability and testing](handover.md) | Both | One checklist to mark what exists, plus joint tests |
+## If the data APIs do not exist
 
-The quickest start is the [checklist](handover.md): mark each item and add links to
-existing documentation. Partial answers are useful; unknown items can stay blank.
-The paths and payloads are proposals. They can be mapped to your existing
-interfaces, and WASEL can adapt to them.
-
-## Terms used
-
-- **API**: a way for one system to request data from another.
-- **Webhook**: an automatic notification sent from one system to another when
-  something happens.
-- **Cursor**: a saved position in a list, so reading can continue where it stopped.
-- **Payload**: the data inside one request or notification.
-
-## If you would prefer us to build the connection
-
-If the data APIs do not exist, see the [single fill-in handover](../talabetak-build-access-package/README.md).
-It includes the information and attachments for independent preparation, followed
-by live setup and joint testing.
+We can share a separate form for building the connection with your existing systems.

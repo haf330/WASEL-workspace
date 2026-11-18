@@ -84,7 +84,7 @@ not tell us whether it was sent; M2 or an equivalent guarantee would resolve tha
 
 Registration date, branch IDs and step fields can be `null` when unavailable.
 We need all active orders in the agreed scope, including those not already flagged.
-The [rules form](operations-templates.md) asks what “active” and “registered” mean.
+We would like to agree together what “active” and “registered” mean.
 
 ## C2: Order history
 
@@ -377,7 +377,7 @@ Assignment change example:
 Possible kinds are `staff`, `team`, `automation`, and `unassigned`. A null assignee
 can represent unassigned. We need the current assignment after a restart and a
 version or equivalent way to recognize stale changes. Which state means hand-back
-to WASEL belongs in the [rules form](operations-templates.md).
+to WASEL is one of the working rules we would agree together.
 
 Delivery result example:
 

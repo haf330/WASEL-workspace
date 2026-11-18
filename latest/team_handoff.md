@@ -37,6 +37,9 @@ Added the missing start-from-now position (`after=LATEST`, CC6) and oldest kept 
 (`after=START`) to the contract, plus message language and introduction questions. Includes
 the owner's earlier edit removing the inline webhook definition (now in the cover's glossary).
 No product or dashboard change.
+Later (owner): send only README, technical contract and handover (zip in ignored `scratch/`);
+the README no longer lists files or terms; working rules are to be worked out with Talabetak
+together, so `operations-templates.md` is kept but no longer linked.
 
 ## WhatsApp test bridge (SV60) — 2026-11-18 (haf330)
 

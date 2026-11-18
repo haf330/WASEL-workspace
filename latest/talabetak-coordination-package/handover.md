@@ -23,7 +23,7 @@ Links to existing documentation and examples are enough to start. The references
 | W1 Staff messages, current assignment and changes | | |
 | W1 Message delivery/failure results | | |
 | W2 Immediate company events, if available | | |
-| Working rules and example cases | | |
+| A few anonymized example cases (working rules to go through together) | | |
 
 For different payloads, a short mapping would help:
 
