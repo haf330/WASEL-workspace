@@ -7,6 +7,25 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Bounded concurrency & per-person/per-case locking — intention, 2026-11-18
+
+Request (Moustafa): replace the global `FrontDoorRuntime.lock` and `CaseCoordinator.lock`
+serialization bottlenecks with bounded concurrent execution and per-person / per-case locking
+while keeping `serve` single-process (`.wasel.sqlite3.serve.lock` stays) and preserving all
+existing guarantees (no duplicate messages/shipments, `MB1` stale/newer-message protection,
+crash/restart recovery).
+Bases: application `8f9f0d3`, workspace `833bcc1`.
+Plan: inspect global locks, shared state, SQLite transactions/ledgers, and HTTP/model clients
+first; present plain-language plan and confirm meaningful unresolved choices with Moustafa;
+record accepted choices in the ledger (`M139+`) and publish the `latest/team_handoff.md`
+scope reservation before any product code change; implement the smallest coherent change,
+verify offline first (targeted concurrency/SQLite contention tests, full `WASEL` suite, Ruff,
+README examples, `deploy/service.toml config-check`, `uv build --offline`, Docker `sim-chat`
+smoke), ask explicit approval before any live model call, and update living docs/dashboard.
+Constraints: zero product edits before choices are settled and reservation is pushed; zero
+live model calls without explicit owner approval; preserve untracked local files; commit app
+and workspace separately in Moustafa's name only with no AI attribution.
+
 ## Docker simulator shipment persistence check — intention, 2026-11-18
 
 Request (Moustafa): verify one invented shipment end-to-end in the local WASEL Docker
