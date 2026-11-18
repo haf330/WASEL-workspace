@@ -36,6 +36,8 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 workload, `8f9f0d3` cleared the backlog in 48.732 s and M139 `009ea93` in 21.212 s.
 Both passed reply, shipment and wake checks. Timings use in-process HTTP; this shell
 denied loopback for the standalone TCP launcher. Reports are in scratch.
+Proposed follow-up: verify that saturated queues drain after an abrupt process restart,
+including replay of accepted events. This run has not started.
 
 ## SV61 speed and cache measurement — 2026-11-18 (haf330)
 

@@ -14,6 +14,9 @@ Bases: workspace `dd9a1aa`, application `009ea93`. Use the M139 and load-test ev
 scope an independent offline follow-up in chat, leaving SV61 and product implementation to
 their existing owners.
 
+**Result:** drafted the prompt for queue saturation and fresh-process recovery with a
+scripted mixed workload, durable-state checks, and replay of accepted event IDs.
+
 ## Standalone offline service load test - intention, 2026-11-18
 
 Bases: app 8f9f0d3, workspace 027ae25. Build an isolated workspace runner with scripted
