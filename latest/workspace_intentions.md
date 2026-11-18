@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Talabetak scale assessment — intention, 2026-11-18
+
+Owner asks if the adopted/target architecture can handle Talabetak volume. Inspect
+service locking, background work, storage/deployment and current evidence; distinguish
+an adaptable design from demonstrated capacity. Bases: workspace `e69d567`, app
+`fcd1785` (remote app `60db56a` fetched; pull still in progress). Read-only code
+inspection preceded this record; no product changes or benchmark. Record the global
+turn-lock finding and illustrative workload arithmetic; propose completion checks,
+not accepted runtime policy. Preserve unrelated files and current deployment ownership.
+
 ## Third deployment increment (S2c) — intention, 2026-11-18
 
 Request: work on the next increment (S2c deployment recovery) from [next_deployment_increment_prompt_2026-11-18.md](next_deployment_increment_prompt_2026-11-18.md).
