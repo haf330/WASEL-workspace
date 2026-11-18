@@ -136,6 +136,15 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Coordination prompt caching, backed by sources — intention, 2026-11-18
+
+Owner (haf330): "start with coordination first", and back the caching approach with official
+sources or what others do. Plan: research provider docs (OpenAI, Azure OpenAI, OpenRouter) and
+published practice, save a sourced note in `latest/`; repeat the whole-message probe; then
+split the coordination decide input into messages (background, conversation, current state)
+without changing wording; offline tests, one paid S4, and the coordination question sets only
+with the owner's go-ahead. Base app `e4d8007`.
+
 ## Prompt caching and the SV61 run issues — intention, 2026-11-18
 
 Owner (haf330): "yes build it, and make sure we can track it and measure it later. also do
