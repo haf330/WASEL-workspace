@@ -87,3 +87,26 @@ imperfect):
 2. Service wiring: the 60-second check (CC4), the operations-page warning and the WhatsApp
    alert (CC5).
 3. Safe message sending (CC1, next step).
+
+## Frinzo message connection — owner, 2026-11-18
+
+Frinzo is confirmed as Talabetak's WhatsApp tool and Talabetak builds real APIs. No public
+Frinzo API documentation was found. Owner decisions (answers to the agent's questions):
+
+- **FZ1 Format.** Build against our proposed M1/M2/W1 format with a pretend Frinzo that
+  fails on purpose; translate to Frinzo's real format once known.
+- **FZ2 Lost reply.** After a lost send answer, ask Frinzo by WASEL's send reference. If
+  Frinzo says it was not sent, retry once with the same reference; if it cannot tell, mark
+  the message unknown, never resend, and show it on the operations page.
+- **FZ3 Webhook check.** Incoming requests carry a signature made with a shared secret over
+  the body, checked before anything is read; replaced by Frinzo's real method later.
+- **FZ4 Staff takeover.** A staff message pauses WASEL for that person (SN2). Assignment
+  changes are recorded only, until the working rule is agreed with Talabetak.
+- **FZ5 Late replies (CC8).** Messages older than 24 hours are not answered; they stay with
+  staff and are shown on the operations page. A message handled more than 1 hour after it
+  was sent gets a short apology first.
+- **FZ6 Failed delivery.** Recorded on the message and listed on the operations page; no
+  automatic resend. Approved templates for the closed 24-hour window wait for Frinzo.
+- **FZ7 Past chats (CC9).** Not in this step.
+- **FZ8 Test bridge.** The Meta test bridge stays for demos; one channel runs at a time.
+

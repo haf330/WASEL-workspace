@@ -22,6 +22,15 @@ C1–C5 already work against the simulator, `after=LATEST` and `after=START`, an
 matter. Checklist gets a response header and clear W1 labels; rules form asks message
 language and how WASEL introduces itself. 13 JSON examples and all links checked.
 
+## Frinzo message connection (FZ1–FZ8) — intention, 2026-11-18
+
+Owner: start the Frinzo message connection; clarify assumptions first (done, FZ1–FZ8 in
+`company_connection_discussion.md`). Plan: a Frinzo channel for the service (send with a
+lookup after a lost answer, signed incoming webhook, staff messages, delivery results,
+24-hour and late-reply rules, operations-page lists), a pretend Frinzo that fails on purpose,
+offline tests, docs and dashboard. No real Frinzo access exists; nothing is live-checked
+against Frinzo. Bases: app `befb236`, workspace `1075f03`.
+
 ## Talabetak meeting changes (TM1–TM6) — intention, 2026-11-18
 
 Owner, after the Talabetak meeting (2026-11-18): Frinzo is confirmed and Talabetak will build
