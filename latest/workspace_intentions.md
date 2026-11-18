@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Owner-played live coordination scenario — intention, 2026-11-18
+
+Owner asks to play one coordination case with the real WASEL agent, with the
+owner playing the other roles. Bases: app `befb236`, workspace `e9cba7f`.
+Use invented data and local simulator messaging. Relay the agent's exact words
+and advance the case on the owner's replies. No product changes.
+
 ## Live WASEL scenario — intention, 2026-11-18
 
 Owner asks to play a scenario with the running WASEL agent. Bases: application
