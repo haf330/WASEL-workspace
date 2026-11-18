@@ -109,4 +109,7 @@ Frinzo API documentation was found. Owner decisions (answers to the agent's ques
   automatic resend. Approved templates for the closed 24-hour window wait for Frinzo.
 - **FZ7 Past chats (CC9).** Not in this step.
 - **FZ8 Test bridge.** The Meta test bridge stays for demos; one channel runs at a time.
+- **FZ9 Company menu (owner, 2026-11-18, "Yes, keep it").** Until Frinzo's menu is known,
+  the menu arrives as the choices `wasel-menu:order` and `wasel-menu:pickup` (an agent
+  assumption made while building, confirmed afterwards).
 
