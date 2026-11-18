@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live WASEL scenario — intention, 2026-11-18
+
+Owner asks to play a scenario with the running WASEL agent. Bases: application
+`befb236`, workspace `0845a46`. Start the local test chat from the committed
+application with real model settings and fresh simulator data. Verify a pickup
+reply and leave the service available for interactive play.
+
 ## Coordination package review — intention, 2026-11-18
 
 Request (haf330): make sure `talabetak-coordination-package/` is complete, readable and
