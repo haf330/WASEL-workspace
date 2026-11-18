@@ -30,6 +30,21 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `009ea93`; workspace `main` (read the SHA from Git).
 
+## SV61 speed and cache measurement — 2026-11-18 (haf330)
+
+App `009ea93`, owner "run s1 and s4", once each, paid: **S1 8/8 and S4 7/7 passed.** Offline
+S1, S2, S4 pass; S3 stops because its script predates the TM pickup questions (ready time,
+vehicle) — runner fix needed. S1 order turns 13–19 s (wait 4 s, review 6–8 s per call); one
+refused reading ("unsupported price wording"); the 20 USD summary still went out before the
+25 USD one. S4: 16 coordination calls, 179 s model time, **real cost USD 0.0137** (reserved
+0.186 is the upper bound); order chat USD 0.004. Prices from the bills: input 0.125, cached
+about 0.0125, output 0.50 per million tokens (settings say input 0.1). **Cache:** coordination
+reuses only 4,112 tokens per call (system prompt + schema) of 6–10k, because the case input
+starts with `now` and `wake`, which change every call; order chat reuses 1.7–1.9k of 4–5k.
+About half the coordination cost is output (mostly reasoning). Next: owner to approve the
+caching change (stable parts first, changing parts last). Reports: ignored
+`scratch/service-acceptance/20261118T213120-live/` and `20261118T213215-live/`.
+
 ## Bounded concurrency & per-person/per-case locking (M139) — 2026-11-18 (Moustafa)
 
 App `009ea93`, `M139` ledger decisions (`stage4_coordination_discussion.md`). Replaced global
