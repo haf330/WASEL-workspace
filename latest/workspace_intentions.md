@@ -14,6 +14,11 @@ owner playing the other roles. Bases: app `befb236`, workspace `e9cba7f`.
 Use invented data and local simulator messaging. Relay the agent's exact words
 and advance the case on the owner's replies. No product changes.
 
+**Result:** R168 ran on the `befb236` source snapshot with the live Luna model.
+WASEL reported the tentative next-week window without asking the merchant for a
+specific date. It notified both people and closed after the Branch Manager took
+over rescheduling. No company rescheduling was observed. Reported cost: $0.007799500.
+
 ## Live WASEL scenario — intention, 2026-11-18
 
 Owner asks to play a scenario with the running WASEL agent. Bases: application

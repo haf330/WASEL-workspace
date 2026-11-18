@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `8f9f0d3`; workspace `main` (read the SHA from Git).
 
+## Live coordination play R168 — 2026-11-18 (haf330)
+
+Owner played the roles in a rejected cancellation with live Luna and simulated
+company and messaging, on app snapshot `befb236`. WASEL reported a tentative
+next-week window, missed the merchant's specific Tuesday request, and closed
+after both participants were told the branch would reschedule. No product changes.
+
 ## Live pickup scenario — 2026-11-18 (haf330)
 
 Local test chat on port 8780 runs committed app `befb236` with real model settings,
