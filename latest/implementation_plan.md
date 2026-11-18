@@ -6,6 +6,16 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Bounded concurrency & per-person/per-case locking (M139, 2026-11-18).** Built at app
+`009ea93` while keeping `serve` single-process (`.wasel.sqlite3.serve.lock`). Replaced the
+global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` bottlenecks with keyed locks
+(`LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`), bounded worker pools (`max_turn_workers=8`,
+`max_coordination_workers=4`), batched cross-merchant wakes, mid-wake `case_watermark`
+re-checks, thread-safe shared adapters/clients, SQLite `WAL` + `5 s` wait + `BEGIN IMMEDIATE`,
+and `/health` + `/operations` pool/queue/`lock_wait_failures` metrics. Verified offline (`10`
+new concurrency checks, `2,491` Linux Docker passes with mounted deployment files, Docker
+`sim-chat` smoke check); optional live model confirmation waits on owner approval.
+
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
 proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed
 incoming events saved before handling, the 24-hour and late-reply rules, staff pause,

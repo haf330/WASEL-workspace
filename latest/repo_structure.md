@@ -32,14 +32,15 @@ raw run artifacts stay under `scratch/`.
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
 (SQLite, including `topics.py`), `geography/` (tool-loop resolver), `pickup/`, `conversation/`
-(front door, topic records and merchant outbox, CR-1/CR-2), `coordination/` (coordinator, clocks, contacts, reply
+(front door, topic records and merchant outbox, CR-1/CR-2), `concurrency.py` (`KeyedLocks`
+enforcing `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`), `coordination/` (coordinator, clocks, contacts, reply
 routing, tools, watching, `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
 role limits). `src/wasel_runtime/`: settings, composition modules for each workflow,
 `coordination_agent.py` (live models), `frinzo/` (Frinzo message connection and pretend
 Frinzo, FZ1–FZ8), `company_api/` (client for the proposed company
 contract and a pretend Talabetak, SV50), `intake_turn.py` (order-message loop, model client
 and usage records; imported by the playground), `order_task.py` (durable order task),
-`front_door.py` (serialized entry and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
+`front_door.py` (per-person front-door entry, bounded burst pool, and draft timer), `geography/` (OpenRouter, Google, usage ledger) and
 `simulator/`. `tests/`, `examples/`, `docs/` (including `coordination.md` and `history.md`).
 
 ## Single service files — 2026-11-16
@@ -66,7 +67,9 @@ under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17/18
 `deploy/Caddyfile.example`, `src/wasel_runtime/backup.py` (`db-backup`, `db-backup-verify`,
 `db-restore`, `serve` lock), `src/wasel_runtime/{__main__,serve}.py`,
 `.github/workflows/checks.yml` (`container` job), `docs/service.md` (VPS runbook), and
-`tests/integration/test_service_deployment.py`.
+`tests/integration/test_service_deployment.py`. Bounded concurrency (M139, 2026-11-18):
+`wasel_core/concurrency.py`, `tests/unit/test_concurrency_locks.py`, and
+`tests/integration/test_service_concurrency.py`.
 
 ## Service planning documents — 2026-11-16
 

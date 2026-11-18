@@ -7,6 +7,19 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Bounded concurrency & keyed locks (M139, 2026-11-18).** `wasel_core/concurrency.py`
+provides runtime-checked `KeyedLocks` enforcing `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`.
+`FrontDoorRuntime` runs distinct people's bursts/turns concurrently across
+`max_turn_workers` (`8` default) while keeping same-person state, `MB1` burst holds, staff
+takeover, `FrinzoChannel` apology/sends, and `MerchantOutbox` releases ordered per person
+(`FrontDoor` releases `person_lock` before running coordination wakes). `CaseCoordinator`
+runs distinct cases concurrently across `max_coordination_workers` (`4` default), batches
+cross-merchant poll wakes, re-checks `case_watermark` mid-wake, and serializes only shared
+recipient sends (`CaseMessenger`, `MerchantOutbox`) and silence timers. `Service` enables
+SQLite `WAL` + `5 s` busy wait (`BEGIN IMMEDIATE` on direct connections) while keeping the
+single-process `.wasel.sqlite3.serve.lock` and surfacing worker/queue/`lock_wait_failures`
+counts on `/health` and `/operations`.
+
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** `wasel_runtime/frinzo/` holds a
 `FrinzoChannel` (a messaging port that also saves sent messages like the local channel) and a
 pretend Frinzo. Schema 27 adds `frinzo_events` (saved incoming events, handled from the copy),
@@ -85,7 +98,8 @@ sent messages. Pickup runs behind the same front door with its conversation save
 topic. When staff write to a person from the same number, the front door holds that
 person's conversation for staff until a hand-back (`shared_number_discussion.md`).
 The existing case coordinator runs in the same service behind the merchant outbox, with a
-driver thread for company events and deadlines, serialized with merchant turns. An
+driver thread for company events and deadlines, running distinct cases concurrently (`max 4`
+workers) under per-case and per-person locks without blocking unrelated merchant turns. An
 operations page (`wasel_runtime/operations.py`, P7) on this machine only lists stopped jobs
 with their reason, failed bursts, timer errors, waiting coordination messages, staff-held
 conversations and model spending, and offers only recorded actions (resend once, mark as
@@ -153,8 +167,8 @@ real conversation state (CR-4b step 1); `wasel_runtime/intake_turn.py` now owns 
 loop and per-call usage records (step 2), with an unlimited application reservation ledger
 supplied by playground startup. One post-move intake-only replay passed (CR13).
 `wasel_runtime/order_task.py` now checkpoints active orders (`topic_order_state`, schema 16)
-and restores real drafts; `wasel_runtime/front_door.py` serializes entry and runs a stoppable
-CR7 timer. The playground uses both. CR14 live-checked process restart/confirmation,
+and restores real drafts; `wasel_runtime/front_door.py` orders turns per person across a bounded
+worker pool (`max 8` workers) and runs a stoppable CR7/burst timer. The playground uses both. CR14 live-checked process restart/confirmation,
 draft reopen and automatic reminder/deletion (9 calls, USD 0.004708780). The resulting
 deadline-date correction is verified offline. CR15 moves a fresh ready summary's confirmation
 request into code and explicitly hides internal routing status in other reply instructions;

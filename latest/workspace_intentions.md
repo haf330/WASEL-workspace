@@ -41,6 +41,24 @@ Constraints: zero product edits before choices are settled and reservation is pu
 live model calls without explicit owner approval; preserve untracked local files; commit app
 and workspace separately in Moustafa's name only with no AI attribution.
 
+**Result:** committed on app `009ea93` with M139 decisions recorded in
+`stage4_coordination_discussion.md` and `service_architecture_plan.md`. Replaced global
+locks with strict-ordered keyed locks (`wasel_core/concurrency.py`: `LEVEL_POLL ->
+LEVEL_CASE -> LEVEL_PERSON`), bounded worker pools (`max_turn_workers=8`,
+`max_coordination_workers=4`), cross-merchant batched coordination polling/wakes, mid-wake
+`case_watermark` re-check, per-person/shared-contact serialization across `FrontDoor`,
+`MerchantOutbox`, `CaseMessenger`, and `FrinzoChannel`, thread-safe client/model caches,
+SQLite `WAL` + `5 s` busy timeout + `BEGIN IMMEDIATE` on direct connections, and
+worker/queue/`lock_wait_failures` metrics on `/health` and `/operations`. Verified offline:
+`10` new concurrency tests (`tests/unit/test_concurrency_locks.py`,
+`tests/integration/test_service_concurrency.py`), Ruff lint/format (`289` files), `11` README
+examples, `deploy/service.toml config-check`, `uv build --offline`, Linux Docker `wasel:test`
+(`2,489` + `18/18` mounted deployment tests = all `2,491` passing on Linux), Windows full
+suite (`2,490` passed + `1` pre-existing Windows-only TOML backslash escape failure in
+`test_coordination_decisions.py`), Docker `wasel:runtime` + isolated `sim-chat` smoke check,
+and Docker `service-acceptance` offline run (`S1`, `S2`, `S4` passed across restarts; legacy
+`S3` script stopped on pre-TM4 missing pickup ready_time/vehicle). Zero live model calls ran.
+
 ## Docker simulator shipment persistence check — intention, 2026-11-18
 
 Request (Moustafa): verify one invented shipment end-to-end in the local WASEL Docker

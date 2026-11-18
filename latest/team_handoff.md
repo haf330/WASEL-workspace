@@ -28,7 +28,27 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `8f9f0d3`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `009ea93`; workspace `main` (read the SHA from Git).
+
+## Bounded concurrency & per-person/per-case locking (M139) — 2026-11-18 (Moustafa)
+
+App `009ea93`, `M139` ledger decisions (`stage4_coordination_discussion.md`). Replaced global
+`FrontDoorRuntime.lock` and `CaseCoordinator.lock` with strict-ordered keyed locks
+(`wasel_core/concurrency.py`: `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`), bounded worker
+pools (`ServiceSettings.max_turn_workers=8`, `max_coordination_workers=4`), claim-and-skip
+(`try_hold`) on burst/deadline sweeps, batched cross-merchant `poll_*`/`check_clocks` wakes,
+mid-wake `case_watermark` re-check, per-recipient/shared-contact locking across
+`MerchantOutbox`, `CaseMessenger`, `CaseTools`, `FrinzoChannel`, thread-safe caches
+(`Endpoint`, `ContractCompany`), SQLite `WAL` mode + `5 s` busy wait + `BEGIN IMMEDIATE` on
+direct writers, and worker/queue/`lock_wait_failures` metrics on `/health` and `/operations`.
+Verified offline on app `009ea93`: `10` new unit/integration concurrency checks, Ruff
+check/format (`289` files), `11` README examples, `deploy/service.toml config-check`,
+`uv build --offline`, Linux Docker `wasel:test` (`2,489` + `18/18` mounted deployment tests =
+full `2,491` pass), Docker `wasel:runtime` + isolated `sim-chat` smoke check, and Windows
+full suite (`2,490` passed, `1` pre-existing Windows-only TOML backslash escape failure in
+`test_coordination_decisions.py`; `test_reply_timings.py` now passes on Windows too).
+Excludes: single-process `.wasel.sqlite3.serve.lock` stays, no coordination policy change,
+and no live model calls (approval required before any live check).
 
 ## Docker simulator shipment check — 2026-11-18 (Moustafa)
 
@@ -1283,7 +1303,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `8f9f0d3`, workspace `17092b7` | Reserved; M139 choices accepted; offline build/tests next |
+| Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `009ea93`, workspace `main` | Complete offline (app `009ea93`); optional live verification pending owner approval |
 | Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Complete offline; CI container job & live VPS hosting pending |
 | Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Complete offline; CI container job & live VPS hosting pending |
 | Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `fcd1785` | Steps 1–2 complete offline; Frinzo sending next |
