@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Next increment prompt - intention, 2026-11-18
+
+Request: draft the next WASEL implementation prompt. Bases: app `7f9be32`,
+workspace `af6f58e` (local; GitHub sync attempt failed). Review the handoff
+and relevant decisions, then prepare a scoped prompt with offline checks.
+Planning only. Keep unresolved decisions open, preserve other work, and
+ask before any live model call.
+
 ## Second deployment increment (S2b) — intention, 2026-11-18
 
 Request: make the deployed SQLite container service safe to operate and upgrade on a cloud VPS.
