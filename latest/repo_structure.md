@@ -55,7 +55,8 @@ Staff takeover (2026-11-17): front door, outbox and `memory/topics.py`, schema 2
 view (2026-11-17): `operations.py`, `operations_page.py`, routes in `http.py`, schema 23
 (`jobs` reason/claim/resends, `operations_actions`), `tests/integration/test_operations.py`.
 Test chat (2026-11-17): `test_chat.py`, `test_chat_page.py`, routes in `http.py`,
-`serve --test-chat`, `tests/integration/test_test_chat.py`. The old workspace playground is
+`serve --test-chat`, `tests/integration/test_test_chat.py`. WhatsApp test bridge (2026-11-18): `whatsapp.py`, webhook routes in `http.py`,
+`serve --whatsapp`, `examples/whatsapp-test.toml`, `tests/integration/test_whatsapp_bridge.py`. The old workspace playground is
 archived (H1). Connected run (2026-11-17):
 `experiments/service-acceptance/` (`run.py`, `offline_service.py`, `scenarios.py`); outputs
 under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17/18, S2/S2b/S2c):

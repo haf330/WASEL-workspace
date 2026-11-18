@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**WhatsApp test bridge (SV60, 2026-11-18).** `wasel_runtime/whatsapp.py`: a test-only channel
+(simulator mode, `serve --whatsapp`) that takes Meta's signed Cloud API webhook into the usual
+channel events and sends WASEL's messages to real test phones, mapped to simulator people by a
+private list. It saves sent messages like the local channel, keyed by Meta's message id. Not
+the Frinzo adapter; production ingress remains unimplemented.
+
 **External coordination handover (proposal, 2026-11-17).**
 `talabetak-coordination-package/` specifies requested external data, message/event
 interfaces and operations answers. The contracts are review proposals; real company/

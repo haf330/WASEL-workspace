@@ -26,9 +26,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 56 of 92.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 57 of 93.
 
-**Bases:** application `main` `60db56a`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `055faed`; workspace `main` (read the SHA from Git).
+
+## WhatsApp test bridge (SV60) — 2026-11-18 (haf330)
+
+App `055faed`. Owner decisions W1–W4: test only (simulator), private phone list maps real
+phones to simulator people, Meta test number first, real model on. `serve --whatsapp` adds a
+signed Meta webhook and a channel that sends to the phones (`wasel_runtime/whatsapp.py`,
+`examples/whatsapp-test.toml`, setup in `docs/service.md`). Checked: 9 new offline tests, full
+suite 2,462 passed; live from the owner's phone (menu, first order reply). Meta setup needed
+the app linked to the WhatsApp account (`subscribed_apps`) and the `messages` field on.
+Open: three-phone coordination play, the owner's Business number, permanent token. Not Frinzo.
 
 ## Scale assessment — 2026-11-18
 

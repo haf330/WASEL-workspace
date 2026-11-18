@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**WhatsApp test bridge (SV60, 2026-11-18).** Owner decisions W1–W4: test only (simulator),
+phones mapped to simulator people, Meta test number first, real model on. Built with offline
+tests (mock Meta) and live-checked from the owner's phone (menu and the first order reply).
+Coordination across three phones (merchant, driver, Branch Manager) is set up but not yet
+played. Moving to the owner's Business number and a permanent token are open. Frinzo sending
+(CC8–CC9) stays the real channel plan.
+
 | Stage | Status |
 | --- | --- |
 | 0 Foundation | Complete and published. |

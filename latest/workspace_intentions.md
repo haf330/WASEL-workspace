@@ -20,6 +20,10 @@ phone numbers stay in the ignored `WASEL/.env`. Offline tests, then one live run
 owner's phone. Bases: app `60db56a`, workspace `a18893f`. Preserve the unrelated edit to
 `talabetak-coordination-package/technical-contract.md`.
 
+**Result:** app `055faed`. Bridge, example settings, docs and 9 offline tests; full suite 2,462
+passed. Live on Meta's test number: menu and the first order reply reached the owner's phone.
+Coordination over three phones not yet played. Dashboard 57/93 (new item done).
+
 ## Talabetak scale assessment — intention, 2026-11-18
 
 Owner asks if the adopted/target architecture can handle Talabetak volume. Inspect
