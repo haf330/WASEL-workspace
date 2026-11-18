@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Parallel capacity-test prompt - intention, 2026-11-18
+
+Request (Moustafa): find independent work while M139 verification runs and provide a prompt.
+Bases: app 8f9f0d3, workspace f13ff7f. Draft a workspace-only offline capacity-test
+prompt in chat. Keep the running verification and application checkout untouched.
+
 ## Bounded concurrency & per-person/per-case locking — intention, 2026-11-18
 
 Request (Moustafa): replace the global `FrontDoorRuntime.lock` and `CaseCoordinator.lock`
