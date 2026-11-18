@@ -50,6 +50,10 @@ lookup after a lost answer, signed incoming webhook, staff messages, delivery re
 offline tests, docs and dashboard. No real Frinzo access exists; nothing is live-checked
 against Frinzo. Bases: app `befb236`, workspace `1075f03`.
 
+**Result:** app `8f9f0d3` (schema 27). Built as planned; 15 checks against the pretend
+Frinzo, 2,481 tests. One assumption beyond FZ1–FZ8, stated in the docs: the company menu
+arrives as the choices `wasel-menu:order` / `wasel-menu:pickup`. Dashboard 58/94.
+
 ## Talabetak meeting changes (TM1–TM6) — intention, 2026-11-18
 
 Owner, after the Talabetak meeting (2026-11-18): Frinzo is confirmed and Talabetak will build

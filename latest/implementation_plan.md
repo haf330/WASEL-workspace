@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
+proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed
+incoming events saved before handling, the 24-hour and late-reply rules, staff pause,
+delivery results, operations-page lists. 15 checks against a pretend Frinzo; not checked
+against Frinzo. Next when Frinzo answers: translate to its real format, menu, signature and
+templates; CC9 (earlier chats) stays out.
+
 **Talabetak meeting changes (TM1–TM5, 2026-11-18).** Frinzo confirmed; Talabetak builds real
 APIs. Owner decisions: orders need only name, phone, address and amount (supersedes SV24's
 parcel question); special instructions kept and sent; geography on/off switch on the

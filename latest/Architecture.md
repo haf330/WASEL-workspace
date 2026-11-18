@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Frinzo message connection (FZ1–FZ8, 2026-11-18).** `wasel_runtime/frinzo/` holds a
+`FrinzoChannel` (a messaging port that also saves sent messages like the local channel) and a
+pretend Frinzo. Schema 27 adds `frinzo_events` (saved incoming events, handled from the copy),
+`frinzo_sends` (each send's last known result) and `frinzo_apologies`. `[service.frinzo]`
+selects it in `serve`; the webhook is `/integrations/frinzo/events`. Only this package knows
+the format, so Frinzo's real one replaces it there.
+
 **Talabetak meeting changes (TM1–TM5, 2026-11-18).** `CanonicalOrderDraft.special_instructions`
 (optional, left out of dumps when absent, so earlier fingerprints hold). Real geography sits
 behind a switch read per checked order (`Service.geography_on`, recorded operations actions;
@@ -23,7 +30,7 @@ the Frinzo adapter; production ingress remains unimplemented.
 **External coordination handover (proposal, 2026-11-17).**
 `talabetak-coordination-package/` specifies requested external data, message/event
 interfaces and operations answers. The contracts are review proposals; real company/
-Frinzo adapters and production ingress remain unimplemented. No runtime change.
+Frinzo adapters and production ingress remain unimplemented. No runtime change. (Superseded 2026-11-18 for messaging: see the Frinzo entry above.)
 
 **Reply timings (SV38, 2026-11-17).** The front door reports each handled message or burst
 (burst wait, duration) through an optional `record_turn` hook; the service writes them to

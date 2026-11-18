@@ -26,9 +26,9 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 57 of 93.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `befb236`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` `8f9f0d3`; workspace `main` (read the SHA from Git).
 
 ## Live pickup scenario — 2026-11-18 (haf330)
 
@@ -46,6 +46,13 @@ No product or dashboard change.
 Later (owner): send only README, technical contract and handover (zip in ignored `scratch/`);
 the README no longer lists files or terms; working rules are to be worked out with Talabetak
 together, so `operations-templates.md` is kept but no longer linked.
+
+## Frinzo message connection (FZ1–FZ8) — 2026-11-18 (haf330)
+
+App `8f9f0d3`, schema 27. Owner decisions FZ1–FZ8 in `company_connection_discussion.md`.
+Built in WASEL's proposed format with a pretend Frinzo (no Frinzo docs found). Checked: 15
+offline checks, 2,481 tests. Open: Frinzo's real format, menu, signature method and
+templates; assignment working rule; CC9. Not checked against Frinzo.
 
 ## Talabetak meeting changes (TM1–TM5) — 2026-11-18 (haf330)
 
