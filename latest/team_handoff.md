@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` `2ffc09e`; workspace `main` (read the SHA from Git).
 
+## Live load test SV64 — 2026-11-19 (haf330)
+
+App `35a8d5a` (test controls: optional `driver`, `run_now: false`); runner
+`experiments/service-load/live.py`. Paid run, 30 cases + 5 order chats in 41 minutes: USD 0.38
+(0.013 a case), no rate limits, reuse 69%. After a reply, the agent's next message took a median
+25 s, 95% within 90 s; queueing at most 41 s (95%) at the peak. 12 agreed, 14 reported, 3
+handoffs, 1 stuck. **Moustafa:** replies wake cases on the turn workers, so the 4-coordination
+limit is not applied (7 at once seen). Stuck case: an over-long invalid model answer resent in
+the correction pushed input past 150,000 bytes. Details in `live_load_test_plan_2026-11-18.md`.
+
 ## M139 sustained load and independent recovery — 2026-11-18 (Moustafa)
 
 Pinned app `009ea93` on Windows with scripted models and isolated SQLite. Default

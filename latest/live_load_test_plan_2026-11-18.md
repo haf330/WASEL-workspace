@@ -57,3 +57,32 @@ Offline dry run first with scripted models, then one live run with the owner's g
 
 Talabetak's working hours and busiest hours; whether 100 + 100 is a normal or a peak day; the
 provider's rate limits (to ask OpenRouter or read from the account).
+
+## Result of the first live run (SV64, 2026-11-18/19)
+
+App `35a8d5a`, runner `experiments/service-load/live.py --profile live`, owner "Yes, build and
+run". Report: ignored `scratch/service-load/live-20261118T233841-live/`. 30 cases (7 average,
+15 peak with 5 order chats, 8 burst), 635 model calls, 223 wakes, **USD 0.38 (0.013 a case;
+200 cases a day about USD 2.6)**, 69% of prompt tokens reused, **no rate-limit error or retry**.
+
+- **Waits, from the service's records:** after a person's reply, the agent's next message in
+  the case came after a median 25 s; 95% within 90 s (average phase 86 s, peak 90 s, burst
+  88 s); longest 140 s. Queueing before the agent started: median 0 s, 95% within 41 s at the
+  peak. So most of the wait is model time (calls: median 6 s, 95% within 24 s, longest 105 s),
+  not load. The proposed 60 s bar is **not met**; the queueing part is small.
+- **Endings:** 12 agreements, 14 reports, 3 handoffs to the Branch Manager, 1 stuck. All 30
+  opened; no message to the wrong person; no lock or worker errors. Order chats ran at 14–17 s
+  per turn during the peak.
+- **Finding 1 — the 4-worker limit is not applied to replies.** A person's reply wakes its
+  case on the front-door turn worker (`run_wakes` runs a single case inline), so up to 7 cases
+  ran at once and they share the 8 order-chat workers. Throughput was fine here; under heavier
+  load coordination could slow order chats, and `/health` shows "7 of 4". M139 area (Moustafa).
+- **Finding 2 — one stuck case.** A model answer took about 100 s and did not fit the format;
+  the correction resends that answer, which pushed the input past `max_input_bytes`
+  (150,000), so the wake failed (1 of 223). Fix to decide: send a shortened bad answer back.
+- **Test limits:** scripted people answer by keywords, so they repeat answers that do not fit
+  the question (one identical driver answer was relayed to the manager twice), and the "2 pm"
+  facts clash with the 10:00 clock; three cases ended in a handoff over the call date. Cases
+  were therefore longer and heavier than real ones. The first runner report also measured waits
+  until the same person heard back, which includes waiting for others; it now reads the
+  service's records and counts handoffs as endings.

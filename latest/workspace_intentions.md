@@ -160,6 +160,9 @@ case facts) with average, peak and morning-burst phases; dry run with scripted m
 then one paid run (about 30 cases, USD 0.5–1). Measure reply waits, workers and queues, rate
 limits, cost and cache, correctness. No product change planned. Base app `2ffc09e`.
 
+**Result:** app `35a8d5a` (two simulator test-control options); runner committed. Paid run
+USD 0.38; findings and numbers in `live_load_test_plan_2026-11-18.md` (result section).
+
 ## Coordination prompt caching, backed by sources — intention, 2026-11-18
 
 Owner (haf330): "start with coordination first", and back the caching approach with official

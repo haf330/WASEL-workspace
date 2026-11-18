@@ -366,6 +366,48 @@ def _db(run):
     return db
 
 
+def _service_waits(db):
+    """SV64 review: from the service's own records, for each reply a person sent in a case: the
+    time until a wake started on it (queueing) and until the agent's next message in the case."""
+    from datetime import datetime
+
+    def at(value):
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+    case_of, starts, outs = {}, {}, {}
+    for row in db.execute("SELECT case_id, payload FROM coordination_trace ORDER BY sequence"):
+        p = json.loads(row["payload"])
+        data, when = p.get("data") or {}, at(p["recorded_at"])
+        if p["kind"] == "open_message_identity":
+            case_of[data["message_id"]] = row["case_id"]
+        elif p["kind"] == "wake_started":
+            starts.setdefault(row["case_id"], []).append(when)
+        elif p["kind"] == "message":
+            outs.setdefault(row["case_id"], []).append(when)
+    queued, answered = [], []
+    for row in db.execute("SELECT payload FROM coordination_messages WHERE direction='inbound'"):
+        p = json.loads(row["payload"])
+        case = case_of.get(p.get("message_id"))
+        if case is None or "received_at" not in p:
+            continue
+        received = at(p["received_at"])
+        start = next((x for x in starts.get(case, ()) if x >= received - 0.5), None)
+        reply = next((x for x in outs.get(case, ()) if x > received), None)
+        if start is not None:
+            queued.append(start - received)
+        if reply is not None:
+            answered.append(reply - received)
+    return {
+        "queued": {"median": pct(queued, 0.5), "p95": pct(queued, 0.95), "max": pct(queued, 1.0)},
+        "next_message": {
+            "count": len(answered),
+            "median": pct(answered, 0.5),
+            "p95": pct(answered, 0.95),
+            "max": pct(answered, 1.0),
+        },
+    }
+
+
 def pct(values, q):
     if not values:
         return None
@@ -408,7 +450,7 @@ def summarise(run, cases, answered, health, chat_times):
             continue
         p = json.loads(row["payload"])
         kind, data = p.get("kind"), p.get("data") or {}
-        if kind in ("delay_agreed", "rejection_agreed"):
+        if kind in ("delay_agreed", "rejection_agreed", "open_handoff"):
             agreed.add(case_ids[row["case_id"]][0])
         if kind == "call":
             for m in data.get("model") or ():
@@ -416,6 +458,7 @@ def summarise(run, cases, answered, health, chat_times):
         if kind == "wake_finished":
             wakes.append(data)
             model_failures += int(data.get("model_retries") or 0)
+    service_waits = _service_waits(db)
     db.close()
     reported = {
         n
@@ -452,7 +495,7 @@ def summarise(run, cases, answered, health, chat_times):
         by_phase.setdefault(c["phase"], []).append(n)
     checks = {
         "every case opened": len(opened) == len(cases),
-        "every case ended in an agreement, a report or a close": settled >= set(cases),
+        "every case ended in an agreement, a report, a handoff or a close": settled >= set(cases),
         "no message about a case went to someone outside it": not wrong,
         "no message sent twice in a row": repeats == 0,
         "no coordination or worker error": not any(
@@ -469,6 +512,7 @@ def summarise(run, cases, answered, health, chat_times):
         "reported": len(reported),
         "closed": len(closed),
         "unsettled": sorted(set(cases) - settled),
+        "service_waits_seconds": service_waits,
         "reply_wait_seconds": {
             "count": len(waits),
             "median": pct(waits, 0.5),
@@ -524,7 +568,8 @@ def report(r):
         f"reported {r['reported']}, closed {r['closed']}, unsettled {r['unsettled']}.",
         "",
         f"- Scripted answers sent: {r['scripted_answers']}",
-        f"- Wait after a person's reply until WASEL's next message to them about the case (s): {r['reply_wait_seconds']}",
+        f"- From a person's reply (service records): queued before the agent starts {r['service_waits_seconds']['queued']}; until the agent's next message in the case {r['service_waits_seconds']['next_message']}",
+        f"- Until WASEL's next message to that same person (includes waiting for others) (s): {r['reply_wait_seconds']}",
         f"- From the company event to WASEL's first message about the case (s): {r['first_contact_seconds']}",
         f"- Model calls {r['model_calls']}, {r['model_seconds']} s in all; per call {r['model_call_seconds']}; wakes {r['wakes']}; retries {r['model_retries']}; rate-limit lines in the log {r['rate_limit_lines_in_log']}",
         f"- Peaks: coordination workers {r['peak_coordination_workers']} of 4, waiting wakes {r['peak_pending_wakes']}, order-chat workers {r['peak_turn_workers']}",
