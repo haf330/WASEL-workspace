@@ -152,6 +152,16 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Natural messages, step by step — intention, 2026-11-19
+
+Owner (haf330): "Yes, build them" for the drafted layouts (NC6–NC13 in
+`naturalness_baseline_2026-11-19.md`). Steps: (1) topic or case label on the first message only;
+structured, readable bilingual first messages (order chat, pickup, coordination); one order
+confirmation when the company has the order; never address the merchant by the customer's name.
+(2) A shared voice guide for coordination questions; small suggestions within our rules.
+(3) Short manager report with the full detail on request ("details"). Offline tests, then paid
+S1, S3, S4 once with every message quoted. Base app `b6215c1`+.
+
 ## Natural, two-way conversation — research intention, 2026-11-19
 
 Owner (haf330): messages across the system feel robotic; research how others make assistants
