@@ -13,6 +13,10 @@ Prepare a reviewable two-case continuation of R181 and verify simulator setup
 offline. Workspace base `5ac4801`, app `6744d00`. Zero live model calls and no
 product, scenario-runner, or Stage 4 policy edits.
 
+**Result:** The two-version run card is ready for review. The Windows runner's
+path replacement produced invalid TOML. All 33 offline runner and record checks
+passed with a process-local literal replacement and UTF-8 mode. Zero live calls.
+
 ## Container checks and receipt-tail profiling — intention, 2026-11-19 (Moustafa)
 
 On workspace `96e2ff4` and app `6744d00`, verify the Docker test target, pytest and runtime smoke.

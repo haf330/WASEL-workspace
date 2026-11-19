@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
 
+## Delayed-parcel live run card — 2026-11-19 (Moustafa)
+
+[Draft continuation of R181](../experiments/coordination-play/delay_second_decision_run_card.md)
+covers a recorded branch return and a missed return after the manager's second
+decision. On app `6744d00`, the Windows play runner lists scenarios but its
+generated TOML paths fail to parse. All 33 offline runner and record checks pass
+with a temporary literal regex replacement and Python UTF-8 mode. The draft needs
+live-run approval. No runner or product edits and zero live model calls.
+
 ## Container checks and receipt-tail profiling — scope reservation, 2026-11-19 (Moustafa)
 
 Moustafa's session reserves offline Docker verification and receipt investigation only.
