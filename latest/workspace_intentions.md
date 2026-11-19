@@ -152,6 +152,15 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Natural, two-way conversation — research intention, 2026-11-19
+
+Owner (haf330): messages across the system feel robotic; research how others make assistants
+natural, and how a coordination agent can also be a useful chatbot (people ask for updates,
+suggestions, normal conversation), not only a one-way orchestrator. Plan: official and
+practitioner sources on conversation design, WhatsApp business messaging, LLM support agents
+and mixed-initiative dialogue; compare with what WASEL does today; save a sourced note with
+options in `latest/`. Research only; no product change. Base app `b6215c1`.
+
 ## Stuck case after an over-long model answer — intention, 2026-11-19
 
 Owner (haf330): "Yes, fix it" (SV64 finding 2). When a coordination model answer does not fit
