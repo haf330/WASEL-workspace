@@ -35,6 +35,10 @@ tests, 27 play-runner tests. Not checked with a real model. Open: the 24-hour si
 follow-up question is unchanged, so a silent driver can still push the manager's update to the
 next evening.
 
+Live plays: R177 (stalled on repeated record reads; fixed app `63b4980`), R178 (a late details
+check blocked the report; fixed app `d63d204`), R179 (follow-up asked the driver; the manager got
+a new report with the driver's offer for decision).
+
 ## M141 — accept the current "which order?" rate, 2026-11-19
 
 Owner (haf330): "yes i am okay with the 1 n 4". The router may ask "which order?" about 1 in 4

@@ -13,6 +13,9 @@ Owner: "Yes, fix and replay". From R178: the details check goes only to people c
 the first manager report, never later (a late one blocked the follow-up report). Then one paid
 replay of the same sheet (about USD 0.01), every message quoted. App base `63b4980`.
 
+**Result:** app `d63d204`; R179 USD 0.0117. The follow-up asked only the driver and the manager got
+a new report with the driver's 9 am offer for decision. Done.
+
 ## Core service & front-door correctness and reliability (offline) — intention, 2026-11-19 (Moustafa)
 
 Request (owner): offline fixes for SN2 staff takeover + message burst race,
