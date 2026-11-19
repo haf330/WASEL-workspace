@@ -15,7 +15,8 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
 
 ## Still open
 
-- Router asks "which order?" about 1 in 4 times (goal 1 in 10); 0 wrong (M127, held-out set).
+- Router asks "which order?" about 1 in 4 times; 0 wrong (M127). **Accepted by the owner,
+  2026-11-19 (M141)**; revisit with real taps and reply-to data (T009).
 - Over-asking: R171 (2026-11-18) 15 of 15 acceptable after M132 and SV63 (was 2 of 15 wrong).
 - Checked offline only: the 24-hour decision-not-seen notice, the setback update after a
   decision (M131) and the M134 report wording for disputed values (R155 replay ready).

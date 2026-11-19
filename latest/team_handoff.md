@@ -30,6 +30,11 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `ca84965`; workspace `main` (read the SHA from Git).
 
+## M141 router "which order?" rate accepted — 2026-11-19 (haf330)
+
+Owner accepts about 1 in 4 "which order?" questions for replies naming no order (0 wrong),
+replacing the 1-in-10 goal; revisit with real taps/reply-to data (T009). No product change.
+
 ## Coordination reply latency at 8/4 — 2026-11-19 (Moustafa)
 
 Local app candidate `12a6c14b6498813f1860fc8d92e1737cd37fd956` removes the pre-wake company details

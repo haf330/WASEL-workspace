@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M141 — accept the current "which order?" rate, 2026-11-19
+
+Owner (haf330): "yes i am okay with the 1 n 4". The router may ask "which order?" about 1 in 4
+times for a reply that names no order when one person has several open cases (M127 held-out
+results), as long as it attaches nothing wrong. **Revises** the earlier 1-in-10 goal. Reason:
+real taps and reply-to (T009) will settle most replies before the model, so the real rate
+cannot be measured yet; loosening the all-three-tries rule (M125) would risk wrong attachments.
+Revisit with real messaging data. No product change.
+
 ## M140 — ask the merchant before reporting a vague cancellation, 2026-11-19
 
 Owner (haf330): "now fix the merchant question gap" (R168, R172, R173 reported without asking the
