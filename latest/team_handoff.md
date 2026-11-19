@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `71ce2a2`. Read workspace `main` from Git.
+Published application `main` is at `452d4d5`. Read workspace `main` from Git.
 
 ## Report wording fix and second-decision plays R182–R183 — 2026-11-19 (haf330)
 
@@ -37,7 +37,11 @@ leave out remarks that an account matches the record. Moustafa's run card played
 **B passed (R183):** the missed 9 am return was followed up at 09:30 and reported with the new 11
 offer for the manager. **A failed (R182):** a branch return recorded at 09:02 was judged not done
 against "by 9 a.m."; `following_up` then refused `close` and the case stalled after the agent told
-the manager the return happened. Not fixed yet; owner to decide. Minor wording notes in R183's review.
+the manager the return happened. **Fixed (app `452d4d5`), R184 passed:** the reader judges whether
+the step happened, not its punctuality, and `following_up` may close on a newer company step (close
+rules unchanged). R184 closed on the late return at the 09:30 check. Noted, not fixed: a merchant
+message ended with stray characters ("ір"); "You'll bring…" instructions; a test that failed in
+the evening now waits for the real check time. Minor wording notes in R183's review.
 
 ## Early replies wake the watched case — 2026-11-19 (Moustafa)
 

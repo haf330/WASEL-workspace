@@ -23,8 +23,8 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
   live-checked in R179 after two fixes (R177, R178); the history line is checked offline only.
 - Wording after R183 (app `71ce2a2`): the report says "you" to the manager; the repeated "Agreed
   next step: None" line is gone; one milder record remark ("explaining the recorded delay") remained in R183. Second decision played live:
-  R183 (missed return) passed; R182 (return recorded at 09:02 against "by 9 a.m.") stalled, not
-  fixed yet.
+  R183 (missed return) passed; R182 (return recorded at 09:02 against "by 9 a.m.") stalled; fixed
+  at app `452d4d5` and R184 passed. Noted: stray characters once at the end of a merchant message.
   Still offline only: the setback update after a decision (M131) and the M134 disputed-values
   report wording (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).

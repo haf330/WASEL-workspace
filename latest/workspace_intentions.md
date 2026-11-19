@@ -15,6 +15,10 @@ showing it (the close tool's evidence rule is unchanged). Bases: app `71ce2a2`, 
 `55ff86c`. One live replay, about USD 0.02. (Entry written while the small code change was
 already drafted, before any commit or live call.)
 
+**Result:** App `452d4d5`, 2,540 tests pass (one evening-only test failure from M142 fixed by
+waiting for the real check time). R184 replay passed: the 09:02 return closed the case. The
+following-up close path is tested offline only. About USD 0.014.
+
 ## Report wording and the second-decision plays — intention, 2026-11-19 (haf330)
 
 Owner approved: fix two report wording items as general principles (the agreed-next-step part
