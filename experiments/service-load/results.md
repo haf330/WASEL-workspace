@@ -1,5 +1,66 @@
 # M139 load and recovery on the Windows test machine
 
+## SV64 reply-triggered worker cap
+
+The starting app was `86717efdcc53b880713c75922df109c73ecf9ea0`, a descendant of the
+reviewed `b6215c1`. The workspace started at `be149d27f013012fce17050c7f92dae43dd69210`
+and published reservation `f10934c` before the offline work. The app fix incorporates
+the intervening upstream simulation-banner commit `1c37eef`.
+
+The channel POST saves the event ID and text in the front-door burst inbox, then returns
+`held`. The burst worker routes under the person's lock. The coordinator saves one
+person-thread message, applies the existing attribution rules, attaches its exact words
+to the case, cancels that person's silence deadlines and records a due wake marker.
+The front door releases the person lock before dispatch. On the starting app,
+`run_wakes` ran a one-case batch inline on the burst worker, outside the coordination
+executor. The scheduled driver used the executor for groups of due cases. Both tallied
+the same real cases in `/health`, so the limit could read 7 of 4.
+
+The fix always dispatches the service's reply and deadline batches through the existing
+coordination executor. The running service turns over the intake slot after storage and
+submission. The due marker now records the replying role, so the existing deadline sweep
+can resume the attributed wake with the same role after restart.
+
+| App run at 8 intake / 4 coordination | Peak actual case execution | Peak `/health` coordination | Intake active at checkpoint |
+| --- | ---: | ---: | ---: |
+| `86717ef` control, regression failed | 7 | 7 | 3 |
+| `48b2efa` control | 4 | 4 | 0 |
+| `48b2efa` fresh-process restart | 4 | 4 | 0 |
+
+Four scheduled cases entered and waited at a scripted gate. Three replies to distinct
+open cases were accepted and a fifth scheduled wake became due, while two unrelated
+merchant chats reached their matched shipment receipts. On the fixed app, all four excess
+cases waited before the gate released or the process stopped. Both fixed runs reconciled
+22 outbound messages to 11 recipients, three attributed replies, two unique WASEL shipments
+and eight resolved due wakes, with zero reported lock failures.
+
+### Fresh-process restart checkpoint
+
+On app `48b2efa`, the parent saved `checkpoint.json` at
+`2026-11-19T12:07:41.719448+02:00` before killing PID `31696`. Event `reply-cap-1`
+had returned `held`. Both the inbound event ID and the text “The customer was away.”
+were durable, attributed to case `3dc92020-e2ab-4d3d-af1c-f288b1541584` from
+`whatsapp:synthetic:load-driver-006`. Wake `04d86dd1-0498-461b-8f8c-0804d1d0ca1a`
+was due at `2026-11-19T12:07:34.904453+02:00`, still pending with note
+`reply_from_parcel_holder` and no resolution time. Four scheduled cases were held
+inside the agent, eight due wakes were pending including the four active ones,
+zero intake workers or bursts remained, both shipments and receipts were saved,
+and no follow-up had been sent.
+
+The kill left attribution, wake markers and shipment rows intact. PID `10432`
+opened the same two SQLite files without reseeding. Replaying `reply-cap-1`
+returned `duplicate`. The saved wake ran once on the fresh child and sent one
+follow-up to that driver. Both original shipments remained unique, with no
+unresolved due wake or reported lock failure.
+
+Raw evidence is under ignored `scratch/service-load/reply-cap-9gugc2ur/control/`
+for the baseline and `scratch/service-load/reply-cap-8h7z_cqc/` for the fixed
+control and restart. Reproduce both fixed runs from the workspace root with
+`WASEL/.venv/Scripts/python.exe -B experiments/service-load/reply_cap.py --app 48b2efa`.
+Use the [runner prerequisites](README.md) for the local Python and time zone data.
+
+## Earlier sustained-load measurements
+
 **50 orders/min kept up at 8/4. Due coordination wakes were the first queue to grow,
 at 60 orders/min. Raising coordination from four to six workers moved median
 throughput from 51.7 to 56.7 orders/min at the same load, an inconclusive difference

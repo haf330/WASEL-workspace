@@ -468,12 +468,16 @@ def main():
     if args.resume and not args.wakes:
         parser.error("--resume requires --wakes")
 
+    serve_fixture(args, create_fixture)
+
+
+def serve_fixture(args, factory):
     import uvicorn
 
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
-        app, launch = create_fixture(args, port, os.environ["WASEL_LOAD_LOCAL_SECRET"])
+        app, launch = factory(args, port, os.environ["WASEL_LOAD_LOCAL_SECRET"])
         server = uvicorn.Server(
             uvicorn.Config(app, log_level="warning", timeout_graceful_shutdown=5)
         )

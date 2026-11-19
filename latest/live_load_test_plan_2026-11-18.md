@@ -77,6 +77,8 @@ run". Report: ignored `scratch/service-load/live-20261118T233841-live/`. 30 case
   case on the front-door turn worker (`run_wakes` runs a single case inline), so up to 7 cases
   ran at once and they share the 8 order-chat workers. Throughput was fine here; under heavier
   load coordination could slow order chats, and `/health` shows "7 of 4". M139 area (Moustafa).
+  **Fixed offline in `48b2efa`.** Both paths share one pool. The mixed regression
+  and fresh-process recovery are in [M139 results](../experiments/service-load/results.md).
 - **Finding 2 — one stuck case.** A model answer took about 100 s and did not fit the format;
   the correction resends that answer, which pushed the input past `max_input_bytes`
   (150,000), so the wake failed (1 of 223). **Fixed** (owner "Yes, fix it", 2026-11-19): a long

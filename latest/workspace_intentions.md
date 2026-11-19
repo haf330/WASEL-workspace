@@ -18,6 +18,11 @@ Bases after fetch and fast-forward: app `86717efdcc53b880713c75922df109c73ecf9ea
 (reviewed ancestor `b6215c1`), workspace `be149d27f013012fce17050c7f92dae43dd69210`.
 Exclude live providers, SV61, service-acceptance, message layouts and worker tuning.
 
+**Result:** app `48b2efa` shares the cap. The baseline failed at seven active cases;
+the fix held at four in the control and restart. The accepted reply replayed as a
+duplicate and its waiting wake ran once after restart. See
+[M139 results](../experiments/service-load/results.md).
+
 ## M139 sustained load and independent recovery — intention, 2026-11-18
 
 Request (Moustafa): reproduce the completed `04b882c` runner (from `dd9a1aa`),

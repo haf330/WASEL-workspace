@@ -6,6 +6,26 @@ Python can load `Asia/Beirut` from `tzdata` or an existing `PYTHONTZPATH` direct
 For example, if `tzdata` is installed in the Windows host Python, point the venv at it
 with `$env:PYTHONTZPATH = (python -c 'import tzdata, pathlib; print(pathlib.Path(tzdata.__file__).parent / "zoneinfo")')`.
 
+## M139 reply-triggered coordination cap (SV64)
+
+```powershell
+WASEL/.venv/Scripts/python.exe -B experiments/service-load/reply_cap.py
+```
+
+The runner archives app `HEAD` by default and runs both the uninterrupted control and
+fresh-process restart on loopback. Four scripted cases hold the coordination workers
+while three distinct drivers reply, a fifth scheduled wake becomes due, and two order
+chats complete. The runner measures real case-agent entry and exit separately from
+`/health`. At the restart checkpoint it saves the accepted reply ID and SQLite
+attribution and wake, then kills the child, reopens its existing databases, replays the
+same event ID and reconciles deliveries, shipments and deadlines.
+
+Pass `--app 86717ef --mode control` to verify the old app fails with a peak of seven.
+Use `--mode restart` to run only the restart, or `--working-tree` to test local app
+changes. The runner saves its manifest, checkpoints, per-case trace, HTTP observations
+and SQLite databases under ignored `scratch/service-load/reply-cap-*/`. All
+dependencies are scripted or simulated. See [the measured results](results.md).
+
 ## M139 saturation and abrupt restart
 
 ```powershell

@@ -12,8 +12,9 @@ provides runtime-checked `KeyedLocks` enforcing `LEVEL_POLL -> LEVEL_CASE -> LEV
 `FrontDoorRuntime` runs distinct people's bursts/turns concurrently across
 `max_turn_workers` (`8` default) while keeping same-person state, `MB1` burst holds, staff
 takeover, `FrinzoChannel` apology/sends, and `MerchantOutbox` releases ordered per person
-(`FrontDoor` releases `person_lock` before running coordination wakes). `CaseCoordinator`
-runs distinct cases concurrently across `max_coordination_workers` (`4` default), batches
+(`FrontDoor` releases `person_lock` before dispatch). The service saves a due wake with the
+replying role before dispatch and lets the intake worker return. `CaseCoordinator` runs
+reply-triggered and scheduled cases in one pool (`max_coordination_workers`, `4` default), batches
 cross-merchant poll wakes, re-checks `case_watermark` mid-wake, and serializes only shared
 recipient sends (`CaseMessenger`, `MerchantOutbox`) and silence timers. `Service` enables
 SQLite `WAL` + `5 s` busy wait (`BEGIN IMMEDIATE` on direct connections) while keeping the

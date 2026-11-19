@@ -89,6 +89,8 @@ def wait_for(description, timeout, poll):
 
 
 class ServiceRun:
+    fixture_script = HERE / "offline_service.py"
+
     def __init__(self, folder, source, args, report):
         self.folder, self.source, self.args, self.report = folder, source, args, report
         self.secret = secrets.token_urlsafe(24)
@@ -108,7 +110,7 @@ class ServiceRun:
         command = [
             executable,
             "-B",
-            str(HERE / "offline_service.py"),
+            str(self.fixture_script),
             str(self.source),
             str(self.folder),
             str(self.args.merchants),

@@ -70,7 +70,8 @@ under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17/18
 `.github/workflows/checks.yml` (`container` job), `docs/service.md` (VPS runbook), and
 `tests/integration/test_service_deployment.py`. Bounded concurrency (M139, 2026-11-18):
 `wasel_core/concurrency.py`, `tests/unit/test_concurrency_locks.py`, and
-`tests/integration/test_service_concurrency.py`.
+`tests/integration/test_service_concurrency.py`. The SV64 cap regression and fresh-process
+reply replay use `experiments/service-load/reply_cap.py` in the workspace.
 
 ## Service planning documents — 2026-11-16
 

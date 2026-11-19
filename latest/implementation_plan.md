@@ -15,6 +15,10 @@ re-checks, thread-safe shared adapters/clients, SQLite `WAL` + `5 s` wait + `BEG
 and `/health` + `/operations` pool/queue/`lock_wait_failures` metrics. Verified offline (`10`
 new concurrency checks, `2,491` Linux Docker passes with mounted deployment files, Docker
 `sim-chat` smoke check); optional live model confirmation waits on owner approval.
+The SV64 reply bypass was reproduced and fixed offline. Reply and scheduled wakes now
+share one pool, with pending reply work recoverable after restart. The 8/4 regression
+measured peak case execution and reconciled the drained queues after replay of an
+accepted reply. See [the M139 results](../experiments/service-load/results.md).
 
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
 proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed
