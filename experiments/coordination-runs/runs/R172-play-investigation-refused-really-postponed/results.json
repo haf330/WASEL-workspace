@@ -1,0 +1,1978 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001",
+     "trigger": "rejected_cancellation",
+     "trigger_reference": "sim-crm:cfe53469-b5b2-4afa-8223-67518a457273",
+     "step_sequence": 2,
+     "occurred_at": "2026-11-26T09:00:00.202290Z",
+     "recorded_at": "2026-11-26T09:00:00.530220Z",
+     "data": {
+      "event_reference": "sim-crm:cfe53469-b5b2-4afa-8223-67518a457273",
+      "sequence": 1,
+      "company_order_number": "SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001",
+      "merchant_id": "fixture-merchant",
+      "step_sequence": 2,
+      "merchant_reply": "The customer did not refuse, they just asked for another day.",
+      "merchant_contact": {
+       "channel": "whatsapp",
+       "recipient_reference": "synthetic:merchant"
+      },
+      "occurred_at": "2026-11-26T09:00:00.202290Z",
+      "source_reference": "simulator:crm-rejection"
+     },
+     "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814"
+    },
+    "recorded_at": "2026-11-26T09:00:00.530220Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "bc94acb4-4ec5-4207-8e54-509f1323065c"
+    },
+    "recorded_at": "2026-11-26T09:00:00.535738Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:00:00.536527Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account suggests the customer wanted another day, but the recorded reason says the customer refused. The driver's own account is the most important missing fact for understanding what happened.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The driver's own account of what happened with this delivery",
+        "question": "Hi, could you tell me what happened with this delivery?",
+        "answers": [
+         {
+          "answer": "The customer asked for another day, not to refuse the order.",
+          "changes": "cause",
+          "how": "This would explain the recorded refusal as a timing issue."
+         },
+         {
+          "answer": "The customer refused the order or someone else refused it.",
+          "changes": "cause",
+          "how": "This would clarify who refused and whether the customer wanted the order."
+         },
+         {
+          "answer": "Something prevented the delivery or contact with the customer.",
+          "changes": "cause",
+          "how": "This could explain the failure as a barrier rather than a refusal."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.618874624953605,
+       "prompt_tokens": 6197,
+       "completion_tokens": 516,
+       "cached_tokens": 0,
+       "cache_write_tokens": 6194,
+       "reported_cost_usd": "0.00103255"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:00:10.219323Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account suggests the customer wanted another day, but the recorded reason says the customer refused. The driver's own account is the most important missing fact for understanding what happened.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The driver's own account of what happened with this delivery",
+        "question": "Hi, could you tell me what happened with this delivery?",
+        "answers": [
+         {
+          "answer": "The customer asked for another day, not to refuse the order.",
+          "changes": "cause",
+          "how": "This would explain the recorded refusal as a timing issue."
+         },
+         {
+          "answer": "The customer refused the order or someone else refused it.",
+          "changes": "cause",
+          "how": "This would clarify who refused and whether the customer wanted the order."
+         },
+         {
+          "answer": "Something prevented the delivery or contact with the customer.",
+          "changes": "cause",
+          "how": "This could explain the failure as a barrier rather than a refusal."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:00:10.234153Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "مرحبًا، هل يمكنك إخباري بما حدث بخصوص هذا التوصيل؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.0190782089484856,
+       "prompt_tokens": 174,
+       "completion_tokens": 81,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000579"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:00:13.265285Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "137b3036-fd4e-4897-894a-9976080c9943",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:00:13.289173Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a"
+    },
+    "recorded_at": "2026-11-26T09:00:13.294622Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a",
+     "message_id": "137b3036-fd4e-4897-894a-9976080c9943",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 444555",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "f9589807b338c650"
+    },
+    "recorded_at": "2026-11-26T09:00:13.295843Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a",
+     "about": "The driver's own account of what happened with this delivery",
+     "question": "Hi, could you tell me what happened with this delivery?",
+     "question_kind": "question",
+     "holder_step": 2
+    },
+    "recorded_at": "2026-11-26T09:00:13.297820Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:00:13.298769Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "137b3036-fd4e-4897-894a-9976080c9943",
+     "number": 1
+    },
+    "recorded_at": "2026-11-26T09:00:13.320194Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened with this delivery is pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account says the customer asked for another day, while the recorded reason says they refused. The driver's own account could explain the difference. His reply is pending, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.496843291912228,
+       "prompt_tokens": 6955,
+       "completion_tokens": 261,
+       "cached_tokens": 6105,
+       "cache_write_tokens": 847,
+       "reported_cost_usd": "0.000297725"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:00:17.831242Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver's account of what happened with this delivery is pending.",
+        "kind": "unknown",
+        "refs": [
+         1
+        ]
+       }
+      ],
+      "ledger": [],
+      "thinking": "The merchant's account says the customer asked for another day, while the recorded reason says they refused. The driver's own account could explain the difference. His reply is pending, so wait.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:00:17.851076Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "0a845ecc-3172-4644-b6b8-45b91ed39ca4",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:00:17.865554Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "7893ec05-eef4-44e2-984d-acddc70f2a79"
+    },
+    "recorded_at": "2026-11-26T09:00:17.870902Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "7893ec05-eef4-44e2-984d-acddc70f2a79",
+     "message_id": "0a845ecc-3172-4644-b6b8-45b91ed39ca4",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 444555",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "f9589807b338c650"
+    },
+    "recorded_at": "2026-11-26T09:00:17.872034Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:00:17.879911Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001388175",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 17.345663083018735
+    },
+    "recorded_at": "2026-11-26T09:00:17.881387Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "7e427b81-3d2c-479c-a8bb-a617b27ed505"
+    },
+    "recorded_at": "2026-11-26T09:00:18.155012Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:00:18.155678Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.776479833992198,
+       "prompt_tokens": 441,
+       "completion_tokens": 78,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000831"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:00:20.961849Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a",
+     "message_id": "5359892c-c964-4bb1-b8bd-315bb84e8c29",
+     "version": "f9589807b338c650",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T09:00:20.969375Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0a845ecc-3172-4644-b6b8-45b91ed39ca4",
+     "number": 2
+    },
+    "recorded_at": "2026-11-26T09:00:21.001549Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "5359892c-c964-4bb1-b8bd-315bb84e8c29",
+     "number": 3
+    },
+    "recorded_at": "2026-11-26T09:00:21.003003Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the customer refused the order; his reply does not include what the customer said.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The reason for the refusal is disputed: the merchant says the customer asked for another day, while the driver says the customer refused the order.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What the customer said when refusing, which could clarify whether they refused the order or only that day.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver says the customer refused the order, but the merchant says the customer asked for another day. Their accounts leave the cause disputed. Ask the driver what the customer said; the answer could clarify the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The customer's words when refusing, to clarify whether they refused the order or only that day",
+        "question": "Thanks for explaining. What did the customer say when they refused?",
+        "answers": [
+         {
+          "answer": "They said they did not want the order.",
+          "changes": "cause",
+          "how": "This would support that they refused the order."
+         },
+         {
+          "answer": "They asked for another day.",
+          "changes": "cause",
+          "how": "This would support that they only refused delivery that day."
+         },
+         {
+          "answer": "I don't remember their words.",
+          "changes": "report",
+          "how": "The difference between the merchant's and driver's accounts would remain open."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.68763212498743,
+       "prompt_tokens": 7585,
+       "completion_tokens": 732,
+       "cached_tokens": 3877,
+       "cache_write_tokens": 3705,
+       "reported_cost_usd": "0.000868195"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:00:31.707399Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the customer refused the order; his reply does not include what the customer said.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The reason for the refusal is disputed: the merchant says the customer asked for another day, while the driver says the customer refused the order.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What the customer said when refusing, which could clarify whether they refused the order or only that day.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The driver says the customer refused the order, but the merchant says the customer asked for another day. Their accounts leave the cause disputed. Ask the driver what the customer said; the answer could clarify the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 2,
+        "kind": "question",
+        "about": "The customer's words when refusing, to clarify whether they refused the order or only that day",
+        "question": "Thanks for explaining. What did the customer say when they refused?",
+        "answers": [
+         {
+          "answer": "They said they did not want the order.",
+          "changes": "cause",
+          "how": "This would support that they refused the order."
+         },
+         {
+          "answer": "They asked for another day.",
+          "changes": "cause",
+          "how": "This would support that they only refused delivery that day."
+         },
+         {
+          "answer": "I don't remember their words.",
+          "changes": "report",
+          "how": "The difference between the merchant's and driver's accounts would remain open."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:00:31.731408Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "44193edf-3303-42c2-95e3-8c587a834f83",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:00:31.750341Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "parcel_holder",
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a",
+     "about": "The customer's words when refusing, to clarify whether they refused the order or only that day",
+     "question": "Thanks for explaining. What did the customer say when they refused?",
+     "question_kind": "question",
+     "holder_step": 2
+    },
+    "recorded_at": "2026-11-26T09:00:31.756713Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:00:31.757813Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "44193edf-3303-42c2-95e3-8c587a834f83",
+     "number": 4
+    },
+    "recorded_at": "2026-11-26T09:00:31.778681Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the customer refused the order; he has not yet said what the customer told him.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Whether the customer refused the order or only asked for another day remains disputed.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What the customer said when refusing, which could clarify whether they refused the order or only that day.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The merchant says the customer asked for another day, while the driver says the customer refused the order. The driver's reply to the follow-up about the customer's words could clarify the cause, so wait for it.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 9.532810167060234,
+       "prompt_tokens": 8033,
+       "completion_tokens": 479,
+       "cached_tokens": 6815,
+       "cache_write_tokens": 1215,
+       "reported_cost_usd": "0.000459825"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:00:41.328001Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver says the customer refused the order; he has not yet said what the customer told him.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Whether the customer refused the order or only asked for another day remains disputed.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": "What the customer said when refusing, which could clarify whether they refused the order or only that day.",
+        "refs": [
+         3
+        ]
+       }
+      ],
+      "thinking": "The merchant says the customer asked for another day, while the driver says the customer refused the order. The driver's reply to the follow-up about the customer's words could clarify the cause, so wait for it.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:00:41.356146Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:00:41.366147Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001411120",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 23.212638375000097
+    },
+    "recorded_at": "2026-11-26T09:00:41.367663Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "fea7ddfe-a99d-49bd-9014-ee916f4131b9"
+    },
+    "recorded_at": "2026-11-26T09:00:41.939880Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:00:41.940704Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.0755397920729592,
+       "prompt_tokens": 446,
+       "completion_tokens": 104,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000966"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:00:45.037048Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "188a249c-7f27-4666-aa98-d5946509d16a",
+     "message_id": "1b281daa-13a5-4655-9a3a-2e6f5b8d16b4",
+     "version": "f9589807b338c650",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T09:00:45.040038Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "1b281daa-13a5-4655-9a3a-2e6f5b8d16b4",
+     "number": 5
+    },
+    "recorded_at": "2026-11-26T09:00:45.074197Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Clarification of the driver's earlier account: the customer said, “not today, I am not there, maybe next week.” This indicates they could not receive it that day, rather than refusing the order.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant's account and the customer's words relayed by the driver both indicate another day, not a refusal of the order. The customer's only stated timing is “maybe next week”; no specific day is known.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer, or someone who can ask them, could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver's clarification explains the recorded failure: the customer was not there that day and said “maybe next week.” This also fits the merchant's account. The customer ruled out delivery today; no specific later day is known. The reachable accounts explain why delivery failed, so I am reporting the facts and leaving the next handling decision to the Branch Manager.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 18.81346533296164,
+       "prompt_tokens": 8131,
+       "completion_tokens": 1391,
+       "cached_tokens": 6939,
+       "cache_write_tokens": 1189,
+       "reported_cost_usd": "0.000913815"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:01:03.907756Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "Clarification of the driver's earlier account: the customer said, “not today, I am not there, maybe next week.” This indicates they could not receive it that day, rather than refusing the order.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant's account and the customer's words relayed by the driver both indicate another day, not a refusal of the order. The customer's only stated timing is “maybe next week”; no specific day is known.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer, or someone who can ask them, could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver's clarification explains the recorded failure: the customer was not there that day and said “maybe next week.” This also fits the merchant's account. The customer ruled out delivery today; no specific later day is known. The reachable accounts explain why delivery failed, so I am reporting the facts and leaving the next handling decision to the Branch Manager.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:01:03.934602Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "Still waiting for a reply from merchant. Call wait: their reply or the silence deadline will wake you, and you can propose then."
+    },
+    "recorded_at": "2026-11-26T09:01:03.944995Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver clarified that the customer said, “not today, I am not there, maybe next week.” This indicates the customer could not receive it that day, rather than refusing the order.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant’s account and the customer’s words relayed by the driver both indicate another day, not a refusal of the order. The customer’s only stated timing is “maybe next week”; no specific day is known.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer, or someone who can ask them, could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2: The customer's words when refusing, to clarify whether they refused the full",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the customer’s words relayed by the driver explain the failure: the customer was not there that day and said “maybe next week.” The merchant’s account is consistent. The customer ruled out delivery today; no specific later day is known. The case is ready to report, but the system says to wait for the merchant’s pending order-details confirmation or silence deadline.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.192001749994233,
+       "prompt_tokens": 8496,
+       "completion_tokens": 623,
+       "cached_tokens": 7065,
+       "cache_write_tokens": 1428,
+       "reported_cost_usd": "0.00056095"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:01:12.176960Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver clarified that the customer said, “not today, I am not there, maybe next week.” This indicates the customer could not receive it that day, rather than refusing the order.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The merchant’s account and the customer’s words relayed by the driver both indicate another day, not a refusal of the order. The customer’s only stated timing is “maybe next week”; no specific day is known.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer, or someone who can ask them, could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: The driver's own account of what happened with this delivery",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2: The customer's words when refusing, to clarify whether they refused the full",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver’s account and the customer’s words relayed by the driver explain the failure: the customer was not there that day and said “maybe next week.” The merchant’s account is consistent. The customer ruled out delivery today; no specific later day is known. The case is ready to report, but the system says to wait for the merchant’s pending order-details confirmation or silence deadline.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:01:12.204034Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:01:12.214052Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001571365",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 30.27578804199584
+    },
+    "recorded_at": "2026-11-26T09:01:12.215608Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "5f424bba-3bd9-4ece-aee8-7ffedd74f1ba"
+    },
+    "recorded_at": "2026-11-26T09:01:12.512920Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:01:12.514006Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.595724791055545,
+       "prompt_tokens": 435,
+       "completion_tokens": 69,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.000078"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:01:15.141155Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "7893ec05-eef4-44e2-984d-acddc70f2a79",
+     "message_id": "475d7d9d-c98f-4938-82d2-aeda33088f0d",
+     "version": "f9589807b338c650",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T09:01:15.144742Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "475d7d9d-c98f-4938-82d2-aeda33088f0d",
+     "number": 6
+    },
+    "recorded_at": "2026-11-26T09:01:15.175902Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver relayed the customer's words: “not today, I am not there, maybe next week.”",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant confirmed the order details sent to them were correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The driver's account and the customer's words relayed by the driver explain the failed delivery: the customer was not there that day and asked about another day, rather than refusing the order. This is consistent with the merchant's account.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The customer's only stated timing for a later delivery was “maybe next week”; no specific day was given.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer or someone who can ask them could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The Branch Manager needs to decide and arrange what happens next, taking into account that the customer was unavailable that day and only said “maybe next week.”",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's words relayed by him explain why delivery failed: the customer was not there that day and asked about another day. The merchant's account is consistent. The customer's only stated timing was “maybe next week,” with no specific day. Both reachable people have given their accounts, so the case is ready to report for the Branch Manager's decision and next steps.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.494062082958408,
+       "prompt_tokens": 8574,
+       "completion_tokens": 771,
+       "cached_tokens": 7065,
+       "cache_write_tokens": 1506,
+       "reported_cost_usd": "0.0006447"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:01:25.690511Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “will be delivered next time”; step 2 was marked Request Cancel for “Customer refused.” Both steps name Invented Driver as holder.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The merchant says the customer did not refuse and asked for another day.",
+        "kind": "said",
+        "refs": [
+         0
+        ]
+       },
+       {
+        "text": "The driver initially said the customer refused the order.",
+        "kind": "said",
+        "refs": [
+         3
+        ]
+       },
+       {
+        "text": "The driver relayed the customer's words: “not today, I am not there, maybe next week.”",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The driver and merchant confirmed the order details sent to them were correct.",
+        "kind": "said",
+        "refs": [
+         3,
+         6
+        ]
+       },
+       {
+        "text": "The driver's account and the customer's words relayed by the driver explain the failed delivery: the customer was not there that day and asked about another day, rather than refusing the order. This is consistent with the merchant's account.",
+        "kind": "judgment",
+        "refs": [
+         0,
+         3,
+         5
+        ]
+       },
+       {
+        "text": "The customer's only stated timing for a later delivery was “maybe next week”; no specific day was given.",
+        "kind": "said",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "Whether the customer can receive the order on a particular later day is unknown; the customer or someone who can ask them could know.",
+        "kind": "unknown",
+        "refs": [
+         5
+        ]
+       },
+       {
+        "text": "The Branch Manager needs to decide and arrange what happens next, taking into account that the customer was unavailable that day and only said “maybe next week.”",
+        "kind": "judgment",
+        "refs": [
+         0,
+         5
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         3,
+         5
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         5
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the customer's words relayed by him explain why delivery failed: the customer was not there that day and asked about another day. The merchant's account is consistent. The customer's only stated timing was “maybe next week,” with no specific day. Both reachable people have given their accounts, so the case is ready to report for the Branch Manager's decision and next steps.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T09:01:25.714800Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_rejection": "The company record shows a delayed step at 09:30 and a cancellation request at 09:45, both held by the driver; the latter reason is “Customer refused.” The merchant rejected cancellation, writing that the customer did not refuse and asked for another day.",
+      "driver_account": "The driver said the customer refused the order, then relayed the customer's words: “not today, I am not there, maybe next week.” The driver also confirmed the sent order details were correct.",
+      "customer_account": "The driver passed on the customer's words: “not today, I am not there, maybe next week.” The merchant separately said the customer had asked for another day, not refused.",
+      "cause": "The driver’s report of the customer's words and the merchant's account indicate the customer was unavailable that day and asked about another day. The driver's initial description as an order refusal leaves the recorded reason's meaning unresolved.",
+      "this_trip": "Delivery on this trip is ruled out: the customer told the driver “not today, I am not there.” The company state lists the parcel with the driver, but the customer's stated unavailability settles whether it can be delivered today.",
+      "requests_and_results": "None. WASEL asked the driver questions and checked details, but made no request for someone to take an action.",
+      "limits": "The customer told the driver “not today” and “maybe next week”; the customer gave no specific day for a later delivery.",
+      "decision_needed": "The Branch Manager needs to decide whether to retain the order for another delivery attempt or choose another disposition.",
+      "record_errors": [],
+      "differences": [
+       {
+        "first": {
+         "source": "record",
+         "holder_step": 2,
+         "text": "The step-2 reason says “Customer refused.”"
+        },
+        "second": {
+         "source": "merchant",
+         "holder_step": null,
+         "text": "The merchant said the customer did not refuse and only asked for another day."
+        }
+       }
+      ],
+      "suggestion": "Have the branch arrange a further delivery attempt next week, the customer's tentative timing; no specific day was given.",
+      "if_no_response": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 30.494917917065322,
+       "prompt_tokens": 5746,
+       "completion_tokens": 2898,
+       "cached_tokens": 0,
+       "cache_write_tokens": 5743,
+       "reported_cost_usd": "0.002167175"
+      }
+     ],
+     "rules_card": "cancellation"
+    },
+    "recorded_at": "2026-11-26T09:01:56.259213Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "report_details",
+    "data": {
+     "text": "SIMULATED - no real delivery\nWASEL report for order SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001\nCase: 2aa47685-02e8-4efb-a93c-c744d5aef814\n\nThe record and the merchant's rejection:\nThe company record shows a delayed step at 09:30 and a cancellation request at 09:45, both held by the driver; the latter reason is “Customer refused.” The merchant rejected cancellation, writing that the customer did not refuse and asked for another day.\n\nThe driver's account:\nThe driver said the customer refused the order, then relayed the customer's words: “not today, I am not there, maybe next week.” The driver also confirmed the sent order details were correct.\n\nThe customer's account:\nThe driver passed on the customer's words: “not today, I am not there, maybe next week.” The merchant separately said the customer had asked for another day, not refused.\n\nWhy it failed:\nThe driver’s report of the customer's words and the merchant's account indicate the customer was unavailable that day and asked about another day. The driver's initial description as an order refusal leaves the recorded reason's meaning unresolved.\n\nThis trip:\nDelivery on this trip is ruled out: the customer told the driver “not today, I am not there.” The company state lists the parcel with the driver, but the customer's stated unavailability settles whether it can be delivered today.\n\nRequests made and their results:\nNone. WASEL asked the driver questions and checked details, but made no request for someone to take an action.\n\nLimits for the next step:\nThe customer told the driver “not today” and “maybe next week”; the customer gave no specific day for a later delivery.\n\nWhat you need to decide:\nThe Branch Manager needs to decide whether to retain the order for another delivery attempt or choose another disposition.\n\nSuggested next move:\nHave the branch arrange a further delivery attempt next week, the customer's tentative timing; no specific day was given.\n\nWhere accounts differ:\n- Record: The step-2 reason says “Customer refused.” Merchant: The merchant said the customer did not refuse and only asked for another day.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"The customer did not refuse, they just asked for another day.\"\n- Parcel holder, asked \"Hi, could you tell me what happened with this delivery?\": \"The details are correct. The customer refused the order.\"\n- Parcel holder, asked \"Thanks for explaining. What did the customer say when they refused?\": \"She said 'not today, I am not there, maybe next week'.\"\n- Merchant: \"The details are correct.\"\n\nReply with what should happen."
+    },
+    "recorded_at": "2026-11-26T09:01:56.295221Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "083217cf-aae5-4ea2-8465-c82acef1589c",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:01:56.304721Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T09:01:56.309107Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002889875",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 43.79782904195599
+    },
+    "recorded_at": "2026-11-26T09:01:56.310452Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "83c231ae-fa7f-4d9f-ac16-925d4f4ddbb6"
+    },
+    "recorded_at": "2026-11-26T09:01:56.338848Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:01:56.339640Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "d6156983-df6c-426e-b16e-b3d34f0372d4",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:01:56.351793Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 0,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 0.013922000071033835
+    },
+    "recorded_at": "2026-11-26T09:01:56.352745Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "7cfe551f-456c-49a3-b021-40a78bd1a626"
+    },
+    "recorded_at": "2026-11-26T09:01:57.108402Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "cancellation",
+     "prompt_version": "coordination-investigation:f447dcb7a14e"
+    },
+    "recorded_at": "2026-11-26T09:01:57.109145Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "read_decision",
+     "result": {
+      "kind": "approve",
+      "quote": "Keep the order. The branch will arrange delivery next week.",
+      "what_happens": "The branch will keep the order and arrange delivery next week.",
+      "who_must_act": [],
+      "task": null,
+      "question_to_manager": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.6723966660210863,
+       "prompt_tokens": 1556,
+       "completion_tokens": 176,
+       "cached_tokens": 0,
+       "cache_write_tokens": 1553,
+       "reported_cost_usd": "0.000282425"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:02:00.815606Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "The branch will keep the order and arrange delivery next week. The case is closed on our side, and the branch will follow up if needed. Thanks.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.124895957997069,
+       "prompt_tokens": 2060,
+       "completion_tokens": 237,
+       "cached_tokens": 0,
+       "cache_write_tokens": 2057,
+       "reported_cost_usd": "0.000375925"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:02:04.969845Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "d21f442f-2c3b-4295-a8e6-63e480321752",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:02:04.997011Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "The branch will keep the order and arrange delivery next week. The case is closed on our side, and the branch will follow up if needed. Thanks for your help.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.9370051249861717,
+       "prompt_tokens": 2152,
+       "completion_tokens": 142,
+       "cached_tokens": 1280,
+       "cache_write_tokens": 869,
+       "reported_cost_usd": "0.000192725"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T09:02:07.949906Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "574e1a98-0ffe-403c-87b9-3bfc153269ee",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T09:02:07.978692Z"
+   },
+   {
+    "case_id": "2aa47685-02e8-4efb-a93c-c744d5aef814",
+    "kind": "wake_finished",
+    "data": {
+     "status": "closed",
+     "detail": null,
+     "prompt_version": "coordination-investigation:f447dcb7a14e",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.000851075",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 10.878819750039838
+    },
+    "recorded_at": "2026-11-26T09:02:07.987263Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-26T09:00:13.285392+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 444555\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nHi, could you tell me what happened with this delivery?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 444555\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nمرحبًا، هل يمكنك إخباري بما حدث بخصوص هذا التوصيل؟"
+   },
+   {
+    "at": "2026-11-26T09:00:17.861589+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 444555\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 444555\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30"
+   },
+   {
+    "at": "2026-11-26T09:00:18.143953+00:00",
+    "who": "Parcel holder said",
+    "text": "The details are correct. The customer refused the order."
+   },
+   {
+    "at": "2026-11-26T09:00:31.746077+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nThanks for explaining. What did the customer say when they refused?"
+   },
+   {
+    "at": "2026-11-26T09:00:41.929274+00:00",
+    "who": "Parcel holder said",
+    "text": "She said 'not today, I am not there, maybe next week'."
+   },
+   {
+    "at": "2026-11-26T09:01:12.499906+00:00",
+    "who": "Merchant said",
+    "text": "The details are correct."
+   },
+   {
+    "at": "2026-11-26T09:01:56.302074+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nOrder SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver’s report of the customer's words and the merchant's account indicate the customer was unavailable that day and asked about another day. The driver's initial description as an order refusal leaves the recorded reason's meaning unresolved.\n- Record: The step-2 reason says “Customer refused.” Merchant: The merchant said the customer did not refuse and only asked for another day.\nSuggestion: Have the branch arrange a further delivery attempt next week, the customer's tentative timing; no specific day was given.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "at": "2026-11-26T09:01:56.326521+00:00",
+    "who": "Branch Manager said",
+    "text": "details"
+   },
+   {
+    "at": "2026-11-26T09:01:56.350182+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-1b162fe6e9b74a66bcdc780ac7dc3c7a-000001\nCase: 2aa47685-02e8-4efb-a93c-c744d5aef814\n\nThe record and the merchant's rejection:\nThe company record shows a delayed step at 09:30 and a cancellation request at 09:45, both held by the driver; the latter reason is “Customer refused.” The merchant rejected cancellation, writing that the customer did not refuse and asked for another day.\n\nThe driver's account:\nThe driver said the customer refused the order, then relayed the customer's words: “not today, I am not there, maybe next week.” The driver also confirmed the sent order details were correct.\n\nThe customer's account:\nThe driver passed on the customer's words: “not today, I am not there, maybe next week.” The merchant separately said the customer had asked for another day, not refused.\n\nWhy it failed:\nThe driver’s report of the customer's words and the merchant's account indicate the customer was unavailable that day and asked about another day. The driver's initial description as an order refusal leaves the recorded reason's meaning unresolved.\n\nThis trip:\nDelivery on this trip is ruled out: the customer told the driver “not today, I am not there.” The company state lists the parcel with the driver, but the customer's stated unavailability settles whether it can be delivered today.\n\nRequests made and their results:\nNone. WASEL asked the driver questions and checked details, but made no request for someone to take an action.\n\nLimits for the next step:\nThe customer told the driver “not today” and “maybe next week”; the customer gave no specific day for a later delivery.\n\nWhat you need to decide:\nThe Branch Manager needs to decide whether to retain the order for another delivery attempt or choose another disposition.\n\nSuggested next move:\nHave the branch arrange a further delivery attempt next week, the customer's tentative timing; no specific day was given.\n\nWhere accounts differ:\n- Record: The step-2 reason says “Customer refused.” Merchant: The merchant said the customer did not refuse and only asked for another day.\n\nWhat each person said:\n- Merchant, rejecting the cancellation: \"The customer did not refuse, they just asked for another day.\"\n- Parcel holder, asked \"Hi, could you tell me what happened with this delivery?\": \"The details are correct. The customer refused the order.\"\n- Parcel holder, asked \"Thanks for explaining. What did the customer say when they refused?\": \"She said 'not today, I am not there, maybe next week'.\"\n- Merchant: \"The details are correct.\"\n\nReply with what should happen."
+   },
+   {
+    "at": "2026-11-26T09:01:57.096543+00:00",
+    "who": "Branch Manager said",
+    "text": "Keep the order. The branch will arrange delivery next week."
+   },
+   {
+    "at": "2026-11-26T09:02:04.992324+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nThe branch will keep the order and arrange delivery next week. The case is closed on our side, and the branch will follow up if needed. Thanks."
+   },
+   {
+    "at": "2026-11-26T09:02:07.974139+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nThe branch will keep the order and arrange delivery next week. The case is closed on our side, and the branch will follow up if needed. Thanks for your help."
+   }
+  ]
+ }
+]
