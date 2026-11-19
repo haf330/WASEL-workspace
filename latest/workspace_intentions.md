@@ -22,6 +22,12 @@ pre-existing concurrent send race when two callers compute different labels
 for the same message. Fix the durable claim comparison and reproduce the race
 with a controlled interleaving before waiting for the next CI run.
 
+**Result.** App `c8344fc` compares the original message body inside the durable
+claim and still checks the cases and choices. The same interleaving failed before
+the fix and passed after it. The Actions container job passed all 2,551 tests,
+Compose validation, runtime health and HTTP checks, backup verification and
+stopped restore. Both Python jobs also passed. [Actions run](https://github.com/haf330/WASEL/actions/runs/44617924157).
+
 ## Make early changes of plan actionable — intention, 2026-11-19 (Moustafa)
 
 Owner: “go ahead” on the R195 follow-up. Reuse the existing manager report and

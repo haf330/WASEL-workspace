@@ -26,18 +26,17 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Published application `main` is at `7a230a7`. Read workspace `main` from Git.
+Published application `main` is at `c8344fc`. Read workspace `main` from Git.
 
-## Docker CI — reservation, 2026-11-19 (Moustafa)
+## Docker CI — 2026-11-19 (Moustafa)
 
-Owner approved fixing the container job's checkout pin and test-image files.
-Both `main` branches, app `7a230a7` and workspace `a3ede2e`. Completion is the
-passing GitHub Actions container job through health, backup and restore.
-Checkout and Compose passed on app `39037ba`; the container suite exposed a
-concurrent outbound claim race. The repair now covers that blocker in the
-messaging and storage layers.
+App `39037ba` fixed the checkout pin and added the deployment files to the test
+image. App `c8344fc` fixed the concurrent send race found by the container suite.
+All Actions jobs passed, including 2,551 container tests and the runtime health,
+HTTP, backup and restore checks. The Docker CI reservation is closed.
+[Container job](https://github.com/haf330/WASEL/actions/runs/44617924157/job/135891483029).
 
 ## Early change approval — 2026-11-19 (Moustafa)
 
@@ -1684,8 +1683,8 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 | Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Validation complete. Guard missed by 86 ms on `63b4980`. Candidate `f03fa10` and original `12a6c14` are local. |
 | Shared coordination worker cap (M139 / SV64 finding 1) | Moustafa's session | Service dispatch of reply and scheduled wakes, offline regression and recovery. Excludes coordination policy, natural messages, SV61, service-acceptance and tuning. | Both `main`; starting app `86717ef`, workspace `be149d2` | Complete offline at app `48b2efa` |
 | Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `009ea93`, workspace `main` | Complete offline (app `009ea93`); optional live verification pending owner approval |
-| Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Complete offline; CI container job & live VPS hosting pending |
-| Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Complete offline; CI container job & live VPS hosting pending |
+| Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Container CI passed at `c8344fc`. Live VPS hosting pending. |
+| Deployment increment (S2b) | Moustafa's session | Day-2 VPS SQLite operations in `WASEL/`: online `db-backup` (`sqlite3.Connection.backup()`), container-ready `deploy/*.toml` model configs wired into `deploy/service.toml`, manual `db-upgrade` and SSH-tunnel `/operations` docs/tests; excludes `service.py`/SV50–SV53/real adapters | Both `main`, app `7f9be32`, workspace `4b57d0f` | Container CI passed at `c8344fc`. Live VPS hosting pending. |
 | Company connection plumbing (SV50) | haf330's session | Company event feed, contract client and pretend Talabetak in `WASEL/` (new modules, schema 25, small coordinator addition); excludes Docker/S2 files, Frinzo messaging and service wiring until step 2 | Both `main`, app `fcd1785` | Steps 1–2 complete offline; Frinzo sending next |
 | Coordination agent (Stage 4) | haf330's session | Coordination only; geography, root workbook and `WASEL/data/` excluded | Both `main` | D5 complete; next coordination work per M116; no run authorized |
 | `geo-engine` | Moustafa's Codex geography session | Company search, tool loop/instructions and deterministic geography tests; no Stage 3/4, coordination, `open/`, `menu/`, intake-playground, or excluded shared geography modules | Application `main`, base `3660ed6a0224097705c3e80379610f975476b498`; workspace `main`, starting base `9741747`, workflow sync `a85c4b1` | Complete: reviewed at `d1e2fe2`, integrated and pushed at `ef2e153`; publication authorized |

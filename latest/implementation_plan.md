@@ -26,8 +26,8 @@ the allowance by 86 ms. Publication is held. See
 
 **Service reliability (2026-11-19, app `6744d00`).** Offline fixes: takeover vs. burst race, `/health`
 timer liveness, non-sticky reply-wake error, clean stop, operations locking and channel, job lock-file
-cleanup, locked diagnostics, Windows `tzdata`. Open: Docker test-image run on this build, background
-loops stay fail-stop by owner choice.
+cleanup, locked diagnostics, Windows `tzdata`. The container suite passed on
+descendant app `c8344fc`. Background loops stay fail-stop by owner choice.
 
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
 proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed
@@ -174,6 +174,11 @@ sidecar cleanup, and rollback), optional `WASEL_COMPANY_TOKEN` Compose forwardin
 `[service.company_connection]` in `deploy/service.toml` (simulator stays default), and the
 VPS operations/recovery runbook with offline synthetic drills.
 
+**Container CI (2026-11-19).** App `c8344fc` passed the complete container job,
+including Compose validation, the packaged test suite, non-root runtime health,
+HTTP checks, backup verification and restore after stop. Live VPS hosting is
+still pending. [Actions run](https://github.com/haf330/WASEL/actions/runs/44617924157).
+
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
@@ -197,7 +202,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 58 of 94 tracked items. Item counts are not estimates of effort or production
+count is 59 of 94 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

@@ -142,8 +142,9 @@ compatibility enforcement with `--allow-older-schema`, staged replacement, recov
 for replaced files, `-wal`/`-shm`/`-journal` sidecars, and unbacked-up configured SQLite files,
 plus rollback/manual recovery reporting), optional `WASEL_COMPANY_TOKEN` forwarding in
 `docker-compose.yml` / `.env.example` with a commented `[service.company_connection]` example
-in `deploy/service.toml`, and the VPS operations/recovery runbook. See `service_build_plan.md`
-and `WASEL/docs/service.md`.
+in `deploy/service.toml`, and the VPS operations/recovery runbook. The CI test image
+includes the Dockerfile, Docker ignore file and Compose configuration for the deployment tests.
+See `service_build_plan.md` and `WASEL/docs/service.md`.
 
 **Message bursts (MB1, 2026-11-16), offline.** Optional at the front door. Text is stored
 (`topic_pending`) without waiting for a running turn; a burst thread hands each person's
