@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Early warning before the approved return — intention, 2026-11-19 (Moustafa)
+
+Owner approved one paid simulator play from workspace `1573675` and application `3c61c17`,
+with Codex playing the invented roles. Replay R185 through the manager's 9 a.m. branch-return
+approval and the driver's confirmation. At 8:45 a.m. Beirut time, send the driver's warning and
+11 a.m. offer through the normal reply path. Leave the simulated company record unchanged.
+Verify the immediate model input, recall of the approved plan, and referral to the manager.
+Stop at the report or first material failure and save the transcript, trace and cost. Preserve
+local tags and untracked files. Product code, Stage 4 prompts and policy, and `agent.py` are out of scope.
+
 ## Clean outgoing messages — intention, 2026-11-19 (haf330)
 
 Owner approved: code refuses a written message with letters from a script other than Latin or
