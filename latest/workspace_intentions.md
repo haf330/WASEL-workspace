@@ -14,6 +14,9 @@ Arabic (R184's "ір"), so the writer rewrites it; two general wording principle
 is asked as a request; no internal terms such as "holder" to people). One replay of the
 second-decision story, about USD 0.02. Bases: app `452d4d5`, workspace `d2126a1`.
 
+**Result:** App `3c61c17`, 2,543 tests pass. R185 passed; requests and labels fixed; the letter
+check is offline-only so far. New wording slips recorded in R185's review. About USD 0.017.
+
 ## Late decided step closes the follow-up — intention, 2026-11-19 (haf330)
 
 Owner approved fixing R182 and one replay of version A. The decision-step reader judges whether

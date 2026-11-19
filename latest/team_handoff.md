@@ -28,7 +28,15 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `452d4d5`. Read workspace `main` from Git.
+Published application `main` is at `3c61c17`. Read workspace `main` from Git.
+
+## Clean outgoing messages, R185 — 2026-11-19 (haf330)
+
+App `3c61c17`: a written message with letters from a script other than Latin or Arabic is refused
+and rewritten; instructions are asked as requests; reports never call people "holder". R185
+(version B replay) passed; requests fixed; the letter check was not triggered live. New slips,
+not fixed: a second "I'm WASEL." after code's greeting, "Thanks for confirming" for a day-old
+message, "as recorded" remarks in reports. See R185's review.
 
 ## Report wording fix and second-decision plays R182–R183 — 2026-11-19 (haf330)
 
