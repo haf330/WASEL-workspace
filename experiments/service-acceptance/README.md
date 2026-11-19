@@ -75,3 +75,9 @@ cache-write price 0.125 (listed 0.1).
 - Live costs: order-chat calls and reported cost are read from the run's usage folder;
   pickup, coordination and geography show the change in their ledgers' reserved upper
   bounds, which are higher than the real cost.
+
+## Model-played people (M145, 2026-11-19)
+
+In live mode S4 and S7 people are played by a model (Luna, low reasoning) from the sheets in
+`scenarios.py` (`S4_SHEETS`); offline mode keeps the keyword answers. Their replies and cost are in
+`result.json` (`people_replies`, `people_usd`). Not yet run live.

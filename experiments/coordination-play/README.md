@@ -33,6 +33,7 @@ uv run --project WASEL python experiments/coordination-play/play.py start d5-fir
 | `wait --hours 2` | Move simulator time and handle scheduled deadlines; can make paid calls. Stops when a message goes out. |
 | `step "Delivered" --holder driver --detail "Observed delivery."` | Record an explicit simulated company observation, **without waking the agent or calling a model**. No expected step is applied automatically. `--second` targets the second legacy order. |
 | `poll` | Explicitly sweep rejections, Delayed events and clocks; fresh triggers can make paid calls. |
+| `auto` | M145: a model (Luna, low reasoning) answers for each person who owes WASEL a reply, from that person's sheet and the current time only; paid, at most 30 replies per run, counted apart from the agent. A typed `reply` always comes first. |
 | `status` | Case/watch state, time, deadlines and reported cost. |
 | `trace [--json]` | Saved reasoning and calls; only show it when asked or after the play. |
 | `answer` | The draft's true cause and expected conclusion; hidden by default. |

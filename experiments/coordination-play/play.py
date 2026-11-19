@@ -30,9 +30,11 @@ sys.path.insert(
 )
 import d5_fixtures as d5
 import live_probe as probe
+import people as played
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.coordination.investigation import agent as investigation
+from wasel_core.coordination.timing import local_now
 from wasel_core.coordination.watching import is_watching
 from wasel_core.domain.coordination import DeadlineState, InboundMessage
 from wasel_core.memory.coordination import SQLiteCoordinationStore
@@ -461,6 +463,11 @@ class Play:
             hours = (deadline.due_at - now).total_seconds() / 3600
             lines.append(f"Next: {deadline.kind} in {hours:.1f}h")
         lines.append(f"Agent reported cost so far: ${self.cost()}")
+        if self.meta.get("auto_count"):
+            lines.append(
+                f"Model-played people: {self.meta['auto_count']} replies, "
+                f"${self.meta.get('people_cost_usd', '0')}"
+            )
         return "\n".join(lines)
 
     def answer(self) -> str:
@@ -737,6 +744,68 @@ class Play:
             return "The case is closed. The reply was saved on the thread and woke nothing."
         return ""
 
+    def _sheets(self) -> dict:
+        """Each person's private sheet, keyed by the probe's role name."""
+        return {"branch_manager": probe.MANAGER_SHEET} | self.case["people"]
+
+    def _waiting_for(self):
+        """(role, last message) for each person whose latest thread message is WASEL's and not
+        yet handled by `auto`, oldest first."""
+        handled = set(self.meta.get("auto_handled", []))
+        waiting = []
+        for role, messages in self._threads():
+            if not messages or isinstance(messages[-1], InboundMessage):
+                continue
+            if str(messages[-1].message_id) in handled:
+                continue
+            waiting.append((messages[-1].claimed_at, role, messages))
+        return [(role, messages) for _, role, messages in sorted(waiting, key=lambda w: w[0])]
+
+    async def auto(self, people=None) -> list[str]:
+        """M145: the model plays each person who owes WASEL a reply, from their sheet only,
+        until nobody does. A typed `reply` always comes first; this only fills the gaps."""
+        people = people or played.ModelPeople(
+            agent_settings_in(self.folder), replies_so_far=self.meta.get("auto_count", 0)
+        )
+        said = []
+        for _ in range(played.MAX_REPLIES):
+            waiting = self._waiting_for()
+            if not waiting or not people.can_reply():
+                break
+            role, messages = waiting[0]
+            sheet = self._sheets().get(role)
+            last = str(messages[-1].message_id)
+            if sheet is None or sheet.get("silent"):
+                self.meta.setdefault("auto_handled", []).append(last)
+                continue
+            conversation = [
+                {"you_said": m.text}
+                if isinstance(m, InboundMessage)
+                else {"wasel_said": m.request.text}
+                for m in messages
+            ]
+            text = await people.answer(
+                LABELS[role], sheet, conversation, local_now(self.company.state.now())
+            )
+            self.meta["auto_count"] = people.replies
+            self.meta["people_cost_usd"] = str(
+                Decimal(self.meta.get("people_cost_usd", "0")) + people.cost
+            )
+            people.cost = Decimal(0)
+            self.meta.setdefault("auto_handled", []).append(last)
+            who = next(key for key, value in PEOPLE.items() if value == role)
+            if text is None:
+                said.append(f"[{LABELS[role]} (model) did not reply]")
+                self.save()
+                continue
+            self.meta.setdefault("auto_replies", []).append({"role": role, "text": text})
+            said.append(f"[{LABELS[role]} (model) said]\n{text}")
+            note = await self.reply(who, text)
+            if note:
+                said.append(note)
+        self.save()
+        return said
+
     def _pending(self):
         deadlines = [
             deadline
@@ -831,6 +900,10 @@ class Play:
             "went_back": sum(event["kind"] == "review_send_back" for event in trace),
             "agent_cost_usd": str(self.cost()),
         }
+        if self.meta.get("auto_count"):
+            # M145: replies written by the model-played people, counted apart from the agent.
+            summary["model_played_replies"] = len(self.meta.get("auto_replies", []))
+            summary["people_cost_usd"] = self.meta.get("people_cost_usd", "0")
         if "entry" in self.case:
             # A structural outcome is not a semantic score for these unplayed drafts.
             summary.pop("conclusion_as_expected")
@@ -899,6 +972,9 @@ def main() -> None:
     observation.add_argument("--second", action="store_true")
     commands.add_parser(
         "poll", help="Sweep rejections/delays/clocks; fresh triggers can make paid calls."
+    )
+    commands.add_parser(
+        "auto", help="M145: the model answers for each person who owes a reply; paid."
     )
     commands.add_parser("status", help="Case state, clock, deadlines and cost.")
     tracing = commands.add_parser("trace", help="The agent's and reviewer's reasoning.")
@@ -976,6 +1052,8 @@ def main() -> None:
             elif args.command == "poll":
                 asyncio.run(play.poll())
                 note = ""
+            elif args.command == "auto":
+                note = "\n\n".join(asyncio.run(play.auto())) or "Nobody owes a reply."
             else:
                 note = asyncio.run(play.wait(args.hours))
             print("\n\n".join(filter(None, [note, play.report()])))

@@ -14,6 +14,7 @@ from the run's usage folder (`turns.sqlite3`, `calls.sqlite3`).
 """
 
 import argparse
+import asyncio
 import json
 import os
 import re
@@ -137,6 +138,7 @@ class Run:
         self.after = 0
         self.token = None
         self.burst_wait = 0.5 if mode == "offline" else 4
+        self.people, self.case_chat = None, {}  # M145: model-played people, paid run only
         self.patience = 30 if mode == "offline" else 180
 
     # The service process.
@@ -427,7 +429,10 @@ def s4(run):
             if not asked or answers[who] >= S.S4_MAX_REPLIES:
                 continue  # nothing asked about the case, or this person has said enough
             answers[who] += 1
-            run.event(who, text=S.s4_reply(who, asked[-1]["text"]))
+            text = person_reply(run, who, asked)
+            if text is None:
+                continue
+            run.event(who, text=text)
             acted = True
             if who == S.BRANCH_MANAGER:
                 reported = True
@@ -575,6 +580,43 @@ def s6(run):
     run.check("the summary shows a normal parcel", "Parcel service: Normal" in summary)
 
 
+def sim_now(run):
+    """The simulator's clock (it follows real time plus its offset)."""
+    from datetime import UTC
+
+    with sqlite3.connect(
+        f"{(run.folder / 'simulator.sqlite3').resolve().as_uri()}?mode=ro", uri=True
+    ) as db:
+        offset = int(db.execute("SELECT value FROM meta WHERE key='offset'").fetchone()[0])
+    return datetime.now(UTC) + timedelta(seconds=offset)
+
+
+def person_reply(run, who, asked):
+    """What `who` says to the case messages in `asked`; None when they need no answer.
+
+    M145: offline, the keyword answers; live, a model plays the person from their sheet only.
+    """
+    if run.mode == "offline":
+        return S.s4_reply(who, asked[-1]["text"])
+    sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
+    import people as played
+    from wasel_core.coordination.timing import local_now
+    from wasel_runtime.geography.settings import load_credentials_file
+
+    if run.people is None:
+        load_credentials_file(APP / ".env")
+        run.people = played.ModelPeople(APP / "examples/coordination-decision.toml")
+    chat = run.case_chat.setdefault(who, [])
+    chat += [{"wasel_said": entry["text"]} for entry in asked]
+    text = asyncio.run(
+        run.people.answer(S.S4_ROLES[who], S.S4_SHEETS[who], chat, local_now(sim_now(run)))
+    )
+    if text:
+        chat.append({"you_said": text})
+    run.note(f"model-played {who}: {text!r}")
+    return text
+
+
 def case_message(entry) -> bool:
     """A coordination message (simulator banner), not an order-chat reply or a topic notice."""
     return entry["text"].startswith("SIMULATED - no real delivery")
@@ -596,7 +638,10 @@ def answer_case(run, number, answers, seen, *, rounds, until):
             if not asked or answers[who] >= S.S4_MAX_REPLIES:
                 continue
             answers[who] += 1
-            run.event(who, text=S.s4_reply(who, asked[-1]["text"]))
+            text = person_reply(run, who, asked)
+            if text is None:
+                continue
+            run.event(who, text=text)
             acted = True
         if not acted:
             run.control("run_now")
@@ -913,6 +958,9 @@ def main(argv=None):
         if result["status"] == "passed" and not all(c["passed"] for c in run.checks):
             result["status"] = "failed"
         result |= {"checks": run.checks, "transcript": run.transcript, "starts": run.starts}
+        if run.people is not None:
+            result["people_replies"] = run.people.replies
+            result["people_usd"] = str(run.people.cost)
         result["timings"] = timings(run.folder)
         result["cache_use"] = cache_use(run.folder) if args.mode == "live" else {}
         if args.mode == "live":

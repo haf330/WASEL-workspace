@@ -175,3 +175,9 @@ rate-limit lines, worker and queue peaks from `/health`, cost and cache reuse, a
 dry profile only proves the wiring: its scripted agent asks once and waits, and its scripted
 order model repeats "Noted.", so cases do not end and the repeat check fails there. Plan:
 `latest/live_load_test_plan_2026-11-18.md`.
+
+## Scripted answers (M145, 2026-11-19)
+
+Each scripted person gives the one fact that best matches the message (whole-word keywords), says
+it once per case and then only refers back to it; call times come from the test clock's start
+hour. `test_answers.py` checks this offline.

@@ -18,6 +18,7 @@ import argparse
 import heapq
 import json
 import random
+import re
 import sqlite3
 import sys
 import time
@@ -50,13 +51,22 @@ PROFILES = {
 }
 MAX_REPLIES = 6  # per person per case, so a run always ends
 
+# M145: the call times come from the test clock's start hour (the run starts at
+# acc.S.DAYTIME_HOUR:00 Beirut), an hour and half an hour before it, so they are never ahead.
+CALLS = (
+    f"{acc.S.DAYTIME_HOUR - 1} am",
+    f"{acc.S.DAYTIME_HOUR - 1}:30 am",
+)
 DELAY_FACTS = {
     "driver": (
         (
             ("what happened", "describe", "tell me what", "delivery attempt"),
             "I called the customer twice and nobody answered, so I kept the parcel.",
         ),
-        (("what time", "when did", "time did"), "I called at about 9 am and again at 9:30 am this morning."),
+        (
+            ("what time", "when did", "time did"),
+            f"I called at about {CALLS[0]} and again at {CALLS[1]} this morning.",
+        ),
         (("ring", "busy", "switched off", "out of service"), "It rang with no answer both times."),
         (("details", "correct", "wrong"), "The details you sent are correct."),
         (
@@ -88,7 +98,10 @@ CANCEL_FACTS = {
             ("what happened", "describe", "tell me what", "why", "cancel"),
             "I called the customer twice this morning and nobody answered, so I asked to cancel.",
         ),
-        (("what time", "when did", "time did"), "About 9 am and again at 9:30 am this morning."),
+        (
+            ("what time", "when did", "time did"),
+            f"About {CALLS[0]} and again at {CALLS[1]} this morning.",
+        ),
         (
             ("ring", "busy", "switched off", "out of service", "number"),
             "I called the number on the order; it rang with no answer.",
@@ -131,10 +144,30 @@ UNKNOWN = "I don't know."
 ORDER_DETAILS = "New order for Sami Haddad\nhis number is +12025550144\nSynthetic Area Alpha, building C\nprice 30 USD"
 
 
-def answer(facts, text):
+def answer(facts, text, said=None):
+    """M145: the one fact that best matches the message (most matching words, first on a tie),
+    said once per person and case; a fact already said is only referred back to."""
     lowered = text.lower()
-    found = [reply for words, reply in facts if not words or any(w in lowered for w in words)]
-    return " ".join(dict.fromkeys(found)) or UNKNOWN
+
+    def has(word):  # whole words only: "during" is not "ring"
+        return re.search(rf"\b{re.escape(word)}\b", lowered) is not None
+
+    scored = [
+        (sum(has(w) for w in words) if words else 1, n, reply)
+        for n, (words, reply) in enumerate(facts)
+        if not words or any(has(w) for w in words)
+    ]
+    if not scored:
+        return UNKNOWN
+    ranked = [reply for _, _, reply in sorted(scored, key=lambda s: (-s[0], s[1]))]
+    said = said if said is not None else set()
+    fresh = next((reply for reply in ranked if reply not in said), None)
+    if fresh is None:
+        first = ranked[0]
+        keep = first.startswith(("I ", "I'"))
+        return "As I said, " + (first if keep else first[0].lower() + first[1:])
+    said.add(fresh)
+    return fresh
 
 
 def write_accounts(folder: Path, cases: int, chats: int) -> Path:
@@ -215,6 +248,7 @@ def main(argv=None):
     cases = {}  # case number -> facts
     answers = []  # heap: (due, seq, who, text, reference, case)
     replies = {}  # (who, case) -> count
+    told = {}  # (who, case) -> facts already said (M145)
     answered = []  # (who, case, at)
     health = []
     seq = 0
@@ -324,7 +358,15 @@ def main(argv=None):
                 seq += 1
                 due = now + rng.uniform(*profile["answer_seconds"])
                 heapq.heappush(
-                    answers, (due, seq, who, answer(facts, text), message["reference"], case)
+                    answers,
+                    (
+                        due,
+                        seq,
+                        who,
+                        answer(facts, text, told.setdefault((who, case), set())),
+                        message["reference"],
+                        case,
+                    ),
                 )
             if now - last_health >= 5:
                 last_health = now

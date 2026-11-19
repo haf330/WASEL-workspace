@@ -78,6 +78,41 @@ S4_FACTS = {
     BRANCH_MANAGER: (((), "OK, have the driver try again after 5 pm today."),),
 }
 S4_UNKNOWN = "I don't know."
+# M145: in the paid run a model plays each person from these sheets (same facts as above);
+# the offline run keeps the keyword answers so it stays free and repeatable.
+S4_ROLES = {
+    MERCHANT: "the merchant who sent the order",
+    DRIVER: "the delivery driver who holds the parcel",
+    BRANCH_STAFF: "branch staff",
+    BRANCH_MANAGER: "the Branch Manager",
+}
+S4_SHEETS = {
+    MERCHANT: {
+        "language": "English",
+        "facts": "The customer told you she will be home after 5 pm today; delivering after "
+        "5 pm today is fine with her and she gave no other limits. The order details WASEL "
+        "sent are correct.",
+        "behaviour": "Busy entering another order; answers briefly.",
+    },
+    DRIVER: {
+        "language": "English",
+        "facts": "You called the customer twice, at about 9 am and 9:30 am this morning; it "
+        "rang with no answer both times, so you kept the parcel. The order details are "
+        "correct. You can try again after 5 pm today.",
+        "behaviour": "Friendly and practical; answers what is asked.",
+    },
+    BRANCH_STAFF: {
+        "language": "English",
+        "facts": "The parcel is still with the driver, not on the branch shelf.",
+        "behaviour": "Answers briefly.",
+    },
+    BRANCH_MANAGER: {
+        "language": "English",
+        "facts": "You decide after reading WASEL's report. Your decision: have the driver try "
+        "again after 5 pm today.",
+        "behaviour": "Busy; replies once with the decision in your own words.",
+    },
+}
 S4_MAX_REPLIES = 6  # per person, so a run always ends
 DAYTIME_HOUR = 10  # The call times fit the 10:00 test clock (SV48), so they never sound like the future.
 # S4 and S7 start at 10:00 Beirut time on the simulator's clock

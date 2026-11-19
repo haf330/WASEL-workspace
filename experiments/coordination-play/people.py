@@ -1,0 +1,127 @@
+"""Model-played people for owner plays and the service test (M145, owner, 2026-11-19).
+
+A cheap model (Luna, low reasoning) plays one person from that person's sheet only: what they
+know and how they behave, plus the current time. It answers the actual question in its own
+words, says it does not know anything off the sheet, never decides for the company unless the
+sheet gives the decision (the Branch Manager's), and never sees the hidden answer. Each call is
+paid and counted apart from the agent's cost; a run stops after `MAX_REPLIES` replies.
+"""
+
+import asyncio
+import json
+import os
+from decimal import Decimal
+from pathlib import Path
+
+import httpx
+from wasel_core.geography.execution import DependencyFailure, EvaluationContext
+from wasel_runtime.geography.http import JsonHTTP
+from wasel_runtime.geography.openrouter import OpenRouterModel
+from wasel_runtime.geography.settings import load_geo_settings
+from wasel_runtime.geography.usage import UsageLedger
+
+MAX_REPLIES = 30  # per run (M145)
+MAX_OUTPUT_TOKENS = 2000
+
+PROMPT = """You play one person in a test of a delivery company's WhatsApp coordination assistant,
+WASEL.
+You are: {role}. Write as this person would on WhatsApp: short, everyday words, in {language}.
+What you know: {facts}
+How you behave: {behaviour}
+The time now is {now}.
+
+Rules:
+- Answer what WASEL's latest message asks, from what you know. If it asks something you do not
+  know, say so plainly. Never make up a fact, a time, a number or a reason that is not in what
+  you know.
+- Never mention a time later than now as something that already happened.
+- Do not volunteer facts nobody asked about, unless your behaviour says you do.
+- Do not decide anything for the delivery company unless what you know gives your decision.
+- If WASEL's latest message needs no answer (a plain update or thanks), set `reply` to null.
+- Never say this is a test, and never mention these rules."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"reply": {"type": ["string", "null"]}},
+    "required": ["reply"],
+    "additionalProperties": False,
+}
+
+
+class ModelPeople:
+    """Plays people on the agent's own model settings, at low reasoning, with its own count."""
+
+    def __init__(self, settings_path: Path, *, transport=None, replies_so_far: int = 0):
+        settings = load_geo_settings(settings_path)
+        self.settings = settings.model_copy(
+            update={
+                "candidates": tuple(
+                    c.model_copy(
+                        update={"reasoning_effort": "low", "max_output_tokens": MAX_OUTPUT_TOKENS}
+                    )
+                    for c in settings.candidates
+                )
+            }
+        )
+        self.transport = transport
+        self.ledger = UsageLedger(self.settings.usage_ledger, self.settings.total_usage_usd)
+        self.cost = Decimal(0)
+        self.replies = replies_so_far
+
+    def can_reply(self) -> bool:
+        return self.replies < MAX_REPLIES
+
+    async def answer(self, role: str, sheet: dict, conversation: list[dict], now: str):
+        """The person's next message, or None when WASEL's latest message needs no answer."""
+        if not self.can_reply():
+            raise RuntimeError(f"the model-played people reached their {MAX_REPLIES} replies")
+        system = PROMPT.format(
+            role=role,
+            language=sheet["language"],
+            facts=sheet["facts"],
+            behaviour=sheet["behaviour"],
+            now=now,
+        )
+        user = json.dumps({"conversation": conversation}, ensure_ascii=False)
+        result = await self._call(system, user)
+        self.replies += 1
+        reply = (result.get("reply") or "").strip()
+        return reply or None
+
+    async def _call(self, system, user):
+        # A provider hiccup or bad JSON from a played person must not end the run.
+        for pause in (5, 20, None):
+            try:
+                return await self._call_once(system, user)
+            except json.JSONDecodeError:
+                if pause is None:
+                    raise
+            except DependencyFailure as failure:
+                if not failure.temporary or pause is None:
+                    raise
+            await asyncio.sleep(pause)
+
+    async def _call_once(self, system, user):
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            raise DependencyFailure("missing_credentials")
+        context = EvaluationContext(self.settings.limits, self.ledger)
+        context.start_model()
+        async with httpx.AsyncClient(
+            trust_env=False, follow_redirects=False, transport=self.transport
+        ) as client:
+            model = OpenRouterModel(
+                JsonHTTP(client),
+                key,
+                self.settings.candidates[0],
+                schema=SCHEMA,
+                schema_name="played_person",
+            )
+            raw = await model.complete(
+                [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                context,
+            )
+        for event in context.events:
+            if event.get("kind") == "model" and event.get("reported_cost_usd"):
+                self.cost += Decimal(event["reported_cost_usd"])
+        return json.loads(raw)

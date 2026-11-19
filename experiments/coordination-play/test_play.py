@@ -487,3 +487,43 @@ def test_a_refused_step_prints_a_refusal_and_exits_non_zero(
         tool.main()
     assert stopped.value.code == 2
     assert "Refused:" in capsys.readouterr().err
+
+
+class StandInPeople:
+    """M145 offline: answers like a model-played person, without a model call."""
+
+    def __init__(self, replies):
+        self.replies_left, self.seen, self.replies, self.cost = list(replies), [], 0, 0
+
+    def can_reply(self):
+        return self.replies < tool.played.MAX_REPLIES
+
+    async def answer(self, role, sheet, conversation, now):
+        self.seen.append({"role": role, "sheet": sheet, "conversation": conversation, "now": now})
+        self.replies += 1
+        return self.replies_left.pop(0)
+
+
+def test_auto_answers_from_each_sheet_and_records_who_answered(folder, models, records):
+    started(folder, models, records)
+    models.queue("decide", step("wait"))
+    people = StandInPeople(["Nobody answered when I called.", None])
+    said = asyncio.run(again(folder, models).auto(people))
+    assert said[0].startswith("[Parcel holder (model) said]")
+    first = people.seen[0]
+    sheet = tool.find_case(SCENARIO)["people"]["driver"]
+    assert first["role"] == "Parcel holder" and first["sheet"] == sheet
+    assert "true_cause" not in json.dumps(first) and first["now"]
+    assert "What happened when you called?" in first["conversation"][-1]["wasel_said"]
+    assert any(e["who"] == "Parcel holder said" for e in again(folder, models).transcript())
+    # The merchant's message needed no answer (None): it is handled, not asked again.
+    assert said[-1] == "[Merchant (model) did not reply]"
+    assert asyncio.run(again(folder, models).auto(StandInPeople([]))) == []
+    status = again(folder, models).status()
+    assert "Model-played people: 2 replies" in status
+
+
+def test_auto_stops_at_the_reply_limit(folder, models, records, monkeypatch):
+    play = started(folder, models, records)
+    monkeypatch.setattr(tool.played, "MAX_REPLIES", 0)
+    assert asyncio.run(play.auto(StandInPeople(["unused"]))) == []
