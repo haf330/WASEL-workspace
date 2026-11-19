@@ -18,8 +18,10 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
 - Router asks "which order?" about 1 in 4 times; 0 wrong (M127). **Accepted by the owner,
   2026-11-19 (M141)**; revisit with real taps and reply-to data (T009).
 - Over-asking: R171 (2026-11-18) 15 of 15 acceptable after M132 and SV63 (was 2 of 15 wrong).
-- Checked offline only: the 24-hour decision-not-seen notice, the setback update after a
-  decision (M131) and the M134 report wording for disputed values (R155 replay ready).
+- M142 (2026-11-19, app `e697f26`): checks timed from people's words, working hours, a full
+  agent follow-up on an overdue decided step, and an order-history line in reports. Offline only.
+  Still offline only: the setback update after a decision (M131) and the M134 disputed-values
+  report wording (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).
 - Real company events, messaging, taps and reply-to need Talabetak (T009).
 

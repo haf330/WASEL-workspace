@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** published application `main` `ca84965`; workspace `main` (read the SHA from Git).
+**Bases:** published application `main` `e697f26`; workspace `main` (read the SHA from Git).
+
+## M142 coordination timing from people's words — 2026-11-19 (haf330)
+
+App `e697f26`. Agreements and manager decisions carry the latest time people's words allow; the
+record is checked 30 minutes after it (20:30 for end-of-day or untimed windows). An overdue
+decided step wakes the agent in stage `following_up`: it asks the people and sends a new report;
+the manager accepts any change. Timed reminders, silence and timeline checks never fall due
+21:00–08:00 Beirut. Manager reports start with a code-written line of earlier delays and
+cancellations. Owner fact: driver-app actions reach Talabetak's record at once. Revises M131 and
+M137. 2,528 app tests and 27 play-runner tests (one play test updated for the new first check);
+offline only, no live call. Next: one paid play each for the follow-up and the history line, with
+the owner's go-ahead.
 
 ## M141 router "which order?" rate accepted — 2026-11-19 (haf330)
 

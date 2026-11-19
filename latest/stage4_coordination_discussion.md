@@ -25,6 +25,16 @@ one accepting or not in the end". The agent may work out the change with the peo
 (6) Every manager report shows a short summary of earlier delays and cancellations on the same
 order ("important to show a small summary of previous delays/cancellations on this order").
 
+**Built** (owner "Yes, build it"), app `e697f26`. Revises M131 (the 24-hour fixed decision-not-
+seen notice and flag are gone; the setback fixed update stays) and M137 (first agreement check at
+the agreed time, not 24 hours; "it happened" with no record now reports `unsettled_conflict`; a new
+customer-asked time may be agreed once more). Defaults: check 30 minutes after the latest time;
+20:30 for end-of-day or untimed windows; working day 08:00–21:00 Beirut, every day. Only timed
+work moves out of the night; replies and company events are handled at once. Offline: 2,528 app
+tests, 27 play-runner tests. Not checked with a real model. Open: the 24-hour silence rule after a
+follow-up question is unchanged, so a silent driver can still push the manager's update to the
+next evening.
+
 ## M141 — accept the current "which order?" rate, 2026-11-19
 
 Owner (haf330): "yes i am okay with the 1 n 4". The router may ask "which order?" about 1 in 4

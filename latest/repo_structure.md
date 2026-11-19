@@ -35,7 +35,7 @@ raw run artifacts stay under `scratch/`.
 (SQLite, including `topics.py`), `geography/` (tool-loop resolver), `pickup/`, `conversation/`
 (front door, topic records and merchant outbox, CR-1/CR-2), `concurrency.py` (`KeyedLocks`
 enforcing `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`), `coordination/` (coordinator, clocks, contacts, reply
-routing, tools, watching, `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
+routing, tools, watching, `timing.py` for working hours and promised-step checks (M142), `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and
 role limits). `src/wasel_runtime/`: settings, composition modules for each workflow,
 `coordination_agent.py` (live models), `frinzo/` (Frinzo message connection and pretend
 Frinzo, FZ1–FZ8), `company_api/` (client for the proposed company

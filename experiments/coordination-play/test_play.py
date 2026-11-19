@@ -342,7 +342,10 @@ def test_d5_owner_observation_is_not_automatic_and_quiet_close_is_recorded(folde
     models.m["decide"].default = step("wait")
     assert "watching agreed next step" in play.status()
     calls = sum(len(m.seen) for m in models.m.values())
-    asyncio.run(play.wait(24))
+    # M142: the quiet watch is silent until its first check (20:30 here: no time was agreed).
+    watch = play.store.load_case(play.meta["merchant"], play.case_id).delay_watch
+    hours = (watch.check_at - play.company.state.now()).total_seconds() / 3600
+    asyncio.run(play.wait(hours - 0.1))
     assert sum(len(m.seen) for m in models.m.values()) == calls
     note = play.company_step("Delivered", "driver", detail="Explicit owner observation.")
     assert "No agent wake" in note and sum(len(m.seen) for m in models.m.values()) == calls

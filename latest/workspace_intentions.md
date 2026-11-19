@@ -34,6 +34,10 @@ overdue step; changes after a decision go to the manager; a code-built earlier-d
 cancellations line in every manager report. Offline tests first; paid plays one at a time
 with the owner's go-ahead. Workspace base `e296ec1`.
 
+**Result:** app `e697f26` pushed. 2,528 app tests and 27 play-runner tests pass offline. No real
+model call was made; the follow-up turn, the time reading and the history line are unverified
+live.
+
 ## Coordination reply latency at 8/4 — intention, 2026-11-19
 
 Request (Moustafa): measure accepted reply to expected outbound delivery at 8/4,
