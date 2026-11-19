@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## No second greeting, no stale thanks — intention, 2026-11-19 (haf330)
+
+Owner: "fix the first 2 slips, the third is not an issue" (R185). The decider is told code adds
+WASEL's greeting to a first message; the voice rule says not to thank an earlier message when
+writing because time passed; the writer also gets message times, the current time and whether
+code adds the greeting. One replay of version B, about USD 0.02. Bases: app `3c61c17`, workspace
+`1573675`. (Entry written after the code was drafted, before any commit or live call.)
+
 ## Replay the early return warning — intention, 2026-11-19 (Moustafa)
 
 Owner asked to proceed with one fresh paid replay after R186's timeout and to show the conversation
