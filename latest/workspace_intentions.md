@@ -7,6 +7,25 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Core service & front-door correctness and reliability (offline) — intention, 2026-11-19 (Moustafa)
+
+Request (owner): offline fixes for SN2 staff takeover + message burst race,
+`/health` timer liveness / sticky error / clean stop, `/operations` `retry_now`
+locking + channel resolution + `ConfirmedOrders` `.lock` cleanup, concurrent
+`diagnostics_file` locking, and Windows `tzdata` + test stabilization.
+Confirmed choices: keep background driver loops fail-stop on uncaught storage
+errors, unlink job `.lock` files on owned release in `exclusive(path)` with
+inode/open-handle safety (plus checking job existence before locking in
+`Operations._apply`), and preserve local candidate `12a6c14` as tag
+`local-reply-latency-12a6c14` (alongside `local-receipt-guard-63b4980` at
+`f03fa10`) before resetting `WASEL` `main` to `origin/main` `63b4980`.
+Starting bases: app `63b4980cc17cd3c56e2c8c424d53510d0f1cf95b`, workspace
+`b7f8e1905cbde48f227ec491c774818bced13a38`.
+Excludes: Stage 4 coordination prompts/policy and `wasel_core/coordination/agent.py`
+(haf330's M142 scope; watched-delay reply-drop bug to be flagged in handoff),
+Frinzo channel changes, new `/operations` actions for `validation_blocked`,
+worker-count tuning, Postgres/multi-process changes, and live model calls.
+
 ## Merchant receipt guard at 8/4 — intention, 2026-11-19 (Moustafa)
 
 Continue the existing reply-latency reservation. Use published app
