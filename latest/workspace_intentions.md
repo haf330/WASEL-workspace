@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Merchant receipt guard at 8/4 — intention, 2026-11-19 (Moustafa)
+
+Continue the existing reply-latency reservation. Use published app
+`e697f2605b9a5e0bac5d0ad217b496b5569f187f` as the common base and apply only
+original local candidate `12a6c14b6498813f1860fc8d92e1737cd37fd956`. Workspace base
+`422ed22d19cd6fec0e3c13bceedebc23566a50b2`. Alternate paired offline trials with
+at least 40 receipts per arm, join approval IDs to shipments and exact receipts,
+and repeat targeted app and M139 cap/restart checks. Publish only on a passing
+250 ms receipt p95 guard and passing correctness checks. Excludes worker tuning,
+prompts, layouts, service-acceptance and live provider calls.
+
 ## Flexible, working-hours-aware coordination timing — intention, 2026-11-19 (haf330)
 
 Request (owner): follow-ups should take their time from the words of the decision or
