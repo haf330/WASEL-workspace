@@ -172,6 +172,11 @@ VPS operations/recovery runbook with offline synthetic drills.
 **Observability — deferred (owner, 2026-11-16).** Existing records, gaps and assessment
 are saved in [the observability snapshot](observability_snapshot_2026-11-16.md). Return when
 the system picture is clearer; no implementation scope, tool choice or priority is set.
+**Tool direction (owner, 2026-11-19, revises SA1 S5's "try LangSmith"):** "ok langfuse it is, or
+if you recommend any better framework i have no preference. don't start implementing yet".
+Langfuse (MIT, self-hostable) for tracing and evaluation; WASEL's own operations page keeps the
+controls. Not implemented; hosting (cloud or self-hosted) and which evaluation features are free
+when self-hosted are still to check.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,
