@@ -161,6 +161,9 @@ practitioner sources on conversation design, WhatsApp business messaging, LLM su
 and mixed-initiative dialogue; compare with what WASEL does today; save a sourced note with
 options in `latest/`. Research only; no product change. Base app `b6215c1`.
 
+**Result:** `natural_conversation_research_2026-11-19.md`: sources, today's behaviour, six
+proposals and five owner decisions. No product change.
+
 ## Stuck case after an over-long model answer — intention, 2026-11-19
 
 Owner (haf330): "Yes, fix it" (SV64 finding 2). When a coordination model answer does not fit

@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** application `main` (read the SHA from Git); workspace `main` (read the SHA from Git).
 
+## Natural two-way conversation research — 2026-11-19 (haf330)
+
+Owner: messages feel robotic; the agent should also answer people (updates, suggestions, normal
+talk). Sourced note `natural_conversation_research_2026-11-19.md` (Google conversation design,
+Intercom Fin guidance, Rasa CALM repair patterns, Anthropic/OpenAI agent guides, WhatsApp
+practice, warmth studies, Arabizi). Proposed: measure first, one shared voice guide, rewrite
+code-written messages, answer questions inside a case, "ask WASEL" outside a case after owner
+decisions. Nothing built.
+
 ## Live load test SV64 — 2026-11-19 (haf330)
 
 App `35a8d5a` (test controls: optional `driver`, `run_now: false`); runner
