@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination wording causes from R179, and replay — intention, 2026-11-19 (haf330)
+
+Owner: "yes, fix and replay", after R179's wording issues were traced to causes. General
+changes: the report writer gets the shared voice and a newest-news-first rule (after a decision,
+start with what changed since); messages address the reader as "you"; the scripted "branch is
+handling the next step" sentence becomes a principle; report lines that would only say "None" are
+dropped; follow-up questions do not thank for an old message. Then one paid replay of the same
+sheet (about USD 0.01), every message quoted. App base `d63d204`.
+
 ## Details check only before the first report, and replay — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix and replay". From R178: the details check goes only to people contacted before
