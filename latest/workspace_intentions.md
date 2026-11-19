@@ -14,7 +14,13 @@ working in the Python job and copy the three deployment files into the test
 image. Verify the GitHub Actions container job through the offline suite,
 runtime health and HTTP checks, backup verification, and stopped restore.
 Bases are app `7a230a7` and workspace `a3ede2e`, both `main`. No paid model
-calls, coordination changes, or VPS deployment.
+calls, Stage 4 policy or prompt changes, or VPS deployment.
+
+**CI finding.** App `39037ba` restored checkout and the test-image files. The
+container reached pytest and passed 2,550 tests. Its one failure was the
+pre-existing concurrent send race when two callers compute different labels
+for the same message. Fix the durable claim comparison and reproduce the race
+with a controlled interleaving before waiting for the next CI run.
 
 ## Make early changes of plan actionable — intention, 2026-11-19 (Moustafa)
 
