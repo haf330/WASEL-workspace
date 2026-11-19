@@ -15,6 +15,10 @@ Moustafa's second-decision run card once per version (A: parcel returned; B: not
 live Luna calls, about USD 0.02 each. Bases: app `46fd9f1`, workspace `33602e5`. No change to
 Moustafa's watched-reply fix.
 
+**Result:** App `71ce2a2` (2,539 tests pass). R182 (version A) stalled: a 09:02 return judged not
+done against "by 9 a.m." and close refused in `following_up`. R183 (version B) passed. About
+USD 0.04 in all. The R182 fix awaits the owner.
+
 ## Deliver early replies during a delay watch — intention, 2026-11-19 (Moustafa)
 
 Owner approved the narrow coordinator fix. Bases: workspace `9355f7f`, app
