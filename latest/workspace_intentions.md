@@ -13,6 +13,8 @@ Owner: "fix only \"the manager\" in the report thing and rerun". The report writ
 Branch Manager as "you" (other people stay by role). Nothing else changes. One paid replay of the
 same sheet (about USD 0.01), every message quoted. App base `6f620ee`.
 
+**Result:** app `9392e34`; R181 USD 0.0103. The report says "you" to the manager. Done.
+
 ## Coordination wording causes from R179, and replay — intention, 2026-11-19 (haf330)
 
 Owner: "yes, fix and replay", after R179's wording issues were traced to causes. General

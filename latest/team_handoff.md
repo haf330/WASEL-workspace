@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** published application `main` `6f620ee`; workspace `main` (read the SHA from Git).
+**Bases:** published application `main` `9392e34`; workspace `main` (read the SHA from Git).
 
 ## Merchant receipt guard at 8/4 — 2026-11-19 (Moustafa)
 
@@ -61,7 +61,8 @@ got a new report with the driver's 9 am offer for decision. Live-checked once; t
 and the order-history line with real history are not played.
 **Wording (R180, app `6f620ee`):** the report writer shares the voice and leads with what changed
 since a decision; messages say "you"; no scripted closing; empty short-report lines dropped.
-Still open: the report names "the manager" to the manager; some analyst phrasing.
+Fixed in app `9392e34` (R181): the report speaks to the manager as "you". Still open: an
+"Agreed next step: None is saved…" line that repeats the news; some analyst phrasing.
 
 ## M141 router "which order?" rate accepted — 2026-11-19 (haf330)
 

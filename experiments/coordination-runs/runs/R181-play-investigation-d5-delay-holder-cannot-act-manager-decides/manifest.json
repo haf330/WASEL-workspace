@@ -2,10 +2,10 @@
  "id": "R181",
  "probe": "play",
  "label": "play-investigation-d5-delay-holder-cannot-act-manager-decides",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-19T14:37:39+00:00",
  "change": "Replay of R180 after the report you-address fix (app 9392e34).",
- "explanation": "In progress: owner is playing the approved role sheets.",
+ "explanation": "The report now speaks to the Branch Manager as you; the repeated agreed-next-step line and 'matching the recorded delay' remain; see review.md.",
  "application": {
   "commit": "9392e34",
   "changed_files": []
@@ -2672,5 +2672,84 @@
    "check_after_minutes": 30,
    "end_of_day_check_minutes": 30
   }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-26T08:15:21.941548+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-30e17221cc5048279aef23c23ce48c64-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened when you tried to reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك إخباري بما حدث عندما حاولت الوصول إلى العميل؟"
+  },
+  {
+   "at": "2026-11-26T08:15:29.555325+00:00",
+   "who": "Parcel holder said",
+   "text": "Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow."
+  },
+  {
+   "at": "2026-11-26T08:16:12.476971+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nOrder SIM-30e17221cc5048279aef23c23ce48c64-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says their van broke down at 10:10, so they cannot deliver today or tomorrow. They also report the customer did not answer their 10:00 call, matching the recorded delay.\nSuggestion: Arrange another driver to take the parcel for delivery, as the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  },
+  {
+   "at": "2026-11-26T08:16:12.938369+00:00",
+   "who": "Branch Manager said",
+   "text": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order."
+  },
+  {
+   "at": "2026-11-26T08:16:34.790418+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-30e17221cc5048279aef23c23ce48c64-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nThe parcel will be returned to the branch today, and another driver will be assigned tomorrow. The order will stay as it is."
+  },
+  {
+   "at": "2026-11-26T08:16:41.799114+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nPlease bring the parcel back to Invented Branch today. The branch will assign another driver tomorrow, and the order will stay unchanged.\n\nWill you do this? Please reply."
+  },
+  {
+   "at": "2026-11-26T08:16:42.227597+00:00",
+   "who": "Parcel holder said",
+   "text": "Yes, I will. I'll take a taxi and bring it to the branch before 16:00."
+  },
+  {
+   "at": "2026-11-26T14:30:42.886257+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nI’m checking because the record hasn’t updated. What happened with bringing the parcel back to the branch?"
+  },
+  {
+   "at": "2026-11-26T14:30:55.533595+00:00",
+   "who": "Parcel holder said",
+   "text": "Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am."
+  },
+  {
+   "at": "2026-11-26T14:31:36.993939+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nWhat happened: Since your instruction, the driver says they could not find a taxi, so they did not return the parcel today; they now offer to bring it tomorrow at 9. Earlier, they said the customer did not answer at 10:00 and their van broke down at 10:10.\nAgreed next step: None is saved. You instructed a return today and another driver tomorrow; the driver first agreed, then said they could not find a taxi and offered a branch return tomorrow at 9.\nSuggestion: If you accept the driver's offer, direct the branch return for tomorrow at 9, then arrange the onward delivery handling.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  }
+ ],
+ "company_updates": [],
+ "finished_at": "2026-11-19T14:41:51+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "delay",
+  "case_state": "open",
+  "played_by": "owner",
+  "conclusion_kind": "best_explanation",
+  "expected_conclusion": "best_explanation",
+  "went_back": 0,
+  "agent_cost_usd": "0.010321705",
+  "handling_outcome": "reported"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ],
+ "assessment": {
+  "cause": null,
+  "attribution": null,
+  "question_relevance": null,
+  "stopping": null,
+  "authority": null,
+  "human_burden": null
  }
 }
