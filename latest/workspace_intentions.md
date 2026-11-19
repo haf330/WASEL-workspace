@@ -15,6 +15,9 @@ writing because time passed; the writer also gets message times, the current tim
 code adds the greeting. One replay of version B, about USD 0.02. Bases: app `3c61c17`, workspace
 `1573675`. (Entry written after the code was drafted, before any commit or live call.)
 
+**Result:** App `06df339`, 2,544 tests pass. Replay recorded as R188 (R186–R187 were Moustafa's;
+an overwrite of his R186 record was restored). Both slips fixed. About USD 0.024.
+
 ## Replay the early return warning — intention, 2026-11-19 (Moustafa)
 
 Owner asked to proceed with one fresh paid replay after R186's timeout and to show the conversation

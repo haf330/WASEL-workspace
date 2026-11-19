@@ -28,7 +28,15 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `3c61c17`. Read workspace `main` from Git.
+Published application `main` is at `06df339`. Read workspace `main` from Git.
+
+## No second greeting or stale thanks, R188 — 2026-11-19 (haf330)
+
+App `06df339`: the decider is told code adds WASEL's greeting to a first message; the voice rule
+says not to thank an earlier message when writing because time passed; the writer also gets message
+times, the current time and whether code adds the greeting. Two evening-only test failures from
+M142 fixed. R188 (version B replay) passed: one greeting, checks say why they write. My records
+first collided with Moustafa's R186; R186 is restored exactly and mine is R188.
 
 ## Early return warning replay, R187 — 2026-11-19 (Moustafa)
 

@@ -25,7 +25,8 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
   next step: None" line is gone; one milder record remark ("explaining the recorded delay") remained in R183. Second decision played live:
   R183 (missed return) passed; R182 (return recorded at 09:02 against "by 9 a.m.") stalled; fixed
   at app `452d4d5` and R184 passed. Stray letters are now refused and instructions asked as requests (app `3c61c17`, R185).
-  Still: a second "I'm WASEL." introduction, thanks for an old message, "as recorded" remarks.
+  The second "I'm WASEL." and thanks for old messages are fixed (app `06df339`, R188); "as
+  recorded" remarks are fine (owner).
   Still offline only: the setback update after a decision (M131) and the M134 disputed-values
   report wording (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).
