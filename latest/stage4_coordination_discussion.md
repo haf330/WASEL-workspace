@@ -23,6 +23,9 @@ the decision on their sheet; plays get an `auto` command and a typed reply alway
 record says who answered; at most 30 model-played replies per run. Check: offline tests, then one
 paid play of the delayed-parcel story.
 
+**Built** workspace `c6f3f1d` (tooling, no product change); first play R194. Rules tightened after
+R194: a sheet's decision answers the first report only; follow reply limits; no repeats.
+
 ## M144 — reports call the current holder "Driver", 2026-11-19
 
 Owner: "Fix the slips" (R192, where the full report's word-for-word list said "Parcel holder").

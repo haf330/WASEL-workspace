@@ -40,7 +40,8 @@ the step is the branch's, a date question adds a message for the busiest person,
 late/no-action clocks reopen a stalled order (M131 already watches promised actions by people).
 Also open from 2026-11-18/19 runs: delay set R170 had 2 "other" answers (an extra company read
 instead of acting); a merchant's first question once opened with "Thanks for clarifying";
-scripted test people answer by keyword and repeat themselves.
+scripted test people answer by keyword and repeat themselves (addressed by M145: model-played
+people in plays and paid S4/S7, R194; load-test answers say each fact once).
 
 ## Regression sets to rerun on return (each live run needs the owner's go-ahead)
 

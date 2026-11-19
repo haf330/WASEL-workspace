@@ -36,6 +36,16 @@ App `b11fc5a` carries each person's approved action into their request and uses 
 message to read their answer. The remaining check is the live 8:45 warning replay. See the
 [intention](workspace_intentions.md) for offline results and the baseline test failure.
 
+## M145 model-played test people built, R194 — 2026-11-19 (haf330)
+
+Workspace `c6f3f1d`/`46dcfcb` (tooling only): `people.py` plays a person from their sheet with Luna
+at low reasoning; `play.py auto` answers for whoever owes a reply (max 30 per run, cost apart);
+paid S4/S7 use it (offline keeps keywords); load-test answers pick one whole-word match, say each
+fact once, and take call times from the clock start. R194 ran the delayed-parcel story with model
+people (11 replies, USD 0.0009). Found: the manager repeated its one decision (rules tightened, not
+re-run); the driver filled a sheet gap; a product update leaked "synthetic:driver-7" (not fixed).
+Paid S4/S7 with model people not run yet.
+
 ## R192 report slips fixed, R193 — 2026-11-19 (haf330)
 
 App `231d30e` (M144): the word-for-word list says "Driver" for the current holder; reports name each

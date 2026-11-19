@@ -14,6 +14,9 @@ model-played person (Luna, low reasoning) for plays (`auto`) and service-accepta
 scripts get clock-based times and say each fact once. Offline tests, then one paid play of the
 delayed-parcel story, about USD 0.02. Bases: app `cf4b608`, workspace `12e55f5`.
 
+**Result:** Built and tested offline (39 tool tests, offline S4 passed). R194 paid play: about USD
+0.019 in all. Findings in R194's review; the people-rule fix is not re-run.
+
 ## Item 3, more realistic test people — design intention, 2026-11-19 (haf330)
 
 Owner: "Yes, start item 3". Design discussion only, no code yet: today the service-acceptance (S4)
