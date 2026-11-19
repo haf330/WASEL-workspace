@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Report wording and the second-decision plays — intention, 2026-11-19 (haf330)
+
+Owner approved: fix two report wording items as general principles (the agreed-next-step part
+holds only a step that still stands; no remarks that an account matches the record), then run
+Moustafa's second-decision run card once per version (A: parcel returned; B: not returned) with
+live Luna calls, about USD 0.02 each. Bases: app `46fd9f1`, workspace `33602e5`. No change to
+Moustafa's watched-reply fix.
+
 ## Deliver early replies during a delay watch — intention, 2026-11-19 (Moustafa)
 
 Owner approved the narrow coordinator fix. Bases: workspace `9355f7f`, app
