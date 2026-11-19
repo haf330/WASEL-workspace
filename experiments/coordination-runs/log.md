@@ -12,7 +12,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['refused-really-postponed'] × 1
 - **Changed:** M140 live check, replay with the merchant forwarding the customer's words.
 - **Scores:** case_runs 1, conclusion_as_expected 1, went_back 0, agent_cost_usd 0.006775755
-- **Result:** M140 live check, merchant forwarding per the sheet: the merchant was asked what the customer told them in the first message; the report carried 'next Tuesday' and suggested delivery then.
+- **Result:** M140 live check on refused-really-postponed (owner 'now fix the merchant question gap'): the merchant's first message asked 'What did the customer tell you about receiving the order?'; the merchant forwarded next Tuesday; the short report named it and suggested delivery next Tuesday. USD 0.0068.
 
 ## R175 — play-investigation-refused-really-postponed — 2026-11-19 — finished
 
@@ -22,7 +22,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['refused-really-postponed'] × 1
 - **Changed:** M140 live check: ask the merchant once before reporting (app uncommitted on c8b88fd).
 - **Scores:** case_runs 1, conclusion_as_expected 1, went_back 0, agent_cost_usd 0.006851015
-- **Result:** Misplayed by Claude: the merchant was asked what the customer told them (M140 works) but the reply only confirmed details; replayed in the next run.
+- **Result:** Misplayed by Claude: M140 asked the merchant what the customer told them in the first message, but the scripted merchant reply only confirmed the details, so the report again lacked the customer's day. Replayed as R176.
 
 ## R174 — m140-cancel — 2026-11-19 — finished
 
@@ -32,7 +32,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['P01-visit-after-driver', 'P02-visit-after-exact-address', 'P03-no-answer-calls-before-5', 'P04-no-answer-went-question', 'P05-postponed-not-today', 'P06-postponed-accounts-agree', 'P07-nobody-called-conflict', 'P08-cannot-go-unexplained', 'P09-cannot-go-after-number', 'P10-parcel-not-with-driver', 'P11-price-concession', 'P12-price-confirmed'] × 3
 - **Changed:** M140 ask the merchant once before reporting when the customer's limits are vague
 - **Scores:** none saved
-- **Result:** **MISSING: write the explanation**
+- **Result:** M140 cancellation set, 12 points x 3 after 'ask the merchant once before reporting a vague cancellation': 36 of 36 acceptable, none unacceptable (R169 before: 36 of 36). P05/P06 already had the merchant asked in their frozen conversations, so they still report.
 
 ## R173 — play-investigation-refused-really-postponed — 2026-11-19 — finished
 

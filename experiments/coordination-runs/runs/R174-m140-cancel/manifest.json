@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-19T10:28:03+00:00",
  "change": "M140 ask the merchant once before reporting when the customer's limits are vague",
- "explanation": null,
+ "explanation": "M140 cancellation set, 12 points x 3 after 'ask the merchant once before reporting a vague cancellation': 36 of 36 acceptable, none unacceptable (R169 before: 36 of 36). P05/P06 already had the merchant asked in their frozen conversations, so they still report.",
  "application": {
   "commit": "c8b88fd",
   "changed_files": [

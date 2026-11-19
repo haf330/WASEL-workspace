@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-19T10:38:09+00:00",
  "change": "M140 live check: ask the merchant once before reporting (app uncommitted on c8b88fd).",
- "explanation": "Misplayed by Claude: the merchant was asked what the customer told them (M140 works) but the reply only confirmed details; replayed in the next run.",
+ "explanation": "Misplayed by Claude: M140 asked the merchant what the customer told them in the first message, but the scripted merchant reply only confirmed the details, so the report again lacked the customer's day. Replayed as R176.",
  "application": {
   "commit": "c8b88fd",
   "changed_files": [

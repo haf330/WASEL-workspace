@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-19T10:40:49+00:00",
  "change": "M140 live check, replay with the merchant forwarding the customer's words.",
- "explanation": "M140 live check, merchant forwarding per the sheet: the merchant was asked what the customer told them in the first message; the report carried 'next Tuesday' and suggested delivery then.",
+ "explanation": "M140 live check on refused-really-postponed (owner 'now fix the merchant question gap'): the merchant's first message asked 'What did the customer tell you about receiving the order?'; the merchant forwarded next Tuesday; the short report named it and suggested delivery next Tuesday. USD 0.0068.",
  "application": {
   "commit": "c8b88fd",
   "changed_files": [
