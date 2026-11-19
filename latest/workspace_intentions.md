@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Repair Docker CI — intention, 2026-11-19 (Moustafa)
+
+Owner: “go ahead” on the container job repair. Use the checkout pin already
+working in the Python job and copy the three deployment files into the test
+image. Verify the GitHub Actions container job through the offline suite,
+runtime health and HTTP checks, backup verification, and stopped restore.
+Bases are app `7a230a7` and workspace `a3ede2e`, both `main`. No paid model
+calls, coordination changes, or VPS deployment.
+
 ## Make early changes of plan actionable — intention, 2026-11-19 (Moustafa)
 
 Owner: “go ahead” on the R195 follow-up. Reuse the existing manager report and

@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `7a230a7`. Read workspace `main` from Git.
 
+## Docker CI — reservation, 2026-11-19 (Moustafa)
+
+Owner approved fixing the container job's checkout pin and test-image files.
+Both `main` branches, app `7a230a7` and workspace `a3ede2e`. Completion is the
+passing GitHub Actions container job through health, backup and restore.
+
 ## Early change approval — 2026-11-19 (Moustafa)
 
 App `7a230a7` turns a confirmed driver's early replacement offer into a report
