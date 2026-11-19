@@ -18,6 +18,11 @@ and repeat targeted app and M139 cap/restart checks. Publish only on a passing
 250 ms receipt p95 guard and passing correctness checks. Excludes worker tuning,
 prompts, layouts, service-acceptance and live provider calls.
 
+**Base refresh:** published app advanced to `63b4980cc17cd3c56e2c8c424d53510d0f1cf95b`
+during validation. Its investigation code runs during wakes. Preserve the
+`e697f26` comparisons and repeat the five-pair receipt guard and focused checks
+on the refreshed app base. Workspace base `8295c0ae29de466174783e2b7eda31803911d351`.
+
 ## Same-turn re-read fix and R177 replay — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix and replay". General fix from R177: within one agent turn, a second read of the
