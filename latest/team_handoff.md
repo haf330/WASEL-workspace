@@ -38,6 +38,22 @@ Workspace `main` starts at `96e2ff4`, app `main` at `6744d00`, receipt candidate
 Stage 4 coordination prompts, policy and `wasel_core/coordination/agent.py` remain
 reserved for haf330. Zero live model calls. Product edits and cherry-picking are outside this pass.
 
+**Reservation closed.** Both Docker builds and the CI runtime smoke passed on
+`6744d00` (non-root, health, HTTP checks, backup and restore). Network-disabled
+container pytest had 2,536 passes and two deployment-file failures. A temporary
+test image with `COPY Dockerfile .dockerignore docker-compose.yml /app/` passed
+both failing tests. Apply that line to the test stage when fixing the container job.
+
+On `63b4980` versus `f03fa10`, five profiled pairs reconciled 40 receipts, 15
+replies and 40 wakes per arm. Receipt p95 rose 5.196 to 5.345 s (+149 ms,
+within 250 ms). The historical +336 ms missed the guard and was sensitive to
+two queue outliers. The new traces captured an 828 ms SQLite writer wait
+finalizing one shipment while the next job was queued. Earlier jobs occupied
+8.298 s of the historical 8.808 s worst queue delay. Keep the cherry-pick
+on hold pending an isolated repeat on current main with controlled wave timing.
+Local evidence is under `scratch/service-load/receipt-profile-ea8b839d/`
+and `scratch/service-load/receipt-guard-fk2y8ngs/`. Zero live model calls.
+
 ## Core service & front-door reliability (offline) — 2026-11-19 (Moustafa)
 
 App `6744d00` (on `9392e34`). (1) SN2: text arriving as staff take over can no longer reach the agent:

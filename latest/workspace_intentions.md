@@ -13,6 +13,11 @@ On workspace `96e2ff4` and app `6744d00`, verify the Docker test target, pytest 
 Profile the 86 ms merchant receipt guard overage on local candidate `f03fa10` against `63b4980`,
 using `scratch/service-load/` and offline fixtures. Report the cause and cherry-pick recommendation.
 
+**Result:** `6744d00` built both images and passed runtime smoke. Container pytest
+had 2,536 passes and two failures due to missing deployment files. Both cases
+passed with the three files added to a temporary test image. The receipt repeat
+passed at +149 ms, while the original failed at +336 ms. Keep `f03fa10` local.
+
 ## Report addresses the manager as "you", and replay — intention, 2026-11-19 (haf330)
 
 Owner: "fix only \"the manager\" in the report thing and rerun". The report writer speaks to the
