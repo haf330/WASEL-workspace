@@ -255,3 +255,6 @@ right (the facts conflicted, a test-script fault), but the wording sounds like a
   structured and easy to read, not crowded.
 - **NC11 Names:** use a polite form such as "Mr. Saad" or no name. (In message 2 the name was
   the customer's, from "New order for Karim Saad", which the reply used to address the merchant.)
+- **NC12 Both languages at first contact, readable:** while a person's language is unknown,
+  messages stay in English and Arabic, laid out so each language is a clean, separate block.
+- **NC13 NC7 covers every case label**, including "cancellation request".
