@@ -36,6 +36,13 @@ Own the manager-decision handoff to the message writer and its focused tests on 
 branches (workspace `e9fa719`, app `c88abd4`). R187 is the evidence. Reply wakes, watch timing
 and the upcoming early-warning live play are outside this implementation.
 
+## Disputed details live, R192 — 2026-11-19 (haf330)
+
+App `bd5c474`, no code change. Replay of R155's wrong-number story: the short and full reports
+write the merchant's number as what they say is right and say the order still shows the old one;
+nothing claims the record changed (M134 item 2 now live-checked). Small slips: "order number needs
+correction" (meant phone), the full report's "Parcel holder" label, a vague "decide on…" line.
+
 ## M143: a new delay after a decision is followed up at once, R190 — 2026-11-19 (haf330)
 
 Owner: "Yes, ask at once". App `c88abd4`: a setback step after the decision keeps the fixed manager

@@ -14,6 +14,8 @@ Owner: "Run the disputed-details check". One paid replay of R155's wrong-number 
 written as what they say the right value is, and the record stays unchanged until the manager
 approves. No code change. Bases: app `bd5c474`, workspace `52f1e8a`. About USD 0.01.
 
+**Result:** R192 passed; USD 0.006. Small slips recorded in its review.
+
 ## Keep manager instructions tied to the recipient (M144) — intention, 2026-11-19 (Moustafa)
 
 Fix R187's decision-message handoff and test both a branch return and a pickup handoff offline.
