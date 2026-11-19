@@ -14,6 +14,8 @@ Owner: "Rename headings". In the delay full report, "The delay or clock and the 
 (or "The branch's account" when the branch holds the parcel). Code only; offline tests; no paid run.
 Bases: app `231d30e`, workspace `91b44ec`.
 
+**Result:** App `28bb56f` (headings) and `cf4b608` (formatting only), 2,548 tests pass. No live run.
+
 ## R192 report slips — intention, 2026-11-19 (haf330)
 
 Owner: "Fix the slips". The full report's word-for-word list names people in everyday words (not

@@ -39,9 +39,9 @@ message to read their answer. The remaining check is the live 8:45 warning repla
 ## R192 report slips fixed, R193 — 2026-11-19 (haf330)
 
 App `231d30e` (M144): the word-for-word list says "Driver" for the current holder; reports name each
-order detail by what it is; the decision part names the decision. R193 confirmed all three. Still
-system wording: two full-report headings ("The current holder's account", "The delay or clock and
-the agreement").
+order detail by what it is; the decision part names the decision. R193 confirmed all three. The
+full delay report's headings are now "The delay and any agreed step" and "The driver's account"
+("The branch's account" when the branch holds it), app `cf4b608`, offline tests only.
 
 ## Disputed details live, R192 — 2026-11-19 (haf330)
 

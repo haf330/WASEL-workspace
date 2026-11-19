@@ -13,9 +13,9 @@ another driver must get different instructions. Preserve the manager's authority
 
 Owner: "Fix the slips" (R192, where the full report's word-for-word list said "Parcel holder").
 Revises M102's label for a person who holds the parcel now: "Driver" instead of "Parcel holder";
-an earlier holder stays "Person who held the parcel". Built app `231d30e`, live in R193. Not
-changed yet: the full report's code-written headings "The current holder's account" and "The
-delay or clock and the agreement".
+an earlier holder stays "Person who held the parcel". Built app `231d30e`, live in R193. Then
+(owner "Rename headings") the full delay report's headings became "The delay and any agreed step"
+and "The driver's account" / "The branch's account" (app `cf4b608`).
 
 ## M143 — a new delay after a decision starts a follow-up at once, 2026-11-19
 
