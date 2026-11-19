@@ -15,6 +15,12 @@ including reply work detected during a wake. Preserve quiet polling and the
 scheduled timeline check. Add a scripted regression and rerun the D5 scratch
 check. Stage 4 prompts and policy stay untouched. Zero live calls.
 
+**Result.** App `46fd9f1`. The new regression failed at the missing model input
+on the original guard and passed after the fix. The scratch replay delivered
+the verbatim reply once at 08:45, kept the no-reply poll quiet, and ran the
+scheduled check at 09:30. 74 targeted app tests and 27 play tests passed.
+Ruff passed and the dashboard remains 58 of 94. Zero live model calls.
+
 ## Watched delayed-parcel reply — intention, 2026-11-19 (Moustafa)
 
 On workspace `dc2c455` and application `6744d00`, run two simulator versions

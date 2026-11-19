@@ -16,8 +16,9 @@ takeover, `FrinzoChannel` apology/sends, and `MerchantOutbox` releases ordered p
 replying role before dispatch and lets the intake worker return. `CaseCoordinator` runs
 reply-triggered and scheduled cases in one pool (`max_coordination_workers`, `4` default), batches
 cross-merchant poll wakes, re-checks `case_watermark` mid-wake, and serializes only shared
-recipient sends (`CaseMessenger`, `MerchantOutbox`) and silence timers. `Service` enables
-SQLite `WAL` + `5 s` busy wait (`BEGIN IMMEDIATE` on direct connections) while keeping the
+recipient sends (`CaseMessenger`, `MerchantOutbox`) and silence timers. A delay watch lets
+an attached reply through even if the company timeline and the mid-wake watermark are stable.
+`Service` enables SQLite `WAL` + `5 s` busy wait (`BEGIN IMMEDIATE` on direct connections) while keeping the
 single-process `.wasel.sqlite3.serve.lock` and surfacing worker/queue/`lock_wait_failures`
 counts on `/health` and `/operations`.
 

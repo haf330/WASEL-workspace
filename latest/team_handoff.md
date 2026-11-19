@@ -28,7 +28,14 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
+Published application `main` is at `46fd9f1`. Read workspace `main` from Git.
+
+## Early replies wake the watched case — 2026-11-19 (Moustafa)
+
+App `46fd9f1` lets attributed reply wakes through the quiet-watch guard, including
+a reply detected by the in-flight watermark check. The original D5 scratch replay
+now reaches the investigator before the company check. The regression also covers
+duplicate receipt and preserves the scheduled check. Scripted delivery verified.
 
 ## Early reply during a watched delay confirmed — 2026-11-19 (Moustafa)
 
@@ -1559,7 +1566,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Early reply during a delay watch | Moustafa's session, owner approved | Narrow the wake guard in `agent.py` and verify scripted delivery, quiet polling and scheduled check. Excludes Stage 4 prompts and policy, and live calls. | Both `main`; app `6744d00`, workspace `9355f7f` | Active |
+| Early reply during a delay watch | Moustafa's session, owner approved | Narrow the wake guard in `agent.py` and verify scripted delivery, quiet polling and scheduled check. Excludes Stage 4 prompts and policy, and live calls. | Both `main`; app `6744d00`, workspace `9355f7f` | Complete offline at app `46fd9f1` |
 | Core service & front-door reliability (offline) | Moustafa's session | Fix SN2 takeover/burst race, `/health` timer liveness / sticky error / clean `Service.stop()`, `/operations` `retry_now` locking / stored-channel lookup / job `.lock` cleanup on release, `live_coordinator` diagnostics lock, and Windows `tzdata` + test fixes in `WASEL/`. Excludes Stage 4 prompts/policy and `wasel_core/coordination/agent.py`, Frinzo channel changes, new `validation_blocked` actions, worker tuning, Postgres/multi-process, and live model calls. | Both `main`; app `63b4980`, workspace `b7f8e19` | Complete offline at app `6744d00` |
 | Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Validation complete. Guard missed by 86 ms on `63b4980`. Candidate `f03fa10` and original `12a6c14` are local. |
 | Shared coordination worker cap (M139 / SV64 finding 1) | Moustafa's session | Service dispatch of reply and scheduled wakes, offline regression and recovery. Excludes coordination policy, natural messages, SV61, service-acceptance and tuning. | Both `main`; starting app `86717ef`, workspace `be149d2` | Complete offline at app `48b2efa` |
