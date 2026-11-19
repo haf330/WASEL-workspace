@@ -204,7 +204,9 @@ offline; broader model reply behavior is not live-verified. Hosts still supply t
   words to decide, a newer company step or the manager to close, fixed reminders and silence
   deadlines, cancellation cases always report, quiet watching only on delay cases.
 - *Outputs:* a fixed-section manager report (labels follow current custody, M102), bounded
-  manager tasks, decision telling, and closure with a trace.
+  manager tasks, decision telling, and closure with a trace. In a decided delay case, a driver
+  who confirmed the plan can give a replacement time before the company check. A report citing
+  that reply opens a new decision. Approval retires the previous check in the same transaction.
 Evidence and limits: see the coordination entries in `team_handoff.md` and the run records.
 
 ## Historical baseline before completion — application `20f7245`

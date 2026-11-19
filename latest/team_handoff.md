@@ -28,20 +28,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `b11fc5a`. Read workspace `main` from Git.
+Published application `main` is at `7a230a7`. Read workspace `main` from Git.
 
-## Early change approval — reservation, 2026-11-19 (Moustafa)
+## Early change approval — 2026-11-19 (Moustafa)
 
-Owner approved the R195 follow-up on both `main` branches, app `9287dcd` and
-workspace `0623430`. Moustafa's session owns the early driver offer through
-manager approval and the replacement check. Verification is offline.
+App `7a230a7` turns a confirmed driver's early replacement offer into a report
+the manager can decide. Recording approval and retiring the old check share a
+transaction. Scripted checks covered the direct driver request, the new check,
+and approvals both before and after the old check. The reservation in `5215044`
+is closed. Live verification is pending.
 
 ## R195 manager approval follow-up — 2026-11-19 (Moustafa)
 
 On an offline copy of R195 (app `b11fc5a`), the manager's explicit 11 a.m. approval
 reached the investigator but stayed in the already-decided path. The 9 a.m. plan
-remained active. The next proposed change is to use the existing manager proposal
-flow for an early change of plan. See [the intention](workspace_intentions.md).
+remained active. [Offline probe notes](workspace_intentions.md).
 
 ## M144 decision messages, R187 fix — 2026-11-19 (Moustafa)
 

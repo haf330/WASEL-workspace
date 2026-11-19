@@ -16,6 +16,12 @@ request, 11:30 check and a routine-update control using scripted models. Bases
 are workspace `0623430` and app `9287dcd`, both `main`. Scope is the Stage 4
 delay investigator. No paid play, company integration, or reply-routing change.
 
+**Result.** App `7a230a7` reuses the manager proposal flow. The scripted warning
+led to a pending report, the manager's approval led to a direct 11 a.m. request,
+and the driver's confirmation set the 11:30 check. The old check was retired
+on approval or skipped while the report was pending. 198 focused app tests and
+35 workspace runner/record tests passed. Live verification is pending.
+
 ## Manager reply to an early change of plan — intention, 2026-11-19 (Moustafa)
 
 Following R195, check how an explicit 11 a.m. approval is handled when the agent

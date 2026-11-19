@@ -64,6 +64,11 @@ CR15 is fixed offline and CH1 is complete below; revisit remaining priorities wi
 the owner. Batch intake and existing-order changes are deferred by the owner (2026-11-16);
 their future scope remains, but neither is next. CH1 confirmed-order history is implemented offline; broader lifecycle history and deployment remain open. The three small M116 items were done under M134.
 
+**R195 follow-up (2026-11-19).** The delay investigator can report a confirmed driver's early
+replacement offer for a new manager decision. Scripted simulator checks cover approval before
+and after the previous check, the resulting driver request, and scheduling from the driver's
+new confirmation. Live verification of the new approval path is pending.
+
 **Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
 about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
 ordinary turns (details settled first), (4) check prompt caching. Not now: a typing signal
@@ -192,7 +197,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 56 of 92 tracked items (plus unverified container packaging kept white). Item counts are not estimates of effort or production
+count is 58 of 94 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model
