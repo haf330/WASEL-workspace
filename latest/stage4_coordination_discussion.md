@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M143 — a new delay after a decision starts a follow-up at once, 2026-11-19
+
+Owner (haf330), after R189 (the fixed setback update, no one asked): "Yes, ask at once". Revises
+M131/M142: a newer `Delayed`, `Delay` or `Request Cancel` step after the manager's decision still
+sends the fixed update to the manager, and now also starts the `following_up` agent turn at once
+(not at the decision's check time): the agent asks the person who said they would act what
+happened, and any change goes to the manager in a new report. Also, from R189: messages to people
+never use the system's label "parcel holder".
+
 ## M142 — flexible timings from people's words, within working hours (direction), 2026-11-19
 
 Owner (haf330), after the M131 24-hour decision-not-seen notice was discussed: "a day late is

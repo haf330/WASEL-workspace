@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## New delay after a decision: follow up at once (M143) — intention, 2026-11-19 (haf330)
+
+Owner: "Yes, ask at once". A setback step after the decision keeps the fixed manager update and
+starts the `following_up` turn in the same wake, shown to the model as a new delay after the
+decision. Messages to people never say "parcel holder". Offline tests, then one replay of R189's
+story, about USD 0.02. Bases: app `06df339`, workspace `1354093`.
+
 ## Setback after a decision, live — intention, 2026-11-19 (haf330)
 
 Owner approved one paid run (open item 2, first part): the delayed-parcel story to the manager's
