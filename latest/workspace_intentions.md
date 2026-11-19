@@ -18,6 +18,14 @@ and repeat targeted app and M139 cap/restart checks. Publish only on a passing
 250 ms receipt p95 guard and passing correctness checks. Excludes worker tuning,
 prompts, layouts, service-acceptance and live provider calls.
 
+## M142 live play: follow-up after a manager decision — intention, 2026-11-19 (haf330)
+
+Owner: "Yes, run it" (one paid play, under USD 0.01). Sheet
+`d5-delay-holder-cannot-act-manager-decides` on app `e697f26`; Claude plays the approved roles to
+the decision and the driver's yes, adds no company step, lets the check time pass, then plays the
+driver's follow-up answer. That answer is beyond the sheet and will be stated in the review.
+Quote every agent message word for word.
+
 ## Flexible, working-hours-aware coordination timing — intention, 2026-11-19 (haf330)
 
 Request (owner): follow-ups should take their time from the words of the decision or
