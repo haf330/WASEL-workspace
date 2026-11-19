@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep manager instructions tied to the recipient (M144) — intention, 2026-11-19 (Moustafa)
+
+Fix R187's decision-message handoff and test both a branch return and a pickup handoff offline.
+Bases are workspace `e9fa719` and app `c88abd4`, both `main`. Keep reply routing and watch timing
+outside this increment. See M144 for the approved behavior.
+
 ## M143 clean-up — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, clean up". An earlier decision's check does not wake the agent while a newer report

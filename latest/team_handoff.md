@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `c88abd4`. Read workspace `main` from Git.
 
+## M144 scope reservation — 2026-11-19 (Moustafa)
+
+Own the manager-decision handoff to the message writer and its focused tests on both `main`
+branches (workspace `e9fa719`, app `c88abd4`). R187 is the evidence. Reply wakes, watch timing
+and the upcoming early-warning live play are outside this implementation.
+
 ## M143: a new delay after a decision is followed up at once, R190 — 2026-11-19 (haf330)
 
 Owner: "Yes, ask at once". App `c88abd4`: a setback step after the decision keeps the fixed manager
