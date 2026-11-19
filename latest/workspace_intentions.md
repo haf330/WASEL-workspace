@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M144 decision instruction and early warning replay — intention, 2026-11-19 (Moustafa)
+
+The owner approved one paid WASEL simulator play. Use the runner at workspace `3cc8f03`
+and app `b11fc5a`; publish the record on current workspace `main`. Replay R185 to the
+approved 9 a.m. return to Invented Branch. Confirm only if the current driver is asked to
+bring the parcel. Send the exact early warning at 08:45 Beirut and check the same reply
+turn for the approved plan, the driver's account of possession and the 11 a.m. offer for
+manager approval. Stop at that report or the first material failure. Quote the outgoing
+messages and save the trace, transcript, unchanged company record check and reported cost.
+Product code, Stage 4 prompts and policy, and `agent.py` are out of scope.
+
 ## Follow-through update without internal ids — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix it" (R194). The code-written manager update about whether someone will act on a
