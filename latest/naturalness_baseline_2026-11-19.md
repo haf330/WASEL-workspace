@@ -208,6 +208,50 @@ What each person said:
 Reply with what should happen.
 ```
 
-## Scores
+## Scores (owner, 2026-11-19)
 
-Not rated yet.
+| # | Score | Owner's note |
+| --- | --- | --- |
+| 1 | 4 | |
+| 2 | 3 | Say "Mr. Saad" or no name. "New order" should not appear on every message: only the first, separated by a clear space from the text. |
+| 3 | 5 | |
+| 4 | 5 | Automated message, no need to humanize it. |
+| 5 | 5 | |
+| 6 | 1 | With 7, should become one confirmation, sent only when the order reaches the company. |
+| 7 | 1 | (see 6) |
+| 8 | 5 | |
+| 9 | 5 | |
+| 10 | 1 | Too crowded. |
+| 11 | 3 | "Pickup request / طلب استلام" should not be on every message. |
+| 12 | 1 | Too crowded and confusing; make it structured. |
+| 13 | 1 | |
+| 14 | 4 | "delivery delay" again on every message. |
+| 15 | 1 | Crowded, overwhelming. |
+| 16 | 2 | Does not make sense; needs context. |
+| 17 | 3 | |
+| 18 | 4 | |
+| 19 | 3 | |
+| 20 | 1 | Long and crowded. |
+
+Average 3.0. Order-chat model replies and the topic notices score well (4–5); code-built frames
+(labels on every message, first coordination messages, pickup opening, the report) score 1–3.
+
+**Message 16 context.** Load-test case 27 (scripted driver). The test script made the driver
+say "I called the customer twice around 2 pm" while the simulated clock showed 10:45 in the
+morning, so to the agent the calls were in the future; it asked to clarify. The reasoning was
+right (the facts conflicted, a test-script fault), but the wording sounds like an accusation.
+
+## Decisions from the ratings (owner, 2026-11-19)
+
+- **NC6 Suggestions:** WASEL may make small suggestions to merchants and drivers, but never
+  outside our rules: nothing that changes the order, the company record or a decision that is
+  the Branch Manager's (date, address, value, return, cancel).
+- **NC7 Topic label once:** "New order", "Pickup request" or the case label appears on the
+  first message of a conversation only, separated by a clear space from the text.
+- **NC8 One order confirmation:** "Your order is saved…" and "The company confirmed your
+  order…" become one message, sent only when the order reaches the company.
+- **NC9 Automated records stay as they are** (for example the order summary to confirm).
+- **NC10 Structured first messages:** first coordination and pickup messages must be
+  structured and easy to read, not crowded.
+- **NC11 Names:** use a polite form such as "Mr. Saad" or no name. (In message 2 the name was
+  the customer's, from "New order for Karim Saad", which the reply used to address the merchant.)

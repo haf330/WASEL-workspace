@@ -120,5 +120,5 @@ company data is reachable.
   (dialects, Arabizi, mixed). This revises current behaviour where order chat and pickup also
   reply in Arabizi; the change applies when the voice work is built.
 - **NC5 No real Talabetak chat examples for now**; the voice guide is written from our own runs.
-- Open: whether WASEL may make suggestions to merchants and drivers (owner asked for examples).
-- Next: a baseline of about 20 real messages for the owner to rate.
+- NC6–NC11 (suggestions within our rules, label once, one order confirmation, automated records
+  unchanged, structured first messages, names): see `naturalness_baseline_2026-11-19.md`.
