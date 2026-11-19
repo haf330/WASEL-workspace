@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `2ffc09e`; workspace `main` (read the SHA from Git).
+**Bases:** application `main` (read the SHA from Git); workspace `main` (read the SHA from Git).
 
 ## Live load test SV64 — 2026-11-19 (haf330)
 
@@ -39,6 +39,8 @@ App `35a8d5a` (test controls: optional `driver`, `run_now: false`); runner
 handoffs, 1 stuck. **Moustafa:** replies wake cases on the turn workers, so the 4-coordination
 limit is not applied (7 at once seen). Stuck case: an over-long invalid model answer resent in
 the correction pushed input past 150,000 bytes. Details in `live_load_test_plan_2026-11-18.md`.
+**Fixed 2026-11-19** (app, owner "Yes, fix it"): the correction resends a long answer shortened;
+an offline test reproduces the failure without the fix. 2,494 tests pass. Not checked live.
 
 ## M139 sustained load and independent recovery — 2026-11-18 (Moustafa)
 

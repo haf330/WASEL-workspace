@@ -160,6 +160,9 @@ past `max_input_bytes` and the wake failed. Plan: resend only a shortened answer
 end, with a note of what was left out) plus the problem; offline test; no wording change to
 prompts. Base app `35a8d5a`.
 
+**Result:** fixed in the app; an offline test fails without the fix and passes with it; 2,494
+tests pass. Not checked live.
+
 ## Live coordination load test — intention, 2026-11-18
 
 Owner (haf330): "Yes, build and run" the plan in `live_load_test_plan_2026-11-18.md`. Build a

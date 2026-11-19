@@ -79,7 +79,8 @@ run". Report: ignored `scratch/service-load/live-20261118T233841-live/`. 30 case
   load coordination could slow order chats, and `/health` shows "7 of 4". M139 area (Moustafa).
 - **Finding 2 — one stuck case.** A model answer took about 100 s and did not fit the format;
   the correction resends that answer, which pushed the input past `max_input_bytes`
-  (150,000), so the wake failed (1 of 223). Fix to decide: send a shortened bad answer back.
+  (150,000), so the wake failed (1 of 223). **Fixed** (owner "Yes, fix it", 2026-11-19): a long
+  unusable answer is resent shortened (first 3,000 and last 1,000 characters); offline test.
 - **Test limits:** scripted people answer by keywords, so they repeat answers that do not fit
   the question (one identical driver answer was relayed to the manager twice), and the "2 pm"
   facts clash with the 10:00 clock; three cases ended in a handoff over the call date. Cases
