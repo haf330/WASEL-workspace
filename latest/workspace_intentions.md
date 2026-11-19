@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M143 clean-up — intention, 2026-11-19 (haf330)
+
+Owner: "Yes, clean up". An earlier decision's check does not wake the agent while a newer report
+waits for the manager; the suggestion names the move instead of "Decide whether … arrange the
+next handling". Offline tests, then one replay of R190's story, about USD 0.012. Bases: app
+`c88abd4`, workspace `e9fa719`.
+
 ## New delay after a decision: follow up at once (M143) — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, ask at once". A setback step after the decision keeps the fixed manager update and
