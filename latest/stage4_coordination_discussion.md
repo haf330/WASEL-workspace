@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M140 — ask the merchant before reporting a vague cancellation, 2026-11-19
+
+Owner (haf330): "now fix the merchant question gap" (R168, R172, R173 reported without asking the
+merchant what the customer said; the merchant knew the customer's day). Cancellation card only
+(`decide_13`): the merchant is usually in direct contact with the customer; before reporting, if
+the merchant has not been asked anything and the customer's words leave the next-step limits
+vague, ask the merchant once, openly, what the customer told them. Never ask anyone to choose a
+day or time (unchanged). **Revises** the approved cancellation label P06 ("report" at once when
+accounts agree) for cases where the merchant was never asked; the frozen P06 input already asks
+the merchant, so its label stands. App `ca84965`. Evidence: R174 cancellation set 36 of 36
+acceptable; R176 live play: the merchant was asked, forwarded "next Tuesday", the report named
+it. R175 was a misplay by Claude. Delay cards unchanged.
+
 ## M139 — bounded concurrency and per-person/per-case locking, 2026-11-18
 
 Owner: "ok go", accepting the three bounded-concurrency recommendations (app base `8f9f0d3`).

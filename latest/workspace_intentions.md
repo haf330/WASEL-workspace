@@ -188,6 +188,9 @@ customer told them; still never ask anyone to choose a day or time. Record as a 
 approved cancellation label P06 (report at once). Offline tests, the cancellation set (3 samples)
 and one live play. Base app `c8b88fd`.
 
+**Result:** app `ca84965`, M140. R174 set 36/36; R176 live: merchant asked, "next Tuesday" in
+the report. R175 misplayed by Claude.
+
 ## Natural messages, step by step — intention, 2026-11-19
 
 Owner (haf330): "Yes, build them" for the drafted layouts (NC6–NC13 in

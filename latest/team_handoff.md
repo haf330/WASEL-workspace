@@ -42,6 +42,12 @@ duplicate shipment or reported lock failure. Focused app checks passed (298 test
 and scoped Ruff lint and format). Zero live calls.
 See [the regression and restart checkpoint](../experiments/service-load/results.md).
 
+## M140 merchant question before a vague cancellation report — 2026-11-19 (haf330)
+
+App `ca84965`. Cancellation card asks the merchant once, openly, what the customer said, before
+reporting when the customer's limits are vague (never a day or time). R174 set 36/36; R176 live
+play carried "next Tuesday" into the report. Revises label P06 for never-asked merchants (M140).
+
 ## Natural messages NC6–NC13 built — 2026-11-19 (haf330)
 
 App `6d67215`, `86717ef`, `1c37eef`. Labels once (repeated on late results and with several open
