@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `3c61c17`. Read workspace `main` from Git.
 
+## Early return warning replay, R187 — 2026-11-19 (Moustafa)
+
+On app `3c61c17`, the agent correctly read the 9 a.m. approval, then told the returning driver
+“Please have the parcel ready for the driver.” The play stopped before confirmation. The company
+record matched its initial snapshot. Reported cost USD 0.011107575. [Review](../experiments/coordination-runs/runs/R187-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
+
 ## Early return warning live play, R186 — 2026-11-19 (Moustafa)
 
 On app `3c61c17`, the live replay stopped when the first manager-decision wake timed out after

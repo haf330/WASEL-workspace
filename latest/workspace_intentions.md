@@ -14,6 +14,9 @@ verbatim. Bases are workspace `7da7f0b` and app `3c61c17`. Replay R185 with the 
 send the 8:45 Beirut warning after the confirmed 9 a.m. agreement, and stop at the manager report
 or first material failure. Save the trace and cost. Product code, prompts and policy are out of scope.
 
+**Result.** R187 reached the 9 a.m. approval but stopped on an incorrect instruction to the
+returning driver. The 8:45 warning remains untested. See the run review and exact transcript.
+
 ## Early warning before the approved return — intention, 2026-11-19 (Moustafa)
 
 Owner approved one paid simulator play from workspace `1573675` and application `3c61c17`,
