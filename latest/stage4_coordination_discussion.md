@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## Early replacement time after a decision — 2026-11-19
+
+Owner: “go ahead” on the R195 follow-up. When the driver who agreed to a timed
+step says before its check that they cannot meet the approved time and offers a
+new one, report that change for a manager decision. Keep what the driver says
+attributed. A pending report uses M143's guard against the earlier decision's
+check. Once the manager approves, ask the current driver to perform the updated
+step and check the company record on the schedule calculated from their words.
+A routine update that leaves the plan in place does not need a new decision.
+
 ## M144 — preserve the recipient's task in decision messages, 2026-11-19
 
 Owner: “go ahead” after R187. When a manager assigns work, carry the action, destination and any

@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `b11fc5a`. Read workspace `main` from Git.
 
+## Early change approval — reservation, 2026-11-19 (Moustafa)
+
+Owner approved the R195 follow-up on both `main` branches, app `9287dcd` and
+workspace `0623430`. Moustafa's session owns the early driver offer through
+manager approval and the replacement check. Verification is offline.
+
 ## R195 manager approval follow-up — 2026-11-19 (Moustafa)
 
 On an offline copy of R195 (app `b11fc5a`), the manager's explicit 11 a.m. approval

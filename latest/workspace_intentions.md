@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Make early changes of plan actionable — intention, 2026-11-19 (Moustafa)
+
+Owner: “go ahead” on the R195 follow-up. Reuse the existing manager report and
+approval flow when a driver says they cannot meet the approved time and offers
+a replacement before the company check. Test the 11 a.m. approval, direct driver
+request, 11:30 check and a routine-update control using scripted models. Bases
+are workspace `0623430` and app `9287dcd`, both `main`. Scope is the Stage 4
+delay investigator. No paid play, company integration, or reply-routing change.
+
 ## Manager reply to an early change of plan — intention, 2026-11-19 (Moustafa)
 
 Following R195, check how an explicit 11 a.m. approval is handled when the agent
