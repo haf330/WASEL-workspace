@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Clean outgoing messages — intention, 2026-11-19 (haf330)
+
+Owner approved: code refuses a written message with letters from a script other than Latin or
+Arabic (R184's "ір"), so the writer rewrites it; two general wording principles (an instruction
+is asked as a request; no internal terms such as "holder" to people). One replay of the
+second-decision story, about USD 0.02. Bases: app `452d4d5`, workspace `d2126a1`.
+
 ## Late decided step closes the follow-up — intention, 2026-11-19 (haf330)
 
 Owner approved fixing R182 and one replay of version A. The decision-step reader judges whether
