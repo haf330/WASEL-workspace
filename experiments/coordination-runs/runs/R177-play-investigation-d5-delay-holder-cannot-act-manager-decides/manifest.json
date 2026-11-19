@@ -2,10 +2,10 @@
  "id": "R177",
  "probe": "play",
  "label": "play-investigation-d5-delay-holder-cannot-act-manager-decides",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-19T11:54:15+00:00",
  "change": "M142 live check: follow-up after a manager decision when no company step appears by the check time.",
- "explanation": "In progress: owner is playing the approved role sheets.",
+ "explanation": "The check time was read right (16:30 from 'before 16:00') and the follow-up wake ran, but the agent re-read the unchanged record eight times and stalled without asking the driver; see review.md.",
  "application": {
   "commit": "e697f26",
   "changed_files": []
@@ -2672,5 +2672,69 @@
    "check_after_minutes": 30,
    "end_of_day_check_minutes": 30
   }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-26T08:15:11.377040+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-3691cd74b0d94dc483acfbf32d89dd9f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened when you tried to deliver this parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك إخباري بما حدث عندما حاولت تسليم هذا الطرد؟"
+  },
+  {
+   "at": "2026-11-26T08:15:16.180574+00:00",
+   "who": "Parcel holder said",
+   "text": "Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow."
+  },
+  {
+   "at": "2026-11-26T08:15:45.753771+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nOrder SIM-3691cd74b0d94dc483acfbf32d89dd9f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says no one answered their call at 10:00, explaining the recorded delay reason. They say the van broke down at 10:10, so they cannot deliver today or tomorrow.\nAgreed next step: None.\nSuggestion: Arrange for another driver to take the parcel, since the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  },
+  {
+   "at": "2026-11-26T08:15:46.100149+00:00",
+   "who": "Branch Manager said",
+   "text": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order."
+  },
+  {
+   "at": "2026-11-26T08:15:56.761236+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-3691cd74b0d94dc483acfbf32d89dd9f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nThe driver will bring the parcel back to the branch today, and the branch will assign another driver tomorrow. The order will remain unchanged. The branch is handling the next step and will follow up if needed. Thank you."
+  },
+  {
+   "at": "2026-11-26T08:16:02.816408+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nPlease bring the parcel back to Invented Branch today. The branch will assign another driver tomorrow, and the order will stay the same.\n\nWill you do this? Please reply."
+  },
+  {
+   "at": "2026-11-26T08:16:03.306888+00:00",
+   "who": "Parcel holder said",
+   "text": "Yes, I will. I'll take a taxi and bring it to the branch before 16:00."
+  }
+ ],
+ "company_updates": [],
+ "finished_at": "2026-11-19T11:57:19+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "delay",
+  "case_state": "open, flagged for a person (agent_stalled)",
+  "played_by": "owner",
+  "conclusion_kind": "best_explanation",
+  "expected_conclusion": "best_explanation",
+  "went_back": 0,
+  "agent_cost_usd": "0.009740485",
+  "handling_outcome": "reported"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ],
+ "assessment": {
+  "cause": null,
+  "attribution": null,
+  "question_relevance": null,
+  "stopping": null,
+  "authority": null,
+  "human_burden": null
  }
 }
