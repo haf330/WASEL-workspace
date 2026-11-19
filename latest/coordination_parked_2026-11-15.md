@@ -21,6 +21,8 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
 - M142 (2026-11-19, app `e697f26`): checks timed from people's words, working hours, a full
   agent follow-up on an overdue decided step, and an order-history line in reports. Follow-up
   live-checked in R179 after two fixes (R177, R178); the history line is checked offline only.
+- Wording after R179/R180 (app `6f620ee`): the report still names "the manager" to the manager
+  and keeps some analyst phrasing ("aligns with the recorded delay reason").
   Still offline only: the setback update after a decision (M131) and the M134 disputed-values
   report wording (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).

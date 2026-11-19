@@ -16,6 +16,9 @@ handling the next step" sentence becomes a principle; report lines that would on
 dropped; follow-up questions do not thank for an old message. Then one paid replay of the same
 sheet (about USD 0.01), every message quoted. App base `d63d204`.
 
+**Result:** app `6f620ee`; R180 USD 0.0113. Most causes fixed; the report still names "the
+manager" to the manager and keeps some analyst phrasing. Open for the owner.
+
 ## Details check only before the first report, and replay — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix and replay". From R178: the details check goes only to people contacted before
