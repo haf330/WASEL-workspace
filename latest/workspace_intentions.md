@@ -16,6 +16,13 @@ agent with unchanged company data. Keep the repeatable check under `scratch/`.
 Zero live model calls. Product code, Stage 4 prompts and policy, and
 `wasel_core/coordination/agent.py` stay untouched.
 
+**Result:** On the two pinned baselines, the 08:45 Beirut poll was quiet.
+The early driver reply was saved on the thread and attached to the case. The
+watch shortcut cancelled the reply wake before the investigator ran. The 09:30
+scheduled check reached the investigator with the saved reply. The company
+record was unchanged throughout. Local check and evidence are under
+`scratch/watch-delayed-reply/`. Zero live calls.
+
 ## Windows coordination play setup — intention, 2026-11-19 (Moustafa)
 
 Fix the simulator runner's Windows path serialization and its offline test's

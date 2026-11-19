@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
 
+## Early reply during a watched delay confirmed — 2026-11-19 (Moustafa)
+
+App `6744d00`, workspace baseline `dc2c455`. Offline D5 simulator check.
+`CaseCoordinator._wake` takes its baseline watermark after SQLite attaches the
+reply, then cancels `reply_from_parcel_holder` when the watched timeline and
+watermark are unchanged. The scheduled check still sees the saved message.
+The no-reply control stayed quiet. Repeat locally with
+`scratch/watch-delayed-reply/check.py`. Zero live calls.
+
 ## Windows coordination play setup repaired — 2026-11-19 (Moustafa)
 
 Fresh plays preserve escaped paths in their generated settings. The offline
