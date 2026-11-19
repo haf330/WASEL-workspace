@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Live early offer approval replay — intention, 2026-11-19 (Moustafa)
+
+Owner approved one paid simulator replay on app `c8344fc` and workspace
+`f6d62de`. Follow R195 through the exact 08:45 Beirut driver warning. Verify
+that the report opens a new manager decision in the same turn. If it does,
+approve the 11 a.m. return, confirm only a direct request to the current
+driver, and verify the 11:30 check and retirement of the 9:30 check. Stop at
+that verification or the first material failure. Keep the simulated company
+record unchanged and save the exact conversation, trace, and model cost.
+No product or prompt edits. Publish the reservation before calling a model.
+
 ## Repair Docker CI — intention, 2026-11-19 (Moustafa)
 
 Owner: “go ahead” on the container job repair. Use the checkout pin already
