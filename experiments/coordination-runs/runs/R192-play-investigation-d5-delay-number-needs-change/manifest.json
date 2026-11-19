@@ -2,10 +2,10 @@
  "id": "R192",
  "probe": "play",
  "label": "play-investigation-d5-delay-number-needs-change",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-19T19:42:54+00:00",
  "change": "Live check of the M134 disputed-values report wording; replay of R155 (app bd5c474).",
- "explanation": "In progress: claude-from-approved-sheets is playing the approved role sheets.",
+ "explanation": "M134 disputed-values wording passed live; small slips ('order number needs correction', 'Parcel holder' label in the full report) in review.md.",
  "application": {
   "commit": "bd5c474",
   "changed_files": []
@@ -2665,5 +2665,69 @@
    "check_after_minutes": 30,
    "end_of_day_check_minutes": 30
   }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-26T08:15:18.526463+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened when you called the number on the order?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 111222\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك أن تخبرني ماذا حدث عندما اتصلت بالرقم الموجود على الطلب؟"
+  },
+  {
+   "at": "2026-11-26T08:15:23.172659+00:00",
+   "who": "Parcel holder said",
+   "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+  },
+  {
+   "at": "2026-11-26T08:15:46.469852+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nWhat phone number do you currently have for the customer?"
+  },
+  {
+   "at": "2026-11-26T08:16:09.154089+00:00",
+   "who": "Merchant said",
+   "text": "I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct."
+  },
+  {
+   "at": "2026-11-26T08:17:01.566191+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.\nOn the record: The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222.\nSuggestion: Correct the order phone to 03 112222, then arrange the next delivery using that number.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  },
+  {
+   "at": "2026-11-26T08:17:01.707772+00:00",
+   "who": "Branch Manager said",
+   "text": "details"
+  },
+  {
+   "at": "2026-11-26T08:17:01.733829+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nWASEL report for order SIM-07fc48b967834de6b7ffa612ff40b97e-000001\nCase: 47d7d91b-76f4-4177-aa39-30bd45840ae5\n\nThe delay or clock and the agreement:\nAt 10:00, the record logged step 1 as Delayed, reason “Wrong Number,” detail “A stranger answered the number on the order,” with the driver listed. The driver says a stranger answered the number they called.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says their list showed 03 111222; they called it, and a stranger said it was not the customer. They still have the parcel and have not reached the address. They know no other number and cannot confirm the other details.\n\nThe customer's account:\nThe merchant says the customer still wants the parcel.\n\nWhy it failed:\nThe merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.\n\nThis trip:\nUnknown: the parcel is with the driver, but the order number needs correction before the customer can be reached. No one said whether the driver can go or the customer can receive it today.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nUnknown: no delivery date or time limit was given. The merchant may know the customer's availability, and the driver may know when they can deliver.\n\nWhat you need to decide:\nPlease decide on correcting the order phone to 03 112222 and arrange the next delivery step.\n\nErrors on the record:\n- The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222.\n\nSuggested next move:\nCorrect the order phone to 03 112222, then arrange the next delivery using that number.\n\nWhat each person said:\n- Parcel holder, asked \"Could you tell me what happened when you called the number on the order?\": \"My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details.\"\n- Merchant, asked \"What phone number do you currently have for the customer?\": \"I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct.\"\n\nReply with what should happen."
+  }
+ ],
+ "company_updates": [],
+ "finished_at": "2026-11-19T19:45:25+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "delay",
+  "case_state": "open",
+  "played_by": "claude-from-approved-sheets",
+  "conclusion_kind": "best_explanation",
+  "expected_conclusion": "best_explanation",
+  "went_back": 0,
+  "agent_cost_usd": "0.006076715",
+  "handling_outcome": "reported"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ]
+ ],
+ "assessment": {
+  "cause": null,
+  "attribution": null,
+  "question_relevance": null,
+  "stopping": null,
+  "authority": null,
+  "human_burden": null
  }
 }

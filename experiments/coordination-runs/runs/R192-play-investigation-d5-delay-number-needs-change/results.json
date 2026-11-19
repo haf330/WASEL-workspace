@@ -1,0 +1,1497 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-07fc48b967834de6b7ffa612ff40b97e-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-07fc48b967834de6b7ffa612ff40b97e-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-26T08:00:00.964340Z",
+     "recorded_at": "2026-11-26T08:15:01.371246Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-07fc48b967834de6b7ffa612ff40b97e-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-07fc48b967834de6b7ffa612ff40b97e-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "A stranger answered the number on the order.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-26T08:00:00.964340Z",
+       "reason": "Wrong Number",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5"
+    },
+    "recorded_at": "2026-11-26T08:15:01.371246Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "545e99a0-f044-4216-a382-c80ae39a48f6"
+    },
+    "recorded_at": "2026-11-26T08:15:01.378428Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e"
+    },
+    "recorded_at": "2026-11-26T08:15:01.379699Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the call is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record says a stranger answered the number on the order, but the driver's own account is missing. Ask what happened on that call; his answer could clarify the cause and whether the number needs checking.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened when calling the number on the order.",
+        "question": "Could you tell me what happened when you called the number on the order?",
+        "answers": [
+         {
+          "answer": "A stranger answered.",
+          "changes": "cause",
+          "how": "This supports the recorded outcome and makes checking the merchant's customer number relevant."
+         },
+         {
+          "answer": "It rang, but nobody answered, or it was unavailable.",
+          "changes": "cause",
+          "how": "This would change the explanation and could mean the recorded reason does not describe what happened."
+         },
+         {
+          "answer": "I called a different number, or did not make the call.",
+          "changes": "cause",
+          "how": "This would change which cause needs testing and the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 12.063502958975732,
+       "prompt_tokens": 7150,
+       "completion_tokens": 823,
+       "cached_tokens": 4999,
+       "cache_write_tokens": 2148,
+       "reported_cost_usd": "0.00073029"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:16.710727Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's own account of the call is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record says a stranger answered the number on the order, but the driver's own account is missing. Ask what happened on that call; his answer could clarify the cause and whether the number needs checking.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's account of what happened when calling the number on the order.",
+        "question": "Could you tell me what happened when you called the number on the order?",
+        "answers": [
+         {
+          "answer": "A stranger answered.",
+          "changes": "cause",
+          "how": "This supports the recorded outcome and makes checking the merchant's customer number relevant."
+         },
+         {
+          "answer": "It rang, but nobody answered, or it was unavailable.",
+          "changes": "cause",
+          "how": "This would change the explanation and could mean the recorded reason does not describe what happened."
+         },
+         {
+          "answer": "I called a different number, or did not make the call.",
+          "changes": "cause",
+          "how": "This would change which cause needs testing and the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:16.727914Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "هل يمكنك أن تخبرني ماذا حدث عندما اتصلت بالرقم الموجود على الطلب؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 1.7677729999413714,
+       "prompt_tokens": 177,
+       "completion_tokens": 34,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000347"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:15:18.510704Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "eb379a95-484d-4c4e-be40-d722cae46477",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:15:18.530908Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "546686f2-9337-443e-9857-48b8c52a8b92"
+    },
+    "recorded_at": "2026-11-26T08:15:18.535488Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "546686f2-9337-443e-9857-48b8c52a8b92",
+     "message_id": "eb379a95-484d-4c4e-be40-d722cae46477",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 111222",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "ce24c78813d86c59"
+    },
+    "recorded_at": "2026-11-26T08:15:18.536574Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "546686f2-9337-443e-9857-48b8c52a8b92",
+     "about": "The driver's account of what happened when calling the number on the order.",
+     "question": "Could you tell me what happened when you called the number on the order?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-26T08:15:18.539314Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:18.540533Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "eb379a95-484d-4c4e-be40-d722cae46477",
+     "number": 1
+    },
+    "recorded_at": "2026-11-26T08:15:18.561241Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened on the call is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The company record says a stranger answered the number on the order. The driver's account could clarify what happened and whether the number needs checking; his reply is pending.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.7825992919970304,
+       "prompt_tokens": 7854,
+       "completion_tokens": 241,
+       "cached_tokens": 7037,
+       "cache_write_tokens": 814,
+       "reported_cost_usd": "0.00029292"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:22.362236Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened on the call is still pending.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The company record says a stranger answered the number on the order. The driver's account could clarify what happened and whether the number needs checking; his reply is pending.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:22.382042Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:22.396589Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e",
+     "model_attempts": 4,
+     "model_retries": 1,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.00105791",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 21.020018665934913
+    },
+    "recorded_at": "2026-11-26T08:15:22.398442Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "549e48c6-59c9-4471-8c6c-44ed8787e029"
+    },
+    "recorded_at": "2026-11-26T08:15:23.182846Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e"
+    },
+    "recorded_at": "2026-11-26T08:15:23.184113Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_name",
+       "address",
+       "order_price"
+      ]
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.64451204193756,
+       "prompt_tokens": 481,
+       "completion_tokens": 498,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0002971"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:15:31.854382Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "546686f2-9337-443e-9857-48b8c52a8b92",
+     "message_id": "c1e4834e-1e26-4389-a3f3-5da47d3a8166",
+     "version": "ce24c78813d86c59",
+     "read": {
+      "status": "not_confirmed",
+      "corrections": [],
+      "unconfirmed": [
+       "customer_name",
+       "address",
+       "order_price"
+      ]
+     }
+    },
+    "recorded_at": "2026-11-26T08:15:31.860630Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "c1e4834e-1e26-4389-a3f3-5da47d3a8166",
+     "number": 2
+    },
+    "recorded_at": "2026-11-26T08:15:31.891887Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver confirms he called the number on his list and a stranger answered, so the call result is known. The merchant's number for the customer is the key remaining fact: it will show whether the order number differs from what the merchant has and whether an order change may be needed.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The phone number the merchant currently has for the customer.",
+        "question": "What phone number do you currently have for the customer?",
+        "answers": [
+         {
+          "answer": "The merchant has a different number.",
+          "changes": "manager_decision",
+          "how": "This establishes a mismatch with the number on the order and may require the Branch Manager to decide about changing the order."
+         },
+         {
+          "answer": "The merchant has the same number.",
+          "changes": "cause",
+          "how": "This would not explain why a stranger answered; the number mismatch possibility would remain unestablished."
+         },
+         {
+          "answer": "The merchant does not know or cannot find the number.",
+          "changes": "manager_decision",
+          "how": "The number would remain unknown to reachable parties, for the Branch Manager to consider in deciding what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 14.52004429209046,
+       "prompt_tokens": 8038,
+       "completion_tokens": 1102,
+       "cached_tokens": 4999,
+       "cache_write_tokens": 3036,
+       "reported_cost_usd": "0.00098079"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:46.434731Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver confirms he called the number on his list and a stranger answered, so the call result is known. The merchant's number for the customer is the key remaining fact: it will show whether the order number differs from what the merchant has and whether an order change may be needed.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "merchant",
+        "holder_step": null,
+        "kind": "question",
+        "about": "The phone number the merchant currently has for the customer.",
+        "question": "What phone number do you currently have for the customer?",
+        "answers": [
+         {
+          "answer": "The merchant has a different number.",
+          "changes": "manager_decision",
+          "how": "This establishes a mismatch with the number on the order and may require the Branch Manager to decide about changing the order."
+         },
+         {
+          "answer": "The merchant has the same number.",
+          "changes": "cause",
+          "how": "This would not explain why a stranger answered; the number mismatch possibility would remain unestablished."
+         },
+         {
+          "answer": "The merchant does not know or cannot find the number.",
+          "changes": "manager_decision",
+          "how": "The number would remain unknown to reachable parties, for the Branch Manager to consider in deciding what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:46.457286Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "77a2ecb2-34dc-4cb0-8801-f76f0297de17",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:15:46.472600Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "979ac192-d396-4c84-9182-834aff879f61"
+    },
+    "recorded_at": "2026-11-26T08:15:46.476630Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "merchant",
+     "thread_id": "979ac192-d396-4c84-9182-834aff879f61",
+     "message_id": "77a2ecb2-34dc-4cb0-8801-f76f0297de17",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 111222",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "ce24c78813d86c59"
+    },
+    "recorded_at": "2026-11-26T08:15:46.477615Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "merchant",
+     "thread_id": "979ac192-d396-4c84-9182-834aff879f61",
+     "about": "The phone number the merchant currently has for the customer.",
+     "question": "What phone number do you currently have for the customer?",
+     "question_kind": "question",
+     "holder_step": null
+    },
+    "recorded_at": "2026-11-26T08:15:46.480197Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:46.481249Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "77a2ecb2-34dc-4cb0-8801-f76f0297de17",
+     "number": 3
+    },
+    "recorded_at": "2026-11-26T08:15:46.499418Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his list showed the same number displayed in the order details sent to him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's account does not confirm the customer's correct number; the merchant's reply is pending.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "The phone number the merchant currently has for the customer.",
+        "refs": []
+       }
+      ],
+      "thinking": "The driver says he called the number on his list and a stranger answered; he still has the parcel. The merchant's number is pending. Check the recorded order details to compare the number now and as first submitted, since a difference could establish that the order needs changing.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": "The driver reports that the number on the order reached a stranger; compare the current and originally submitted number while the merchant's answer is pending.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.189249666058458,
+       "prompt_tokens": 8747,
+       "completion_tokens": 597,
+       "cached_tokens": 7518,
+       "cache_write_tokens": 1226,
+       "reported_cost_usd": "0.00052723"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:54.707839Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his list showed the same number displayed in the order details sent to him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's account does not confirm the customer's correct number; the merchant's reply is pending.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": false,
+        "known": false,
+        "part_unknown": "The phone number the merchant currently has for the customer.",
+        "refs": []
+       }
+      ],
+      "thinking": "The driver says he called the number on his list and a stranger answered; he still has the parcel. The merchant's number is pending. Check the recorded order details to compare the number now and as first submitted, since a difference could establish that the order needs changing.",
+      "next": "check",
+      "check": "order_details",
+      "refresh_reason": "The driver reports that the number on the order reached a stranger; compare the current and originally submitted number while the merchant's answer is pending.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:54.733623Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_check",
+    "data": {
+     "tool": "order_details",
+     "result": {
+      "found": true,
+      "current": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 111222",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "originally_submitted": {
+       "customer_name": "Invented Customer",
+       "customer_phone": "03 111222",
+       "address": "Invented street 5, Beirut",
+       "order_price": "30"
+      },
+      "differences": {}
+     },
+     "refused": [],
+     "refresh_reason": "The driver reports that the number on the order reached a stranger; compare the current and originally submitted number while the merchant's answer is pending.",
+     "input_version": "5603108d33fd3fbb"
+    },
+    "recorded_at": "2026-11-26T08:15:54.740363Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:54.741700Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his list showed the number displayed in the order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the number on the order is the customer's current number remains unknown pending the merchant's reply.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver called the number on the order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver says a stranger answered the number on his list, and the order-details check shows that number matches the one currently recorded and originally submitted. The merchant's answer about the number they have for the customer is still pending and could establish whether the order needs changing.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.211148665985093,
+       "prompt_tokens": 9215,
+       "completion_tokens": 645,
+       "cached_tokens": 7733,
+       "cache_write_tokens": 1479,
+       "reported_cost_usd": "0.000585005"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:16:08.394974Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list, and a stranger said it was not the customer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said his list showed the number displayed in the order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "Whether the number on the order is the customer's current number remains unknown pending the merchant's reply.",
+        "kind": "unknown",
+        "refs": [
+         2,
+         3
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver called the number on the order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver says a stranger answered the number on his list, and the order-details check shows that number matches the one currently recorded and originally submitted. The merchant's answer about the number they have for the customer is still pending and could establish whether the order needs changing.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:16:08.415501Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:16:08.426527Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e",
+     "model_attempts": 5,
+     "model_retries": 1,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002390125",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 45.24508333299309
+    },
+    "recorded_at": "2026-11-26T08:16:08.427979Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_merchant",
+     "reference": "7229c32e-688a-4bda-80e3-f783ca9e895a"
+    },
+    "recorded_at": "2026-11-26T08:16:09.165219Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e"
+    },
+    "recorded_at": "2026-11-26T08:16:09.166459Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "corrected",
+      "corrections": [
+       {
+        "field": "customer_phone",
+        "their_value": "03 112222"
+       }
+      ],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.3729111249558628,
+       "prompt_tokens": 480,
+       "completion_tokens": 152,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.000124"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:16:12.559727Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "979ac192-d396-4c84-9182-834aff879f61",
+     "message_id": "b903cd24-339f-4b5b-aa63-ffca048c4c60",
+     "version": "ce24c78813d86c59",
+     "read": {
+      "status": "corrected",
+      "corrections": [
+       {
+        "field": "customer_phone",
+        "their_value": "03 112222"
+       }
+      ],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T08:16:12.564761Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "b903cd24-339f-4b5b-aa63-ffca048c4c60",
+     "number": 4
+    },
+    "recorded_at": "2026-11-26T08:16:12.594606Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list; a stranger said it was not the customer. He still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he does not know another number and cannot confirm the other order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant said they typed 03 111222 on submission, but their chat with the customer shows 03 112222; they said they mistyped it.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant said the customer still wants the parcel and that the address and amount are correct.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The order details tool shows the current and originally submitted phone number as 03 111222, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The order phone number needs changing before the driver can call the number the merchant says they have for the customer; the Branch Manager must decide and arrange the next step.",
+        "kind": "judgment",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver called the number on the order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What phone number does the merchant currently have for the customer?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the merchant's reply establish that the submitted phone number was mistyped; the merchant reports the customer's number as 03 112222 and says the customer still wants the parcel. The order still shows 03 111222, so this is an order-change report. The Branch Manager must decide and arrange the phone correction and next delivery step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.271902958047576,
+       "prompt_tokens": 9383,
+       "completion_tokens": 865,
+       "cached_tokens": 7733,
+       "cache_write_tokens": 1647,
+       "reported_cost_usd": "0.000716005"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:16:23.891923Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company step 1 records that a stranger answered the number on the order; the listed holder is the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number shown on his list; a stranger said it was not the customer. He still has the parcel and has not reached the address.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said he does not know another number and cannot confirm the other order details.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The merchant said they typed 03 111222 on submission, but their chat with the customer shows 03 112222; they said they mistyped it.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The merchant said the customer still wants the parcel and that the address and amount are correct.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The order details tool shows the current and originally submitted phone number as 03 111222, with no recorded differences.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The order phone number needs changing before the driver can call the number the merchant says they have for the customer; the Branch Manager must decide and arrange the next step.",
+        "kind": "judgment",
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened when the driver called the number on the order?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What phone number does the merchant currently have for the customer?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         4
+        ]
+       }
+      ],
+      "thinking": "The driver's account and the merchant's reply establish that the submitted phone number was mistyped; the merchant reports the customer's number as 03 112222 and says the customer still wants the parcel. The order still shows 03 111222, so this is an order-change report. The Branch Manager must decide and arrange the phone correction and next delivery step.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "order_change"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:16:23.917553Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_delay": "At 10:00, the record logged step 1 as Delayed, reason “Wrong Number,” detail “A stranger answered the number on the order,” with the driver listed. The driver says a stranger answered the number they called.",
+      "driver_account": "The driver says their list showed 03 111222; they called it, and a stranger said it was not the customer. They still have the parcel and have not reached the address. They know no other number and cannot confirm the other details.",
+      "customer_account": "The merchant says the customer still wants the parcel.",
+      "cause": "The merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.",
+      "this_trip": "Unknown: the parcel is with the driver, but the order number needs correction before the customer can be reached. No one said whether the driver can go or the customer can receive it today.",
+      "requests_and_results": "None.",
+      "limits": "Unknown: no delivery date or time limit was given. The merchant may know the customer's availability, and the driver may know when they can deliver.",
+      "decision_needed": "Please decide on correcting the order phone to 03 112222 and arrange the next delivery step.",
+      "record_errors": [
+       "The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222."
+      ],
+      "differences": [],
+      "suggestion": "Correct the order phone to 03 112222, then arrange the next delivery using that number.",
+      "if_no_response": null,
+      "agreement": "None"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 28.258641958003864,
+       "prompt_tokens": 6022,
+       "completion_tokens": 2072,
+       "cached_tokens": 0,
+       "cache_write_tokens": 6019,
+       "reported_cost_usd": "0.001788675"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:17:01.524748Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "report_details",
+    "data": {
+     "text": "SIMULATED - no real delivery\nWASEL report for order SIM-07fc48b967834de6b7ffa612ff40b97e-000001\nCase: 47d7d91b-76f4-4177-aa39-30bd45840ae5\n\nThe delay or clock and the agreement:\nAt 10:00, the record logged step 1 as Delayed, reason “Wrong Number,” detail “A stranger answered the number on the order,” with the driver listed. The driver says a stranger answered the number they called.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says their list showed 03 111222; they called it, and a stranger said it was not the customer. They still have the parcel and have not reached the address. They know no other number and cannot confirm the other details.\n\nThe customer's account:\nThe merchant says the customer still wants the parcel.\n\nWhy it failed:\nThe merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.\n\nThis trip:\nUnknown: the parcel is with the driver, but the order number needs correction before the customer can be reached. No one said whether the driver can go or the customer can receive it today.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nUnknown: no delivery date or time limit was given. The merchant may know the customer's availability, and the driver may know when they can deliver.\n\nWhat you need to decide:\nPlease decide on correcting the order phone to 03 112222 and arrange the next delivery step.\n\nErrors on the record:\n- The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222.\n\nSuggested next move:\nCorrect the order phone to 03 112222, then arrange the next delivery using that number.\n\nWhat each person said:\n- Parcel holder, asked \"Could you tell me what happened when you called the number on the order?\": \"My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details.\"\n- Merchant, asked \"What phone number do you currently have for the customer?\": \"I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct.\"\n\nReply with what should happen."
+    },
+    "recorded_at": "2026-11-26T08:17:01.560979Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "40918c87-4277-46d2-899a-846f4888a68f",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:17:01.568527Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:17:01.572753Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e",
+     "model_attempts": 5,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002628680",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 52.40883579198271
+    },
+    "recorded_at": "2026-11-26T08:17:01.573859Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "6a05fe58-b9bd-47f6-8d80-330d9e57d92a"
+    },
+    "recorded_at": "2026-11-26T08:17:01.721662Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e"
+    },
+    "recorded_at": "2026-11-26T08:17:01.723022Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "e41a2746-a0db-4a6a-b1c0-2d072a741fb5",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:17:01.735876Z"
+   },
+   {
+    "case_id": "47d7d91b-76f4-4177-aa39-30bd45840ae5",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:7aa73b0d3b3e",
+     "model_attempts": 0,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 0.015375374932773411
+    },
+    "recorded_at": "2026-11-26T08:17:01.737014Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-26T08:15:18.526463+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened when you called the number on the order?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 111222\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك أن تخبرني ماذا حدث عندما اتصلت بالرقم الموجود على الطلب؟"
+   },
+   {
+    "at": "2026-11-26T08:15:23.172659+00:00",
+    "who": "Parcel holder said",
+    "text": "My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details."
+   },
+   {
+    "at": "2026-11-26T08:15:46.469852+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nWhat phone number do you currently have for the customer?"
+   },
+   {
+    "at": "2026-11-26T08:16:09.154089+00:00",
+    "who": "Merchant said",
+    "text": "I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct."
+   },
+   {
+    "at": "2026-11-26T08:17:01.566191+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nOrder SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.\nOn the record: The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222.\nSuggestion: Correct the order phone to 03 112222, then arrange the next delivery using that number.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "at": "2026-11-26T08:17:01.707772+00:00",
+    "who": "Branch Manager said",
+    "text": "details"
+   },
+   {
+    "at": "2026-11-26T08:17:01.733829+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWASEL report for order SIM-07fc48b967834de6b7ffa612ff40b97e-000001\nCase: 47d7d91b-76f4-4177-aa39-30bd45840ae5\n\nThe delay or clock and the agreement:\nAt 10:00, the record logged step 1 as Delayed, reason “Wrong Number,” detail “A stranger answered the number on the order,” with the driver listed. The driver says a stranger answered the number they called.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says their list showed 03 111222; they called it, and a stranger said it was not the customer. They still have the parcel and have not reached the address. They know no other number and cannot confirm the other details.\n\nThe customer's account:\nThe merchant says the customer still wants the parcel.\n\nWhy it failed:\nThe merchant says they mistyped the number when submitting the order; their chat with the customer shows 03 112222. The driver says a stranger answered 03 111222, which explains the recorded delay.\n\nThis trip:\nUnknown: the parcel is with the driver, but the order number needs correction before the customer can be reached. No one said whether the driver can go or the customer can receive it today.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nUnknown: no delivery date or time limit was given. The merchant may know the customer's availability, and the driver may know when they can deliver.\n\nWhat you need to decide:\nPlease decide on correcting the order phone to 03 112222 and arrange the next delivery step.\n\nErrors on the record:\n- The merchant says the recorded phone, 03 111222, is wrong; they say the customer's number is 03 112222. The order still shows 03 111222.\n\nSuggested next move:\nCorrect the order phone to 03 112222, then arrange the next delivery using that number.\n\nWhat each person said:\n- Parcel holder, asked \"Could you tell me what happened when you called the number on the order?\": \"My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details.\"\n- Merchant, asked \"What phone number do you currently have for the customer?\": \"I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct.\"\n\nReply with what should happen."
+   }
+  ]
+ }
+]
