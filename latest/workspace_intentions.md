@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Setback after a decision, live — intention, 2026-11-19 (haf330)
+
+Owner approved one paid run (open item 2, first part): the delayed-parcel story to the manager's
+first decision and the driver's yes, then a new `Delayed` step on the record before the check.
+Expected: the manager gets the setback update, the case stays open and watched, nothing closes.
+No code change. Bases: app `06df339`, workspace `7955417`. About USD 0.01–0.02.
+
 ## No second greeting, no stale thanks — intention, 2026-11-19 (haf330)
 
 Owner: "fix the first 2 slips, the third is not an issue" (R185). The decider is told code adds
