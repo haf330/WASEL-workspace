@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Disputed details, live — intention, 2026-11-19 (haf330)
+
+Owner: "Run the disputed-details check". One paid replay of R155's wrong-number delay story
+(`d5-delay-number-needs-change`) to check the M134 report wording: a value someone says is wrong is
+written as what they say the right value is, and the record stays unchanged until the manager
+approves. No code change. Bases: app `bd5c474`, workspace `52f1e8a`. About USD 0.01.
+
 ## Keep manager instructions tied to the recipient (M144) — intention, 2026-11-19 (Moustafa)
 
 Fix R187's decision-message handoff and test both a branch return and a pickup handoff offline.
