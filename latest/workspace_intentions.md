@@ -16,6 +16,13 @@ Talabetak's system at once. Scope now: design and settle choices with the owner 
 product change until agreed. App base `ca84965`, workspace base `6003d57`. Live checks need
 their own go-ahead.
 
+**Build authorized** (owner "Yes, build it", after M142 choices 1–6 were recorded): time windows
+read from people's words for agreements and manager decisions; checks after the latest time
+(20:30 for end-of-day windows); no timed message 21:00–08:00 Beirut; a full agent turn on an
+overdue step; changes after a decision go to the manager; a code-built earlier-delays and
+cancellations line in every manager report. Offline tests first; paid plays one at a time
+with the owner's go-ahead. Workspace base `e296ec1`.
+
 ## Coordination reply latency at 8/4 — intention, 2026-11-19
 
 Request (Moustafa): measure accepted reply to expected outbound delivery at 8/4,
