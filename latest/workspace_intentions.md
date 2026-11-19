@@ -18,6 +18,13 @@ and repeat targeted app and M139 cap/restart checks. Publish only on a passing
 250 ms receipt p95 guard and passing correctness checks. Excludes worker tuning,
 prompts, layouts, service-acceptance and live provider calls.
 
+## Same-turn re-read fix and R177 replay — intention, 2026-11-19 (haf330)
+
+Owner: "Yes, fix and replay". General fix from R177: within one agent turn, a second read of the
+same company tool with unchanged inputs is refused (choose another action), and tool results show
+when they were read. Then one paid replay of the same sheet (about USD 0.01), every message quoted.
+App base `e697f26`.
+
 ## M142 live play: follow-up after a manager decision — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, run it" (one paid play, under USD 0.01). Sheet
