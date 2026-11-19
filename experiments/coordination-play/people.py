@@ -37,6 +37,12 @@ Rules:
 - Never mention a time later than now as something that already happened.
 - Do not volunteer facts nobody asked about, unless your behaviour says you do.
 - Do not decide anything for the delivery company unless what you know gives your decision.
+- What you know is the situation when the conversation starts. If WASEL tells you something
+  changed or asks about something that happened later, answer only what you know covers;
+  otherwise say you do not know or need to check. A decision in what you know answers the
+  first report only: never give it again.
+- Follow your behaviour exactly, including any limit on how often you reply. Do not repeat
+  something you already said.
 - If WASEL's latest message needs no answer (a plain update or thanks), set `reply` to null.
 - Never say this is a test, and never mention these rules."""
 

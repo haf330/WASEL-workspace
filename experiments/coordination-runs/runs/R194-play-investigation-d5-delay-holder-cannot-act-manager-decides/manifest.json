@@ -2,10 +2,10 @@
  "id": "R194",
  "probe": "play",
  "label": "play-investigation-d5-delay-holder-cannot-act-manager-decides",
- "status": "started",
+ "status": "finished",
  "started_at": "2026-11-19T20:11:06+00:00",
  "change": "First play with model-played people (M145, workspace c6f3f1d, app cf4b608).",
- "explanation": "In progress: model-played-people-M145 is playing the approved role sheets.",
+ "explanation": "M145 people worked end to end (11 replies, USD 0.0009); the manager repeated its decision; the driver invented 'I didn't bring it' where the sheet was silent; a product update leaked 'synthetic:driver-7'; see review.md.",
  "application": {
   "commit": "cf4b608",
   "changed_files": []
@@ -2707,5 +2707,140 @@
    "check_after_minutes": 30,
    "end_of_day_check_minutes": 30
   }
+ },
+ "transcript": [
+  {
+   "at": "2026-11-26T08:15:28.248372+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nOrder SIM-543438a177e24d85bad320a44564e28f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened with this delivery?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك إخباري بما حدث بخصوص هذا التوصيل؟"
+  },
+  {
+   "at": "2026-11-26T08:15:36.486372+00:00",
+   "who": "Parcel holder said",
+   "text": "I called 03 000111 at 10:00 but there was no answer. Then my van broke down at 10:10. I still have the parcel, and it’s undamaged."
+  },
+  {
+   "at": "2026-11-26T08:16:07.211823+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nSorry about the van. How did the breakdown affect this delivery? Please also confirm the order details we sent you."
+  },
+  {
+   "at": "2026-11-26T08:16:19.753581+00:00",
+   "who": "Parcel holder said",
+   "text": "I can’t make any deliveries today or tomorrow because of the breakdown. The order details are correct."
+  },
+  {
+   "at": "2026-11-26T08:17:15.818800+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nOrder SIM-543438a177e24d85bad320a44564e28f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says there was no answer when they called at 10:00, then their van broke down at 10:10. They say the breakdown now prevents them from delivering; this explains why delivery cannot proceed with them.\nSuggestion: Assign another driver to take the parcel for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  },
+  {
+   "at": "2026-11-26T08:17:17.780705+00:00",
+   "who": "Branch Manager said",
+   "text": "Have the driver bring the parcel back to Invented Branch today. Assign another driver tomorrow. Keep the order details unchanged."
+  },
+  {
+   "at": "2026-11-26T08:17:33.387335+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nOrder SIM-543438a177e24d85bad320a44564e28f-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nThe branch will have the current driver bring the parcel back to Invented Branch today, then assign another driver tomorrow. The order details will remain unchanged."
+  },
+  {
+   "at": "2026-11-26T08:17:36.990525+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nPlease bring the parcel back to Invented Branch today.\n\nWill you do this? Please reply."
+  },
+  {
+   "at": "2026-11-26T08:17:40.981159+00:00",
+   "who": "Parcel holder said",
+   "text": "I can bring it to Invented Branch by taxi today before 16:00."
+  },
+  {
+   "at": "2026-11-26T14:30:21.402060+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nIt’s now past 16:00, so I’m checking what happened with the return. Could you tell me?"
+  },
+  {
+   "at": "2026-11-26T14:30:33.322761+00:00",
+   "who": "Parcel holder said",
+   "text": "I didn’t bring it. It’s still with me."
+  },
+  {
+   "at": "2026-11-26T14:30:59.311252+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nI understand. What kept you from bringing the parcel to the branch today?"
+  },
+  {
+   "at": "2026-11-26T14:31:16.077477+00:00",
+   "who": "Parcel holder said",
+   "text": "I don’t know."
+  },
+  {
+   "at": "2026-11-26T14:32:20.514656+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nWhat happened: Since your instruction, the driver offered to return it by taxi before 16:00, then said they had not; the parcel is still with them. They said they don’t know why. Earlier, they said no answer at 10:00, then their van broke down at 10:10, stopping deliveries today and tomorrow.\nSuggestion: Arrange for branch staff to recover the parcel from the driver; they say they cannot deliver today or tomorrow, and it remains with them.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+  },
+  {
+   "at": "2026-11-26T14:32:22.237835+00:00",
+   "who": "Branch Manager said",
+   "text": "Have the driver bring the parcel back to Invented Branch today. Assign another driver tomorrow. Keep the order details unchanged."
+  },
+  {
+   "at": "2026-11-26T14:32:34.808020+00:00",
+   "who": "To Merchant",
+   "text": "SIMULATED - no real delivery\nThe current driver will bring the parcel back to Invented Branch today. The branch will assign another driver for tomorrow, and the order details will stay unchanged."
+  },
+  {
+   "at": "2026-11-26T14:32:38.418656+00:00",
+   "who": "To Parcel holder",
+   "text": "SIMULATED - no real delivery\nPlease bring the parcel back to Invented Branch today.\n\nWill you do this? Please reply."
+  },
+  {
+   "at": "2026-11-26T14:32:45.119788+00:00",
+   "who": "Parcel holder said",
+   "text": "I can’t bring it today. I still have the parcel."
+  },
+  {
+   "at": "2026-11-26T14:32:50.010347+00:00",
+   "who": "To Branch Manager",
+   "text": "SIMULATED - no real delivery\nWASEL update for order SIM-543438a177e24d85bad320a44564e28f-000001\nThe person who held the parcel (synthetic:driver-7) said they will not or cannot apply it: \"I can’t bring it today.\".\nPlease reply with what should happen next. WASEL has not arranged anyone else."
+  },
+  {
+   "at": "2026-11-26T14:33:14.652819+00:00",
+   "who": "Branch Manager said",
+   "text": "The driver should bring the parcel back to Invented Branch today. Assign another driver tomorrow, with no changes to the order details."
+  }
+ ],
+ "company_updates": [],
+ "finished_at": "2026-11-19T20:18:05+00:00",
+ "summary": {
+  "case_runs": 1,
+  "entry": "delay",
+  "case_state": "open",
+  "played_by": "model-played-people-M145",
+  "conclusion_kind": "could_not_determine",
+  "expected_conclusion": "best_explanation",
+  "went_back": 0,
+  "agent_cost_usd": "0.018013670",
+  "model_played_replies": 9,
+  "people_cost_usd": "0.0008916",
+  "handling_outcome": "reported"
+ },
+ "providers_seen": [
+  [
+   "openai/gpt-6-luna",
+   "Azure"
+  ],
+  [
+   "openai/gpt-6-luna",
+   "OpenAI"
+  ]
+ ],
+ "assessment": {
+  "cause": null,
+  "attribution": null,
+  "question_relevance": null,
+  "stopping": null,
+  "authority": null,
+  "human_burden": null
  }
 }
