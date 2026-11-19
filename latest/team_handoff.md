@@ -39,8 +39,9 @@ the manager accepts any change. Timed reminders, silence and timeline checks nev
 21:00–08:00 Beirut. Manager reports start with a code-written line of earlier delays and
 cancellations. Owner fact: driver-app actions reach Talabetak's record at once. Revises M131 and
 M137. 2,528 app tests and 27 play-runner tests (one play test updated for the new first check);
-offline only, no live call. Next: one paid play each for the follow-up and the history line, with
-the owner's go-ahead.
+offline only. **R177 live play:** check time read right (16:30 from "before 16:00"), but the
+follow-up re-read the unchanged record eight times and stalled (`agent_stalled`) without asking
+the driver. Fix (refuse a same-wake re-read of an unchanged record) awaits the owner.
 
 ## M141 router "which order?" rate accepted — 2026-11-19 (haf330)
 

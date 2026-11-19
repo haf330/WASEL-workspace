@@ -26,6 +26,9 @@ the decision and the driver's yes, adds no company step, lets the check time pas
 driver's follow-up answer. That answer is beyond the sheet and will be stated in the review.
 Quote every agent message word for word.
 
+**Result:** R177. Check time read right (16:30); the follow-up wake re-read the unchanged record
+eight times and stalled without asking the driver. USD 0.0097. Fix proposed, not made.
+
 ## Flexible, working-hours-aware coordination timing — intention, 2026-11-19 (haf330)
 
 Request (owner): follow-ups should take their time from the words of the decision or
