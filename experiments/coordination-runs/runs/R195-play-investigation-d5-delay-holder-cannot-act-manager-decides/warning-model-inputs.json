@@ -1,0 +1,355 @@
+[
+  {
+    "schema": "investigation_read_confirmation",
+    "started_beirut": "2026-11-27T08:45:01.448305+02:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "{\"details_sent\": {\"customer_name\": \"Invented Customer\", \"customer_phone\": \"03 000111\", \"address\": \"Invented street 5, Beirut\", \"order_price\": \"30\"}, \"reply\": \"I can’t make it by nine. I still have the parcel and can bring it by eleven.\"}"
+      }
+    ]
+  },
+  {
+    "schema": "investigation_decide_delay",
+    "started_beirut": "2026-11-27T08:45:05.918768+02:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"case_file\": \"The case file comes in parts: this background, then each message of `messages` as its own part, then the current state. Together they are one case file.\", \"rules_card\": \"delay\", \"playbook\": {\"recorded_reason\": \"No Answer\", \"draft_status\": \"DRAFT: requires owner approval before live use. Simulator assumptions; T009 open.\", \"first\": \"Ask the current holder for their own account. Branch staff give facts only.\", \"matching_cancellation_reasons\": [\"No Answer\", \"Wrong Number\", \"Customer refused\", \"Address not found\", \"Customer not at address\", \"Numerous Postpone (Pattern D; postponed draft below)\"], \"possible_causes\": [{\"id\": \"C_NO_ATTEMPT\", \"cause\": \"A barrier prevented a delivery attempt; a missing visit alone does not establish this\", \"tests\": [{\"id\": \"E5\", \"question\": \"Whether the driver went to the address\", \"who\": \"parcel_holder\", \"only_when\": \"his own account does not already say\"}, {\"id\": \"E8\", \"question\": \"Whether the driver called or spoke to the customer\", \"who\": \"parcel_holder\", \"only_when\": \"his own account does not already say\"}, {\"id\": \"E3\", \"question\": \"Why he neither went nor called\", \"who\": \"parcel_holder\", \"only_when\": \"he neither went nor called\"}]}, {\"id\": \"C_NO_PARCEL\", \"cause\": \"The parcel was not with the driver\", \"tests\": [{\"id\": \"E4\", \"question\": \"Whether the parcel is physically with him\", \"who\": \"parcel_holder\", \"only_when\": \"he neither went nor called, or says he cannot go, or says the parcel is not with him\"}], \"when_established\": \"This settles the case on its own: stop testing the other causes. Ask where the parcel is, as far as he knows; then apply the delay report/quiet-wait rules.\", \"settles_on_its_own\": true}, {\"id\": \"C_NUMBER\", \"cause\": \"The number called was not the number on the order\", \"tests\": [{\"id\": \"K1\", \"question\": \"Which number the driver called\", \"who\": \"parcel_holder\", \"only_when\": \"the customer's side says nobody called, or something else suggests he dialled another number\"}, {\"id\": \"K2\", \"question\": \"Where he took that number from: the order list or his own phone\", \"who\": \"parcel_holder\", \"only_when\": \"the customer's side says nobody called, or something else suggests he dialled another number\"}], \"when_established\": \"Ask him to call the number on the order and tell you the result; then apply the delay report/quiet-wait rules.\"}, {\"id\": \"C_HOUR\", \"cause\": \"The calls came at a time the customer could not answer\", \"tests\": [{\"id\": \"N5\", \"question\": \"At what time of day he called\", \"who\": \"parcel_holder\", \"only_when\": \"he called\"}, {\"id\": \"C1\", \"question\": \"What the customer says happened, through the merchant\", \"who\": \"merchant\", \"only_when\": \"the customer's account is not already known\"}], \"when_established\": \"Ask the driver once whether he can come at a time the customer said they can answer or receive it, judging today from the current time; then apply the delay report/quiet-wait rules.\"}, {\"id\": \"C_PHONE\", \"cause\": \"The customer's phone was off, busy or out of service\", \"tests\": [{\"id\": \"K3\", \"question\": \"What happened on the call: rang with no answer, switched off, busy, or out of service\", \"who\": \"parcel_holder\", \"only_when\": \"he called and the customer's side does not already explain the missed call\"}]}], \"note\": \"Ask the merchant only when a relevant test needs their information. Follow the selected delay card for reporting or quiet watching.\"}, \"role_limits\": {\"merchant\": {\"can\": [\"state the order details and what they agreed with the customer\", \"pass on the customer's words or ask the customer for a missing answer\", \"explain their rejection of the cancellation and propose how to handle the problem\"], \"cannot\": [\"arrange, schedule or assign our delivery, route or driver\", \"change company records through WASEL; a stated agreement or proposal is not authorization to execute a change\"]}, \"parcel_holder\": {\"can\": [\"describe their own actions, information and limits, including where the parcel is as far as they know\", \"pass on what the customer or another person told them, keeping that source clear\", \"say whether a delivery on this trip is workable\", \"call the number on the order and report the result, when the number they called was not that one or after the number was corrected\"], \"cannot\": [\"arrange or assign a delivery, route, driver or return for WASEL\", \"coordinate warehouse or branch handling for WASEL\", \"change company records or cancel the order through WASEL\"]}, \"branch_manager\": {\"can\": [\"know or obtain facts beyond WASEL's report\", \"decide what happens next and arrange later deliveries, routes, drivers, warehouse handling and returns\", \"ask WASEL to obtain more information before deciding\"], \"cannot\": []}, \"customer\": {\"can\": [\"have their words passed on by the merchant or a parcel holder\"], \"cannot\": [\"be contacted by WASEL\"]}, \"wasel\": {\"can\": [\"use its tools and ask the merchant or parcel holders for relevant facts and handling proposals\", \"request only a call to the number on the order before the manager decides, when the driver called another number or after the number was corrected\", \"report facts, limits, uncertainty and the decision needed to the Branch Manager\", \"communicate the manager's decision and obtain follow-through within these role limits\"], \"cannot\": [\"decide, arrange, promise or negotiate an order change or concession\", \"treat a person's proposal or agreement as permission to change records or instruct delivery\", \"change company records or contact the customer\", \"inspect a parcel, warehouse or branch; it learns from people's accounts and tool results\"]}}, \"record_shows\": {\"parcel_with\": {\"kind\": \"person\", \"name\": \"Invented Driver\"}, \"note\": \"What the company system shows; use it as the starting point. When the accounts do not explain the failure, consider whether a recorded fact behind your next step needs checking.\"}, \"case\": {\"order\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"trigger\": \"delay\", \"opened_at\": \"2026-11-26T08:15:05.095229+00:00\", \"steps_at_opening\": 1, \"flagged\": null, \"current_order\": {\"number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"delivery_branch\": \"fixture-branch\", \"delay_count\": 1, \"request_cancel_count\": 0, \"steps\": [{\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\", \"recorded_at_local\": \"Thursday 26 November, 10:00\"}], \"new_steps_since_last_wake\": []}}, \"opening_messages\": {\"what_triggered_this_case\": [{\"merchant_id\": \"fixture-merchant\", \"company_order_number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"trigger\": \"delay\", \"trigger_reference\": \"sim-delay:SIM-335617e0a6cb48089e8a29374c30a0e5-000001:1\", \"step_sequence\": 1, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"recorded_at\": \"2026-11-26T08:15:05.095229Z\", \"data\": {\"event_reference\": \"sim-delay:SIM-335617e0a6cb48089e8a29374c30a0e5-000001:1\", \"sequence\": 1, \"company_order_number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"merchant_id\": \"fixture-merchant\", \"step\": {\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"assigner\": null, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\"}, \"source_reference\": \"simulator:order-steps\"}, \"case_id\": \"83e84a7d-efee-44e3-87dd-0185914f669d\"}]}, \"people\": {\"merchant\": {\"can_be_contacted\": true, \"language_known\": true}, \"branch_manager\": {\"can_be_contacted\": true, \"language_known\": true}, \"people_who_held_the_parcel\": [{\"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"holder_step\": 1, \"status_at_that_step\": \"Delayed\", \"holds_it_now\": true, \"can_be_contacted\": true, \"language_known\": true}]}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 1, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\\n• Customer: Invented Customer\\n• Phone: 03 000111\\n• Address: Invented street 5, Beirut\\n• Amount to collect: 30\\n\\nCan you tell me what happened when you tried to deliver this order?\\n\\n— — —\\n\\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\\n• الزبون: Invented Customer\\n• الهاتف: 03 000111\\n• العنوان: Invented street 5, Beirut\\n• المبلغ المطلوب: 30\\n\\nهل يمكنك أن تخبرني ماذا حدث عندما حاولت توصيل هذا الطلب؟\", \"send_state\": \"sent\", \"message_id\": \"1b9f2659-cfd6-4158-8e73-db11e701526a\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 2, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow.\", \"message_id\": \"4946397f-1e50-47f7-b9c8-629927ca5abd\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 3, \"to\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"send_state\": \"sent\", \"message_id\": \"578ea8b1-c3f2-4639-801f-c92f40a69ef2\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 4, \"from\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.\", \"message_id\": \"676875d4-3835-40c0-ac57-513049bcabab\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 5, \"to\": \"merchant\", \"who\": \"fixture-merchant-sender\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nThe order will remain unchanged. The branch will assign another driver tomorrow.\", \"send_state\": \"sent\", \"message_id\": \"584d1cb1-ce00-4d35-a971-861455663d7e\", \"thread_id\": \"a101b787-091c-430b-8f28-308d0066aba1\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 6, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"The Branch Manager has decided the parcel should be returned to Invented Branch today.\\n\\nWill you do this? Please reply.\", \"send_state\": \"sent\", \"message_id\": \"6ae3fe83-b11c-46bf-a27f-10faa034454f\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 7, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\", \"message_id\": \"960f21d0-cf3c-48af-9d9a-968262cf9f81\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 8, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:30\", \"text\": \"It’s past the time you mentioned. What happened with bringing the parcel to the branch?\", \"send_state\": \"sent\", \"message_id\": \"a145213d-61d4-4ded-9bdd-881f0ef0f953\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 9, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:30\", \"text\": \"Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am.\", \"message_id\": \"3ee98bf3-06ca-4a31-b43d-729ae6d9f93d\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 10, \"to\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"What happened: Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10.\\nSuggestion: Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"send_state\": \"sent\", \"message_id\": \"9667ebb7-f136-4b6e-9051-54bb981a1ee4\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 11, \"from\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is.\", \"message_id\": \"e0dce127-80ba-4416-a889-96723d87afef\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 12, \"to\": \"merchant\", \"who\": \"fixture-merchant-sender\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"The driver will bring the parcel back to Invented Branch by 9 a.m. tomorrow. The branch will arrange onward delivery once it’s back, and the order will remain unchanged.\", \"send_state\": \"sent\", \"message_id\": \"248d1fc3-dfab-4080-a755-dc07e6081928\", \"thread_id\": \"a101b787-091c-430b-8f28-308d0066aba1\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 13, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Thanks for letting me know. Please bring the parcel back to Invented Branch tomorrow by 9 a.m.\\n\\nWill you do this? Please reply.\", \"send_state\": \"sent\", \"message_id\": \"55411647-3d78-4119-98af-dbd075cafb6b\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 14, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Yes, I can bring it to the branch by 9 a.m.\", \"message_id\": \"8c345f42-cb1a-476c-a3a4-8e22ca981a80\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 15, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Friday 27 November, 08:45\", \"text\": \"I can’t make it by nine. I still have the parcel and can bring it by eleven.\", \"message_id\": \"17208d2c-8aeb-484a-9f38-2dac8c9560d0\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"current_state\": {\"wake\": {\"reason\": \"reply_from_parcel_holder\"}, \"follow_through\": [{\"role\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"state\": \"will_apply\", \"words\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\"}, {\"role\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"state\": \"will_apply\", \"words\": \"Yes, I can bring it to the branch by 9 a.m.\"}], \"now_local\": \"Friday 27 November, 08:45\", \"confirmations\": [{\"role\": \"parcel_holder\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"details_sent\": {\"customer_name\": \"Invented Customer\", \"customer_phone\": \"03 000111\", \"address\": \"Invented street 5, Beirut\", \"order_price\": \"30\"}, \"version\": \"2b814451ff0c9a71\", \"status\": \"confirmed\", \"status_for_sent_details\": \"confirmed\", \"corrections\": [], \"source_message_id\": \"4946397f-1e50-47f7-b9c8-629927ca5abd\"}], \"waiting_for\": [], \"stage\": \"decided\", \"agreed_next_step\": null, \"report_required\": \"cannot_or_silent\", \"tool_results\": {\"order_steps\": {\"number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"delivery_branch\": \"fixture-branch\", \"delay_count\": 1, \"request_cancel_count\": 0, \"steps\": [{\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\"}], \"new_steps_since_last_wake\": []}}, \"tool_results_read_at\": {\"order_steps\": \"Thursday 26 November, 16:30\"}, \"stale_tool_results\": [], \"send_issues\": [], \"your_notes\": [{\"text\": \"The Branch Manager directed the driver to return the parcel to the branch today, and the driver agreed to bring it before 16:00.\", \"kind\": \"said\", \"refs\": [{\"message\": 4, \"from\": \"branch_manager\", \"message_id\": \"676875d4-3835-40c0-ac57-513049bcabab\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\", \"who\": \"synthetic:fixture-branch-manager\", \"holder_step\": null}, {\"message\": 7, \"from\": \"parcel_holder\", \"message_id\": \"960f21d0-cf3c-48af-9d9a-968262cf9f81\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"The driver says they could not find a taxi this afternoon; the parcel is still with them and is fine. They say they can bring it to the branch tomorrow at 9 am.\", \"kind\": \"said\", \"refs\": [{\"message\": 9, \"from\": \"parcel_holder\", \"message_id\": \"3ee98bf3-06ca-4a31-b43d-729ae6d9f93d\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"The manager-decided return was not completed by the agreed time, and the company record has no newer step showing it happened. The driver’s proposed time tomorrow is not yet a manager-approved plan.\", \"kind\": \"judgment\", \"refs\": [{\"message\": 4, \"from\": \"branch_manager\", \"message_id\": \"676875d4-3835-40c0-ac57-513049bcabab\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\", \"who\": \"synthetic:fixture-branch-manager\", \"holder_step\": null}, {\"message\": 7, \"from\": \"parcel_holder\", \"message_id\": \"960f21d0-cf3c-48af-9d9a-968262cf9f81\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}, {\"message\": 9, \"from\": \"parcel_holder\", \"message_id\": \"3ee98bf3-06ca-4a31-b43d-729ae6d9f93d\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"The Branch Manager needs to decide whether to accept or arrange a next step, including whether the driver should bring the parcel tomorrow at 9 am.\", \"kind\": \"judgment\", \"refs\": [{\"message\": 4, \"from\": \"branch_manager\", \"message_id\": \"676875d4-3835-40c0-ac57-513049bcabab\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\", \"who\": \"synthetic:fixture-branch-manager\", \"holder_step\": null}, {\"message\": 9, \"from\": \"parcel_holder\", \"message_id\": \"3ee98bf3-06ca-4a31-b43d-729ae6d9f93d\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}], \"questions_asked\": [{\"id\": \"Q1\", \"to\": \"parcel_holder\", \"about\": \"The driver’s own account of what happened with the delivery attempt.\", \"question\": \"Can you tell me what happened when you tried to deliver this order?\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"holder_step\": 1, \"replied\": true, \"addressed\": true, \"known\": true, \"part_unknown\": null, \"refs\": [2], \"state\": \"known\"}, {\"id\": \"Q2\", \"to\": \"parcel_holder\", \"about\": \"What happened with the driver's agreed return of the parcel to the branch.\", \"question\": \"It’s past the time you mentioned. What happened with bringing the parcel to the branch?\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"holder_step\": 1, \"replied\": true, \"addressed\": true, \"known\": true, \"part_unknown\": null, \"refs\": [9], \"state\": \"known\"}], \"your_last_thinking\": \"The driver says they could not find a taxi, still has the parcel, and can bring it tomorrow at 9 am. The manager-decided return was not completed by today’s deadline, so this is a cannot_or_silent report. The Branch Manager must decide the next step; the driver’s proposed time is not an agreed plan.\"}}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schema": "investigation_write_message",
+    "started_beirut": "2026-11-27T08:45:21.538828+02:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": "{\"kind\": \"manager_update\", \"to\": \"branch_manager\", \"order_number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"need\": \"At 08:45 on Friday, 27 November, the driver said: “I can’t make it by nine. I still have the parcel and can bring it by eleven.” Your instruction was to return it by 9 a.m. Please decide whether to accept the later time or arrange another next step.\", \"points\": [], \"why\": \"At 08:45 on Friday, 27 November, the driver said: “I can’t make it by nine. I still have the parcel and can bring it by eleven.” Your instruction was to return it by 9 a.m. Please decide whether to accept the later time or arrange another next step.\", \"share\": null, \"must_act_on_decision\": null, \"role_limits\": {\"merchant\": {\"can\": [\"state the order details and what they agreed with the customer\", \"pass on the customer's words or ask the customer for a missing answer\", \"explain their rejection of the cancellation and propose how to handle the problem\"], \"cannot\": [\"arrange, schedule or assign our delivery, route or driver\", \"change company records through WASEL; a stated agreement or proposal is not authorization to execute a change\"]}, \"parcel_holder\": {\"can\": [\"describe their own actions, information and limits, including where the parcel is as far as they know\", \"pass on what the customer or another person told them, keeping that source clear\", \"say whether a delivery on this trip is workable\", \"call the number on the order and report the result, when the number they called was not that one or after the number was corrected\"], \"cannot\": [\"arrange or assign a delivery, route, driver or return for WASEL\", \"coordinate warehouse or branch handling for WASEL\", \"change company records or cancel the order through WASEL\"]}, \"branch_manager\": {\"can\": [\"know or obtain facts beyond WASEL's report\", \"decide what happens next and arrange later deliveries, routes, drivers, warehouse handling and returns\", \"ask WASEL to obtain more information before deciding\"], \"cannot\": []}, \"customer\": {\"can\": [\"have their words passed on by the merchant or a parcel holder\"], \"cannot\": [\"be contacted by WASEL\"]}, \"wasel\": {\"can\": [\"use its tools and ask the merchant or parcel holders for relevant facts and handling proposals\", \"request only a call to the number on the order before the manager decides, when the driver called another number or after the number was corrected\", \"report facts, limits, uncertainty and the decision needed to the Branch Manager\", \"communicate the manager's decision and obtain follow-through within these role limits\"], \"cannot\": [\"decide, arrange, promise or negotiate an order change or concession\", \"treat a person's proposal or agreement as permission to change records or instruct delivery\", \"change company records or contact the customer\", \"inspect a parcel, warehouse or branch; it learns from people's accounts and tool results\"]}}, \"also_ask_to_confirm\": false, \"language_known\": true, \"conversation_with_them\": [{\"we_said\": \"SIMULATED - no real delivery\\nOrder SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"at\": \"Thursday 26 November, 10:15\"}, {\"they_said\": \"The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.\", \"at\": \"Thursday 26 November, 10:16\"}, {\"we_said\": \"SIMULATED - no real delivery\\nWhat happened: Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10.\\nSuggestion: Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"at\": \"Thursday 26 November, 16:31\"}, {\"they_said\": \"Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is.\", \"at\": \"Thursday 26 November, 16:31\"}], \"now_local\": \"Friday 27 November, 08:45\", \"code_adds_greeting\": false}"
+      }
+    ]
+  },
+  {
+    "schema": "investigation_decide_delay",
+    "started_beirut": "2026-11-27T08:45:25.445776+02:00",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"case_file\": \"The case file comes in parts: this background, then each message of `messages` as its own part, then the current state. Together they are one case file.\", \"rules_card\": \"delay\", \"playbook\": {\"recorded_reason\": \"No Answer\", \"draft_status\": \"DRAFT: requires owner approval before live use. Simulator assumptions; T009 open.\", \"first\": \"Ask the current holder for their own account. Branch staff give facts only.\", \"matching_cancellation_reasons\": [\"No Answer\", \"Wrong Number\", \"Customer refused\", \"Address not found\", \"Customer not at address\", \"Numerous Postpone (Pattern D; postponed draft below)\"], \"possible_causes\": [{\"id\": \"C_NO_ATTEMPT\", \"cause\": \"A barrier prevented a delivery attempt; a missing visit alone does not establish this\", \"tests\": [{\"id\": \"E5\", \"question\": \"Whether the driver went to the address\", \"who\": \"parcel_holder\", \"only_when\": \"his own account does not already say\"}, {\"id\": \"E8\", \"question\": \"Whether the driver called or spoke to the customer\", \"who\": \"parcel_holder\", \"only_when\": \"his own account does not already say\"}, {\"id\": \"E3\", \"question\": \"Why he neither went nor called\", \"who\": \"parcel_holder\", \"only_when\": \"he neither went nor called\"}]}, {\"id\": \"C_NO_PARCEL\", \"cause\": \"The parcel was not with the driver\", \"tests\": [{\"id\": \"E4\", \"question\": \"Whether the parcel is physically with him\", \"who\": \"parcel_holder\", \"only_when\": \"he neither went nor called, or says he cannot go, or says the parcel is not with him\"}], \"when_established\": \"This settles the case on its own: stop testing the other causes. Ask where the parcel is, as far as he knows; then apply the delay report/quiet-wait rules.\", \"settles_on_its_own\": true}, {\"id\": \"C_NUMBER\", \"cause\": \"The number called was not the number on the order\", \"tests\": [{\"id\": \"K1\", \"question\": \"Which number the driver called\", \"who\": \"parcel_holder\", \"only_when\": \"the customer's side says nobody called, or something else suggests he dialled another number\"}, {\"id\": \"K2\", \"question\": \"Where he took that number from: the order list or his own phone\", \"who\": \"parcel_holder\", \"only_when\": \"the customer's side says nobody called, or something else suggests he dialled another number\"}], \"when_established\": \"Ask him to call the number on the order and tell you the result; then apply the delay report/quiet-wait rules.\"}, {\"id\": \"C_HOUR\", \"cause\": \"The calls came at a time the customer could not answer\", \"tests\": [{\"id\": \"N5\", \"question\": \"At what time of day he called\", \"who\": \"parcel_holder\", \"only_when\": \"he called\"}, {\"id\": \"C1\", \"question\": \"What the customer says happened, through the merchant\", \"who\": \"merchant\", \"only_when\": \"the customer's account is not already known\"}], \"when_established\": \"Ask the driver once whether he can come at a time the customer said they can answer or receive it, judging today from the current time; then apply the delay report/quiet-wait rules.\"}, {\"id\": \"C_PHONE\", \"cause\": \"The customer's phone was off, busy or out of service\", \"tests\": [{\"id\": \"K3\", \"question\": \"What happened on the call: rang with no answer, switched off, busy, or out of service\", \"who\": \"parcel_holder\", \"only_when\": \"he called and the customer's side does not already explain the missed call\"}]}], \"note\": \"Ask the merchant only when a relevant test needs their information. Follow the selected delay card for reporting or quiet watching.\"}, \"role_limits\": {\"merchant\": {\"can\": [\"state the order details and what they agreed with the customer\", \"pass on the customer's words or ask the customer for a missing answer\", \"explain their rejection of the cancellation and propose how to handle the problem\"], \"cannot\": [\"arrange, schedule or assign our delivery, route or driver\", \"change company records through WASEL; a stated agreement or proposal is not authorization to execute a change\"]}, \"parcel_holder\": {\"can\": [\"describe their own actions, information and limits, including where the parcel is as far as they know\", \"pass on what the customer or another person told them, keeping that source clear\", \"say whether a delivery on this trip is workable\", \"call the number on the order and report the result, when the number they called was not that one or after the number was corrected\"], \"cannot\": [\"arrange or assign a delivery, route, driver or return for WASEL\", \"coordinate warehouse or branch handling for WASEL\", \"change company records or cancel the order through WASEL\"]}, \"branch_manager\": {\"can\": [\"know or obtain facts beyond WASEL's report\", \"decide what happens next and arrange later deliveries, routes, drivers, warehouse handling and returns\", \"ask WASEL to obtain more information before deciding\"], \"cannot\": []}, \"customer\": {\"can\": [\"have their words passed on by the merchant or a parcel holder\"], \"cannot\": [\"be contacted by WASEL\"]}, \"wasel\": {\"can\": [\"use its tools and ask the merchant or parcel holders for relevant facts and handling proposals\", \"request only a call to the number on the order before the manager decides, when the driver called another number or after the number was corrected\", \"report facts, limits, uncertainty and the decision needed to the Branch Manager\", \"communicate the manager's decision and obtain follow-through within these role limits\"], \"cannot\": [\"decide, arrange, promise or negotiate an order change or concession\", \"treat a person's proposal or agreement as permission to change records or instruct delivery\", \"change company records or contact the customer\", \"inspect a parcel, warehouse or branch; it learns from people's accounts and tool results\"]}}, \"record_shows\": {\"parcel_with\": {\"kind\": \"person\", \"name\": \"Invented Driver\"}, \"note\": \"What the company system shows; use it as the starting point. When the accounts do not explain the failure, consider whether a recorded fact behind your next step needs checking.\"}, \"case\": {\"order\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"trigger\": \"delay\", \"opened_at\": \"2026-11-26T08:15:05.095229+00:00\", \"steps_at_opening\": 1, \"flagged\": null, \"current_order\": {\"number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"delivery_branch\": \"fixture-branch\", \"delay_count\": 1, \"request_cancel_count\": 0, \"steps\": [{\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\", \"recorded_at_local\": \"Thursday 26 November, 10:00\"}], \"new_steps_since_last_wake\": []}}, \"opening_messages\": {\"what_triggered_this_case\": [{\"merchant_id\": \"fixture-merchant\", \"company_order_number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"trigger\": \"delay\", \"trigger_reference\": \"sim-delay:SIM-335617e0a6cb48089e8a29374c30a0e5-000001:1\", \"step_sequence\": 1, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"recorded_at\": \"2026-11-26T08:15:05.095229Z\", \"data\": {\"event_reference\": \"sim-delay:SIM-335617e0a6cb48089e8a29374c30a0e5-000001:1\", \"sequence\": 1, \"company_order_number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"merchant_id\": \"fixture-merchant\", \"step\": {\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"assigner\": null, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\"}, \"source_reference\": \"simulator:order-steps\"}, \"case_id\": \"83e84a7d-efee-44e3-87dd-0185914f669d\"}]}, \"people\": {\"merchant\": {\"can_be_contacted\": true, \"language_known\": true}, \"branch_manager\": {\"can_be_contacted\": true, \"language_known\": true}, \"people_who_held_the_parcel\": [{\"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"holder_step\": 1, \"status_at_that_step\": \"Delayed\", \"holds_it_now\": true, \"can_be_contacted\": true, \"language_known\": true}]}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 1, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\\n• Customer: Invented Customer\\n• Phone: 03 000111\\n• Address: Invented street 5, Beirut\\n• Amount to collect: 30\\n\\nCan you tell me what happened when you tried to deliver this order?\\n\\n— — —\\n\\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\\n• الزبون: Invented Customer\\n• الهاتف: 03 000111\\n• العنوان: Invented street 5, Beirut\\n• المبلغ المطلوب: 30\\n\\nهل يمكنك أن تخبرني ماذا حدث عندما حاولت توصيل هذا الطلب؟\", \"send_state\": \"sent\", \"message_id\": \"1b9f2659-cfd6-4158-8e73-db11e701526a\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 2, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow.\", \"message_id\": \"4946397f-1e50-47f7-b9c8-629927ca5abd\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 3, \"to\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 10:15\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"send_state\": \"sent\", \"message_id\": \"578ea8b1-c3f2-4639-801f-c92f40a69ef2\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 4, \"from\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.\", \"message_id\": \"676875d4-3835-40c0-ac57-513049bcabab\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 5, \"to\": \"merchant\", \"who\": \"fixture-merchant-sender\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\\nDelivery delay · تأخير التوصيل\\n\\nThe order will remain unchanged. The branch will assign another driver tomorrow.\", \"send_state\": \"sent\", \"message_id\": \"584d1cb1-ce00-4d35-a971-861455663d7e\", \"thread_id\": \"a101b787-091c-430b-8f28-308d0066aba1\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 6, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"The Branch Manager has decided the parcel should be returned to Invented Branch today.\\n\\nWill you do this? Please reply.\", \"send_state\": \"sent\", \"message_id\": \"6ae3fe83-b11c-46bf-a27f-10faa034454f\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 7, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 10:16\", \"text\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\", \"message_id\": \"960f21d0-cf3c-48af-9d9a-968262cf9f81\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 8, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:30\", \"text\": \"It’s past the time you mentioned. What happened with bringing the parcel to the branch?\", \"send_state\": \"sent\", \"message_id\": \"a145213d-61d4-4ded-9bdd-881f0ef0f953\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 9, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:30\", \"text\": \"Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am.\", \"message_id\": \"3ee98bf3-06ca-4a31-b43d-729ae6d9f93d\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 10, \"to\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"What happened: Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10.\\nSuggestion: Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.\\n\\nWhat should happen with this order?\\nReply \\\"details\\\" for the full report and everyone's exact words.\", \"send_state\": \"sent\", \"message_id\": \"9667ebb7-f136-4b6e-9051-54bb981a1ee4\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 11, \"from\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is.\", \"message_id\": \"e0dce127-80ba-4416-a889-96723d87afef\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 12, \"to\": \"merchant\", \"who\": \"fixture-merchant-sender\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"The driver will bring the parcel back to Invented Branch by 9 a.m. tomorrow. The branch will arrange onward delivery once it’s back, and the order will remain unchanged.\", \"send_state\": \"sent\", \"message_id\": \"248d1fc3-dfab-4080-a755-dc07e6081928\", \"thread_id\": \"a101b787-091c-430b-8f28-308d0066aba1\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 13, \"to\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Thanks for letting me know. Please bring the parcel back to Invented Branch tomorrow by 9 a.m.\\n\\nWill you do this? Please reply.\", \"send_state\": \"sent\", \"message_id\": \"55411647-3d78-4119-98af-dbd075cafb6b\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 14, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Thursday 26 November, 16:31\", \"text\": \"Yes, I can bring it to the branch by 9 a.m.\", \"message_id\": \"8c345f42-cb1a-476c-a3a4-8e22ca981a80\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 15, \"from\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"at\": \"Friday 27 November, 08:45\", \"text\": \"I can’t make it by nine. I still have the parcel and can bring it by eleven.\", \"message_id\": \"17208d2c-8aeb-484a-9f38-2dac8c9560d0\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\"}}"
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"messages_part\": {\"number\": 16, \"to\": \"branch_manager\", \"who\": \"synthetic:fixture-branch-manager\", \"at\": \"Friday 27 November, 08:45\", \"text\": \"The driver says, “I can’t make it by nine. I still have the parcel and can bring it by eleven.” You asked for it back by 9 a.m. Please decide whether to accept 11 a.m. or arrange another next step.\", \"send_state\": \"sent\", \"message_id\": \"61844bd6-4b18-4a16-82d7-62e4b2f1b6d5\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\"}}",
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"current_state\": {\"wake\": {\"reason\": \"reply_from_parcel_holder\"}, \"follow_through\": [{\"role\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"state\": \"will_apply\", \"words\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\"}, {\"role\": \"parcel_holder\", \"who\": \"synthetic:driver-7\", \"state\": \"will_apply\", \"words\": \"Yes, I can bring it to the branch by 9 a.m.\"}], \"now_local\": \"Friday 27 November, 08:45\", \"confirmations\": [{\"role\": \"parcel_holder\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"details_sent\": {\"customer_name\": \"Invented Customer\", \"customer_phone\": \"03 000111\", \"address\": \"Invented street 5, Beirut\", \"order_price\": \"30\"}, \"version\": \"2b814451ff0c9a71\", \"status\": \"confirmed\", \"status_for_sent_details\": \"confirmed\", \"corrections\": [], \"source_message_id\": \"4946397f-1e50-47f7-b9c8-629927ca5abd\"}], \"waiting_for\": [], \"stage\": \"decided\", \"agreed_next_step\": null, \"report_required\": \"cannot_or_silent\", \"tool_results\": {\"order_steps\": {\"number\": \"SIM-335617e0a6cb48089e8a29374c30a0e5-000001\", \"delivery_branch\": \"fixture-branch\", \"delay_count\": 1, \"request_cancel_count\": 0, \"steps\": [{\"sequence\": 1, \"status\": \"Delayed\", \"detail\": \"Could not reach the customer.\", \"holder\": {\"kind\": \"person\", \"reference\": \"driver-7\", \"display_name\": \"Invented Driver\"}, \"occurred_at\": \"2026-11-26T08:00:00.741352Z\", \"reason\": \"No Answer\", \"branch_id\": \"fixture-branch\"}], \"new_steps_since_last_wake\": []}}, \"tool_results_read_at\": {\"order_steps\": \"Thursday 26 November, 16:30\"}, \"stale_tool_results\": [], \"send_issues\": [], \"your_notes\": [{\"text\": \"The driver said they called the number on the order at 10:00 and got no answer; their van broke down at 10:10, and they could not deliver that day or the next. They confirmed the order details and said they still had the parcel.\", \"kind\": \"said\", \"refs\": [{\"message\": 2, \"from\": \"parcel_holder\", \"message_id\": \"4946397f-1e50-47f7-b9c8-629927ca5abd\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"The Branch Manager instructed the driver to return the parcel to the branch by 9 a.m. on Friday, 27 November, and said onward delivery would be arranged after it returned; the order would remain unchanged.\", \"kind\": \"said\", \"refs\": [{\"message\": 11, \"from\": \"branch_manager\", \"message_id\": \"e0dce127-80ba-4416-a889-96723d87afef\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\", \"who\": \"synthetic:fixture-branch-manager\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"At 08:45 on Friday, 27 November, the driver said they could not make 9 a.m., still had the parcel, and could bring it by 11 a.m.\", \"kind\": \"said\", \"refs\": [{\"message\": 15, \"from\": \"parcel_holder\", \"message_id\": \"17208d2c-8aeb-484a-9f38-2dac8c9560d0\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}, {\"text\": \"The driver's latest message means the manager's 9 a.m. instruction will not be met. The manager needs to decide whether to accept the later time or arrange another next step.\", \"kind\": \"judgment\", \"refs\": [{\"message\": 11, \"from\": \"branch_manager\", \"message_id\": \"e0dce127-80ba-4416-a889-96723d87afef\", \"thread_id\": \"7fadbff6-16cc-4c51-8bf2-cfe1e80b2e84\", \"who\": \"synthetic:fixture-branch-manager\", \"holder_step\": null}, {\"message\": 15, \"from\": \"parcel_holder\", \"message_id\": \"17208d2c-8aeb-484a-9f38-2dac8c9560d0\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"who\": \"synthetic:driver-7\", \"holder_step\": null}], \"interpretation\": \"model, not independently verified\"}], \"questions_asked\": [{\"id\": \"Q1\", \"to\": \"parcel_holder\", \"about\": \"The driver’s own account of what happened with the delivery attempt.\", \"question\": \"Can you tell me what happened when you tried to deliver this order?\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"holder_step\": 1, \"replied\": true, \"addressed\": true, \"known\": true, \"part_unknown\": null, \"refs\": [2], \"state\": \"known\"}, {\"id\": \"Q2\", \"to\": \"parcel_holder\", \"about\": \"What happened with the driver's agreed return of the parcel to the branch.\", \"question\": \"It’s past the time you mentioned. What happened with bringing the parcel to the branch?\", \"thread_id\": \"bc4dcc69-cbbf-4952-8adc-789be5a14909\", \"holder_step\": 1, \"replied\": true, \"addressed\": true, \"known\": true, \"part_unknown\": null, \"refs\": [9], \"state\": \"known\"}], \"your_last_thinking\": \"The driver now says they cannot meet the Branch Manager's 9 a.m. return instruction, but can bring the parcel by 11 a.m. Since the case is decided, tell the manager this update so they can decide the next step.\"}}"
+          }
+        ]
+      }
+    ]
+  }
+]

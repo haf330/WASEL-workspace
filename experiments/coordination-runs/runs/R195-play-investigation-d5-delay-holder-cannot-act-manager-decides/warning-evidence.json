@@ -1,0 +1,238 @@
+{
+  "scheduled_check_beirut": "2026-11-27T09:30:00+02:00",
+  "thread_reply_matches": [
+    {
+      "message_id": "17208d2c-8aeb-484a-9f38-2dac8c9560d0",
+      "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+      "text": "I can’t make it by nine. I still have the parcel and can bring it by eleven.",
+      "dedupe_key": "e77e9f13-d0c2-4ef3-95ee-d5469abd1906",
+      "received_at": "2026-11-27T06:45:00.852848Z"
+    }
+  ],
+  "case_reply_matches": [
+    {
+      "message_id": "17208d2c-8aeb-484a-9f38-2dac8c9560d0",
+      "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+      "text": "I can’t make it by nine. I still have the parcel and can bring it by eleven.",
+      "dedupe_key": "e77e9f13-d0c2-4ef3-95ee-d5469abd1906",
+      "received_at": "2026-11-27T06:45:00.852848Z"
+    }
+  ],
+  "company_record_unchanged": true,
+  "company_timeline": [
+    {
+      "id": 1,
+      "number": "SIM-335617e0a6cb48089e8a29374c30a0e5-000001",
+      "sequence": 1,
+      "payload": "{\"sequence\":1,\"status\":\"Delayed\",\"detail\":\"Could not reach the customer.\",\"holder\":{\"kind\":\"person\",\"reference\":\"driver-7\",\"display_name\":\"Invented Driver\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T08:00:00.741352Z\",\"reason\":\"No Answer\",\"branch_id\":\"fixture-branch\"}"
+    }
+  ],
+  "before_trace_offset": 97,
+  "before": {
+    "clock_beirut": "2026-11-26T16:31:53.752804+02:00",
+    "case_state": "open",
+    "watch": null,
+    "pending": [
+      {
+        "deadline_id": "dd600d37-ac43-4c33-b1e1-d508ad51899e",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "kind": "decision_not_seen",
+        "thread_id": null,
+        "due_at": "2026-11-27T07:30:00Z",
+        "created_at": "2026-11-26T14:31:53.214251Z",
+        "state": "pending",
+        "resolved_at": null,
+        "note": null,
+        "attempt": 0,
+        "due_beirut": "2026-11-27T09:30:00+02:00"
+      },
+      {
+        "deadline_id": "215b9572-7601-4f3e-8be5-60c897f9cd2d",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "kind": "timeline_check",
+        "thread_id": null,
+        "due_at": "2026-11-27T08:16:25.468649Z",
+        "created_at": "2026-11-26T08:16:25.468649Z",
+        "state": "pending",
+        "resolved_at": null,
+        "note": null,
+        "attempt": 0,
+        "due_beirut": "2026-11-27T10:16:25.468649+02:00"
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": "d1124e95-1b14-4c92-8b18-8a8a1191fdfe",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "text": "SIMULATED - no real delivery\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+        "what_happened": "The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow. No delivery on this trip: the driver says they cannot make any delivery today after their van broke down. They say they still have the parcel.",
+        "proposed_solution": "Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.",
+        "claim_ids": [
+          "d31b99b7-98d9-42f5-aff1-54769d9b92e2"
+        ],
+        "created_at": "2026-11-26T08:15:59.120649Z",
+        "state": "changed",
+        "decided_by": "synthetic:fixture-branch-manager",
+        "decided_at": "2026-11-26T08:16:08.007152Z",
+        "decision_message_id": "676875d4-3835-40c0-ac57-513049bcabab",
+        "decision_words": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.",
+        "decided_at_step": 1
+      },
+      {
+        "proposal_id": "7536d6cb-a7ff-4634-aab5-591d997d00c5",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "text": "SIMULATED - no real delivery\nWhat happened: Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10.\nSuggestion: Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+        "what_happened": "Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10. A delivery to the customer is not possible today: the driver said the breakdown means they cannot deliver today or tomorrow. The driver says they can bring the parcel to the branch tomorrow at 9 am; that is not a customer delivery.",
+        "proposed_solution": "Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.",
+        "claim_ids": [
+          "d31b99b7-98d9-42f5-aff1-54769d9b92e2",
+          "66a63022-b7b3-41ce-a71a-d2575689d3cf",
+          "0a2b5271-a833-417a-becf-9853b4d8c2b0",
+          "e8f415d2-6915-40de-99ee-a18b11a173c5",
+          "cf4b81cf-ee8a-4948-83e2-be88e228d11b"
+        ],
+        "created_at": "2026-11-26T14:31:27.552293Z",
+        "state": "approved",
+        "decided_by": "synthetic:fixture-branch-manager",
+        "decided_at": "2026-11-26T14:31:34.537801Z",
+        "decision_message_id": "e0dce127-80ba-4416-a889-96723d87afef",
+        "decision_words": "Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is.",
+        "decided_at_step": 1
+      }
+    ],
+    "commitments": [
+      {
+        "proposal_id": "d1124e95-1b14-4c92-8b18-8a8a1191fdfe",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+        "role": "parcel_holder",
+        "decision_message_id": "6ae3fe83-b11c-46bf-a27f-10faa034454f",
+        "asked_at": "2026-11-26T08:16:25.418695Z",
+        "state": "will_apply",
+        "answered_at": "2026-11-26T08:16:34.896871Z",
+        "source_message_id": "960f21d0-cf3c-48af-9d9a-968262cf9f81",
+        "words": "Yes, I will. I'll take a taxi and bring it to the branch before 16:00."
+      },
+      {
+        "proposal_id": "7536d6cb-a7ff-4634-aab5-591d997d00c5",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+        "role": "parcel_holder",
+        "decision_message_id": "55411647-3d78-4119-98af-dbd075cafb6b",
+        "asked_at": "2026-11-26T14:31:45.054283Z",
+        "state": "will_apply",
+        "answered_at": "2026-11-26T14:31:53.191584Z",
+        "source_message_id": "8c345f42-cb1a-476c-a3a4-8e22ca981a80",
+        "words": "Yes, I can bring it to the branch by 9 a.m."
+      }
+    ],
+    "model_attempts": 22,
+    "model_cost_usd": "0.012109980"
+  },
+  "after": {
+    "clock_beirut": "2026-11-27T08:45:39.772785+02:00",
+    "case_state": "open",
+    "watch": null,
+    "pending": [
+      {
+        "deadline_id": "dd600d37-ac43-4c33-b1e1-d508ad51899e",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "kind": "decision_not_seen",
+        "thread_id": null,
+        "due_at": "2026-11-27T07:30:00Z",
+        "created_at": "2026-11-26T14:31:53.214251Z",
+        "state": "pending",
+        "resolved_at": null,
+        "note": null,
+        "attempt": 0,
+        "due_beirut": "2026-11-27T09:30:00+02:00"
+      },
+      {
+        "deadline_id": "215b9572-7601-4f3e-8be5-60c897f9cd2d",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "kind": "timeline_check",
+        "thread_id": null,
+        "due_at": "2026-11-27T08:16:25.468649Z",
+        "created_at": "2026-11-26T08:16:25.468649Z",
+        "state": "pending",
+        "resolved_at": null,
+        "note": null,
+        "attempt": 0,
+        "due_beirut": "2026-11-27T10:16:25.468649+02:00"
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": "d1124e95-1b14-4c92-8b18-8a8a1191fdfe",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "text": "SIMULATED - no real delivery\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+        "what_happened": "The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow. No delivery on this trip: the driver says they cannot make any delivery today after their van broke down. They say they still have the parcel.",
+        "proposed_solution": "Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.",
+        "claim_ids": [
+          "d31b99b7-98d9-42f5-aff1-54769d9b92e2"
+        ],
+        "created_at": "2026-11-26T08:15:59.120649Z",
+        "state": "changed",
+        "decided_by": "synthetic:fixture-branch-manager",
+        "decided_at": "2026-11-26T08:16:08.007152Z",
+        "decision_message_id": "676875d4-3835-40c0-ac57-513049bcabab",
+        "decision_words": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.",
+        "decided_at_step": 1
+      },
+      {
+        "proposal_id": "7536d6cb-a7ff-4634-aab5-591d997d00c5",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "text": "SIMULATED - no real delivery\nWhat happened: Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10.\nSuggestion: Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+        "what_happened": "Since your decision, the driver says they could not find a taxi, so they did not bring the parcel to the branch before 16:00; they still have it. Earlier, they said no one answered at 10:00 and their van broke down at 10:10. A delivery to the customer is not possible today: the driver said the breakdown means they cannot deliver today or tomorrow. The driver says they can bring the parcel to the branch tomorrow at 9 am; that is not a customer delivery.",
+        "proposed_solution": "Accept the driver’s offer to bring the parcel to the branch tomorrow at 9 am, then assign another driver for delivery.",
+        "claim_ids": [
+          "d31b99b7-98d9-42f5-aff1-54769d9b92e2",
+          "66a63022-b7b3-41ce-a71a-d2575689d3cf",
+          "0a2b5271-a833-417a-becf-9853b4d8c2b0",
+          "e8f415d2-6915-40de-99ee-a18b11a173c5",
+          "cf4b81cf-ee8a-4948-83e2-be88e228d11b"
+        ],
+        "created_at": "2026-11-26T14:31:27.552293Z",
+        "state": "approved",
+        "decided_by": "synthetic:fixture-branch-manager",
+        "decided_at": "2026-11-26T14:31:34.537801Z",
+        "decision_message_id": "e0dce127-80ba-4416-a889-96723d87afef",
+        "decision_words": "Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is.",
+        "decided_at_step": 1
+      }
+    ],
+    "commitments": [
+      {
+        "proposal_id": "d1124e95-1b14-4c92-8b18-8a8a1191fdfe",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+        "role": "parcel_holder",
+        "decision_message_id": "6ae3fe83-b11c-46bf-a27f-10faa034454f",
+        "asked_at": "2026-11-26T08:16:25.418695Z",
+        "state": "will_apply",
+        "answered_at": "2026-11-26T08:16:34.896871Z",
+        "source_message_id": "960f21d0-cf3c-48af-9d9a-968262cf9f81",
+        "words": "Yes, I will. I'll take a taxi and bring it to the branch before 16:00."
+      },
+      {
+        "proposal_id": "7536d6cb-a7ff-4634-aab5-591d997d00c5",
+        "case_id": "83e84a7d-efee-44e3-87dd-0185914f669d",
+        "thread_id": "bc4dcc69-cbbf-4952-8adc-789be5a14909",
+        "role": "parcel_holder",
+        "decision_message_id": "55411647-3d78-4119-98af-dbd075cafb6b",
+        "asked_at": "2026-11-26T14:31:45.054283Z",
+        "state": "will_apply",
+        "answered_at": "2026-11-26T14:31:53.191584Z",
+        "source_message_id": "8c345f42-cb1a-476c-a3a4-8e22ca981a80",
+        "words": "Yes, I can bring it to the branch by 9 a.m."
+      }
+    ],
+    "model_attempts": 26,
+    "model_cost_usd": "0.014201945"
+  },
+  "company_record_sha256": {
+    "before": "36701a046a635c61aba7798d735b1fe1d7bfdf065f3bde04815287e671a9cf61",
+    "after": "36701a046a635c61aba7798d735b1fe1d7bfdf065f3bde04815287e671a9cf61"
+  },
+  "company_updates": []
+}

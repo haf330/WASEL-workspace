@@ -18,6 +18,10 @@ manager approval. Stop at that report or the first material failure. Quote the o
 messages and save the trace, transcript, unchanged company record check and reported cost.
 Product code, Stage 4 prompts and policy, and `agent.py` are out of scope.
 
+**Result.** R195 passed through delivery of the 11 a.m. offer. The 08:45 warning
+reached the live model in the reply turn and the agent asked the manager to decide.
+The company rows matched. Reported cost USD 0.014201945. [Run review](../experiments/coordination-runs/runs/R195-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
+
 ## Follow-through update without internal ids — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix it" (R194). The code-written manager update about whether someone will act on a

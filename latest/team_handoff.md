@@ -33,8 +33,10 @@ Published application `main` is at `b11fc5a`. Read workspace `main` from Git.
 ## M144 decision messages, R187 fix — 2026-11-19 (Moustafa)
 
 App `b11fc5a` carries each person's approved action into their request and uses the actual sent
-message to read their answer. The remaining check is the live 8:45 warning replay. See the
-[intention](workspace_intentions.md) for offline results and the baseline test failure.
+message to read their answer. R195 verified the direct 9 a.m. request and the same-turn 08:45
+warning. The manager got the 11 a.m. offer for a decision as an update. The company record
+matched its initial state. Reported cost USD 0.014201945.
+[Review and evidence](../experiments/coordination-runs/runs/R195-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
 
 ## M145 model-played test people built, R194 — 2026-11-19 (haf330)
 
