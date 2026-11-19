@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Late decided step closes the follow-up — intention, 2026-11-19 (haf330)
+
+Owner approved fixing R182 and one replay of version A. The decision-step reader judges whether
+the step happened, not whether it was on time; `following_up` may close on a newer company step
+showing it (the close tool's evidence rule is unchanged). Bases: app `71ce2a2`, workspace
+`55ff86c`. One live replay, about USD 0.02. (Entry written while the small code change was
+already drafted, before any commit or live call.)
+
 ## Report wording and the second-decision plays — intention, 2026-11-19 (haf330)
 
 Owner approved: fix two report wording items as general principles (the agreed-next-step part
