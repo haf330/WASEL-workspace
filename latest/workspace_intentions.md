@@ -173,6 +173,9 @@ confirmation when the company has the order; never address the merchant by the c
 (3) Short manager report with the full detail on request ("details"). Offline tests, then paid
 S1, S3, S4 once with every message quoted. Base app `b6215c1`+.
 
+**Result:** app `6d67215`, `86717ef`, `1c37eef`. Paid S1 8/8, S3 5/5, S4 7/7. Short report and
+"details" not yet seen live. Runner fixes in `experiments/service-acceptance/`.
+
 ## Natural, two-way conversation — research intention, 2026-11-19
 
 Owner (haf330): messages across the system feel robotic; research how others make assistants

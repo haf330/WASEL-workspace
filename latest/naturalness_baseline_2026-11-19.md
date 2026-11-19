@@ -268,3 +268,14 @@ or Arabic only (Arabizi gets Arabic); no addressing the merchant by the customer
 **Revises** the coordination rule that every message names its order number (store and
 `check_outgoing`): now the person's first message about a case must name it. Offline: 2,494
 tests, S1–S4 pass. Not yet checked with real models.
+
+## Steps 2–3 built and the paid check — 2026-11-19
+
+App `86717ef` and `1c37eef`: shared coordination voice (`prompts/voice.md`, small suggestions
+within the rules), short manager report with the full one on "details" (no model call).
+Paid runs once each: **S1 8/8, S3 5/5, S4 7/7** (S4 ended in an agreed attempt after 5 pm).
+An earlier S4 stopped because OpenRouter's model route check returned 404 for a few minutes
+(external), and a second failed on two runner faults now fixed: the scripted merchant answered
+the topic notice instead of the case question, and the script's "2 pm" call times were in the
+future of the 10:00 test clock (now 9 and 9:30 am). Not yet seen live: the short report and the
+"details" reply (S4 ended in an agreement, not a report). 2,495 tests pass.

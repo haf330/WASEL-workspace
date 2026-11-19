@@ -423,7 +423,7 @@ def s4(run):
             # NC7: only a person's first message about the case names the order; this run has
             # one case, so later messages to the case's people belong to it (the merchant's
             # once they chose to answer it).
-            asked = [e for e in new if about(e) or who != m or tapped]
+            asked = [e for e in new if about(e) or who != m or (tapped and case_message(e))]
             if not asked or answers[who] >= S.S4_MAX_REPLIES:
                 continue  # nothing asked about the case, or this person has said enough
             answers[who] += 1
@@ -575,10 +575,15 @@ def s6(run):
     run.check("the summary shows a normal parcel", "Parcel service: Normal" in summary)
 
 
+def case_message(entry) -> bool:
+    """A coordination message (simulator banner), not an order-chat reply or a topic notice."""
+    return entry["text"].startswith("SIMULATED - no real delivery")
+
+
 def answer_case(run, number, answers, seen, *, rounds, until):
     """Each scripted person answers what messages about the case ask, until `until()`."""
     # NC7: later messages leave the order out; in these one-case runs they belong to it.
-    about = lambda entry: True  # noqa: E731
+    about = case_message
     for _ in range(rounds):
         run.quiet(run.burst_wait + 8)
         if until():

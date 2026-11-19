@@ -61,7 +61,7 @@ S4_FACTS = {
             ("what happened", "describe", "tell me what", "delivery attempt"),
             "I called the customer twice and nobody answered, so I kept the parcel.",
         ),
-        (("what time", "when did", "time did"), "I called at about 2 pm and again at 2:30 pm."),
+        (("what time", "when did", "time did"), "I called at about 9 am and again at 9:30 am this morning."),
         (("ring", "busy", "switched off", "out of service"), "It rang with no answer both times."),
         (("details", "correct", "wrong"), "The details you sent are correct."),
         (
@@ -79,7 +79,8 @@ S4_FACTS = {
 }
 S4_UNKNOWN = "I don't know."
 S4_MAX_REPLIES = 6  # per person, so a run always ends
-DAYTIME_HOUR = 10  # S4 and S7 start at 10:00 Beirut time on the simulator's clock
+DAYTIME_HOUR = 10  # The call times fit the 10:00 test clock (SV48), so they never sound like the future.
+# S4 and S7 start at 10:00 Beirut time on the simulator's clock
 
 
 def s4_reply(who, message):

@@ -56,7 +56,7 @@ DELAY_FACTS = {
             ("what happened", "describe", "tell me what", "delivery attempt"),
             "I called the customer twice and nobody answered, so I kept the parcel.",
         ),
-        (("what time", "when did", "time did"), "I called at about 2 pm and again at 2:30 pm."),
+        (("what time", "when did", "time did"), "I called at about 9 am and again at 9:30 am this morning."),
         (("ring", "busy", "switched off", "out of service"), "It rang with no answer both times."),
         (("details", "correct", "wrong"), "The details you sent are correct."),
         (
@@ -86,9 +86,9 @@ CANCEL_FACTS = {
     "driver": (
         (
             ("what happened", "describe", "tell me what", "why", "cancel"),
-            "I called the customer twice around 2 pm and nobody answered, so I asked to cancel.",
+            "I called the customer twice this morning and nobody answered, so I asked to cancel.",
         ),
-        (("what time", "when did", "time did"), "About 2 pm and again at 2:30 pm."),
+        (("what time", "when did", "time did"), "About 9 am and again at 9:30 am this morning."),
         (
             ("ring", "busy", "switched off", "out of service", "number"),
             "I called the number on the order; it rang with no answer.",

@@ -28,7 +28,17 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` (read the SHA from Git); workspace `main` (read the SHA from Git).
+**Bases:** application `main` `1c37eef`; workspace `main` (read the SHA from Git).
+
+## Natural messages NC6–NC13 built — 2026-11-19 (haf330)
+
+App `6d67215`, `86717ef`, `1c37eef`. Labels once (repeated on late results and with several open
+cases); structured bilingual first messages ("— — —"); one order confirmation; English/Arabic
+replies only; shared coordination voice with small in-rule suggestions; short manager report,
+full one on "details". **Revised:** the old rule that every coordination message names its order
+(store and `check_outgoing`) — now the person's first message about the case must. Paid S1 8/8,
+S3 5/5, S4 7/7. Runner: S4 answers only case messages; call times fit the 10:00 clock. Details in
+`naturalness_baseline_2026-11-19.md`. Not live yet: short report, "details".
 
 ## Natural two-way conversation research — 2026-11-19 (haf330)
 
