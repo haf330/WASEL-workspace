@@ -16,11 +16,21 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
 ## Still open
 
 - Router asks "which order?" about 1 in 4 times (goal 1 in 10); 0 wrong (M127, held-out set).
-- Over-asking: 2 of 15 wrong on the over-asking points after M132 (goal 0).
+- Over-asking: R171 (2026-11-18) 15 of 15 acceptable after M132 and SV63 (was 2 of 15 wrong).
 - Checked offline only: the 24-hour decision-not-seen notice, the setback update after a
   decision (M131) and the M134 report wording for disputed values (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).
 - Real company events, messaging, taps and reply-to need Talabetak (T009).
+
+Update 2026-11-19 (haf330): done since parking — short manager report with "details" (NC),
+the merchant question before a vague cancellation report (M140), over-asking (above).
+**Dropped by the owner, 2026-11-19:** following up a vague manager decision ("the branch will
+arrange delivery next week") with a date question or a watch. The current close is reasonable:
+the step is the branch's, a date question adds a message for the busiest person, and the
+late/no-action clocks reopen a stalled order (M131 already watches promised actions by people).
+Also open from 2026-11-18/19 runs: delay set R170 had 2 "other" answers (an extra company read
+instead of acting); a merchant's first question once opened with "Thanks for clarifying";
+scripted test people answer by keyword and repeat themselves.
 
 ## Regression sets to rerun on return (each live run needs the owner's go-ahead)
 
