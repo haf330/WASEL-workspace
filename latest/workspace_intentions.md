@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Deliver early replies during a delay watch — intention, 2026-11-19 (Moustafa)
+
+Owner approved the narrow coordinator fix. Bases: workspace `9355f7f`, app
+`6744d00`. Let attributed replies reach the investigator before the next check,
+including reply work detected during a wake. Preserve quiet polling and the
+scheduled timeline check. Add a scripted regression and rerun the D5 scratch
+check. Stage 4 prompts and policy stay untouched. Zero live calls.
+
 ## Watched delayed-parcel reply — intention, 2026-11-19 (Moustafa)
 
 On workspace `dc2c455` and application `6744d00`, run two simulator versions
