@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Delayed-parcel live run card — intention, 2026-11-19 (Moustafa)
+
+Prepare a reviewable two-case continuation of R181 and verify simulator setup
+offline. Workspace base `5ac4801`, app `6744d00`. Zero live model calls and no
+product, scenario-runner, or Stage 4 policy edits.
+
 ## Container checks and receipt-tail profiling — intention, 2026-11-19 (Moustafa)
 
 On workspace `96e2ff4` and app `6744d00`, verify the Docker test target, pytest and runtime smoke.
