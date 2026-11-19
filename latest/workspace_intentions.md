@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Watched delayed-parcel reply — intention, 2026-11-19 (Moustafa)
+
+On workspace `dc2c455` and application `6744d00`, run two simulator versions
+of the same watched return with a fixed clock and scripted model. Check quiet
+polling with no reply, then trace an early driver reply from storage to the
+agent with unchanged company data. Keep the repeatable check under `scratch/`.
+Zero live model calls. Product code, Stage 4 prompts and policy, and
+`wasel_core/coordination/agent.py` stay untouched.
+
 ## Windows coordination play setup — intention, 2026-11-19 (Moustafa)
 
 Fix the simulator runner's Windows path serialization and its offline test's
