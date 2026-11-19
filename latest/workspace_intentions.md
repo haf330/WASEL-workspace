@@ -152,6 +152,14 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Stuck case after an over-long model answer — intention, 2026-11-19
+
+Owner (haf330): "Yes, fix it" (SV64 finding 2). When a coordination model answer does not fit
+its format, the correction round resends that whole answer; a very long one pushed the input
+past `max_input_bytes` and the wake failed. Plan: resend only a shortened answer (start and
+end, with a note of what was left out) plus the problem; offline test; no wording change to
+prompts. Base app `35a8d5a`.
+
 ## Live coordination load test — intention, 2026-11-18
 
 Owner (haf330): "Yes, build and run" the plan in `live_load_test_plan_2026-11-18.md`. Build a
