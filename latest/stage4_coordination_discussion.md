@@ -10,6 +10,17 @@ specific app, when he marks something on his app it directly shows up on talabet
 So a missing company step shortly after the promised time is meaningful. Design and open
 choices are being settled before code; M131's and M137's fixed 24-hour checks stand until then.
 
+Settled so far (owner, same day): (1) the agent records the earliest and latest time from the
+words, with the words, and checks after the latest time (30 minutes after a stated deadline);
+no stated time means the end of that working day. (2) Working hours 08:00–21:00 Beirut, every
+day, for all timed messages; nothing goes out at night. (3) A window that runs to the end of
+the working day is checked at 20:30 the same evening ("i prefer ... ask the driver at 8:30 pm
+the same evening"), not at 08:00 the next morning. (4) "the agent should still be interactive,
+understanding and aware of what is happening and what could be done too": a follow-up is a
+full agent turn (it reads the record, talks with the person, understands the answer and
+suggests what could be done), not one fixed question and a relayed message. Open: how far the
+agent may go on its own after a manager decision.
+
 ## M141 — accept the current "which order?" rate, 2026-11-19
 
 Owner (haf330): "yes i am okay with the 1 n 4". The router may ask "which order?" about 1 in 4
