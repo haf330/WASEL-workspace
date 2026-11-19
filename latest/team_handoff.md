@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** published application `main` `e697f26`; workspace `main` (read the SHA from Git).
+**Bases:** published application `main` `63b4980`; workspace `main` (read the SHA from Git).
 
 ## M142 coordination timing from people's words — 2026-11-19 (haf330)
 
@@ -41,7 +41,9 @@ cancellations. Owner fact: driver-app actions reach Talabetak's record at once. 
 M137. 2,528 app tests and 27 play-runner tests (one play test updated for the new first check);
 offline only. **R177 live play:** check time read right (16:30 from "before 16:00"), but the
 follow-up re-read the unchanged record eight times and stalled (`agent_stalled`) without asking
-the driver. Fix (refuse a same-wake re-read of an unchanged record) awaits the owner.
+the driver. Fixed in app `63b4980` (a same-turn re-read of an unchanged record is refused). **R178
+replay:** the driver was asked and the right report chosen, but a details check sent to the
+merchant on `wait` (outside the investigation) blocked the report; stalled. Fix awaits the owner.
 
 ## M141 router "which order?" rate accepted — 2026-11-19 (haf330)
 

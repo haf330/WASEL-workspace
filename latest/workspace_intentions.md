@@ -30,6 +30,10 @@ same company tool with unchanged inputs is refused (choose another action), and 
 when they were read. Then one paid replay of the same sheet (about USD 0.01), every message quoted.
 App base `e697f26`.
 
+**Result:** app `63b4980` (fix), R178 replay USD 0.0095. The driver was asked and the right report
+was chosen; a details check sent to the merchant on `wait` then blocked the report (stalled).
+Next fix proposed, not made.
+
 ## M142 live play: follow-up after a manager decision — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, run it" (one paid play, under USD 0.01). Sheet
