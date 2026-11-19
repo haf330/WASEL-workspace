@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination reply latency at 8/4 — intention, 2026-11-19
+
+Request (Moustafa): measure accepted reply to expected outbound delivery at 8/4,
+then remove one verified source of avoidable delay. App base
+`c8b88fd8352828b1b46fa2a223fa5867f2aa4188`, workspace base
+`1d1a40db2fff7085ea3996859b595267c9f62ce9`. Use saved evidence, paired offline
+trials and the M139 cap/restart regression. Keep policy, message layouts, worker
+counts, SV61 and service-acceptance out of scope. Zero live provider calls.
+
 ## M139 shared coordination cap after SV64 — intention, 2026-11-19
 
 Request (Moustafa): reproduce the reply-triggered worker-limit bypass offline, then
