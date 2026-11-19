@@ -15,6 +15,20 @@ offline copy of R195 and inspect the existing decision path. Bases are workspace
 `2bbd34a` and replay app `b11fc5a`. Record the result and proposed next change.
 No product, prompt or policy edits and no live model calls.
 
+**Result.** On a copy of R195, the manager replied “Yes, I approve 11 a.m. today.
+Have the driver bring the parcel back to Invented Branch by then.” The coordinator
+attached it and woke the investigator. The reply went to `decide` in the `decided`
+stage, which refused a scripted attempt to report again. `read_decision` did not
+run, no message went out, and the 9 a.m. decision and 9:30 check stayed in place.
+
+**Proposed next change.** When a person says before the check that they cannot
+meet an approved time and offers a new one, send the change through the existing
+manager report and approval flow. Keep the old decision in history and skip its
+stale check while the new report awaits a decision, as in M143. Check offline that
+the manager's yes records the change, the current driver gets a direct 11 a.m.
+request, and the driver's confirmation schedules the 11:30 check. Include a
+control where a factual update asks for no change of plan.
+
 ## M144 decision instruction and early warning replay — intention, 2026-11-19 (Moustafa)
 
 The owner approved one paid WASEL simulator play. Use the runner at workspace `3cc8f03`

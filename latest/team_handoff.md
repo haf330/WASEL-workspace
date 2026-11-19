@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `b11fc5a`. Read workspace `main` from Git.
 
+## R195 manager approval follow-up — 2026-11-19 (Moustafa)
+
+On an offline copy of R195 (app `b11fc5a`), the manager's explicit 11 a.m. approval
+reached the investigator but stayed in the already-decided path. The 9 a.m. plan
+remained active. The next proposed change is to use the existing manager proposal
+flow for an early change of plan. See [the intention](workspace_intentions.md).
+
 ## M144 decision messages, R187 fix — 2026-11-19 (Moustafa)
 
 App `b11fc5a` carries each person's approved action into their request and uses the actual sent
