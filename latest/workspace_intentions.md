@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## R192 report slips — intention, 2026-11-19 (haf330)
+
+Owner: "Fix the slips". The full report's word-for-word list names people in everyday words (not
+"Parcel holder"); reports name each order detail by what it is (the phone, not "the order
+number"); the decision part names the decision without a vague "arrange the next step". Offline
+tests, then one replay of R192's story, about USD 0.006. Bases: app `bd5c474`, workspace `fb9701c`.
+
 ## Disputed details, live — intention, 2026-11-19 (haf330)
 
 Owner: "Run the disputed-details check". One paid replay of R155's wrong-number delay story
