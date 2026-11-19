@@ -10,8 +10,9 @@ check. Once the manager approves, ask the current driver to perform the updated
 step and check the company record on the schedule calculated from their words.
 A routine update that leaves the plan in place does not need a new decision.
 
-**Built** app `7a230a7`. Scripted approval and scheduling checks passed. The new
-delay instruction still needs live verification.
+**Built** app `7a230a7`. Scripted checks passed. Live replay R196 (app `c8344fc`)
+verified the early report, manager approval, direct 11 a.m. request and the
+11:30 schedule.
 
 ## M144 — preserve the recipient's task in decision messages, 2026-11-19
 

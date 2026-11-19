@@ -44,7 +44,9 @@ App `7a230a7` turns a confirmed driver's early replacement offer into a report
 the manager can decide. Recording approval and retiring the old check share a
 transaction. Scripted checks covered the direct driver request, the new check,
 and approvals both before and after the old check. The reservation in `5215044`
-is closed. Live verification is pending.
+is closed. R196 on app `c8344fc` passed live through approval and the 11:30
+schedule. Advancing past 09:30 added no wake or message. The simulated company
+rows matched. USD 0.019136620. [Review and evidence](../experiments/coordination-runs/runs/R196-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
 
 ## R195 manager approval follow-up — 2026-11-19 (Moustafa)
 

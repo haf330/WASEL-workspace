@@ -18,6 +18,10 @@ that verification or the first material failure. Keep the simulated company
 record unchanged and save the exact conversation, trace, and model cost.
 No product or prompt edits. Publish the reservation before calling a model.
 
+**Result.** R196 passed. The 08:45 warning opened a manager decision in the
+same turn. Manager approval retired the 09:30 check, and the driver's
+confirmation set 11:30. Reported cost USD 0.019136620. [Review](../experiments/coordination-runs/runs/R196-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
+
 ## Repair Docker CI — intention, 2026-11-19 (Moustafa)
 
 Owner: “go ahead” on the container job repair. Use the checkout pin already
@@ -52,7 +56,7 @@ delay investigator. No paid play, company integration, or reply-routing change.
 led to a pending report, the manager's approval led to a direct 11 a.m. request,
 and the driver's confirmation set the 11:30 check. The old check was retired
 on approval or skipped while the report was pending. 198 focused app tests and
-35 workspace runner/record tests passed. Live verification is pending.
+35 workspace runner/record tests passed. R196 followed with live verification.
 
 ## Manager reply to an early change of plan — intention, 2026-11-19 (Moustafa)
 

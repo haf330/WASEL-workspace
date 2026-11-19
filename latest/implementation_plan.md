@@ -67,7 +67,8 @@ their future scope remains, but neither is next. CH1 confirmed-order history is 
 **R195 follow-up (2026-11-19).** The delay investigator can report a confirmed driver's early
 replacement offer for a new manager decision. Scripted simulator checks cover approval before
 and after the previous check, the resulting driver request, and scheduling from the driver's
-new confirmation. Live verification of the new approval path is pending.
+new confirmation. Live replay R196 on app `c8344fc` verified the approval path
+and passed the old check time without a follow-up.
 
 **Faster replies (SV38, 2026-11-17).** Owner-agreed order: (1) measure, (2) burst wait 7 s to
 about 4 s (revises MB1; owner confirms the value first), (3) one model call instead of two on
