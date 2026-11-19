@@ -267,7 +267,8 @@ def test_d5_starts_from_the_actual_trigger_and_current_holder(
     assert "True cause:" not in play.briefing()
     assert "true_cause" not in seen
     assert play.case["true_cause"] not in json.dumps(seen)
-    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    manifest_path = next((records / "runs").glob("*/manifest.json"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["scenario_sheets"]["primary"] == play.case
     assert manifest["entry"] == kind
     assert manifest["runtime"]["rules_cards"] == tool.investigation.CARDS
@@ -361,7 +362,8 @@ def test_d5_owner_observation_is_not_automatic_and_quiet_close_is_recorded(folde
     asyncio.run(resumed.wait(24))
     assert "closed" in resumed.status()
     resumed.finish("Offline mechanics only.")
-    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    manifest_path = next((records / "runs").glob("*/manifest.json"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["summary"]["handling_outcome"] == "closed_without_report"
     assert "conclusion_as_expected" not in manifest["summary"]
     assert manifest["company_updates"][0]["detail"] == "Explicit owner observation."
@@ -448,7 +450,8 @@ def test_codex_role_play_is_attributed_without_claiming_owner_replies(folder, mo
         played_by="codex-from-approved-sheets",
     )
     play.finish("Offline metadata check; no live run.")
-    manifest = json.loads(next((records / "runs").glob("*/manifest.json")).read_text())
+    manifest_path = next((records / "runs").glob("*/manifest.json"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["played_by"] == "codex-from-approved-sheets"
     assert manifest["summary"]["played_by"] == "codex-from-approved-sheets"
 

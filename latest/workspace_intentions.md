@@ -13,6 +13,9 @@ Fix the simulator runner's Windows path serialization and its offline test's
 UTF-8 read, then verify setup without a temporary workaround. Workspace base
 `fb63976`, app `6744d00`. Zero live calls and no application or policy edits.
 
+**Result:** All 33 offline runner and run-record checks pass on Windows,
+with the fix in the runner and no runtime workaround. Zero live model calls.
+
 ## Delayed-parcel live run card — intention, 2026-11-19 (Moustafa)
 
 Prepare a reviewable two-case continuation of R181 and verify simulator setup

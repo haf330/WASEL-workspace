@@ -23,4 +23,4 @@ Save the exact transcript, company record change or absence of one, and final ca
 
 ## Setup
 
-The existing [play instructions](README.md) cover run approval, recording, and the commands. On Windows, the runner currently writes invalid TOML for generated paths. The proposed repair is to give `re.subn` a replacement function that returns the already-escaped TOML string. Use a working runner for an approved live play. No model calls were made while preparing this card.
+The existing [play instructions](README.md) cover run approval, recording, and the commands. The runner now writes valid settings paths for fresh plays on Windows. No model calls were made while preparing this card.

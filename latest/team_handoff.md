@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
 
+## Windows coordination play setup repaired — 2026-11-19 (Moustafa)
+
+Fresh plays preserve escaped paths in their generated settings. The offline
+tests read saved run records as UTF-8. The application remains at `6744d00`.
+The delayed-parcel run card remains a draft for the next live play.
+
 ## Delayed-parcel live run card — 2026-11-19 (Moustafa)
 
 [Draft continuation of R181](../experiments/coordination-play/delay_second_decision_run_card.md)

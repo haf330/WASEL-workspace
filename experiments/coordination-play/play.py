@@ -107,9 +107,8 @@ def agent_settings_in(folder: Path) -> Path:
         ("usage_ledger", "coordination-usage.sqlite3"),
         ("diagnostics_file", "coordination-diagnostics.jsonl"),
     ):
-        text, count = re.subn(
-            rf"(?m)^{key}\s*=.*$", f"{key} = {json.dumps(str((folder / filename).resolve()))}", text
-        )
+        replacement = f"{key} = {json.dumps(str((folder / filename).resolve()))}"
+        text, count = re.subn(rf"(?m)^{key}\s*=.*$", lambda _, line=replacement: line, text)
         if count != 1:
             raise ValueError(f"Expected one {key} setting.")
     path.write_text(text, encoding="utf-8")
