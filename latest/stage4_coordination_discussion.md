@@ -16,7 +16,12 @@ cheap model plays each person from that person's sheet only (what they know, how
 answers the actual question in its own words, says it does not know anything off the sheet, and
 never decides for the company; it never sees the hidden answer. Load tests keep fixed scripts,
 with times worked out from the test clock and each fact said once (best match, not glued
-sentences). Smaller choices (variation, model, typing replies by hand in plays) still to settle.
+sentences). Defaults settled (owner "Yes, build it"): Luna at low reasoning plays the people;
+short everyday replies in the person's language, shaped by the sheet's "behaves" line, no random
+typos or moods; each person sees only their sheet and the current time; the manager is played from
+the decision on their sheet; plays get an `auto` command and a typed reply always wins; the run
+record says who answered; at most 30 model-played replies per run. Check: offline tests, then one
+paid play of the delayed-parcel story.
 
 ## M144 — reports call the current holder "Driver", 2026-11-19
 

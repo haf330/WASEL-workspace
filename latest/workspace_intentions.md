@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Build M145 realistic test people — intention, 2026-11-19 (haf330)
+
+Owner: "Yes, build it" (M145 defaults). Workspace test tooling only, no product change: a
+model-played person (Luna, low reasoning) for plays (`auto`) and service-acceptance S4; load-test
+scripts get clock-based times and say each fact once. Offline tests, then one paid play of the
+delayed-parcel story, about USD 0.02. Bases: app `cf4b608`, workspace `12e55f5`.
+
 ## Item 3, more realistic test people — design intention, 2026-11-19 (haf330)
 
 Owner: "Yes, start item 3". Design discussion only, no code yet: today the service-acceptance (S4)
