@@ -28,7 +28,26 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** published application `main` `9392e34`; workspace `main` (read the SHA from Git).
+**Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
+
+## Core service & front-door reliability (offline) — 2026-11-19 (Moustafa)
+
+App `6744d00` (on `9392e34`). (1) SN2: text arriving as staff take over can no longer reach the agent:
+`hold_inbound(check_staff=True)` sends it straight to `staff_inbound` in one SQLite transaction,
+takeover and moving pending text are one transaction, and burst flushes re-check the hold. (2) `/health`
+reports `draft_timer_running` / `burst_timer_running` and returns 503 if any managed thread stops;
+`start_timer()` restarts each timer separately; a failed async reply wake shows in
+`coordination_error` and clears when coordination works again; `Service.stop()` clears thread handles.
+(3) `/operations` `retry_now` holds the person lock; pause/hand back/retry use the stored channel;
+job `.lock` files are removed on release (unknown jobs never create one). (4) Diagnostics appends are
+locked; `tzdata` added for Windows; two Windows test fixes. Loops stay fail-stop (owner). Offline
+only: 2,538 Windows tests pass at `6f620ee` + these changes, Ruff, 11 README examples, `config-check`,
+`uv build --offline`. Docker test image: check was interrupted by a server restart, not confirmed
+(CI `container` job still decides). Local reply-latency candidates kept as tags
+`local-reply-latency-12a6c14` and `local-receipt-guard-63b4980`.
+**For haf330 (not fixed here, `agent.py` is out of scope):** in `CaseCoordinator._wake`, the
+watched-delay shortcut (`is_watching ... == before_watermark`) reads `before_watermark` after a
+reply is attached, so a reply wake during quiet watching can be cancelled and the reply dropped.
 
 ## Merchant receipt guard at 8/4 — 2026-11-19 (Moustafa)
 
@@ -1492,7 +1511,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Core service & front-door reliability (offline) | Moustafa's session | Fix SN2 takeover/burst race, `/health` timer liveness / sticky error / clean `Service.stop()`, `/operations` `retry_now` locking / stored-channel lookup / job `.lock` cleanup on release, `live_coordinator` diagnostics lock, and Windows `tzdata` + test fixes in `WASEL/`. Excludes Stage 4 prompts/policy and `wasel_core/coordination/agent.py`, Frinzo channel changes, new `validation_blocked` actions, worker tuning, Postgres/multi-process, and live model calls. | Both `main`; app `63b4980`, workspace `b7f8e19` | In progress (offline) |
+| Core service & front-door reliability (offline) | Moustafa's session | Fix SN2 takeover/burst race, `/health` timer liveness / sticky error / clean `Service.stop()`, `/operations` `retry_now` locking / stored-channel lookup / job `.lock` cleanup on release, `live_coordinator` diagnostics lock, and Windows `tzdata` + test fixes in `WASEL/`. Excludes Stage 4 prompts/policy and `wasel_core/coordination/agent.py`, Frinzo channel changes, new `validation_blocked` actions, worker tuning, Postgres/multi-process, and live model calls. | Both `main`; app `63b4980`, workspace `b7f8e19` | Complete offline at app `6744d00` |
 | Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Validation complete. Guard missed by 86 ms on `63b4980`. Candidate `f03fa10` and original `12a6c14` are local. |
 | Shared coordination worker cap (M139 / SV64 finding 1) | Moustafa's session | Service dispatch of reply and scheduled wakes, offline regression and recovery. Excludes coordination policy, natural messages, SV61, service-acceptance and tuning. | Both `main`; starting app `86717ef`, workspace `be149d2` | Complete offline at app `48b2efa` |
 | Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `009ea93`, workspace `main` | Complete offline (app `009ea93`); optional live verification pending owner approval |

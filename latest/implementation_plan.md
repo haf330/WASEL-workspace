@@ -24,6 +24,11 @@ single-case replies. The five-pair receipt guard on published app `63b4980` miss
 the allowance by 86 ms. Publication is held. See
 [the paired offline measurements](../experiments/service-load/reply_latency.md).
 
+**Service reliability (2026-11-19, app `6744d00`).** Offline fixes: takeover vs. burst race, `/health`
+timer liveness, non-sticky reply-wake error, clean stop, operations locking and channel, job lock-file
+cleanup, locked diagnostics, Windows `tzdata`. Open: Docker test-image run on this build, background
+loops stay fail-stop by owner choice.
+
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
 proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed
 incoming events saved before handling, the 24-hour and late-reply rules, staff pause,

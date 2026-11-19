@@ -25,6 +25,13 @@ Local candidate `f03fa10` routes a plain reply with one open case and no attribu
 signals or held clarification using local records. Its case wake still reads fresh company
 details. The merchant receipt guard missed on published base `63b4980`, so publication is held.
 
+**Service reliability (2026-11-19, app `6744d00`).** Staff takeover is atomic against held burst text
+(`SQLiteTopicMemory.hold_for_staff`, `hold_inbound(check_staff=True)`; flushes re-check the hold).
+`/health` reports draft and burst timer liveness and returns 503 when any managed thread stops;
+transient reply-wake errors clear once coordination works; `Service.stop()` clears thread handles.
+Operations actions use the stored person channel and the person lock; job `.lock` files are removed
+on release.
+
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** `wasel_runtime/frinzo/` holds a
 `FrinzoChannel` (a messaging port that also saves sent messages like the local channel) and a
 pretend Frinzo. Schema 27 adds `frinzo_events` (saved incoming events, handled from the copy),

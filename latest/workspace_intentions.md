@@ -55,6 +55,13 @@ Excludes: Stage 4 coordination prompts/policy and `wasel_core/coordination/agent
 Frinzo channel changes, new `/operations` actions for `validation_blocked`,
 worker-count tuning, Postgres/multi-process changes, and live model calls.
 
+**Result:** app `6744d00` (rebased on published `9392e34`). All four fixes built with offline regression
+tests (takeover + burst race, timer liveness and 503, reply-wake recovery, clean stop, `retry_now`
+lock and channel, lock-file cleanup, locked diagnostics). 2,538 Windows tests pass at `6f620ee` plus
+these changes; Ruff, 11 README examples, `deploy/service.toml config-check` and `uv build --offline`
+pass. Docker test image check was interrupted by a server restart and is unconfirmed. Zero live calls.
+Local candidates `12a6c14` and `f03fa10` preserved as tags.
+
 ## Merchant receipt guard at 8/4 — intention, 2026-11-19 (Moustafa)
 
 Continue the existing reply-latency reservation. Use published app
