@@ -12,7 +12,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['d5-delay-holder-cannot-act-manager-decides'] × 1
 - **Changed:** Replay of version B after the greeting and stale-thanks fix (app 06df339).
 - **Scores:** case_runs 1, went_back 0, agent_cost_usd 0.024009455
-- **Result:** Replay of version B: no second introduction and no stale thanks; the agent asked one extra question about the van first; flow then followed the run card and passed.
+- **Result:** Both slips fixed (no second greeting; checks say why they write, no old thanks); one extra van question changed the timing; flow passed; see review.md.
 
 ## R187 — play-investigation-d5-delay-holder-cannot-act-manager-decides — 2026-11-19 — finished
 
@@ -32,7 +32,7 @@ change between versions and are not a pass mark.
 - **Ran:** ['d5-delay-holder-cannot-act-manager-decides'] × 1
 - **Changed:** One owner-approved live replay of R185 until the approved 9 a.m. return is confirmed; send the early warning at 08:45 Beirut with the company record unchanged. Starting bases: workspace 1573675, application 3c61c17.
 - **Scores:** case_runs 1, went_back 0, agent_cost_usd 0.004738500
-- **Result:** Both slips fixed (no second greeting; checks say why they write, no old thanks); one extra van question changed the timing; flow passed; see review.md.
+- **Result:** Stopped at the first material failure: a model_timeout interrupted execution of the initial manager decision after the merchant update and before the driver return instruction. The 9 a.m. agreement and 8:45 a.m. warning were not reached. Company record unchanged. Reported model cost USD 0.004738500.
 
 ## R185 — play-investigation-d5-delay-holder-cannot-act-manager-decides — 2026-11-19 — finished
 
