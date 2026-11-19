@@ -16,8 +16,8 @@ sends the fixed update to the manager, and now also starts the `following_up` ag
 happened, and any change goes to the manager in a new report. Also, from R189: messages to people
 never use the system's label "parcel holder".
 
-**Built** app `c88abd4`; live once in R190 (asked at once, new report). Open: cancel the earlier
-decision's check once a new report is out.
+**Built** app `c88abd4`; live once in R190 (asked at once, new report). The earlier
+decision's check is skipped while a newer report waits (app `bd5c474`, R191).
 
 ## M142 — flexible timings from people's words, within working hours (direction), 2026-11-19
 

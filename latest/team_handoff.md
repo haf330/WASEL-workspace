@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `c88abd4`. Read workspace `main` from Git.
+Published application `main` is at `bd5c474`. Read workspace `main` from Git.
 
 ## M144 scope reservation — 2026-11-19 (Moustafa)
 
@@ -41,8 +41,8 @@ and the upcoming early-warning live play are outside this implementation.
 Owner: "Yes, ask at once". App `c88abd4`: a setback step after the decision keeps the fixed manager
 update and starts the `following_up` turn in the same wake (model wake `new_delay_after_decision`);
 messages never say "parcel holder". R190: the agent asked the driver at once and the manager got a
-new report. Not fixed: the first decision's check still fires once after the new report (one
-model call, nothing sent); a "Decide whether…" suggestion.
+new report. Clean-up (app `bd5c474`, R191): the earlier decision's check is skipped while a newer
+report waits, and the suggestion names the move instead of "Decide whether…".
 
 ## Setback after a decision live, R189 — 2026-11-19 (haf330)
 

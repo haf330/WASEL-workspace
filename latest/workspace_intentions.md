@@ -20,6 +20,9 @@ waits for the manager; the suggestion names the move instead of "Decide whether 
 next handling". Offline tests, then one replay of R190's story, about USD 0.012. Bases: app
 `c88abd4`, workspace `e9fa719`.
 
+**Result:** App `bd5c474`, 2,545 tests pass. R191: both fixed (stale check skipped, no model call;
+suggestion names the move). About USD 0.011.
+
 ## New delay after a decision: follow up at once (M143) — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, ask at once". A setback step after the decision keeps the fixed manager update and
