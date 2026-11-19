@@ -1,0 +1,3656 @@
+[
+ {
+  "trace": [
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "trigger_received",
+    "data": {
+     "merchant_id": "fixture-merchant",
+     "company_order_number": "SIM-05e148b5646549008b23426dc027ae16-000001",
+     "trigger": "delay",
+     "trigger_reference": "sim-delay:SIM-05e148b5646549008b23426dc027ae16-000001:1",
+     "step_sequence": 1,
+     "occurred_at": "2026-11-26T08:00:00.655166Z",
+     "recorded_at": "2026-11-26T08:15:00.996347Z",
+     "data": {
+      "event_reference": "sim-delay:SIM-05e148b5646549008b23426dc027ae16-000001:1",
+      "sequence": 1,
+      "company_order_number": "SIM-05e148b5646549008b23426dc027ae16-000001",
+      "merchant_id": "fixture-merchant",
+      "step": {
+       "sequence": 1,
+       "status": "Delayed",
+       "detail": "Could not reach the customer.",
+       "holder": {
+        "kind": "person",
+        "reference": "driver-7",
+        "display_name": "Invented Driver"
+       },
+       "assigner": null,
+       "occurred_at": "2026-11-26T08:00:00.655166Z",
+       "reason": "No Answer",
+       "branch_id": "fixture-branch"
+      },
+      "source_reference": "simulator:order-steps"
+     },
+     "case_id": "669988db-4500-4faf-9f20-10022266b778"
+    },
+    "recorded_at": "2026-11-26T08:15:00.996347Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "case_opened",
+     "reference": "ab492656-b634-4864-9463-e0fb5ba96f68"
+    },
+    "recorded_at": "2026-11-26T08:15:01.001378Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T08:15:01.002326Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “Could not reach the customer”; the recorded reason is “No Answer,” and the parcel holder is Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a no-answer outcome, but not what prevented delivery. First get the current parcel holder's own account to understand the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on the delayed delivery.",
+        "question": "Hi, I’m checking the delayed delivery. What happened on your side?",
+        "answers": [
+         {
+          "answer": "He called but got no answer.",
+          "changes": "cause",
+          "how": "Establishes that he called and guides which relevant cause test to consider next."
+         },
+         {
+          "answer": "He did not call or go to the address because something prevented him.",
+          "changes": "cause",
+          "how": "Leaves the reason for not calling or going to clarify."
+         },
+         {
+          "answer": "The parcel was not with him.",
+          "changes": "cause",
+          "how": "May establish the missing parcel as the cause and change the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 7.7189811249263585,
+       "prompt_tokens": 7072,
+       "completion_tokens": 584,
+       "cached_tokens": 4898,
+       "cache_write_tokens": 2171,
+       "reported_cost_usd": "0.000612655"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:11.803843Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Company record: step 1 was marked Delayed for “Could not reach the customer”; the recorded reason is “No Answer,” and the parcel holder is Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened is not yet known.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The record gives a no-answer outcome, but not what prevented delivery. First get the current parcel holder's own account to understand the cause.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "The driver's own account of what happened on the delayed delivery.",
+        "question": "Hi, I’m checking the delayed delivery. What happened on your side?",
+        "answers": [
+         {
+          "answer": "He called but got no answer.",
+          "changes": "cause",
+          "how": "Establishes that he called and guides which relevant cause test to consider next."
+         },
+         {
+          "answer": "He did not call or go to the address because something prevented him.",
+          "changes": "cause",
+          "how": "Leaves the reason for not calling or going to clarify."
+         },
+         {
+          "answer": "The parcel was not with him.",
+          "changes": "cause",
+          "how": "May establish the missing parcel as the cause and change the next step."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:11.820424Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "translate",
+     "result": {
+      "arabic_text": "مرحبًا، أتحقق من حالة التوصيل المتأخر. ماذا حدث من جهتكم؟"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.183885208913125,
+       "prompt_tokens": 177,
+       "completion_tokens": 138,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000867"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:15:21.569621Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "0a83ddcb-e805-4353-80d9-b92f244abe67",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:15:21.593625Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87"
+    },
+    "recorded_at": "2026-11-26T08:15:21.598873Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_sent",
+    "data": {
+     "role": "parcel_holder",
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "0a83ddcb-e805-4353-80d9-b92f244abe67",
+     "values": {
+      "customer_name": "Invented Customer",
+      "customer_phone": "03 000111",
+      "address": "Invented street 5, Beirut",
+      "order_price": "30"
+     },
+     "version": "2b814451ff0c9a71"
+    },
+    "recorded_at": "2026-11-26T08:15:21.600061Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q1",
+     "to": "parcel_holder",
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "about": "The driver's own account of what happened on the delayed delivery.",
+     "question": "Hi, I’m checking the delayed delivery. What happened on your side?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-26T08:15:21.602937Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:21.604196Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0a83ddcb-e805-4353-80d9-b92f244abe67",
+     "number": 1
+    },
+    "recorded_at": "2026-11-26T08:15:21.621447Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed because the customer could not be reached; the recorded reason is “No Answer.” The parcel is recorded with Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened is still unknown; WASEL has asked and is waiting for a reply.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded no-answer outcome does not explain what prevented delivery. The driver has been asked for his own account, and that reply could establish the cause. Wait for it before choosing the next step.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.1760651669465005,
+       "prompt_tokens": 7761,
+       "completion_tokens": 277,
+       "cached_tokens": 6959,
+       "cache_write_tokens": 799,
+       "reported_cost_usd": "0.000308265"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:25.815777Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed because the customer could not be reached; the recorded reason is “No Answer.” The parcel is recorded with Invented Driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver's account of what happened is still unknown; WASEL has asked and is waiting for a reply.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [],
+      "thinking": "The recorded no-answer outcome does not explain what prevented delivery. The driver has been asked for his own account, and that reply could establish the cause. Wait for it before choosing the next step.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:25.837223Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:15:25.849707Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 5,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001007620",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 24.850118499947712
+    },
+    "recorded_at": "2026-11-26T08:15:25.851526Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "b4953911-2607-42eb-a0f4-128fa6c103cd"
+    },
+    "recorded_at": "2026-11-26T08:15:25.899537Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T08:15:25.900536Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.058697500033304,
+       "prompt_tokens": 480,
+       "completion_tokens": 66,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.000081"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:15:28.983223Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "613cda25-10e7-4e8d-b18d-88bcc51892d5",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "confirmed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T08:15:28.988673Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "613cda25-10e7-4e8d-b18d-88bcc51892d5",
+     "number": 2
+    },
+    "recorded_at": "2026-11-26T08:15:29.020883Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed for “No Answer”; the company record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said his van broke down at 10:10, he still has the parcel, and he cannot make a delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver confirmed the order details are correct.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's account explains the recorded no-answer outcome. His stated inability to deliver today or tomorrow means the next delivery step cannot proceed with him during that period; a manager decision and arrangement are needed.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's account and any delivery arrangement after tomorrow are unknown; the manager may need to establish or decide these.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver says he called the number shown on the order and got no answer; he also says his van broke down and he cannot deliver today or tomorrow while he has the parcel. This establishes that the next step cannot be carried out by him in that period, so the cannot-or-silent report situation applies. The manager must decide and arrange what happens next; the customer’s account and any later delivery arrangement remain unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 16.942284749937244,
+       "prompt_tokens": 7942,
+       "completion_tokens": 1261,
+       "cached_tokens": 4898,
+       "cache_write_tokens": 3041,
+       "reported_cost_usd": "0.001059905"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:15:45.985342Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed for “No Answer”; the company record shows the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called 03 000111 at 10:00 and got no answer. He said his van broke down at 10:10, he still has the parcel, and he cannot make a delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver confirmed the order details are correct.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver's account explains the recorded no-answer outcome. His stated inability to deliver today or tomorrow means the next delivery step cannot proceed with him during that period; a manager decision and arrangement are needed.",
+        "kind": "judgment",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The customer's account and any delivery arrangement after tomorrow are unknown; the manager may need to establish or decide these.",
+        "kind": "unknown",
+        "refs": []
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver says he called the number shown on the order and got no answer; he also says his van broke down and he cannot deliver today or tomorrow while he has the parcel. This establishes that the next step cannot be carried out by him in that period, so the cannot-or-silent report situation applies. The manager must decide and arrange what happens next; the customer’s account and any later delivery arrangement remain unknown.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "stage": "investigating"
+    },
+    "recorded_at": "2026-11-26T08:15:46.007948Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_delay": "The company record shows step 1 delayed Thursday 26 November at 10:00 for “No Answer” (“Could not reach the customer”), with the driver as holder.",
+      "driver_account": "The driver says they called the number on the order at 10:00 and got no answer. They say their van broke down at 10:10, they still have the parcel, and they cannot deliver today or tomorrow.",
+      "customer_account": "Unknown: no customer words have been passed on. The merchant may know what the customer said.",
+      "cause": "The driver says their van broke down at 10:10 and they cannot deliver today or tomorrow. They say they called the number on the order at 10:00 and got no answer, explaining the recorded delay.",
+      "this_trip": "Ruled out: the driver says their van broke down and they cannot make any delivery today. They say they still have the parcel.",
+      "requests_and_results": "None.",
+      "limits": "The driver says they cannot make any delivery today or tomorrow.",
+      "decision_needed": "You need to decide how to reassign the parcel for delivery; no later delivery handling is set.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Have the branch arrange another driver to take over the parcel for delivery; the current driver says they cannot deliver today or tomorrow.",
+      "if_no_response": null,
+      "agreement": "None"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 27.05481354193762,
+       "prompt_tokens": 4836,
+       "completion_tokens": 2073,
+       "cached_tokens": 2073,
+       "cache_write_tokens": 2760,
+       "reported_cost_usd": "0.00140253"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T08:16:13.108673Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "report_details",
+    "data": {
+     "text": "SIMULATED - no real delivery\nWASEL report for order SIM-05e148b5646549008b23426dc027ae16-000001\nCase: 669988db-4500-4faf-9f20-10022266b778\n\nThe delay or clock and the agreement:\nThe company record shows step 1 delayed Thursday 26 November at 10:00 for “No Answer” (“Could not reach the customer”), with the driver as holder.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says they called the number on the order at 10:00 and got no answer. They say their van broke down at 10:10, they still have the parcel, and they cannot deliver today or tomorrow.\n\nThe customer's account:\nUnknown: no customer words have been passed on. The merchant may know what the customer said.\n\nWhy it failed:\nThe driver says their van broke down at 10:10 and they cannot deliver today or tomorrow. They say they called the number on the order at 10:00 and got no answer, explaining the recorded delay.\n\nThis trip:\nRuled out: the driver says their van broke down and they cannot make any delivery today. They say they still have the parcel.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nThe driver says they cannot make any delivery today or tomorrow.\n\nWhat you need to decide:\nYou need to decide how to reassign the parcel for delivery; no later delivery handling is set.\n\nSuggested next move:\nHave the branch arrange another driver to take over the parcel for delivery; the current driver says they cannot deliver today or tomorrow.\n\nWhat each person said:\n- Parcel holder, asked \"Hi, I’m checking the delayed delivery. What happened on your side?\": \"Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow.\"\n\nReply with what should happen."
+    },
+    "recorded_at": "2026-11-26T08:16:13.139398Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "00a9a0bb-c84d-4d76-aa09-260be42b2579",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:16:13.149475Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T08:16:13.153856Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 3,
+     "model_retries": 0,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002543435",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 47.2557046249276
+    },
+    "recorded_at": "2026-11-26T08:16:13.155190Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "b2181391-7367-4a92-91ec-00666edb10c0"
+    },
+    "recorded_at": "2026-11-26T08:16:13.592727Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T08:16:13.593691Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_decision",
+     "result": {
+      "kind": "change",
+      "quote": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order.",
+      "what_happens": "The driver will bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will remain unchanged.",
+      "who_must_act": [
+       "parcel_holder"
+      ],
+      "task": null,
+      "question_to_manager": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.442738457932137,
+       "prompt_tokens": 1422,
+       "completion_tokens": 738,
+       "cached_tokens": 0,
+       "cache_write_tokens": 1419,
+       "reported_cost_usd": "0.000546675"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:16:26.657503Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "The driver will bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will stay unchanged.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.991354832891375,
+       "prompt_tokens": 1956,
+       "completion_tokens": 286,
+       "cached_tokens": 1360,
+       "cache_write_tokens": 593,
+       "reported_cost_usd": "0.000231025"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:16:31.681361Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "0912c47b-5c56-45dc-ab3d-c76ea74a25e0",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:16:31.710275Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "You’ll bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will stay unchanged.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.946009750012308,
+       "prompt_tokens": 2226,
+       "completion_tokens": 455,
+       "cached_tokens": 1360,
+       "cache_write_tokens": 863,
+       "reported_cost_usd": "0.000349275"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:16:44.242486Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "ad29c521-be47-4847-9465-05352878213f",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T08:16:44.267942Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 5,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001126975",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 30.682724375044927
+    },
+    "recorded_at": "2026-11-26T08:16:44.275489Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "1aba8ec8-d56f-443f-b87e-62efdaef0246"
+    },
+    "recorded_at": "2026-11-26T08:16:44.569726Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T08:16:44.570766Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.875342083047144,
+       "prompt_tokens": 451,
+       "completion_tokens": 101,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000956"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:16:50.119015Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "c2fb3f2e-c70a-44bd-85f0-2d2dbee005ae",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T08:16:50.125866Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_follow_through",
+     "result": {
+      "answer": "will_apply",
+      "quote": "Yes, I will.",
+      "latest": "2026-11-26 16:00",
+      "time_words": "today; before 16:00"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "OpenAI",
+       "elapsed_seconds": 5.717761292005889,
+       "prompt_tokens": 429,
+       "completion_tokens": 154,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0001199"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T08:17:03.134998Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "follow_through_window",
+    "data": {
+     "proposal_id": "0ef469ad-1f47-466b-9ae4-015d9ffe0f46",
+     "latest": "2026-11-26 16:00",
+     "time_words": "today; before 16:00"
+    },
+    "recorded_at": "2026-11-26T08:17:03.139652Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_watch_started",
+    "data": {
+     "proposal_id": "0ef469ad-1f47-466b-9ae4-015d9ffe0f46",
+     "step_sequence": 1
+    },
+    "recorded_at": "2026-11-26T08:17:03.160600Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_check_set",
+    "data": {
+     "proposal_id": "0ef469ad-1f47-466b-9ae4-015d9ffe0f46",
+     "latest": "2026-11-26T14:00:00+00:00",
+     "time_words": "today; before 16:00",
+     "check_at": "2026-11-26T14:30:00+00:00"
+    },
+    "recorded_at": "2026-11-26T08:17:03.165347Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 5,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.0002155",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 18.599339666077867
+    },
+    "recorded_at": "2026-11-26T08:17:03.169166Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "decision_not_seen"
+    },
+    "recorded_at": "2026-11-26T14:30:00.455870Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_follow_up",
+    "data": {},
+    "recorded_at": "2026-11-26T14:30:00.456972Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "decided_step_due",
+     "reference": "72522977-e695-4f9c-aff7-2f532d4b32b5"
+    },
+    "recorded_at": "2026-11-26T14:30:00.461636Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T14:30:00.462690Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "00a9a0bb-c84d-4d76-aa09-260be42b2579",
+     "number": 3
+    },
+    "recorded_at": "2026-11-26T14:30:00.483857Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "23a258eb-da01-4a30-a24f-30c98e22d36f",
+     "number": 4
+    },
+    "recorded_at": "2026-11-26T14:30:00.484633Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0912c47b-5c56-45dc-ab3d-c76ea74a25e0",
+     "number": 5
+    },
+    "recorded_at": "2026-11-26T14:30:00.485348Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "ad29c521-be47-4847-9465-05352878213f",
+     "number": 6
+    },
+    "recorded_at": "2026-11-26T14:30:00.485990Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "c2fb3f2e-c70a-44bd-85f0-2d2dbee005ae",
+     "number": 7
+    },
+    "recorded_at": "2026-11-26T14:30:00.486620Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed for “No Answer”; the company record showed the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He said his van broke down at 10:10, he still had the parcel, and he could not make a delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the order details were correct.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch today and that another driver be assigned tomorrow, with the order unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At the 16:30 follow-up wake, no company step showing the agreed return was available in the current state.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver returned the parcel, and what happened if he did not, remains unknown; the driver can explain.",
+        "kind": "unknown",
+        "refs": [
+         7
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver agreed to return the parcel before 16:00, but the follow-up wake reports no company step showing that return by 16:30. Refresh the order steps in case the record has moved; if it still shows no return, ask the driver what happened and then report the outcome to the manager.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The agreed return deadline has passed and the follow-up wake shows no company update; refresh the steps before contacting the driver.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 14.025235750013962,
+       "prompt_tokens": 9268,
+       "completion_tokens": 1014,
+       "cached_tokens": 4898,
+       "cache_write_tokens": 4367,
+       "reported_cost_usd": "0.001102155"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T14:30:17.268930Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "Step 1 is recorded as delayed for “No Answer”; the company record showed the parcel with the driver.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He said his van broke down at 10:10, he still had the parcel, and he could not make a delivery today or tomorrow.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The driver said the order details were correct.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch today and that another driver be assigned tomorrow, with the order unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At the 16:30 follow-up wake, no company step showing the agreed return was available in the current state.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver returned the parcel, and what happened if he did not, remains unknown; the driver can explain.",
+        "kind": "unknown",
+        "refs": [
+         7
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The driver agreed to return the parcel before 16:00, but the follow-up wake reports no company step showing that return by 16:30. Refresh the order steps in case the record has moved; if it still shows no return, ask the driver what happened and then report the outcome to the manager.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The agreed return deadline has passed and the follow-up wake shows no company update; refresh the steps before contacting the driver.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-26T14:30:17.300919Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_check",
+    "data": {
+     "tool": "order_steps",
+     "result": {
+      "number": "SIM-05e148b5646549008b23426dc027ae16-000001",
+      "delivery_branch": "fixture-branch",
+      "delay_count": 1,
+      "request_cancel_count": 0,
+      "steps": [
+       {
+        "sequence": 1,
+        "status": "Delayed",
+        "detail": "Could not reach the customer.",
+        "holder": {
+         "kind": "person",
+         "reference": "driver-7",
+         "display_name": "Invented Driver"
+        },
+        "occurred_at": "2026-11-26T08:00:00.655166Z",
+        "reason": "No Answer",
+        "branch_id": "fixture-branch"
+       }
+      ],
+      "new_steps_since_last_wake": []
+     },
+     "refused": [],
+     "refresh_reason": "The agreed return deadline has passed and the follow-up wake shows no company update; refresh the steps before contacting the driver.",
+     "input_version": "18e6ce99e40780ff"
+    },
+    "recorded_at": "2026-11-26T14:30:17.305747Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T14:30:17.306838Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The latest order-step record, read at 16:30, still shows no step after the recorded delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, but whether that happened remains unknown; the driver can explain.",
+        "kind": "unknown",
+        "refs": [
+         7
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The latest record still has no step showing the agreed return. I need the driver's account of what happened, then I can report whether the return happened or could not be done.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened with the driver's agreed return of the parcel to the branch before 16:00.",
+        "question": "The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?",
+        "answers": [
+         {
+          "answer": "The driver says he returned it before 16:00.",
+          "changes": "report",
+          "how": "The record still shows no return, so report the mismatch as an unsettled conflict."
+         },
+         {
+          "answer": "The driver says he could not return it and explains what prevented him.",
+          "changes": "report",
+          "how": "This establishes that the agreed step could not be done; report the reason and limits for the manager to decide what happens next."
+         },
+         {
+          "answer": "The driver says he has not returned it yet or gives a new limit affecting the next step.",
+          "changes": "manager_decision",
+          "how": "Report what happened and the limit so the manager can decide and arrange what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.211642208043486,
+       "prompt_tokens": 9671,
+       "completion_tokens": 733,
+       "cached_tokens": 8248,
+       "cache_write_tokens": 1420,
+       "reported_cost_usd": "0.00062678"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T14:30:27.559888Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The latest order-step record, read at 16:30, still shows no step after the recorded delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, but whether that happened remains unknown; the driver can explain.",
+        "kind": "unknown",
+        "refs": [
+         7
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The latest record still has no step showing the agreed return. I need the driver's account of what happened, then I can report whether the return happened or could not be done.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened with the driver's agreed return of the parcel to the branch before 16:00.",
+        "question": "The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?",
+        "answers": [
+         {
+          "answer": "The driver says he returned it before 16:00.",
+          "changes": "report",
+          "how": "The record still shows no return, so report the mismatch as an unsettled conflict."
+         },
+         {
+          "answer": "The driver says he could not return it and explains what prevented him.",
+          "changes": "report",
+          "how": "This establishes that the agreed step could not be done; report the reason and limits for the manager to decide what happens next."
+         },
+         {
+          "answer": "The driver says he has not returned it yet or gives a new limit affecting the next step.",
+          "changes": "manager_decision",
+          "how": "Report what happened and the limit so the manager can decide and arrange what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-26T14:30:27.592698Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "a96d7bee-5f06-44d7-8ebb-be75fc46c024",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T14:30:27.610972Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q2",
+     "to": "parcel_holder",
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "about": "What happened with the driver's agreed return of the parcel to the branch before 16:00.",
+     "question": "The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-26T14:30:27.615964Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T14:30:27.616795Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "a96d7bee-5f06-44d7-8ebb-be75fc46c024",
+     "number": 8
+    },
+    "recorded_at": "2026-11-26T14:30:27.637399Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer, then his van broke down at 10:10. He said he could not deliver today or tomorrow and still had the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager said the driver should bring the parcel to the branch today, with another driver to be assigned tomorrow, and that the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to take a taxi and bring the parcel to the branch before 16:00.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the order-step record still showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver returned the parcel remains unknown; the driver was asked what happened and has not replied yet.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The record still shows no return step after the driver's agreed deadline. I have asked the driver what happened and am waiting for the reply; that account will determine what to report under cannot_or_silent.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 11.616915708989836,
+       "prompt_tokens": 9346,
+       "completion_tokens": 842,
+       "cached_tokens": 8248,
+       "cache_write_tokens": 1095,
+       "reported_cost_usd": "0.000640655"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T14:30:39.276054Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer, then his van broke down at 10:10. He said he could not deliver today or tomorrow and still had the parcel.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager said the driver should bring the parcel to the branch today, with another driver to be assigned tomorrow, and that the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to take a taxi and bring the parcel to the branch before 16:00.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the order-step record still showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "Whether the driver returned the parcel remains unknown; the driver was asked what happened and has not replied yet.",
+        "kind": "unknown",
+        "refs": [
+         8
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       }
+      ],
+      "thinking": "The record still shows no return step after the driver's agreed deadline. I have asked the driver what happened and am waiting for the reply; that account will determine what to report under cannot_or_silent.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-26T14:30:39.310245Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T14:30:39.319722Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 4,
+     "model_retries": 1,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002369590",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 38.859671249985695
+    },
+    "recorded_at": "2026-11-26T14:30:39.321282Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "93ab952b-286c-4a4c-ba12-7306f1eb0145"
+    },
+    "recorded_at": "2026-11-26T14:30:40.309558Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T14:30:40.310566Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.4847125839442015,
+       "prompt_tokens": 463,
+       "completion_tokens": 67,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0000798"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:30:42.815564Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "9f937da0-09d1-4a08-8a96-28503e760b23",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T14:30:42.821317Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "9f937da0-09d1-4a08-8a96-28503e760b23",
+     "number": 9
+    },
+    "recorded_at": "2026-11-26T14:30:42.865710Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He said his van broke down at 10:10, he could not deliver today or tomorrow, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch today and that another driver be assigned tomorrow; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the order-step record still showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he could not find a taxi this afternoon, the parcel is still with him, and he can bring it to the branch tomorrow at 9 am.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The driver's return to the branch today did not happen. The manager needs to decide what to do about the parcel and the proposed tomorrow-morning return.",
+        "kind": "judgment",
+        "refs": [
+         4,
+         9
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the driver's agreed return of the parcel to the branch?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver says the return did not happen because he could not find a taxi, and the parcel is still with him. He says he can bring it tomorrow at 9 am, but the manager's instruction was to return it today. The agreed step could not be completed, so report under cannot_or_silent and let the Branch Manager decide what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "OpenAI",
+       "elapsed_seconds": 7.815630333963782,
+       "prompt_tokens": 9884,
+       "completion_tokens": 772,
+       "cached_tokens": 4898,
+       "cache_write_tokens": 4983,
+       "reported_cost_usd": "0.001058155"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T14:31:01.486143Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He said his van broke down at 10:10, he could not deliver today or tomorrow, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch today and that another driver be assigned tomorrow; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the order-step record still showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The driver says he could not find a taxi this afternoon, the parcel is still with him, and he can bring it to the branch tomorrow at 9 am.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The driver's return to the branch today did not happen. The manager needs to decide what to do about the parcel and the proposed tomorrow-morning return.",
+        "kind": "judgment",
+        "refs": [
+         4,
+         9
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the driver's agreed return of the parcel to the branch?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver says the return did not happen because he could not find a taxi, and the parcel is still with him. He says he can bring it tomorrow at 9 am, but the manager's instruction was to return it today. The agreed step could not be completed, so report under cannot_or_silent and let the Branch Manager decide what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-26T14:31:01.519275Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_delay": "The record shows one delay: “Could not reach the customer” / “No Answer,” with the driver as holder. It shows no later company step.",
+      "driver_account": "The driver says the parcel is still with them and they could not find a taxi this afternoon. They can bring it to the branch tomorrow at 9 am. Earlier, they said their van broke down at 10:10 and they could not deliver today or tomorrow; they had agreed to take a taxi and return it before 16:00.",
+      "customer_account": "Unknown: No words from the customer were passed on; the merchant may be able to ask them.",
+      "cause": "Since your earlier instruction, the driver says they could not find a taxi, so the agreed return before 16:00 did not happen; they still have the parcel. For the original delay, they say the number on the order did not answer at 10:00; their van broke down at 10:10.",
+      "this_trip": "A delivery today is ruled out: the driver says their van broke down and they cannot deliver today. They still have the parcel; their 9 am tomorrow offer is to return it to the branch, not deliver it.",
+      "requests_and_results": "WASEL asked the driver to return the parcel to the branch before 16:00; they agreed, then said they could not find a taxi and did not return it.",
+      "limits": "The driver says they cannot make any delivery today or tomorrow. They say they can bring the parcel to the branch tomorrow at 9 am.",
+      "decision_needed": "You need to decide whether to accept the proposed 9 am branch return tomorrow instead of today's missed return, and arrange how the parcel will be delivered next.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Have the branch receive the parcel tomorrow at 9 am as the driver proposes, then arrange another driver for delivery; the current driver says they cannot deliver today or tomorrow.",
+      "if_no_response": null,
+      "agreement": "None"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 45.20354962500278,
+       "prompt_tokens": 6771,
+       "completion_tokens": 3616,
+       "cached_tokens": 2073,
+       "cache_write_tokens": 4695,
+       "reported_cost_usd": "0.002415905"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-26T14:31:46.773397Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "report_details",
+    "data": {
+     "text": "SIMULATED - no real delivery\nWASEL report for order SIM-05e148b5646549008b23426dc027ae16-000001\nCase: 669988db-4500-4faf-9f20-10022266b778\n\nThe delay or clock and the agreement:\nThe record shows one delay: “Could not reach the customer” / “No Answer,” with the driver as holder. It shows no later company step.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says the parcel is still with them and they could not find a taxi this afternoon. They can bring it to the branch tomorrow at 9 am. Earlier, they said their van broke down at 10:10 and they could not deliver today or tomorrow; they had agreed to take a taxi and return it before 16:00.\n\nThe customer's account:\nUnknown: No words from the customer were passed on; the merchant may be able to ask them.\n\nWhy it failed:\nSince your earlier instruction, the driver says they could not find a taxi, so the agreed return before 16:00 did not happen; they still have the parcel. For the original delay, they say the number on the order did not answer at 10:00; their van broke down at 10:10.\n\nThis trip:\nA delivery today is ruled out: the driver says their van broke down and they cannot deliver today. They still have the parcel; their 9 am tomorrow offer is to return it to the branch, not deliver it.\n\nRequests made and their results:\nWASEL asked the driver to return the parcel to the branch before 16:00; they agreed, then said they could not find a taxi and did not return it.\n\nLimits for the next step:\nThe driver says they cannot make any delivery today or tomorrow. They say they can bring the parcel to the branch tomorrow at 9 am.\n\nWhat you need to decide:\nYou need to decide whether to accept the proposed 9 am branch return tomorrow instead of today's missed return, and arrange how the parcel will be delivered next.\n\nSuggested next move:\nHave the branch receive the parcel tomorrow at 9 am as the driver proposes, then arrange another driver for delivery; the current driver says they cannot deliver today or tomorrow.\n\nWhat each person said:\n- Parcel holder, asked \"Hi, I’m checking the delayed delivery. What happened on your side?\": \"Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow.\"\n- Parcel holder, asked \"Hi, I’m checking the delayed delivery. What happened on your side?\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\"\n- Parcel holder, asked \"The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?\": \"Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am.\"\n\nReply with what should happen."
+    },
+    "recorded_at": "2026-11-26T14:31:46.812077Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "5f5de0bf-5aa6-4017-865f-b987e1aafd73",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T14:31:46.820774Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-26T14:31:46.824737Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 6,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003553860",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 66.51654483308084
+    },
+    "recorded_at": "2026-11-26T14:31:46.826008Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_branch_manager",
+     "reference": "5b25be32-d398-46e4-83b2-ae263e0aaf9c"
+    },
+    "recorded_at": "2026-11-26T14:31:47.103807Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T14:31:47.104841Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_decision",
+     "result": {
+      "kind": "approve",
+      "quote": "Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back.",
+      "what_happens": "The driver will bring the parcel back to Invented Branch by 9 a.m. tomorrow. The branch will arrange onward delivery after it arrives; the order will stay as it is.",
+      "who_must_act": [
+       "parcel_holder"
+      ],
+      "task": null,
+      "question_to_manager": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 5.80935083294753,
+       "prompt_tokens": 1679,
+       "completion_tokens": 455,
+       "cached_tokens": 0,
+       "cache_write_tokens": 1676,
+       "reported_cost_usd": "0.0004373"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:31:52.937303Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "The driver will bring the parcel back to the branch by 9 a.m. tomorrow. The branch will arrange onward delivery after it arrives, and the order will stay unchanged. Thank you.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "OpenAI",
+       "elapsed_seconds": 7.560495333047584,
+       "prompt_tokens": 2043,
+       "completion_tokens": 490,
+       "cached_tokens": 1360,
+       "cache_write_tokens": 680,
+       "reported_cost_usd": "0.0003439"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:32:10.651316Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "merchant",
+     "message_id": "c444c1a8-4bd6-4f63-8299-6989b5b68144",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T14:32:10.679592Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_message",
+     "result": {
+      "text": "You’ll bring the parcel back to the branch by 9 a.m. tomorrow. Thanks.",
+      "arabic_text": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 4.632090041064657,
+       "prompt_tokens": 2398,
+       "completion_tokens": 318,
+       "cached_tokens": 1360,
+       "cache_write_tokens": 1035,
+       "reported_cost_usd": "0.000302275"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:32:15.327841Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "3187f2b3-aeaa-4531-b67f-2139a4f0556d",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-26T14:32:15.354401Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 6,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.001083475",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 28.25759008305613
+    },
+    "recorded_at": "2026-11-26T14:32:15.361438Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "920786ce-73e3-4bfd-93bd-bf69fcf27820"
+    },
+    "recorded_at": "2026-11-26T14:32:15.952449Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-26T14:32:15.953600Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "OpenAI",
+       "elapsed_seconds": 3.1024745410541072,
+       "prompt_tokens": 445,
+       "completion_tokens": 163,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.000126"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:32:28.791068Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "4e5eaad2-4e8a-45b4-a338-66c618726757",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-26T14:32:28.797572Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_follow_through",
+     "result": {
+      "answer": "will_apply",
+      "quote": "Yes, I can bring it to the branch by 9 a.m.",
+      "latest": "2026-11-27 09:00",
+      "time_words": "tomorrow by 9 a.m."
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 3.673766333027743,
+       "prompt_tokens": 427,
+       "completion_tokens": 150,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0001177"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-26T14:32:32.495437Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "follow_through_window",
+    "data": {
+     "proposal_id": "f8682c99-4c70-4cc8-a820-f7a7143d8a74",
+     "latest": "2026-11-27 09:00",
+     "time_words": "tomorrow by 9 a.m."
+    },
+    "recorded_at": "2026-11-26T14:32:32.499386Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_watch_started",
+    "data": {
+     "proposal_id": "f8682c99-4c70-4cc8-a820-f7a7143d8a74",
+     "step_sequence": 1
+    },
+    "recorded_at": "2026-11-26T14:32:32.520689Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_check_set",
+    "data": {
+     "proposal_id": "f8682c99-4c70-4cc8-a820-f7a7143d8a74",
+     "latest": "2026-11-27T07:00:00+00:00",
+     "time_words": "tomorrow by 9 a.m.",
+     "check_at": "2026-11-27T07:30:00+00:00"
+    },
+    "recorded_at": "2026-11-26T14:32:32.525385Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 5,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.0002437",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 16.57635733310599
+    },
+    "recorded_at": "2026-11-26T14:32:32.528843Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "deadline_fired",
+    "data": {
+     "deadline": "decision_not_seen"
+    },
+    "recorded_at": "2026-11-27T07:30:00.077401Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "decision_follow_up",
+    "data": {},
+    "recorded_at": "2026-11-27T07:30:00.078327Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "decided_step_due",
+     "reference": "36aeced2-edea-44ed-9f32-353cd2018528"
+    },
+    "recorded_at": "2026-11-27T07:30:00.082785Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-27T07:30:00.083874Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "5f5de0bf-5aa6-4017-865f-b987e1aafd73",
+     "number": 10
+    },
+    "recorded_at": "2026-11-27T07:30:00.108813Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "bd02c5b5-7b1d-429b-9c29-c314d07aa3d5",
+     "number": 11
+    },
+    "recorded_at": "2026-11-27T07:30:00.109562Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "c444c1a8-4bd6-4f63-8299-6989b5b68144",
+     "number": 12
+    },
+    "recorded_at": "2026-11-27T07:30:00.110416Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "3187f2b3-aeaa-4531-b67f-2139a4f0556d",
+     "number": 13
+    },
+    "recorded_at": "2026-11-27T07:30:00.111041Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "4e5eaad2-4e8a-45b4-a338-66c618726757",
+     "number": 14
+    },
+    "recorded_at": "2026-11-27T07:30:00.111670Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the driver said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The company order-step record last read at 16:30 on Thursday showed no step after the delay; it has not yet been refreshed for this wake.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline has passed with no newer company step shown in the available record. The current record needs checking before reporting the outcome to the Branch Manager.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the agreed return to the branch before 16:00?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver later agreed to return the parcel by 9 a.m., and that deadline has passed. The available order-step record is stale, so first refresh it to establish whether a company step has appeared; then report the follow-through outcome to the Branch Manager.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The last order-step result was read Thursday at 16:30, before the driver's agreed return deadline of Friday 9 a.m.; refresh it to see whether a newer company step is recorded.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.690668999915943,
+       "prompt_tokens": 11003,
+       "completion_tokens": 719,
+       "cached_tokens": 8387,
+       "cache_write_tokens": 2613,
+       "reported_cost_usd": "0.000770295"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:30:11.597897Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the driver said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The company order-step record last read at 16:30 on Thursday showed no step after the delay; it has not yet been refreshed for this wake.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline has passed with no newer company step shown in the available record. The current record needs checking before reporting the outcome to the Branch Manager.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the agreed return to the branch before 16:00?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver later agreed to return the parcel by 9 a.m., and that deadline has passed. The available order-step record is stale, so first refresh it to establish whether a company step has appeared; then report the follow-through outcome to the Branch Manager.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The last order-step result was read Thursday at 16:30, before the driver's agreed return deadline of Friday 9 a.m.; refresh it to see whether a newer company step is recorded.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-27T07:30:11.637024Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_check",
+    "data": {
+     "tool": "order_steps",
+     "result": {
+      "number": "SIM-05e148b5646549008b23426dc027ae16-000001",
+      "delivery_branch": "fixture-branch",
+      "delay_count": 1,
+      "request_cancel_count": 0,
+      "steps": [
+       {
+        "sequence": 1,
+        "status": "Delayed",
+        "detail": "Could not reach the customer.",
+        "holder": {
+         "kind": "person",
+         "reference": "driver-7",
+         "display_name": "Invented Driver"
+        },
+        "occurred_at": "2026-11-26T08:00:00.655166Z",
+        "reason": "No Answer",
+        "branch_id": "fixture-branch"
+       }
+      ],
+      "new_steps_since_last_wake": []
+     },
+     "refused": [],
+     "refresh_reason": "The last order-step result was read Thursday at 16:30, before the driver's agreed return deadline of Friday 9 a.m.; refresh it to see whether a newer company step is recorded.",
+     "input_version": "18e6ce99e40780ff"
+    },
+    "recorded_at": "2026-11-27T07:30:11.642852Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-27T07:30:11.644047Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the driver said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The current order-step record, last read at 09:30 Friday, shows no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline has passed with no newer company step in the record read so far; refresh the record before checking with the driver.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver agreed to return the parcel by 9 a.m., and that time has passed. The order-step result was read at 09:30 but is stale for this wake; refresh it to see whether a company step now shows the return before following up with the driver.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The agreed return deadline has passed and the company record may have updated since it was last read at 09:30.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 8.509407374891452,
+       "prompt_tokens": 11280,
+       "completion_tokens": 749,
+       "cached_tokens": 9327,
+       "cache_write_tokens": 1950,
+       "reported_cost_usd": "0.00071182"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:30:20.200922Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "At 16:30, the driver said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The current order-step record, last read at 09:30 Friday, shows no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline has passed with no newer company step in the record read so far; refresh the record before checking with the driver.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The driver agreed to return the parcel by 9 a.m., and that time has passed. The order-step result was read at 09:30 but is stale for this wake; refresh it to see whether a company step now shows the return before following up with the driver.",
+      "next": "check",
+      "check": "order_steps",
+      "refresh_reason": "The agreed return deadline has passed and the company record may have updated since it was last read at 09:30.",
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-27T07:30:20.244990Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "You already read order_steps in this turn and nothing has changed since; another read shows the same. Act on what it shows: choose a different action."
+    },
+    "recorded_at": "2026-11-27T07:30:20.250508Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "The driver later said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The order-step record read at 09:30 Friday shows no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return time has passed with no newer company step showing it. The driver needs to explain what happened before the next step can be reported.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the driver's return of the parcel before 16:00?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The refreshed order-step record still shows no step after the delay, despite the driver's agreement to return the parcel by 9 a.m. Friday. I need the driver's account of what happened this morning; then I can report the outcome and the decision needed.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened with the agreed return of the parcel to the branch by 9 a.m. Friday.",
+        "question": "I’m checking because the branch return hasn’t appeared in the record yet. What happened this morning?",
+        "answers": [
+         {
+          "answer": "He says he returned the parcel by 9 a.m.",
+          "changes": "report",
+          "how": "The company record still has no newer step, so this would leave a conflict to report."
+         },
+         {
+          "answer": "He says he could not return it or has not returned it.",
+          "changes": "report",
+          "how": "The manager's agreed next step did not happen, so the inability or failure must be reported for a decision."
+         },
+         {
+          "answer": "He gives a different explanation or says the return is still pending.",
+          "changes": "report",
+          "how": "The manager needs the driver's account and the current status to decide what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 19.439648250001483,
+       "prompt_tokens": 11308,
+       "completion_tokens": 1610,
+       "cached_tokens": 9327,
+       "cache_write_tokens": 1978,
+       "reported_cost_usd": "0.00114582"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:30:39.739593Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said he called the number on the order at 10:00 and got no answer. He also said his van broke down at 10:10, he could not deliver that day or the next, and the parcel was with him.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel to the branch that day and said another driver would be assigned the next day; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         4
+        ]
+       },
+       {
+        "text": "The driver agreed to return the parcel before 16:00, saying he would take a taxi.",
+        "kind": "said",
+        "refs": [
+         7
+        ]
+       },
+       {
+        "text": "The driver later said he could not find a taxi, the parcel was still with him, and he could bring it to the branch at 9 am the next day.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager approved a return by 9 a.m. the next day and said onward delivery would be arranged after the parcel arrived; the order would stay unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "The order-step record read at 09:30 Friday shows no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return time has passed with no newer company step showing it. The driver needs to explain what happened before the next step can be reported.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1: What happened on the driver's side of the delayed delivery?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2: What happened with the driver's return of the parcel before 16:00?",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The refreshed order-step record still shows no step after the delay, despite the driver's agreement to return the parcel by 9 a.m. Friday. I need the driver's account of what happened this morning; then I can report the outcome and the decision needed.",
+      "next": "ask",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [
+       {
+        "to": "parcel_holder",
+        "holder_step": 1,
+        "kind": "question",
+        "about": "What happened with the agreed return of the parcel to the branch by 9 a.m. Friday.",
+        "question": "I’m checking because the branch return hasn’t appeared in the record yet. What happened this morning?",
+        "answers": [
+         {
+          "answer": "He says he returned the parcel by 9 a.m.",
+          "changes": "report",
+          "how": "The company record still has no newer step, so this would leave a conflict to report."
+         },
+         {
+          "answer": "He says he could not return it or has not returned it.",
+          "changes": "report",
+          "how": "The manager's agreed next step did not happen, so the inability or failure must be reported for a decision."
+         },
+         {
+          "answer": "He gives a different explanation or says the return is still pending.",
+          "changes": "report",
+          "how": "The manager needs the driver's account and the current status to decide what happens next."
+         }
+        ]
+       }
+      ],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-27T07:30:39.780073Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "parcel_holder",
+     "message_id": "0889cde6-2dd1-4c95-ab84-183c4eb4cc8a",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-27T07:30:39.797166Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_asked",
+    "data": {
+     "id": "Q3",
+     "to": "parcel_holder",
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "about": "What happened with the agreed return of the parcel to the branch by 9 a.m. Friday.",
+     "question": "I’m checking because the branch return hasn’t appeared in the record yet. What happened this morning?",
+     "question_kind": "question",
+     "holder_step": 1
+    },
+    "recorded_at": "2026-11-27T07:30:39.801778Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-27T07:30:39.802531Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "0889cde6-2dd1-4c95-ab84-183c4eb4cc8a",
+     "number": 15
+    },
+    "recorded_at": "2026-11-27T07:30:39.824861Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The driver said the van broke down at 10:10, they could not deliver that day or the next, and they had the parcel. They also said they called the number on the order at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "After the first return plan did not happen, the driver said they could not find a taxi, still had the parcel, and could bring it to the branch the next morning.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch by 9 a.m. Friday, with onward delivery arranged after it arrives; the order stays unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "At 09:30 Friday, the order-step record showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return time has passed, and the driver has been asked what happened this morning. Their reply is pending.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14,
+         15
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The 09:30 record still shows no return after the driver's agreed 9 a.m. deadline. I have asked the driver what happened this morning, and that reply is pending; it could establish whether the return happened or why it did not. Wait for the answer before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 10.675914291990921,
+       "prompt_tokens": 11538,
+       "completion_tokens": 854,
+       "cached_tokens": 9327,
+       "cache_write_tokens": 2208,
+       "reported_cost_usd": "0.00079657"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:30:57.495086Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The driver said the van broke down at 10:10, they could not deliver that day or the next, and they had the parcel. They also said they called the number on the order at 10:00 and got no answer.",
+        "kind": "said",
+        "refs": [
+         2
+        ]
+       },
+       {
+        "text": "After the first return plan did not happen, the driver said they could not find a taxi, still had the parcel, and could bring it to the branch the next morning.",
+        "kind": "said",
+        "refs": [
+         9
+        ]
+       },
+       {
+        "text": "The Branch Manager instructed that the driver bring the parcel to the branch by 9 a.m. Friday, with onward delivery arranged after it arrives; the order stays unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver agreed to bring the parcel to the branch by 9 a.m.",
+        "kind": "said",
+        "refs": [
+         14
+        ]
+       },
+       {
+        "text": "At 09:30 Friday, the order-step record showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return time has passed, and the driver has been asked what happened this morning. Their reply is pending.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         14,
+         15
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       }
+      ],
+      "thinking": "The 09:30 record still shows no return after the driver's agreed 9 a.m. deadline. I have asked the driver what happened this morning, and that reply is pending; it could establish whether the return happened or why it did not. Wait for the answer before reporting.",
+      "next": "wait",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": null
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-27T07:30:57.538393Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-27T07:30:57.546424Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 6,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.003424505",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 57.46501229098067
+    },
+    "recorded_at": "2026-11-27T07:30:57.547744Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_started",
+    "data": {
+     "reason": "reply_from_parcel_holder",
+     "reference": "c98e4a40-b85c-4e6b-a545-662ad804b665"
+    },
+    "recorded_at": "2026-11-27T07:30:59.436559Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "rules_card_selected",
+    "data": {
+     "card": "delay",
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7"
+    },
+    "recorded_at": "2026-11-27T07:30:59.437554Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "read_confirmation",
+     "result": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 2.732626875047572,
+       "prompt_tokens": 450,
+       "completion_tokens": 113,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "reported_cost_usd": "0.0001015"
+      }
+     ],
+     "rules_card": "shared"
+    },
+    "recorded_at": "2026-11-27T07:31:05.349615Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_confirmation_read",
+    "data": {
+     "thread_id": "1673e483-c8f9-43ef-a955-c66099fb3d87",
+     "message_id": "24c45d9b-634a-47a1-898b-93888c83776b",
+     "version": "2b814451ff0c9a71",
+     "read": {
+      "status": "not_addressed",
+      "corrections": [],
+      "unconfirmed": []
+     }
+    },
+    "recorded_at": "2026-11-27T07:31:05.355392Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_message_identity",
+    "data": {
+     "message_id": "24c45d9b-634a-47a1-898b-93888c83776b",
+     "number": 16
+    },
+    "recorded_at": "2026-11-27T07:31:05.403432Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "decide",
+     "result": {
+      "notes": [
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel by 9 a.m. Friday, with onward delivery arranged after it arrives; the order stays unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver said they could not get a ride by 9, still have the parcel, and can bring it to the branch by 11.",
+        "kind": "said",
+        "refs": [
+         16
+        ]
+       },
+       {
+        "text": "At 09:30 Friday, the order-step record showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline was missed. The driver has offered 11 a.m. as a new time; the Branch Manager needs to decide whether to accept it and arrange the next step.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         16
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         16
+        ]
+       }
+      ],
+      "thinking": "The driver says the agreed 9 a.m. return did not happen because they could not get a ride; they still have the parcel and say they can bring it by 11. The missed agreed step establishes cannot_or_silent. The Branch Manager must decide whether to accept the new time and arrange what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "OpenAI",
+       "elapsed_seconds": 11.026955208973959,
+       "prompt_tokens": 11462,
+       "completion_tokens": 1001,
+       "cached_tokens": 8526,
+       "cache_write_tokens": 2933,
+       "reported_cost_usd": "0.000952685"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:31:24.616525Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_step",
+    "data": {
+     "step": {
+      "notes": [
+       {
+        "text": "The Branch Manager instructed the driver to return the parcel by 9 a.m. Friday, with onward delivery arranged after it arrives; the order stays unchanged.",
+        "kind": "said",
+        "refs": [
+         11
+        ]
+       },
+       {
+        "text": "The driver said they could not get a ride by 9, still have the parcel, and can bring it to the branch by 11.",
+        "kind": "said",
+        "refs": [
+         16
+        ]
+       },
+       {
+        "text": "At 09:30 Friday, the order-step record showed no step after the delay.",
+        "kind": "record",
+        "refs": []
+       },
+       {
+        "text": "The agreed return deadline was missed. The driver has offered 11 a.m. as a new time; the Branch Manager needs to decide whether to accept it and arrange the next step.",
+        "kind": "judgment",
+        "refs": [
+         11,
+         16
+        ]
+       }
+      ],
+      "ledger": [
+       {
+        "question": "Q1",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         2
+        ]
+       },
+       {
+        "question": "Q2",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         9
+        ]
+       },
+       {
+        "question": "Q3",
+        "addressed": true,
+        "known": true,
+        "part_unknown": null,
+        "refs": [
+         16
+        ]
+       }
+      ],
+      "thinking": "The driver says the agreed 9 a.m. return did not happen because they could not get a ride; they still have the parcel and say they can bring it by 11. The missed agreed step establishes cannot_or_silent. The Branch Manager must decide whether to accept the new time and arrange what happens next.",
+      "next": "report",
+      "check": null,
+      "refresh_reason": null,
+      "ask": [],
+      "tell": null,
+      "handoff": null,
+      "closing": null,
+      "agreement": null,
+      "report_reason": "cannot_or_silent"
+     },
+     "stage": "following_up"
+    },
+    "recorded_at": "2026-11-27T07:31:24.662945Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "call",
+    "data": {
+     "name": "write_report",
+     "result": {
+      "problem_clear": true,
+      "record_and_delay": "The record shows one delayed step: “Could not reach the customer,” reason No Answer, with the driver. As of 9:30 Friday, it shows no later step.",
+      "driver_account": "The driver says they couldn't get a ride by 9, still have the parcel, and can bring it to the branch by 11. Earlier, they said their van broke down and they couldn't deliver Thursday or Friday.",
+      "customer_account": "Unknown: no customer account was passed on. The merchant may know whether the customer shared anything.",
+      "cause": "Since your earlier decision, the driver says they couldn't get a ride by 9, so the agreed return did not happen; they still have the parcel and can bring it by 11. Earlier, they said they called the number on the order at 10 and got no answer, then their van broke down at 10:10.",
+      "this_trip": "A customer delivery today is ruled out: the driver said their van broke down and they could not deliver today or tomorrow. Their latest offer is to bring the parcel to the branch, not to the customer.",
+      "requests_and_results": "WASEL relayed your instruction and asked the driver to return the parcel by 9 today. They agreed, then said they couldn't get a ride by nine.",
+      "limits": "The driver said Thursday they could not deliver Thursday or Friday because of the van. They now say they can bring the parcel to the branch by 11 today.",
+      "decision_needed": "You need to decide whether to accept the offered 11 a.m. return and arrange onward delivery after the parcel arrives.",
+      "record_errors": [],
+      "differences": [],
+      "suggestion": "Have the branch receive the parcel at 11 today if you accept the driver's offer, then arrange onward delivery after it arrives.",
+      "if_no_response": null,
+      "agreement": "None"
+     },
+     "model": [
+      {
+       "kind": "model",
+       "model": "openai/gpt-6-luna",
+       "provider": "Azure",
+       "elapsed_seconds": 30.699332125019282,
+       "prompt_tokens": 7857,
+       "completion_tokens": 2446,
+       "cached_tokens": 4894,
+       "cache_write_tokens": 2960,
+       "reported_cost_usd": "0.00164224"
+      }
+     ],
+     "rules_card": "delay"
+    },
+    "recorded_at": "2026-11-27T07:31:55.418090Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "report_details",
+    "data": {
+     "text": "SIMULATED - no real delivery\nWASEL report for order SIM-05e148b5646549008b23426dc027ae16-000001\nCase: 669988db-4500-4faf-9f20-10022266b778\n\nThe delay or clock and the agreement:\nThe record shows one delayed step: “Could not reach the customer,” reason No Answer, with the driver. As of 9:30 Friday, it shows no later step.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says they couldn't get a ride by 9, still have the parcel, and can bring it to the branch by 11. Earlier, they said their van broke down and they couldn't deliver Thursday or Friday.\n\nThe customer's account:\nUnknown: no customer account was passed on. The merchant may know whether the customer shared anything.\n\nWhy it failed:\nSince your earlier decision, the driver says they couldn't get a ride by 9, so the agreed return did not happen; they still have the parcel and can bring it by 11. Earlier, they said they called the number on the order at 10 and got no answer, then their van broke down at 10:10.\n\nThis trip:\nA customer delivery today is ruled out: the driver said their van broke down and they could not deliver today or tomorrow. Their latest offer is to bring the parcel to the branch, not to the customer.\n\nRequests made and their results:\nWASEL relayed your instruction and asked the driver to return the parcel by 9 today. They agreed, then said they couldn't get a ride by nine.\n\nLimits for the next step:\nThe driver said Thursday they could not deliver Thursday or Friday because of the van. They now say they can bring the parcel to the branch by 11 today.\n\nWhat you need to decide:\nYou need to decide whether to accept the offered 11 a.m. return and arrange onward delivery after the parcel arrives.\n\nSuggested next move:\nHave the branch receive the parcel at 11 today if you accept the driver's offer, then arrange onward delivery after it arrives.\n\nWhat each person said:\n- Parcel holder, asked \"Hi, I’m checking the delayed delivery. What happened on your side?\": \"Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow.\"\n- Parcel holder, asked \"Hi, I’m checking the delayed delivery. What happened on your side?\": \"Yes, I will. I'll take a taxi and bring it to the branch before 16:00.\"\n- Parcel holder, asked \"The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?\": \"Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am.\"\n- Parcel holder, asked \"The branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?\": \"Yes, I can bring it to the branch by 9 a.m.\"\n- Parcel holder, asked \"I’m checking because the branch return hasn’t appeared in the record yet. What happened this morning?\": \"I couldn't get a ride by nine. I still have the parcel and can bring it by eleven.\"\n\nReply with what should happen."
+    },
+    "recorded_at": "2026-11-27T07:31:55.464358Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "message",
+    "data": {
+     "role": "branch_manager",
+     "message_id": "a56e78e4-7a67-439f-bd09-ea780e889509",
+     "state": "sent"
+    },
+    "recorded_at": "2026-11-27T07:31:55.471652Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "open_result",
+    "data": {
+     "result": "done"
+    },
+    "recorded_at": "2026-11-27T07:31:55.475349Z"
+   },
+   {
+    "case_id": "669988db-4500-4faf-9f20-10022266b778",
+    "kind": "wake_finished",
+    "data": {
+     "status": "waiting",
+     "detail": null,
+     "prompt_version": "coordination-investigation:3cf49f3a6cc7",
+     "model_attempts": 6,
+     "model_retries": 2,
+     "output_corrections": 0,
+     "reported_cost_usd": "0.002696425",
+     "cost_known_for_all_calls": true,
+     "elapsed_seconds": 56.03973362501711
+    },
+    "recorded_at": "2026-11-27T07:31:55.476497Z"
+   }
+  ],
+  "messages": [
+   {
+    "at": "2026-11-26T08:15:21.589842+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nOrder SIM-05e148b5646549008b23426dc027ae16-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nI’m checking the delayed delivery. What happened on your side?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nأتحقق من حالة التوصيل المتأخر. ماذا حدث من جهتكم؟"
+   },
+   {
+    "at": "2026-11-26T08:15:25.890163+00:00",
+    "who": "Parcel holder said",
+    "text": "Details are correct. I called 03 000111 at 10:00, no answer. Then at 10:10 my van broke down. I still have the parcel, it's fine, but I can't make any delivery today or tomorrow."
+   },
+   {
+    "at": "2026-11-26T08:16:13.146943+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nOrder SIM-05e148b5646549008b23426dc027ae16-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says their van broke down at 10:10 and they cannot deliver today or tomorrow. They say they called the number on the order at 10:00 and got no answer, explaining the recorded delay.\nSuggestion: Have the branch arrange another driver to take over the parcel for delivery; the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "at": "2026-11-26T08:16:13.582267+00:00",
+    "who": "Branch Manager said",
+    "text": "The driver should bring the parcel back to Invented Branch today. We'll assign another driver tomorrow. Nothing changes on the order."
+   },
+   {
+    "at": "2026-11-26T08:16:31.706895+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nOrder SIM-05e148b5646549008b23426dc027ae16-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nThe driver will bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will stay unchanged."
+   },
+   {
+    "at": "2026-11-26T08:16:44.262777+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nYou’ll bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will stay unchanged.\n\nWill you do this? Please reply."
+   },
+   {
+    "at": "2026-11-26T08:16:44.558732+00:00",
+    "who": "Parcel holder said",
+    "text": "Yes, I will. I'll take a taxi and bring it to the branch before 16:00."
+   },
+   {
+    "at": "2026-11-26T14:30:27.607530+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nThe branch return was due before 16:00, and I’m checking now because it hasn’t appeared in the record. What happened?"
+   },
+   {
+    "at": "2026-11-26T14:30:40.298819+00:00",
+    "who": "Parcel holder said",
+    "text": "Sorry, I couldn't find a taxi this afternoon. The parcel is still with me and it's fine. I can bring it to the branch tomorrow at 9 am."
+   },
+   {
+    "at": "2026-11-26T14:31:46.818392+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWhat happened: Since your earlier instruction, the driver says they could not find a taxi, so the agreed return before 16:00 did not happen; they still have the parcel. For the original delay, they say the number on the order did not answer at 10:00; their van broke down at 10:10.\nSuggestion: Have the branch receive the parcel tomorrow at 9 am as the driver proposes, then arrange another driver for delivery; the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "at": "2026-11-26T14:31:47.092608+00:00",
+    "who": "Branch Manager said",
+    "text": "Yes, have the driver bring the parcel back to Invented Branch tomorrow by 9 a.m. We'll arrange onward delivery after it gets back. The order stays as it is."
+   },
+   {
+    "at": "2026-11-26T14:32:10.675523+00:00",
+    "who": "To Merchant",
+    "text": "SIMULATED - no real delivery\nThe driver will bring the parcel back to the branch by 9 a.m. tomorrow. The branch will arrange onward delivery after it arrives, and the order will stay unchanged. Thank you."
+   },
+   {
+    "at": "2026-11-26T14:32:15.349881+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nYou’ll bring the parcel back to the branch by 9 a.m. tomorrow. Thanks.\n\nWill you do this? Please reply."
+   },
+   {
+    "at": "2026-11-26T14:32:15.941649+00:00",
+    "who": "Parcel holder said",
+    "text": "Yes, I can bring it to the branch by 9 a.m."
+   },
+   {
+    "at": "2026-11-27T07:30:39.794741+00:00",
+    "who": "To Parcel holder",
+    "text": "SIMULATED - no real delivery\nI’m checking because the branch return hasn’t appeared in the record yet. What happened this morning?"
+   },
+   {
+    "at": "2026-11-27T07:30:59.426275+00:00",
+    "who": "Parcel holder said",
+    "text": "I couldn't get a ride by nine. I still have the parcel and can bring it by eleven."
+   },
+   {
+    "at": "2026-11-27T07:31:55.469501+00:00",
+    "who": "To Branch Manager",
+    "text": "SIMULATED - no real delivery\nWhat happened: Since your earlier decision, the driver says they couldn't get a ride by 9, so the agreed return did not happen; they still have the parcel and can bring it by 11. Earlier, they said they called the number on the order at 10 and got no answer, then their van broke down at 10:10.\nSuggestion: Have the branch receive the parcel at 11 today if you accept the driver's offer, then arrange onward delivery after it arrives.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]
