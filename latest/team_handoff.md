@@ -36,6 +36,13 @@ App `b11fc5a` carries each person's approved action into their request and uses 
 message to read their answer. The remaining check is the live 8:45 warning replay. See the
 [intention](workspace_intentions.md) for offline results and the baseline test failure.
 
+## R192 report slips fixed, R193 — 2026-11-19 (haf330)
+
+App `231d30e` (M144): the word-for-word list says "Driver" for the current holder; reports name each
+order detail by what it is; the decision part names the decision. R193 confirmed all three. Still
+system wording: two full-report headings ("The current holder's account", "The delay or clock and
+the agreement").
+
 ## Disputed details live, R192 — 2026-11-19 (haf330)
 
 App `bd5c474`, no code change. Replay of R155's wrong-number story: the short and full reports

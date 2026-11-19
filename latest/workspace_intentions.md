@@ -14,6 +14,9 @@ Owner: "Fix the slips". The full report's word-for-word list names people in eve
 number"); the decision part names the decision without a vague "arrange the next step". Offline
 tests, then one replay of R192's story, about USD 0.006. Bases: app `bd5c474`, workspace `fb9701c`.
 
+**Result:** App `231d30e`, 2,547 tests pass. R193 confirmed all three; USD 0.0068. Recorded as M144
+(revises M102's label).
+
 ## Disputed details, live — intention, 2026-11-19 (haf330)
 
 Owner: "Run the disputed-details check". One paid replay of R155's wrong-number delay story

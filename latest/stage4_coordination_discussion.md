@@ -9,6 +9,14 @@ another driver must get different instructions. Preserve the manager's authority
 
 **Built** app `b11fc5a`. The reply reader sees the actual request sent as well as the decision.
 
+## M144 — reports call the current holder "Driver", 2026-11-19
+
+Owner: "Fix the slips" (R192, where the full report's word-for-word list said "Parcel holder").
+Revises M102's label for a person who holds the parcel now: "Driver" instead of "Parcel holder";
+an earlier holder stays "Person who held the parcel". Built app `231d30e`, live in R193. Not
+changed yet: the full report's code-written headings "The current holder's account" and "The
+delay or clock and the agreement".
+
 ## M143 — a new delay after a decision starts a follow-up at once, 2026-11-19
 
 Owner (haf330), after R189 (the fixed setback update, no one asked): "Yes, ask at once". Revises
