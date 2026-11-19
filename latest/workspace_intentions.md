@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M139 shared coordination cap after SV64 — intention, 2026-11-19
+
+Request (Moustafa): reproduce the reply-triggered worker-limit bypass offline, then
+share the 8/4 service's coordination pool across reply and scheduled wakes without
+holding intake workers. Keep accepted replies recoverable and preserve attribution
+and locking. Run mixed-load and kill/restart checks with invented data, scripted
+models and isolated SQLite. Keep raw evidence in ignored `scratch/service-load/`.
+Bases after fetch and fast-forward: app `86717efdcc53b880713c75922df109c73ecf9ea0`
+(reviewed ancestor `b6215c1`), workspace `be149d27f013012fce17050c7f92dae43dd69210`.
+Exclude live providers, SV61, service-acceptance, message layouts and worker tuning.
+
 ## M139 sustained load and independent recovery — intention, 2026-11-18
 
 Request (Moustafa): reproduce the completed `04b882c` runner (from `dd9a1aa`),
