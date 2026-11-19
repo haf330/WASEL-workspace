@@ -18,8 +18,12 @@ the working day is checked at 20:30 the same evening ("i prefer ... ask the driv
 the same evening"), not at 08:00 the next morning. (4) "the agent should still be interactive,
 understanding and aware of what is happening and what could be done too": a follow-up is a
 full agent turn (it reads the record, talks with the person, understands the answer and
-suggests what could be done), not one fixed question and a relayed message. Open: how far the
-agent may go on its own after a manager decision.
+suggests what could be done), not one fixed question and a relayed message. (5) After a manager
+decision, any change the follow-up turns up (even a customer-asked new time) goes to the
+manager, who accepts or not: "it will be reported in any case to the manager and he will be the
+one accepting or not in the end". The agent may work out the change with the people first.
+(6) Every manager report shows a short summary of earlier delays and cancellations on the same
+order ("important to show a small summary of previous delays/cancellations on this order").
 
 ## M141 — accept the current "which order?" rate, 2026-11-19
 
