@@ -28,13 +28,13 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `bd5c474`. Read workspace `main` from Git.
+Published application `main` is at `b11fc5a`. Read workspace `main` from Git.
 
-## M144 scope reservation — 2026-11-19 (Moustafa)
+## M144 decision messages, R187 fix — 2026-11-19 (Moustafa)
 
-Own the manager-decision handoff to the message writer and its focused tests on both `main`
-branches (workspace `e9fa719`, app `c88abd4`). R187 is the evidence. Reply wakes, watch timing
-and the upcoming early-warning live play are outside this implementation.
+App `b11fc5a` carries each person's approved action into their request and uses the actual sent
+message to read their answer. The remaining check is the live 8:45 warning replay. See the
+[intention](workspace_intentions.md) for offline results and the baseline test failure.
 
 ## Disputed details live, R192 — 2026-11-19 (haf330)
 

@@ -7,6 +7,8 @@ approved deadline for that recipient into the message. Ask that person directly 
 then confirm that same task. A driver told to return a parcel and a person told to prepare it for
 another driver must get different instructions. Preserve the manager's authority over changes.
 
+**Built** app `b11fc5a`. The reply reader sees the actual request sent as well as the decision.
+
 ## M143 — a new delay after a decision starts a follow-up at once, 2026-11-19
 
 Owner (haf330), after R189 (the fixed setback update, no one asked): "Yes, ask at once". Revises

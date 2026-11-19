@@ -29,6 +29,10 @@ Fix R187's decision-message handoff and test both a branch return and a pickup h
 Bases are workspace `e9fa719` and app `c88abd4`, both `main`. Keep reply routing and watch timing
 outside this increment. See M144 for the approved behavior.
 
+**Result.** App `b11fc5a`. Both scripted cases, 132 coordination tests, 33 runner checks and Ruff
+passed. The full suite was stopped after a duplicate-send test failed. The same failure reproduced
+on clean app `bd5c474`. The live replay remains open.
+
 ## M143 clean-up — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, clean up". An earlier decision's check does not wake the agent while a newer report
