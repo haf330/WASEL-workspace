@@ -50,7 +50,8 @@ replies only; shared coordination voice with small in-rule suggestions; short ma
 full one on "details". **Revised:** the old rule that every coordination message names its order
 (store and `check_outgoing`) — now the person's first message about the case must. Paid S1 8/8,
 S3 5/5, S4 7/7. Runner: S4 answers only case messages; call times fit the 10:00 clock. Details in
-`naturalness_baseline_2026-11-19.md`. Not live yet: short report, "details".
+`naturalness_baseline_2026-11-19.md`. Short report and "details" live-checked in R172; greeting
+once and closing wording fixed in app `c8b88fd`, confirmed in R173.
 
 ## Natural two-way conversation research — 2026-11-19 (haf330)
 

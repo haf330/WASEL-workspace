@@ -279,3 +279,12 @@ An earlier S4 stopped because OpenRouter's model route check returned 404 for a 
 the topic notice instead of the case question, and the script's "2 pm" call times were in the
 future of the 10:00 test clock (now 9 and 9:30 am). Not yet seen live: the short report and the
 "details" reply (S4 ended in an agreement, not a report). 2,495 tests pass.
+
+## Live check of the short report, and two fixes — 2026-11-19
+
+R172 (owner "Yes, run it"): the short report reached the manager, "details" returned the full
+report with no model call, and the decision was passed on. It showed a double greeting and
+closings saying "The case is closed on our side". Fixed in app `c8b88fd` (owner "Yes, fix both"):
+a greeting at the start of written text is dropped when code adds WASEL's greeting; closings end
+politely without case language. R173 confirmed both. Still open from R172 and R168: the agent
+reports without asking the merchant what the customer said (parked coordination item).
