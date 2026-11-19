@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `3c61c17`. Read workspace `main` from Git.
 
+## Early return warning live play, R186 — 2026-11-19 (Moustafa)
+
+On app `3c61c17`, the live replay stopped when the first manager-decision wake timed out after
+updating the merchant and before instructing the driver. The 8:45 reply path and the agent's
+handling of the 11 a.m. offer remain untested. The simulated company record matched its initial
+snapshot. Provider-reported cost USD 0.004738500. See the [R186 transcript and review](../experiments/coordination-runs/runs/R186-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
+
 ## Clean outgoing messages, R185 — 2026-11-19 (haf330)
 
 App `3c61c17`: a written message with letters from a script other than Latin or Arabic is refused

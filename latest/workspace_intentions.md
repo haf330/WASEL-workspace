@@ -17,6 +17,11 @@ Verify the immediate model input, recall of the approved plan, and referral to t
 Stop at the report or first material failure and save the transcript, trace and cost. Preserve
 local tags and untracked files. Product code, Stage 4 prompts and policy, and `agent.py` are out of scope.
 
+**Result.** R186 stopped on `model_timeout` during the first manager-decision wake. The agent
+read the manager's decision and updated the merchant. The driver instruction, 9 a.m. agreement
+and early warning were not reached. Company record unchanged. Reported cost USD 0.004738500.
+The run folder holds the transcript, trace and review.
+
 ## Clean outgoing messages — intention, 2026-11-19 (haf330)
 
 Owner approved: code refuses a written message with letters from a script other than Latin or
