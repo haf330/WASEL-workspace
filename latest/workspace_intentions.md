@@ -14,6 +14,9 @@ first decision and the driver's yes, then a new `Delayed` step on the record bef
 Expected: the manager gets the setback update, the case stays open and watched, nothing closes.
 No code change. Bases: app `06df339`, workspace `7955417`. About USD 0.01–0.02.
 
+**Result:** R189 worked as designed: fixed update to the manager, case still watched, no model call.
+About USD 0.0046.
+
 ## No second greeting, no stale thanks — intention, 2026-11-19 (haf330)
 
 Owner: "fix the first 2 slips, the third is not an issue" (R185). The decider is told code adds

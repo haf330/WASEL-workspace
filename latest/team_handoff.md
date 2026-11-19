@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `06df339`. Read workspace `main` from Git.
 
+## Setback after a decision live, R189 — 2026-11-19 (haf330)
+
+App `06df339`, no code change. A new `Delayed` step after the decision and the driver's yes sent the
+manager the fixed update; the case stayed open and watched; no model call. Open: should the agent
+also ask the driver about the new delay at once (owner question)? A merchant message said "parcel
+holder". See R189's review.
+
 ## No second greeting or stale thanks, R188 — 2026-11-19 (haf330)
 
 App `06df339`: the decider is told code adds WASEL's greeting to a first message; the voice rule
