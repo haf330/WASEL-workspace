@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Plain full-report headings — intention, 2026-11-19 (haf330)
+
+Owner: "Rename headings". In the delay full report, "The delay or clock and the agreement" becomes
+"The delay and any agreed step", and "The current holder's account" becomes "The driver's account"
+(or "The branch's account" when the branch holds the parcel). Code only; offline tests; no paid run.
+Bases: app `231d30e`, workspace `91b44ec`.
+
 ## R192 report slips — intention, 2026-11-19 (haf330)
 
 Owner: "Fix the slips". The full report's word-for-word list names people in everyday words (not
