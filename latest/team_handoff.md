@@ -43,7 +43,8 @@ at low reasoning; `play.py auto` answers for whoever owes a reply (max 30 per ru
 paid S4/S7 use it (offline keeps keywords); load-test answers pick one whole-word match, say each
 fact once, and take call times from the clock start. R194 ran the delayed-parcel story with model
 people (11 replies, USD 0.0009). Found: the manager repeated its one decision (rules tightened, not
-re-run); the driver filled a sheet gap; a product update leaked "synthetic:driver-7" (not fixed).
+re-run); the driver filled a sheet gap; a product update leaked "synthetic:driver-7" (fixed, app
+`9287dcd`: "The driver replied that they won't be doing what you decided: …", offline test).
 Paid S4/S7 with model people not run yet.
 
 ## R192 report slips fixed, R193 — 2026-11-19 (haf330)

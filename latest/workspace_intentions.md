@@ -13,6 +13,8 @@ Owner: "Yes, fix it" (R194). The code-written manager update about whether someo
 decision names the person in everyday words (the driver, the merchant, branch staff) with no
 contact reference, and reads plainly. Offline tests only. Bases: app `cf4b608`, workspace `98d2fd4`.
 
+**Result:** App `9287dcd`, 2,548 tests pass; the refusal test now checks the wording. No live run.
+
 ## Build M145 realistic test people — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, build it" (M145 defaults). Workspace test tooling only, no product change: a
