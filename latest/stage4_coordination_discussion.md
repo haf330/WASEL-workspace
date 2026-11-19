@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M142 — flexible timings from people's words, within working hours (direction), 2026-11-19
+
+Owner (haf330), after the M131 24-hour decision-not-seen notice was discussed: "a day late is
+alot"; "i like the decisions words, this should apply in many places of the flow not only
+this, flexible timings is key and important to also take into consideration working hours".
+Owner-stated company fact (not yet confirmed by Talabetak in writing): "the driver has a
+specific app, when he marks something on his app it directly shows up on talabetak's system".
+So a missing company step shortly after the promised time is meaningful. Design and open
+choices are being settled before code; M131's and M137's fixed 24-hour checks stand until then.
+
 ## M141 — accept the current "which order?" rate, 2026-11-19
 
 Owner (haf330): "yes i am okay with the 1 n 4". The router may ask "which order?" about 1 in 4

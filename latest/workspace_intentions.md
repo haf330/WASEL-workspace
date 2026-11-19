@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Flexible, working-hours-aware coordination timing — intention, 2026-11-19 (haf330)
+
+Request (owner): follow-ups should take their time from the words of the decision or
+agreement ("deliver today after 5 pm"), not a fixed 24 hours, across the coordination flow,
+and respect working hours. Owner fact: a driver's action in the driver app shows in
+Talabetak's system at once. Scope now: design and settle choices with the owner (M142); no
+product change until agreed. App base `ca84965`, workspace base `6003d57`. Live checks need
+their own go-ahead.
+
 ## Coordination reply latency at 8/4 — intention, 2026-11-19
 
 Request (Moustafa): measure accepted reply to expected outbound delivery at 8/4,
