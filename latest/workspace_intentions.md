@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Container checks and receipt-tail profiling — intention, 2026-11-19 (Moustafa)
+
+On workspace `96e2ff4` and app `6744d00`, verify the Docker test target, pytest and runtime smoke.
+Profile the 86 ms merchant receipt guard overage on local candidate `f03fa10` against `63b4980`,
+using `scratch/service-load/` and offline fixtures. Report the cause and cherry-pick recommendation.
+
 ## Report addresses the manager as "you", and replay — intention, 2026-11-19 (haf330)
 
 Owner: "fix only \"the manager\" in the report thing and rerun". The report writer speaks to the

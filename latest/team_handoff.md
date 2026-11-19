@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `6744d00`; workspace `main` (read the SHA from Git).
 
+## Container checks and receipt-tail profiling — scope reservation, 2026-11-19 (Moustafa)
+
+Moustafa's session reserves offline Docker verification and receipt investigation only.
+Workspace `main` starts at `96e2ff4`, app `main` at `6744d00`, receipt candidate at
+`local-receipt-guard-63b4980` (`f03fa10`). Preserve local tags and untracked files.
+Stage 4 coordination prompts, policy and `wasel_core/coordination/agent.py` remain
+reserved for haf330. Zero live model calls. Product edits and cherry-picking are outside this pass.
+
 ## Core service & front-door reliability (offline) — 2026-11-19 (Moustafa)
 
 App `6744d00` (on `9392e34`). (1) SN2: text arriving as staff take over can no longer reach the agent:
