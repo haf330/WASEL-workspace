@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Manager reply to an early change of plan — intention, 2026-11-19 (Moustafa)
+
+Following R195, check how an explicit 11 a.m. approval is handled when the agent
+sent a manager update and the earlier 9 a.m. decision is still active. Use an
+offline copy of R195 and inspect the existing decision path. Bases are workspace
+`2bbd34a` and replay app `b11fc5a`. Record the result and proposed next change.
+No product, prompt or policy edits and no live model calls.
+
 ## M144 decision instruction and early warning replay — intention, 2026-11-19 (Moustafa)
 
 The owner approved one paid WASEL simulator play. Use the runner at workspace `3cc8f03`
