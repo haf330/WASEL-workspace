@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Replay the early return warning — intention, 2026-11-19 (Moustafa)
+
+Owner asked to proceed with one fresh paid replay after R186's timeout and to show the conversation
+verbatim. Bases are workspace `7da7f0b` and app `3c61c17`. Replay R185 with the same simulated record,
+send the 8:45 Beirut warning after the confirmed 9 a.m. agreement, and stop at the manager report
+or first material failure. Save the trace and cost. Product code, prompts and policy are out of scope.
+
 ## Early warning before the approved return — intention, 2026-11-19 (Moustafa)
 
 Owner approved one paid simulator play from workspace `1573675` and application `3c61c17`,
