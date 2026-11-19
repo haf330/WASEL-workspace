@@ -293,7 +293,13 @@ def main(argv=None):
             for message in new:
                 who = message["recipient"].removeprefix("whatsapp:")
                 text = message["text"]
+                # NC7: only a first message names the order; drivers and merchants have one
+                # case each here, so their recipient identifies it.
                 case = next((n for n, c in cases.items() if c["number"] in text), None)
+                if case is None:
+                    case = next(
+                        (n for n, c in cases.items() if who in (c["driver"], c["merchant"])), None
+                    )
                 if case is None:
                     continue
                 c = cases[case]

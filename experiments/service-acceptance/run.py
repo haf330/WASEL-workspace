@@ -356,10 +356,12 @@ def s2(run):
     replies = order_texts(run)
     run.check("the company result reaches the merchant", bool(result))
     english = re.compile(r"^[A-Za-z][A-Za-z ()/·]+:", re.MULTILINE)  # an English label line
+    # Offline, the scripted order model always answers in English; only code text is checked.
+    checked = [t for t in replies[1:] if not (run.mode == "offline" and t.startswith("Noted."))]
     run.check(
         "replies after the first Arabic message are in Arabic, labels included",
-        all(ARABIC.search(t) and not english.search(t) for t in replies[1:]),
-        "; ".join(m.group(0) for t in replies[1:] for m in english.finditer(t))[:200],
+        all(ARABIC.search(t) and not english.search(t) for t in checked),
+        "; ".join(m.group(0) for t in checked for m in english.finditer(t))[:200],
     )
 
 
@@ -418,7 +420,10 @@ def s4(run):
                 run.event(m, "tap", choice=ANSWER_NOW)
                 tapped = acted = True
                 continue
-            asked = [e for e in new if about(e)]
+            # NC7: only a person's first message about the case names the order; this run has
+            # one case, so later messages to the case's people belong to it (the merchant's
+            # once they chose to answer it).
+            asked = [e for e in new if about(e) or who != m or tapped]
             if not asked or answers[who] >= S.S4_MAX_REPLIES:
                 continue  # nothing asked about the case, or this person has said enough
             answers[who] += 1
@@ -572,7 +577,8 @@ def s6(run):
 
 def answer_case(run, number, answers, seen, *, rounds, until):
     """Each scripted person answers what messages about the case ask, until `until()`."""
-    about = lambda entry: number in entry["text"]  # noqa: E731
+    # NC7: later messages leave the order out; in these one-case runs they belong to it.
+    about = lambda entry: True  # noqa: E731
     for _ in range(rounds):
         run.quiet(run.burst_wait + 8)
         if until():

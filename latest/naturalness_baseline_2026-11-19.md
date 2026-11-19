@@ -258,3 +258,13 @@ right (the facts conflicted, a test-script fault), but the wording sounds like a
 - **NC12 Both languages at first contact, readable:** while a person's language is unknown,
   messages stay in English and Arabic, laid out so each language is a clean, separate block.
 - **NC13 NC7 covers every case label**, including "cancellation request".
+
+## Step 1 built — 2026-11-19
+
+Labels once (order chat, pickup, coordination; repeated on results after a topic closes and on
+every message while a person has several open cases); structured bilingual first messages with
+a "— — —" separator; one order confirmation when the company has the order; replies in English
+or Arabic only (Arabizi gets Arabic); no addressing the merchant by the customer's name.
+**Revises** the coordination rule that every message names its order number (store and
+`check_outgoing`): now the person's first message about a case must name it. Offline: 2,494
+tests, S1–S4 pass. Not yet checked with real models.
