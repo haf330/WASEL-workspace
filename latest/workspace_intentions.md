@@ -14,6 +14,9 @@ starts the `following_up` turn in the same wake, shown to the model as a new del
 decision. Messages to people never say "parcel holder". Offline tests, then one replay of R189's
 story, about USD 0.02. Bases: app `06df339`, workspace `1354093`.
 
+**Result:** App `c88abd4`, 2,544 tests pass. R190 worked: immediate question to the driver, then a
+new report. A stale first-decision check cost one extra model call. About USD 0.012.
+
 ## Setback after a decision, live — intention, 2026-11-19 (haf330)
 
 Owner approved one paid run (open item 2, first part): the delayed-parcel story to the manager's

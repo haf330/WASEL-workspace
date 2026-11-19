@@ -27,7 +27,7 @@ several open cases: taps, reply-to, the one waiting case, then Luna with three a
   at app `452d4d5` and R184 passed. Stray letters are now refused and instructions asked as requests (app `3c61c17`, R185).
   The second "I'm WASEL." and thanks for old messages are fixed (app `06df339`, R188); "as
   recorded" remarks are fine (owner).
-  The setback update after a decision worked live (R189). Still offline only: the M134
+  A new delay after a decision now starts a follow-up at once (M143, app `c88abd4`, R190). Still offline only: the M134
   disputed-values report wording (R155 replay ready).
 - Reports sometimes name a question the agent could have asked itself (left alone on purpose).
 - Real company events, messaging, taps and reply-to need Talabetak (T009).

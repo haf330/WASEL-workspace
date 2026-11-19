@@ -9,6 +9,9 @@ sends the fixed update to the manager, and now also starts the `following_up` ag
 happened, and any change goes to the manager in a new report. Also, from R189: messages to people
 never use the system's label "parcel holder".
 
+**Built** app `c88abd4`; live once in R190 (asked at once, new report). Open: cancel the earlier
+decision's check once a new report is out.
+
 ## M142 — flexible timings from people's words, within working hours (direction), 2026-11-19
 
 Owner (haf330), after the M131 24-hour decision-not-seen notice was discussed: "a day late is

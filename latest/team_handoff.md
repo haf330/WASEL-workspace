@@ -28,13 +28,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-Published application `main` is at `06df339`. Read workspace `main` from Git.
+Published application `main` is at `c88abd4`. Read workspace `main` from Git.
+
+## M143: a new delay after a decision is followed up at once, R190 — 2026-11-19 (haf330)
+
+Owner: "Yes, ask at once". App `c88abd4`: a setback step after the decision keeps the fixed manager
+update and starts the `following_up` turn in the same wake (model wake `new_delay_after_decision`);
+messages never say "parcel holder". R190: the agent asked the driver at once and the manager got a
+new report. Not fixed: the first decision's check still fires once after the new report (one
+model call, nothing sent); a "Decide whether…" suggestion.
 
 ## Setback after a decision live, R189 — 2026-11-19 (haf330)
 
 App `06df339`, no code change. A new `Delayed` step after the decision and the driver's yes sent the
-manager the fixed update; the case stayed open and watched; no model call. Open: should the agent
-also ask the driver about the new delay at once (owner question)? A merchant message said "parcel
+manager the fixed update; the case stayed open and watched; no model call. Owner then chose to
+ask the driver at once (M143, above). A merchant message said "parcel
 holder". See R189's review.
 
 ## No second greeting or stale thanks, R188 — 2026-11-19 (haf330)
