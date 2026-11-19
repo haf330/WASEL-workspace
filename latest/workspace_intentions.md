@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Item 3, more realistic test people — design intention, 2026-11-19 (haf330)
+
+Owner: "Yes, start item 3". Design discussion only, no code yet: today the service-acceptance (S4)
+and load-test people answer by keyword with fixed sentences (they repeat and combine, and fixed
+times must fit the test clock); in plays Claude answers from the sheets and sometimes invents
+beyond them. Settle with the owner which tests get a model-played person, its limits and cost,
+before building. Bases: app `cf4b608`, workspace `a2b4dcf`.
+
 ## Plain full-report headings — intention, 2026-11-19 (haf330)
 
 Owner: "Rename headings". In the delay full report, "The delay or clock and the agreement" becomes
