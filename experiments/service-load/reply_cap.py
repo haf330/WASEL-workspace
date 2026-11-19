@@ -141,7 +141,7 @@ class CaseProbe:
             self.record(wake, -1)
 
 
-def create_fixture(args, port, secret):
+def create_fixture(args, port, secret, *, scheduled=True, observe=None):
     sys.path.insert(0, str(args.source / "src"))
     from wasel_core.coordination.investigation.agent import (
         ModelCalls,
@@ -207,6 +207,8 @@ def create_fixture(args, port, secret):
     }
     if not args.resume:
         orders = seed_saturation(service, SCHEDULED + REPLIES)
+        launch["replies"] = orders[SCHEDULED:]
+    if not args.resume and scheduled:
         # Populate the fifth deadline after the pool is full via the first order approval.
         start = service.clock()
         scheduled = [schedule_wake(service, order, start) for order in orders[: SCHEDULED - 1]]
@@ -219,7 +221,9 @@ def create_fixture(args, port, secret):
                     write_json(args.folder / "extra-wake.json", extra)
 
         service.endpoint.on_approval = schedule_extra
-        launch.update(scheduled=scheduled, replies=orders[SCHEDULED:], extra=orders[SCHEDULED - 1])
+        launch.update(scheduled=scheduled, extra=orders[SCHEDULED - 1])
+    if observe is not None:
+        observe(service)
     return create_app(service, secret=secret, channel=channel), launch
 
 
@@ -256,12 +260,8 @@ class ReplyRun(ServiceRun):
         )
 
 
-def exercise(run, *, restart):
-    report = run.report
-    launch = run.start_phase()
-    orders = launch["scheduled"] + [launch["extra"]] + launch["replies"]
-    merchants = [Merchant(index) for index in range(1, MERCHANTS + 1)]
-    events = [
+def reply_events(orders):
+    return [
         {
             "kind": "text",
             "sender": order["recipient"].removeprefix("whatsapp:"),
@@ -270,7 +270,7 @@ def exercise(run, *, restart):
         }
         for index, (order, text) in enumerate(
             zip(
-                launch["replies"],
+                orders,
                 (
                     "The customer was away.",
                     "Nobody answered the door.",
@@ -281,6 +281,14 @@ def exercise(run, *, restart):
             start=1,
         )
     ]
+
+
+def exercise(run, *, restart):
+    report = run.report
+    launch = run.start_phase()
+    orders = launch["scheduled"] + [launch["extra"]] + launch["replies"]
+    merchants = [Merchant(index) for index in range(1, MERCHANTS + 1)]
+    events = reply_events(launch["replies"])
     write_json(
         run.folder / "expected.json",
         {
@@ -533,7 +541,7 @@ def main():
     return int(failed)
 
 
-def child():
+def child(factory=create_fixture):
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
     parser.add_argument("folder", type=Path)
@@ -545,7 +553,7 @@ def child():
     parser.add_argument("--resume", action="store_true")
     parser.set_defaults(stream=None)
     args = parser.parse_args()
-    serve_fixture(args, create_fixture)
+    serve_fixture(args, factory)
 
 
 if __name__ == "__main__":

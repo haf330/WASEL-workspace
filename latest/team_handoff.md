@@ -28,7 +28,18 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 58 of 94.
 
-**Bases:** application `main` `48b2efa`; workspace `main` (read the SHA from Git).
+**Bases:** published application `main` `ca84965`; workspace `main` (read the SHA from Git).
+
+## Coordination reply latency at 8/4 — 2026-11-19 (Moustafa)
+
+Local app candidate `12a6c14b6498813f1860fc8d92e1737cd37fd956` removes the pre-wake company details
+lookup for plain single-case replies. Pinned offline reply p95 fell from 4.649 s to
+4.251 s in light load and 16.722 s to 14.066 s in the gated mixed fixture. Merchant
+summary p95 improved. Receipt p95 missed the timing allowance on four samples per arm.
+Routing, focused app checks, and M139 cap/restart passed. Zero live calls.
+Publication of the candidate is pending receipt-latency verification. The comparison
+was pinned before the separate M140 prompt update.
+See [timings, limitations and reproduction](../experiments/service-load/reply_latency.md).
 
 ## M139 shared coordination cap after SV64 — 2026-11-19 (Moustafa)
 
@@ -1442,7 +1453,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Coordination reply latency at 8/4 | Moustafa's session | Offline service timing and one evidence-backed latency change. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; app `c8b88fd`, workspace `1d1a40d` | Reserved |
+| Coordination reply latency at 8/4 | Moustafa's session | Offline service timing and one evidence-backed latency change. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; starting app `c8b88fd`, workspace `1d1a40d` | Local candidate `12a6c14` pending receipt-latency verification |
 | Shared coordination worker cap (M139 / SV64 finding 1) | Moustafa's session | Service dispatch of reply and scheduled wakes, offline regression and recovery. Excludes coordination policy, natural messages, SV61, service-acceptance and tuning. | Both `main`; starting app `86717ef`, workspace `be149d2` | Complete offline at app `48b2efa` |
 | Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `009ea93`, workspace `main` | Complete offline (app `009ea93`); optional live verification pending owner approval |
 | Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Complete offline; CI container job & live VPS hosting pending |

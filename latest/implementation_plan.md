@@ -19,6 +19,9 @@ The SV64 reply bypass was reproduced and fixed offline. Reply and scheduled wake
 share one pool, with pending reply work recoverable after restart. The 8/4 regression
 measured peak case execution and reconciled the drained queues after replay of an
 accepted reply. See [the M139 results](../experiments/service-load/results.md).
+The reply-latency candidate removes one order-details lookup before dispatch for plain
+single-case replies. Receipt timing remains open. See
+[the paired offline measurements](../experiments/service-load/reply_latency.md).
 
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** Built at app `8f9f0d3` in WASEL's
 proposed format (Frinzo's is unknown): safe sending with a lookup after lost answers, signed

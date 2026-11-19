@@ -21,6 +21,10 @@ SQLite `WAL` + `5 s` busy wait (`BEGIN IMMEDIATE` on direct connections) while k
 single-process `.wasel.sqlite3.serve.lock` and surfacing worker/queue/`lock_wait_failures`
 counts on `/health` and `/operations`.
 
+Local candidate `12a6c14` routes a plain reply with one open case and no attribution
+signals or held clarification using local records. Its case wake still reads fresh company
+details. Publication is pending receipt-latency verification.
+
 **Frinzo message connection (FZ1–FZ8, 2026-11-18).** `wasel_runtime/frinzo/` holds a
 `FrinzoChannel` (a messaging port that also saves sent messages like the local channel) and a
 pretend Frinzo. Schema 27 adds `frinzo_events` (saved incoming events, handled from the copy),

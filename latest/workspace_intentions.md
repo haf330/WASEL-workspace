@@ -16,6 +16,11 @@ then remove one verified source of avoidable delay. App base
 trials and the M139 cap/restart regression. Keep policy, message layouts, worker
 counts, SV61 and service-acceptance out of scope. Zero live provider calls.
 
+**Result:** app `12a6c14` removes the redundant lookup. The pinned reply p95
+improved in both profiles, and M139 control and restart passed. Merchant receipt
+p95 missed the runner's margin, so the candidate remains local. See
+[reply latency evidence](../experiments/service-load/reply_latency.md).
+
 ## M139 shared coordination cap after SV64 — intention, 2026-11-19
 
 Request (Moustafa): reproduce the reply-triggered worker-limit bypass offline, then

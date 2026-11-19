@@ -26,6 +26,23 @@ changes. The runner saves its manifest, checkpoints, per-case trace, HTTP observ
 and SQLite databases under ignored `scratch/service-load/reply-cap-*/`. All
 dependencies are scripted or simulated. See [the measured results](results.md).
 
+## Coordination reply latency
+
+```powershell
+WASEL/.venv/Scripts/python.exe -B experiments/service-load/reply_latency.py --baseline c8b88fd
+```
+
+The default candidate is app `HEAD`. The runner compares two pairs in opposite revision
+order at 8/4. Each revision gets an idle-pool profile and a mixed profile with four held
+scheduled cases, excess wakes and two merchant chats. The report matches the inbound event
+to its attributed case, wake ID and actual channel reference. It counts company reads and
+model calls before the expected send. The fixtures add 600 ms per order-details read and
+120 ms per model call in the measured spans. Raw spans, SQLite files, samples and summary
+stay in ignored `scratch/service-load/reply-latency-*/`.
+
+Use `--baseline-only` to diagnose the pinned baseline alone, `--candidate SHA` to pin the
+comparison, or `--working-tree` to compare local edits. See [the latency results](reply_latency.md).
+
 ## M139 saturation and abrupt restart
 
 ```powershell

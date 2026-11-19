@@ -72,6 +72,8 @@ under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17/18
 `wasel_core/concurrency.py`, `tests/unit/test_concurrency_locks.py`, and
 `tests/integration/test_service_concurrency.py`. The SV64 cap regression and fresh-process
 reply replay use `experiments/service-load/reply_cap.py` in the workspace.
+`experiments/service-load/reply_latency.py` compares reply timing across app revisions
+and joins each accepted event to its case wake and channel delivery.
 
 ## Service planning documents — 2026-11-16
 
