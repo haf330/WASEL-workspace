@@ -9,6 +9,15 @@ another driver must get different instructions. Preserve the manager's authority
 
 **Built** app `b11fc5a`. The reply reader sees the actual request sent as well as the decision.
 
+## M145 — realistic test people: mixed approach (direction), 2026-11-19
+
+Owner: "Yes, mixed approach". In the small service tests (service-acceptance) and owner plays, a
+cheap model plays each person from that person's sheet only (what they know, how they behave),
+answers the actual question in its own words, says it does not know anything off the sheet, and
+never decides for the company; it never sees the hidden answer. Load tests keep fixed scripts,
+with times worked out from the test clock and each fact said once (best match, not glued
+sentences). Smaller choices (variation, model, typing replies by hand in plays) still to settle.
+
 ## M144 — reports call the current holder "Driver", 2026-11-19
 
 Owner: "Fix the slips" (R192, where the full report's word-for-word list said "Parcel holder").
