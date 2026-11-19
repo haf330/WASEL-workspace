@@ -177,6 +177,17 @@ fresh simulator data. Seeded three invented orders and verified that the pickup
 menu opened the conversation and asked for ready time and vehicle. The first
 merchant reply is pending, so no pickup model turn has been verified yet.
 
+## Ask the merchant before reporting — intention, 2026-11-19
+
+Owner (haf330): "now fix the merchant question gap" (R168, R172, R173: the agent reported
+without asking the merchant what the customer said; the merchant knew the customer's day).
+Cause: decide.md treats a relayed driver account, and the merchant's rejection text, as enough.
+Plan: one general rule: before reporting, if the merchant has not been asked anything and the
+customer's words leave the next-step limits vague, ask the merchant once, openly, what the
+customer told them; still never ask anyone to choose a day or time. Record as a revision of the
+approved cancellation label P06 (report at once). Offline tests, the cancellation set (3 samples)
+and one live play. Base app `c8b88fd`.
+
 ## Natural messages, step by step — intention, 2026-11-19
 
 Owner (haf330): "Yes, build them" for the drafted layouts (NC6–NC13 in
