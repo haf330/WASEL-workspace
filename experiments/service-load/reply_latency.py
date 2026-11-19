@@ -100,7 +100,10 @@ def instrument(service, path):
                     await asyncio.sleep(delay)
                 return await call(*args, **kwargs)
             finally:
-                record(kind, key, started, name=name)
+                fields = {}
+                if name == "read_order_details":
+                    fields["order_number"] = args[0].company_order_number
+                record(kind, key, started, name=name, **fields)
 
         setattr(target, method, timed)
 
@@ -112,6 +115,7 @@ def instrument(service, path):
         time_call(coordinator.company, method, "company", method, delay)
     for name, model in coordinator.agent.calls.models.items():
         time_call(model, "complete", "model", name, MODEL_SECONDS)
+    return record
 
 
 def fixture(args, port, secret):
@@ -206,6 +210,9 @@ def samples(run):
             for s in spans
             if s["kind"] == "model" and s["key"] == wake_key and s["end"] <= delivery["start"]
         ]
+        assert all(
+            s["order_number"] == order["number"] for s in reads if s["name"] == "read_order_details"
+        )
         held = datetime.fromisoformat(saved[key]).timestamp()
         output.append(
             {

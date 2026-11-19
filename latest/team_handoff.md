@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 **Bases:** published application `main` `63b4980`; workspace `main` (read the SHA from Git).
 
+## Merchant receipt guard at 8/4 — 2026-11-19 (Moustafa)
+
+Publication held. Local app `f03fa10dc9994f8c3abe34f6569f68cebbc55838` applies
+only the original `12a6c14` patch to published app `63b4980`. In five alternating
+offline pairs (40 receipts per arm), receipt p95 rose from 7.036 s to 7.372 s
+against a 250 ms allowance. The tail was in approval processing and the serial
+background job. All receipts, replies and wakes reconciled. Zero live calls.
+128 focused app checks passed. M139 control and restart both peaked at four
+and drained, with the accepted reply replay deduplicated after restart.
+The earlier qualifying run on `e697f26` passed. Both comparisons and the failed
+single-wave fixture check are in [the receipt guard evidence](../experiments/service-load/reply_latency.md).
+
 ## M142 coordination timing from people's words — 2026-11-19 (haf330)
 
 App `e697f26`. Agreements and manager decisions carry the latest time people's words allow; the
@@ -1473,7 +1485,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Receipt guard passed on `e697f26`; rerun reserved on the refreshed published base. Preserve original `12a6c14`. |
+| Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Validation complete. Guard missed by 86 ms on `63b4980`. Candidate `f03fa10` and original `12a6c14` are local. |
 | Shared coordination worker cap (M139 / SV64 finding 1) | Moustafa's session | Service dispatch of reply and scheduled wakes, offline regression and recovery. Excludes coordination policy, natural messages, SV61, service-acceptance and tuning. | Both `main`; starting app `86717ef`, workspace `be149d2` | Complete offline at app `48b2efa` |
 | Bounded concurrency & per-person/per-case locking (M139) | Moustafa's session | Replace global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` with per-person/per-case/per-merchant locks, bounded worker pools (`max_turn_workers=8`, `max_coordination_workers=4`), SQLite `WAL` + `5s` busy timeout + `BEGIN IMMEDIATE` on direct writers, thread-safety fixes (`_burst`, `Endpoint`, `ContractCompany`, `CaseMessenger`, `FrinzoChannel`, `TurnTimings`), and `/health` + `/operations` queue/worker/lock metrics in `WASEL/`; keeps single-process `serve` lock and `UnknownCommit` guarantees; excludes multi-process/Postgres migration, coordination policy changes, and unapproved live model calls | Both `main`, app `009ea93`, workspace `main` | Complete offline (app `009ea93`); optional live verification pending owner approval |
 | Deployment recovery (S2c) | Moustafa's session | Backup manifest, offline `db-backup-verify`, safe `db-restore` + `serve` lock file, optional `WASEL_COMPANY_TOKEN` in `docker-compose.yml` + commented `[service.company_connection]` in `deploy/service.toml`, VPS runbook, and offline drills/CI in `WASEL/`; excludes `service.py`/`company_api/`/Frinzo adapters, automatic backup pruning, VPS provisioning, and live model calls | Both `main`, app `60db56a`, workspace `9fd770e` | Complete offline; CI container job & live VPS hosting pending |

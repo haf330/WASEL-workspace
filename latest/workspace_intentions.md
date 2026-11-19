@@ -23,6 +23,10 @@ during validation. Its investigation code runs during wakes. Preserve the
 `e697f26` comparisons and repeat the five-pair receipt guard and focused checks
 on the refreshed app base. Workspace base `8295c0ae29de466174783e2b7eda31803911d351`.
 
+**Result:** Refreshed candidate `f03fa10` missed the pooled receipt guard by
+86 ms. The app candidate and workspace evidence stay local. See
+[all comparisons and the tail trace](../experiments/service-load/reply_latency.md).
+
 ## Same-turn re-read fix and R177 replay — intention, 2026-11-19 (haf330)
 
 Owner: "Yes, fix and replay". General fix from R177: within one agent turn, a second read of the

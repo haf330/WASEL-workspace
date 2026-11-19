@@ -74,6 +74,8 @@ under ignored `scratch/service-acceptance/`. Container deployment (2026-11-17/18
 reply replay use `experiments/service-load/reply_cap.py` in the workspace.
 `experiments/service-load/reply_latency.py` compares reply timing across app revisions
 and joins each accepted event to its case wake and channel delivery.
+`experiments/service-load/receipt_guard.py` pairs immutable app revisions and joins
+each merchant approval to its shipment and exact local-channel receipt under mixed load.
 
 ## Service planning documents — 2026-11-16
 
