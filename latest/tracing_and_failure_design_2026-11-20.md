@@ -101,7 +101,43 @@ conventions for AI model calls. WASEL records once in this standard:
 So the three tools never disagree, and changing a tool later does not mean re-instrumenting.
 Before building: confirm Langfuse's current OpenTelemetry support and the AI conventions' status.
 
-## 6. Making sure the tracing itself is right
+## 6. Finding the system's weak spots (aggregated views)
+
+Owner, 2026-11-20: "not only knowing each one independently, we have to aggregate some metrics
+to identify weaknesses in the system that need tackling." Single traces explain one failure;
+these views show where failures, slowness, cost and human effort pile up.
+
+**Grouped by:** kind of step, failure code, part of the system, model and provider, prompt and
+settings version, kind of case (delay, cancellation, clock, order, pickup), branch and merchant,
+person's role, language, hour of day.
+
+**The views:**
+
+| View | Answers |
+| --- | --- |
+| **Top problems** | Which failure codes happen most, how many cases each hurt, how much staff time each cost — ranked, so the biggest wins come first |
+| **Hot spots** | A grid of steps against outcomes (retried, failed, slow, refused): where trouble concentrates |
+| **Where time goes** | Each step's share of the slowest replies; which step to speed up first |
+| **Where money goes** | Cost per case split by step; the costliest kinds of case |
+| **Where cases get stuck** | For each kind of case, how many reach a report, an agreement or a close, and how long they wait at each stage |
+| **Why people stepped in** | Take-overs and corrections grouped by the failure list; how often the manager decides against the suggestion, by kind of suggestion |
+| **Version against version** | Every measure compared between the live and the previous version; a real drop is flagged |
+| **Unsteady areas** | Kinds of case where consistency across tries or between similar live cases is low |
+| **Test against reality** | Kinds of case that pass in tests but fail live: the test stories are missing something |
+| **Test coverage** | Kinds of case and paths with no test story at all |
+| **Links** | Whether failures go with a language, a time of day, long messages or one provider |
+
+**A weekly weakness report**, made automatically: the top five weak spots, each with its numbers,
+the trend, three example traces, and a suggested next step (a fix, a new test story, a setting).
+It feeds the list of what to tackle next and the new test stories.
+
+**Care with numbers:** each figure shows how many cases it rests on; small groups are marked "too
+few to judge"; versions are compared only on similar work, so noise is not chased.
+
+**Where:** an "Insights" section on our dashboard for the views and the weekly report; Grafana for
+trends and alerts on them; Langfuse for the example traces.
+
+## 7. Making sure the tracing itself is right
 
 - **Tests on every failure path:** each test that makes something fail also checks that the
   right failure code, first cause and spans were recorded.
@@ -111,21 +147,23 @@ Before building: confirm Langfuse's current OpenTelemetry support and the AI con
   system recovers as designed. A drill passes only if the source is pinpointed correctly.
 - **Low overhead:** recording adds no noticeable time; measured in the load test.
 
-## 7. Recording policy (to settle for real data)
+## 8. Recording policy (to settle for real data)
 
 For invented data: record full model inputs and outputs. For real data: decide what is stored,
 hidden (names, phones, addresses) or kept for how long, with Talabetak (T001), before any real case
 is traced.
 
-## 8. Order of work
+## 9. Order of work
 
 1. Failure catalog and mapping of today's codes (free, small).
 2. Trace and span recording through the whole path, with the version stamp (largest piece).
 3. Tests per failure path; first failure drills in the simulator.
-4. Metrics for reliability and latency.
+4. Metrics for reliability and latency, and the aggregated weak-spot views and weekly report.
 5. Then the scorecard and the dashboard build on these records (joint plan steps 2 onward).
 
-## 9. Choices to settle
+## 10. Choices to settle
+
+Owner, 2026-11-20: "these are good so far" — the three choices below are accepted.
 
 1. Adopt OpenTelemetry as the one recording standard. (Recommended.)
 2. Failure drills count as part of the evaluation: a version is not ready if a drill fails.
