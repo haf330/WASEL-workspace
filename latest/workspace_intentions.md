@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing step 2a, the tracing module — intention, 2026-11-20 (haf330)
+
+Owner: "start step 2a, the tracing module". New files only: an OpenTelemetry-based tracing helper
+(spans, failure marking with the catalog, context carried into threads, links across time, version
+stamp, content switch), a local SQLite span store (accepted choice 1), first-cause finding, and a
+command to show one trace as a timed tree. Not wired into the service yet (2b–2d). Adds the
+OpenTelemetry SDK dependency. Offline tests only. Bases: app `6ca7288`, workspace `b1f287e`.
+
 ## Order chat gets the collection-only form — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix it here" (the gap haf330 recorded during the untangle). Bases: app `984daeb`,
