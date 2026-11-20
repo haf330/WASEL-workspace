@@ -204,7 +204,15 @@ access) or as larger cards (more information, more aesthetic), switchable. Kept 
 animation never hides a problem; anything red or needing a person stays obvious and still.
 Grafana Cloud free plan proposed for system metrics and alerts (not decided). Not
 implemented.
-Research on what more could be done (proposals only): `evaluation_dashboard_deployment_research_2026-11-20.md`.
+Research on what more could be done: `evaluation_dashboard_deployment_research_2026-11-20.md`.
+**Added to the agreed plan (owner, 2026-11-20: "Add my top picks"), not implemented:**
+evaluation — pass only if every try passes (pass^k beside the average); grade the case's end
+state; a failure list built from the R150–R194 reviews before writing graders; the grading model
+calibrated against the owner's ratings (chance-corrected agreement, different model family from
+Luna); an attack and pressure test set. Monitoring — service-level targets with alerts on fast
+budget use. Dashboard — a "needs you" queue kept apart from the live activity feed; a short
+handover summary when staff take over. Deployment — continuous SQLite backup (Litestream) with
+restore drills. Other proposals in the note stay proposals.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,

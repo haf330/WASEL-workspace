@@ -2,7 +2,9 @@
 
 Owner: "don't start implementing though, these are good to track, but can you do more research
 on what more could be done, if any?" Research only. Everything below is a **proposal**, not a
-decision. The agreed plan is in `implementation_plan.md` (observability and operations dashboard
+decision, except the items the owner added on 2026-11-20 ("Add my top picks"): evaluation items
+1, 2, 3, 5 and 6, service-level targets with alerts, the "needs
+you" queue, the handover summary and Litestream. The agreed plan is in `implementation_plan.md` (observability and operations dashboard
 paragraphs). Sources are mostly practitioner and vendor write-ups; treat numbers as rules of
 thumb. Primary sources are marked.
 
