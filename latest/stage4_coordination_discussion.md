@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M146 — merchant updates keep the approved plan, 2026-11-20
+
+Owner approved the R196 follow-up. A merchant update keeps the approved plan that
+affects them: who will do what, where and when if stated, and any condition that
+changes what happens next, such as onward delivery after the parcel returns. The
+current driver is "the driver"; the branch or branch staff are named when they are
+assigned. An approved step stays planned until its completion is observed. The
+merchant is asked to act only when the manager assigned them an action. No system
+role names, such as "parcel holder", reach a message.
+
 ## Early replacement time after a decision — 2026-11-19
 
 Owner: “go ahead” on the R195 follow-up. When the driver who agreed to a timed

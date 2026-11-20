@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Merchant updates after an approved delay plan — intention, 2026-11-20 (Moustafa)
+
+Owner approved the R196 follow-up prompt. Bases: app `c8344fc`, workspace
+`dfecbb4` (prompt drafted on `1af9153`), both `main`. Trace R196's same-day and
+9 a.m. merchant updates from the decision reader through the writer's brief to
+the sent message, and fix the smallest part that explains each. Decision
+messages only; the extra driver question is tracked separately. Offline checks
+only, no paid calls. Push is not available from this session: commits stay
+local and the owner pushes.
+
 ## Draft the next increment after R196 — intention, 2026-11-20 (Moustafa)
 
 Draft a copy-ready prompt from app `c8344fc` and workspace `1af9153`. Use the

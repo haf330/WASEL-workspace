@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Published application `main` is at `c8344fc`. Read workspace `main` from Git.
 
+## Merchant decision updates — reservation, 2026-11-20 (Moustafa)
+
+Owner approved. Moustafa's session reserves the decision reader and closing-message
+writer in `WASEL/src/wasel_core/coordination/investigation/` (prompts and
+`DecisionRead`) plus their tests. Bases app `c8344fc`, workspace `dfecbb4`, both
+`main`. Excludes other Stage 4 prompts, policy, the extra driver question and live calls.
+Commits stay local until the owner pushes.
+
 ## Docker CI — 2026-11-19 (Moustafa)
 
 App `39037ba` fixed the checkout pin and added the deployment files to the test
