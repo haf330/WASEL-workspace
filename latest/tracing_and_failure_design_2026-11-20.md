@@ -155,7 +155,9 @@ is traced.
 
 ## 9. Order of work
 
-1. Failure catalog and mapping of today's codes (free, small).
+1. Failure catalog and mapping of today's codes (free, small). **Done** (app `fe427a8`): 63 names
+   `layer.reason` covering 112 raw codes; a test fails on any unnamed new code. Not used at run
+   time yet.
 2. Trace and span recording through the whole path, with the version stamp (largest piece).
 3. Tests per failure path; first failure drills in the simulator.
 4. Metrics for reliability and latency, and the aggregated weak-spot views and weekly report.

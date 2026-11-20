@@ -14,6 +14,9 @@ or not, who acts) in the app, with every failure code the app raises today mappe
 dropped; a test fails if a new code appears without a mapping. No behaviour change: tracing (step
 2) will use it. Offline tests only. Bases: app `101a20e`, workspace `c7fc547`.
 
+**Result:** App `fe427a8`, 2,576 tests pass; 63 names for 112 raw codes; docs/failures.md and
+README updated. No run-time use yet.
+
 ## M149 R197–R198 fixes 1, 3 and 4 — intention, 2026-11-20 (Moustafa)
 
 Owner: "Fixes 1, 3 and 4". Bases: app `101a20e`, workspace `93b1175`, both `main`. (1) While a

@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
 
+## Failure catalog, tracing step 1 — 2026-11-20 (haf330)
+
+App `fe427a8`: `wasel_core.failures` names every failure once as `layer.reason` (sentence,
+temporary, who acts); 112 raw codes (DependencyFailure, LimitReached, case flags, wakes, job stops,
+sends, error classes) map to 63 names; `tests/unit/test_failure_catalog.py` fails on an unnamed new
+code. No run-time use yet. Plans: `evaluation_and_dashboard_plan_2026-11-20.md`,
+`tracing_and_failure_design_2026-11-20.md`; 23 scorecard endings await the owner's review.
+
 ## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa), reserved
 
 Owner: "Fixes 1, 3 and 4" (list below). Moustafa's session reserves the decider's task-stage
