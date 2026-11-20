@@ -204,6 +204,7 @@ access) or as larger cards (more information, more aesthetic), switchable. Kept 
 animation never hides a problem; anything red or needing a person stays obvious and still.
 Grafana Cloud free plan proposed for system metrics and alerts (not decided). Not
 implemented.
+Research on what more could be done (proposals only): `evaluation_dashboard_deployment_research_2026-11-20.md`.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,
