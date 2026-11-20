@@ -127,7 +127,7 @@ person's role, language, hour of day.
 | **Test coverage** | Kinds of case and paths with no test story at all |
 | **Links** | Whether failures go with a language, a time of day, long messages or one provider |
 
-**A weekly weakness report**, made automatically: the top five weak spots, each with its numbers,
+**A weekly weakness report** (owner, 2026-11-20: "Yes, weekly"), made automatically: the top five weak spots, each with its numbers,
 the trend, three example traces, and a suggested next step (a fix, a new test story, a setting).
 It feeds the list of what to tackle next and the new test stories.
 
