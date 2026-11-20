@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Untangle the WASEL code — intention, 2026-11-20 (haf330)
+
+Owner: `/untangle-codebase` on "[WASEL] repo and not the workspace", with both extras
+(remove comments that only restate the code; remove tests that can't catch a real bug and fix
+tests tied to internals). Bases: app `fe427a8`, workspace `706485d`, both `main`.
+Plan: (1) read-only list of hidden links, needless links, surplus code and special cases, with a
+decision log in `scratch/`; (2) a redesign that fixes several problems at once; (3) fixes in
+small verified commits, behaviour unchanged, full suite after each; tests cleaned last.
+Limits: no behaviour or prompt-meaning change; no live model calls. Moustafa's open M149
+reservation (`coordination/investigation/`, `coordination/tools.py`, report-writer prompt) is
+not touched until it closes or the owner says otherwise. Tracing step 2 is planned, not built.
+
 ## Failure catalog (tracing step 1) — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start step 1". One catalog of failure codes `layer.reason` (plain sentence, temporary
