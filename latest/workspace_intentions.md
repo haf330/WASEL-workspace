@@ -15,6 +15,9 @@ stamp, content switch), a local SQLite span store (accepted choice 1), first-cau
 command to show one trace as a timed tree. Not wired into the service yet (2b–2d). Adds the
 OpenTelemetry SDK dependency. Offline tests only. Bases: app `6ca7288`, workspace `b1f287e`.
 
+**Result:** App `d566b73`, 2,530 tests pass (12 new). The library's batch processor dropped spans
+silently under load, so a counting batch recorder replaces it. Docs: `docs/tracing.md`.
+
 ## Order chat gets the collection-only form — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix it here" (the gap haf330 recorded during the untangle). Bases: app `984daeb`,

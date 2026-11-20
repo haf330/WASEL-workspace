@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Tracing step 2a — 2026-11-20 (haf330)
+
+App `d566b73`: `wasel_core.tracing` (OpenTelemetry spans as a timed tree; failures named from the
+catalog; retries, fallbacks, links to later work, version stamp, content switch) and
+`wasel_runtime.tracing` (local SQLite span store, a counting batch recorder, first cause,
+`python -m wasel_runtime.tracing show|recent`). Adds `opentelemetry-sdk`. Not wired into the
+service yet (2b–2d). 12 new tests; about 16 µs per recorded step, 3 µs when off.
+
 ## Untangle WASEL, round 1 — 2026-11-20 (haf330)
 
 Owner: `/untangle-codebase` on the app, with comment and weak-test cleanup. Behaviour kept; no
