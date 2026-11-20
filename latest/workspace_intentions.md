@@ -17,6 +17,10 @@ M142 follow-up. Scope: `investigation/base.py`, the decision reader prompt and s
 `following_up` guidance, tests. Offline scripted checks only; no live calls. Excludes the
 extra driver question.
 
+**Result.** App `fb2a7c7`, pushed. Watch and check verified in the scripted simulator;
+decline and takeover still close.
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M147-decision-watch-without-actors.md).
+
 ## Evaluation scorecard, step 1 — intention, 2026-11-20 (haf330)
 
 Owner: "start with the evaluation scorecard" with the choices recorded in `implementation_plan.md`.

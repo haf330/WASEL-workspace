@@ -11,6 +11,9 @@ anything. When that check passes unseen, the normal M142 follow-up asks the peop
 the parcel and sends the manager a new report; the merchant is not asked to act. Decline or
 the manager taking the case over still closes at once. Reuses the existing watch.
 
+**Built** app `fb2a7c7`, offline scripted checks only. Open: a decision read during a manager
+task still closes at once ([next prompt](next_coordination_increment_prompt_2026-11-20b.md)).
+
 ## M146 — merchant updates keep the approved plan, 2026-11-20
 
 Owner approved the R196 follow-up. A merchant update keeps the approved plan that
