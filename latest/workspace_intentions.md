@@ -14,6 +14,10 @@ R196 trace to scope the merchant decision-update omissions and internal role
 wording, and define offline checks for the approval path. This is a planning
 request. Implementation and any paid replay need their own approval.
 
+**Result.** [Copy-ready prompt](next_coordination_increment_prompt_2026-11-20.md) covers the merchant update and role wording.
+It uses the R196 reader and writer results and includes offline controls for
+the direct driver request and check scheduling.
+
 ## Live early offer approval replay — intention, 2026-11-19 (Moustafa)
 
 Owner approved one paid simulator replay on app `c8344fc` and workspace

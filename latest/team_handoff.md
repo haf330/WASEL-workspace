@@ -48,6 +48,9 @@ is closed. R196 on app `c8344fc` passed live through approval and the 11:30
 schedule. Advancing past 09:30 added no wake or message. The simulated company
 rows matched. USD 0.019136620. [Review and evidence](../experiments/coordination-runs/runs/R196-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
 
+The [next increment prompt](next_coordination_increment_prompt_2026-11-20.md) covers the merchant updates observed in R196.
+Implementation is awaiting approval.
+
 ## R195 manager approval follow-up — 2026-11-19 (Moustafa)
 
 On an offline copy of R195 (app `b11fc5a`), the manager's explicit 11 a.m. approval
