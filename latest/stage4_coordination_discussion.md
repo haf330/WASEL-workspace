@@ -1,13 +1,22 @@
 # Stage 4 coordination discussion
 
-## M148 — a decision given during a manager task is watched too (in design), 2026-11-20
+## M148 — a decision given during a manager task is watched too, 2026-11-20
 
 Owner request (Moustafa's session), extending M147 to `_decision_after_task`. Today a decision
 read while a manager task is open closes the case at once when nobody must act, and the task
 is stored as the report's decision (`decline`), so the watch, step reader, follow-up and
 reports would see the task words. Rule: approve or change after a task follows M147 (watch and
 check from the manager's words; yes question when someone must act); decline or takeover
-closes at once. How the later decision is stored is put to the owner before code.
+closes at once.
+
+Owner, after the storage proposal: "i will be away do what is most reasonable", taken as the
+recommended option. The later decision is saved as its own decided record (same report text,
+the manager's message and exact words) in one store call; the task's record is kept. So the
+yes question, watch, check, step reader, follow-up and reports read the decision, not the task.
+Someone who must act gets the normal yes question; decline or takeover is saved and closes.
+Unchanged: an unclear reply during a task still goes to the decider.
+
+**Built** app `101a20e`, offline scripted checks only. Closes M147's open item.
 
 ## M147 — an approved plan nobody must act on is watched too, 2026-11-20
 
@@ -20,8 +29,8 @@ anything. When that check passes unseen, the normal M142 follow-up asks the peop
 the parcel and sends the manager a new report; the merchant is not asked to act. Decline or
 the manager taking the case over still closes at once. Reuses the existing watch.
 
-**Built** app `fb2a7c7`, offline scripted checks only. Open: a decision read during a manager
-task still closes at once ([next prompt](next_coordination_increment_prompt_2026-11-20b.md)).
+**Built** app `fb2a7c7`, offline scripted checks only. A decision read during a manager task
+is covered by M148.
 
 ## M146 — merchant updates keep the approved plan, 2026-11-20
 

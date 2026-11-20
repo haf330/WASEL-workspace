@@ -18,6 +18,10 @@ owner first; no product edit before the answer. Scope: `investigation/`, the pro
 the chosen design needs it, tests. Offline scripted checks only; no live calls. Excludes the
 extra driver question.
 
+**Result.** App `101a20e`, pushed. The later decision gets its own record; watch, check, yes
+question and close verified in the scripted simulator on both paths.
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M148-decision-watch-after-task.md).
+
 ## Keep a decided case open when nobody must act — intention, 2026-11-20 (Moustafa)
 
 Owner request (M147). Bases: app `8f76238`, workspace `d52c26c` (built on `main` at

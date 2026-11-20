@@ -28,15 +28,18 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `fb2a7c7` (M147). Read workspace `main` from Git.
+Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
 
 ## M148 watch a decision given during a manager task — 2026-11-20 (Moustafa)
 
-Active reservation. Moustafa's session owns `WASEL/src/wasel_core/coordination/investigation/`
-(decision handling after a manager task), the proposal store if the chosen design needs it,
-and their tests. Bases app `fb2a7c7`, workspace `0e1a633`, both `main`. Offline only; storage
-design waits for the owner's answer. Excludes other Stage 4 prompts and the extra driver
-question.
+Owner request; storage option chosen under "do what is most reasonable". Bases app `fb2a7c7`,
+workspace `0e1a633`, both `main`. Reservation closed.
+
+App `101a20e`: a decision given after a manager task is saved as its own decided record and
+carried out like one on the report: watch and check from the manager's words, the yes question
+when someone must act, decline or takeover closes. Scripted simulator only; 2,566 pass (UTF-8 mode).
+Open: live replay (needs approval); the extra driver question.
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M148-decision-watch-after-task.md).
 
 ## M147 watch a decision nobody must act on — 2026-11-20 (Moustafa)
 
@@ -45,8 +48,8 @@ Owner request. Bases app `8f76238`, workspace `d52c26c`, both `main`. Reservatio
 App `fb2a7c7`: an approved plan nobody must act on starts the M131 watch and M142 check,
 timed from the manager's words; decline or takeover still closes at once. Scripted simulator
 only; 2,559 pass, 1 Windows-only encoding failure in an untouched file (passes in UTF-8 mode).
-Open: live wording not replayed; a decision during a manager task still closes at once
-([next prompt](next_coordination_increment_prompt_2026-11-20b.md)).
+Open: live wording not replayed. A decision during a manager task was the
+[next prompt](next_coordination_increment_prompt_2026-11-20b.md), built as M148 (above).
 [Verification](../experiments/coordination-runs/offline/2026-11-20-M147-decision-watch-without-actors.md).
 
 ## M146 merchant decision updates — 2026-11-20 (Moustafa)
