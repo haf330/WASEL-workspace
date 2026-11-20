@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Keep a decided case open when nobody must act — intention, 2026-11-20 (Moustafa)
+
+Owner request (M147). Bases: app `8f76238`, workspace `d52c26c` (built on `main` at
+`c336bed`). An approved or changed plan that asks nobody to act no longer closes after the
+decision messages: it starts the M131 watch and the M142 check, with the check time read from
+the manager's own words. Decline or takeover still closes at once. Overdue follows the normal
+M142 follow-up. Scope: `investigation/base.py`, the decision reader prompt and schema, the
+`following_up` guidance, tests. Offline scripted checks only; no live calls. Excludes the
+extra driver question.
+
 ## Evaluation scorecard, step 1 — intention, 2026-11-20 (haf330)
 
 Owner: "start with the evaluation scorecard" with the choices recorded in `implementation_plan.md`.

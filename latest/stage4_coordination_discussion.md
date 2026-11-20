@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M147 — an approved plan nobody must act on is watched too, 2026-11-20
+
+Owner (Moustafa's session): a plan with nobody's promise behind it must not get less checking
+than one with a promise. Revises M131 (1) ("a decision asking nobody to act closes as before").
+An approved or changed decision that asks nobody to act sends the decision messages, then starts
+the same M131 watch and M142 check; it closes only on a newer company step showing the
+decision happened. The check time comes from the manager's words when nobody promised
+anything. When that check passes unseen, the normal M142 follow-up asks the people who hold
+the parcel and sends the manager a new report; the merchant is not asked to act. Decline or
+the manager taking the case over still closes at once. Reuses the existing watch.
+
 ## M146 — merchant updates keep the approved plan, 2026-11-20
 
 Owner approved the R196 follow-up. A merchant update keeps the approved plan that

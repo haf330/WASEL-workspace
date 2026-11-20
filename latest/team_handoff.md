@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `8f76238` (M146). Read workspace `main` from Git.
 
+## M147 watch a decision nobody must act on — 2026-11-20 (Moustafa)
+
+**Active reservation.** Moustafa's session reserves the decision close and watch start in
+`WASEL/src/wasel_core/coordination/investigation/base.py`, the decision reader
+(`read_decision.md`, `DecisionRead`), the `following_up` guidance in `decide.md`, and their
+tests. Bases app `8f76238`, workspace `d52c26c`, both `main`. Offline only; excludes the extra
+driver question and any paid replay.
+
 ## M146 merchant decision updates — 2026-11-20 (Moustafa)
 
 Owner approved. Moustafa's session reserves the decision reader and closing-message
