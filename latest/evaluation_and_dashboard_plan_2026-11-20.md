@@ -90,3 +90,6 @@ are accepted; the 23 endings wait for review.
 3. **Release gate:** a new version goes live only if the quick set passes, the owner can override
    with a written reason. (Recommended.)
 4. **The 23 expected endings** in `scorecard_design_2026-11-20.md`, approved or corrected.
+
+Checked against the course deck (C9): `c9_course_alignment_2026-11-20.md` — the plan follows it;
+ten gaps listed there.

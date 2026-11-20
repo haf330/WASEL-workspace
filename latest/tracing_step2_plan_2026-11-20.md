@@ -91,6 +91,9 @@ the report-writer prompt (M149, open). So:
 
 ## 7. Choices to settle
 
+Owner, 2026-11-20: "for now i accept the first 2 choices, the third we discuss while working".
+Choices 1 and 2 are accepted; the split with Moustafa is open.
+
 1. **Keep all spans on our own server too** (local SQLite store), not only in Langfuse, so the
    dashboard, scorecard and weekly report never depend on an outside service. (Recommended.)
 2. **Small database change** in 2d: deadlines, jobs and outgoing messages save the trace that
