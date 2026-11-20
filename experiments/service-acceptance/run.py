@@ -36,6 +36,7 @@ import httpx
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 APP = ROOT / "WASEL"
+WINDOWS = sys.platform == "win32"
 sys.path.insert(0, str(HERE))
 
 import scenarios as S  # noqa: E402
@@ -153,7 +154,12 @@ class Run:
             command += ["serve", "--test-chat", "--credentials-file", str(APP / ".env")]
         log = open(self.folder / f"service-{self.starts}.log", "w", encoding="utf-8")
         env = os.environ | {"WASEL_CHANNEL_SECRET": self.secret}
-        self.process = subprocess.Popen(command, cwd=APP, env=env, stdout=log, stderr=log)
+        # Windows has no SIGINT for another process: give the service its own group so
+        # `stop` can send Ctrl-Break, which uvicorn also shuts down on.
+        group = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if WINDOWS else {}
+        self.process = subprocess.Popen(
+            command, cwd=APP, env=env, stdout=log, stderr=log, **group
+        )
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
             if self.process.poll() is not None:
@@ -173,7 +179,7 @@ class Run:
     def stop(self):
         if self.process is None:
             return
-        self.process.send_signal(signal.SIGINT)
+        self.process.send_signal(signal.CTRL_BREAK_EVENT if WINDOWS else signal.SIGINT)
         try:
             self.process.wait(30)
         except subprocess.TimeoutExpired:

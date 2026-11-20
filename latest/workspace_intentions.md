@@ -74,6 +74,10 @@ its own process group and stop it with Ctrl-Break (uvicorn shuts down on it); ot
 unchanged. Tooling only, no product change. Checks: offline run (free), then paid S1 once
 (≤ USD 0.10, standing approval) to finish the collection-form live check.
 
+**Result:** offline S1–S4 pass on Windows with both restarts each (8 service starts). Paid S1
+on app `9ff7c13`: 8 of 8 checks, including approval and the company result; 15 order-chat
+calls, none refused, USD 0.0086 (USD 0.0129 with the earlier crashed run).
+
 ## Order chat gets the collection-only form — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix it here" (the gap haf330 recorded during the untangle). Bases: app `984daeb`,

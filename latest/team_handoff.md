@@ -41,7 +41,10 @@ also fail without this fix (6–8 of 24 per run, varying, on Windows; for haf330
 pass on `9ff7c13`. Paid S1 once: order collected and the right
 summary sent (8 calls, none refused, USD 0.0043); the runner then crashed at its restart
 (`run.py` sends SIGINT, unsupported on Windows), so approval and the company result were not
-reached. Runner fix not made (test tool; needs the owner's yes). Other two untangle gaps open.
+reached. **Runner fixed (owner: "Yes, fix runner"):** on Windows `run.py` now starts the
+service in its own process group and stops it with Ctrl-Break. Offline S1–S4 pass with
+restarts; paid S1 again on `9ff7c13`: 8 of 8 checks through approval and the company result,
+15 calls, none refused, USD 0.0086. Other two untangle gaps open.
 
 ## Tracing step 2f — 2026-11-20 (haf330)
 

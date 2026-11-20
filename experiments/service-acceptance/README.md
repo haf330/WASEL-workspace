@@ -13,6 +13,8 @@ WASEL/.venv/bin/python3 experiments/service-acceptance/run.py --mode live --scen
 
 - **offline** starts `offline_service.py`: the real application service, web entry,
   simulator and SQLite, with scripted model answers. No cost; about one minute.
+- On Windows the runner starts the service in its own process group and stops it with
+  Ctrl-Break (Windows cannot send SIGINT to another process); elsewhere it sends SIGINT.
 - **live** starts the real command `python -m wasel_runtime --settings FILE serve --test-chat`
   with the keys in `WASEL/.env`. It makes PAID model calls, and S5 also Google calls. Run it
   only with the owner's separate go-ahead (J3), one scenario at a time.
