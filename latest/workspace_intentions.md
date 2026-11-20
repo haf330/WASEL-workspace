@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the next increment after R196 — intention, 2026-11-20 (Moustafa)
+
+Draft a copy-ready prompt from app `c8344fc` and workspace `1af9153`. Use the
+R196 trace to scope the merchant decision-update omissions and internal role
+wording, and define offline checks for the approval path. This is a planning
+request. Implementation and any paid replay need their own approval.
+
 ## Live early offer approval replay — intention, 2026-11-19 (Moustafa)
 
 Owner approved one paid simulator replay on app `c8344fc` and workspace
