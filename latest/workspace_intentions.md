@@ -18,6 +18,9 @@ outgoing messages so later work links back. **Reserves:** `wasel_runtime/service
 `coordination/agent.py` (coordinator only), the deadline/job/outbound records and their storage.
 Moustafa's reserved files stay untouched. Offline tests only. Bases: app `99bd6d2`, workspace `5072b69`.
 
+**Result:** App `a8681d0`, 2,545 tests pass; offline S4 recorded `incoming`, `burst_turn` and
+`case_wake` > `send` traces in the running service. Schema 28. Reservation closed.
+
 ## Tracing step 2c, outside calls — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2c". Trace calls to the company system (`company_api/client.py`), map

@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Tracing step 2d, entry points — 2026-11-20 (haf330), reservation closed
+
+App `a8681d0`: the service records by default (`[service] tracing`, `tracing_content`;
+`usage/spans.sqlite3`; version stamp). Traces start at `incoming`, `burst_turn`, staff actions,
+`case_wake`, `deadline:<kind>` (linked to the scheduling step through a `trace_link` on the
+deadline record), `order_job` (linked through the new `jobs.trace_link` column, **schema 28**)
+and `operations:<action>`; reply wakes and deadlines carry the trace into the coordination pool.
+Checked in the running service with offline S4. Touched `coordination/agent.py` (coordinator
+only), `front_door.py`, `service.py`, `operations.py`, `confirmed_orders.py`, `settings.py`,
+deadline record and storage. Not yet: delivery results linked to their send; agent internals (2e,
+after M149). 2 new tests.
+
 ## Tracing step 2c, outside calls — 2026-11-20 (haf330)
 
 App `99bd6d2`: company reads (`company_read` > `company_try`, HTTP status, retry waits, read
