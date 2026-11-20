@@ -30,15 +30,23 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `2506107` (M150). Read workspace `main` from Git.
 
-## M150 fix 2 and replay preparation — 2026-11-20 (Moustafa, active)
+## M150 fix 2 and live replay R199–R200 — 2026-11-20 (Moustafa)
 
 Owner: "Yes, no yes question" (fix 2). App `2506107`: `read_decision.md` says someone the
 parcel is only collected from is told the plan, not asked to act; prompt only, 102 investigation
 tests pass (full suite not rerun). Workspace: `play.py start --save-inputs` saves every model
 input; `finish` copies it and a final-state `evidence.json` into the run record (3 new tests,
 39 pass). [Run card](../experiments/coordination-play/decision_after_task_run_card.md) updated
-for the replay. Owner: "Yes, run both". **Reserved:** two paid plays, A then B, on app `2506107`;
-touches no app files.
+for the replay. Owner: "Yes, run both". Reservation closed. 45 calls, USD 0.0236, no retries.
+
+- [R199](../experiments/coordination-runs/runs/R199-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md)
+  (A): every card check passed; closed on Picked Up with no message.
+- [R200](../experiments/coordination-runs/runs/R200-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md)
+  (B): every card check passed; no nudge, the new report names the earlier decision.
+
+One play each: fix 1's code refusal was never needed (the decider did not try to report). No new
+fault; no fix proposed. Still open and separate: fix 5 (R200 tried branch staff twice) and the
+extra driver question at setup. Minor, recorded in R199's review: a non-verbatim `time_words`.
 
 ## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa)
 

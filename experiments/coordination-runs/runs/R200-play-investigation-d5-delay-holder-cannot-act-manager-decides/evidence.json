@@ -1,0 +1,153 @@
+{
+ "clock_beirut": "2026-11-27T12:32:04.584295+02:00",
+ "case_state": "open",
+ "case": {
+  "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+  "merchant_id": "fixture-merchant",
+  "company_order_number": "SIM-eee5e0f9cdd643f2b00914bfbab7a30e-000001",
+  "trigger": "delay",
+  "trigger_reference": "sim-delay:SIM-eee5e0f9cdd643f2b00914bfbab7a30e-000001:1",
+  "opened_at": "2026-11-26T08:15:02.262644Z",
+  "opened_at_step": 1,
+  "last_seen_step": 1,
+  "delay_watch": null,
+  "delay_report_required": "cannot_or_silent",
+  "flagged_at": null,
+  "flag_reason": null,
+  "closed_by": null,
+  "closed_at": null,
+  "closure_reason": null
+ },
+ "pending": [
+  {
+   "deadline_id": "79794ea6-15fe-4cea-91f8-9e352b8066f9",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "kind": "reminder",
+   "thread_id": "62bc06b3-6b12-4dde-ae66-6ba6b546adc3",
+   "due_at": "2026-11-27T12:32:02.065795Z",
+   "created_at": "2026-11-27T10:32:02.065795Z",
+   "state": "pending",
+   "resolved_at": null,
+   "note": null,
+   "attempt": 0,
+   "due_beirut": "2026-11-27T14:32:02.065795+02:00"
+  },
+  {
+   "deadline_id": "da55f7ee-043f-46ef-bd5e-0310e667888e",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "kind": "timeline_check",
+   "thread_id": null,
+   "due_at": "2026-11-28T08:17:18.271281Z",
+   "created_at": "2026-11-27T08:17:18.271281Z",
+   "state": "pending",
+   "resolved_at": null,
+   "note": null,
+   "attempt": 0,
+   "due_beirut": "2026-11-28T10:17:18.271281+02:00"
+  },
+  {
+   "deadline_id": "2d41ca9c-d4bd-43b0-a1a4-7b31f8f901d9",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "kind": "manager_flag",
+   "thread_id": "62bc06b3-6b12-4dde-ae66-6ba6b546adc3",
+   "due_at": "2026-11-28T10:32:02.065795Z",
+   "created_at": "2026-11-27T10:32:02.065795Z",
+   "state": "pending",
+   "resolved_at": null,
+   "note": null,
+   "attempt": 0,
+   "due_beirut": "2026-11-28T12:32:02.065795+02:00"
+  }
+ ],
+ "proposals": [
+  {
+   "proposal_id": "023f5a80-a667-4567-9a5a-c4eb735d170c",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "text": "SIMULATED - no real delivery\nWhat happened: The driver says they got no answer when they called at 10:00; the van broke down at 10:10. The breakdown explains why the current driver cannot take the next delivery step.\nSuggestion: Arrange for another driver to take the parcel from the current driver and handle the delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "what_happened": "The driver says they got no answer when they called at 10:00; the van broke down at 10:10. The breakdown explains why the current driver cannot take the next delivery step. Ruled out: the driver says their van broke down and they cannot deliver on this trip.",
+   "proposed_solution": "Arrange for another driver to take the parcel from the current driver and handle the delivery.",
+   "claim_ids": [
+    "bfc8433b-8948-4360-975b-60c18e1518f8"
+   ],
+   "created_at": "2026-11-26T08:16:01.427017Z",
+   "state": "declined",
+   "decided_by": "synthetic:fixture-branch-manager",
+   "decided_at": "2026-11-26T08:16:05.866003Z",
+   "decision_message_id": "16afc183-eb5f-4e71-b7cc-c9c590a238c5",
+   "decision_words": "Ask the driver whether he can come back tomorrow.",
+   "decided_at_step": 1
+  },
+  {
+   "proposal_id": "b17f9e88-8ce5-4696-9fe2-bf334df8a913",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "text": "SIMULATED - no real delivery\nWhat happened: The driver says they got no answer when they called at 10:00; the van broke down at 10:10. The breakdown explains why the current driver cannot take the next delivery step.\nSuggestion: Arrange for another driver to take the parcel from the current driver and handle the delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "what_happened": "The driver says they got no answer when they called at 10:00; the van broke down at 10:10. The breakdown explains why the current driver cannot take the next delivery step. Ruled out: the driver says their van broke down and they cannot deliver on this trip.",
+   "proposed_solution": "Arrange for another driver to take the parcel from the current driver and handle the delivery.",
+   "claim_ids": [
+    "bfc8433b-8948-4360-975b-60c18e1518f8"
+   ],
+   "created_at": "2026-11-26T08:16:01.427017Z",
+   "state": "approved",
+   "decided_by": "synthetic:fixture-branch-manager",
+   "decided_at": "2026-11-26T08:17:10.414697Z",
+   "decision_message_id": "cfbf6118-97ec-4ff0-be0b-a4b975c85970",
+   "decision_words": "Our branch staff will pick it up from the driver this afternoon and give it to another driver tomorrow morning. Order unchanged.",
+   "decided_at_step": 1
+  },
+  {
+   "proposal_id": "1ab5a4c8-d7d2-405c-810b-db222eef6ac7",
+   "case_id": "484c26ca-eb40-4edf-a3f9-b3f7fcf05558",
+   "text": "SIMULATED - no real delivery\nWhat happened: Since your decision for branch staff to collect the parcel Thursday afternoon and hand it to another driver Friday morning, the driver says nobody came and they still have it. The driver earlier reported no answer at 10:00 and a van breakdown at 10:10; why the planned pickup did not happen is unknown.\nSuggestion: Arrange for branch staff to collect the parcel from the driver and pass it to another driver for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "what_happened": "Since your decision for branch staff to collect the parcel Thursday afternoon and hand it to another driver Friday morning, the driver says nobody came and they still have it. The driver earlier reported no answer at 10:00 and a van breakdown at 10:10; why the planned pickup did not happen is unknown. A delivery on this trip is ruled out: the driver says they still have the parcel and cannot deliver today, Friday. No other driver is reported to have the parcel.",
+   "proposed_solution": "Arrange for branch staff to collect the parcel from the driver and pass it to another driver for delivery.",
+   "claim_ids": [
+    "bfc8433b-8948-4360-975b-60c18e1518f8",
+    "fc287ee6-7d93-465f-8101-61a0341db25b",
+    "20ee0098-2722-4dc7-8d35-da6ef465e64d",
+    "8945ba3f-850f-4277-9b1a-d00fe7367d73",
+    "b0249d55-dd41-42fb-b54b-e920dde7007c"
+   ],
+   "created_at": "2026-11-27T10:32:02.028427Z",
+   "state": "pending",
+   "decided_by": null,
+   "decided_at": null,
+   "decision_message_id": null,
+   "decision_words": null,
+   "decided_at_step": null
+  }
+ ],
+ "commitments": [],
+ "model_cost_usd": "0.014909500",
+ "company_updates": [],
+ "company_record": {
+  "orders": [
+   {
+    "sequence": 1,
+    "number": "SIM-eee5e0f9cdd643f2b00914bfbab7a30e-000001",
+    "reference": "portal:1436534b-6f36-422b-b357-da33ab9ab13f",
+    "merchant": "fixture-merchant",
+    "fingerprint": "portal",
+    "request": "{}",
+    "visible_at": "2026-11-20T15:36:26.831911+00:00",
+    "source": "portal",
+    "pickup_status": "awaiting_pickup",
+    "delivery_branch": "fixture-branch"
+   }
+  ],
+  "order_details": [
+   {
+    "number": "SIM-eee5e0f9cdd643f2b00914bfbab7a30e-000001",
+    "current": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}",
+    "submitted": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}"
+   }
+  ],
+  "order_steps": [
+   {
+    "id": 1,
+    "number": "SIM-eee5e0f9cdd643f2b00914bfbab7a30e-000001",
+    "sequence": 1,
+    "payload": "{\"sequence\":1,\"status\":\"Delayed\",\"detail\":\"Could not reach the customer.\",\"holder\":{\"kind\":\"person\",\"reference\":\"driver-7\",\"display_name\":\"Invented Driver\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T08:00:00.853572Z\",\"reason\":\"No Answer\",\"branch_id\":\"fixture-branch\"}"
+   }
+  ]
+ }
+}

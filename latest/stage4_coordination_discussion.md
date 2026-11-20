@@ -12,7 +12,8 @@ Accepted cost: if the driver is not there for the pickup, that is learnt at the 
 earlier. One sentence in `read_decision.md`; no code guard, because the difference is in the
 wording and a word match would be fragile.
 
-**Built** app `2506107`, offline checks only (102 investigation tests); live replay pending.
+**Built** app `2506107` (102 investigation tests). **Live, 2026-11-20:** R199 (A) and R200 (B)
+passed every run-card check for M149 and M150; no yes question to the driver in either.
 
 ## M149 — three fixes from the M148 live replay, 2026-11-20
 
