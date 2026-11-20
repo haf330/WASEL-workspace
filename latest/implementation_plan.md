@@ -197,7 +197,12 @@ and logged actions: take over / hand back, send as staff, check now, re-send the
 the manager's decision for them, change the next check, close with a reason or clear a flag
 (owner: "yes that is right"). Sign-in needed before it leaves the server. Style, for later: "the
 entire interface to be a bit gamified and animated like the system is alive and enjoyable to
-use". Grafana Cloud free plan proposed for system metrics and alerts (not decided). Not
+use". Owner liked the proposed touches (cases moving through stages, a pulse while the agent
+works, counters ticking, a small celebration on close, a daily streak of cases handled without a
+person) and added: "moving parts inside and around", and cases shown either as rows (easier
+access) or as larger cards (more information, more aesthetic), switchable. Kept rule (proposed):
+animation never hides a problem; anything red or needing a person stays obvious and still.
+Grafana Cloud free plan proposed for system metrics and alerts (not decided). Not
 implemented.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
