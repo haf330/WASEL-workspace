@@ -280,6 +280,15 @@ blocked after confirmation, a changed confirmation, unexpected errors) are shown
 a validation block the merchant is not told. Spending for pickup and coordination shows
 only their ledgers' reserved upper bounds.
 
+**Owner decisions G3–G6, 2026-11-21 (Moustafa: "Yes, build it"; extends G1).** Coordination
+messages that may not have arrived get the same treatment as a result message stopped while
+sending. G3: the page lists each one (person and role, order, text, time, why) and `/health`
+counts them, a count only. G4: two recorded actions, "resend once" and "mark as sent"
+(nothing sent); never resent automatically. G5: sends answered "unknown" are included with
+both actions; "failed" sends are included with "resend once" only. G6: after either action
+the case is not woken and its reply reminder does not start; waking it is a later step.
+**Status:** implemented and checked offline (app `9c241c6`, schema 29).
+
 ## P8 Test chat becomes a client
 
 **Goal.** One composition, not two. The test chat shows and drives the service.

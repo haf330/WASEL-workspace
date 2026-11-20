@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Coordination messages that may not have arrived (2026-11-21).**
+`SQLiteCoordinationStore.unsent_outbound()` lists claimed, unknown and failed case messages
+about open cases, not marked as sent (`coordination_marked_sent`, schema 29) and not resent;
+`Service.unsent_coordination()` leaves out claims whose person lock is held (being sent now).
+The operations view shows them; `CaseMessenger.resend()` claims the one resend under
+`resend:<message id>` and sends it through the usual outbox. Nothing resends automatically.
+
 **Bounded concurrency & keyed locks (M139, 2026-11-18).** `wasel_core/concurrency.py`
 provides runtime-checked `KeyedLocks` enforcing `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`.
 `FrontDoorRuntime` runs distinct people's bursts/turns concurrently across

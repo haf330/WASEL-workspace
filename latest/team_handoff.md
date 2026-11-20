@@ -28,7 +28,25 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `9ff7c13` (order chat collection form). Read workspace `main` from Git.
+Application `main` is at `9c241c6` (stuck coordination messages shown to staff). Read workspace `main` from Git.
+
+## Stuck coordination messages shown to staff — 2026-11-21 (Moustafa), reservation closed
+
+Owner: "Yes, build it" (G3–G6 in `service_build_plan.md`). App `9c241c6`: a case message
+claimed before a crash, or answered unknown or failed, is listed on the operations page
+(person, role, order, text, time, reason) and counted on `/health`
+(`unsent_coordination_messages`, count only). Staff resend it once (new claim under
+`resend:<id>`) or mark it as sent (schema 29, `coordination_marked_sent`); failed: resend
+only; a resend: mark only. Claims whose person lock is held are hidden while they may be
+sending. Never resent automatically. 5 new tests (all fail on `9ff7c13`); two upgrade tests
+now drop the new table. Full suite 2,544 pass, 9 fail, none from this change: 8 tracing
+tests on Windows (known) and `test_package_seams`, which fails the same on `9ff7c13` on
+Windows (cp1252 read) and passes with `PYTHONUTF8=1`. Offline service check: the real
+service killed mid-send (exit 9) and restarted; `/health` counted 1, the page listed it, "Resend
+once" from the page sent it, count back to 0. **For haf330:** schema is now 29, and
+`/health` has a new key (your step 2g adds another). Open (G6): the case is not woken after
+staff act, so the reply reminder does not start; the unsent-message gap from the untangle
+round is closed.
 
 ## Order chat gets the collection-only form — 2026-11-20 (Moustafa)
 

@@ -19,6 +19,11 @@ only), `coordination/messages.py`. haf330's step 2g (recording-failure count on 
 should add its key after this lands or tell Moustafa first. No change to order-chat or Frinzo
 sending. Offline tests and an offline service check. Bases: app `9ff7c13`, workspace `56815f0`.
 
+**Result:** owner chose G3–G6 ("Yes, build it"). App `9c241c6`; full suite 2,544 pass, 9
+fail (8 known Windows tracing, 1 boundary test failing the same on `9ff7c13`). Offline
+service check: killed mid-send, restarted, counted, listed and resent once from the page.
+`http.py` was not needed. Reservation closed.
+
 ## Tracing step 2f, order chat, pickup and job internals — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2f". Trace the order-chat turn (`order_task.py`: what the turn did and its

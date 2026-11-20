@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Stuck coordination messages are visible (2026-11-21, app `9c241c6`).** A case message saved
+as claimed before a crash, or answered "unknown" or "failed", is listed on the operations page
+and counted on `/health`; staff resend it once or mark it as sent (G3–G6 in
+`service_build_plan.md`). Never resent automatically. Offline tests and an offline service
+check (killed mid-send, restarted, resent from the page). Open: the case is not woken after
+staff act, so its reply reminder does not start.
+
 **Bounded concurrency & per-person/per-case locking (M139, 2026-11-18).** Built at app
 `009ea93` while keeping `serve` single-process (`.wasel.sqlite3.serve.lock`). Replaced the
 global `FrontDoorRuntime.lock` and `CaseCoordinator.lock` bottlenecks with keyed locks
