@@ -16,6 +16,9 @@ the pickup model (`pickup_conversation.py`): model, provider, tokens, cost, fini
 content when switched on, failures named. Not in Moustafa's reserved files. Offline tests only.
 Bases: app `d566b73`, workspace `8373029`.
 
+**Result:** App `c6e9604`, 2,536 tests pass (6 new). A test showed that without a caller step
+each provider route started its own trace, so one `model_request` step now holds the fallbacks.
+
 ## Tracing step 2a, the tracing module — intention, 2026-11-20 (haf330)
 
 Owner: "start step 2a, the tracing module". New files only: an OpenTelemetry-based tracing helper

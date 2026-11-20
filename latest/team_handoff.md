@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Tracing step 2b, model calls — 2026-11-20 (haf330)
+
+App `c6e9604`: every model call is traced — coordination and pickup requests across provider
+fallbacks (`model_request` > `model_route` > `model_call` > `model_try`), the shared OpenRouter
+connection (each try, retry wait, tokens, cached tokens, cost, finish reason, content switch) and
+the order-chat routes (tries, skipped routes, rate-limit waits, HTTP status). Failures named
+precisely (timeout, rate limit, access denied, cut-off answer, refusal). Recording is not turned
+on in the service yet (2d). 6 new tests.
+
 ## Tracing step 2a — 2026-11-20 (haf330)
 
 App `d566b73`: `wasel_core.tracing` (OpenTelemetry spans as a timed tree; failures named from the
