@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the next increment after M148 — intention, 2026-11-20 (Moustafa)
+
+Owner: "next increment prompt?". Draft a copy-ready prompt from app `101a20e` and workspace
+`21cc798`: one paid live replay (run card first, approval with calls and cost before any call)
+of the M148 story, covering M146–M148 wording and readers, which so far are checked offline
+only. Planning only; no product change and no model calls in this step.
+
 ## Watch a decision given during a manager task — intention, 2026-11-20 (Moustafa)
 
 Owner request (M148, [prompt](next_coordination_increment_prompt_2026-11-20b.md)). Bases: app
