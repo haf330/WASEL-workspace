@@ -45,6 +45,8 @@ reached. **Runner fixed (owner: "Yes, fix runner"):** on Windows `run.py` now st
 service in its own process group and stops it with Ctrl-Break. Offline S1–S4 pass with
 restarts; paid S1 again on `9ff7c13`: 8 of 8 checks through approval and the company result,
 15 calls, none refused, USD 0.0086. Other two untangle gaps open.
+Owner: "prompt next": [next prompt](next_increment_prompt_2026-11-20e.md) makes coordination
+messages stuck as claimed after a crash visible to staff.
 
 ## Tracing step 2f — 2026-11-20 (haf330)
 
