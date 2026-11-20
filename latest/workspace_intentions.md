@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat gets the collection-only form — intention, 2026-11-20 (Moustafa)
+
+Owner: "Yes, fix it here" (the gap haf330 recorded during the untangle). Bases: app `984daeb`,
+workspace `1096179`, both `main`. `Endpoint._generate` reads `intake_only` from itself, which
+never has it, so the order chat (`OrderHost.intake_only = True`) always sends the model the five
+address/place fields that collection mode means to remove. Fix: `run_turn` passes the host's
+flag to `generate`; the trimming code is unchanged. Scope: `intake_turn.py`, a test. Checks:
+the new test fails on the old code, full suite, then one live order turn (≤ USD 0.10, standing
+approval). Excludes the other two recorded gaps and haf330's untangle files.
+
 ## Fix 5: no asking unreachable branch staff — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix 5 here", then "Yes, prompt + message". Bases: app `2506107`, workspace `f948ef3`.
