@@ -213,6 +213,15 @@ Luna); an attack and pressure test set. Monitoring — service-level targets wit
 budget use. Dashboard — a "needs you" queue kept apart from the live activity feed; a short
 handover summary when staff take over. Deployment — continuous SQLite backup (Litestream) with
 restore drills. Other proposals in the note stay proposals.
+**Scorecard choices (owner, 2026-11-20):** coordination agent first; start with the 23 existing
+story sheets, kept easy to swap for real ones ("i am trying to get more real ones"); Claude drafts
+each story's expected ending and the owner approves before scoring; a quick set (about 8 stories,
+1 try, up to USD 0.25) may run before each prompt change without asking ("as you wish"), full runs
+only on the owner's word; a story passes only if it ends correctly and breaks no rule on every try,
+wording shown but not gating until the judge is calibrated; a Claude model (Sonnet, via
+OpenRouter, after a price and terms check) grades wording; the owner rates about 30 messages to
+calibrate it; model-played people with later-step facts added to sheets; Langfuse keys later
+("i'll do that at the right time"). Owner added: measure the model's consistency.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,

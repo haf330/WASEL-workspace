@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Evaluation scorecard, step 1 — intention, 2026-11-20 (haf330)
+
+Owner: "start with the evaluation scorecard" with the choices recorded in `implementation_plan.md`.
+This step is free: a counted failure list from the R150–R194 run reviews, draft expected endings
+for the 23 story sheets (for owner approval), and the scorecard design including consistency.
+No code, no paid calls. Bases: app `9287dcd`, workspace `0f0a61c`.
+
 ## Merchant updates after an approved delay plan — intention, 2026-11-20 (Moustafa)
 
 Owner approved the R196 follow-up prompt. Bases: app `c8344fc`, workspace
