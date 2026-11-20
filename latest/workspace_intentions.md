@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing step 2b, model calls — intention, 2026-11-20 (haf330)
+
+Owner: "Yes, start 2b". Trace every model call and each try and fallback at the shared model
+connection (`geography/openrouter.py`), the coordination model's provider fallback
+(`coordination_agent.py`, model class only), the order-chat model routes (`intake_turn.py`) and
+the pickup model (`pickup_conversation.py`): model, provider, tokens, cost, finish reason,
+content when switched on, failures named. Not in Moustafa's reserved files. Offline tests only.
+Bases: app `d566b73`, workspace `8373029`.
+
 ## Tracing step 2a, the tracing module — intention, 2026-11-20 (haf330)
 
 Owner: "start step 2a, the tracing module". New files only: an OpenTelemetry-based tracing helper
