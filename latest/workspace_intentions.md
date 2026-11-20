@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing step 2c, outside calls — intention, 2026-11-20 (haf330)
+
+Owner: "Yes, start 2c". Trace calls to the company system (`company_api/client.py`), map
+services (`geography/http.py`, `google.py`, `places.py`, `grounding.py` as needed) and message
+sends with their delivery results (`coordination/messages.py`, channel adapters): request, status,
+time, retries, named failures. Not in Moustafa's reserved files (`coordination/investigation/`,
+`coordination/tools.py`, report prompt). Note for Moustafa: 2b changed `intake_turn.py`
+(`generate`, `_generate`), which his collection-only intention also touches. Offline tests only.
+Bases: app `c6e9604`, workspace `a71d8cc`.
+
 ## Tracing step 2b, model calls — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2b". Trace every model call and each try and fallback at the shared model
