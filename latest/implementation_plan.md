@@ -186,8 +186,10 @@ the system picture is clearer; no implementation scope, tool choice or priority 
 **Tool direction (owner, 2026-11-19, revises SA1 S5's "try LangSmith"):** "ok langfuse it is, or
 if you recommend any better framework i have no preference. don't start implementing yet".
 Langfuse (MIT, self-hostable) for tracing and evaluation; WASEL's own operations page keeps the
-controls. Not implemented; hosting (cloud or self-hosted) and which evaluation features are free
-when self-hosted are still to check.
+controls. Hosting (owner, 2026-11-20): "ok free eu cloud for now" — Langfuse EU cloud, free Hobby
+plan, invented data only; Core (about $29/month) at pilot once Talabetak agrees; self-host only if
+required later. Not implemented. Open (owner raised): Grafana/Prometheus for system metrics and
+alerts, and a dashboard section to track and act on active cases.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,
