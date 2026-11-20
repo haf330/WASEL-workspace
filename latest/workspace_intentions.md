@@ -16,7 +16,11 @@ B branch never collects) and an `other-driver` holder for `play.py step`, with a
 the owner to approve the paid plays with calls and cost. No product code change.
 
 **Step 1 result.** [Run card](../experiments/coordination-play/decision_after_task_run_card.md);
-`other-driver` holder added; 36 runner and run-record checks pass. Waiting for the owner's yes.
+`other-driver` holder added; 36 runner and run-record checks pass.
+
+**Step 2 reservation.** Owner: "Yes, run both" (about USD 0.03; stop and ask past 40 responses
+or USD 0.03 per play). Two paid plays, A then B, on app `101a20e` and workspace `09ff480`, as
+the run card says, including its two proposed fallback lines. No product code change.
 
 ## Draft the next increment after M148 — intention, 2026-11-20 (Moustafa)
 

@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
 
+## M148 live replay — 2026-11-20 (Moustafa), in progress
+
+Owner approved two paid plays (A plan seen, B branch never collects) on app `101a20e`, from the
+[run card](../experiments/coordination-play/decision_after_task_run_card.md). Tooling only in the
+workspace; no product change. Reservation open.
+
 ## M148 watch a decision given during a manager task — 2026-11-20 (Moustafa)
 
 Owner request; storage option chosen under "do what is most reasonable". Bases app `fb2a7c7`,
