@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Failure catalog (tracing step 1) — intention, 2026-11-20 (haf330)
+
+Owner: "Yes, start step 1". One catalog of failure codes `layer.reason` (plain sentence, temporary
+or not, who acts) in the app, with every failure code the app raises today mapped into it, none
+dropped; a test fails if a new code appears without a mapping. No behaviour change: tracing (step
+2) will use it. Offline tests only. Bases: app `101a20e`, workspace `c7fc547`.
+
 ## M149 R197–R198 fixes 1, 3 and 4 — intention, 2026-11-20 (Moustafa)
 
 Owner: "Fixes 1, 3 and 4". Bases: app `101a20e`, workspace `93b1175`, both `main`. (1) While a
