@@ -79,6 +79,9 @@ joint plan.
 
 ## 6. Choices to settle before building
 
+Owner, 2026-11-20: "i accept the first 3, i haven't yet reviewed the last one." Choices 1–3
+are accepted; the 23 endings wait for review.
+
 1. **Home screen:** our operations dashboard is the one place people work; Langfuse and Grafana
    are linked from it, not used day to day. (Recommended.)
 2. **Where ratings happen:** on our case page, copied to Langfuse. (Recommended, so staff rate
