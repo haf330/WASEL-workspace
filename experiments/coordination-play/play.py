@@ -8,6 +8,7 @@ explicit simulated company observation and does not wake the agent.
 
     uv run --project WASEL python experiments/coordination-play/play.py list
     uv run --project WASEL python experiments/coordination-play/play.py start CASE --change "Why."
+    (add --save-inputs to keep every model input; `finish` copies them into the run record)
     uv run --project WASEL python experiments/coordination-play/play.py reply merchant "Text."
     uv run --project WASEL python experiments/coordination-play/play.py wait --hours 2
     uv run --project WASEL python experiments/coordination-play/play.py trace
@@ -34,7 +35,7 @@ import people as played
 from live_probe import run_records
 from wasel_core.adapters.recording_messaging import RecordingMessagingAdapter
 from wasel_core.coordination.investigation import agent as investigation
-from wasel_core.coordination.timing import local_now
+from wasel_core.coordination.timing import BEIRUT, local_now
 from wasel_core.coordination.watching import is_watching
 from wasel_core.domain.coordination import DeadlineState, InboundMessage
 from wasel_core.memory.coordination import SQLiteCoordinationStore
@@ -168,6 +169,42 @@ def log_model_errors(folder: Path) -> None:
     openrouter.OpenRouterModel._content = content
 
 
+MODEL_INPUTS = "model-inputs.json"
+
+
+def save_model_inputs(folder: Path, command: str, model_class=None) -> None:
+    """Add every model input of this command to the play folder before the call goes out.
+
+    Owner, 2026-11-20: R197 lost its inputs because the plain commands did not save them.
+    `start --save-inputs` turns this on for the whole play; `finish` copies the file into the
+    run record. System prompts are left out: they are the app's prompt files at the recorded
+    commit. Each attempt is saved, including retries, fallbacks and `auto` people.
+    """
+    if model_class is None:
+        from wasel_runtime.geography.openrouter import OpenRouterModel as model_class
+    original = model_class.complete
+    if getattr(original, "saves_inputs", False):
+        return
+    path = folder / MODEL_INPUTS
+
+    async def complete(model, messages, context):
+        seen = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+        endpoint = getattr(model, "endpoint", None)
+        seen.append(
+            {
+                "command": command,
+                "schema": getattr(model, "schema_name", None),
+                "model": getattr(endpoint, "model", None),
+                "messages": [dict(m) for m in messages if m.get("role") != "system"],
+            }
+        )
+        path.write_text(json.dumps(seen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return await original(model, messages, context)
+
+    complete.saves_inputs = True
+    model_class.complete = complete
+
+
 def prepare_live(folder: Path) -> None:
     load_credentials_file(probe.APP / ".env")
     settings = load_geo_settings(agent_settings_in(folder))
@@ -204,6 +241,7 @@ class Play:
         agent="investigation",
         second: dict | None = None,
         played_by: str = "owner",
+        save_inputs: bool = False,
     ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
 
@@ -271,6 +309,7 @@ class Play:
             "failures_reported": 0,
             "run_id": record.manifest["id"],
             "records": str(records),
+            "save_inputs": save_inputs,
         }
         (folder / "play.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
         return cls(folder, factory)
@@ -866,6 +905,44 @@ class Play:
         self.save()
         return stopped
 
+    def evidence(self) -> dict:
+        """The final case state and the order's company record, for the run record."""
+        number = self.meta["order_number"]
+        with self.company.state.transaction() as con:
+            company = {
+                table: [
+                    dict(row)
+                    for row in con.execute(
+                        f"SELECT * FROM {table} WHERE number = ?{order}", (number,)
+                    )
+                ]
+                for table, order in (
+                    ("orders", ""),
+                    ("order_details", ""),
+                    ("order_steps", " ORDER BY sequence"),
+                )
+            }
+        args = (self.meta["merchant"], self.case_id)
+        case = self.store.load_case(*args) if self.case_id else None
+        return {
+            "clock_beirut": self.company.state.now().astimezone(BEIRUT).isoformat(),
+            "case_state": self._case_state(),
+            "case": case.model_dump(mode="json") if case else None,
+            "pending": [
+                d.model_dump(mode="json") | {"due_beirut": d.due_at.astimezone(BEIRUT).isoformat()}
+                for d in self._pending()
+            ],
+            "proposals": [p.model_dump(mode="json") for p in self.store.case_proposals(*args)]
+            if case
+            else [],
+            "commitments": [c.model_dump(mode="json") for c in self.store.case_commitments(*args)]
+            if case
+            else [],
+            "model_cost_usd": str(self.cost()),
+            "company_updates": self.meta.get("company_updates", []),
+            "company_record": company,
+        }
+
     def finish(self, result: str) -> str:
         """Close the run record. The case stays as it is."""
         trace = [event.model_dump(mode="json") for event in self._trace()]
@@ -931,6 +1008,15 @@ class Play:
         # The owner's replies cannot be regenerated, and scratch can be lost.
         manifest["transcript"] = self.transcript()
         manifest["company_updates"] = self.meta.get("company_updates", [])
+        (path.parent / "evidence.json").write_text(
+            json.dumps(self.evidence(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        )
+        inputs = self.folder / MODEL_INPUTS
+        if inputs.is_file():
+            (path.parent / MODEL_INPUTS).write_text(
+                inputs.read_text(encoding="utf-8"), encoding="utf-8"
+            )
+        manifest["model_inputs_saved"] = inputs.is_file()
         record = run_records.RunRecord(base, path.parent, manifest)
         record.finish(summary, results)
         run_records.explain(base, self.meta["run_id"], result)
@@ -959,6 +1045,11 @@ def main() -> None:
         "--played-by",
         default="owner",
         help="Who supplies the role replies, recorded truthfully in the run record.",
+    )
+    starting.add_argument(
+        "--save-inputs",
+        action="store_true",
+        help="Save every model input of this play; `finish` copies them into the run record.",
     )
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
@@ -1007,9 +1098,12 @@ def main() -> None:
             agent=args.agent,
             second=second,
             played_by=args.played_by,
+            save_inputs=args.save_inputs,
         )
         prepare_live(STATE / name)
         log_model_errors(STATE / name)
+        if args.save_inputs:
+            save_model_inputs(STATE / name, "start")
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
         try:
@@ -1053,6 +1147,13 @@ def main() -> None:
         else:
             prepare_live(folder)
             log_model_errors(folder)
+            if play.meta.get("save_inputs"):
+                label = {"reply": f"reply {getattr(args, 'person', '')}"}.get(
+                    args.command, args.command
+                )
+                if args.command == "wait":
+                    label = f"wait --hours {args.hours}"
+                save_model_inputs(folder, label)
             if args.command == "reply":
                 note = asyncio.run(play.reply(args.person, args.text))
             elif args.command == "poll":

@@ -27,6 +27,7 @@ uv run --project WASEL python experiments/coordination-play/play.py start d5-fir
 
 | Command | Behavior |
 | --- | --- |
+| `start CASE --change "Why." [--save-inputs]` | Set up the order and run record, then the first wake (paid). `--save-inputs` saves every model input of the whole play in its folder before each call goes out (owner, 2026-11-20, after R197 lost its inputs). |
 | `show` | Scenario, record, story times and private sheets; no model call. |
 | `messages [--all]` | Exact new/all messages per person, including staff; no model call. |
 | `reply merchant\|holder\|staff\|manager "text"` | Owner reply through the real coordinator; can make paid calls. |
@@ -37,7 +38,7 @@ uv run --project WASEL python experiments/coordination-play/play.py start d5-fir
 | `status` | Case/watch state, time, deadlines and reported cost. |
 | `trace [--json]` | Saved reasoning and calls; only show it when asked or after the play. |
 | `answer` | The draft's true cause and expected conclusion; hidden by default. |
-| `finish --result "What this run showed."` | Finish the run record with the transcript and company observations; no model call. |
+| `finish --result "What this run showed."` | Finish the run record with the transcript, company observations and final case state with the company record (`evidence.json`); with `start --save-inputs`, also every model input (`model-inputs.json`, system prompts left out). No model call. |
 
 `start` refuses a sheet whose step or observation status the simulator does not support. A
 refused `step` prints "Refused: ...", records nothing and exits with code 2, so chain play

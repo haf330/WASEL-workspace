@@ -28,7 +28,16 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `9179403` (M149, on haf330's `fe427a8`). Read workspace `main` from Git.
+Application `main` is at `2506107` (M150). Read workspace `main` from Git.
+
+## M150 fix 2 and replay preparation — 2026-11-20 (Moustafa, active)
+
+Owner: "Yes, no yes question" (fix 2). App `2506107`: `read_decision.md` says someone the
+parcel is only collected from is told the plan, not asked to act; prompt only, 102 investigation
+tests pass (full suite not rerun). Workspace: `play.py start --save-inputs` saves every model
+input; `finish` copies it and a final-state `evidence.json` into the run record (3 new tests,
+39 pass). [Run card](../experiments/coordination-play/decision_after_task_run_card.md) updated
+for the replay. Next: two paid plays (A, B) after the owner's yes; touches no app files.
 
 ## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa)
 

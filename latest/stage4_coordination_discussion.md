@@ -1,5 +1,19 @@
 # Stage 4 coordination discussion
 
+## M150 — being collected from is not acting, 2026-11-20
+
+Owner (Moustafa's session), fix 2 of the R197–R198 list: "Yes, no yes question". When the
+manager's plan has someone collect the parcel from a person, such as branch staff picking it up
+from the driver, that person is told the plan and gets no "Will you do this?". Bringing the
+parcel somewhere, or preparing it for someone else to collect, still counts as acting. Reasons:
+the plan is the branch's; the update already tells the driver; and the M147 watch and check
+(time from the manager's words) asks the driver if the pickup does not show in the record.
+Accepted cost: if the driver is not there for the pickup, that is learnt at the check, not
+earlier. One sentence in `read_decision.md`; no code guard, because the difference is in the
+wording and a word match would be fragile.
+
+**Built** app `2506107`, offline checks only (102 investigation tests); live replay pending.
+
 ## M149 — three fixes from the M148 live replay, 2026-11-20
 
 Owner (Moustafa's session): "Fixes 1, 3 and 4" of the R197–R198 list. (1) While a manager task

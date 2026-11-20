@@ -18,6 +18,9 @@ owner's "yes": two paid plays (A then B), reviewed against the card; no product 
 Touches in the app only `read_decision.md` (and its test if any). Fix 5 and the setup question
 stay out.
 
+**Step 1 done.** Owner: "Yes, no yes question". App `2506107` (M150, prompt only); `play.py
+--save-inputs` with tests; run card updated. Step 2 waits for the owner's yes.
+
 ## Untangle the WASEL code — intention, 2026-11-20 (haf330)
 
 Owner: `/untangle-codebase` on "[WASEL] repo and not the workspace", with both extras

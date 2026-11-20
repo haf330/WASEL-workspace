@@ -14,7 +14,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "WASEL/tests/integration"))
 import play as tool
-from test_investigation_agent import REPORT, Models, ask, step
+from test_investigation_agent import REPORT, Models, Script, ask, step
 from wasel_core.geography.execution import DependencyFailure
 
 SCENARIO = "phone-label-wrong-nobody-answers"
@@ -569,3 +569,73 @@ def test_auto_stops_at_the_reply_limit(folder, models, records, monkeypatch):
     play = started(folder, models, records)
     monkeypatch.setattr(tool.played, "MAX_REPLIES", 0)
     assert asyncio.run(play.auto(StandInPeople(["unused"]))) == []
+
+
+def test_saved_model_inputs_reach_the_run_record_on_finish(folder, models, records, monkeypatch):
+    """Owner, 2026-11-20: R197 lost its model inputs; `--save-inputs` keeps every one."""
+    play = tool.Play.create(
+        tool.find_case(SCENARIO),
+        folder,
+        "Offline check.",
+        models.factory,
+        records,
+        save_inputs=True,
+    )
+    assert play.meta["save_inputs"] is True
+    # Scripted models stand in for the live model class; restored after the test.
+    monkeypatch.setattr(Script, "complete", Script.complete)
+    tool.save_model_inputs(folder, "reply holder", model_class=Script)
+    tool.save_model_inputs(folder, "reply holder", model_class=Script)  # patched once only
+    models.queue(
+        "decide",
+        step("ask", ask=[ask("parcel_holder", "What happened when you called?")]),
+        step("ask", ask=[ask("merchant", "What did the customer tell you?")]),
+        step("wait"),
+    )
+    asyncio.run(play.open_case())
+    models.queue("decide", step("wait"))
+    asyncio.run(play.reply("holder", "It rang."))
+    saved = json.loads((folder / tool.MODEL_INPUTS).read_text(encoding="utf-8"))
+    calls = sum(len(script.seen) for script in models.m.values())
+    assert len(saved) == calls > 0
+    assert all(entry["command"] == "reply holder" for entry in saved)
+    assert all(m["role"] != "system" for entry in saved for m in entry["messages"])
+    assert "It rang." in json.dumps(saved, ensure_ascii=False)
+
+    play.finish("What the run showed.")
+    [path] = (records / "runs").glob(f"{play.meta['run_id']}-*/manifest.json")
+    assert json.loads((path.parent / tool.MODEL_INPUTS).read_text(encoding="utf-8")) == saved
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert manifest["model_inputs_saved"] is True
+    evidence = json.loads((path.parent / "evidence.json").read_text(encoding="utf-8"))
+    assert evidence["case_state"] == play._case_state()
+    assert evidence["company_record"]["orders"][0]["number"] == play.meta["order_number"]
+
+
+def test_a_play_without_saved_inputs_says_so_in_the_record(folder, models, records):
+    play = started(folder, models, records)
+    play.finish("What the run showed.")
+    [path] = (records / "runs").glob(f"{play.meta['run_id']}-*/manifest.json")
+    assert json.loads(path.read_text(encoding="utf-8"))["model_inputs_saved"] is False
+    assert not (path.parent / tool.MODEL_INPUTS).exists()
+    assert (path.parent / "evidence.json").is_file()
+
+
+def test_every_paid_command_of_a_saving_play_saves_its_inputs(
+    folder, models, records, monkeypatch, capsys
+):
+    started(folder, models, records)
+    play = tool.Play(folder, models.factory)
+    play.meta["save_inputs"] = True
+    play.save()
+    labels = []
+    monkeypatch.setattr(tool, "prepare_live", lambda *args: None)
+    monkeypatch.setattr(tool, "log_model_errors", lambda *args: None)
+    monkeypatch.setattr(tool, "save_model_inputs", lambda where, label: labels.append(label))
+    monkeypatch.setattr(tool, "current_folder", lambda: folder)
+    monkeypatch.setitem(tool.FACTORIES, "investigation", models.factory)
+    models.queue("decide", step("wait"), step("wait"))
+    for argv in (["reply", "holder", "It rang."], ["wait", "--hours", "1"]):
+        monkeypatch.setattr(sys, "argv", ["play.py", *argv])
+        tool.main()
+    assert labels == ["reply holder", "wait --hours 1.0"]
