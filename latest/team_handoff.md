@@ -28,7 +28,15 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
+Application `main` is at `9179403` (M149, on haf330's `fe427a8`). Read workspace `main` from Git.
+
+## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa)
+
+Owner: "Fixes 1, 3 and 4" (list below). Bases app `101a20e`, workspace `93b1175`, both `main`.
+Reservation closed. App `9179403`: no second report during a manager task, no M32 nudge on a
+watched decision, follow-up reports name the earlier decision. Scripted simulator only; 2,569
+pass. Open: fix 2 and a live replay ([next prompt](next_coordination_increment_prompt_2026-11-20d.md)).
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M149-replay-fixes.md).
 
 ## Failure catalog, tracing step 1 — 2026-11-20 (haf330)
 
@@ -37,12 +45,6 @@ temporary, who acts); 112 raw codes (DependencyFailure, LimitReached, case flags
 sends, error classes) map to 63 names; `tests/unit/test_failure_catalog.py` fails on an unnamed new
 code. No run-time use yet. Plans: `evaluation_and_dashboard_plan_2026-11-20.md`,
 `tracing_and_failure_design_2026-11-20.md`; 23 scorecard endings await the owner's review.
-
-## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa), reserved
-
-Owner: "Fixes 1, 3 and 4" (list below). Moustafa's session reserves the decider's task-stage
-input, the M32 wait nudge in `coordination/tools.py` and the follow-up report writer prompt, with
-tests. Bases app `101a20e`, workspace `93b1175`, both `main`. Offline only. Reservation open.
 
 ## M148 live replay, R197–R198 — 2026-11-20 (Moustafa)
 

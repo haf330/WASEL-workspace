@@ -1,5 +1,20 @@
 # Stage 4 coordination discussion
 
+## M149 — three fixes from the M148 live replay, 2026-11-20
+
+Owner (Moustafa's session): "Fixes 1, 3 and 4" of the R197–R198 list. (1) While a manager task
+is open the manager already has the report: the decider no longer sees `report_required`, and a
+`report` step is refused with a reason; `decide.md` says so too. (3) The M32 "Nobody has been
+asked to act" nudge is skipped once the decision's watch has started (M147 follows it through the
+record). (4) A follow-up report names the earlier decision in a few words in "What happened".
+Departure from the fix as listed: it said "Agreed next step"; the existing rule (`delay.json`
+`write_report_0`) keeps a step that fell through out of that line, so the decision goes in
+`cause`, which both reports show. Fix 2 (does the person a parcel is collected from act?) stays
+open for the owner; fix 5 and the extra driver question are not in scope.
+
+**Built** app `9179403`, offline scripted checks only; fix 4 and the `decide.md` sentence are not
+yet checked with real models.
+
 ## M148 — a decision given during a manager task is watched too, 2026-11-20
 
 Owner request (Moustafa's session), extending M147 to `_decision_after_task`. Today a decision
