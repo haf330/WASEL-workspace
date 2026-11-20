@@ -75,6 +75,11 @@ flag to `generate`; the trimming code is unchanged. Scope: `intake_turn.py`, a t
 the new test fails on the old code, full suite, then one live order turn (≤ USD 0.10, standing
 approval). Excludes the other two recorded gaps and haf330's untangle files.
 
+**Result:** app `9ff7c13`, full suite on `4dfd35c` 2,542 pass, 4 fail, all haf330's new tracing tests, which also fail without this fix (6–8 of 24 per run, varying; Windows); 65 order-chat tests pass on `9ff7c13`; the two collection-mode tests fail on the old code. Paid S1 (live,
+USD 0.0043, 8 calls, none refused) collected the order and sent the right summary (price 25),
+then the runner crashed at its first restart: on Windows `run.py` stops the service with
+SIGINT, which Windows does not support. Approval and the company result were not reached.
+
 ## Fix 5: no asking unreachable branch staff — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix 5 here", then "Yes, prompt + message". Bases: app `2506107`, workspace `f948ef3`.

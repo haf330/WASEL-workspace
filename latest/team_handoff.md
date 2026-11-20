@@ -28,7 +28,20 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
+Application `main` is at `9ff7c13` (order chat collection form). Read workspace `main` from Git.
+
+## Order chat gets the collection-only form — 2026-11-20 (Moustafa)
+
+Owner: "Yes, fix it here" (gap found in haf330's untangle). App `9ff7c13`: `run_turn` passes the
+host's `intake_only` to `Endpoint.generate`; before, `_generate` read it from the endpoint, which
+never had it, so the order chat always offered the model the five `address_*`/`place_*` fields.
+Three new tests; the two about collection
+mode fail on the old code. Full suite on `4dfd35c`: 2,542 pass, 4 fail, all new tracing tests that
+also fail without this fix (6–8 of 24 per run, varying, on Windows; for haf330). 65 order-chat tests
+pass on `9ff7c13`. Paid S1 once: order collected and the right
+summary sent (8 calls, none refused, USD 0.0043); the runner then crashed at its restart
+(`run.py` sends SIGINT, unsupported on Windows), so approval and the company result were not
+reached. Runner fix not made (test tool; needs the owner's yes). Other two untangle gaps open.
 
 ## Tracing step 2f — 2026-11-20 (haf330)
 
