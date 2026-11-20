@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M151 — the follow-up asks only people it can contact, 2026-11-20
+
+Owner (Moustafa's session), fix 5 of the R197–R198 list: "Yes, prompt + message". In R200 the
+follow-up tried branch staff twice ("No contact for branch_staff."): `decide.md` said "ask the
+people who hold the parcel, such as the driver or branch staff", although `people` listed only
+the driver. The contact rule stays: branch staff are reached only when the branch holds the
+parcel. `decide.md` now names branch staff only when they hold it and asks only people `people`
+lists as contactable; what only someone else knows goes in the report as unknown, with who
+could know. The refusal now says so too. Not changed: asking branch staff named in a plan they
+do not hold (needs company contact facts).
+
+**Built** app `984daeb`, offline checks only (2,581 pass); not replayed live.
+
 ## M150 — being collected from is not acting, 2026-11-20
 
 Owner (Moustafa's session), fix 2 of the R197–R198 list: "Yes, no yes question". When the

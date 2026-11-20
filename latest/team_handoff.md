@@ -28,7 +28,15 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `2506107` (M150). Read workspace `main` from Git.
+Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
+
+## M151 fix 5: ask only contactable people — 2026-11-20 (Moustafa)
+
+Owner: "Yes, prompt + message". App `984daeb`: the decision follow-up asks only people `people`
+lists as contactable (branch staff only when they hold the parcel), and the "No contact"
+refusal says what to do instead. Contact rule unchanged. New test (fails on the old refusal);
+full suite 2,581 pass. Not replayed live. All five R197–R198 fixes are now settled; the extra
+driver question at setup stays open.
 
 ## M150 fix 2 and live replay R199–R200 — 2026-11-20 (Moustafa)
 

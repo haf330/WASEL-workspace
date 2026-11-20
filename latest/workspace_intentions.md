@@ -15,6 +15,8 @@ follow-up rule asks only people `people` lists as contactable; the "No contact" 
 and what to do instead. Recorded as M151; offline checks only, no paid call. App files:
 `decide.md`, the refusal in `investigation/agent.py`, a test.
 
+**Result:** app `984daeb`, 2,581 pass; offline only, no paid call.
+
 ## Fix 2 and a live replay of R197–R198 — intention, 2026-11-20 (Moustafa)
 
 Owner: the 2026-11-20d prompt (settle fix 2, then replay R197 and R198 live after approval).
