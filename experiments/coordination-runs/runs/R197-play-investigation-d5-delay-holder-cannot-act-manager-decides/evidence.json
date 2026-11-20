@@ -1,0 +1,137 @@
+{
+  "clock_beirut": "2026-11-26T20:30:06.789204+02:00",
+  "case_state": "closed (The decision was carried out: Step 3 records another driver picking up the parcel, as the decision requested, though it happened earlier than tomorrow morning. (company step 3))",
+  "case": {
+    "case_id": "97ffadba-7bd7-4a63-afae-94eb9b08d3cb",
+    "merchant_id": "fixture-merchant",
+    "company_order_number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+    "trigger": "delay",
+    "trigger_reference": "sim-delay:SIM-0f00b8204e41425d8dd3db27ee1439d4-000001:1",
+    "opened_at": "2026-11-26T08:15:02.955340Z",
+    "opened_at_step": 1,
+    "last_seen_step": 3,
+    "delay_watch": null,
+    "delay_report_required": "cannot_or_silent",
+    "flagged_at": null,
+    "flag_reason": null,
+    "closed_by": "wasel:agent",
+    "closed_at": "2026-11-26T18:30:06.022972Z",
+    "closure_reason": "The decision was carried out: Step 3 records another driver picking up the parcel, as the decision requested, though it happened earlier than tomorrow morning. (company step 3)"
+  },
+  "pending": [],
+  "proposals": [
+    {
+      "proposal_id": "e8d20efe-2a93-41ad-9679-f26a58fecbfd",
+      "case_id": "97ffadba-7bd7-4a63-afae-94eb9b08d3cb",
+      "text": "SIMULATED - no real delivery\nWhat happened: The driver says their call at 10:00 got no answer, then their van broke down at 10:10. They say this means they cannot deliver today or tomorrow; their account explains the failed delivery.\nSuggestion: Assign another driver to take the parcel for delivery; the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "what_happened": "The driver says their call at 10:00 got no answer, then their van broke down at 10:10. They say this means they cannot deliver today or tomorrow; their account explains the failed delivery. Ruled out: the driver says they cannot make any delivery today because their van broke down. They say they still have the parcel.",
+      "proposed_solution": "Assign another driver to take the parcel for delivery; the current driver says they cannot deliver today or tomorrow.",
+      "claim_ids": [
+        "51922ea8-eafe-46a3-a5e4-83636c2a0e7f"
+      ],
+      "created_at": "2026-11-26T08:16:05.956546Z",
+      "state": "declined",
+      "decided_by": "synthetic:fixture-branch-manager",
+      "decided_at": "2026-11-26T08:16:12.214519Z",
+      "decision_message_id": "060d0e4d-8b53-479c-8f3c-4f3b54b5ad2b",
+      "decision_words": "Ask the driver whether he can come back tomorrow.",
+      "decided_at_step": 1
+    },
+    {
+      "proposal_id": "9e907891-b61c-42a2-a572-3d5a0549dd6b",
+      "case_id": "97ffadba-7bd7-4a63-afae-94eb9b08d3cb",
+      "text": "SIMULATED - no real delivery\nWhat happened: The driver has now said they cannot come back tomorrow. Earlier, they said their van broke down at 10:10 after they got no answer to their 10:00 call, explaining the failed attempt and why they cannot deliver today or tomorrow.\nSuggestion: Assign a replacement driver to collect the parcel from the current driver for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "what_happened": "The driver has now said they cannot come back tomorrow. Earlier, they said their van broke down at 10:10 after they got no answer to their 10:00 call, explaining the failed attempt and why they cannot deliver today or tomorrow. A delivery on this trip is ruled out: the driver says they cannot make any delivery today after their van broke down. They say they still have the parcel.",
+      "proposed_solution": "Assign a replacement driver to collect the parcel from the current driver for delivery.",
+      "claim_ids": [
+        "51922ea8-eafe-46a3-a5e4-83636c2a0e7f",
+        "30abee12-5ba2-47d8-aa0e-5ee8d975b838",
+        "1e6ad35d-75af-46e2-ac11-703a9fd9d7c3"
+      ],
+      "created_at": "2026-11-26T08:17:27.427372Z",
+      "state": "changed",
+      "decided_by": "synthetic:fixture-branch-manager",
+      "decided_at": "2026-11-26T08:17:49.404940Z",
+      "decision_message_id": "6348a7c5-2aa3-45d2-942a-e3cd159435be",
+      "decision_words": "Our branch staff will pick it up from the driver this afternoon and give it to another driver tomorrow morning. Order unchanged.",
+      "decided_at_step": 1
+    }
+  ],
+  "commitments": [
+    {
+      "proposal_id": "9e907891-b61c-42a2-a572-3d5a0549dd6b",
+      "case_id": "97ffadba-7bd7-4a63-afae-94eb9b08d3cb",
+      "thread_id": "97323c09-a638-46f7-87b3-a99a7037e84d",
+      "role": "parcel_holder",
+      "decision_message_id": "3dc73790-397e-42ce-af33-2f5741a979c0",
+      "asked_at": "2026-11-26T08:17:57.355495Z",
+      "state": "will_apply",
+      "answered_at": "2026-11-26T08:18:05.692492Z",
+      "source_message_id": "74b5aeee-fabb-49f6-b3ee-71e55ebd8769",
+      "words": "Yes, I'll hand it to branch staff when they come."
+    }
+  ],
+  "model_attempts": 20,
+  "model_cost_usd": "0.010344575",
+  "company_updates": [
+    {
+      "order": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+      "status": "In Warehouse",
+      "holder": "branch",
+      "reason": null,
+      "detail": "Branch staff collected the parcel from the driver.",
+      "at": "2026-11-26T13:00:08.481232+00:00"
+    },
+    {
+      "order": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+      "status": "Picked Up",
+      "holder": "other-driver",
+      "reason": null,
+      "detail": "Another driver picked up the parcel.",
+      "at": "2026-11-26T18:21:11.340549+00:00"
+    }
+  ],
+  "company_record": {
+    "orders": [
+      {
+        "sequence": 1,
+        "number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+        "reference": "portal:296d8885-1e55-45c4-988a-68056e823a4a",
+        "merchant": "fixture-merchant",
+        "fingerprint": "portal",
+        "request": "{}",
+        "visible_at": "2026-11-20T13:00:10.999288+00:00",
+        "source": "portal",
+        "pickup_status": "awaiting_pickup",
+        "delivery_branch": "fixture-branch"
+      }
+    ],
+    "order_details": [
+      {
+        "number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+        "current": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}",
+        "submitted": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}"
+      }
+    ],
+    "order_steps": [
+      {
+        "id": 1,
+        "number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+        "sequence": 1,
+        "payload": "{\"sequence\":1,\"status\":\"Delayed\",\"detail\":\"Could not reach the customer.\",\"holder\":{\"kind\":\"person\",\"reference\":\"driver-7\",\"display_name\":\"Invented Driver\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T08:00:00.025355Z\",\"reason\":\"No Answer\",\"branch_id\":\"fixture-branch\"}"
+      },
+      {
+        "id": 2,
+        "number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+        "sequence": 2,
+        "payload": "{\"sequence\":2,\"status\":\"In Warehouse\",\"detail\":\"Branch staff collected the parcel from the driver.\",\"holder\":{\"kind\":\"branch\",\"reference\":\"fixture-branch\",\"display_name\":\"Invented Branch\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T13:00:08.473398Z\",\"reason\":null,\"branch_id\":\"fixture-branch\"}"
+      },
+      {
+        "id": 3,
+        "number": "SIM-0f00b8204e41425d8dd3db27ee1439d4-000001",
+        "sequence": 3,
+        "payload": "{\"sequence\":3,\"status\":\"Picked Up\",\"detail\":\"Another driver picked up the parcel.\",\"holder\":{\"kind\":\"person\",\"reference\":\"driver-9\",\"display_name\":\"Invented Second Driver\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T18:21:11.328220Z\",\"reason\":null,\"branch_id\":\"fixture-branch\"}"
+      }
+    ]
+  }
+}
