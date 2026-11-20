@@ -43,7 +43,8 @@ empty app secret. A review pass found no other behaviour change.
 Left for later: model-call code out of `geography/` and the order chat's dead address-lookup
 path (after Moustafa's collection-only fix in `intake_turn.py`); one company intake path
 (not a pure refactor: the feed starts from the first connection and only catches up 24 h, so
-the simulator would stop opening cases for events that existed before start; owner's call); the `CaseTools` class swap; tests tied to private methods.
+the simulator would stop opening cases for events that existed before start. Owner,
+2026-11-20: "No, keep both paths"); the `CaseTools` class swap; tests tied to private methods.
 Gaps recorded, not fixed: `now_local` without a year in the delay case file; unsent-message
 recovery never called. The workspace experiment `coordination-router-set` used the removed chooser.
 
