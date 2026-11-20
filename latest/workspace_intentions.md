@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Watch a decision given during a manager task — intention, 2026-11-20 (Moustafa)
+
+Owner request (M148, [prompt](next_coordination_increment_prompt_2026-11-20b.md)). Bases: app
+`fb2a7c7`, workspace `0e1a633`, both `main`. A manager decision read while a manager task is
+open (`_decision_after_task`) gets the same handling as M147: approve or change with nobody
+acting starts the existing watch and check from the manager's words; someone acting gets the
+normal yes question and watch; decline or takeover closes at once. Storage design goes to the
+owner first; no product edit before the answer. Scope: `investigation/`, the proposal store if
+the chosen design needs it, tests. Offline scripted checks only; no live calls. Excludes the
+extra driver question.
+
 ## Keep a decided case open when nobody must act — intention, 2026-11-20 (Moustafa)
 
 Owner request (M147). Bases: app `8f76238`, workspace `d52c26c` (built on `main` at

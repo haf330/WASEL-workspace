@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `fb2a7c7` (M147). Read workspace `main` from Git.
 
+## M148 watch a decision given during a manager task — 2026-11-20 (Moustafa)
+
+Active reservation. Moustafa's session owns `WASEL/src/wasel_core/coordination/investigation/`
+(decision handling after a manager task), the proposal store if the chosen design needs it,
+and their tests. Bases app `fb2a7c7`, workspace `0e1a633`, both `main`. Offline only; storage
+design waits for the owner's answer. Excludes other Stage 4 prompts and the extra driver
+question.
+
 ## M147 watch a decision nobody must act on — 2026-11-20 (Moustafa)
 
 Owner request. Bases app `8f76238`, workspace `d52c26c`, both `main`. Reservation closed.

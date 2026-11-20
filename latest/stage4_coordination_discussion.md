@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M148 — a decision given during a manager task is watched too (in design), 2026-11-20
+
+Owner request (Moustafa's session), extending M147 to `_decision_after_task`. Today a decision
+read while a manager task is open closes the case at once when nobody must act, and the task
+is stored as the report's decision (`decline`), so the watch, step reader, follow-up and
+reports would see the task words. Rule: approve or change after a task follows M147 (watch and
+check from the manager's words; yes question when someone must act); decline or takeover
+closes at once. How the later decision is stored is put to the owner before code.
+
 ## M147 — an approved plan nobody must act on is watched too, 2026-11-20
 
 Owner (Moustafa's session): a plan with nobody's promise behind it must not get less checking
