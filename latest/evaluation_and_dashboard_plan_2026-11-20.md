@@ -64,7 +64,8 @@ joint plan.
 ## 5. Build order, together
 
 1. **Foundations (free):** case and call identities, the version stamp, the results store, the
-   checks library. Both sides need these first.
+   checks library. Both sides need these first. Detailed design (owner: track tool calls, retries, fallbacks, failures,
+   latency at the small level; pinpoint any failure's source): `tracing_and_failure_design_2026-11-20.md`.
 2. **Scorecard on the 23 stories** (after the endings are approved): runner, end-state and rule
    checks, consistency, the grading model and its rubric. First quick set within the standing
    USD 0.25 allowance.
