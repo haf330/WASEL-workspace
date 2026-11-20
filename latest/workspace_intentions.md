@@ -17,6 +17,9 @@ time, retries, named failures. Not in Moustafa's reserved files (`coordination/i
 (`generate`, `_generate`), which his collection-only intention also touches. Offline tests only.
 Bases: app `c6e9604`, workspace `a71d8cc`.
 
+**Result:** App `99bd6d2`, 2,543 tests pass (7 new). Map-service transport failures reused the
+model codes, so `MAP_SERVICE` names them `geography.*`.
+
 ## Tracing step 2b, model calls — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2b". Trace every model call and each try and fallback at the shared model

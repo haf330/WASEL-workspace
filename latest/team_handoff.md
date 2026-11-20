@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Tracing step 2c, outside calls — 2026-11-20 (haf330)
+
+App `99bd6d2`: company reads (`company_read` > `company_try`, HTTP status, retry waits, read
+status), map-service calls (`http:<host>`, failures named `geography.*`, query parameters never
+recorded), case message sends (`send`, final state) and Frinzo sends (`frinzo_send`, lookup after a
+lost answer) are traced; held coordination messages are an event. Touched `coordination/messages.py`
+and `conversation/outbox.py` (one step / one event each). For Moustafa: 2b also changed
+`intake_turn.py` (`generate`, `_generate`). 7 new tests.
+
 ## Tracing step 2b, model calls — 2026-11-20 (haf330)
 
 App `c6e9604`: every model call is traced — coordination and pickup requests across provider

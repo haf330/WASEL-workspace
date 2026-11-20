@@ -68,7 +68,7 @@ them directly; WASEL's own fields use `wasel.*` names.
 | --- | --- | --- | --- |
 | **2a** | Tracing module, local span store, first-cause logic, the "show one trace" command, tests. **Done** (app `d566b73`): about 16 µs per recorded step; dropped or failed writes counted | new files only | medium |
 | **2b** | Every model call and its tries and fallbacks, at the shared model connection; order-chat model routes; pickup model. **Done** (app `c6e9604`) | `geography/openrouter.py`, `coordination_agent.py` (model class only), `intake_turn.py`, `pickup_conversation.py` | medium |
-| **2c** | Outside calls: company API, map services, message sends and delivery results | `company_api/client.py`, `geography/http.py`, `coordination/messages.py`, channel adapters | medium |
+| **2c** | Outside calls: company API, map services, message sends and delivery results. **Done** (app `99bd6d2`); delivery results arriving later come with the entry points (2d) | `company_api/client.py`, `geography/http.py`, `coordination/messages.py`, channel adapters | medium |
 | **2d** | Entry points and context crossing: channel events, front-door turns and bursts, service loops, thread pools, plus the links saved on deadlines, jobs and sends (database change) | `http.py`, `front_door.py`, `service.py`, memory schema | large |
 | **2e** | Inside the coordination agent: wakes, decision steps, tool calls, readers, answer checks, rule checks | `coordination/agent.py`, `coordination/tools.py`, `coordination/investigation/` | large |
 | **2f** | Inside order chat, pickup and confirmed-order jobs | `order_task.py`, `pickup_task.py`, `confirmed_orders.py` | medium |
