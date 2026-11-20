@@ -14,6 +14,9 @@ This step is free: a counted failure list from the R150–R194 run reviews, draf
 for the 23 story sheets (for owner approval), and the scorecard design including consistency.
 No code, no paid calls. Bases: app `9287dcd`, workspace `0f0a61c`.
 
+**Result:** `scorecard_design_2026-11-20.md` written (failure list, 23 draft endings,
+scoring and consistency). Waiting for the owner's approval of the endings.
+
 ## Merchant updates after an approved delay plan — intention, 2026-11-20 (Moustafa)
 
 Owner approved the R196 follow-up prompt. Bases: app `c8344fc`, workspace

@@ -222,6 +222,7 @@ wording shown but not gating until the judge is calibrated; a Claude model (Sonn
 OpenRouter, after a price and terms check) grades wording; the owner rates about 30 messages to
 calibrate it; model-played people with later-step facts added to sheets; Langfuse keys later
 ("i'll do that at the right time"). Owner added: measure the model's consistency.
+Design, past failure list and expected endings for approval: `scorecard_design_2026-11-20.md`.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,
