@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing step 2f, order chat, pickup and job internals — intention, 2026-11-20 (haf330)
+
+Owner: "Yes, start 2f". Trace the order-chat turn (`order_task.py`: what the turn did and its
+outcome; its model calls are already named by stage from 2b), the pickup turn (`pickup_task.py`)
+and each confirmed-order job phase (`confirmed_orders.py`: check, review, submission, lookup,
+result message). Avoids `intake_turn.py`, where Moustafa's collection-only intention is open.
+Offline tests only. Bases: app `a8681d0`, workspace `7c5caf8`.
+
 ## Tracing step 2d, entry points and links — intention and file reservation, 2026-11-20 (haf330)
 
 Owner: "You do 2d". Turn recording on in the service (local store in the usage folder; content
