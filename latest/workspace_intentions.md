@@ -54,14 +54,10 @@ Limits: no behaviour or prompt-meaning change; no live model calls. Moustafa's o
 reservation (`coordination/investigation/`, `coordination/tools.py`, report-writer prompt) is
 not touched until it closes or the owner says otherwise. Tracing step 2 is planned, not built.
 
-**Progress (paused at usage limit).** Owner answers: wait for M149 on the reserved files; delete
-code only tests use; record (not fix) three gaps found: the order chat never trims address
-fields from the model's tool (`intake_turn.py:497` reads `intake_only` on the wrong object), the
-delay case file's `now_local` has no year, and `unresolved_outbound` crash recovery is never
-called. Audit and decision log are local in `scratch/untangle/` (haf330's machine). Done but
-**not committed** in `WASEL/`: removed the five demo commands, the decision chooser and their
-39 tests; 2,538 pass. Next: remove demo mentions from `WASEL/docs/order-*.md`, commit, then the
-remaining fixes in the log.
+**Result (round 1).** Owner answers: wait for M149 (closed, then "Yes, push it"); delete code
+only tests use; record the gaps found (the order-chat gap is now Moustafa's fix). 17 app
+commits `24d731f`…`6ca7288`, 2,518 pass; summary and leftovers in the handoff entry. Audit and
+decision log stay local in `scratch/untangle/`.
 
 ## Failure catalog (tracing step 1) — intention, 2026-11-20 (haf330)
 

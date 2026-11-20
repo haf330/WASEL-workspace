@@ -294,7 +294,7 @@ The existing Stage 0 contracts are complete; the deliverables below are future e
 ## STAGE 2: Unified Order Intake & Validation Agent (WhatsApp + Portal/Data Entry)
 **Goal:** Enable merchants on WhatsApp (and Data Entry staff on the portal/internal chat for "No" workflow parcels) to enter orders, resolve validation/geo issues on the spot, confirm the final summary, and submit orders with available routing context and any unresolved-routing flags.
 
-Implemented subset: `wasel_core.checking.OrderChecker.check_order` executes the complete-order shared checking operation described above. `wasel_runtime.order_checking` supplies a labelled synthetic demonstration through existing ports/HTTP. The separate structured review/confirmation slice above is implemented; the proposed graph, channel endpoint, collection/free-text correction and submission below remain incomplete. Stage 1 resolver/provider work remains owned by its separate reservation.
+Implemented subset: `wasel_core.checking.OrderChecker.check_order` executes the complete-order shared checking operation described above. Its integration tests use existing ports/HTTP (the standalone demo command was removed on 2026-11-20). The separate structured review/confirmation slice above is implemented; the proposed graph, channel endpoint, collection/free-text correction and submission below remain incomplete. Stage 1 resolver/provider work remains owned by its separate reservation.
 
 ### Deliverables:
 1. **Intake & Validation Graph (`src/wasel_core/agents/intake_geo_graph.py`):**

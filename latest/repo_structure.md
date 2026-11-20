@@ -32,7 +32,7 @@ raw run artifacts stay under `scratch/`.
 
 **Application (`haf330/WASEL`).** `src/wasel_core/`: `domain/`, `ports/`, `adapters/`
 (recording messaging), `checking/`, `intake/`, `submission/`, `reconciliation/`, `memory/`
-(SQLite, including `topics.py`), `geography/` (tool-loop resolver), `pickup/`, `conversation/`
+(SQLite, including `topics.py`; `errors.py` and `rows.py` are shared by every store), `geography/` (tool-loop resolver), `pickup/`, `conversation/`
 (front door, topic records and merchant outbox, CR-1/CR-2), `concurrency.py` (`KeyedLocks`
 enforcing `LEVEL_POLL -> LEVEL_CASE -> LEVEL_PERSON`), `coordination/` (coordinator, clocks, contacts, reply
 routing, tools, watching, `timing.py` for working hours and promised-step checks (M142), `entry.py` for the front door, `investigation/` with prompts, cards, playbooks and

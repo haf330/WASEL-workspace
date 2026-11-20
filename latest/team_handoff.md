@@ -30,6 +30,22 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Untangle WASEL, round 1 — 2026-11-20 (haf330)
+
+Owner: `/untangle-codebase` on the app, with comment and weak-test cleanup. Behaviour kept; no
+live calls. App `24d731f`…`6ca7288` (17 commits), 2,518 pass (76 weak or demo-only tests
+removed). Removed: the five order demo commands, the unused Decisions chooser, unused ports
+and flags. Shared once: frozen record base, storage errors (`memory/errors.py`) and row helpers
+(`memory/rows.py`), channel basics, usage file names (`RuntimeSettings`), person-key parsing,
+burst holding in the front door, coordination banner/zone/trace, order-reference rules
+(`domain/order_references.py`), `WakeReason` and waiting deadline kinds. WhatsApp now refuses an
+empty app secret. A review pass found no other behaviour change.
+Left for later: model-call code out of `geography/` and the order chat's dead address-lookup
+path (after Moustafa's collection-only fix in `intake_turn.py`); one company intake path
+(simulator needs the event feed); the `CaseTools` class swap; tests tied to private methods.
+Gaps recorded, not fixed: `now_local` without a year in the delay case file; unsent-message
+recovery never called. The workspace experiment `coordination-router-set` used the removed chooser.
+
 ## M151 fix 5: ask only contactable people — 2026-11-20 (Moustafa)
 
 Owner: "Yes, prompt + message". App `984daeb`: the decision follow-up asks only people `people`
