@@ -65,6 +65,15 @@ OpenTelemetry SDK dependency. Offline tests only. Bases: app `6ca7288`, workspac
 **Result:** App `d566b73`, 2,530 tests pass (12 new). The library's batch processor dropped spans
 silently under load, so a counting batch recorder replaces it. Docs: `docs/tracing.md`.
 
+## Acceptance runner stops the service on Windows — intention, 2026-11-20 (Moustafa)
+
+Owner: "Yes, fix runner". Bases: app `9ff7c13`, workspace `12d2395`, both `main`. On Windows
+`experiments/service-acceptance/run.py` stops the service with SIGINT, which Windows does not
+support, so every scenario crashes at its first restart. Fix: on Windows start the service in
+its own process group and stop it with Ctrl-Break (uvicorn shuts down on it); other systems
+unchanged. Tooling only, no product change. Checks: offline run (free), then paid S1 once
+(≤ USD 0.10, standing approval) to finish the collection-form live check.
+
 ## Order chat gets the collection-only form — intention, 2026-11-20 (Moustafa)
 
 Owner: "Yes, fix it here" (the gap haf330 recorded during the untangle). Bases: app `984daeb`,
