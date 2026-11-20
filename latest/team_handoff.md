@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `984daeb` (M151). Read workspace `main` from Git.
 
+## Tracing step 2f — 2026-11-20 (haf330)
+
+App `9676243`: `order_turn`, `pickup_turn`, and job phases (`job_check`, `job_submit`,
+`job_result_message`, `job_lookup`) traced; 2,545 tests pass. Left: 2e (agent internals, after
+M149), 2g (recording-failure count on `/health`, overhead in the load test), 2h (Langfuse export).
+
 ## Tracing step 2d, entry points — 2026-11-20 (haf330), reservation closed
 
 App `a8681d0`: the service records by default (`[service] tracing`, `tracing_content`;

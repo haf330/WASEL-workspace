@@ -71,7 +71,7 @@ them directly; WASEL's own fields use `wasel.*` names.
 | **2c** | Outside calls: company API, map services, message sends and delivery results. **Done** (app `99bd6d2`); delivery results arriving later come with the entry points (2d) | `company_api/client.py`, `geography/http.py`, `coordination/messages.py`, channel adapters | medium |
 | **2d** | Entry points and context crossing: channel events, front-door turns and bursts, service loops, thread pools, plus the links saved on deadlines, jobs and sends (database change). **Done** (app `a8681d0`, haf330 per owner); recording on by default; links on deadlines and jobs (schema 28); delivery results arriving later not linked yet | `http.py`, `front_door.py`, `service.py`, memory schema | large |
 | **2e** | Inside the coordination agent: wakes, decision steps, tool calls, readers, answer checks, rule checks | `coordination/agent.py`, `coordination/tools.py`, `coordination/investigation/` | large |
-| **2f** | Inside order chat, pickup and confirmed-order jobs | `order_task.py`, `pickup_task.py`, `confirmed_orders.py` | medium |
+| **2f** | Inside order chat, pickup and confirmed-order jobs. **Done** (app `9676243`); pickup step not yet tested | `order_task.py`, `pickup_task.py`, `confirmed_orders.py` | medium |
 | **2g** | Recording-failure counter on `/health` and the operations page; overhead measured in the load test | `operations.py`, load test | small |
 | **2h** | Langfuse export switch (when keys exist) | tracing module, settings | small |
 
