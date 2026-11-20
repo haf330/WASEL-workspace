@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M148 live replay, step 1 (free) — intention, 2026-11-20 (Moustafa)
+
+Owner: [prompt](next_coordination_increment_prompt_2026-11-20c.md). Bases: app `101a20e`,
+workspace `7ab1ab7`, both `main`. Step 1, no model calls: a run card for two plays of
+`d5-delay-holder-cannot-act-manager-decides` (manager task, then a branch plan; A plan seen,
+B branch never collects) and an `other-driver` holder for `play.py step`, with a test. Then ask
+the owner to approve the paid plays with calls and cost. No product code change.
+
+**Step 1 result.** [Run card](../experiments/coordination-play/decision_after_task_run_card.md);
+`other-driver` holder added; 36 runner and run-record checks pass. Waiting for the owner's yes.
+
 ## Draft the next increment after M148 — intention, 2026-11-20 (Moustafa)
 
 Owner: "next increment prompt?". Draft a copy-ready prompt from app `101a20e` and workspace

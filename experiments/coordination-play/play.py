@@ -66,7 +66,11 @@ LABELS = {
     "driver": "Parcel holder",
     "branch_staff": "Branch staff",
     "branch_manager": "Branch Manager",
+    "other_driver": "Another driver",
 }
+# Threads shown in transcripts. The other driver only appears after `step --holder other-driver`;
+# nobody replies as them, but anything the agent sends them must still be visible.
+SHOWN = (*PEOPLE.values(), "other_driver")
 MAX_STEPS_PER_WAIT = 50
 
 
@@ -92,6 +96,8 @@ def find_case(case_id: str) -> dict:
 
 
 def person(role):
+    if role == "other_driver":
+        return d5.OTHER_DRIVER_CONTACT
     return d5.STAFF if role == "branch_staff" else probe.person(role)
 
 
@@ -369,7 +375,7 @@ class Play:
         return "\n".join(lines)
 
     def _threads(self):
-        for role in PEOPLE.values():
+        for role in SHOWN:
             thread = self.store.find_thread(self._person(role))
             if thread is not None:
                 yield role, self.store.thread_messages(thread.thread_id)

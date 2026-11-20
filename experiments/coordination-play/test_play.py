@@ -440,6 +440,48 @@ def test_cli_list_and_company_step_never_load_credentials(
     assert not play.case_ids
 
 
+def test_a_pickup_by_another_driver_is_recorded_under_that_driver(
+    folder, models, records, monkeypatch, capsys
+):
+    """M148 replay: the branch hands the parcel to another driver, not back to driver-7."""
+    play = tool.Play.create(
+        tool.find_case("d5-delay-holder-cannot-act-manager-decides"),
+        folder,
+        "Offline other-driver check.",
+        models.factory,
+        records,
+    )
+    first = tool.d5.holders(tool.probe)["driver"]
+    play.company_step("In Warehouse", "branch", detail="Branch staff collected the parcel.")
+    monkeypatch.setattr(tool, "prepare_live", lambda *args: pytest.fail("loaded credentials"))
+    monkeypatch.setattr(tool, "current_folder", lambda: folder)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["play.py", "step", "Picked Up", "--holder", "other-driver", "--detail", "Next driver."],
+    )
+    tool.main()
+    assert "No agent wake" in capsys.readouterr().out
+    resumed = again(folder, models)
+    with resumed.company.state.transaction() as con:
+        steps = resumed.company.coordination._steps(con, resumed.meta["order_number"])
+    assert [s.status for s in steps[-2:]] == ["In Warehouse", "Picked Up"]
+    holder = steps[-1].holder
+    assert holder.kind == "person" and holder.reference == "driver-9"
+    assert holder.reference != first.reference and holder.display_name != first.display_name
+    assert resumed.meta["company_updates"][-1]["holder"] == "other-driver"
+    assert not any(m.seen for m in models.m.values())
+    # The simulator reaches a person holder at "synthetic:<reference>"; the runner shows it.
+    assert tool.person("other_driver").recipient_reference == f"synthetic:{holder.reference}"
+    now = resumed.company.state.now()
+    thread = resumed.store.thread_for(tool.person("other_driver"), at=now)
+    resumed.store.record_inbound(thread.thread_id, "I have it now.", dedupe_key="o1", at=now)
+    assert any(
+        e["who"] == "Another driver said" and e["text"] == "I have it now."
+        for e in resumed.transcript()
+    )
+
+
 def test_codex_role_play_is_attributed_without_claiming_owner_replies(folder, models, records):
     play = tool.Play.create(
         tool.find_case("d5-first-delay-driver-resolves"),

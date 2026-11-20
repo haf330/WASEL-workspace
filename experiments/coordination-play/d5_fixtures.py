@@ -13,6 +13,14 @@ from wasel_runtime.simulator.state import SimulatorState
 CATALOG = Path(__file__).with_name("d5_scenarios.json")
 STAFF = MessageRecipient(channel="whatsapp", recipient_reference="synthetic:branch-staff")
 BRANCH = ParcelHolder(kind="branch", reference="fixture-branch", display_name="Invented Branch")
+# A second driver who can take the parcel over, so a hand-over is not recorded under the first
+# driver. The simulator reaches a person holder at "synthetic:<reference>".
+OTHER_DRIVER = ParcelHolder(
+    kind="person", reference="driver-9", display_name="Invented Second Driver"
+)
+OTHER_DRIVER_CONTACT = MessageRecipient(
+    channel="whatsapp", recipient_reference="synthetic:driver-9"
+)
 
 
 def cases():
@@ -27,7 +35,7 @@ def entry(case):
 
 
 def holders(probe):
-    return probe.HOLDERS | {"branch": BRANCH}
+    return probe.HOLDERS | {"branch": BRANCH, "other-driver": OTHER_DRIVER}
 
 
 def prepare_order(probe, case, folder):
