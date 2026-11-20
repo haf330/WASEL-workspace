@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix 5: no asking unreachable branch staff — intention, 2026-11-20 (Moustafa)
+
+Owner: "Yes, fix 5 here", then "Yes, prompt + message". Bases: app `2506107`, workspace `f948ef3`.
+Keep the contact rule (branch staff only when the branch holds the parcel). `decide.md`'s
+follow-up rule asks only people `people` lists as contactable; the "No contact" refusal says why
+and what to do instead. Recorded as M151; offline checks only, no paid call. App files:
+`decide.md`, the refusal in `investigation/agent.py`, a test.
+
 ## Fix 2 and a live replay of R197–R198 — intention, 2026-11-20 (Moustafa)
 
 Owner: the 2026-11-20d prompt (settle fix 2, then replay R197 and R198 live after approval).
