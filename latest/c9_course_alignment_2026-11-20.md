@@ -42,6 +42,9 @@ small to medium, are listed at the end; none changes the plan's shape.
 
 ## The ten gaps
 
+**Added to the plan** (owner, 2026-11-20: "yes add all ten and keep langfuse if we can accomplish
+everything without langsmith"). Langfuse stays; every course topic is covered without LangSmith.
+
 1. **Step evaluation:** grade each agent decision step on a sample (right action for the state,
    right person, right tool and arguments, observation read correctly).
 2. **Groundedness:** every claim in a report must be backed by a quoted message or the company

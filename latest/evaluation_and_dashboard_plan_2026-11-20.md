@@ -92,4 +92,8 @@ are accepted; the 23 endings wait for review.
 4. **The 23 expected endings** in `scorecard_design_2026-11-20.md`, approved or corrected.
 
 Checked against the course deck (C9): `c9_course_alignment_2026-11-20.md` — the plan follows it;
-ten gaps listed there.
+ten gaps listed there, all added to this plan (owner, 2026-11-20): step grading, groundedness,
+memory measures, pass@k and recovery rate, named safety counts, a second human rater, ambiguous
+stories, the scorecard's written limits, cost per successful case and people's signals, and safe
+rollout with rollback rules. Langfuse stays (owner: "keep langfuse if we can accomplish everything
+without langsmith").
