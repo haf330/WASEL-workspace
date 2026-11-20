@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing step 2d, entry points and links — intention and file reservation, 2026-11-20 (haf330)
+
+Owner: "You do 2d". Turn recording on in the service (local store in the usage folder; content
+on for invented data; version stamp), start a trace at every entry point (channel events, burst
+and turn timers, the coordination loop and reply wakes, deadlines, confirmed-order jobs,
+operations actions), carry the trace into thread pools, and save a link on deadlines, jobs and
+outgoing messages so later work links back. **Reserves:** `wasel_runtime/service.py`,
+`front_door.py`, `http.py`, `serve.py`, `confirmed_orders.py`, `operations.py`, `settings.py`,
+`coordination/agent.py` (coordinator only), the deadline/job/outbound records and their storage.
+Moustafa's reserved files stay untouched. Offline tests only. Bases: app `99bd6d2`, workspace `5072b69`.
+
 ## Tracing step 2c, outside calls — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2c". Trace calls to the company system (`company_api/client.py`), map
