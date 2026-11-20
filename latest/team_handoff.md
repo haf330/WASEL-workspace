@@ -30,6 +30,12 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
 
+## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa), reserved
+
+Owner: "Fixes 1, 3 and 4" (list below). Moustafa's session reserves the decider's task-stage
+input, the M32 wait nudge in `coordination/tools.py` and the follow-up report writer prompt, with
+tests. Bases app `101a20e`, workspace `93b1175`, both `main`. Offline only. Reservation open.
+
 ## M148 live replay, R197–R198 — 2026-11-20 (Moustafa)
 
 Owner approved two paid plays on app `101a20e` from the

@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M149 R197–R198 fixes 1, 3 and 4 — intention, 2026-11-20 (Moustafa)
+
+Owner: "Fixes 1, 3 and 4". Bases: app `101a20e`, workspace `93b1175`, both `main`. (1) While a
+manager task is open, the decider's input shows the report as with the manager, not
+`investigating` with `report_required`. (3) The M32 "Nobody has been asked to act" nudge is
+skipped once the decision watch has started. (4) The follow-up report writer states the earlier
+decision as the agreed next step. Scope: `coordination/investigation/`, `coordination/tools.py`,
+the report-writer prompt, tests. Offline scripted checks; a live check needs separate approval.
+Excludes fix 2 (owner's call), fix 5 and the extra driver question.
+
 ## M148 live replay, step 1 (free) — intention, 2026-11-20 (Moustafa)
 
 Owner: [prompt](next_coordination_increment_prompt_2026-11-20c.md). Bases: app `101a20e`,
