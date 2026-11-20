@@ -37,7 +37,8 @@ parcel is only collected from is told the plan, not asked to act; prompt only, 1
 tests pass (full suite not rerun). Workspace: `play.py start --save-inputs` saves every model
 input; `finish` copies it and a final-state `evidence.json` into the run record (3 new tests,
 39 pass). [Run card](../experiments/coordination-play/decision_after_task_run_card.md) updated
-for the replay. Next: two paid plays (A, B) after the owner's yes; touches no app files.
+for the replay. Owner: "Yes, run both". **Reserved:** two paid plays, A then B, on app `2506107`;
+touches no app files.
 
 ## M149 R197–R198 fixes 1, 3, 4 — 2026-11-20 (Moustafa)
 
