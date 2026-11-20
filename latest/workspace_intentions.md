@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix 2 and a live replay of R197–R198 — intention, 2026-11-20 (Moustafa)
+
+Owner: the 2026-11-20d prompt (settle fix 2, then replay R197 and R198 live after approval).
+Bases: app `9179403`, workspace `8a9292b`, both `main`. Step 1 (free): ask the owner yes/no on
+fix 2; if yes, a `read_decision.md` change (being collected from is not acting) recorded as M150,
+offline checks only; a `play.py` option that saves every model input and copies it into the run
+record on `finish`, with a test; the run card updated for this replay. Step 2 only after the
+owner's "yes": two paid plays (A then B), reviewed against the card; no product fix in step 2.
+Touches in the app only `read_decision.md` (and its test if any). Fix 5 and the setup question
+stay out.
+
 ## Untangle the WASEL code — intention, 2026-11-20 (haf330)
 
 Owner: `/untangle-codebase` on "[WASEL] repo and not the workspace", with both extras
