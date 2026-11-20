@@ -38,7 +38,8 @@ workspace `0e1a633`, both `main`. Reservation closed.
 App `101a20e`: a decision given after a manager task is saved as its own decided record and
 carried out like one on the report: watch and check from the manager's words, the yes question
 when someone must act, decline or takeover closes. Scripted simulator only; 2,566 pass (UTF-8 mode).
-Open: live replay (needs approval); the extra driver question.
+Open: live replay (needs approval; [next prompt](next_coordination_increment_prompt_2026-11-20c.md));
+the extra driver question.
 [Verification](../experiments/coordination-runs/offline/2026-11-20-M148-decision-watch-after-task.md).
 
 ## M147 watch a decision nobody must act on — 2026-11-20 (Moustafa)

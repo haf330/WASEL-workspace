@@ -14,6 +14,10 @@ Owner: "next increment prompt?". Draft a copy-ready prompt from app `101a20e` an
 of the M148 story, covering M146–M148 wording and readers, which so far are checked offline
 only. Planning only; no product change and no model calls in this step.
 
+**Result.** [Copy-ready prompt](next_coordination_increment_prompt_2026-11-20c.md): a free run card
+(task, then a branch plan; A handoff seen, B overdue), then approval with calls and cost, then
+the paid plays. Found: the play runner has no second-driver holder; the prompt adds one.
+
 ## Watch a decision given during a manager task — intention, 2026-11-20 (Moustafa)
 
 Owner request (M148, [prompt](next_coordination_increment_prompt_2026-11-20b.md)). Bases: app
