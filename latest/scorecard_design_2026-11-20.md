@@ -1,6 +1,8 @@
 # Coordination scorecard — design and expected endings for approval, 2026-11-20
 
-Status: **draft for the owner.** No code yet. Choices already settled are in
+Status: **draft for the owner.** No code yet. Part of the joint plan
+`evaluation_and_dashboard_plan_2026-11-20.md` (owner: evaluation and the dashboard are planned
+together). Choices already settled are in
 `implementation_plan.md` ("Scorecard choices"). The expected endings below need the owner's
 approval before any story is scored.
 

@@ -223,6 +223,8 @@ OpenRouter, after a price and terms check) grades wording; the owner rates about
 calibrate it; model-played people with later-step facts added to sheets; Langfuse keys later
 ("i'll do that at the right time"). Owner added: measure the model's consistency.
 Design, past failure list and expected endings for approval: `scorecard_design_2026-11-20.md`.
+Owner, 2026-11-20: evaluation and the dashboard are planned together ("these two are
+interconnected"); joint draft: `evaluation_and_dashboard_plan_2026-11-20.md`.
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,
