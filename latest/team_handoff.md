@@ -30,11 +30,28 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `101a20e` (M148). Read workspace `main` from Git.
 
-## M148 live replay — 2026-11-20 (Moustafa), in progress
+## M148 live replay, R197–R198 — 2026-11-20 (Moustafa)
 
-Owner approved two paid plays (A plan seen, B branch never collects) on app `101a20e`, from the
-[run card](../experiments/coordination-play/decision_after_task_run_card.md). Tooling only in the
-workspace; no product change. Reservation open.
+Owner approved two paid plays on app `101a20e` from the
+[run card](../experiments/coordination-play/decision_after_task_run_card.md); `play.py step` gained
+an `other-driver` holder. No product change. Reservation closed. USD 0.0268 over 48 calls,
+including a discarded 3-call start of B (see R198's review).
+
+- [R198](../experiments/coordination-runs/runs/R198-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md)
+  (B): M148 path worked live through the 12:30 check, driver follow-up and new report.
+- [R197](../experiments/coordination-runs/runs/R197-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md)
+  (A): closed on Picked Up, but took the report path and asked the driver "Will you do this?".
+
+Proposed fixes, waiting for the owner (none made):
+1. Code: while a manager task is open, the decider's input says `stage: investigating` and
+   `report_required`, which invited R197's second report. Show the report as with the manager.
+2. Prompt or policy: the decision reader made the driver act on "pick it up from the driver"
+   in R197, but not in R198. Settle whether someone the parcel is collected from acts.
+3. Code: the M32 "Nobody has been asked to act" nudge fires during the follow-up of a watched
+   decision (R198). Skip it once the decision watch has started.
+4. Prompt: the full follow-up report said "Agreed next step: None." although the writer had
+   `earlier_decision` (R198). Ask it to state the earlier decision there.
+5. Minor: the follow-up tried unreachable branch staff first (R198, one wasted call).
 
 ## M148 watch a decision given during a manager task — 2026-11-20 (Moustafa)
 

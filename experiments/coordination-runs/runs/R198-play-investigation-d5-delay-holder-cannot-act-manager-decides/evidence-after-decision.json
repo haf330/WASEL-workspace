@@ -1,0 +1,120 @@
+{
+  "clock_beirut": "2026-11-26T10:17:14.906886+02:00",
+  "case_state": "open",
+  "case": {
+    "case_id": "bc449a0e-d845-4f21-a896-a884d1b13bb5",
+    "merchant_id": "fixture-merchant",
+    "company_order_number": "SIM-b449cdd69f0a46ccb8b48f5a95eb73c1-000001",
+    "trigger": "delay",
+    "trigger_reference": "sim-delay:SIM-b449cdd69f0a46ccb8b48f5a95eb73c1-000001:1",
+    "opened_at": "2026-11-26T08:15:01.745224Z",
+    "opened_at_step": 1,
+    "last_seen_step": 1,
+    "delay_watch": null,
+    "delay_report_required": "cannot_or_silent",
+    "flagged_at": null,
+    "flag_reason": null,
+    "closed_by": null,
+    "closed_at": null,
+    "closure_reason": null
+  },
+  "pending": [
+    {
+      "deadline_id": "1641f3fa-0550-4948-a17b-e3601465c752",
+      "case_id": "bc449a0e-d845-4f21-a896-a884d1b13bb5",
+      "kind": "timeline_check",
+      "thread_id": null,
+      "due_at": "2026-11-27T08:17:13.332615Z",
+      "created_at": "2026-11-26T08:17:13.332615Z",
+      "state": "pending",
+      "resolved_at": null,
+      "note": null,
+      "attempt": 0,
+      "due_beirut": "2026-11-27T10:17:13.332615+02:00"
+    },
+    {
+      "deadline_id": "9a3d817e-38f4-4000-a930-904f61f461d3",
+      "case_id": "bc449a0e-d845-4f21-a896-a884d1b13bb5",
+      "kind": "decision_not_seen",
+      "thread_id": null,
+      "due_at": "2026-11-27T10:30:00Z",
+      "created_at": "2026-11-26T08:17:13.292424Z",
+      "state": "pending",
+      "resolved_at": null,
+      "note": null,
+      "attempt": 0,
+      "due_beirut": "2026-11-27T12:30:00+02:00"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "2f12f113-6e79-4f59-a778-29f4bec0e402",
+      "case_id": "bc449a0e-d845-4f21-a896-a884d1b13bb5",
+      "text": "SIMULATED - no real delivery\nWhat happened: The driver says there was no answer when they called at 10:00, as the company record also states. They say their van then broke down at 10:10, leaving them unable to deliver today or tomorrow.\nSuggestion: Have another driver collect the parcel and deliver it, since the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "what_happened": "The driver says there was no answer when they called at 10:00, as the company record also states. They say their van then broke down at 10:10, leaving them unable to deliver today or tomorrow. A delivery on this trip is ruled out: the driver says their van broke down and they cannot deliver today. They say the parcel is still with them.",
+      "proposed_solution": "Have another driver collect the parcel and deliver it, since the current driver says they cannot deliver today or tomorrow.",
+      "claim_ids": [
+        "6dff6df0-ae7d-4150-950c-7a158c0e3f12"
+      ],
+      "created_at": "2026-11-26T08:16:05.908162Z",
+      "state": "declined",
+      "decided_by": "synthetic:fixture-branch-manager",
+      "decided_at": "2026-11-26T08:16:11.110486Z",
+      "decision_message_id": "d3bc5029-6be5-4844-89d6-58abaf56e360",
+      "decision_words": "Ask the driver whether he can come back tomorrow.",
+      "decided_at_step": 1
+    },
+    {
+      "proposal_id": "e53b2d6a-efc9-47a5-b081-c135f70954af",
+      "case_id": "bc449a0e-d845-4f21-a896-a884d1b13bb5",
+      "text": "SIMULATED - no real delivery\nWhat happened: The driver says there was no answer when they called at 10:00, as the company record also states. They say their van then broke down at 10:10, leaving them unable to deliver today or tomorrow.\nSuggestion: Have another driver collect the parcel and deliver it, since the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "what_happened": "The driver says there was no answer when they called at 10:00, as the company record also states. They say their van then broke down at 10:10, leaving them unable to deliver today or tomorrow. A delivery on this trip is ruled out: the driver says their van broke down and they cannot deliver today. They say the parcel is still with them.",
+      "proposed_solution": "Have another driver collect the parcel and deliver it, since the current driver says they cannot deliver today or tomorrow.",
+      "claim_ids": [
+        "6dff6df0-ae7d-4150-950c-7a158c0e3f12"
+      ],
+      "created_at": "2026-11-26T08:16:05.908162Z",
+      "state": "changed",
+      "decided_by": "synthetic:fixture-branch-manager",
+      "decided_at": "2026-11-26T08:17:03.818290Z",
+      "decision_message_id": "cf6aa57c-1ee3-45b7-bfcc-ca46eefe5c60",
+      "decision_words": "Our branch staff will pick it up from the driver this afternoon and give it to another driver tomorrow morning. Order unchanged.",
+      "decided_at_step": 1
+    }
+  ],
+  "commitments": [],
+  "model_attempts": 16,
+  "model_cost_usd": "0.006651415",
+  "company_updates": [],
+  "company_record": {
+    "orders": [
+      {
+        "sequence": 1,
+        "number": "SIM-b449cdd69f0a46ccb8b48f5a95eb73c1-000001",
+        "reference": "portal:5734076f-54e0-4c71-9387-d1cf6ed14163",
+        "merchant": "fixture-merchant",
+        "fingerprint": "portal",
+        "request": "{}",
+        "visible_at": "2026-11-20T13:09:28.388940+00:00",
+        "source": "portal",
+        "pickup_status": "awaiting_pickup",
+        "delivery_branch": "fixture-branch"
+      }
+    ],
+    "order_details": [
+      {
+        "number": "SIM-b449cdd69f0a46ccb8b48f5a95eb73c1-000001",
+        "current": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}",
+        "submitted": "{\"customer_name\":\"Invented Customer\",\"customer_phone\":\"03 000111\",\"alternative_phone\":null,\"address\":\"Invented street 5, Beirut\",\"parcel_description\":null,\"order_price\":\"30\"}"
+      }
+    ],
+    "order_steps": [
+      {
+        "id": 1,
+        "number": "SIM-b449cdd69f0a46ccb8b48f5a95eb73c1-000001",
+        "sequence": 1,
+        "payload": "{\"sequence\":1,\"status\":\"Delayed\",\"detail\":\"Could not reach the customer.\",\"holder\":{\"kind\":\"person\",\"reference\":\"driver-7\",\"display_name\":\"Invented Driver\"},\"assigner\":null,\"occurred_at\":\"2026-11-26T08:00:00.400616Z\",\"reason\":\"No Answer\",\"branch_id\":\"fixture-branch\"}"
+      }
+    ]
+  }
+}

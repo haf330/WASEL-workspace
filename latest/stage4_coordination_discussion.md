@@ -18,6 +18,10 @@ Unchanged: an unclear reply during a task still goes to the decider.
 
 **Built** app `101a20e`, offline scripted checks only. Closes M147's open item.
 
+**Live, 2026-11-20:** R198 ran this path as designed. In R197 the decider sent a second report
+after the task answer, so the decision was read on that report instead; the reader also made the
+driver act on the pickup. Fixes are proposed, not made: see the M148 replay entry in `team_handoff.md`.
+
 ## M147 — an approved plan nobody must act on is watched too, 2026-11-20
 
 Owner (Moustafa's session): a plan with nobody's promise behind it must not get less checking

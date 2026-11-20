@@ -5,7 +5,7 @@
  "status": "finished",
  "started_at": "2026-11-20T13:00:12+00:00",
  "change": "M148 live replay, version A (plan seen), on app 101a20e: manager task first, then a branch plan nobody must say yes to; record In Warehouse (branch) and Picked Up (another driver) before the check. First live check of M146-M148 wording and readers, which were checked only with scripted models.",
- "explanation": "Task read as a task; the driver was asked and answered. The decider then sent a second report, so the decision was read on that report (M147 path), not after the task (M148 path). The decision reader named the driver as someone who must act, so the driver got 'Will you do this?' (card failure). The driver's yes set the check from 'this afternoon' (20:30 that day), not 'tomorrow morning'. Steps In Warehouse (branch) and Picked Up (another driver) were recorded before 20:30; the check closed the case on Picked Up, judged on the manager's words. Merchant update kept the plan with no 'parcel holder'. 20 model calls, USD 0.010344575. Model inputs were not captured for this run.",
+ "explanation": "Task, answer and decision were read correctly, and the case closed on the Picked Up step judged on the manager's words. Two faults: after relaying the task answer the decider sent a second report (its input said stage investigating and report_required, a code fault), so M148's after-task path never ran; and the decision reader made the driver act on the pickup, so he got 'Will you do this?' and the check came from 'this afternoon' (prompt). Model inputs not captured.",
  "application": {
   "commit": "101a20e",
   "changed_files": []

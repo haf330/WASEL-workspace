@@ -22,6 +22,9 @@ the owner to approve the paid plays with calls and cost. No product code change.
 or USD 0.03 per play). Two paid plays, A then B, on app `101a20e` and workspace `09ff480`, as
 the run card says, including its two proposed fallback lines. No product code change.
 
+**Step 2 result.** R197 (A) and R198 (B) recorded, explained and reviewed; `run_records.py check`
+passes. Findings and proposed fixes are in the handoff's M148 replay entry.
+
 ## Draft the next increment after M148 — intention, 2026-11-20 (Moustafa)
 
 Owner: "next increment prompt?". Draft a copy-ready prompt from app `101a20e` and workspace
