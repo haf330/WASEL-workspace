@@ -17,6 +17,10 @@ messages only; the extra driver question is tracked separately. Offline checks
 only, no paid calls. Push is not available from this session: commits stay
 local and the owner pushes.
 
+**Result.** App `8f76238` (local). The writer's closing rule dropped the plan; the reader
+wrote "parcel holder". Both fixed; offline checks and the full suite (2,556) pass.
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M146-merchant-decision-updates.md).
+
 ## Draft the next increment after R196 — intention, 2026-11-20 (Moustafa)
 
 Draft a copy-ready prompt from app `c8344fc` and workspace `1af9153`. Use the

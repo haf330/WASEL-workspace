@@ -10,6 +10,8 @@ assigned. An approved step stays planned until its completion is observed. The
 merchant is asked to act only when the manager assigned them an action. No system
 role names, such as "parcel holder", reach a message.
 
+**Built** app `8f76238`, offline checks only. Live wording not yet replayed.
+
 ## Early replacement time after a decision — 2026-11-19
 
 Owner: “go ahead” on the R195 follow-up. When the driver who agreed to a timed

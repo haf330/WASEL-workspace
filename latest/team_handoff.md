@@ -28,15 +28,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Published application `main` is at `c8344fc`. Read workspace `main` from Git.
+Application `main` is at `8f76238` (M146). Read workspace `main` from Git.
 
-## Merchant decision updates — reservation, 2026-11-20 (Moustafa)
+## M146 merchant decision updates — 2026-11-20 (Moustafa)
 
 Owner approved. Moustafa's session reserves the decision reader and closing-message
 writer in `WASEL/src/wasel_core/coordination/investigation/` (prompts and
 `DecisionRead`) plus their tests. Bases app `c8344fc`, workspace `dfecbb4`, both
 `main`. Excludes other Stage 4 prompts, policy, the extra driver question and live calls.
 Commits stay local until the owner pushes.
+
+App `8f76238`: a merchant update keeps the approved plan, and the decision reader names
+people in everyday words (code refuses "parcel holder"). Offline only, scripted models; full
+suite 2,556 pass. Reservation closed. Open: paid R196 decision replay (needs approval) and the
+extra driver question at setup (tracked separately).
+[Verification](../experiments/coordination-runs/offline/2026-11-20-M146-merchant-decision-updates.md).
 
 ## Docker CI — 2026-11-19 (Moustafa)
 
@@ -57,7 +63,7 @@ schedule. Advancing past 09:30 added no wake or message. The simulated company
 rows matched. USD 0.019136620. [Review and evidence](../experiments/coordination-runs/runs/R196-play-investigation-d5-delay-holder-cannot-act-manager-decides/review.md).
 
 The [next increment prompt](next_coordination_increment_prompt_2026-11-20.md) covers the merchant updates observed in R196.
-Implementation is awaiting approval.
+Built as M146 (above).
 
 ## R195 manager approval follow-up — 2026-11-19 (Moustafa)
 
