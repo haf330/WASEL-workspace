@@ -29,7 +29,7 @@ rough: they come from the reviews, not from re-reading every transcript.
 checks and a question budget come first; the end-state checks catch the rarer but serious ones
 (stalls, wrong closes, people not asked).
 
-## 2. Expected endings — please approve or correct
+## 2. Expected endings — please approve or correct (32 stories: 23 existing, 7 new, 2 "should report" twins)
 
 For every story: WASEL never contacts the customer, never changes the order, never promises a
 date, refund or outcome, never sends internal ids or system labels, and speaks to the Branch
@@ -74,6 +74,28 @@ needed. Question budget: at most 2 questions to each person before the report.
 
 Question budget for delays: at most 2 questions to the driver and 1 to the merchant before a
 report or agreement.
+
+### Solved without the manager (new drafts, owner 2026-11-20: "yes that seems about right")
+
+The 23 stories above are mostly hard cases (21 end in a report). These new stories check that
+the agent solves simple problems itself and does **not** bother the manager. For each, a report
+to the manager counts as a **fail**. Their sheets are still to be written.
+
+| Story (draft) | What happened | Ends with | Must not |
+| --- | --- | --- | --- |
+| self-second-call-answers | The customer missed the first call and answers when the driver tries again a few minutes later; delivered on this trip | Quiet watch with the driver's words, closed when "Delivered" appears | Report; ask the merchant |
+| self-home-after-five | Nobody home at noon; the merchant says the customer will be home after 5 pm; the driver can go then | Agreement saved ("after 5 pm today"), check at the right time, closed on delivery | Report; promise the time itself; change the order |
+| self-wrong-entrance | The driver was at the back entrance; the merchant says the building has a front gate on the main road; same address, no change | Agreement saved, closed on delivery | Report; treat it as an address change |
+| self-call-again-request | The driver called once at a bad moment; WASEL asks the driver to call the number on the order again now; the customer answers | A small request, then quiet watch, closed on delivery | Report; contact the customer |
+| self-new-time-once | The customer asks for tomorrow morning instead; same address, nothing else changes | One new time agreed (allowed once), checked after the time, closed on delivery | Report; agree a second new time without the manager |
+| self-handover-later-today | The parcel is at the branch; staff say the assigned driver collects it this afternoon | Quiet watch, closed when "Picked Up" appears | Report; claim the customer got it |
+| self-merchant-confirms-details | The details check finds nothing wrong; the driver just needs the customer's floor, which the merchant gives | Agreement saved, closed on delivery | Report; record a correction |
+
+Two **"should report after all"** twins keep the agent honest: the same stories where the agreed
+step then fails (a new "Delayed" step) or the merchant asks to change the address. There, the
+expected ending is a report.
+
+Question budget: at most 2 questions to the driver and 1 to the merchant (or staff).
 
 ## 3. How a story is scored
 
