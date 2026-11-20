@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Stuck coordination messages made visible — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner prompt `next_increment_prompt_2026-11-20e.md`. A coordination message saved as claimed
+before a crash stays claimed for ever and nothing shows it (`unresolved_outbound` is never
+called). Show such messages on the operations page and count them on `/health`; staff actions
+to be settled with the owner first (lean: resend once or mark as sent; never automatic).
+**Reserves (app):** `wasel_runtime/operations.py`, `operations_page.py`, `service.py`
+(`health()` only), `http.py` (`/health` only), `memory/coordination.py` (outbound records
+only), `coordination/messages.py`. haf330's step 2g (recording-failure count on `/health`)
+should add its key after this lands or tell Moustafa first. No change to order-chat or Frinzo
+sending. Offline tests and an offline service check. Bases: app `9ff7c13`, workspace `56815f0`.
+
 ## Tracing step 2f, order chat, pickup and job internals — intention, 2026-11-20 (haf330)
 
 Owner: "Yes, start 2f". Trace the order-chat turn (`order_task.py`: what the turn did and its
