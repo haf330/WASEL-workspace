@@ -28,7 +28,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `9c241c6` (stuck coordination messages shown to staff). Read workspace `main` from Git.
+Application `main` is at `16becf4` (tracing step 2 complete, Langfuse export). Read workspace `main` from Git.
 
 ## Tracing 2e and 2h — 2026-11-21 (haf330), reservation closed
 
@@ -78,6 +78,8 @@ once" from the page sent it, count back to 0. **For haf330:** schema is now 29, 
 `/health` has a new key (your step 2g adds another). Open (G6): the case is not woken after
 staff act, so the reply reminder does not start; the unsent-message gap from the untangle
 round is closed.
+Owner: "prompt next": [next prompt](next_increment_prompt_2026-11-21.md) makes the case
+carry on after staff resend or confirm a message (G6).
 
 ## Order chat gets the collection-only form — 2026-11-20 (Moustafa)
 
