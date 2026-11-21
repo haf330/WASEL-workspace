@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard into the app, step 2 (stories, session, runner, people, grader) — intention and file reservation, 2026-11-21 (haf330)
+
+Owner: "Yes, start step 2" (`scorecard_in_app_plan_2026-11-21.md`). Move into the app as
+`wasel_runtime/evaluation/`: the 37 stories and quick set (package data), a story session that sets
+up the simulated company and runs one story in one process, the model-played people, the runner
+(scoring, consistency, report) and the wording grader with its checklist and settings, plus one
+command (`python -m wasel_runtime.evaluation list|run`). Same behaviour; no agent or prompt
+change. The workspace scorecard and play tool then read the stories and people from the app.
+Offline tests only; the paid confirmation run waits for the owner. **Reserves (app):** new
+`src/wasel_runtime/evaluation/`, new `examples/scorecard-grader.toml`, new
+`tests/integration/test_evaluation_*.py`, `README.md` (scorecard section). **Reserves
+(workspace):** `experiments/scorecard/` (runner, grader, people use, stories removed),
+`experiments/coordination-play/people.py`, `test_play.py`. Bases: app `c7c6fe7`, workspace `5507748`.
+
 ## Scorecard into the app, step 1 (checks) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Approve all five" (`scorecard_in_app_plan_2026-11-21.md`). Step 1: the scorecard's code
