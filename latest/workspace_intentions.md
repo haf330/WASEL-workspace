@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard into the app, step 3 (results stored) — intention and file reservation, 2026-11-21 (haf330)
+
+Owner: "Yes, build step 3". New app tables (schema 30) for scorecard runs, story tries and graded
+messages, all test runs on invented stories; one shared definition of story results (every try,
+at least once, consistency, failed checks) used by the runner and when reading back; each run
+records the app commit, the agent's prompt version and the models; `run` saves to the app
+database given by `--settings`. Upgrade adds the tables without touching other data; backups
+include them. Offline tests only. **Reserves (app):** `src/wasel_core/memory/database.py`
+(schema 30 only), new `src/wasel_core/memory/evaluation.py`, new
+`src/wasel_core/evaluation/scoring.py`, `src/wasel_runtime/evaluation/` (runner, command), their
+tests, `README.md`. Bases: app `b5c76d0`, workspace `4a94d59`.
+
 ## Scorecard into the app, step 2 (stories, session, runner, people, grader) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, start step 2" (`scorecard_in_app_plan_2026-11-21.md`). Move into the app as
