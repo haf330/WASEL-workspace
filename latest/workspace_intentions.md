@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story budget and played people's day — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, raise it to 3 and fix the test person" (the agent architecture will be revised
+later). (1) parcel-never-with-driver: driver question budget 2 → 3 (owner decision; the evasive
+driver needs three questions to reach the true cause). (2) Played people misread sheet times:
+the sheets count "today/tomorrow" from the day the story starts, but people see only the current
+time, so a driver told "tomorrow at 10:00" denied it the next day. Give people the day their
+facts describe and a general rule for facts about later times. Offline tests and ruff; no paid
+run, no product or agent change. Touches `experiments/coordination-play/` (people.py, play.py
+`auto`, test_play.py) and `experiments/scorecard/` (that story file, tests). Base workspace
+current `main`, app unchanged.
+
 ## Scorecard quick-set run after the setup fixes — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid quick-set run (8 stories, 1 try, about USD 0.06) to check the
