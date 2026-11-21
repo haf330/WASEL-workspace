@@ -137,6 +137,18 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard into the app, step 4: Test results on the operations page — 2026-11-21 (haf330), reservation closed
+
+Owner: "Yes, build step 4". App `cd38be8` (2,602 pass): `/operations` has a read-only "Test
+results" section marked "Simulated test stories, not real cases" (latest run: when, set and tries,
+stories passing every try and at least once, cost, app and prompt version, wording; each story;
+earlier runs one line each), and `/operations/test-runs/<run>` shows each try's messages with
+their wording marks and the failed checks. Local-only; no button (runs are paid, started from the
+command line). Browser-checked at desktop and phone width (preview `test-results-preview` in
+`.claude/launch.json`, demo in ignored `scratch/`). **For Moustafa:** your case-list and other
+sections are unchanged; the new section sits above "Model spending". Next: the paid confirmation
+run (about USD 0.08), then step 5 (checks on real cases) to be settled with the owner.
+
 ## Scorecard into the app, step 3: results saved — 2026-11-21 (haf330), reservation closed
 
 Owner: "Yes, build step 3". App `f044d6e` (2,598 pass): **schema 30** adds `evaluation_runs`, `evaluation_tries`,

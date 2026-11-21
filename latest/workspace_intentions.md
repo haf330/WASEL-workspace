@@ -19,6 +19,8 @@ only), `src/wasel_runtime/http.py` (one new route), new `src/wasel_runtime/test_
 new `tests/integration/test_operations_test_results.py`, `README.md`. Moustafa's sections are not
 changed. Bases: app `f044d6e`, workspace `f0e50c7`.
 
+**Result:** app `cd38be8`; see the handoff. Reservation closed.
+
 ## Scorecard into the app, step 3 (results stored) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, build step 3". New app tables (schema 30) for scorecard runs, story tries and graded

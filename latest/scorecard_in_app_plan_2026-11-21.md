@@ -101,6 +101,11 @@ A read-only section on `/operations` (choice C4):
 No button to start a run from the dashboard (runs are paid); that can come later.
 **Done when:** the section and run page show a saved run correctly on desktop and phone width, with
 tests for the page content.
+**Status: done 2026-11-21** (app `cd38be8`, full suite 2,602 pass): `test_results_page.py`, the
+section on `/operations` and `/operations/test-runs/<run>`; 4 page tests (empty, latest and
+earlier runs, run page with wording marks, local-only, escaped text). Checked in a browser at
+desktop and phone width with two offline-played runs: no sideways page scroll; Arabic lines read
+right to left. Steps 1–4 are done; the paid confirmation run (about USD 0.08) is still waiting.
 
 ### Step 5 — the same checks on real cases (later, planned only)
 
