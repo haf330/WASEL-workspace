@@ -7,6 +7,23 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard wording grader — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner authorized parallel work in a dedicated workspace worktree on
+`gemini/scorecard-wording-grader` (`WASEL-wording-grader`), from workspace `d571062` and
+app `af0f751` (read-only). Step 1 (before owner decision, no paid calls): check Claude Sonnet
+pricing and data terms on OpenRouter; sample about 30 real agent messages with context from
+runs R150–R200 and the scorecard runs (good/bad, reports/questions, English/Arabic); write a
+draft wording rubric and a one-line-per-message rating sheet for the owner; settle rubric
+marks and grader model with the owner first. Step 2 (only after owner's answer): build the
+standalone wording grader reading a finished run, test offline with a fake model, then one
+paid try on 5 messages. **Reserves (workspace):** `experiments/scorecard/wording_rubric.md`,
+`experiments/scorecard/calibration_messages.md`, `experiments/scorecard/calibration_ratings.csv`,
+`experiments/scorecard/grader.py`, `experiments/scorecard/grader.toml`, and
+`experiments/scorecard/test_grader.py`. Excludes `experiments/scorecard/runner.py`,
+`experiments/scorecard/checks.py`, `experiments/scorecard/stories/`, gating pass/fail rules,
+agreement calculations, a second human rater, Langfuse scores, and everything in `WASEL/`.
+
 ## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt (2026-11-21): fix the four agent problems in `experiments/scorecard/runs/2026-11-21-quick-rerun.md`
