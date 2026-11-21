@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `9c241c6` (stuck coordination messages shown to staff). Read workspace `main` from Git.
 
+## Coordination scorecard built (offline) — 2026-11-21 (haf330)
+
+Workspace `981af62`: `experiments/scorecard/` — one file per story (23, draft endings, unapproved),
+`checks.py` (ending, first asked, not contacted, question budget, not stuck, message rules),
+`runner.py` (k tries with model-played people, clock to the next deadline, story scripts;
+pass^k, pass@k, consistency), `quick_set.json` (8 stories), 6 offline tests. No paid run: it
+refuses unapproved endings unless `--allow-draft`. Next: owner approves endings; grading model.
+
 ## Tracing 2g and the Windows tracing failures — 2026-11-21 (haf330)
 
 App `c477c7b`. **For Moustafa:** the 6–8 tracing tests failing on Windows came from steps that start

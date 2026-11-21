@@ -16,6 +16,8 @@ reports pass^k, pass@k and consistency, and offline tests with scripted models. 
 no scoring of unapproved endings; the grading model comes after its price and terms check.
 Bases: app `c477c7b`, workspace `451fa9d`.
 
+**Result:** Workspace `981af62`: built and tested offline (6 tests). No paid run.
+
 ## Tracing 2g and the Windows failures — intention and result, 2026-11-21 (haf330)
 
 Owner: "continue" (after 2f). Fix the Windows-only tracing test failures Moustafa reported, add the

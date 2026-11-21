@@ -145,3 +145,11 @@ added or replaced without code changes. The quick set is a list of story names.
 4. Prepare about 30 messages for the owner to rate.
 5. First paid quick set (about USD 0.15) under the owner's standing go-ahead; first full run
    (about USD 1–2) only on the owner's word.
+
+## Build status, 2026-11-21
+
+Built in `experiments/scorecard/` (workspace `981af62`): 23 story files with these draft endings
+(unapproved), code checks, the runner (pass every try, pass at least once, consistency), the
+quick set and 6 offline tests. Not yet: grading model, calibration, the 7 new stories and 2 twins,
+attack and ambiguous stories, dashboard output. No paid run; scoring waits for the owner's
+approval of the endings.
