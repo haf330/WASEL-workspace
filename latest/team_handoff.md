@@ -28,7 +28,26 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `6a9f1ef`. Read workspace `main` from Git.
+Application `main` is at `c21bacb`. Read workspace `main` from Git.
+
+## Read-only operations case list and timeline — 2026-11-21 (Moustafa), reservation closed
+
+App `c21bacb`, rebased onto `6a9f1ef` after a rejected push. G8 adds all open
+coordination cases to Operations. Needs you includes current flags,
+staff handoffs, outgoing messages awaiting delivery, and a person waiting without a
+next check. Six regressions cover the local-only views, case history and cost. The full
+rebased suite passed 2,567 tests in Windows UTF-8 mode. Browser
+checked the saved S4 case at 1366 × 900 and 390 × 844 on a disposable offline service.
+It showed Staff since 10:00:26 Beirut, Agent stalled, no scheduled check, and a dash for
+model cost. All 45 rows in the 15 copied case and outbox tables matched the source after viewing.
+
+**S4 follow-up for the coordination owner.** In offline run `20261120T234012-offline`,
+case `ae16b0b6-2aef-4237-894a-eb36483baf08` stopped after the merchant answered.
+The reply cancelled the reminder and silence deadline. The offline acceptance fixture
+(`experiments/service-acceptance/offline_service.py:coordinator_models`) queues one ask
+and defaults every later decision to wait. The saved trace shows three refused waits
+with nothing scheduled, then a staff handoff (`agent_stalled`). This explains the sample
+as scripted behavior. Whether a live model makes the same choices remains unverified.
 
 ## Four quick-set agent problems fixed (M152) — 2026-11-21 (Moustafa), reservation closed
 
@@ -2001,7 +2020,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
 | Scorecard wording grader | Moustafa’s Gemini session | Approved wording rubric, 30-message rating set and standalone wording grader in `experiments/scorecard/` (`wording_rubric.md`, `calibration_messages.md`, `calibration_ratings.csv`, `grader.py`, `grader.toml`, `test_grader.py`). Excludes `runner.py`, `checks.py`, `stories/`, pass/fail gating, agreement metrics, Langfuse scores and all of `WASEL/`. | Workspace `gemini/scorecard-wording-grader`, workspace `d571062`, app `af0f751` (read-only) | Complete (8 offline tests + 5-message paid check, USD 0.0429); calibration awaits owner's 30 ratings |
-| Operations case list and timeline | Moustafa’s Codex session | Read-only operations views. File reservation in workspace intentions. Claude owns agent behavior. | Both `codex/operations-case-view`, app `af0f751`, workspace `8bf1ffa` | Reserved, sketch awaiting owner decision before implementation |
+| Operations case list and timeline | Moustafa’s Codex session | Read-only operations views. File reservation in workspace intentions. Claude owns agent behavior. | Both `codex/operations-case-view`, app `af0f751`, workspace `8bf1ffa` | Complete at app `c21bacb` |
 | Order chat address lookup | Moustafa's session | Trace and review reachability before deletion. File reservation in workspace intentions. Preserve post-collection checks. | Both `codex/order-address-cleanup`, app `16becf4`, workspace `87b354f` | Complete at app `af0f751` |
 | Early reply during a delay watch | Moustafa's session, owner approved | Narrow the wake guard in `agent.py` and verify scripted delivery, quiet polling and scheduled check. Excludes Stage 4 prompts and policy, and live calls. | Both `main`; app `6744d00`, workspace `9355f7f` | Complete offline at app `46fd9f1` |
 | Core service & front-door reliability (offline) | Moustafa's session | Fix SN2 takeover/burst race, `/health` timer liveness / sticky error / clean `Service.stop()`, `/operations` `retry_now` locking / stored-channel lookup / job `.lock` cleanup on release, `live_coordinator` diagnostics lock, and Windows `tzdata` + test fixes in `WASEL/`. Excludes Stage 4 prompts/policy and `wasel_core/coordination/agent.py`, Frinzo channel changes, new `validation_blocked` actions, worker tuning, Postgres/multi-process, and live model calls. | Both `main`; app `63b4980`, workspace `b7f8e19` | Complete offline at app `6744d00` |

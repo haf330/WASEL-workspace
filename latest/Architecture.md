@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Coordination case views (G8, 2026-11-21).** The operations page reads open cases from
+the application database, including when the coordinator is offline. The detail view joins
+case-scoped words, company steps, decisions and proposals from saved records. Trace links
+use matching case spans in the local tracing database.
+
 **The case carries on after staff confirm a send (G7, 2026-11-21).** Each case message is
 claimed with its `follow_up` (JSON on the saved `OutboundMessage`): who it went to, whether
 the reply reminder and silence start, a decision's commitment, and the agent's own trace

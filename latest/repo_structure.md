@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+`wasel_runtime/case_views.py` reads coordination summaries and case history for the
+operations routes. `case_pages.py` renders the case rows, filter and timeline.
+
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the
 progress dashboard, design notes, and `history/` for moved entries); `experiments/` (reusable

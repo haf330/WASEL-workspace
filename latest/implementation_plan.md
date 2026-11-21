@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Operations case views (G8, 2026-11-21).** Staff can filter the open cases and read a
+single case's timeline. Offline S4 browser verification covers the list, Needs you filter
+and case page at desktop and phone widths. Ratings and staff case actions remain deferred.
+
 **The case carries on after staff resend or confirm a message (2026-11-21, app `82bd6b2`).**
 G7 (revises G6): the reminder, a decision's follow-up or the manager deadline start from the
 staff action, as the first send would have started them; no model call. 5 new tests (all fail

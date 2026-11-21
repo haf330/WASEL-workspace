@@ -296,6 +296,12 @@ decision follow-up, the agent's records) starts from the staff action, using the
 hours. The case is not woken. **Status:** implemented and checked offline and once live
 (app `82bd6b2`).
 
+**Owner decision G8, 2026-11-21 (Moustafa).** Show all open cases as rows first, with order,
+kind, stage, waiting party and time, next check, flags and recorded model cost. Needs you
+includes active flags, staff handoffs, unsent messages and a wait on someone with no next
+check. A dash means no recorded charge. Link the order to one chronological read-only case
+page and its available Langfuse traces. Keep existing staff actions in their original sections.
+
 ## P8 Test chat becomes a client
 
 **Goal.** One composition, not two. The test chat shows and drives the service.

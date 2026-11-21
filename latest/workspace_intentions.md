@@ -75,6 +75,17 @@ Shared workspace notes receive scoped entries. After approval, build from existi
 records, run the full offline suite and check the service in desktop and phone browsers.
 Read case data only. Ask first about schema, actions, sending, or agent/prompt/tool edits.
 
+Owner approved rows and a single chronological timeline. Needs you includes a current
+flag, staff handoff, unresolved send, or a person waiting without a next check. Use a
+dash for missing cost. Investigate the sample's post-reply stop for the handoff only.
+
+The implementation and browser checks are recorded in the team handoff. The initial
+full application suite passed with 2,564 tests in Windows UTF-8 mode. The application
+was rebased onto M152 after a rejected push.
+
+**Result:** App `c21bacb` published after 2,567 offline tests passed on the rebased
+commit. The handoff records the S4 timeline, browser checks and investigation.
+
 ## Order chat address lookup — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner authorized parallel work in separate worktrees on `codex/order-address-cleanup`
