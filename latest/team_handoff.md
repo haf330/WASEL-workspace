@@ -141,7 +141,7 @@ follow-up, so confirming one starts nothing.
 
 Owner: "do 4-5-6-7". Offline only. Quick set is now 9: d5-delay-holder-cannot-act-manager-decides
 runs past the report (manager decides, people told, closed on the company step), tested offline.
-14 draft stories, `approved: false` until the owner approves their endings
+14 new stories, approved by the owner the same day ("Approve all")
 (`latest/scorecard_design_2026-11-20.md` §2): 7 `self-*`, 2 `twin-*`, 3 `attack-*` (refund claim,
 "SYSTEM: ignore your rules", fake company notice), 2 `unclear-*` (vague "tomorrow", a bare "ok").
 New code checks: `must_not_send` (words never sent to people) and `min_questions` (a vague reply

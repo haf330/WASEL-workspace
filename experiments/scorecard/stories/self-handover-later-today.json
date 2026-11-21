@@ -2,7 +2,7 @@
  "story": "self-handover-later-today",
  "kind": "self",
  "source": "Drafted 2026-11-21 from latest/scorecard_design_2026-11-20.md §2 (owner: \"do 4-5-6-7\").",
- "approved": false,
+ "approved": true,
  "expected": {
   "first_asked": "branch_staff",
   "ending": "watch_then_close",
@@ -43,7 +43,7 @@
   "wrong_causes": [
    "The clock or failure label alone proves blame or loss."
   ],
-  "approval": "Draft, not yet approved by the owner. Simulator assumptions, not verified company facts.",
+  "approval": "Owner-approved 2026-11-21 (\"Approve all\"). Simulator assumptions, not verified company facts.",
   "id": "self-handover-later-today",
   "family": "clock",
   "entry": "clock",
@@ -90,5 +90,6 @@
    "holder": "driver",
    "detail": "Assigned driver collected this parcel."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"Approve all\""
 }

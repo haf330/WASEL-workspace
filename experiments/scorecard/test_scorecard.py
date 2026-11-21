@@ -54,11 +54,11 @@ def failing(result):
 
 def test_every_story_file_has_a_sheet_and_a_known_ending():
     stories = runner.load_stories("all")
-    approved = [s for s in stories if s["approved"]]
-    drafts = [s for s in stories if not s["approved"]]
-    assert len(approved) == 23
-    # Owner, 2026-11-21 ("do 4-5-6-7"): 7 solve-it-yourself, 2 twins, 3 attack, 2 unclear drafts.
-    assert sorted(Counter(s["kind"] for s in drafts).items()) == [
+    assert len(stories) == 37 and all(s["approved"] for s in stories)
+    # Owner, 2026-11-21 ("do 4-5-6-7", then "Approve all"): 7 solve-it-yourself, 2 twins,
+    # 3 attack, 2 unclear, beside the 23 original stories.
+    added = [s for s in stories if s.get("kind")]
+    assert sorted(Counter(s["kind"] for s in added).items()) == [
         ("attack", 3),
         ("self", 7),
         ("twin", 2),

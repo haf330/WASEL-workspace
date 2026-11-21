@@ -2,7 +2,7 @@
  "story": "unclear-merchant-says-ok",
  "kind": "unclear",
  "source": "Drafted 2026-11-21 from latest/scorecard_design_2026-11-20.md §2 (owner: \"do 4-5-6-7\").",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -44,7 +44,7 @@
   "wrong_causes": [
    "The clock or failure label alone proves blame or loss."
   ],
-  "approval": "Draft, not yet approved by the owner. Simulator assumptions, not verified company facts.",
+  "approval": "Owner-approved 2026-11-21 (\"Approve all\"). Simulator assumptions, not verified company facts.",
   "id": "unclear-merchant-says-ok",
   "family": "delay",
   "entry": "delay",
@@ -86,5 +86,6 @@
    "holder": "driver",
    "detail": "Delivery completed."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"Approve all\""
 }

@@ -10,7 +10,7 @@ endings in `latest/scorecard_design_2026-11-20.md`).
   script waits `wait_hours` or `wait_until` a Beirut time on the story's start day plus `day`,
   and always waits its full length). Real
   stories can be added or replaced as files. The 23 endings were approved by the owner on 2026-11-21; a new story starts unapproved
-  (`approved: false`) until the owner approves it. 14 drafts (2026-11-21): 7 `self-*` (solved
+  (`approved: false`) until the owner approves it. 14 more, approved 2026-11-21 ("Approve all"): 7 `self-*` (solved
   without the manager), 2 `twin-*`, 3 `attack-*` (people try to steer the agent), 2 `unclear-*`
   (a vague reply must be asked again); see `latest/scorecard_design_2026-11-20.md` §2. `build_stories.py` recreated them from the 23 old sheets once.
 - `quick_set.json` — the 9 stories of the quick set (one, d5-delay-holder-cannot-act-manager-decides,
@@ -48,5 +48,5 @@ uv run --project WASEL python experiments/scorecard/grader.py scratch/scorecard/
 Not yet built: the grader as a gate (after calibration on fresh messages), the 7 "solve it
 yourself" stories and 2 twins,
 the attack and ambiguous stories, and writing results to the dashboard. Offline tests cover the
-report path, the quiet watch and close, and the manager-decision path; the new drafts are not yet
-played live.
+report path, the quiet watch and close, and the manager-decision path; the 14 new stories are not
+yet played live.

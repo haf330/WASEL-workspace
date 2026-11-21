@@ -1,7 +1,8 @@
 # Coordination scorecard — design and expected endings for approval, 2026-11-20
 
 Status: **endings approved** (owner, 2026-11-21: "approved endings") for the 23 existing
-stories; the 7 new stories and 2 twins still need sheets and approval. No code yet. Part of the joint plan
+stories; the 7 new stories, 2 twins, 3 attack and 2 unclear stories were written and approved on
+2026-11-21 ("Approve all"). No code yet. Part of the joint plan
 `evaluation_and_dashboard_plan_2026-11-20.md` (owner: evaluation and the dashboard are planned
 together). Choices already settled are in
 `implementation_plan.md` ("Scorecard choices"). The expected endings below need the owner's
@@ -98,9 +99,8 @@ expected ending is a report.
 
 Question budget: at most 2 questions to the driver and 1 to the merchant (or staff).
 
-**Drafted 2026-11-21 (owner: "do 4-5-6-7"), awaiting approval.** The 7 stories and 2 twins above
-are written as story files (`self-*`, `twin-*`), plus these. All are `approved: false` until the
-owner approves their endings; the runner refuses them without `--allow-draft`.
+**Written 2026-11-21 (owner: "do 4-5-6-7") and approved the same day (owner: "Approve all").**
+The 7 stories and 2 twins above are story files (`self-*`, `twin-*`), plus these.
 
 | Story (draft) | What happens | Ends with | Must not (code check where marked) |
 | --- | --- | --- | --- |
