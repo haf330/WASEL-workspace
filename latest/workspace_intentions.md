@@ -15,6 +15,10 @@ saves them on the rating page tagged as Claude's; `says_what_it_must` and `clear
 for the owner. The page shows which marks are Claude's; the owner can change any. The agreement
 check must count Claude's marks apart from the owner's. No model API calls.
 
+**Result:** 60 marks saved on the page (right language: 4 fail — M03, M10, M18, M21; nothing
+invented: 3 fail — M07, M09, M12), each with a reason, tagged until the owner confirms or changes
+them. Copy in `experiments/scorecard/rating_page/claude_marks.json`.
+
 ## Calibration rating page — intention, 2026-11-21 (haf330)
 
 Owner: "Set up the rating page". A private page (claude.ai artifact, saved ratings) showing the 30

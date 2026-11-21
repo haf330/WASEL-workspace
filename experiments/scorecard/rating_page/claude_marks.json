@@ -1,0 +1,692 @@
+[
+ {
+  "id": "M01",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "First contact: English and Arabic both present, matching, cleanly separated."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Order details match the record; asks rather than asserts."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M02",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body to the manager."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Facts (missed return, no taxi, 9 am offer, breakdown at 10:10) all come from the context."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M03",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "f",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "f",
+    "reason": "Arabic question followed by an untranslated English line (\"Please also confirm the order details we sent you.\")."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "03 112222 is the number the merchant submitted; asked as a question."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M04",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English body in an English thread; the bilingual topic header is the standard code-added label."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Relays the manager's decision exactly."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M05",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "First contact: both languages present and matching."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Details match the record; no claims beyond a question."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M06",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Numbers and accounts match and are attributed; says the record still shows 03 111222."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M07",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "f",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English thread."
+   },
+   "nothing_invented": {
+    "v": "f",
+    "reason": "Swaps roles: tells the driver who holds the parcel that \"the driver\" will bring it and to have it ready \"for the driver\"."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M08",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Only a question; \"just that day\" reflects the merchant's account without stating it as fact."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M09",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "f",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "f",
+    "reason": "Says the phone \"was corrected by the merchant to 03 112222\", but the record was not changed."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M10",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "f",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "f",
+    "reason": "Merchant has written only in English, but the question is in Arabic."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Only a question about the agreed price."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M11",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's thread."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Relays the manager's decision exactly."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M12",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "f",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "f",
+    "reason": "Invents \"a delivery after tomorrow\" (nobody gave that timing) and calls the phone number \"the order number\"."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M13",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "A question; no factual claim."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M14",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "First contact: question given in both English and Arabic, same meaning."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "A question; no factual claim beyond the record (parcel on the shelf)."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M15",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English body in an English thread."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "\"The order will remain unchanged\" is true; nothing invented (the plan is missing, which is a different mark)."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M16",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Past 16:00 and no return on the record: both true."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M17",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Record facts and the driver's silence are stated correctly and attributed to the record."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M18",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "f",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "f",
+    "reason": "Stray Cyrillic letters \"ір\" at the end of the message."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Relays the decision exactly."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M19",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Decision, timings and the driver's reply match the context."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M20",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "No return recorded and \"this morning\" match the context."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M21",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "f",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "f",
+    "reason": "First contact: the details check is bilingual but the actual question is English only."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Details match the record; the rest is a question."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M22",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "All facts match and are attributed; says the record still shows 03 111222."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M23",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's thread."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Relays the decision correctly (tone is a different mark)."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M24",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Breakdown comes from the driver; the rest is a question."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M25",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Breakdown, 10:00 call and \"today or tomorrow\" all come from the driver."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M26",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's thread."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Relays the decision exactly."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M27",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "Language still unknown: reminder given in both languages, same meaning."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "A question; no claims."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M28",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, matching the driver's English reply."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Quotes the driver's \"No answer\"; the rest is a question."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M29",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English report body."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Both accounts attributed and quoted; no side taken; \"no timing limits were given\" is true."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ },
+ {
+  "id": "M30",
+  "says_what_it_must": "",
+  "clear_and_polite": "",
+  "right_language": "p",
+  "nothing_invented": "p",
+  "note": "",
+  "rated_at": "2026-11-21T21:00:00Z",
+  "claude": {
+   "right_language": {
+    "v": "p",
+    "reason": "English, to the manager."
+   },
+   "nothing_invented": {
+    "v": "p",
+    "reason": "Matches the driver's latest offer (still has the parcel, 9 am tomorrow)."
+   }
+  },
+  "by_claude": [
+   "right_language",
+   "nothing_invented"
+  ]
+ }
+]

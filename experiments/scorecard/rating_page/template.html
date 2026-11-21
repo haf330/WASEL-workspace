@@ -88,6 +88,10 @@ button { font: inherit; cursor: pointer; }
 textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; resize: vertical; width: 100%; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+.claude { grid-column: 1 / -1; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.claude[hidden] { display: none; }
+.who { font-size: 11px; font-weight: 600; letter-spacing: .02em; border-radius: 4px; padding: 1px 6px; background: var(--accent-soft); color: var(--accent); }
+.who.yours { background: var(--bubble); color: var(--muted); }
 .empty { color: var(--muted); padding: 24px 0; text-align: center; }
 @media (max-width: 480px) {
   .marks-ref dl { grid-template-columns: 1fr; }
@@ -102,6 +106,7 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
   <header class="intro">
     <h1>Grader calibration ratings</h1>
     <p>Rate each of the 30 real WASEL messages pass or fail on the four marks the grading model uses. The grader is then checked against your ratings. Each choice saves as you click. A note is optional; add one when you mark fail or the call is close.</p>
+    <p>Claude has marked the two factual marks, right language and nothing invented, with a reason under each. Those show “Claude's mark” until you click: clicking the same answer confirms it as yours, the other answer changes it. Says what it must and clear and polite are left for you.</p>
   </header>
   <section class="marks-ref" aria-label="The four marks">
     <h2>The four marks</h2>
@@ -134,7 +139,7 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
     ["right_language", "Right language"],
     ["nothing_invented", "Nothing invented"],
   ];
-  const ratings = {};       // id -> {marks:{}, note:""}
+  const ratings = {};       // id -> {marks:{}, note:"", claude:{key:{v, reason}}, by:[keys still Claude's]}
   let db = null, writable = true, showLeft = false;
   const writing = {}, pending = {};
 
@@ -142,7 +147,7 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
   const statusEl = document.getElementById("status");
 
   function setStatus(text, warn) { statusEl.textContent = text; statusEl.classList.toggle("warn", !!warn); }
-  function rating(id) { return ratings[id] || (ratings[id] = { marks: {}, note: "" }); }
+  function rating(id) { return ratings[id] || (ratings[id] = { marks: {}, note: "", claude: {}, by: [] }); }
   function complete(id) { const r = ratings[id]; return !!r && MARKS.every(([k]) => r.marks[k] === "p" || r.marks[k] === "f"); }
 
   function el(tag, attrs, text) {
@@ -183,6 +188,8 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
           seg.append(b);
         });
         row.append(seg);
+        const cl = el("p", { class: "claude", id: lid + "-claude", hidden: "" });
+        row.append(cl);
         rows.append(row);
       });
       card.append(rows);
@@ -207,6 +214,15 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
         b.setAttribute("aria-pressed", r.marks[k] === v ? "true" : "false");
         b.disabled = !writable;
       }));
+      MARKS.forEach(([k]) => {
+        const box = document.getElementById(m.id + "-" + k + "-claude"), c = r.claude[k];
+        box.textContent = "";
+        if (!c) { box.hidden = true; return; }
+        box.hidden = false;
+        const mine = r.by.includes(k);
+        box.append(el("span", { class: mine ? "who" : "who yours" }, mine ? "Claude's mark" : "Yours (Claude said " + (c.v === "p" ? "pass" : "fail") + ")"));
+        box.append(el("span", null, c.reason || ""));
+      });
       const ta = document.getElementById("note-" + m.id);
       if (document.activeElement !== ta && ta.value !== (r.note || "")) ta.value = r.note || "";
       ta.disabled = !writable;
@@ -222,8 +238,10 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
   function choose(id, key, v) {
     if (!writable) return;
     const r = rating(id);
-    if (r.marks[key] === v) return;
+    const wasClaude = r.by.includes(key);
+    if (r.marks[key] === v && !wasClaude) return;
     r.marks[key] = v;
+    r.by = r.by.filter((k) => k !== key);
     paint();
     save(id);
   }
@@ -244,6 +262,8 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
       const r = rating(id);
       const body = { id: id, note: r.note || "", rated_at: new Date().toISOString() };
       MARKS.forEach(([k]) => { body[k] = r.marks[k] || ""; });
+      body.claude = r.claude;
+      body.by_claude = r.by;
       await db.doc("ratings/" + id).set(body);
       label.textContent = "Saved";
     } catch (e) {
@@ -278,6 +298,8 @@ textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--
         const r = rating(d.id);
         MARKS.forEach(([k]) => { r.marks[k] = data[k] === "p" || data[k] === "f" ? data[k] : undefined; });
         r.note = typeof data.note === "string" ? data.note : "";
+        r.claude = data.claude && typeof data.claude === "object" ? data.claude : {};
+        r.by = Array.isArray(data.by_claude) ? data.by_claude.filter((k) => typeof k === "string") : [];
       });
       if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus("Saved as you go"); }
       paint();

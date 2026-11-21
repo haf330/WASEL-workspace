@@ -144,6 +144,10 @@ https://claude.ai/artifact/WCKaEBEZnT51ci4Muquca2 (four pass/fail marks and a no
 saved as they click; source `experiments/scorecard/rating_page/`). When done, the ratings are read
 from the page's store into `experiments/scorecard/calibration_ratings.csv` for the agreement check.
 **For Moustafa:** this fills your rating sheet; the CSV layout is unchanged.
+Owner asked Claude to pre-rate the factual marks: `right_language` and `nothing_invented` are
+filled for all 30 with reasons and tagged as Claude's (`by_claude`) until the owner confirms or
+changes them; `says_what_it_must` and `clear_and_polite` are the owner's. In the agreement check,
+count marks still tagged Claude's apart from the owner's (they are a model's view, not a human's).
 
 ## Quick set, 3 tries — 2026-11-21 night (haf330)
 
