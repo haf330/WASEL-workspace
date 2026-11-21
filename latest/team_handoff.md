@@ -30,6 +30,19 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `16becf4` (tracing step 2 complete, Langfuse export). Read workspace `main` from Git.
 
+## Scorecard test-setup fixes and quick-set rerun — 2026-11-21 (haf330)
+
+Workspace `87b354f`: `Play.auto(until=…)` stops people answering at the story's stopping point;
+the question budget counts only questions before the first report (`questions_before_report`);
+the played people give every relevant sheet fact when asked ("don't know" only off the sheet).
+Rerun, quick set, 1 try: **8 of 8 on code checks**, USD 0.06; report content read by hand
+about 6 of 8 (`experiments/scorecard/runs/2026-11-21-quick-rerun.md`). Open agent problems: a
+report dropped a fact (driver's morning route), an indirect follow-up to an evasive "No answer",
+a report suggesting "Ask WASEL to seek…" after WASEL already asked, a fixed English line in an
+Arabic message. The baseline's three manager-task problems were not exercised (runs stop at the
+report). Setup left: one story's script fires before the agreed time; sheets do not cover the
+details check. No agent fix made.
+
 ## First scorecard baseline and Langfuse live — 2026-11-21 (haf330)
 
 Quick set, 1 try, live: **2 of 8**, about USD 0.15 (`experiments/scorecard/runs/2026-11-21-quick-baseline.md`).

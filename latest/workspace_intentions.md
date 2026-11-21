@@ -31,6 +31,9 @@ one paid quick-set rerun (8 stories, 1 try, about USD 0.15), transcripts read, f
 No agent fix. Touches `experiments/coordination-play/` (play.py `auto`, people.py) and
 `experiments/scorecard/`. Bases: app `16becf4`, workspace `a7cb2d5`.
 
+**Result:** fixes in workspace `87b354f` (41 offline tests pass, ruff clean). Rerun: 8 of 8 on code
+checks, USD 0.06, content about 6 of 8 by hand; see `experiments/scorecard/runs/2026-11-21-quick-rerun.md`.
+
 ## Case carries on after staff resend or confirm a message — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt `next_increment_prompt_2026-11-21.md`; owner chose "Direct, no model call" (G7,

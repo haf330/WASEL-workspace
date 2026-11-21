@@ -12,10 +12,11 @@ endings in `latest/scorecard_design_2026-11-20.md`).
 - `quick_set.json` — the 8 stories of the quick set (standing allowance: up to USD 0.25 before a
   prompt change; full runs only on the owner's word).
 - `checks.py` — code checks per try: ending, first person asked, people not to contact, question
-  budget, not stuck, and rules on every message (no internal ids, plain letters, no system labels
+  budget (questions before the first report only), not stuck, and rules on every message (no internal ids, plain letters, no system labels
   to people, the manager addressed as "you", no customer contact).
 - `runner.py` — plays each story k times with model-played people (M145), moving the clock to
-  the next deadline and applying the story's company events; reports pass every try (pass^k),
+  the next deadline and applying the story's company events, and stopping the people at the
+  story's stopping point (`Play.auto(until=…)`); reports pass every try (pass^k),
   pass at least once (pass@k), consistency (same ending, first person asked, people contacted),
   question and cost ranges, and the failed checks.
 
