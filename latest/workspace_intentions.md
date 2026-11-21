@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Grader v2.1 calibration run — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, run it". One paid run of the wording grader with rubric v2.1 on the 30 calibration
+messages (about USD 0.28), compared with `calibration_ratings.csv`, v1 and v2. No grader change.
+
 ## Grader v2 calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader with rubric v2 on the 30 calibration
