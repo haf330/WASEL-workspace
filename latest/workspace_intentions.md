@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Retest no-answer-bad-hour's third driver question — intention, 2026-11-21 (Moustafa)
+
+Owner: "Retest the extra question". In the quick set after M152 the story asked the driver 3
+times (limit 2). Run that one story 3 tries live (about USD 0.03, app `1a0fa29`, workspace
+`f29fd91`), read each try's driver questions, and say whether the extra question repeats and
+which step adds it. No product change in this task; a fix is the owner's next call.
+**Reserves:** `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md` (new).
+
 ## Scorecard wording grader — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner authorized parallel work in a dedicated workspace worktree on
