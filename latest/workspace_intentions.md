@@ -18,7 +18,11 @@ the intake instructions, related intake/model tests and `docs/intake-turn.md`.
 Preserve collection, post-collection address checks and their tests. Ask before editing
 any file in the staff resend/confirm reservation. After approval, run the full offline
 suite and one paid S1, rebase before publishing and rerun the suite if the other task lands.
-Model-call relocation and the delay case year are outside this task.
+Owner approved deletion after reviewing callers, flags and tests. The reservation also
+covers the chat-only method in `wasel_runtime/intake_geography.py`, its dedicated test
+in `test_intake_geography_runtime.py`, and the related text in README and the address
+assessment, routing and single-order intake docs. Model-call relocation and the delay
+case year are outside this task.
 
 ## Scorecard test-setup fixes and quick-set rerun — intention, 2026-11-21 (haf330)
 
