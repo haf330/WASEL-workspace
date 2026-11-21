@@ -26,7 +26,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 64 of 100 (2026-11-22: tracing and scorecard items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 65 of 101 (2026-11-22: tracing, scorecard and Insights items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
@@ -136,6 +136,18 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 **For haf330:** `CaseTools._send` and `CaseMessenger.send` take `follow_up`; `schedule_silence()`
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
+
+## Dashboard Insights and weekly weakness report built — 2026-11-22 (haf330), reservation closed
+
+Owner: "Approve all five" (I1–I5). App `930371b` (2,622 pass): `/operations/insights` (last 7 or 30
+days) shows top problems, where time goes, where money goes, where cases get stuck, why people
+stepped in and version against version, worked out when read from the span store and the app
+database; under 5 is "too few to judge"; scorecard runs never counted. **Schema 31**
+(`insights_weekly`): the service keeps one weekly weakness report per week, made Monday 08:00
+Beirut in the order-worker loop (`Service.weekly_once`), also `python -m wasel_runtime --settings …
+insights-weekly [--week]`; shown at `/operations/insights/weekly`; not sent anywhere. **For
+Moustafa:** schema 31 is taken; two old-database tests drop the new tables too. Still to plan:
+monitoring and alerts (tool undecided), controls and release gate, rating on the case page.
 
 ## Dashboard Insights and weekly weakness report — plan, 2026-11-22 (haf330)
 

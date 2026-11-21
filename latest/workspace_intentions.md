@@ -19,6 +19,8 @@ new `src/wasel_runtime/insights.py`, `insights_page.py`, `src/wasel_core/memory/
 `http.py` (two routes), `operations_page.py` (one link), their tests, `README.md`. Bases: app
 `b591400`, workspace `2bab746`.
 
+**Result:** app `930371b` (2,622 pass); see the handoff. Reservation closed.
+
 ## Dashboard Insights and weekly weakness report: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Insights + weekly report" (first part of the monitoring dashboard to plan, from

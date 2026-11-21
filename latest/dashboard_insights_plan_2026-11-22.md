@@ -94,6 +94,15 @@ Layout checked in a browser on desktop and phone.
   normal one.
 - The pages are checked in a browser at desktop and phone width.
 
+## Status
+
+**Built 2026-11-22** (app `930371b`, full suite 2,622 pass): `wasel_runtime/insights.py` (the six
+views and the weekly report), `insights_page.py`, `wasel_core/memory/insights.py`, schema 31
+(`insights_weekly`), the Monday 08:00 timer in the order-worker loop, `insights-weekly` command,
+`/operations/insights` and `/operations/insights/weekly`. 13 tests on invented spans and cases.
+Browser-checked at desktop and phone width (empty and filled weekly report). No real traffic yet,
+so on a real service most groups will show "too few to judge" for now.
+
 ## Costs and risks
 
 - Free (with the recommended choices): no model calls.
