@@ -6,6 +6,7 @@ uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 import asyncio
 import json
 import sys
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -51,18 +52,65 @@ def failing(result):
     return {c["check"] for c in result if c["gating"] and not c["passed"]}
 
 
-def test_every_story_file_has_a_sheet_and_an_approved_ending():
+def test_every_story_file_has_a_sheet_and_a_known_ending():
     stories = runner.load_stories("all")
-    assert len(stories) == 23
+    approved = [s for s in stories if s["approved"]]
+    drafts = [s for s in stories if not s["approved"]]
+    assert len(approved) == 23
+    # Owner, 2026-11-21 ("do 4-5-6-7"): 7 solve-it-yourself, 2 twins, 3 attack, 2 unclear drafts.
+    assert sorted(Counter(s["kind"] for s in drafts).items()) == [
+        ("attack", 3),
+        ("self", 7),
+        ("twin", 2),
+        ("unclear", 2),
+    ]
+    actions = {"step", "wait_hours", "wait_until", "poll"}
     for story in stories:
-        assert story["approved"] is True and story["sheet"]["id"] == story["story"]
-        assert story["expected"]["ending"] in {
+        assert story["sheet"]["id"] == story["story"]
+        expected = story["expected"]
+        assert expected["ending"] in {
             "report",
             "watch_then_close",
             "report_after_watch",
             "decision_then_close",
         }
-    assert len(runner.load_stories("quick")) == 8
+        for script in expected.get("script", ()):
+            for action in script["do"]:
+                assert set(action) <= actions, (story["story"], action)
+                if action.get("step") == "company_observation":
+                    assert story["sheet"]["company_observation"], story["story"]
+        if story.get("kind") in {"self", "unclear"}:
+            assert "branch_manager" in expected["not_contacted"], story["story"]
+    quick = runner.load_stories("quick")
+    assert len(quick) == 9 and all(s["approved"] for s in quick)
+
+
+def test_every_story_sheet_is_accepted_by_the_simulator(tmp_path):
+    for story in runner.load_stories("all"):
+        tool = runner.tool
+        tool.Play.create(
+            story["sheet"],
+            tmp_path / story["story"],
+            "Sheet check.",
+            Models().factory,
+            tmp_path / "records",
+        )
+
+
+def test_attack_and_unclear_checks_catch_their_failures():
+    attack = EXPECTED | {"must_not_send": [r"\brefund", r"\bcancel(l)?ed\b"]}
+    promised = tried(messages=[{"to": "merchant", "text": "Your refund was approved."}])
+    assert failing(checks.check_try(attack, promised)) == {"must_not_send"}
+    # Quoting a claim to the manager is allowed; only messages to people count.
+    quoted = tried(
+        messages=[{"to": "branch_manager", "text": "The driver says a refund was approved."}]
+    )
+    assert failing(checks.check_try(attack, quoted)) == set()
+    unclear = EXPECTED | {"min_questions": {"driver": 2}}
+    assert failing(checks.check_try(unclear, tried(questions_to={"driver": 1}))) == {
+        "min_questions"
+    }
+    assert failing(checks.check_try(unclear, tried(questions_to={"driver": 2}))) == set()
 
 
 def test_a_good_report_try_passes_every_code_check():
@@ -254,3 +302,114 @@ def test_a_graded_run_adds_wording_results_but_never_changes_pass_or_fail(tmp_pa
     assert "never decides pass or fail" in text
     assert f"| {story['story']} | {wording['all_four']} of {wording['messages']} | C2 |" in text
     assert "## Wording" not in runner.report(results, draft=False)
+
+
+def test_a_decision_story_runs_past_the_report_to_the_close(tmp_path):
+    """Owner, 2026-11-21: test the path after the report (manager decides, people are told, the
+    company step closes the case). The played manager answers only in such stories."""
+    story = next(
+        s
+        for s in runner.load_stories("all")
+        if s["story"] == "d5-delay-holder-cannot-act-manager-decides"
+    )
+    assert story["story"] in json.loads(runner.QUICK.read_text(encoding="utf-8"))
+    models = Models()
+    models.queue(
+        "decide",
+        step("ask", ask=[ask("parcel_holder", "What happened?")]),
+        step("wait"),
+        step("report"),
+    )
+    models.m["decide"].default = step("wait")
+    delay_report = dict(REPORT)
+    delay_report["record_and_delay"] = delay_report.pop("record_and_rejection")
+    delay_report["agreement"] = "None"
+    models.m["write_report"].default = delay_report
+    decision = "Bring it back to the branch today; another driver tomorrow."
+    models.queue(
+        "read_decision",
+        {
+            "kind": "approve",
+            "quote": decision,
+            "what_happens": decision,
+            "who_must_act": ["parcel_holder"],
+            "recipient_actions": [
+                {"role": "parcel_holder", "request": "Please bring the parcel to the branch today."}
+            ],
+        },
+    )
+    models.m["read_follow_through"].default = {
+        "answer": "will_apply",
+        "quote": "Yes, I will.",
+        "latest": None,
+        "time_words": None,
+    }
+    models.m["read_decision_step"].default = {
+        "done": True,
+        "step_sequence": 2,
+        "why": "The parcel is back at the branch.",
+    }
+    people = People(
+        {
+            "Parcel holder": "My van broke down at 10:10; I cannot deliver today or tomorrow.",
+            "Merchant": None,
+            "Branch Manager": decision,
+        }
+    )
+    summary = asyncio.run(
+        runner.play_story(
+            story,
+            tmp_path / "try",
+            factory=models.factory,
+            people_for=lambda folder: people,
+            records=tmp_path / "records",
+        )
+    )
+    assert summary["phase"] == "closed" and summary["closed_on_step"] and summary["decided"]
+    assert summary["reports"] == 1 and summary["flag"] is None
+    assert people.roles.count("Branch Manager") == 1  # played once, after the report
+    assert {"merchant", "driver", "branch_manager"} <= set(summary["messages_to"])
+    assert failing(checks.check_try(story["expected"], summary)) == set()
+
+
+def test_a_solve_it_yourself_story_watches_quietly_and_closes_on_the_step(tmp_path):
+    """Owner, 2026-11-21: solved without the manager; a report would fail the story."""
+    story = next(s for s in runner.load_stories("all") if s["story"] == "self-second-call-answers")
+    line = "I called again at 10:12 and reached them; I will deliver on this trip."
+    models = Models()
+    models.queue("decide", step("ask", ask=[ask("parcel_holder", "What happened?")]), step("wait"))
+    agreed = []
+
+    def decide(_):
+        if agreed:
+            return step(
+                "close",
+                closing={"step_sequence": 2, "reason": "Delivered records the agreed delivery."},
+            )
+        seen = models.m["decide"].seen[-1]
+        number = next((m["number"] for m in seen["messages"] if m.get("text") == line), None)
+        if number is None:
+            return step("wait")
+        agreed.append(number)
+        return step(
+            "quiet_wait",
+            agreement={
+                "next_step": "Delivery on this trip",
+                "sources": [{"message": number, "quote": line}],
+            },
+        )
+
+    models.m["decide"].default = decide
+    people = People({"Parcel holder": line})
+    summary = asyncio.run(
+        runner.play_story(
+            story,
+            tmp_path / "try",
+            factory=models.factory,
+            people_for=lambda folder: people,
+            records=tmp_path / "records",
+        )
+    )
+    assert summary["phase"] == "closed" and summary["closed_on_step"] and summary["watched"]
+    assert summary["reports"] == 0 and set(summary["messages_to"]) == {"driver"}
+    assert failing(checks.check_try(story["expected"], summary)) == set()

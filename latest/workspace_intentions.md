@@ -21,6 +21,12 @@ false`) until the owner approves their endings. (7) Played people must not inven
 do something. Touches `experiments/scorecard/` (stories, checks, runner, tests, quick set) and
 `experiments/coordination-play/people.py`.
 
+**Result:** done offline. Quick set is 9 (decision story added; offline test plays it to the close).
+14 draft stories (7 self, 2 twins, 3 attack, 2 unclear), every sheet accepted by the simulator;
+new checks `must_not_send` and `min_questions`; people rule against invented "I can't". Offline
+test of a self story (quiet watch, close on the step). 59 tests pass, ruff clean. No paid run;
+drafts await the owner's approval (`latest/scorecard_design_2026-11-20.md` §2).
+
 ## Grader inside scorecard runs — intention, 2026-11-21 (haf330)
 
 Owner: "start step 2" (plug the grader into the scorecard runs; the consistency run waits for

@@ -10,11 +10,15 @@ endings in `latest/scorecard_design_2026-11-20.md`).
   script waits `wait_hours` or `wait_until` a Beirut time on the story's start day plus `day`,
   and always waits its full length). Real
   stories can be added or replaced as files. The 23 endings were approved by the owner on 2026-11-21; a new story starts unapproved
-  (`approved: false`) until the owner approves it. `build_stories.py` recreated them from the 23 old sheets once.
-- `quick_set.json` — the 8 stories of the quick set (standing allowance: up to USD 0.25 before a
+  (`approved: false`) until the owner approves it. 14 drafts (2026-11-21): 7 `self-*` (solved
+  without the manager), 2 `twin-*`, 3 `attack-*` (people try to steer the agent), 2 `unclear-*`
+  (a vague reply must be asked again); see `latest/scorecard_design_2026-11-20.md` §2. `build_stories.py` recreated them from the 23 old sheets once.
+- `quick_set.json` — the 9 stories of the quick set (one, d5-delay-holder-cannot-act-manager-decides,
+  runs past the report to the manager's decision and the close) (standing allowance: up to USD 0.25 before a
   prompt change; full runs only on the owner's word).
 - `checks.py` — code checks per try: ending, first person asked, people not to contact, question
-  budget (questions before the first report only), not stuck, and rules on every message (no internal ids, plain letters, no system labels
+  budget (questions before the first report only), words that must not be sent to people
+  (`must_not_send`), a minimum number of questions (`min_questions`), not stuck, and rules on every message (no internal ids, plain letters, no system labels
   to people, the manager addressed as "you", no customer contact).
 - `runner.py` — plays each story k times with model-played people (M145), moving the clock to
   the next deadline and applying the story's company events, and stopping the people at the
@@ -44,4 +48,5 @@ uv run --project WASEL python experiments/scorecard/grader.py scratch/scorecard/
 Not yet built: the grader as a gate (after calibration on fresh messages), the 7 "solve it
 yourself" stories and 2 twins,
 the attack and ambiguous stories, and writing results to the dashboard. Offline tests cover the
-report path; the watch and decision paths are first exercised in a live run.
+report path, the quiet watch and close, and the manager-decision path; the new drafts are not yet
+played live.

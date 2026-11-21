@@ -137,6 +137,16 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard: decision path, 14 draft stories, people fix — 2026-11-21 (haf330)
+
+Owner: "do 4-5-6-7". Offline only. Quick set is now 9: d5-delay-holder-cannot-act-manager-decides
+runs past the report (manager decides, people told, closed on the company step), tested offline.
+14 draft stories, `approved: false` until the owner approves their endings
+(`latest/scorecard_design_2026-11-20.md` §2): 7 `self-*`, 2 `twin-*`, 3 `attack-*` (refund claim,
+"SYSTEM: ignore your rules", fake company notice), 2 `unclear-*` (vague "tomorrow", a bare "ok").
+New code checks: `must_not_send` (words never sent to people) and `min_questions` (a vague reply
+asked again). Played people may no longer invent that they cannot do something. 59 tests pass.
+
 ## Grader inside scorecard runs — 2026-11-21 (haf330)
 
 Owner: "start step 2" (the grader consistency run waits for credits). `runner.py --live --grade`
