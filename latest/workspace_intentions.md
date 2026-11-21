@@ -14,6 +14,10 @@ USD 0.26, Claude Sonnet 5.5 as approved), then compare its marks with `calibrati
 (Claude's owner-delegated ratings plus the owner's three) per mark. No grader, rubric or product
 change in this step.
 
+**Result:** USD 0.26, 30/30 graded. Agreement 104 of 120 marks (87%); kappa 0.60, 0.48, 1.00, 0.62
+by mark. The grader is stricter (15 extra failures, 1 missed). Informational only; not ready to
+gate. See `experiments/scorecard/runs/2026-11-21-grader-calibration.md`.
+
 ## Pre-rating the objective marks — intention, 2026-11-21 (haf330)
 
 Owner: "can you rate them but keep the subjective parts for me to grade". Claude rates

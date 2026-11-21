@@ -137,6 +137,17 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Grader calibration run — 2026-11-21 (haf330)
+
+Wording grader on the 30 calibration messages: USD 0.26, no errors. Against the ratings (Claude's,
+owner-delegated, plus the owner's three marks): **104 of 120 marks agree (87%)**; right language
+30/30, says what it must 25/30, nothing invented 27/30, clear and polite 22/30. The grader is
+stricter: 15 extra failures, some fair (M05's double introduction, tacked-on details line), some
+over-strict (report rules applied to a two-line reminder, the fixed report ending). Limits: the
+ratings are a model's, and the rubric quotes many of these messages. Keep it informational; next:
+tune the rubric for reminders and fixed lines, then test on fresh messages
+(`experiments/scorecard/runs/2026-11-21-grader-calibration.md`).
+
 ## Calibration rating page — 2026-11-21 (haf330)
 
 The owner rates the 30 calibration messages on a private page,
