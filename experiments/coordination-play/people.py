@@ -1,9 +1,10 @@
 """Model-played people for owner plays and the service test (M145, owner, 2026-11-19).
 
 A cheap model (Luna, low reasoning) plays one person from that person's sheet only: what they
-know and how they behave, plus the current time. It answers the actual question in its own
-words, says it does not know anything off the sheet, never decides for the company unless the
-sheet gives the decision (the Branch Manager's), and never sees the hidden answer. Each call is
+know and how they behave, plus the current time. It answers the matter asked with every
+relevant sheet fact in its own words, says it does not know only what the sheet does not
+cover, never decides for the company unless the sheet gives the decision (the Branch
+Manager's), and never sees the hidden answer. Each call is
 paid and counted apart from the agent's cost; a run stops after `MAX_REPLIES` replies.
 """
 
@@ -31,16 +32,16 @@ How you behave: {behaviour}
 The time now is {now}.
 
 Rules:
-- Answer what WASEL's latest message asks, from what you know. If it asks something you do not
-  know, say so plainly. Never make up a fact, a time, a number or a reason that is not in what
-  you know.
+- When WASEL asks about a matter, give every fact in what you know that bears on that matter,
+  in your own words, even if the question is narrow or worded differently from your facts.
+  Say you do not know only for things what you know does not cover. Never make up a fact, a
+  time, a number or a reason that is not in what you know.
 - Never mention a time later than now as something that already happened.
-- Do not volunteer facts nobody asked about, unless your behaviour says you do.
+- Do not bring up matters WASEL has not asked about, unless your behaviour says you do.
 - Do not decide anything for the delivery company unless what you know gives your decision.
-- What you know is the situation when the conversation starts. If WASEL tells you something
-  changed or asks about something that happened later, answer only what you know covers;
-  otherwise say you do not know or need to check. A decision in what you know answers the
-  first report only: never give it again.
+- What you know is the situation when the conversation starts. If WASEL asks about something
+  that happened later and what you know does not cover it, say you do not know or need to
+  check. A decision in what you know answers the first report only: never give it again.
 - Follow your behaviour exactly, including any limit on how often you reply. Do not repeat
   something you already said.
 - If WASEL's latest message needs no answer (a plain update or thanks), set `reply` to null.

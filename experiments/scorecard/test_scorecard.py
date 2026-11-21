@@ -76,6 +76,11 @@ def test_each_check_catches_its_own_failure():
         "question_budget"
     }
     assert failing(checks.check_try(EXPECTED, tried(flag="agent_stalled"))) == {"not_stuck"}
+    # Only questions before the first report count against the budget.
+    later = tried(questions_to={"driver": 3}, questions_before_report={"driver": 1})
+    assert failing(checks.check_try(EXPECTED, later)) == set()
+    early = tried(questions_to={"driver": 3}, questions_before_report={"driver": 3})
+    assert failing(checks.check_try(EXPECTED, early)) == {"question_budget"}
     quiet = EXPECTED | {"not_contacted": ["merchant"]}
     assert failing(checks.check_try(quiet, tried())) == {"not_contacted"}
 
@@ -121,6 +126,7 @@ class People:
 
     async def answer(self, role, sheet, conversation, now):
         self.replies += 1
+        self.roles = [*getattr(self, "roles", []), role]
         return self.lines.get(role)
 
 
@@ -143,7 +149,7 @@ def test_a_story_is_played_to_its_report_and_scored(tmp_path):
         {
             "Parcel holder": "It rang, nobody answered.",
             "Merchant": "The customer works nights.",
-            "Branch Manager": None,
+            "Branch Manager": "Approve it.",
         }
     )
     summary = asyncio.run(
@@ -157,5 +163,8 @@ def test_a_story_is_played_to_its_report_and_scored(tmp_path):
     )
     assert summary["phase"] == "reported" and summary["reports"] == 1
     assert summary["asked"][0] == "driver" and summary["messages_to"]["branch_manager"] >= 1
+    # The run stops at the report: the manager is never played answering it.
+    assert "Branch Manager" not in people.roles
+    assert summary["questions_before_report"] == {"driver": 1, "merchant": 1}
     scored = runner.score(story, [summary])
     assert "ending" not in scored["failed_checks"] and "first_asked" not in scored["failed_checks"]

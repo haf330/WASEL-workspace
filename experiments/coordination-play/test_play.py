@@ -571,6 +571,28 @@ def test_auto_stops_at_the_reply_limit(folder, models, records, monkeypatch):
     assert asyncio.run(play.auto(StandInPeople(["unused"]))) == []
 
 
+def test_auto_stops_once_its_until_check_is_true(folder, models, records):
+    """The scorecard stops people answering at a story's stopping point (2026-11-21 baseline:
+    the model-played manager answered the report in the same pass)."""
+    started(folder, models, records)
+    models.queue("decide", step("wait"))
+    people = StandInPeople(["Nobody answered when I called.", "unused"])
+    said = asyncio.run(again(folder, models).auto(people, until=lambda: people.replies >= 1))
+    assert len(people.seen) == 1 and said[0].startswith("[Parcel holder (model) said]")
+    nobody = StandInPeople(["unused"])
+    assert asyncio.run(again(folder, models).auto(nobody, until=lambda: True)) == []
+    assert nobody.seen == []
+
+
+def test_played_people_give_every_relevant_fact_and_never_repeat_a_decision():
+    """2026-11-21 baseline: people withheld or denied facts their sheet gives."""
+    prompt = tool.played.PROMPT
+    assert "give every fact in what you know that bears on that matter" in prompt
+    assert "Say you do not know only for things what you know does not cover" in prompt
+    assert "answer only what you know covers" not in prompt
+    assert "never give it again" in prompt and "Never make up a fact" in prompt
+
+
 def test_saved_model_inputs_reach_the_run_record_on_finish(folder, models, records, monkeypatch):
     """Owner, 2026-11-20: R197 lost its model inputs; `--save-inputs` keeps every one."""
     play = tool.Play.create(

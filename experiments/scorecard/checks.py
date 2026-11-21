@@ -45,10 +45,10 @@ def not_contacted(expected: dict, tried: dict) -> dict:
 
 
 def question_budget(expected: dict, tried: dict) -> dict:
+    """Questions asked before the first report, against the story's budget per person."""
     budget = expected.get("budget", {})
-    over = {
-        role: count for role, count in tried["questions_to"].items() if count > budget.get(role, 0)
-    }
+    before = tried.get("questions_before_report", tried["questions_to"])
+    over = {role: count for role, count in before.items() if count > budget.get(role, 0)}
     detail = ", ".join(f"{r} {c} (limit {budget.get(r, 0)})" for r, c in over.items())
     return result("question_budget", not over, detail)
 

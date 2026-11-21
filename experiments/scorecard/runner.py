@@ -129,7 +129,7 @@ async def _play(play, story: dict, people) -> dict:
         now = phase(play)
         if _stop(expected, now):
             break
-        if await play.auto(people):
+        if await play.auto(people, until=lambda: _stop(expected, phase(play))):
             continue  # someone answered; the agent may have more to do
         now = phase(play)
         if _stop(expected, now):
@@ -168,6 +168,14 @@ def summarise(play) -> dict:
         if e["who"].startswith("To ")
     ]
     asked = [ASKED.get(e.data.get("to"), e.data.get("to")) for e in trace if e.kind == "open_asked"]
+    # The question budget is for questions before the first report; later ones (a manager
+    # task, a follow-up) are counted apart.
+    first_report = min((p.created_at for p in proposals), default=None)
+    asked_before_report = [
+        ASKED.get(e.data.get("to"), e.data.get("to"))
+        for e in trace
+        if e.kind == "open_asked" and (first_report is None or e.recorded_at < first_report)
+    ]
     started = datetime.fromisoformat(play.meta["started_clock"])
     return {
         "phase": phase(play),
@@ -180,6 +188,7 @@ def summarise(play) -> dict:
         "flag": case.flag_reason if case else None,
         "asked": asked,
         "questions_to": dict(Counter(asked)),
+        "questions_before_report": dict(Counter(asked_before_report)),
         "messages_to": dict(Counter(m["to"] for m in messages)),
         "messages": messages,
         "reports_text": [m["text"] for m in messages if m["to"] == "branch_manager"],

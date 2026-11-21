@@ -350,9 +350,12 @@ class Play:
         gives the merchant its chat number for delays, while rejections keep the synthetic contact
         (SV63 runner fix); use whichever thread exists."""
         if role == "merchant":
-            for candidate in (person(role), probe.person(role).model_copy(
-                update={"recipient_reference": "fixture-merchant-sender"}
-            )):
+            for candidate in (
+                person(role),
+                probe.person(role).model_copy(
+                    update={"recipient_reference": "fixture-merchant-sender"}
+                ),
+            ):
                 if self.store.find_thread(candidate) is not None:
                     return candidate
         return person(role)
@@ -518,7 +521,8 @@ class Play:
         waiting = [
             LABELS[role]
             for role in PEOPLE.values()
-            if (thread := self.store.find_thread(self._person(role))) and thread.thread_id in threads
+            if (thread := self.store.find_thread(self._person(role)))
+            and thread.thread_id in threads
         ]
         lines.append(f"Agent is waiting on: {', '.join(waiting) or 'nobody'}")
         for deadline in self._pending():
@@ -823,14 +827,18 @@ class Play:
             waiting.append((messages[-1].claimed_at, role, messages))
         return [(role, messages) for _, role, messages in sorted(waiting, key=lambda w: w[0])]
 
-    async def auto(self, people=None) -> list[str]:
+    async def auto(self, people=None, until=None) -> list[str]:
         """M145: the model plays each person who owes WASEL a reply, from their sheet only,
-        until nobody does. A typed `reply` always comes first; this only fills the gaps."""
+        until nobody does. A typed `reply` always comes first; this only fills the gaps.
+        `until`, if given, is checked before each reply: once it is true nobody else answers
+        (the scorecard stops at a story's stopping point, such as the first report)."""
         people = people or played.ModelPeople(
             agent_settings_in(self.folder), replies_so_far=self.meta.get("auto_count", 0)
         )
         said = []
         for _ in range(played.MAX_REPLIES):
+            if until is not None and until():
+                break
             waiting = self._waiting_for()
             if not waiting or not people.can_reply():
                 break
