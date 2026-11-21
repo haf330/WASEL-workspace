@@ -32,6 +32,9 @@ and each confirmed-order job phase (`confirmed_orders.py`: check, review, submis
 result message). Avoids `intake_turn.py`, where Moustafa's collection-only intention is open.
 Offline tests only. Bases: app `a8681d0`, workspace `7c5caf8`.
 
+**Result:** App `a18d528`, 2,553 tests pass. The full suite exposed a race in the batch recorder
+(a flush could return while a batch was still being written); fixed with one writer at a time.
+
 ## Tracing step 2d, entry points and links — intention and file reservation, 2026-11-20 (haf330)
 
 Owner: "You do 2d". Turn recording on in the service (local store in the usage folder; content
