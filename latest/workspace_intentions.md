@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard into the app, step 4 (Test results on the dashboard) — intention and file reservation, 2026-11-21 (haf330)
+
+Owner: "Yes, build step 4". A read-only "Test results" section on `/operations` (latest run:
+when, app version, stories passing every try and at least once, consistency, cost, wording;
+per story; the earlier runs one line each), labelled simulated, and a run page
+`/operations/test-runs/<run>` with each try's messages and checks; local-only like the rest of
+the page; no button to start a run. Read-only; no new data. Desktop and phone check in a browser.
+**Reserves (app):** `src/wasel_runtime/operations.py` and `operations_page.py` (a new section
+only), `src/wasel_runtime/http.py` (one new route), new `src/wasel_runtime/test_results_page.py`,
+new `tests/integration/test_operations_test_results.py`, `README.md`. Moustafa's sections are not
+changed. Bases: app `f044d6e`, workspace `f0e50c7`.
+
 ## Scorecard into the app, step 3 (results stored) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, build step 3". New app tables (schema 30) for scorecard runs, story tries and graded
