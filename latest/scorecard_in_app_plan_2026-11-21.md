@@ -58,6 +58,12 @@ their own simulated company and temporary stores, never the real service's data.
 story to their endings with stand-in models (as the workspace tests do now); the moved story setup
 is shared by the play tool; then **one paid quick set (1 try, about USD 0.08)** run from the app
 gives results in line with the last workspace runs. That run needs the owner's go-ahead.
+**Status 2026-11-21: built offline** (app `b5c76d0`, full suite 2,591 pass). `wasel_runtime/evaluation/`:
+stories and quick set (package data), `session.py` (story setup and one-process play), `people.py`,
+`runner.py`, `grader.py` with `grader_prompt.md`, `__main__.py`; `examples/scorecard-grader.toml`;
+16 app tests (report, quiet-watch and decision stories played to their endings; grading;
+command). The workspace runner, grader readers and play tool use the app's stories, checks,
+setup and people. **Waiting:** the paid confirmation run (about USD 0.08).
 
 ### Step 3 — results stored in the app (free)
 

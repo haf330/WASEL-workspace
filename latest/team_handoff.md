@@ -137,6 +137,18 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard into the app, step 2: stories, session, runner, people, grader — 2026-11-21 (haf330), reservation closed
+
+Owner: "Yes, start step 2". App `b5c76d0` (full suite 2,591 pass), `wasel_runtime/evaluation/`: the 37 stories and quick set,
+`session.py` (builds the story's order on its own simulated company and plays it in one process),
+`people.py` (model-played people), `runner.py` (stopping points, scripts, clock, scoring, report,
+wording), `grader.py` + `grader_prompt.md` (grading core), `__main__.py`
+(`python -m wasel_runtime.evaluation list|run --live [--grade]`), `examples/scorecard-grader.toml`;
+16 new app tests. Workspace: stories and grader prompt removed (read from the app); `people.py`
+re-exports the app's; the play tool's story setup is the app's; the workspace grader keeps only
+its readers. Not done: the paid confirmation run (about USD 0.08), then steps 3–4.
+**For Moustafa:** stories now live in `WASEL/src/wasel_runtime/evaluation/stories/`.
+
 ## Scorecard into the app, step 1: checks — 2026-11-21 (haf330), reservation closed
 
 Owner approved the plan ("Approve all five"). App `c7c6fe7` (full suite 2,575 pass): the code checks now live in the app as

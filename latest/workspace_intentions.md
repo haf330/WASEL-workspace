@@ -21,6 +21,9 @@ Offline tests only; the paid confirmation run waits for the owner. **Reserves (a
 (workspace):** `experiments/scorecard/` (runner, grader, people use, stories removed),
 `experiments/coordination-play/people.py`, `test_play.py`. Bases: app `c7c6fe7`, workspace `5507748`.
 
+**Result:** built offline; see the handoff for commits and the full suite. Paid confirmation run
+not done (waits for the owner). Reservation closed.
+
 ## Scorecard into the app, step 1 (checks) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Approve all five" (`scorecard_in_app_plan_2026-11-21.md`). Step 1: the scorecard's code

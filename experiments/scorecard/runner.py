@@ -35,8 +35,9 @@ import people as played  # noqa: E402
 import play as tool  # noqa: E402
 from wasel_core.evaluation import checks  # noqa: E402
 
-STORIES = HERE / "stories"
-QUICK = HERE / "quick_set.json"
+# The stories and quick set live in the app since 2026-11-21 (`wasel_runtime.evaluation`).
+STORIES = ROOT / "WASEL/src/wasel_runtime/evaluation/stories"
+QUICK = STORIES / "quick_set.json"
 OUTPUT = ROOT / "scratch/scorecard"
 MAX_ROUNDS = 30
 ROLE = {
@@ -52,6 +53,7 @@ def load_stories(names: str = "all", folder: Path = STORIES) -> list[dict]:
     stories = {
         path.stem: json.loads(path.read_text(encoding="utf-8"))
         for path in sorted(folder.glob("*.json"))
+        if path.name != QUICK.name
     }
     if names == "all":
         return list(stories.values())

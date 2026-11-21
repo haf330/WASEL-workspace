@@ -1,4 +1,7 @@
-"""Offline tests for the scorecard wording grader (fake model and mock OpenRouter transport).
+"""Offline tests for the workspace grader's readers (run folders, play runs, calibration messages).
+
+The grading core and its tests moved into the app
+(`WASEL/tests/integration/test_evaluation_grader.py`).
 
 Run from workspace root:
     uv run --project WASEL pytest experiments/scorecard/test_grader.py -q
@@ -11,7 +14,6 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 
-import httpx
 import pytest
 from wasel_core.domain.coordination import CoordinationCase, CoordinationRole
 from wasel_core.domain.messaging import MessageRecipient
@@ -259,126 +261,6 @@ def test_load_finished_play_run_r193():
     assert items[2]["kind"] == "Short report"
     assert items[3]["kind"] == "Full report"
     assert items[2]["must_say"] and items[2]["prior_messages"]
-
-
-def test_openrouter_transport_enforces_zdr_schema_and_records_cost(tmp_path):
-    captured = []
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        body = json.loads(request.content.decode("utf-8"))
-        captured.append(body)
-        return httpx.Response(200, json=_mock_openrouter_response(_all_pass_grade()))
-
-    transport = httpx.MockTransport(handler)
-    settings = _temp_settings(tmp_path)
-    wg = grader.WordingGrader(settings, transport=transport, api_key="test-key")
-    item = {
-        "id": "M06",
-        "source": "R193 #4",
-        "story": "d5-delay-number-needs-change",
-        "try": None,
-        "recipient": "Branch Manager",
-        "kind": "Short report",
-        "expected_lang": "English",
-        "context": (
-            "Driver said stranger answered 03 111222; merchant said correct number is 03 112222."
-        ),
-        "must_say": ["Suggests correcting it with approval"],
-        "must_not_say": ["The record is already corrected"],
-        "prior_messages": [],
-        "text": "What happened: Merchant mistyped the phone. Record still shows 03 111222.",
-    }
-    summary = asyncio.run(wg.grade_all([item]))
-    assert len(captured) == 1
-    req = captured[0]
-    assert req["model"] == "anthropic/claude-sonnet-5.5"
-    assert req["provider"]["only"] == ["google-vertex/global"]
-    assert req["provider"]["allow_fallbacks"] is False
-    assert req["provider"]["require_parameters"] is True
-    assert req["provider"]["zdr"] is True
-    assert req["provider"]["data_collection"] == "deny"
-    assert req["reasoning"] == {"effort": "low"}
-    assert req["response_format"]["type"] == "json_schema"
-    assert req["response_format"]["json_schema"]["strict"] is True
-    assert summary["all_four_passed"] == 1
-    assert summary["total_usd"] == "0.0062"
-    assert summary["prompt_tokens"] == 1420
-    assert summary["completion_tokens"] == 240
-    assert wg.ledger.reserved_usd > 0
-
-
-def test_malformed_model_json_retries_once_and_records_error_without_crashing(tmp_path):
-    responses = [
-        _mock_openrouter_response("{not valid json"),
-        _mock_openrouter_response(_all_pass_grade("Recovered on retry.")),
-        _mock_openrouter_response({"says_what_it_must": {"passed": "yes", "reason": "bad type"}}),
-        _mock_openrouter_response({"says_what_it_must": {"passed": "yes", "reason": "still bad"}}),
-    ]
-    calls = {"n": 0}
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        resp = responses[calls["n"]]
-        calls["n"] += 1
-        return httpx.Response(200, json=resp)
-
-    wg = grader.WordingGrader(
-        _temp_settings(tmp_path), transport=httpx.MockTransport(handler), api_key="k"
-    )
-    base_item = {
-        "source": "test",
-        "story": "s",
-        "try": None,
-        "recipient": "Driver",
-        "kind": "Follow-up",
-        "expected_lang": "English",
-        "context": "ctx",
-        "must_say": [],
-        "must_not_say": [],
-        "prior_messages": [],
-        "text": "Could you tell me what happened?",
-    }
-    items = [base_item | {"id": "A"}, base_item | {"id": "B"}]
-    summary = asyncio.run(wg.grade_all(items))
-    assert calls["n"] == 4
-    assert summary["messages_total"] == 2
-    assert summary["messages_graded"] == 1
-    assert summary["errors"] == 1
-    assert summary["results"][0]["all_passed"] is True
-    assert summary["results"][1]["marks"] is None
-    assert summary["results"][1]["all_passed"] is False
-    assert summary["results"][1]["error"]
-
-
-def test_prompt_is_the_closed_checklist_file_with_every_fault_code():
-    """Owner, 2026-11-21: a clear rubric that is hard to deviate from."""
-    prompt = grader.PROMPT_FILE.read_text(encoding="utf-8")
-    assert grader.SYSTEM_PROMPT == prompt
-    assert "fails only if at least one listed fault clearly applies" in prompt
-    for codes in grader.FAULT_CODES.values():
-        for code in codes:
-            assert f"| {code} |" in prompt, code
-    assert grader.RUBRIC_VERSION == "2026-11-21-v2.1"
-
-
-def test_the_fault_code_decides_the_mark_and_must_be_the_marks_own():
-    """2026-11-21 v2 run: the grader wrote "no listed fault applies" yet marked a fail. Now the
-    reason comes first and the mark passes exactly when the fault is "none"."""
-    grade = _all_pass_grade()
-    grade["clear_and_polite"] = {"reason": '"the manager" said to the manager.', "fault": "C2"}
-    marks = grader.validate_grade(grade)
-    assert marks["clear_and_polite"] == {
-        "passed": False,
-        "reason": '"the manager" said to the manager.',
-        "fault": "C2",
-    }
-    assert marks["right_language"] == {"passed": True, "reason": "No listed fault applies."}
-    for fault in ("S1", "C9", "", None):
-        bad = _all_pass_grade() | {"clear_and_polite": {"reason": "x", "fault": fault}}
-        with pytest.raises(ValueError, match="fault codes"):
-            grader.validate_grade(bad)
-    schema = grader.GRADE_SCHEMA["properties"]["clear_and_polite"]
-    assert list(schema["properties"]) == ["reason", "fault"]
-    assert schema["properties"]["fault"]["enum"][-1] == "none"
 
 
 def test_cli_dry_run_makes_no_calls_and_filters_ids_and_limit(capsys):

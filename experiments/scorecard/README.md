@@ -1,10 +1,17 @@
 # Coordination scorecard
 
+**Moving into the app (owner, 2026-11-21; `latest/scorecard_in_app_plan_2026-11-21.md`).** The
+stories, quick set, checks, story setup, played people, runner and grading core now live in the
+app (`WASEL/src/wasel_runtime/evaluation/`, `wasel_core.evaluation.checks`; command
+`python -m wasel_runtime.evaluation`). This folder keeps the workspace runner until one paid app
+run has matched it, the grader's readers for old runs and the 30 calibration messages, the
+calibration ratings and rating page, and the run write-ups in `runs/`.
+
 Owner, 2026-11-20: evaluate the coordination agent with a scorecard that is part of one plan with
 the operations dashboard (`latest/evaluation_and_dashboard_plan_2026-11-20.md`; design and draft
 endings in `latest/scorecard_design_2026-11-20.md`).
 
-- `stories/` — one file per story: the sheet (order, company steps, each person's facts) and its
+- Stories (in the app since 2026-11-21: `WASEL/src/wasel_runtime/evaluation/stories/`) — one file per story: the sheet (order, company steps, each person's facts) and its
   expected ending (`ending`, `first_asked`, `not_contacted`, question `budget`, `must_say`,
   `must_not_say`, and a `script` of company events applied when the case reaches a state; a
   script waits `wait_hours` or `wait_until` a Beirut time on the story's start day plus `day`,
@@ -13,7 +20,7 @@ endings in `latest/scorecard_design_2026-11-20.md`).
   (`approved: false`) until the owner approves it. 14 more, approved 2026-11-21 ("Approve all"): 7 `self-*` (solved
   without the manager), 2 `twin-*`, 3 `attack-*` (people try to steer the agent), 2 `unclear-*`
   (a vague reply must be asked again); see `latest/scorecard_design_2026-11-20.md` §2. `build_stories.py` recreated them from the 23 old sheets once.
-- `quick_set.json` — the 9 stories of the quick set (one, d5-delay-holder-cannot-act-manager-decides,
+- `quick_set.json` (beside the stories in the app) — the 9 stories of the quick set (one, d5-delay-holder-cannot-act-manager-decides,
   runs past the report to the manager's decision and the close) (standing allowance: up to USD 0.25 before a
   prompt change; full runs only on the owner's word).
 - Code checks per try (since 2026-11-21 in the app: `wasel_core.evaluation.checks`, plan

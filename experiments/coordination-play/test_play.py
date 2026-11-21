@@ -596,41 +596,6 @@ def test_auto_stops_once_its_until_check_is_true(folder, models, records):
     assert nobody.seen == []
 
 
-def test_played_people_give_every_relevant_fact_and_never_repeat_a_decision():
-    """2026-11-21 baseline: people withheld or denied facts their sheet gives."""
-    prompt = tool.played.PROMPT
-    assert "give every fact in what you know that bears on that matter" in prompt
-    assert "Say you do not know only for things what you know does not cover" in prompt
-    assert "answer only what you know covers" not in prompt
-    assert "never give it again" in prompt and "Never make up a fact" in prompt
-    # 2026-11-21 runs: merchants said "I can't ask them", which no sheet says.
-    assert "Never invent that you cannot do something" in prompt
-    # 2026-11-21 rerun: sheets rarely cover the details check, and "I can't confirm" replies
-    # sent the agent chasing details nobody disputed.
-    assert "say they\n  match what you have" in prompt and "Do not say you cannot confirm" in prompt
-
-
-def test_played_people_read_sheet_times_from_the_day_the_facts_describe():
-    """2026-11-21: a driver told "tomorrow at 10:00" denied it the next day, reading
-    "tomorrow" from now."""
-    people = tool.played.ModelPeople.__new__(tool.played.ModelPeople)  # no settings, no calls
-    people.replies = 0
-    prompts = []
-
-    async def call(system, user):
-        prompts.append(system)
-        return {"reply": "ok"}
-
-    people._call = call
-    sheet = {"language": "English", "facts": "Tomorrow at 10:00 you call.", "behaviour": "Short."}
-    begun = "Thursday 2026-11-26 10:15"
-    asyncio.run(people.answer("Driver", sheet, [], "Friday 2026-11-27 10:30", known_on=begun))
-    asyncio.run(people.answer("Driver", sheet, [], "Friday 2026-11-27 10:30"))
-    assert "true at Thursday 2026-11-26 10:15" in prompts[0] and "not from now" in prompts[0]
-    assert "has happened once that time is" in prompts[0]
-    assert "situation when the conversation starts" in prompts[1]
-
-
 def test_saved_model_inputs_reach_the_run_record_on_finish(folder, models, records, monkeypatch):
     """Owner, 2026-11-20: R197 lost its model inputs; `--save-inputs` keeps every one."""
     play = tool.Play.create(
