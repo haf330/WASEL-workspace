@@ -1,5 +1,21 @@
 # Stage 4 coordination discussion
 
+## M152 — four fixes from the quick-set rerun, 2026-11-21
+
+Owner (Moustafa's session): "Yes, as recommended", for the four agent problems in
+`experiments/scorecard/runs/2026-11-21-quick-rerun.md`. (1) Report dropped the driver's morning
+route: prompt, `write_report.md` gives each person's limit on its own and names a clash when the
+customer's and driver's times do not overlap. (2) Open follow-up to an evasive "No answer":
+prompt, `decide.md` asks one direct question (did you call, which number, is the parcel with you)
+when a reply only repeats the record's reason. (3) "Ask WASEL to seek…" after WASEL asked: code,
+a suggestion naming WASEL with someone WASEL already asked is sent back to the writer (a word
+match; a paraphrase without "WASEL" passes), plus one prompt line. (4) English details-check
+line in an Arabic message: code, the line follows the question's language. Not changed: report
+format, question budget, story endings.
+
+**Built** app `6a9f1ef`; 3 new tests fail on `af0f751`; full suite 2,561 pass. Quick set, 1 try:
+5 of 8 on code checks; see `experiments/scorecard/runs/2026-11-21-quick-after-fixes.md`.
+
 ## M151 — the follow-up asks only people it can contact, 2026-11-20
 
 Owner (Moustafa's session), fix 5 of the R197–R198 list: "Yes, prompt + message". In R200 the

@@ -28,7 +28,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `af0f751`. Read workspace `main` from Git.
+Application `main` is at `6a9f1ef`. Read workspace `main` from Git.
+
+## Four quick-set agent problems fixed (M152) — 2026-11-21 (Moustafa), reservation closed
+
+Owner: "Yes, as recommended". App `6a9f1ef`: the details-check reminder follows the question's
+language (code); a suggestion naming WASEL with someone WASEL already asked is sent back to the
+report writer (code, word match); report instructions give each person's limit and name a time
+clash; decide asks a direct question after a bare "No answer". 3 new tests fail on `af0f751`;
+full suite 2,561 pass. Quick set, 1 try, USD 0.066: **5 of 8** on code checks (rerun 8 of 8).
+The targeted fixes showed in their stories (driver's route in the limits; "Did you call the
+customer, and if so, which number?" found the unloaded parcel; no "Ask WASEL"). New failures:
+refused-both-firm and parcel-never-with-driver **stalled**: the merchant's first message held
+only the details check, and the decider tried three times to ask them before they replied
+("has not answered your last question yet"), which flags the case to staff; no-answer-bad-hour
+asked the driver 3 times (limit 2). Not decided: how to fix the stall. Run note:
+`experiments/scorecard/runs/2026-11-21-quick-after-fixes.md`. **For haf330:** `ModelCalls.ask`
+and `_call` take an optional `check`.
 
 ## Scorecard wording grader built and 5-message live check passed — 2026-11-21 (Moustafa), reservation closed
 

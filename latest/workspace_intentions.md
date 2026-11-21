@@ -50,6 +50,10 @@ call and its suggestion check), `investigation/prompts/write_report.md`, `decide
 operations page, case storage, report format, question budget, approved story endings, the
 grading model, the 7 new stories and the dashboard. Bases: app `af0f751`, workspace `8bf1ffa`.
 
+**Result:** owner "Yes, as recommended" (M152). App `6a9f1ef`; full suite 2,561 pass. Quick set
+USD 0.066, 5 of 8 on code checks (two stalls on a pending details check, one question over budget).
+Reservation closed.
+
 ## Operations case list and timeline — reservation, 2026-11-21 (Moustafa)
 
 Both repos use dedicated worktrees on `codex/operations-case-view`, from app
