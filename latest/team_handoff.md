@@ -137,6 +137,14 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Grader v2.1 calibration — 2026-11-21 (haf330)
+
+v2.1 on the 30 messages: **116 of 120 marks agree** (v1 105, v2 108), kappa 0.79–1.00 by mark,
+USD 0.32, 0 errors; message level 29 of 30. Left: M09 must-not-say missed (still fails N2), M07 role
+swap not counted as invented (still fails S9, C2), M24 a fair extra fail, M21 a rating stricter
+than the rubric. Still informational: ratings are Claude's (owner-delegated) and the grader's own
+consistency is unmeasured. `experiments/scorecard/runs/2026-11-21-grader-v21-calibration.md`.
+
 ## Grader v2 run and v2.1 fix — 2026-11-21 (haf330)
 
 v2 on the 30 messages: **108 of 120** (v1 105), USD 0.28. Flaw: in 7 marks the reason says no fault

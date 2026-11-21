@@ -12,6 +12,9 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, run it". One paid run of the wording grader with rubric v2.1 on the 30 calibration
 messages (about USD 0.28), compared with `calibration_ratings.csv`, v1 and v2. No grader change.
 
+**Result:** USD 0.32, 0 errors, **116 of 120** marks agree (v1 105, v2 108); no reason/verdict
+contradictions. See `experiments/scorecard/runs/2026-11-21-grader-v21-calibration.md`.
+
 ## Grader v2 calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader with rubric v2 on the 30 calibration
