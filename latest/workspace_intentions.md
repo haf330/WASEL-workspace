@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Wait for another person's pending answer before a follow-up — intention, 2026-11-21 (Moustafa)
+
+Owner: "Yes, add it" (after the no-answer-bad-hour retest). Add one decider prompt line: before
+following up with one person, wait for another person's pending answer that could change the
+question, then put what is still needed in that one message. Check: coordination tests, then
+no-answer-bad-hour 3 tries plus refused-both-firm and parcel-never-with-driver 1 try (about
+USD 0.05). Base app `1a0fa29`, workspace `22617d3`. Not changed: story budgets, endings, report
+format. **Reserves:** app `src/wasel_core/coordination/investigation/prompts/decide.md`,
+`docs/coordination.md`, `README.md`; workspace M154 in `latest/stage4_coordination_discussion.md`,
+`latest/team_handoff.md`, `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`.
+
 ## Retest no-answer-bad-hour's third driver question — intention, 2026-11-21 (Moustafa)
 
 Owner: "Retest the extra question". In the quick set after M152 the story asked the driver 3
