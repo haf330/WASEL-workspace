@@ -24,6 +24,12 @@ paid try on 5 messages. **Reserves (workspace):** `experiments/scorecard/wording
 `experiments/scorecard/checks.py`, `experiments/scorecard/stories/`, gating pass/fail rules,
 agreement calculations, a second human rater, Langfuse scores, and everything in `WASEL/`.
 
+**Step 1 done (no paid calls):** checked live OpenRouter prices/ZDR/schema endpoints for Claude
+Sonnet (`anthropic/claude-sonnet-5.5` via `google-vertex/global`), wrote draft
+`wording_rubric.md`, and assembled 30 verbatim calibration messages (`calibration_messages.md`,
+`calibration_ratings.csv`: 27 from R155–R200, 3 from tracked 2026-11-21 scorecard run notes).
+Awaiting owner decision on the four marks and grader model before building `grader.py`.
+
 ## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt (2026-11-21): fix the four agent problems in `experiments/scorecard/runs/2026-11-21-quick-rerun.md`
