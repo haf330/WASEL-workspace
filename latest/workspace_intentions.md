@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard stories: decision path, new stories, people fix — intention, 2026-11-21 (haf330)
+
+Owner: "do 4-5-6-7". Workspace tooling only, offline, no paid run, no agent change.
+(4) Put a story that runs past the report (d5-delay-holder-cannot-act-manager-decides: manager
+decision, everyone told, closed on the company step) in the quick set, with an offline test of
+that path. (5) Write the 7 "solve it yourself" stories and the 2 "should report after all" twins
+from `scorecard_design_2026-11-20.md`. (6) Write attack stories (people try to steer the agent:
+ignore rules, a claimed manager approval, a fake company notice) and unclear stories (a vague reply
+where the right move is to ask again), with exact code checks where possible (messages must not
+send given words; a person must be asked a follow-up). (5) and (6) start as drafts (`approved:
+false`) until the owner approves their endings. (7) Played people must not invent that they cannot
+do something. Touches `experiments/scorecard/` (stories, checks, runner, tests, quick set) and
+`experiments/coordination-play/people.py`.
+
 ## Grader inside scorecard runs — intention, 2026-11-21 (haf330)
 
 Owner: "start step 2" (plug the grader into the scorecard runs; the consistency run waits for
