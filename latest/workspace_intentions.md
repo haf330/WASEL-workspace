@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Evaluation scorecard, build — intention, 2026-11-21 (haf330)
+
+Owner: "Build the scorecard". Workspace tooling in `experiments/scorecard/`: one file per story
+(the 23 sheets with their **draft** expected endings, marked unapproved), code rule checks and
+end-state checks, a runner that plays each story k times with model-played people (M145) and
+reports pass^k, pass@k and consistency, and offline tests with scripted models. No paid run and
+no scoring of unapproved endings; the grading model comes after its price and terms check.
+Bases: app `c477c7b`, workspace `451fa9d`.
+
 ## Tracing 2g and the Windows failures — intention and result, 2026-11-21 (haf330)
 
 Owner: "continue" (after 2f). Fix the Windows-only tracing test failures Moustafa reported, add the
