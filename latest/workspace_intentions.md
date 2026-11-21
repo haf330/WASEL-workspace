@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard into the app, step 1 (checks) — intention and file reservation, 2026-11-21 (haf330)
+
+Owner: "Approve all five" (`scorecard_in_app_plan_2026-11-21.md`). Step 1: the scorecard's code
+checks move to the app as `wasel_core/evaluation/checks.py` (pure code, same behaviour) with unit
+tests; the workspace scorecard imports them from the app. No agent, prompt or behaviour change.
+**Reserves (app):** new `src/wasel_core/evaluation/`, new `tests/unit/test_evaluation_checks.py`,
+`README.md` (a short section). **Reserves (workspace):** `experiments/scorecard/checks.py`,
+`experiments/scorecard/test_scorecard.py`. Bases: app `6622f84`, workspace `275a2dc`.
+
 ## Scorecard into the app: plan — intention, 2026-11-21 (haf330)
 
 Owner, 2026-11-21: "Move it into the app" (the scorecard: stories, checks, runner, test people,

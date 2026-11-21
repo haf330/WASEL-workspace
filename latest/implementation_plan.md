@@ -244,7 +244,8 @@ Owner, 2026-11-20: evaluation and the dashboard are planned together ("these two
 interconnected"); joint draft: `evaluation_and_dashboard_plan_2026-11-20.md`.
 Owner, 2026-11-21: the scorecard moves from the workspace into the app ("Move it into the app"),
 so the dashboard reads test results from the app; plan first ("Plan all steps first"):
-`scorecard_in_app_plan_2026-11-21.md` (choices C1–C5 await approval; nothing built yet).
+`scorecard_in_app_plan_2026-11-21.md`; choices C1–C5 approved as recommended ("Approve all
+five", 2026-11-21).
 
 **Company questions:** `questions_for_talabetak.md` now leads with six coordination
 handover topics and links `talabetak-coordination-package/`: requested APIs/events,

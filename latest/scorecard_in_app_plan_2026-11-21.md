@@ -1,4 +1,6 @@
-# Moving the scorecard into the app — plan for approval, 2026-11-21
+# Moving the scorecard into the app — plan, 2026-11-21
+
+**Approved** (owner, 2026-11-21: "Approve all five"): choices C1–C5 as recommended.
 
 Owner, 2026-11-21: "Move it into the app" (stories, checks, runner, test people, grader), so the
 operations dashboard reads test results from the app itself; then "Plan all steps first".
