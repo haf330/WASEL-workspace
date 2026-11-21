@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Grader prompt as a closed checklist — intention, 2026-11-21 (haf330)
+
+Owner: "the grader should have a clear rubric that is hard to deviate from" … "Yes, rewrite it".
+Rewrite the wording grader's prompt (`experiments/scorecard/grader.py`) and `wording_rubric.md`:
+the same four approved marks, but each a closed list of numbered faults with exact tests; a mark
+fails only when a listed fault applies and the reason names it; checks scoped by message type
+(question, reminder, decision message, report); a list of code-added lines that never count; neutral
+wording; examples not taken from the 30 calibration messages. Bump the rubric version, keep
+offline tests passing. No paid run in this step.
+
 ## Grader calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader on the 30 calibration messages (about
