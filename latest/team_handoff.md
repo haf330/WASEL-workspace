@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `9c241c6` (stuck coordination messages shown to staff). Read workspace `main` from Git.
 
+## Tracing 2e and 2h — 2026-11-21 (haf330), reservation closed
+
+App `cd95af0` (2e): inside a case wake, `agent_call:<name>` (answer gist, corrections as
+events), `act:<next>` (refused with the rule's reason), `tool:<name>` (refused, not failed).
+App `16becf4` (2h): spans also go to Langfuse's EU cloud over OpenTelemetry HTTP when
+`LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set (`.env`, read by `serve`, or the container
+environment; `docker-compose.yml` forwards them); otherwise nothing is sent; separate batch,
+failures counted on `/health` and the operations page. New dependency
+`opentelemetry-exporter-otlp-proto-http`. Tested against a local stand-in; the real Langfuse
+check waits for the keys. Tracing step 2 is complete. 2,560 tests pass.
+
 ## Coordination scorecard built (offline) — 2026-11-21 (haf330)
 
 Workspace `981af62`: `experiments/scorecard/` — one file per story (23, draft endings, unapproved),

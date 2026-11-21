@@ -70,10 +70,10 @@ them directly; WASEL's own fields use `wasel.*` names.
 | **2b** | Every model call and its tries and fallbacks, at the shared model connection; order-chat model routes; pickup model. **Done** (app `c6e9604`) | `geography/openrouter.py`, `coordination_agent.py` (model class only), `intake_turn.py`, `pickup_conversation.py` | medium |
 | **2c** | Outside calls: company API, map services, message sends and delivery results. **Done** (app `99bd6d2`); delivery results arriving later come with the entry points (2d) | `company_api/client.py`, `geography/http.py`, `coordination/messages.py`, channel adapters | medium |
 | **2d** | Entry points and context crossing: channel events, front-door turns and bursts, service loops, thread pools, plus the links saved on deadlines, jobs and sends (database change). **Done** (app `a8681d0`, haf330 per owner); recording on by default; links on deadlines and jobs (schema 28); delivery results arriving later not linked yet | `http.py`, `front_door.py`, `service.py`, memory schema | large |
-| **2e** | Inside the coordination agent: wakes, decision steps, tool calls, readers, answer checks, rule checks | `coordination/agent.py`, `coordination/tools.py`, `coordination/investigation/` | large |
+| **2e** | Inside the coordination agent: wakes, decision steps, tool calls, readers, answer checks, rule checks. **Done** (app `cd95af0`) | `coordination/agent.py`, `coordination/tools.py`, `coordination/investigation/` | large |
 | **2f** | Inside order chat, pickup and confirmed-order jobs. **Done** (app `9676243`; pickup test and a flush race fix in `a18d528`) | `order_task.py`, `pickup_task.py`, `confirmed_orders.py` | medium |
 | **2g** | Recording-failure counter on `/health` and the operations page; overhead measured in the load test. **Done** (app `c477c7b`): offline S1–S4 on vs off, median turn 1.040 s vs 1.041 s (the acceptance run, not the load runners) | `operations.py`, load test | small |
-| **2h** | Langfuse export switch (when keys exist) | tracing module, settings | small |
+| **2h** | Langfuse export switch (when keys exist). **Done** (app `16becf4`), off until the owner adds the keys; tested against a local stand-in | tracing module, settings | small |
 
 Each increment: offline tests (including one per failure path it covers), full suite, docs,
 records, its own commit. After 2b the existing failure tests start checking names and first

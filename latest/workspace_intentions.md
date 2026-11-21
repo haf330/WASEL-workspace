@@ -17,6 +17,8 @@ readers and the report writer, with the stage and wake reason; failures named. *
 off until the owner adds the keys, tested against a local stand-in; spans still kept locally.
 Offline tests only. Bases: app `c477c7b`, workspace `2a66b40`.
 
+**Result:** 2e app `cd95af0`, 2h app `16becf4`; 2,560 tests pass. Reservation closed.
+
 ## Evaluation scorecard, build — intention, 2026-11-21 (haf330)
 
 Owner: "Build the scorecard". Workspace tooling in `experiments/scorecard/`: one file per story
