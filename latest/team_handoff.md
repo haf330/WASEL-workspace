@@ -137,6 +137,15 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Quick set after the setup fixes — 2026-11-21 evening (haf330)
+
+App `6622f84`, workspace `a5cc4bd`, 1 try: **5 of 8 on code checks**, content about 7 of 8 by hand,
+USD 0.08 (`experiments/scorecard/runs/2026-11-21-quick-after-setup-fixes.md`). Both setup fixes
+worked. Failures are all the question budget: repeated and blunt asks of the merchant
+(refused-both-firm, phone-company-record-wrong; real agent problem), and parcel-never-with-driver,
+whose evasive driver needs at least 3 questions against a budget of 2 (owner's call). Open people
+fault: a played driver said "I don’t know" to a later event its sheet covers.
+
 ## Scorecard test-setup fixes and quick-set rerun — 2026-11-21 (haf330)
 
 Workspace `87b354f`: `Play.auto(until=…)` stops people answering at the story's stopping point;

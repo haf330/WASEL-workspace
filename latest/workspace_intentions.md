@@ -12,6 +12,9 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, run it". One paid quick-set run (8 stories, 1 try, about USD 0.06) to check the
 story-clock and details-check fixes. No product or agent change. Transcripts read and recorded.
 
+**Result:** 5 of 8 on code checks (all three failures the question budget), content about 7 of 8
+by hand, USD 0.08; see `experiments/scorecard/runs/2026-11-21-quick-after-setup-fixes.md`.
+
 ## Scorecard setup: story clock and the details check — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, fix them". Workspace tooling only, no product or agent change, no paid run.
