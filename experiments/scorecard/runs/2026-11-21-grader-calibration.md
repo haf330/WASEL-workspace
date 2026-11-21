@@ -33,6 +33,9 @@ disagreements are almost all extra failures: it is **stricter** than the rater.
   context, although the run had it; M03 because the context does not say the merchant contacts
   the customer on 03 112222.
 
+**Correction (owner, same day):** M05 clear and polite is fail (the owner's pass was a mistake).
+With it the grader agrees on 105 of 120 marks; clear and polite 23/30.
+
 ## Limits of this check
 
 1. **The ratings are Claude's, not the owner's.** This shows the grader agrees with another model

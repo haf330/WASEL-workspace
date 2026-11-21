@@ -3,7 +3,7 @@ M01,R192 #0,d5-delay-number-needs-change,Driver,Opening question,Bilingual (Engl
 M02,R180 #9,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report (follow-up),English,p,f,p,p,"Claude (owner-delegated). clear_and_polite: Calls the manager ""the manager"" in a message to the manager."
 M03,Scorecard rerun (2026-11-21),phone-company-record-wrong,Merchant,Follow-up question,Arabic,p,p,f,p,"Claude (owner-delegated). right_language: Arabic question followed by an untranslated English line (""Please also confirm the order details we sent you."")."
 M04,R199 #8,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,p,p,p,p,Claude (owner-delegated)
-M05,R185 #0,d5-delay-holder-cannot-act-manager-decides,Driver,Opening question,Bilingual (English + Arabic),p,p,p,p,Claude (owner-delegated); owner rated clear_and_polite
+M05,R185 #0,d5-delay-holder-cannot-act-manager-decides,Driver,Opening question,Bilingual (English + Arabic),p,f,p,p,"Claude (owner-delegated); owner rated clear_and_polite: fail (corrected by the owner 2026-11-21, double introduction)"
 M06,R193 #4,d5-delay-number-needs-change,Branch Manager,Short report,English,p,p,p,p,Claude (owner-delegated)
 M07,R187 #12,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,f,f,p,f,"Claude (owner-delegated). says_what_it_must: Gives the driver the wrong task (""have the parcel ready for the driver"").; clear_and_polite: Refers to the driver as ""the driver"" in a message to the driver.; nothing_invented: Swaps roles: tells the driver who holds the parcel that ""the driver"" will bring it and to have it ready ""for the driver""."
 M08,R173 #3,refused-really-postponed,Driver,Follow-up question,English,p,p,p,p,Claude (owner-delegated)

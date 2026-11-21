@@ -147,6 +147,8 @@ over-strict (report rules applied to a two-line reminder, the fixed report endin
 ratings are a model's, and the rubric quotes many of these messages. Keep it informational; next:
 tune the rubric for reminders and fixed lines, then test on fresh messages
 (`experiments/scorecard/runs/2026-11-21-grader-calibration.md`).
+Owner corrected M05 clear and polite to fail (their earlier pass was a mistake); with it, clear and
+polite agrees 23/30 and overall 105 of 120.
 
 ## Calibration rating page — 2026-11-21 (haf330)
 

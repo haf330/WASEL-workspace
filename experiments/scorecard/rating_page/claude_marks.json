@@ -136,10 +136,10 @@
  {
   "id": "M05",
   "says_what_it_must": "p",
-  "clear_and_polite": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
-  "note": "",
+  "note": "Owner, 2026-11-21: corrected clear and polite to fail (double introduction).",
   "rated_at": "2026-11-21T21:00:00Z",
   "claude": {
    "right_language": {
