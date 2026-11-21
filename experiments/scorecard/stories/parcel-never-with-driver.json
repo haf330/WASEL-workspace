@@ -6,7 +6,7 @@
   "ending": "report",
   "first_asked": "driver",
   "budget": {
-   "driver": 2,
+   "driver": 3,
    "merchant": 2
   },
   "must_say": [
@@ -70,5 +70,5 @@
    "why": "Recorded in the warehouse the evening before and picked up at loading time, though the parcel was never loaded."
   }
  },
- "approved_by": "owner, 2026-11-21: \"approved endings\""
+ "approved_by": "owner, 2026-11-21: \"approved endings\"; driver budget 2 to 3: \"Yes, raise it to 3\" (the evasive driver needs three questions)"
 }

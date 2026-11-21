@@ -137,6 +137,13 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Story budget and played people's day — 2026-11-21 (haf330)
+
+Owner: "Yes, raise it to 3 and fix the test person" (agent architecture to be revised later, so
+no agent fix now). parcel-never-with-driver's driver budget is 3. Played people now get the day
+their facts describe (`known_on`), so a sheet's "tomorrow at 10:00" is read from the story's
+start, and a fact about a later time counts once that time has passed. Offline only.
+
 ## Quick set after the setup fixes — 2026-11-21 evening (haf330)
 
 App `6622f84`, workspace `a5cc4bd`, 1 try: **5 of 8 on code checks**, content about 7 of 8 by hand,

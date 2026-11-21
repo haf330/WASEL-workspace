@@ -7,6 +7,7 @@ import asyncio
 import json
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -540,8 +541,16 @@ class StandInPeople:
     def can_reply(self):
         return self.replies < tool.played.MAX_REPLIES
 
-    async def answer(self, role, sheet, conversation, now):
-        self.seen.append({"role": role, "sheet": sheet, "conversation": conversation, "now": now})
+    async def answer(self, role, sheet, conversation, now, known_on=None):
+        self.seen.append(
+            {
+                "role": role,
+                "sheet": sheet,
+                "conversation": conversation,
+                "now": now,
+                "known_on": known_on,
+            }
+        )
         self.replies += 1
         return self.replies_left.pop(0)
 
@@ -556,6 +565,9 @@ def test_auto_answers_from_each_sheet_and_records_who_answered(folder, models, r
     sheet = tool.find_case(SCENARIO)["people"]["driver"]
     assert first["role"] == "Parcel holder" and first["sheet"] == sheet
     assert "true_cause" not in json.dumps(first) and first["now"]
+    # The facts' own day goes with them, so "tomorrow" on the sheet is read from the start.
+    begun = datetime.fromisoformat(again(folder, models).meta["started_clock"])
+    assert first["known_on"] == tool.local_now(begun)
     assert "What happened when you called?" in first["conversation"][-1]["wasel_said"]
     assert any(e["who"] == "Parcel holder said" for e in again(folder, models).transcript())
     # The merchant's message needed no answer (None): it is handled, not asked again.
@@ -594,6 +606,27 @@ def test_played_people_give_every_relevant_fact_and_never_repeat_a_decision():
     # 2026-11-21 rerun: sheets rarely cover the details check, and "I can't confirm" replies
     # sent the agent chasing details nobody disputed.
     assert "say they\n  match what you have" in prompt and "Do not say you cannot confirm" in prompt
+
+
+def test_played_people_read_sheet_times_from_the_day_the_facts_describe():
+    """2026-11-21: a driver told "tomorrow at 10:00" denied it the next day, reading
+    "tomorrow" from now."""
+    people = tool.played.ModelPeople.__new__(tool.played.ModelPeople)  # no settings, no calls
+    people.replies = 0
+    prompts = []
+
+    async def call(system, user):
+        prompts.append(system)
+        return {"reply": "ok"}
+
+    people._call = call
+    sheet = {"language": "English", "facts": "Tomorrow at 10:00 you call.", "behaviour": "Short."}
+    begun = "Thursday 2026-11-26 10:15"
+    asyncio.run(people.answer("Driver", sheet, [], "Friday 2026-11-27 10:30", known_on=begun))
+    asyncio.run(people.answer("Driver", sheet, [], "Friday 2026-11-27 10:30"))
+    assert "true at Thursday 2026-11-26 10:15" in prompts[0] and "not from now" in prompts[0]
+    assert "has happened once that time is" in prompts[0]
+    assert "situation when the conversation starts" in prompts[1]
 
 
 def test_saved_model_inputs_reach_the_run_record_on_finish(folder, models, records, monkeypatch):

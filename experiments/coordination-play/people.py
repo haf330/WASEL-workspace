@@ -42,9 +42,11 @@ Rules:
 - Never mention a time later than now as something that already happened.
 - Do not bring up matters WASEL has not asked about, unless your behaviour says you do.
 - Do not decide anything for the delivery company unless what you know gives your decision.
-- What you know is the situation when the conversation starts. If WASEL asks about something
-  that happened later and what you know does not cover it, say you do not know or need to
-  check. A decision in what you know answers the first report only: never give it again.
+- {known}
+  If what you know says what happens at a later time, that has happened once that time is
+  past: give it when asked. If WASEL asks about something later that what you know does not
+  cover, say you do not know or need to check. A decision in what you know answers the first
+  report only: never give it again.
 - Follow your behaviour exactly, including any limit on how often you reply. Do not repeat
   something you already said.
 - If WASEL's latest message needs no answer (a plain update or thanks), set `reply` to null.
@@ -81,8 +83,12 @@ class ModelPeople:
     def can_reply(self) -> bool:
         return self.replies < MAX_REPLIES
 
-    async def answer(self, role: str, sheet: dict, conversation: list[dict], now: str):
-        """The person's next message, or None when WASEL's latest message needs no answer."""
+    async def answer(
+        self, role: str, sheet: dict, conversation: list[dict], now: str, known_on: str = None
+    ):
+        """The person's next message, or None when WASEL's latest message needs no answer.
+        `known_on` is the day the facts describe, so their "today" and "tomorrow" are read
+        from it rather than from now."""
         if not self.can_reply():
             raise RuntimeError(f"the model-played people reached their {MAX_REPLIES} replies")
         system = PROMPT.format(
@@ -91,6 +97,12 @@ class ModelPeople:
             facts=sheet["facts"],
             behaviour=sheet["behaviour"],
             now=now,
+            known=(
+                f"What you know was true at {known_on}; its words like today and tomorrow "
+                "count from that day, not from now."
+                if known_on
+                else "What you know is the situation when the conversation starts."
+            ),
         )
         user = json.dumps({"conversation": conversation}, ensure_ascii=False)
         result = await self._call(system, user)

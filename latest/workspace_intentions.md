@@ -19,6 +19,8 @@ run, no product or agent change. Touches `experiments/coordination-play/` (peopl
 `auto`, test_play.py) and `experiments/scorecard/` (that story file, tests). Base workspace
 current `main`, app unchanged.
 
+**Result:** done offline (44 tests pass, ruff clean); not yet checked in a paid run.
+
 ## Scorecard quick-set run after the setup fixes — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid quick-set run (8 stories, 1 try, about USD 0.06) to check the

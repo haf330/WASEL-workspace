@@ -158,7 +158,7 @@ class People:
     def can_reply(self):
         return True
 
-    async def answer(self, role, sheet, conversation, now):
+    async def answer(self, role, sheet, conversation, now, known_on=None):
         self.replies += 1
         self.roles = [*getattr(self, "roles", []), role]
         return self.lines.get(role)

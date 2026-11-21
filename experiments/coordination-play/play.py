@@ -855,7 +855,11 @@ class Play:
                 for m in messages
             ]
             text = await people.answer(
-                LABELS[role], sheet, conversation, local_now(self.company.state.now())
+                LABELS[role],
+                sheet,
+                conversation,
+                local_now(self.company.state.now()),
+                known_on=local_now(datetime.fromisoformat(self.meta["started_clock"])),
             )
             self.meta["auto_count"] = people.replies
             self.meta["people_cost_usd"] = str(

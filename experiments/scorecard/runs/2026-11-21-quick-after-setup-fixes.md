@@ -56,6 +56,10 @@ change between runs is partly chance; the app also changed between the two runs.
 - **Still seen:** a first message to the merchant with only the details check and no question
   (refused-both-firm, parcel-never-with-driver).
 
+**Afterwards** (owner: "Yes, raise it to 3 and fix the test person"; offline only): the
+parcel-never-with-driver driver budget is 3, and played people read sheet times from the
+story's start day, the likely cause of the "I don’t know" above.
+
 ## Next
 
 One try per story cannot separate chance from change: 3 tries of the quick set (about USD 0.25)
