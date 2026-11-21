@@ -137,6 +137,14 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Calibration rating page — 2026-11-21 (haf330)
+
+The owner rates the 30 calibration messages on a private page,
+https://claude.ai/artifact/WCKaEBEZnT51ci4Muquca2 (four pass/fail marks and a note per message,
+saved as they click; source `experiments/scorecard/rating_page/`). When done, the ratings are read
+from the page's store into `experiments/scorecard/calibration_ratings.csv` for the agreement check.
+**For Moustafa:** this fills your rating sheet; the CSV layout is unchanged.
+
 ## Quick set, 3 tries — 2026-11-21 night (haf330)
 
 App `6622f84`, workspace `72bc942`: **6 of 8 stories pass every try, 8 of 8 at least once, 21 of

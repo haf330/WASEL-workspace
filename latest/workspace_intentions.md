@@ -15,6 +15,10 @@ the owner marks each of the four wording marks pass or fail with an optional not
 back and written to `experiments/scorecard/calibration_ratings.csv`. No model calls, no grader or
 product change. Invented test data only.
 
+**Result:** published (private): https://claude.ai/artifact/WCKaEBEZnT51ci4Muquca2 . Ratings save
+to its store (`ratings/M01`…, owner writes only); source in `experiments/scorecard/rating_page/`.
+Waiting for the owner's ratings; then copy them into `calibration_ratings.csv`.
+
 ## Quick set with 3 tries — intention, 2026-11-21 (haf330)
 
 Owner: "Run it with 3 tries". One paid run of the quick set, 8 stories × 3 tries (about USD 0.25),

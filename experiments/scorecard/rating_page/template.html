@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grader Calibration Ratings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: a sticky progress bar over one column of message cards; each card reads context, then the message, then four pass/fail rows. */
+:root {
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --ink: #1b2230;
+  --muted: #5d6676;
+  --line: #d9dde4;
+  --accent: #2b4f8a;
+  --accent-soft: #e4ebf6;
+  --bubble: #eef1f5;
+  --pass: #1f7a4a;
+  --pass-soft: #dcefe4;
+  --fail: #b4372f;
+  --fail-soft: #f6e0de;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a1f28; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2d3440;
+    --accent: #8fb0e6; --accent-soft: #233149; --bubble: #222936;
+    --pass: #5cc48b; --pass-soft: #1d3a2b; --fail: #ef7d73; --fail-soft: #43221f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2d3440;
+  --accent: #8fb0e6; --accent-soft: #233149; --bubble: #222936;
+  --pass: #5cc48b; --pass-soft: #1d3a2b; --fail: #ef7d73; --fail-soft: #43221f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+main { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; display: grid; gap: 16px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; text-wrap: balance; }
+h2 { font-size: 16px; font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.intro { padding-top: 24px; display: grid; gap: 10px; }
+.intro p { color: var(--muted); max-width: 65ch; }
+.marks-ref { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.marks-ref dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+.marks-ref dt { font-weight: 600; }
+.marks-ref dd { margin: 0; color: var(--muted); }
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.count { font-variant-numeric: tabular-nums; font-weight: 600; }
+.track { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 120px; }
+.track span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.status { font-size: 13px; color: var(--muted); }
+.status.warn { color: var(--fail); }
+.filters { display: flex; gap: 6px; }
+button { font: inherit; cursor: pointer; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.chipbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; border-left: 4px solid var(--line); }
+.card.done { border-left-color: var(--accent); }
+.card-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.mid { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; background: var(--bubble); color: var(--muted); border-radius: 4px; padding: 2px 8px; }
+.ctx { color: var(--muted); font-size: 14px; max-width: 70ch; }
+.ctx b { color: var(--ink); font-weight: 600; }
+.story { font-size: 14px; display: grid; gap: 2px; }
+.story span { color: var(--muted); }
+.msg { background: var(--bubble); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; unicode-bidi: plaintext; }
+.rows { display: grid; gap: 6px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row label { font-weight: 500; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); color: var(--ink); padding: 6px 14px; min-width: 64px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[data-v="p"][aria-pressed="true"] { background: var(--pass-soft); color: var(--pass); font-weight: 600; }
+.seg button[data-v="f"][aria-pressed="true"] { background: var(--fail-soft); color: var(--fail); font-weight: 600; }
+.note { display: grid; gap: 4px; }
+.note label { font-size: 13px; color: var(--muted); }
+textarea { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 40px; resize: vertical; width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.saved { font-size: 12px; color: var(--muted); min-height: 1em; }
+.empty { color: var(--muted); padding: 24px 0; text-align: center; }
+@media (max-width: 480px) {
+  .marks-ref dl { grid-template-columns: 1fr; }
+  .marks-ref dd { margin-bottom: 6px; }
+  .row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .track span { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Grader calibration ratings</h1>
+    <p>Rate each of the 30 real WASEL messages pass or fail on the four marks the grading model uses. The grader is then checked against your ratings. Each choice saves as you click. A note is optional; add one when you mark fail or the call is close.</p>
+  </header>
+  <section class="marks-ref" aria-label="The four marks">
+    <h2>The four marks</h2>
+    <dl>
+      <dt>Says what it must</dt><dd>Does its job: a report covers the story's must-say points and key facts, avoids must-not-say, gives one useful suggestion; a question asks directly for what is still missing.</dd>
+      <dt>Clear and polite</dt><dd>Reads like a clear, respectful colleague on WhatsApp: not blunt, no "the manager" to the manager, no system labels, no repeated greeting or filler.</dd>
+      <dt>Right language</dt><dd>First contact bilingual; later only the person's language, with no stray English line in Arabic; reports to the manager in English.</dd>
+      <dt>Nothing invented</dt><dd>Every fact, number, time and promise comes from the context, and accounts stay attributed to who said them.</dd>
+    </dl>
+  </section>
+  <div class="bar" role="status">
+    <span class="count" id="count">0 of 30 rated</span>
+    <div class="track" aria-hidden="true"><span id="fill"></span></div>
+    <div class="filters">
+      <button class="chipbtn" id="f-all" aria-pressed="true" type="button">All</button>
+      <button class="chipbtn" id="f-left" aria-pressed="false" type="button">Not finished</button>
+    </div>
+    <span class="status" id="status">Connecting to saved ratings…</span>
+  </div>
+  <div id="list"></div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+  const MESSAGES = JSON.parse(document.getElementById("data").textContent);
+  const MARKS = [
+    ["says_what_it_must", "Says what it must"],
+    ["clear_and_polite", "Clear and polite"],
+    ["right_language", "Right language"],
+    ["nothing_invented", "Nothing invented"],
+  ];
+  const ratings = {};       // id -> {marks:{}, note:""}
+  let db = null, writable = true, showLeft = false;
+  const writing = {}, pending = {};
+
+  const list = document.getElementById("list");
+  const statusEl = document.getElementById("status");
+
+  function setStatus(text, warn) { statusEl.textContent = text; statusEl.classList.toggle("warn", !!warn); }
+  function rating(id) { return ratings[id] || (ratings[id] = { marks: {}, note: "" }); }
+  function complete(id) { const r = ratings[id]; return !!r && MARKS.every(([k]) => r.marks[k] === "p" || r.marks[k] === "f"); }
+
+  function el(tag, attrs, text) {
+    const n = document.createElement(tag);
+    if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function build() {
+    MESSAGES.forEach((m) => {
+      const card = el("article", { class: "card", id: "card-" + m.id });
+      const head = el("div", { class: "card-head" });
+      head.append(el("span", { class: "mid" }, m.id), el("h2", null, m.title));
+      card.append(head);
+      const tags = el("div", { class: "tags" });
+      tags.append(el("span", { class: "tag" }, "Language: " + m.lang), el("span", { class: "tag" }, m.story), el("span", { class: "tag" }, m.source));
+      card.append(tags);
+      const ctx = el("p", { class: "ctx" });
+      ctx.append(el("b", null, "Context: "), document.createTextNode(m.context.replace(/`/g, "")));
+      card.append(ctx);
+      if (m.must_say || m.must_not_say) {
+        const st = el("div", { class: "story" });
+        if (m.must_say) { const p = el("p"); p.append(el("span", null, "Must say: "), document.createTextNode(m.must_say)); st.append(p); }
+        if (m.must_not_say) { const p = el("p"); p.append(el("span", null, "Must not say: "), document.createTextNode(m.must_not_say)); st.append(p); }
+        card.append(st);
+      }
+      card.append(el("div", { class: "msg", dir: "auto" }, m.message));
+      const rows = el("div", { class: "rows" });
+      MARKS.forEach(([key, label]) => {
+        const row = el("div", { class: "row" });
+        const lid = m.id + "-" + key;
+        row.append(el("label", { id: lid }, label));
+        const seg = el("div", { class: "seg", role: "group", "aria-labelledby": lid });
+        [["p", "Pass"], ["f", "Fail"]].forEach(([v, t]) => {
+          const b = el("button", { type: "button", "data-v": v, "data-id": m.id, "data-k": key, "aria-pressed": "false", id: lid + "-" + v }, t);
+          b.addEventListener("click", () => choose(m.id, key, v));
+          seg.append(b);
+        });
+        row.append(seg);
+        rows.append(row);
+      });
+      card.append(rows);
+      const note = el("div", { class: "note" });
+      note.append(el("label", { for: "note-" + m.id }, "Note (optional)"));
+      const ta = el("textarea", { id: "note-" + m.id, rows: "2" });
+      let timer = null;
+      ta.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => setNote(m.id, ta.value), 800); });
+      ta.addEventListener("blur", () => { clearTimeout(timer); setNote(m.id, ta.value); });
+      note.append(ta);
+      card.append(note, el("div", { class: "saved", id: "saved-" + m.id }));
+      list.append(card);
+    });
+  }
+
+  function paint() {
+    let done = 0;
+    MESSAGES.forEach((m) => {
+      const r = rating(m.id), card = document.getElementById("card-" + m.id);
+      MARKS.forEach(([k]) => ["p", "f"].forEach((v) => {
+        const b = document.getElementById(m.id + "-" + k + "-" + v);
+        b.setAttribute("aria-pressed", r.marks[k] === v ? "true" : "false");
+        b.disabled = !writable;
+      }));
+      const ta = document.getElementById("note-" + m.id);
+      if (document.activeElement !== ta && ta.value !== (r.note || "")) ta.value = r.note || "";
+      ta.disabled = !writable;
+      const ok = complete(m.id);
+      if (ok) done++;
+      card.classList.toggle("done", ok);
+      card.hidden = showLeft && ok;
+    });
+    document.getElementById("count").textContent = done + " of " + MESSAGES.length + " rated";
+    document.getElementById("fill").style.width = (100 * done / MESSAGES.length) + "%";
+  }
+
+  function choose(id, key, v) {
+    if (!writable) return;
+    const r = rating(id);
+    if (r.marks[key] === v) return;
+    r.marks[key] = v;
+    paint();
+    save(id);
+  }
+  function setNote(id, text) {
+    const r = rating(id);
+    if ((r.note || "") === text) return;
+    r.note = text;
+    save(id);
+  }
+
+  async function save(id) {
+    if (!db) { document.getElementById("saved-" + id).textContent = "Not saved: ratings can't be stored in this view."; return; }
+    if (writing[id]) { pending[id] = true; return; }
+    writing[id] = true;
+    const label = document.getElementById("saved-" + id);
+    label.textContent = "Saving…";
+    try {
+      const r = rating(id);
+      const body = { id: id, note: r.note || "", rated_at: new Date().toISOString() };
+      MARKS.forEach(([k]) => { body[k] = r.marks[k] || ""; });
+      await db.doc("ratings/" + id).set(body);
+      label.textContent = "Saved";
+    } catch (e) {
+      if (e && e.code === "invalid_argument") { writable = false; paint(); setStatus("You can view these ratings but not change them.", true); }
+      label.textContent = "Not saved (" + ((e && e.code) || "error") + "). Try again.";
+    } finally {
+      writing[id] = false;
+      if (pending[id]) { pending[id] = false; save(id); }
+    }
+  }
+
+  function filter(left) {
+    showLeft = left;
+    document.getElementById("f-all").setAttribute("aria-pressed", left ? "false" : "true");
+    document.getElementById("f-left").setAttribute("aria-pressed", left ? "true" : "false");
+    paint();
+  }
+  document.getElementById("f-all").addEventListener("click", () => filter(false));
+  document.getElementById("f-left").addEventListener("click", () => filter(true));
+
+  build();
+  paint();
+
+  (async function connect() {
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) { setStatus("Ratings can't be saved in this view. Open the page on claude.ai while signed in.", true); writable = false; paint(); return; }
+    const timer = setTimeout(() => setStatus("Saved ratings can't be reached yet; changes will save when they can.", true), 10000);
+    db.collection("ratings").onSnapshot((snap) => {
+      snap.docs.forEach((d) => {
+        const data = d.data() || {};
+        if (writing[d.id] || pending[d.id]) return;
+        const r = rating(d.id);
+        MARKS.forEach(([k]) => { r.marks[k] = data[k] === "p" || data[k] === "f" ? data[k] : undefined; });
+        r.note = typeof data.note === "string" ? data.note : "";
+      });
+      if (!snap.metadata.fromCache) { clearTimeout(timer); setStatus("Saved as you go"); }
+      paint();
+    }, (e) => { clearTimeout(timer); setStatus("Saved ratings stopped updating (" + e.code + "). Reload the page.", true); });
+  })();
+})();
+</script>
+</body>
+</html>
