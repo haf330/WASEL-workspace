@@ -1,7 +1,7 @@
 {
  "story": "d5-delay-again-after-agreement",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -84,5 +84,6 @@
   ],
   "company_observation": null,
   "play_script": "After the agreement is saved: `wait --hours 23`, then `step Delayed --holder driver --reason \"No Answer\" --detail \"Called at the agreed time; no answer.\"` and `poll`."
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

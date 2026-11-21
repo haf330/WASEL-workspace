@@ -1,7 +1,7 @@
 {
  "story": "price-accounts-conflict",
  "source": "experiments/coordination-investigation/cases.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "ending": "report",
   "first_asked": "driver",
@@ -66,5 +66,6 @@
    ],
    "now": "0 16:30"
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

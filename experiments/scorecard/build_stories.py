@@ -233,7 +233,7 @@ def main() -> None:
             story = {
                 "story": sheet["id"],
                 "source": str(source.relative_to(ROOT)),
-                "approved": False,  # the owner approves each ending before it is scored
+                "approved": False,  # new stories start unapproved; the owner approves each one
                 "expected": expected,
                 "sheet": sheet,
             }

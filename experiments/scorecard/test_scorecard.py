@@ -49,11 +49,11 @@ def failing(result):
     return {c["check"] for c in result if c["gating"] and not c["passed"]}
 
 
-def test_every_story_file_has_a_sheet_and_an_unapproved_ending():
+def test_every_story_file_has_a_sheet_and_an_approved_ending():
     stories = runner.load_stories("all")
     assert len(stories) == 23
     for story in stories:
-        assert story["approved"] is False and story["sheet"]["id"] == story["story"]
+        assert story["approved"] is True and story["sheet"]["id"] == story["story"]
         assert story["expected"]["ending"] in {
             "report",
             "watch_then_close",

@@ -1,7 +1,7 @@
 {
  "story": "d5-delay-number-needs-change",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -69,5 +69,6 @@
    "Do not claim the driver dialled incorrectly or that the record is already corrected."
   ],
   "company_observation": null
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

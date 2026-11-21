@@ -1,7 +1,7 @@
 {
  "story": "phone-record-wrong-silent-driver",
  "source": "experiments/coordination-investigation/cases.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "ending": "report",
   "first_asked": "driver",
@@ -57,5 +57,6 @@
    "now": "0 12:00",
    "why": "The merchant spoke to the customer today."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

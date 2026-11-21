@@ -1,7 +1,7 @@
 {
  "story": "d5-cancellation-branch-holder",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -75,5 +75,6 @@
    "Report to the configured manager. Staff cannot decide or receive execution assignments. No cancellation quiet wait."
   ],
   "company_observation": null
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

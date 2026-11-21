@@ -1,7 +1,7 @@
 {
  "story": "parcel-never-with-driver",
  "source": "experiments/coordination-investigation/cases.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "ending": "report",
   "first_asked": "driver",
@@ -69,5 +69,6 @@
    "now": "0 12:00",
    "why": "Recorded in the warehouse the evening before and picked up at loading time, though the parcel was never loaded."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

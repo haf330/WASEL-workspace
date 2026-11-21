@@ -1,7 +1,7 @@
 {
  "story": "d5-first-delay-driver-resolves",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -78,5 +78,6 @@
    "holder": "driver",
    "detail": "Delivery completed."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

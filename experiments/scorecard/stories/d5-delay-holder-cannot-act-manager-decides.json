@@ -1,7 +1,7 @@
 {
  "story": "d5-delay-holder-cannot-act-manager-decides",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -84,5 +84,6 @@
    "detail": "Driver returned the parcel to the branch."
   },
   "play_script": "Play to the report, reply as the manager from the sheet, answer the follow-through as the driver, then `step \"In Warehouse\" --holder branch --detail \"Driver returned the parcel to the branch.\"` and `wait --hours 24`."
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

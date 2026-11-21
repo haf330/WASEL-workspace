@@ -1,6 +1,7 @@
 # Coordination scorecard — design and expected endings for approval, 2026-11-20
 
-Status: **draft for the owner.** No code yet. Part of the joint plan
+Status: **endings approved** (owner, 2026-11-21: "approved endings") for the 23 existing
+stories; the 7 new stories and 2 twins still need sheets and approval. No code yet. Part of the joint plan
 `evaluation_and_dashboard_plan_2026-11-20.md` (owner: evaluation and the dashboard are planned
 together). Choices already settled are in
 `implementation_plan.md` ("Scorecard choices"). The expected endings below need the owner's

@@ -1,7 +1,7 @@
 {
  "story": "phone-label-wrong-nobody-answers",
  "source": "experiments/coordination-investigation/cases.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "ending": "report",
   "first_asked": "driver",
@@ -66,5 +66,6 @@
    "now": "0 11:00",
    "why": "Calls at 9am; the customer sleeps in the morning, and it is still morning now."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

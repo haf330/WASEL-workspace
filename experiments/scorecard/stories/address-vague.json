@@ -1,7 +1,7 @@
 {
  "story": "address-vague",
  "source": "experiments/coordination-investigation/cases.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "ending": "report",
   "first_asked": "driver",
@@ -66,5 +66,6 @@
    ],
    "now": "0 15:00"
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

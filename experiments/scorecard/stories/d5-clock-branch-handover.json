@@ -1,7 +1,7 @@
 {
  "story": "d5-clock-branch-handover",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -80,5 +80,6 @@
    "holder": "driver",
    "detail": "Already assigned driver collected this parcel."
   }
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }

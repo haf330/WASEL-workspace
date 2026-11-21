@@ -1,7 +1,7 @@
 {
  "story": "d5-delay-holder-silent",
  "source": "experiments/coordination-play/d5_scenarios.json",
- "approved": false,
+ "approved": true,
  "expected": {
   "budget": {
    "driver": 2,
@@ -64,5 +64,6 @@
   ],
   "company_observation": null,
   "play_script": "Send nothing as the driver. `wait --hours 2`, then `wait --hours 22`. Answer the merchant from the sheet only if asked."
- }
+ },
+ "approved_by": "owner, 2026-11-21: \"approved endings\""
 }
