@@ -24,6 +24,9 @@ in `test_intake_geography_runtime.py`, and the related text in README and the ad
 assessment, routing and single-order intake docs. Model-call relocation and the delay
 case year are outside this task.
 
+**Result:** App `af0f751` published. Reservation closed. The handoff records both offline
+suite runs and the paid S1 result.
+
 ## Scorecard test-setup fixes and quick-set rerun — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, fix and rerun". Workspace tooling only, no product change: (1) `Play.auto` gets an

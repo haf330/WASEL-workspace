@@ -28,7 +28,17 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `82bd6b2` (case carries on after staff confirm a send, G7). Read workspace `main` from Git.
+Application `main` is at `af0f751`. Read workspace `main` from Git.
+
+## Order chat address lookup removed — 2026-11-21 (Moustafa), reservation closed
+
+App `af0f751`, rebased on `82bd6b2`. The service's only order host uses collection mode
+and has no in-chat resolver. Removed the optional and forced lookup, its runtime wrapper
+and seven lookup-only test cases. Collection-form regressions and post-confirmation
+geography checks still pass. Full offline suite passed twice (2,553 before rebase,
+2,558 afterwards). One paid S1 passed 8/8: the address and corrected price survived
+restart and the merchant received one simulated company order number. Ten order-model
+calls cost USD 0.005484245. Local report: `scratch/service-acceptance/20261121T122323-live/report.md`.
 
 ## Case carries on after staff resend or confirm a message — 2026-11-21 (Moustafa), reservation closed
 
@@ -1956,7 +1966,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Order chat address lookup | Moustafa's session | Trace and review reachability before deletion. File reservation in workspace intentions. Preserve post-collection checks. | Both `codex/order-address-cleanup`, app `16becf4`, workspace `87b354f` | Reserved for owner review |
+| Order chat address lookup | Moustafa's session | Trace and review reachability before deletion. File reservation in workspace intentions. Preserve post-collection checks. | Both `codex/order-address-cleanup`, app `16becf4`, workspace `87b354f` | Complete at app `af0f751` |
 | Early reply during a delay watch | Moustafa's session, owner approved | Narrow the wake guard in `agent.py` and verify scripted delivery, quiet polling and scheduled check. Excludes Stage 4 prompts and policy, and live calls. | Both `main`; app `6744d00`, workspace `9355f7f` | Complete offline at app `46fd9f1` |
 | Core service & front-door reliability (offline) | Moustafa's session | Fix SN2 takeover/burst race, `/health` timer liveness / sticky error / clean `Service.stop()`, `/operations` `retry_now` locking / stored-channel lookup / job `.lock` cleanup on release, `live_coordinator` diagnostics lock, and Windows `tzdata` + test fixes in `WASEL/`. Excludes Stage 4 prompts/policy and `wasel_core/coordination/agent.py`, Frinzo channel changes, new `validation_blocked` actions, worker tuning, Postgres/multi-process, and live model calls. | Both `main`; app `63b4980`, workspace `b7f8e19` | Complete offline at app `6744d00` |
 | Coordination reply latency at 8/4 | Moustafa's session | Validate the 250 ms merchant receipt guard and M139 cap/restart. Excludes natural messages, coordination policy, SV61, service-acceptance, worker tuning and live calls. | Both `main`; refreshed app base `63b4980`, workspace base `8295c0a` | Validation complete. Guard missed by 86 ms on `63b4980`. Candidate `f03fa10` and original `12a6c14` are local. |
