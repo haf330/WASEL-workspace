@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Quick set with 3 tries — intention, 2026-11-21 (haf330)
+
+Owner: "Run it with 3 tries". One paid run of the quick set, 8 stories × 3 tries (about USD 0.25),
+to measure the score with consistency and check the budget and people-day fixes. No product or
+agent change. Transcripts read and recorded.
+
 ## Story budget and played people's day — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, raise it to 3 and fix the test person" (the agent architecture will be revised
