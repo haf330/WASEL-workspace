@@ -137,6 +137,15 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard moving into the app — plan, 2026-11-21 (haf330)
+
+Owner: "Move it into the app", then "Plan all steps first". Plan in
+`latest/scorecard_in_app_plan_2026-11-21.md`: (1) checks to `wasel_core/evaluation`, (2) stories,
+setup, runner, test people and grader to `wasel_runtime/evaluation` with one command, (3) results
+in new app tables, (4) a read-only "Test results" section on `/operations`, (5) later the same
+checks on real cases. Choices C1–C5 await the owner. **For Moustafa:** nothing reserved yet; each
+step will reserve its files first.
+
 ## Scorecard: decision path, 14 draft stories, people fix — 2026-11-21 (haf330)
 
 Owner: "do 4-5-6-7". Offline only. Quick set is now 9: d5-delay-holder-cannot-act-manager-decides

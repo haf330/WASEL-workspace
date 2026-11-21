@@ -14,6 +14,8 @@ grader), so the operations dashboard reads results from the app itself; then "Pl
 first". Write one plan for steps 1–5 (checks, harness, results store, dashboard section, live
 checks) with the choices to approve. Planning only: no code in either repository.
 
+**Result:** `latest/scorecard_in_app_plan_2026-11-21.md` written; choices C1–C5 await the owner.
+
 ## Approve the 14 new scorecard stories — intention and result, 2026-11-21 (haf330)
 
 Owner: "Approve all". Mark the 14 draft stories (7 self, 2 twins, 3 attack, 2 unclear) approved,
