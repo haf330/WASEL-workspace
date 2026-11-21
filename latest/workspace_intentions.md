@@ -16,6 +16,8 @@ tests; the workspace scorecard imports them from the app. No agent, prompt or be
 `README.md` (a short section). **Reserves (workspace):** `experiments/scorecard/checks.py`,
 `experiments/scorecard/test_scorecard.py`. Bases: app `6622f84`, workspace `275a2dc`.
 
+**Result:** done; see the handoff for commits and the full suite. Reservation closed.
+
 ## Scorecard into the app: plan — intention, 2026-11-21 (haf330)
 
 Owner, 2026-11-21: "Move it into the app" (the scorecard: stories, checks, runner, test people,

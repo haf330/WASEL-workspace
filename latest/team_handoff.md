@@ -137,6 +137,14 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard into the app, step 1: checks — 2026-11-21 (haf330), reservation closed
+
+Owner approved the plan ("Approve all five"). App `c7c6fe7` (full suite 2,575 pass): the code checks now live in the app as
+`wasel_core/evaluation/checks.py` (same behaviour) with `tests/unit/test_evaluation_checks.py`
+(6 tests); README has a short section. The workspace `experiments/scorecard/checks.py` is deleted;
+`runner.py` and its tests import the app's checks (55 workspace tests pass). Next: step 2
+(stories, setup, runner, test people, grader into `wasel_runtime/evaluation`).
+
 ## Scorecard moving into the app — plan, 2026-11-21 (haf330)
 
 Owner: "Move it into the app", then "Plan all steps first". Plan in

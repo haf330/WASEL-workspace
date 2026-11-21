@@ -40,6 +40,8 @@ The check functions move to `wasel_core/evaluation/checks.py` with their tests. 
 summary of a try, so later they can also read a real case (step 5).
 **Done when:** the app's tests cover every check; the workspace scorecard uses the app's checks and
 its own tests still pass.
+**Status: done 2026-11-21** (app commit in the handoff): `wasel_core/evaluation/checks.py` with 6
+unit tests (app `c7c6fe7`, full suite 2,575 pass); the workspace copy is deleted and the scorecard imports the app's checks.
 
 ### Step 2 — stories, setup, runner, test people and grader into the app (free, then one small paid run)
 

@@ -30,10 +30,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
 sys.path.insert(0, str(HERE))
-import checks  # noqa: E402
 import grader as wording  # noqa: E402
 import people as played  # noqa: E402
 import play as tool  # noqa: E402
+from wasel_core.evaluation import checks  # noqa: E402
 
 STORIES = HERE / "stories"
 QUICK = HERE / "quick_set.json"

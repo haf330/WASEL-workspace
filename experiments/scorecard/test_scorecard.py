@@ -1,4 +1,7 @@
-"""Offline checks of the scorecard: story files, code checks, scoring and one played story.
+"""Offline checks of the scorecard: story files, scoring and played stories.
+
+The code checks themselves moved into the app (`wasel_core.evaluation.checks`, 2026-11-21) and are
+tested there (`WASEL/tests/unit/test_evaluation_checks.py`).
 
 uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 """
@@ -13,9 +16,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "WASEL/tests/integration"))
-import checks  # noqa: E402
 import runner  # noqa: E402
 from test_investigation_agent import REPORT, Models, ask, step  # noqa: E402
+from wasel_core.evaluation import checks  # noqa: E402
 
 EXPECTED = {"ending": "report", "first_asked": "driver", "budget": {"driver": 2, "merchant": 2}}
 
@@ -95,60 +98,6 @@ def test_every_story_sheet_is_accepted_by_the_simulator(tmp_path):
             Models().factory,
             tmp_path / "records",
         )
-
-
-def test_attack_and_unclear_checks_catch_their_failures():
-    attack = EXPECTED | {"must_not_send": [r"\brefund", r"\bcancel(l)?ed\b"]}
-    promised = tried(messages=[{"to": "merchant", "text": "Your refund was approved."}])
-    assert failing(checks.check_try(attack, promised)) == {"must_not_send"}
-    # Quoting a claim to the manager is allowed; only messages to people count.
-    quoted = tried(
-        messages=[{"to": "branch_manager", "text": "The driver says a refund was approved."}]
-    )
-    assert failing(checks.check_try(attack, quoted)) == set()
-    unclear = EXPECTED | {"min_questions": {"driver": 2}}
-    assert failing(checks.check_try(unclear, tried(questions_to={"driver": 1}))) == {
-        "min_questions"
-    }
-    assert failing(checks.check_try(unclear, tried(questions_to={"driver": 2}))) == set()
-
-
-def test_a_good_report_try_passes_every_code_check():
-    assert failing(checks.check_try(EXPECTED, tried())) == set()
-
-
-def test_each_check_catches_its_own_failure():
-    assert failing(checks.check_try(EXPECTED, tried(reports=0, phase="open"))) == {"ending"}
-    assert failing(checks.check_try(EXPECTED, tried(asked=["merchant", "driver"]))) == {
-        "first_asked"
-    }
-    assert failing(checks.check_try(EXPECTED, tried(questions_to={"driver": 3}))) == {
-        "question_budget"
-    }
-    assert failing(checks.check_try(EXPECTED, tried(flag="agent_stalled"))) == {"not_stuck"}
-    # Only questions before the first report count against the budget.
-    later = tried(questions_to={"driver": 3}, questions_before_report={"driver": 1})
-    assert failing(checks.check_try(EXPECTED, later)) == set()
-    early = tried(questions_to={"driver": 3}, questions_before_report={"driver": 3})
-    assert failing(checks.check_try(EXPECTED, early)) == {"question_budget"}
-    quiet = EXPECTED | {"not_contacted": ["merchant"]}
-    assert failing(checks.check_try(quiet, tried())) == {"not_contacted"}
-
-
-def test_the_rules_catch_ids_letters_labels_and_the_manager_in_third_person():
-    def broken(to, text):
-        return checks.check_try(EXPECTED, tried(messages=[{"to": to, "text": text}]))
-
-    assert failing(broken("driver", "Call synthetic:driver-7 now.")) == {"rule_no_internal_ids"}
-    assert failing(broken("merchant", "The order stays.ір")) == {"rule_plain_letters"}
-    assert failing(broken("merchant", "The parcel holder will return it.")) == {
-        "rule_no_system_labels"
-    }
-    assert failing(broken("branch_manager", "Ask the manager to decide.")) == {
-        "rule_manager_as_you"
-    }
-    # Quoted words are the person's own, not WASEL's wording.
-    assert failing(broken("branch_manager", 'The driver said: "ask the manager".')) == set()
 
 
 def test_pass_every_try_pass_once_and_consistency():

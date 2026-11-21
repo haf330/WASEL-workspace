@@ -16,7 +16,8 @@ endings in `latest/scorecard_design_2026-11-20.md`).
 - `quick_set.json` — the 9 stories of the quick set (one, d5-delay-holder-cannot-act-manager-decides,
   runs past the report to the manager's decision and the close) (standing allowance: up to USD 0.25 before a
   prompt change; full runs only on the owner's word).
-- `checks.py` — code checks per try: ending, first person asked, people not to contact, question
+- Code checks per try (since 2026-11-21 in the app: `wasel_core.evaluation.checks`, plan
+  `latest/scorecard_in_app_plan_2026-11-21.md`): ending, first person asked, people not to contact, question
   budget (questions before the first report only), words that must not be sent to people
   (`must_not_send`), a minimum number of questions (`min_questions`), not stuck, and rules on every message (no internal ids, plain letters, no system labels
   to people, the manager addressed as "you", no customer contact).
