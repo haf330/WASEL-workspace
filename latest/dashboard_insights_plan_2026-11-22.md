@@ -1,4 +1,6 @@
-# Dashboard Insights and the weekly weakness report — plan for approval, 2026-11-22
+# Dashboard Insights and the weekly weakness report — plan, 2026-11-22
+
+**Approved** (owner, 2026-11-22: "Approve all five"): choices I1–I5 as recommended.
 
 Owner, 2026-11-22: "Insights + weekly report" (the first part of the monitoring dashboard to
 plan). From `tracing_and_failure_design_2026-11-20.md` §6 (owner, 2026-11-20: "we have to

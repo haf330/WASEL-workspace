@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Dashboard Insights and weekly weakness report: build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all five" (I1–I5 in `dashboard_insights_plan_2026-11-22.md`). Build the six views
+(worked out when read, last 7 or 30 days, "too few to judge" under 5, test runs never counted),
+the weekly report (Mondays 08:00 Beirut by the service, kept per week in schema 31, on demand from
+the command line, fixed-rule suggestions, not sent anywhere), and the pages `/operations/insights`
+and `/operations/insights/weekly`, local-only and read-only. No model calls. **Reserves (app):**
+new `src/wasel_runtime/insights.py`, `insights_page.py`, `src/wasel_core/memory/database.py`
+(schema 31 only), new `src/wasel_core/memory/insights.py`, `service.py` (the weekly timer only),
+`http.py` (two routes), `operations_page.py` (one link), their tests, `README.md`. Bases: app
+`b591400`, workspace `2bab746`.
+
 ## Dashboard Insights and weekly weakness report: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Insights + weekly report" (first part of the monitoring dashboard to plan, from
