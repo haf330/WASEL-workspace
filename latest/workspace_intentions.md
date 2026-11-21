@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard quick-set baseline, live — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, run it". One paid run of the quick set (8 stories, 1 try each) with model-played
+people, about USD 0.20, on approved endings. No product change. Results and transcripts read and
+recorded; failures explained before any fix. Bases: app `16becf4`, workspace `d306ebd`.
+
 ## Tracing 2e (agent internals) then 2h (Langfuse) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, 2e then 2h". **2e:** trace inside the coordination agent: each model answer and its
