@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `9c241c6` (stuck coordination messages shown to staff). Read workspace `main` from Git.
 
+## Tracing 2g and the Windows tracing failures — 2026-11-21 (haf330)
+
+App `c477c7b`. **For Moustafa:** the 6–8 tracing tests failing on Windows came from steps that start
+in the same clock tick being returned in a random order; reproduced here with a forced 16 ms
+clock (9 failures) and fixed in `40f3b78` (traces ordered as trees, save order breaks ties); all
+65 tracing tests pass three times on the coarse clock. A flush race in the batch recorder was
+also fixed (`82bc645`). 2g: `/health` has `tracing: {on, recording_failures}` (after your
+`unsent_coordination_messages`), the operations page shows "Tracing: on (steps not recorded: N)".
+Cost: offline S1–S4 with tracing on vs off, median turn 1.040 s vs 1.041 s. The acceptance runner
+reads `WASEL_ACCEPTANCE_NO_TRACING=1` to run with tracing off. Left: 2e (agent internals), 2h
+(Langfuse export, needs keys).
+
 ## Stuck coordination messages shown to staff — 2026-11-21 (Moustafa), reservation closed
 
 Owner: "Yes, build it" (G3–G6 in `service_build_plan.md`). App `9c241c6`: a case message

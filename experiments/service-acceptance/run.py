@@ -82,6 +82,8 @@ def write_settings(folder: Path, mode: str, port: int, *, geography: bool) -> Pa
         'coordination_actor = "fixture-coordination-sender"',
         f"coordination_seconds = {2 if offline else 5}",
     ]
+    if os.environ.get("WASEL_ACCEPTANCE_NO_TRACING"):
+        service.append("tracing = false")  # tracing 2g: measure its cost against a run with it on
     if not offline:
         service += [
             f'pickup_model_settings = "{(examples / "pickup-luna.toml").as_posix()}"',

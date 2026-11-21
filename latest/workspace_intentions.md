@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing 2g and the Windows failures — intention and result, 2026-11-21 (haf330)
+
+Owner: "continue" (after 2f). Fix the Windows-only tracing test failures Moustafa reported, add the
+recording-failure count to `/health` and the operations page (Moustafa's reservation on those files
+closed), and measure the cost. **Result:** app `c477c7b`, 2,555 tests pass; Windows cause reproduced
+with a coarse clock and fixed; cost within noise (median turn 1.040 s on, 1.041 s off, offline
+S1–S4). Written after the work, in one session turn; no paid calls.
+
 ## Stuck coordination messages made visible — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt `next_increment_prompt_2026-11-20e.md`. A coordination message saved as claimed
