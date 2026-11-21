@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner prompt (2026-11-21): fix the four agent problems in `experiments/scorecard/runs/2026-11-21-quick-rerun.md`
+(report dropped the driver's morning route; weak follow-up to an evasive "No answer"; report
+suggesting "Ask WASEL to seek…" after WASEL already asked; fixed English line in an Arabic
+message). Code or prompt per problem is decided with the owner first. Each code fix gets a test
+that fails on today's code; full suite; one paid quick-set run (about USD 0.06) compared story
+by story with the rerun. Own worktrees only (Codex and Gemini work in parallel in theirs).
+**Reserves (app):** `coordination/investigation/agent.py` (`_ask` details-check line, the report
+call and its suggestion check), `investigation/prompts/write_report.md`, `decide.md`,
+`delay.json` and `cancellation.json` (decide/write_report parts), and their tests. Excludes the
+operations page, case storage, report format, question budget, approved story endings, the
+grading model, the 7 new stories and the dashboard. Bases: app `af0f751`, workspace `8bf1ffa`.
+
 ## Operations case list and timeline — reservation, 2026-11-21 (Moustafa)
 
 Both repos use dedicated worktrees on `codex/operations-case-view`, from app
