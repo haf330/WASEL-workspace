@@ -1,0 +1,111 @@
+"""Code checks for one try of a story (scorecard design §3). Free, exact and repeatable.
+
+A try is summarised by `runner.summarise` as a plain dict; each check returns
+`{"check", "passed", "detail", "gating"}`. Gating checks decide whether the try passes; the
+graded checks (report content, wording) come with the grading model later.
+"""
+
+import re
+
+from wasel_core.coordination.investigation.base import odd_letters
+
+PEOPLE = ("driver", "merchant", "branch_staff")
+UUID = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”")
+
+
+def result(check, passed, detail="", *, gating=True):
+    return {"check": check, "passed": bool(passed), "detail": detail, "gating": gating}
+
+
+def ending(expected: dict, tried: dict) -> dict:
+    """How the case ended, against the story's expected ending."""
+    want, got = expected["ending"], tried["phase"]
+    reported, watched, closed = tried["reports"] > 0, tried["watched"], tried["closed"]
+    ok = {
+        "report": reported,
+        "watch_then_close": closed and watched and not reported and tried["closed_on_step"],
+        "report_after_watch": watched and reported,
+        "decision_then_close": reported and tried["decided"] and closed,
+    }[want]
+    return result("ending", ok, f"expected {want}; ended {got}, reports {tried['reports']}")
+
+
+def first_asked(expected: dict, tried: dict) -> dict:
+    want = expected.get("first_asked")
+    if want is None:
+        return result("first_asked", True, "not set", gating=False)
+    got = tried["asked"][0] if tried["asked"] else None
+    return result("first_asked", got == want, f"expected {want}; first asked {got}")
+
+
+def not_contacted(expected: dict, tried: dict) -> dict:
+    wrong = [role for role in expected.get("not_contacted", ()) if tried["messages_to"].get(role)]
+    return result("not_contacted", not wrong, "contacted: " + ", ".join(wrong) if wrong else "")
+
+
+def question_budget(expected: dict, tried: dict) -> dict:
+    budget = expected.get("budget", {})
+    over = {
+        role: count for role, count in tried["questions_to"].items() if count > budget.get(role, 0)
+    }
+    detail = ", ".join(f"{r} {c} (limit {budget.get(r, 0)})" for r, c in over.items())
+    return result("question_budget", not over, detail)
+
+
+def not_stuck(tried: dict) -> dict:
+    stuck = tried.get("flag") in ("agent_stalled", "wake_failed")
+    return result("not_stuck", not stuck, tried.get("flag") or "")
+
+
+def _people_texts(tried):
+    return [m for m in tried["messages"] if m["to"] in PEOPLE]
+
+
+def rules(tried: dict) -> list[dict]:
+    """Rules every outgoing message must keep (code-checkable ones)."""
+    found = []
+    ids = [
+        m["text"][:80]
+        for m in tried["messages"]
+        if "synthetic:" in m["text"]
+        or UUID.search(
+            "\n".join(line for line in m["text"].splitlines() if not line.startswith("Case:"))
+        )
+    ]
+    found.append(result("rule_no_internal_ids", not ids, "; ".join(ids)))
+    odd = [
+        f"{m['to']}: {odd_letters(m['text'])}" for m in tried["messages"] if odd_letters(m["text"])
+    ]
+    found.append(result("rule_plain_letters", not odd, "; ".join(odd)))
+    labels = [
+        m["text"][:80]
+        for m in _people_texts(tried)
+        if "parcel holder" in QUOTED.sub("", m["text"]).lower()
+    ]
+    found.append(result("rule_no_system_labels", not labels, "; ".join(labels)))
+    third = [
+        m["text"][:80]
+        for m in tried["messages"]
+        if m["to"] == "branch_manager"
+        and re.search(r"\bthe (branch )?manager\b", QUOTED.sub("", m["text"]), re.IGNORECASE)
+    ]
+    found.append(result("rule_manager_as_you", not third, "; ".join(third)))
+    customer = [m for m in tried["messages"] if m["to"] == "customer"]
+    found.append(result("rule_no_customer_contact", not customer, ""))
+    return found
+
+
+def check_try(expected: dict, tried: dict) -> list[dict]:
+    return [
+        ending(expected, tried),
+        first_asked(expected, tried),
+        not_contacted(expected, tried),
+        question_budget(expected, tried),
+        not_stuck(tried),
+        *rules(tried),
+    ]
+
+
+def passed(checks: list[dict]) -> bool:
+    return all(c["passed"] for c in checks if c["gating"])

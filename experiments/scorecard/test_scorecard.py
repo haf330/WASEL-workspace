@@ -1,0 +1,161 @@
+"""Offline checks of the scorecard: story files, code checks, scoring and one played story.
+
+uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
+"""
+
+import asyncio
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "WASEL/tests/integration"))
+import checks  # noqa: E402
+import runner  # noqa: E402
+from test_investigation_agent import REPORT, Models, ask, step  # noqa: E402
+
+EXPECTED = {"ending": "report", "first_asked": "driver", "budget": {"driver": 2, "merchant": 2}}
+
+
+def tried(**changes):
+    base = {
+        "phase": "reported",
+        "reports": 1,
+        "watched": False,
+        "decided": False,
+        "closed": False,
+        "closed_on_step": False,
+        "flag": None,
+        "asked": ["driver", "merchant"],
+        "questions_to": {"driver": 1, "merchant": 1},
+        "messages_to": {"driver": 1, "merchant": 1, "branch_manager": 1},
+        "messages": [
+            {"to": "driver", "text": "What happened when you called?"},
+            {
+                "to": "branch_manager",
+                "text": "What happened: … Suggestion: approve it.\nCase: "
+                "2f679d3b-f00e-41bd-bcfd-c50b938df68a",
+            },
+        ],
+        "reports_text": [],
+        "agent_usd": "0.01",
+        "people_usd": "0.001",
+        "hours": 1.0,
+    }
+    return base | changes
+
+
+def failing(result):
+    return {c["check"] for c in result if c["gating"] and not c["passed"]}
+
+
+def test_every_story_file_has_a_sheet_and_an_unapproved_ending():
+    stories = runner.load_stories("all")
+    assert len(stories) == 23
+    for story in stories:
+        assert story["approved"] is False and story["sheet"]["id"] == story["story"]
+        assert story["expected"]["ending"] in {
+            "report",
+            "watch_then_close",
+            "report_after_watch",
+            "decision_then_close",
+        }
+    assert len(runner.load_stories("quick")) == 8
+
+
+def test_a_good_report_try_passes_every_code_check():
+    assert failing(checks.check_try(EXPECTED, tried())) == set()
+
+
+def test_each_check_catches_its_own_failure():
+    assert failing(checks.check_try(EXPECTED, tried(reports=0, phase="open"))) == {"ending"}
+    assert failing(checks.check_try(EXPECTED, tried(asked=["merchant", "driver"]))) == {
+        "first_asked"
+    }
+    assert failing(checks.check_try(EXPECTED, tried(questions_to={"driver": 3}))) == {
+        "question_budget"
+    }
+    assert failing(checks.check_try(EXPECTED, tried(flag="agent_stalled"))) == {"not_stuck"}
+    quiet = EXPECTED | {"not_contacted": ["merchant"]}
+    assert failing(checks.check_try(quiet, tried())) == {"not_contacted"}
+
+
+def test_the_rules_catch_ids_letters_labels_and_the_manager_in_third_person():
+    def broken(to, text):
+        return checks.check_try(EXPECTED, tried(messages=[{"to": to, "text": text}]))
+
+    assert failing(broken("driver", "Call synthetic:driver-7 now.")) == {"rule_no_internal_ids"}
+    assert failing(broken("merchant", "The order stays.ір")) == {"rule_plain_letters"}
+    assert failing(broken("merchant", "The parcel holder will return it.")) == {
+        "rule_no_system_labels"
+    }
+    assert failing(broken("branch_manager", "Ask the manager to decide.")) == {
+        "rule_manager_as_you"
+    }
+    # Quoted words are the person's own, not WASEL's wording.
+    assert failing(broken("branch_manager", 'The driver said: "ask the manager".')) == set()
+
+
+def test_pass_every_try_pass_once_and_consistency():
+    story = {"story": "s", "expected": EXPECTED}
+    good, bad = tried(), tried(reports=0, phase="open", asked=["merchant"])
+    mixed = runner.score(story, [good, bad, good])
+    assert mixed["pass_all"] is False and mixed["pass_any"] is True
+    assert mixed["failed_checks"] == ["ending", "first_asked"]
+    assert (
+        mixed["same"]["ending"] == round(2 / 3, 10) or abs(mixed["same"]["ending"] - 2 / 3) < 1e-9
+    )
+    steady = runner.score(story, [good, good, good])
+    assert steady["pass_all"] and steady["consistency"] == 1.0
+    assert "Stories passing every try: 1 of 2" in runner.report([steady, mixed], draft=True)
+
+
+class People:
+    """Stand-in people answering from fixed lines, like the model-played ones."""
+
+    def __init__(self, lines):
+        self.lines, self.replies, self.cost = dict(lines), 0, 0
+
+    def can_reply(self):
+        return True
+
+    async def answer(self, role, sheet, conversation, now):
+        self.replies += 1
+        return self.lines.get(role)
+
+
+def test_a_story_is_played_to_its_report_and_scored(tmp_path):
+    story = next(
+        s for s in runner.load_stories("all") if s["story"] == "phone-label-wrong-nobody-answers"
+    )
+    models = Models()
+    models.queue(
+        "decide",
+        step("ask", ask=[ask("parcel_holder", "What happened when you called?")]),
+        step("ask", ask=[ask("merchant", "What did the customer tell you?")]),
+        step("wait"),
+        step("wait"),
+        step("report"),
+    )
+    models.m["decide"].default = step("wait")
+    models.queue("write_report", REPORT)
+    people = People(
+        {
+            "Parcel holder": "It rang, nobody answered.",
+            "Merchant": "The customer works nights.",
+            "Branch Manager": None,
+        }
+    )
+    summary = asyncio.run(
+        runner.play_story(
+            story,
+            tmp_path / "try",
+            factory=models.factory,
+            people_for=lambda folder: people,
+            records=tmp_path / "records",
+        )
+    )
+    assert summary["phase"] == "reported" and summary["reports"] == 1
+    assert summary["asked"][0] == "driver" and summary["messages_to"]["branch_manager"] >= 1
+    scored = runner.score(story, [summary])
+    assert "ending" not in scored["failed_checks"] and "first_asked" not in scored["failed_checks"]
