@@ -19,6 +19,8 @@ include them. Offline tests only. **Reserves (app):** `src/wasel_core/memory/dat
 `src/wasel_core/evaluation/scoring.py`, `src/wasel_runtime/evaluation/` (runner, command), their
 tests, `README.md`. Bases: app `b5c76d0`, workspace `4a94d59`.
 
+**Result:** done; see the handoff for commits and the full suite. Reservation closed.
+
 ## Scorecard into the app, step 2 (stories, session, runner, people, grader) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, start step 2" (`scorecard_in_app_plan_2026-11-21.md`). Move into the app as

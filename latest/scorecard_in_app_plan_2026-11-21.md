@@ -80,6 +80,12 @@ Every row is a **test run on simulated stories**; nothing mixes with real cases.
 definition.
 **Done when:** a run's results are saved and read back in tests; a database upgrade adds the tables
 to an existing database without touching other data; the backup includes them.
+**Status: done 2026-11-21** (app `f044d6e`, full suite 2,598 pass). Schema 30: `evaluation_runs`,
+`evaluation_tries`, `evaluation_messages` (append-only), `SQLiteEvaluationResults` to save and read,
+`wasel_core/evaluation/scoring.py` as the one definition of story and wording results; `run --live`
+checks the database of `--settings` before any paid call and saves the run with its commit,
+prompt version and models. 7 new tests (read back equals the report, upgrade, backup, early
+check, stamp).
 
 ### Step 4 — "Test results" on the operations dashboard (free)
 

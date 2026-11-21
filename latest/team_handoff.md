@@ -137,6 +137,17 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Scorecard into the app, step 3: results saved — 2026-11-21 (haf330), reservation closed
+
+Owner: "Yes, build step 3". App `f044d6e` (2,598 pass): **schema 30** adds `evaluation_runs`, `evaluation_tries`,
+`evaluation_messages` (append-only; test runs on invented stories only). `wasel_core.memory.evaluation`
+saves and reads runs; `wasel_core.evaluation.scoring` is the one definition of story results
+(every try, at least once, consistency) and wording results, used by the runner and on read-back.
+`python -m wasel_runtime.evaluation run --live` checks the database of `--settings` (default
+`examples/simulator.toml`) before any paid call and saves the run with the app commit, the agent's
+prompt version and the models. **For Moustafa:** schema 30 is taken; local databases need
+`db-upgrade`. Next: step 4, the "Test results" section on `/operations`.
+
 ## Scorecard into the app, step 2: stories, session, runner, people, grader — 2026-11-21 (haf330), reservation closed
 
 Owner: "Yes, start step 2". App `b5c76d0` (full suite 2,591 pass), `wasel_runtime/evaluation/`: the 37 stories and quick set,
