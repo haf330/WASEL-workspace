@@ -26,7 +26,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 64 of 100 (2026-11-22: tracing and scorecard items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
