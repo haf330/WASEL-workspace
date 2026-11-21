@@ -17,6 +17,12 @@ fails only when a listed fault applies and the reason names it; checks scoped by
 wording; examples not taken from the 30 calibration messages. Bump the rubric version, keep
 offline tests passing. No paid run in this step.
 
+**Result:** `experiments/scorecard/grader_prompt.md` is the prompt (rubric v2): message types, code-
+added lines that never count except for language, closed fault tables S1–S9, C1–C7, L1–L5, N1–N6,
+"fail only if a listed fault clearly applies; when unsure, pass". `grader.py` loads it and rejects
+a failed reason without its mark's code (one retry). 18 offline tests pass, ruff clean. Not yet
+checked live.
+
 ## Grader calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader on the 30 calibration messages (about

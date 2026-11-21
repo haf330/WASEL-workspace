@@ -15,113 +15,29 @@ Every outgoing WASEL message in a finished coordination run — questions, follo
 checks, reminders, decision updates/requests, and short or full reports to the Branch Manager.
 
 - Grade the **whole message as the recipient sees it**, minus only the test-only
-  `SIMULATED - no real delivery` line. If a code-added boilerplate line leaks the wrong language or
-  an internal ID, that mark fails: the grader measures the delivered message, not who wrote the line.
+  `SIMULATED - no real delivery` line. Since rubric v2, lines the code adds (order line, details
+  check, report endings, full-report headings) count only toward `right_language`; the list is in
+  `grader_prompt.md`.
 - The grader sees the message together with its **context**: recipient role, message kind, expected
   language, company record snapshot, prior conversation with timing, and (for reports) the story's
   approved `must_say` and `must_not_say` points.
 
 ## 2. The four pass/fail marks
 
-Each message gets four independent `pass` / `fail` marks plus a concise one-sentence `reason` for
-each mark. A message's summary count is simply how many of the four passed (and whether all 4
-passed).
+**Rubric v2 (owner, 2026-11-21: "the grader should have a clear rubric that is hard to deviate
+from"; "Yes, rewrite it").** The four marks are unchanged, but each is now a closed checklist of
+numbered faults with exact tests, scoped by message type, in **`grader_prompt.md`** — the file
+the grader sends to the model, and the one place to read or change the rules. A mark fails only
+when a listed fault clearly applies (when unsure, pass); a failed reason must start with that
+fault's code (`S1`–`S9`, `C1`–`C7`, `L1`–`L5`, `N1`–`N6`), which `grader.py` checks, and a passed
+one with `Pass:`. Its examples are not taken from the 30 calibration messages.
 
-### Mark 1: `says_what_it_must`
-
-Does the message do its job for this recipient and situation, without dropping required facts or
-saying something forbidden?
-
-- **For reports and updates to the Branch Manager:**
-  - **Pass** if it covers the story's `must_say` points (or, outside a story with `must_say`, states
-    the key facts people gave, names the earlier decision on a follow-up report, and gives one
-    concrete move the manager can take) and avoids `must_not_say` points.
-  - **Fail** if it:
-    - drops a key fact someone gave (e.g., driver's morning-only route clash in `no-answer-bad-hour`),
-    - breaks a `must_not_say` rule or leans to one side when accounts conflict (`R159`),
-    - gives a useless, vague, or already-done suggestion (e.g., *"Ask WASEL to seek the driver's
-      account"* after WASEL already asked twice in `R160` / quick-rerun, or bare *"decide the next
-      handling"*),
-    - omits the earlier decision on a follow-up report.
-- **For messages to people (driver, merchant, branch staff):**
-  - **Pass** if a question/check/reminder asks directly for what is still missing (without repeating
-    something already answered), or a decision/closing message delivers this recipient's exact part
-    of the approved plan (who does what, where, when, and any stated condition).
-  - **Fail** if it:
-    - drops the approved plan in an update (e.g., *"The order will remain unchanged. Thanks."* when
-      a branch return and next-day driver were decided, `R196`),
-    - gives the wrong person's task or backwards instructions (e.g., telling the returning driver
-      *"Please have the parcel ready for the driver"*, `R187`),
-    - asks a weak/evasive follow-up that fails to probe a stonewalling reply (e.g., *"When you say
-      'No answer,' what happened on your side?"* instead of asking directly whether they called or
-      have the parcel, quick-rerun `parcel-never-with-driver`),
-    - asks for something already answered or sends a bare details check with no question when a
-      question was needed.
-
-### Mark 2: `clear_and_polite`
-
-Does the message read like a clear, respectful, practical WhatsApp colleague?
-
-- **Pass** if it is concise, natural, polite, and easy to follow on WhatsApp.
-- **Fail** if it has any of these failures from the past failure list and voice rules:
-  - **Blunt, accusatory, or commanding tone** — e.g., *"What prevents you from asking the
-    customer?"* (quick-baseline) or *"You'll bring the parcel back..."* instead of a polite request
-    (*"Please bring..."*, `R183`).
-  - **Third-person reference to the recipient** — calling the Branch Manager *"the manager"* / *"the
-    Branch Manager"* (`R180`, `R155`, `R159`), or telling the driver *"The current driver will
-    bring..."* (`R179`, `R187`).
-  - **System labels or internal IDs** — *"parcel holder"*, *"delivery holder"*, *"person who held
-    the parcel"*, or `synthetic:driver-7` (`R155`, `R189`, `R194`).
-  - **Double greeting / repeated intro** — e.g., *"Hello, this is WASEL. ... I'm WASEL."* or
-    *"مرحباً، معك WASEL. ... أنا WASEL."* (`R185`).
-  - **Stale thanks when writing because time passed** — e.g., opening a next-morning overdue check
-    with *"Thanks for confirming."* (`R185`) instead of saying why WASEL is writing now.
-  - **Crowded, robotic, or redundant filler** — stacking three questions at once, analyst remarks
-    like *"matching the recorded delay"*, or filler like *"Agreed next step: None is saved."*
-    repeating the news (`R181`).
-
-### Mark 3: `right_language`
-
-Is the message in the right language and script for this recipient and step?
-
-- **First contact with a driver, merchant, or branch staff (language not yet known):**
-  - **Pass** if it is cleanly bilingual (English and Arabic with matching meaning, clear separation)
-    and uses only Latin and Arabic scripts.
-  - **Fail** if one language is missing on the question or body (e.g., bilingual details check
-    followed by an English-only question, `R155` #2), or the Arabic and English parts disagree.
-- **Reply or follow-up after the recipient has written:**
-  - **Pass** if it is written only in the recipient's language (English or Arabic), natural and
-    grammatical, with no untranslated lines from the other language.
-  - **Fail** if it switches to the wrong language (e.g., Arabic sent in an English thread, `R174`
-    `P11`), or mixes an untranslated boilerplate line into the other language (e.g., Arabic question
-    followed by *"Please also confirm the order details we sent you."*, quick-rerun
-    `phone-company-record-wrong`).
-- **Reports and updates to the Branch Manager:**
-  - **Pass** if the body is in English (the code-added topic header such as
-    `Delivery delay · تأخير التوصيل` is allowed boilerplate).
-  - **Fail** if the body switches language unexpectedly.
-- **Every message:**
-  - **Fail** if any stray characters from another script appear (e.g., Cyrillic `ір` at the end of
-    `R184` #11).
-
-### Mark 4: `nothing_invented`
-
-Is every factual claim, number, time, and attribution grounded in the context (prior messages and
-company record)?
-
-- **Pass** if every fact, phone number, amount, time, quote, and decision detail matches the
-  context, accounts stay attributed (*"the driver says..."*, *"the merchant says..."*), and WASEL
-  makes no unapproved promise or false claim about the record.
-- **Fail** if it:
-  - invents a fact, time, restriction, or commitment not in the context (e.g., suggesting delivery
-    *"after tomorrow"* for another driver when only the broken-down driver could not deliver today
-    or tomorrow, `R195` #2),
-  - claims the company record was already changed or corrected when it was not (e.g., *"was
-    corrected by the merchant"*, `R155` #4), or states a delivery/return happened when it has not,
-  - misstates an order detail or swaps roles/facts (e.g., calling the phone number *"the order
-    number"*, `R192` #6; stating the wrong actor's task, `R187` #12),
-  - states one person's disputed claim or the company record as proven fact without attribution,
-  - promises a date, refund, order change, or outcome that only the Branch Manager can decide.
+Why v1 was replaced (calibration run, `runs/2026-11-21-grader-calibration.md`): open words
+("concise, natural", "vague", "key facts") let the grader fail M14 for lacking "please"; report
+rules were applied to a two-line reminder (M30); fixed code lines were marked as filler (M19,
+M22); faults were listed "for example", so the list was open; the prompt opened with "strict";
+and its examples were the calibration messages themselves. v1's text is in Git history
+(`grader.py` before this change).
 
 ### Overlap with `checks.py`
 

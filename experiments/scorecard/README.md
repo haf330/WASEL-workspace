@@ -28,7 +28,17 @@ uv run --project WASEL python experiments/scorecard/runner.py --stories quick --
 uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 ```
 
-Not yet built: the grading model for report content and wording (after its price and terms
-check), calibration against the owner's ratings, the 7 "solve it yourself" stories and 2 twins,
+- `grader.py` — the wording grader (informational, never gating): four pass/fail marks per
+  outgoing message, from the closed checklist in `grader_prompt.md` (rubric v2); see
+  `wording_rubric.md`. `rating_page/` builds the calibration rating page; ratings are in
+  `calibration_ratings.csv`.
+
+```bash
+uv run --project WASEL python experiments/scorecard/grader.py scratch/scorecard/<run>          # lists only
+uv run --project WASEL python experiments/scorecard/grader.py scratch/scorecard/<run> --live   # PAID
+```
+
+Not yet built: the grader as a gate (after calibration on fresh messages), the 7 "solve it
+yourself" stories and 2 twins,
 the attack and ambiguous stories, and writing results to the dashboard. Offline tests cover the
 report path; the watch and decision paths are first exercised in a live run.

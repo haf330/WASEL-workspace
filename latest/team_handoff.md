@@ -137,6 +137,16 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Grader prompt rewritten as a closed checklist — 2026-11-21 (haf330)
+
+Owner: "a clear rubric that is hard to deviate from". Rubric v2 lives in
+`experiments/scorecard/grader_prompt.md` (the grader sends that file as its prompt): message types,
+a list of code-added lines that count only for language, and per mark a closed table of numbered
+faults; a mark fails only if a listed fault clearly applies, and its reason must start with the
+code (checked in `grader.py`, one retry). Same four marks, model and route. **For Moustafa:** this
+replaces the prompt inside `grader.py` and §2 of `wording_rubric.md`. Offline only; next: rerun the
+30 calibration messages (about USD 0.26) to compare with v1.
+
 ## Grader calibration run — 2026-11-21 (haf330)
 
 Wording grader on the 30 calibration messages: USD 0.26, no errors. Against the ratings (Claude's,

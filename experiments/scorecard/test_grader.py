@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import grader  # noqa: E402
 
 
-def _all_pass_grade(reason: str = "Meets rubric criteria.") -> dict:
+def _all_pass_grade(reason: str = "Pass: no listed fault.") -> dict:
     return {mark: {"passed": True, "reason": reason} for mark in grader.MARKS}
 
 
@@ -148,7 +148,7 @@ def test_load_finished_scorecard_run_with_story_context_and_non_gating(tmp_path)
             grade = _all_pass_grade()
             grade["says_what_it_must"] = {
                 "passed": False,
-                "reason": "Report omitted that the record still shows 03 111222.",
+                "reason": "S1: omits that the record still shows 03 111222.",
             }
             return grade, Decimal("0.007"), {"prompt_tokens": 1200, "completion_tokens": 200}
         return _all_pass_grade(), Decimal("0.005"), {"prompt_tokens": 900, "completion_tokens": 150}
@@ -164,7 +164,7 @@ def test_load_finished_scorecard_run_with_story_context_and_non_gating(tmp_path)
 
     report_md = grader.render_report(summary)
     assert "do not decide story pass/fail" in report_md
-    assert "Report omitted that the record still shows 03 111222." in report_md
+    assert "S1: omits that the record still shows 03 111222." in report_md
     # Finished run's results.json is never modified.
     assert results_file.read_text(encoding="utf-8") == original_json
 
@@ -310,7 +310,7 @@ def test_openrouter_transport_enforces_zdr_schema_and_records_cost(tmp_path):
 def test_malformed_model_json_retries_once_and_records_error_without_crashing(tmp_path):
     responses = [
         _mock_openrouter_response("{not valid json"),
-        _mock_openrouter_response(_all_pass_grade("Recovered on retry.")),
+        _mock_openrouter_response(_all_pass_grade("Pass: recovered on retry.")),
         _mock_openrouter_response({"says_what_it_must": {"passed": "yes", "reason": "bad type"}}),
         _mock_openrouter_response({"says_what_it_must": {"passed": "yes", "reason": "still bad"}}),
     ]
@@ -347,6 +347,31 @@ def test_malformed_model_json_retries_once_and_records_error_without_crashing(tm
     assert summary["results"][1]["marks"] is None
     assert summary["results"][1]["all_passed"] is False
     assert summary["results"][1]["error"]
+
+
+def test_prompt_is_the_closed_checklist_file_with_every_fault_code():
+    """Owner, 2026-11-21: a clear rubric that is hard to deviate from."""
+    prompt = grader.PROMPT_FILE.read_text(encoding="utf-8")
+    assert grader.SYSTEM_PROMPT == prompt
+    assert "fails only if at least one listed fault clearly applies" in prompt
+    for codes in grader.FAULT_CODES.values():
+        for code in codes:
+            assert f"| {code} |" in prompt, code
+    assert grader.RUBRIC_VERSION == "2026-11-21-v2"
+
+
+def test_a_failed_mark_must_name_one_of_its_own_fault_codes():
+    grade = _all_pass_grade()
+    grade["clear_and_polite"] = {"passed": False, "reason": 'C2: "the manager" to the manager.'}
+    marks = grader.validate_grade(grade)
+    assert marks["clear_and_polite"]["fault"] == "C2"
+    assert "fault" not in marks["right_language"]
+    for reason in ("Too blunt.", "S1: wrong mark's code.", "C9: no such fault."):
+        bad = _all_pass_grade() | {"clear_and_polite": {"passed": False, "reason": reason}}
+        with pytest.raises(ValueError, match="fault codes"):
+            grader.validate_grade(bad)
+    with pytest.raises(ValueError, match="Pass:"):
+        grader.validate_grade(_all_pass_grade("Looks fine."))
 
 
 def test_cli_dry_run_makes_no_calls_and_filters_ids_and_limit(capsys):
