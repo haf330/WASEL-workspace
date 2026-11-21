@@ -199,7 +199,7 @@ EXPECTED = {
             {
                 "when": "watching",
                 "do": [
-                    {"wait_hours": 23},
+                    {"wait_until": {"day": 1, "time": "10:30"}},
                     {
                         "step": {
                             "status": "Delayed",

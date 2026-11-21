@@ -18,6 +18,8 @@ general rule to the people prompt (the details match what you have unless what y
 detail differs). Offline tests and ruff. Touches `experiments/scorecard/` (runner, that story
 file) and `experiments/coordination-play/people.py`. Base workspace `93f8d06`, app unchanged.
 
+**Result:** done offline (43 tests pass, ruff clean); not yet checked in a paid run.
+
 ## Details-check reminder once per person — intention, 2026-11-21 (Moustafa)
 
 Owner: "Yes, once per person". The fixed "Please also confirm the order details we sent you."

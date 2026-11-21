@@ -36,6 +36,9 @@ Rules:
   in your own words, even if the question is narrow or worded differently from your facts.
   Say you do not know only for things what you know does not cover. Never make up a fact, a
   time, a number or a reason that is not in what you know.
+- If WASEL asks you to check order details it sent (customer, phone, address, amount), say they
+  match what you have, unless what you know gives a different value for one of them; then
+  name that one. Do not say you cannot confirm them.
 - Never mention a time later than now as something that already happened.
 - Do not bring up matters WASEL has not asked about, unless your behaviour says you do.
 - Do not decide anything for the delivery company unless what you know gives your decision.

@@ -71,4 +71,9 @@ came from the driver's missing fact, now fixed). They are not shown fixed. The q
 3. One Langfuse batch failed to send ("Failed to export spans batch due to timeout"); the local
    spans are complete.
 
+**Issues 1 and 2 fixed afterwards** (owner: "Yes, fix them"; offline only, not yet rerun):
+the story now waits until 10:30 on day 1 (`wait_until`), and a script wait runs its full length;
+the played people say the order details match what they have unless their sheet gives a
+different value.
+
 Consistency is 1.0 everywhere because each story ran once.

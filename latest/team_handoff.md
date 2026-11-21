@@ -147,8 +147,9 @@ about 6 of 8 (`experiments/scorecard/runs/2026-11-21-quick-rerun.md`). Open agen
 report dropped a fact (driver's morning route), an indirect follow-up to an evasive "No answer",
 a report suggesting "Ask WASEL to seek…" after WASEL already asked, a fixed English line in an
 Arabic message. The baseline's three manager-task problems were not exercised (runs stop at the
-report). Setup left: one story's script fires before the agreed time; sheets do not cover the
-details check. No agent fix made.
+report). No agent fix made. Then both setup issues were fixed offline: d5-delay-again-after-agreement
+waits until 10:30 on day 1 (`wait_until`, full-length script waits), and played people say the
+order details match unless their sheet differs. Not yet checked in a paid run.
 
 ## First scorecard baseline and Langfuse live — 2026-11-21 (haf330)
 

@@ -5,6 +5,7 @@ uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 
 import asyncio
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -113,6 +114,39 @@ def test_pass_every_try_pass_once_and_consistency():
     steady = runner.score(story, [good, good, good])
     assert steady["pass_all"] and steady["consistency"] == 1.0
     assert "Stories passing every try: 1 of 2" in runner.report([steady, mixed], draft=True)
+
+
+def test_a_story_time_is_counted_from_the_start_day_in_beirut():
+    started = datetime(2026, 11, 26, 8, 15, tzinfo=UTC)  # 10:15 in Beirut
+    now = started + timedelta(minutes=5)
+    hours = runner._hours_until(now, started, day=1, time="10:30")
+    assert abs(hours - (24 + 10 / 60)) < 1e-9
+    assert runner._hours_until(now, started, day=0, time="09:00") == 0.0
+
+
+def test_a_script_wait_runs_its_full_length_when_the_agent_sends_something(monkeypatch):
+    class Clock:
+        def __init__(self):
+            self.at = datetime(2026, 11, 26, 8, 0, tzinfo=UTC)
+
+        def now(self):
+            return self.at
+
+    class StoppingPlay:
+        """`Play.wait` stops after an hour each time, as if the agent sent something."""
+
+        def __init__(self):
+            self.company = type("Company", (), {"state": Clock()})()
+            self.waits = []
+
+        async def wait(self, hours):
+            self.waits.append(round(hours, 6))
+            self.company.state.at += timedelta(hours=min(hours, 1))
+
+    play = StoppingPlay()
+    monkeypatch.setattr(runner, "phase", lambda p: "watching")
+    asyncio.run(runner._wait_out(play, 2.5))
+    assert play.waits == [2.5, 1.5, 0.5]
 
 
 class People:

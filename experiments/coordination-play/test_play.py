@@ -591,6 +591,9 @@ def test_played_people_give_every_relevant_fact_and_never_repeat_a_decision():
     assert "Say you do not know only for things what you know does not cover" in prompt
     assert "answer only what you know covers" not in prompt
     assert "never give it again" in prompt and "Never make up a fact" in prompt
+    # 2026-11-21 rerun: sheets rarely cover the details check, and "I can't confirm" replies
+    # sent the agent chasing details nobody disputed.
+    assert "say they\n  match what you have" in prompt and "Do not say you cannot confirm" in prompt
 
 
 def test_saved_model_inputs_reach_the_run_record_on_finish(folder, models, records, monkeypatch):

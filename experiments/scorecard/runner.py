@@ -19,7 +19,7 @@ import json
 import statistics
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
@@ -85,9 +85,35 @@ async def _apply(play, sheet, action) -> None:
             step["status"], step["holder"], reason=step.get("reason"), detail=step.get("detail")
         )
     elif "wait_hours" in action:
-        await play.wait(action["wait_hours"])
+        await _wait_out(play, action["wait_hours"])
+    elif "wait_until" in action:
+        started = datetime.fromisoformat(play.meta["started_clock"])
+        await _wait_out(
+            play, _hours_until(play.company.state.now(), started, **action["wait_until"])
+        )
     elif action.get("poll"):
         await play.poll()
+
+
+def _hours_until(now: datetime, started: datetime, *, day: int, time: str) -> float:
+    """Hours from `now` to Beirut `time` (HH:MM) on the story's start day plus `day`, as the
+    sheets say it ("tomorrow at 10:00" is day 1). Zero if that moment has passed."""
+    hour, minute = (int(part) for part in time.split(":"))
+    start_day = started.astimezone(tool.BEIRUT)
+    target = start_day.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    target += timedelta(days=day)
+    return max((target - now).total_seconds() / 3600, 0.0)
+
+
+async def _wait_out(play, hours: float) -> None:
+    """A story's wait runs its full length: `Play.wait` stops early when the agent sends
+    something, and a company event scripted after the wait must not come before its time."""
+    target = play.company.state.now() + timedelta(hours=hours)
+    for _ in range(MAX_ROUNDS):
+        left = (target - play.company.state.now()).total_seconds() / 3600
+        if left <= 0 or phase(play) == "closed":
+            return
+        await play.wait(left)
 
 
 def _stop(expected: dict, now: str) -> bool:

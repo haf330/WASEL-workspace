@@ -6,7 +6,9 @@ endings in `latest/scorecard_design_2026-11-20.md`).
 
 - `stories/` — one file per story: the sheet (order, company steps, each person's facts) and its
   expected ending (`ending`, `first_asked`, `not_contacted`, question `budget`, `must_say`,
-  `must_not_say`, and a `script` of company events applied when the case reaches a state). Real
+  `must_not_say`, and a `script` of company events applied when the case reaches a state; a
+  script waits `wait_hours` or `wait_until` a Beirut time on the story's start day plus `day`,
+  and always waits its full length). Real
   stories can be added or replaced as files. The 23 endings were approved by the owner on 2026-11-21; a new story starts unapproved
   (`approved: false`) until the owner approves it. `build_stories.py` recreated them from the 23 old sheets once.
 - `quick_set.json` — the 8 stories of the quick set (standing allowance: up to USD 0.25 before a
