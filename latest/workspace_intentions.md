@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Operations case list and timeline — reservation, 2026-11-21 (Moustafa)
+
+Both repos use dedicated worktrees on `codex/operations-case-view`, from app
+`af0f751` and workspace `8bf1ffa`. Sketch the views from a saved offline S4 case
+and settle the list and filter with the owner first. Reserve the case-view portions
+of `wasel_runtime/http.py`, `operations.py` and `operations_page.py`, new sibling
+case-view modules, their dedicated integration tests and operations documentation.
+Shared workspace notes receive scoped entries. After approval, build from existing
+records, run the full offline suite and check the service in desktop and phone browsers.
+Read case data only. Ask first about schema, actions, sending, or agent/prompt/tool edits.
+
 ## Order chat address lookup — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner authorized parallel work in separate worktrees on `codex/order-address-cleanup`
