@@ -46,6 +46,10 @@ test that fails on `6a9f1ef`, full suite, rerun of the two stalled stories (abou
 **Reserves (app):** `coordination/investigation/agent.py` (`_ask` only) and its tests. Bases: app
 `6a9f1ef`, workspace `9fc0bb9`.
 
+**Result:** app `1a0fa29` (on Codex's `c21bacb`); full suite 2,562 pass before the rebase, 382
+coordination and operations tests after it. Two stalled stories rerun, USD 0.017: both pass.
+Reservation closed.
+
 ## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt (2026-11-21): fix the four agent problems in `experiments/scorecard/runs/2026-11-21-quick-rerun.md`

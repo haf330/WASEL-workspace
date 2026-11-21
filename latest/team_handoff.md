@@ -28,7 +28,17 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `c21bacb`. Read workspace `main` from Git.
+Application `main` is at `1a0fa29`. Read workspace `main` from Git.
+
+## A pending details check does not block a first question (M153) — 2026-11-21 (Moustafa), reservation closed
+
+Owner: "Let details check not block". App `1a0fa29` (rebased on Codex's `c21bacb`): `_ask` no
+longer refuses "has not answered your last question yet" when everything sent to the person since
+their last reply is the details check (`wake:confirm:`) or its reminder; the question asks for the
+details again. A pending question or other message still blocks. 1 new test fails on `6a9f1ef`;
+full suite 2,562 pass before the rebase, 382 coordination/operations tests after. Live rerun of the
+two stalled stories, USD 0.017: both pass; parcel-never-with-driver exercised the fix. Open: the
+no-answer-bad-hour third driver question; refused-both-firm's weak suggestion.
 
 ## Read-only operations case list and timeline — 2026-11-21 (Moustafa), reservation closed
 

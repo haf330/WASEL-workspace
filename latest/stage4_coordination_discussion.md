@@ -1,5 +1,19 @@
 # Stage 4 coordination discussion
 
+## M153 — a pending details check does not block a first question, 2026-11-21
+
+Owner (Moustafa's session): "Let details check not block". In the quick set after M152,
+refused-both-firm and parcel-never-with-driver stalled: the merchant's only unanswered message was
+the details check, so every ask was refused "has not answered your last question yet" and three
+in a row flagged the case to staff. Now a person may be asked a question when everything sent to
+them since their last reply is the details check or its reminder; the question carries the
+"Please also confirm the order details" line. A pending question or any other message still
+blocks (one open question per person). Rejected alternative: send the merchant's first question
+with the details check.
+
+**Built** app `1a0fa29`; the new test fails on `6a9f1ef`; full suite 2,562 pass. The two
+stalled stories rerun live: both pass (parcel-never-with-driver exercised the fix).
+
 ## M152 — four fixes from the quick-set rerun, 2026-11-21
 
 Owner (Moustafa's session): "Yes, as recommended", for the four agent problems in
