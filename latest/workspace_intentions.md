@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard quick-set run after the setup fixes — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, run it". One paid quick-set run (8 stories, 1 try, about USD 0.06) to check the
+story-clock and details-check fixes. No product or agent change. Transcripts read and recorded.
+
 ## Scorecard setup: story clock and the details check — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, fix them". Workspace tooling only, no product or agent change, no paid run.
