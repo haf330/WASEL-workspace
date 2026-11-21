@@ -30,6 +30,17 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `16becf4` (tracing step 2 complete, Langfuse export). Read workspace `main` from Git.
 
+## First scorecard baseline and Langfuse live — 2026-11-21 (haf330)
+
+Quick set, 1 try, live: **2 of 8**, about USD 0.15 (`experiments/scorecard/runs/2026-11-21-quick-baseline.md`).
+Not yet a fair measure: the runner kept going past the report, counted questions after it, and the
+model-played people withheld sheet facts. Real agent findings: stuck after re-telling the manager
+(one message per wake), three repeated asks of the merchant in a manager task, a blunt question.
+**Langfuse:** the owner added the keys; a test trace reached Langfuse's EU cloud (the model step
+shown as a generation with input and output). Live plays and scorecard tries now record their
+spans locally and in Langfuse (`play.start_tracing`). Langfuse removed its old trace-read API;
+reading uses `/api/public/v2/observations`.
+
 ## Tracing 2e and 2h — 2026-11-21 (haf330), reservation closed
 
 App `cd95af0` (2e): inside a case wake, `agent_call:<name>` (answer gist, corrections as

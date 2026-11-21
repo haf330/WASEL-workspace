@@ -13,6 +13,10 @@ Owner: "Yes, run it". One paid run of the quick set (8 stories, 1 try each) with
 people, about USD 0.20, on approved endings. No product change. Results and transcripts read and
 recorded; failures explained before any fix. Bases: app `16becf4`, workspace `d306ebd`.
 
+**Result:** 2 of 8, USD 0.15; see `experiments/scorecard/runs/2026-11-21-quick-baseline.md`. Mid-run the
+owner added the Langfuse keys: a free test trace was confirmed in Langfuse, and live plays and
+scorecard tries now trace (workspace `b8d0083`).
+
 ## Tracing 2e (agent internals) then 2h (Langfuse) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, 2e then 2h". **2e:** trace inside the coordination agent: each model answer and its
