@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Grader calibration run — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, run it". One paid run of the wording grader on the 30 calibration messages (about
+USD 0.26, Claude Sonnet 5.5 as approved), then compare its marks with `calibration_ratings.csv`
+(Claude's owner-delegated ratings plus the owner's three) per mark. No grader, rubric or product
+change in this step.
+
 ## Pre-rating the objective marks — intention, 2026-11-21 (haf330)
 
 Owner: "can you rate them but keep the subjective parts for me to grade". Claude rates
