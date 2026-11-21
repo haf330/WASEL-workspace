@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Pre-rating the objective marks — intention, 2026-11-21 (haf330)
+
+Owner: "can you rate them but keep the subjective parts for me to grade". Claude rates
+`right_language` and `nothing_invented` for the 30 calibration messages, each with a reason, and
+saves them on the rating page tagged as Claude's; `says_what_it_must` and `clear_and_polite` stay
+for the owner. The page shows which marks are Claude's; the owner can change any. The agreement
+check must count Claude's marks apart from the owner's. No model API calls.
+
 ## Calibration rating page — intention, 2026-11-21 (haf330)
 
 Owner: "Set up the rating page". A private page (claude.ai artifact, saved ratings) showing the 30
