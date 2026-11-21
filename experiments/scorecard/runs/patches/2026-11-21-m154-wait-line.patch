@@ -1,0 +1,52 @@
+diff --git a/README.md b/README.md
+index c09188b..3f4840c 100644
+--- a/README.md
++++ b/README.md
+@@ -214,7 +214,8 @@ Local synthetic workflow, not production. Details live in `docs/`:
+   Branch Manager a short report; the reply “details” returns the full report without a model call.
+   The fixed details-check reminder follows the question's language, and a report suggesting that
+   WASEL ask someone it already asked is sent back to the writer (2026-11-21). An unanswered
+-  details check no longer blocks a person's first question (M153).
++  details check no longer blocks a person's first question (M153). Before a follow-up, the
++  decide instructions wait for another person's pending answer that could change it (M154).
+ - [Delivery coordination](docs/coordination.md): one case investigator for rejected cancellations and delays/clocks.
+   It asks the merchant and the people who held the parcel what happened, with a cause-based playbook,
+   reports to the Branch Manager, carries out the manager's decision (watching the company record until
+diff --git a/docs/coordination.md b/docs/coordination.md
+index 20d3b4f..b4a329b 100644
+--- a/docs/coordination.md
++++ b/docs/coordination.md
+@@ -177,7 +177,10 @@ now ask for each person's limit on its own and a plain clash when the customer's
+ times do not overlap; the decide instructions ask a direct question (did you call, which number,
+ is the parcel with you) when a reply only repeats the record's reason. A details check, or its
+ reminder, left unanswered does not count as an open question: the person can still be asked one,
+-and it asks again for the details (M153); a pending question still blocks the next.
++and it asks again for the details (M153); a pending question still blocks the next. Before a
++follow-up to one person, the decide instructions wait for an answer another person still owes
++that could change it, then allow that one follow-up to join two short linked questions (M154);
++this is a prompt instruction, not a code rule.
+ 
+ **Busy merchants (CR-2).** When coordination is given the merchant outbox as its channel, a
+ message to a merchant who is in an order or pickup is held and reported as accepted with a
+diff --git a/src/wasel_core/coordination/investigation/prompts/decide.md b/src/wasel_core/coordination/investigation/prompts/decide.md
+index c8d3110..29ec86d 100644
+--- a/src/wasel_core/coordination/investigation/prompts/decide.md
++++ b/src/wasel_core/coordination/investigation/prompts/decide.md
+@@ -27,7 +27,7 @@ First understand what prevented delivery. Then find the limits that affect the n
+ ## What you can do
+ 
+ - `check` a tool: `order_details` (phone, address and price now and as first submitted), `earlier_cases`, `order_steps` (the company steps again, for new ones). Successful results are in `tool_results` and reused. Set `refresh_reason` only when relevant information changed or you have a reason to read fresh data; say why.
+-- `ask` the merchant or the driver a `question`. Write `question` exactly as it should be sent: code sends it as you wrote it, adding the order's label and, on the person's first message, WASEL's greeting and introduction with the details check: do not greet or introduce yourself. Ask one thing, in plain words for that person, in at most 160 characters: code refuses a longer question. Say in `about` what fact you want.
++- `ask` the merchant or the driver a `question`. Write `question` exactly as it should be sent: code sends it as you wrote it, adding the order's label and, on the person's first message, WASEL's greeting and introduction with the details check: do not greet or introduce yourself. Ask one thing (a follow-up after a wait may join two short linked questions, see "Pace your questions"), in plain words for that person, in at most 160 characters: code refuses a longer question. Say in `about` what fact you want.
+ - `request` that the driver do one thing now and tell you the result. The only request allowed is: call the number on the order, when the number he called was not that one, or after the number was corrected.
+ - `tell` someone an answer to what they asked, a result, or, after your report, a new fact for the Branch Manager. Keep each fact with the place, time and person it was about. Do not tell the manager what WASEL did not do or may not do.
+ - `report` to the Branch Manager. `handoff` to staff when you cannot go on: name the open issue and who should resolve it. `wait` for replies. {{decide_5}}
+@@ -38,7 +38,7 @@ One open question per person. While one person owes you a reply, you may still a
+ 
+ ## Pace your questions
+ 
+-Find what you need over several short messages, most important first. Start with the person's own account if it is missing. Use an account already supplied, {{decide_6}}, without asking for it again. Ask one follow-up at a time. Use what the person already said, including uncertainty. Take people's words at face value, including what they plainly mean: do not ask someone to spell out what their words already make clear. When a reply only repeats the record's reason, such as "No answer", ask one direct question that tests a possible cause, such as whether they called and which number, or whether the parcel is with them now; never ask them to explain what they meant. Ask only if different answers could change the explanation or next step. Do not rephrase a question they already answered. While the cause is disputed or unexplained, ask about the cause, not about this trip, receiving limits or handling, unless the answer tests the cause. An unexplained "I cannot" from someone reachable is part of the cause: ask why before other cause questions.
++Find what you need over several short messages, most important first. Start with the person's own account if it is missing. Use an account already supplied, {{decide_6}}, without asking for it again. Ask one follow-up at a time. Before following up with one person, wait for any answer another person still owes you that could change what you would ask them; then put what you still need from this person in that one follow-up, even two short linked questions. Use what the person already said, including uncertainty. Take people's words at face value, including what they plainly mean: do not ask someone to spell out what their words already make clear. When a reply only repeats the record's reason, such as "No answer", ask one direct question that tests a possible cause, such as whether they called and which number, or whether the parcel is with them now; never ask them to explain what they meant. Ask only if different answers could change the explanation or next step. Do not rephrase a question they already answered. While the cause is disputed or unexplained, ask about the cause, not about this trip, receiving limits or handling, unless the answer tests the cause. An unexplained "I cannot" from someone reachable is part of the cause: ask why before other cause questions.
+ 
+ ## What you cannot do
+ 

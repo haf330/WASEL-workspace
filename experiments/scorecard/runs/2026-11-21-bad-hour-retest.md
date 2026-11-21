@@ -39,3 +39,29 @@ M152 can add a question here, but try 2 went over without it.
    Risk: slower cases, and a person waits on the other side's silence until its deadline.
 2. Raise this story's driver budget to 3. This changes an approved story budget and would hide
    the extra round trip, not remove it.
+
+## The wait line, tried and not kept
+
+Owner: "Yes, add it". Two `decide.md` edits: wait before a follow-up for another person's
+pending answer that could change it, then let that follow-up join two short linked questions.
+Coordination tests: 414 pass. Live, USD 0.0647 (raw in ignored `scratch/scorecard/20261121T180908/`
+and `20261121T182035/`):
+
+| Story | Before | With the line |
+| --- | --- | --- |
+| no-answer-bad-hour, 3 tries | driver 4, 3, 2; 1 of 3 pass | driver 2, 3, 3; 1 of 3 pass |
+| parcel-never-with-driver | pass | pass |
+| refused-both-firm | pass | **fail: driver 3, merchant 4** |
+
+The wait part worked: in the two failing bad-hour tries WASEL waited for the merchant and used the
+5pm limit ("The customer says they can't take calls before 5pm. About what time did you call?").
+It still did not join the trip question, so a third driver question followed ("Can you still get
+to the address after 5 today?"). The rule "while the cause is unexplained, ask about the cause,
+not about this trip" keeps the two apart. Not kept: the app change was undone before commit; the
+edit is saved in `experiments/scorecard/runs/patches/2026-11-21-m154-wait-line.patch`.
+
+**New problem seen (inference: the wait line does not touch it):** the "Please also confirm the order details"
+line now rides on every question while the details check is unanswered (M153). The people answer
+"I can't confirm the order details", and the decider treats that as an unexplained "I cannot":
+"What makes it hard to confirm the order details?", sent to both the driver and the merchant in
+refused-both-firm. That cost two questions.

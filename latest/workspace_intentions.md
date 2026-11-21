@@ -18,6 +18,12 @@ format. **Reserves:** app `src/wasel_core/coordination/investigation/prompts/dec
 `docs/coordination.md`, `README.md`; workspace M154 in `latest/stage4_coordination_discussion.md`,
 `latest/team_handoff.md`, `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`.
 
+**Result:** not kept. Coordination tests 414 pass; live USD 0.0647. no-answer-bad-hour still 1 of
+3 (driver 2, 3, 3): WASEL waited for the merchant but still asked the trip question separately.
+refused-both-firm failed (driver 3, merchant 4): the decider chased "I can't confirm the order
+details" replies to the reminder line. App edits undone before commit; patch in
+`experiments/scorecard/runs/patches/2026-11-21-m154-wait-line.patch`. No M154 entry. Reservation closed.
+
 ## Retest no-answer-bad-hour's third driver question — intention, 2026-11-21 (Moustafa)
 
 Owner: "Retest the extra question". In the quick set after M152 the story asked the driver 3

@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `1a0fa29`. Read workspace `main` from Git.
 
+## no-answer-bad-hour extra question: retest and a wait line not kept — 2026-11-21 (Moustafa), reservation closed
+
+Retest (3 tries, USD 0.030): driver asked 4, 3, 2 (limit 2). Owner "Yes, add it" to a decider line
+(wait for another person's pending answer, then one joined follow-up); live USD 0.065: still 1 of 3,
+refused-both-firm failed. Not committed to the app; patch and story-by-story table in
+`experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`. Full suite on `1a0fa29`: 2,568 pass.
+Open: the trip question stays separate (cause-first rule), and the decider chases "I can't confirm
+the order details" replies to the reminder line that M153 adds to every question.
+
 ## A pending details check does not block a first question (M153) — 2026-11-21 (Moustafa), reservation closed
 
 Owner: "Let details check not block". App `1a0fa29` (rebased on Codex's `c21bacb`): `_ask` no
