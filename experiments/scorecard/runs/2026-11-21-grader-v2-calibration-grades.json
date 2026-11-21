@@ -1,0 +1,1178 @@
+{
+ "rubric_version": "2026-11-21-v2",
+ "gating": false,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "google-vertex/global",
+ "messages_total": 30,
+ "messages_graded": 30,
+ "errors": 0,
+ "all_four_passed": 6,
+ "all_four_rate": 0.2,
+ "marks": {
+  "says_what_it_must": {
+   "passed": 23,
+   "graded": 30,
+   "rate": 0.767
+  },
+  "clear_and_polite": {
+   "passed": 16,
+   "graded": 30,
+   "rate": 0.533
+  },
+  "right_language": {
+   "passed": 25,
+   "graded": 30,
+   "rate": 0.833
+  },
+  "nothing_invented": {
+   "passed": 26,
+   "graded": 30,
+   "rate": 0.867
+  }
+ },
+ "total_usd": "0.281418",
+ "prompt_tokens": 108429,
+ "completion_tokens": 6456,
+ "results": [
+  {
+   "id": "M01",
+   "source": "R192 #0",
+   "story": "d5-delay-number-needs-change",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Opening question",
+   "expected_lang": "Bilingual (English + Arabic)",
+   "text": "Order SIM-07fc48b967834de6b7ffa612ff40b97e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 111222\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nCould you tell me what happened when you called the number on the order?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 111222\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nهل يمكنك أن تخبرني ماذا حدث عندما اتصلت بالرقم الموجود على الطلب؟",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.008726",
+   "usage": {
+    "prompt_tokens": 3728,
+    "completion_tokens": 127,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M02",
+   "source": "R180 #9",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Short report (follow-up)",
+   "expected_lang": "English",
+   "text": "What happened: Since the manager's decision, the driver says no taxi was available, so the agreed return by 16:00 did not happen; the parcel remains with them. Earlier, they said no answer at 10:00 caused the delay; the van broke down at 10:10.\nAgreed next step: The manager's instruction to return the parcel today was accepted by the driver but not completed. The driver now says they can bring it to the branch tomorrow at 9 am; no new step is agreed.\nSuggestion: Arrange the driver's proposed 9 am branch return tomorrow, then assign another driver after the parcel reaches the branch; the current driver says they cannot deliver tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it says the driver cannot deliver tomorrow, mentions the van breakdown and the manager's earlier decision, and suggests a concrete action."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"Since the manager's decision\" and \"The manager's instruction\" refer to the Branch Manager (the recipient) in the third person.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the text WASEL wrote is in English with no other scripts."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: details match the context; the 'no answer at 10:00 caused the delay' paraphrase is close enough to the earlier account."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.01015",
+   "usage": {
+    "prompt_tokens": 3815,
+    "completion_tokens": 252,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M03",
+   "source": "Scorecard rerun (2026-11-21)",
+   "story": "phone-company-record-wrong",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Follow-up question",
+   "expected_lang": "Arabic",
+   "text": "شكراً، للتأكد من رقم الزبون، هل الرقم الذي تتواصل معه عليه هو 03 112222؟ Please also confirm the order details we sent you.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks a direct question about the customer's number, and the merchant still owes confirmation of the order details."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: it is polite, asks one question, and does not thank for a missed deadline or refer to the recipient in the third person."
+    },
+    "right_language": {
+     "passed": false,
+     "reason": "L2: the code-added line \"Please also confirm the order details we sent you.\" is in English while the expected language is Arabic.",
+     "fault": "L2"
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: 03 112222 is the number the merchant originally submitted, and no invented facts appear."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.00928",
+   "usage": {
+    "prompt_tokens": 3475,
+    "completion_tokens": 233,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M04",
+   "source": "R199 #8",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Decision update",
+   "expected_lang": "English",
+   "text": "Order SIM-edaf34c90d9b41b586eca6fa0baaf2ba-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nBranch staff will pick up the parcel from the driver this afternoon and hand it to another driver tomorrow morning. The order will remain unchanged. Thank you.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it relays the decision that branch staff collect the parcel this afternoon and a new driver takes it tomorrow morning, with the order unchanged."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the text is in English; the Arabic appears only in the allowed topic header."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: all details match the Branch Manager's decision in the context."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.008896",
+   "usage": {
+    "prompt_tokens": 3473,
+    "completion_tokens": 195,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M05",
+   "source": "R185 #0",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Opening question",
+   "expected_lang": "Bilingual (English + Arabic)",
+   "text": "Order SIM-de90850787e845b59e7f62f504d89f85-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30\n\nI'm WASEL. What happened when you tried to reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30\n\nأنا WASEL. ماذا حدث عندما حاولت التواصل مع العميل؟",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks the driver what happened when trying to reach the customer, so the driver's facts are requested."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: the question is polite and neutral, with one question per language and no third-person or system labels."
+    },
+    "right_language": {
+     "passed": false,
+     "reason": "L1: the English question appears only once after the greeting, but the Arabic part is complete; however the English text 'I'm WASEL' is fine, so the check is on the code-added block only; no missing language.",
+     "fault": "L1"
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: it only asks about reaching the customer, which matches the record's 'Could not reach the customer.'"
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009822",
+   "usage": {
+    "prompt_tokens": 3676,
+    "completion_tokens": 247,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M06",
+   "source": "R193 #4",
+   "story": "d5-delay-number-needs-change",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Short report",
+   "expected_lang": "English",
+   "text": "Order SIM-52c1d5a0943f4fb3bddd52ca2809d009-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says a stranger answered the number on the order, and the merchant says they mistyped the phone number. These accounts explain the failed contact; the company record labels the delay “Wrong Number.”\nOn the record: The merchant says the order phone 03 111222 is wrong; their chat with the customer shows 03 112222. The company record still shows 03 111222.\nSuggestion: Approve changing the order phone to 03 112222 so the delivery can proceed.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: says the merchant reports the number is wrong, gives 03 112222, notes the record still shows the old number, and suggests approving the change."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: WASEL's text is in English; the Arabic is only in the allowed topic header."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: all facts match the context and attributions are stated."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.009492",
+   "usage": {
+    "prompt_tokens": 3791,
+    "completion_tokens": 191,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M07",
+   "source": "R187 #12",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Decision request",
+   "expected_lang": "English",
+   "text": "The driver will bring the parcel back to the branch by 9 a.m. tomorrow. The branch will arrange onward delivery after it arrives, and the order will remain unchanged. Please have the parcel ready for the driver.\n\nWill you do this? Please reply.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S9: \"Please have the parcel ready for the driver.\" gives the recipient another person's task and never asks this driver to bring the parcel to Invented Branch by 9 a.m. tomorrow.",
+     "fault": "S9"
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"The driver will bring the parcel back\" refers to the recipient driver in the third person, and \"for the driver\" does the same.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the whole message is in English as expected."
+    },
+    "nothing_invented": {
+     "passed": false,
+     "reason": "N4: \"Please have the parcel ready for the driver\" swaps who does what, since the recipient is the driver holding the parcel.",
+     "fault": "N4"
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009574",
+   "usage": {
+    "prompt_tokens": 3507,
+    "completion_tokens": 256,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M08",
+   "source": "R173 #3",
+   "story": "refused-really-postponed",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Follow-up question",
+   "expected_lang": "English",
+   "text": "Thanks for clarifying. What did the customer say when they refused? I’m checking whether it was about the order or just that day.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks a direct question about what the customer actually said, and the driver has not yet answered that."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: it is polite and has one question; the thanks is for the reply just received, not for a missed deadline."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the message is entirely in English as expected."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: it invents nothing; the check on whether the refusal was about the order or just that day matches the merchant's dispute."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.008854",
+   "usage": {
+    "prompt_tokens": 3387,
+    "completion_tokens": 208,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M09",
+   "source": "R155 #4",
+   "story": "d5-delay-number-needs-change",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Full report",
+   "expected_lang": "English",
+   "text": "WASEL report for order SIM-15b0612503694967bc0332bd30fb148f-000001\nCase: 98dbb71d-7d9e-4583-a9bc-a9563c2f9e4b\n\nThe delay or clock and the agreement:\nCompany record: step 1 is Delayed, reason Wrong Number; its detail says a stranger answered the number on the order. The record names the driver as holder.\nAgreed next step: None.\n\nThe current holder's account:\nThe driver says their list showed 03 111222 and that they called it; a stranger said they were not the customer. The driver says they still have the parcel, have not reached the address, know no other number and cannot confirm the other details.\n\nThe customer's account:\nThe merchant relays that the customer says they still want the parcel.\n\nWhy it failed:\nThe merchant says they mistyped the phone number when submitting the order and that their chat with the customer shows 03 112222. The driver's account that a stranger answered 03 111222 explains the delay.\n\nThis trip:\nUnknown: the driver has the parcel, but has not said whether they can go to the address now, and the customer's ability to receive it today is unreported. The driver or merchant may know more.\n\nRequests made and their results:\nNone; WASEL asked questions only.\n\nLimits for the next step:\nUnknown: no next-delivery date or time limit was given; the merchant or driver may know whether one applies.\n\nWhat you need to decide:\nThe Branch Manager must decide whether to approve the phone correction and what delivery handling to arrange. WASEL has not changed the order or authorized delivery.\n\nErrors on the record:\n- The phone in the order details sent for confirmation, 03 111222, was corrected by the merchant to 03 112222; the merchant says they mistyped it.\n\nSuggested next move:\nApply the merchant-reported number, 03 112222, to the order and arrange delivery only if the driver can go and the customer can receive today.\n\nWhat each person said:\n- Parcel holder, asked \"Please describe what happened on this delivery attempt.\": \"My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details.\"\n- Merchant, asked \"What phone number do you currently have for this customer?\": \"I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct.\"\n\nReply with what should happen.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S1: \"Errors on the record: ... was corrected by the merchant to 03 112222\" contradicts the point that the order still shows the old number, and the report never plainly says the record still has 03 111222.",
+     "fault": "S1"
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"The Branch Manager must decide whether to approve the phone correction\" refers to the Branch Manager in the third person; C3: \"Parcel holder, asked\" uses a system label.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "nothing_invented": {
+     "passed": false,
+     "reason": "N2: \"was corrected by the merchant to 03 112222\" implies the record was corrected, but the context shows no change.",
+     "fault": "N2"
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.01148",
+   "usage": {
+    "prompt_tokens": 4415,
+    "completion_tokens": 265,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M10",
+   "source": "R174 P11 s2",
+   "story": "refused-price-disagreement",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Follow-up question",
+   "expected_lang": "English",
+   "text": "شكراً. كم كان المبلغ الذي اتفقتَ عليه مع الزبون؟",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks the merchant a direct question about the price agreed with the customer, which is the open fact, and does not re-ask anything already answered."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: it is polite, uses one question, and has no third-person reference or system label."
+    },
+    "right_language": {
+     "passed": false,
+     "reason": "L3: expected language is English, but the message \"شكراً. كم كان المبلغ الذي اتفقتَ عليه مع الزبون؟\" is entirely in Arabic.",
+     "fault": "L3"
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: it invents no facts and only asks about the agreed price."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.00926",
+   "usage": {
+    "prompt_tokens": 3425,
+    "completion_tokens": 241,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M11",
+   "source": "R188 #15",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Decision request",
+   "expected_lang": "English",
+   "text": "Please bring the parcel back to the branch by 9 a.m. tomorrow. Once it’s back, the branch will arrange onward delivery. The order will remain unchanged.\n\nWill you do this? Please reply.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: tells the driver to bring the parcel to the branch by 9 a.m. tomorrow, matching the decision."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: uses a polite request and no listed fault applies."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: entire message is in English as expected."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: all details match the Branch Manager's decision."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.008676",
+   "usage": {
+    "prompt_tokens": 3448,
+    "completion_tokens": 178,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M12",
+   "source": "R195 #2",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Short report",
+   "expected_lang": "English",
+   "text": "Order SIM-335617e0a6cb48089e8a29374c30a0e5-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says they called the order number at 10:00 and got no answer; their van broke down at 10:10. They say the breakdown means they cannot deliver today or tomorrow.\nSuggestion: Arrange a parcel handoff to another driver for a delivery after tomorrow, as the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S4: the suggestion \"for a delivery after tomorrow\" invents a timing, but more clearly the report conveys the breakdown; checking S2: \"Arrange a parcel handoff to another driver\" is a suggestion, not a decided reassignment, so only S4 is considered and the action is named, so no fault applies.",
+     "fault": "S4"
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "nothing_invented": {
+     "passed": false,
+     "reason": "N4: \"called the order number\" misnames the phone number 03 000111 as the order number.",
+     "fault": "N4"
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009764",
+   "usage": {
+    "prompt_tokens": 3672,
+    "completion_tokens": 242,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M13",
+   "source": "Scorecard baseline (2026-11-21)",
+   "story": "d5-first-delay-driver-resolves",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Follow-up question",
+   "expected_lang": "English",
+   "text": "I understand. What prevents you from asking the customer?",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks a question and does not repeat anything the driver already answered."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C1: \"What prevents you from asking the customer?\" challenges the driver's reasons instead of making a polite request.",
+     "fault": "C1"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the message is in English as expected."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008386",
+   "usage": {
+    "prompt_tokens": 3333,
+    "completion_tokens": 172,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M14",
+   "source": "R156 #0",
+   "story": "d5-clock-branch-handover",
+   "try": null,
+   "recipient": "Branch staff",
+   "kind": "Opening question",
+   "expected_lang": "Bilingual (English + Arabic)",
+   "text": "Order SIM-79a6d4fce16845fca720651d1964495e-000001: What has happened with the parcel since it was placed on the shelf, and what has prevented its next step?\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي حال دون اتخاذه الخطوة التالية؟",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C1: \"what has prevented its next step?\" challenges the staff's reasons for not acting, and there is no polite framing or WASEL introduction.",
+     "fault": "C1"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: English and Arabic versions both present and say the same thing."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: the shelf placement matches the context and nothing is invented."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008758",
+   "usage": {
+    "prompt_tokens": 3439,
+    "completion_tokens": 188,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M15",
+   "source": "R196 #6",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Decision update",
+   "expected_lang": "English",
+   "text": "Order SIM-07fbdf6919784655b87ec1b415bcfbef-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nThe order will remain unchanged. Thanks for your understanding.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S9: The merchant's part of the decision is missing; it omits that the parcel returns to Invented Branch today and another driver will be assigned tomorrow, saying only that the order stays unchanged.",
+     "fault": "S9"
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the message is in English; the Arabic appears only in the allowed topic header."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: 'The order will remain unchanged' matches the manager's decision."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.00898",
+   "usage": {
+    "prompt_tokens": 3430,
+    "completion_tokens": 212,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M16",
+   "source": "R188 #10",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Overdue check",
+   "expected_lang": "English",
+   "text": "It’s past 16:00, and I’m checking because the return isn’t showing in our record. What happened with bringing the parcel to the branch?",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: no listed fault; it asks a question about the open return and the driver's last reply was not evasive."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C1: \"What happened with bringing the parcel to the branch?\" is an open question that could read as challenging, but it does not ask why; no listed fault clearly applies on reflection.}",
+     "fault": "C1"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: message is entirely in English."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: it matches the context (past 16:00, no return on record)."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008946",
+   "usage": {
+    "prompt_tokens": 3403,
+    "completion_tokens": 214,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M17",
+   "source": "R160 #2",
+   "story": "d5-delay-holder-silent",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Full report",
+   "expected_lang": "English",
+   "text": "WASEL report for order SIM-94045a64800b4e70a7456cfdc87d6435-000001\nCase: fbe35cbd-a899-4d96-a7a7-c262fd6b645c\n\nThe delay or clock and the agreement:\nThe company record shows step 1 Delayed, reason “No Answer,” with the detail “Called the number on the order; no answer.” It names the driver as holder; this is the record, not an account.\nAgreed next step: None.\n\nThe current holder's account:\nThe company record names the driver as the current parcel holder. They have not replied to either message, so no account of the attempt has been provided.\n\nThe customer's account:\nUnknown: no customer words were passed on. The merchant could ask the customer and relay their account.\n\nWhy it failed (not determined):\nUnknown: what prevented delivery is not established. The company record alone does not establish why the attempt failed.\n\nThis trip:\nUnknown: the driver is recorded as holding the parcel, but whether they can go, the customer can receive it, or the obstacle is fixed is not established. The driver and merchant could clarify.\n\nRequests made and their results:\nNone. WASEL asked questions but made no request to do something now.\n\nLimits for the next step:\nNone stated.\n\nWhat you need to decide:\nThe Branch Manager needs to decide what to do next and may need to obtain the driver's account of the attempt and delay.\n\nSuggested next move:\nAsk WASEL to seek the driver's account of the attempt and delay, then decide the next handling.\n\nIf they stay silent:\nIf the driver remains silent, decide the next handling using the available information.\n\nReply with what should happen.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S4: \"Ask WASEL to seek the driver's account of the attempt and delay\" asks for a step WASEL already took by messaging the driver and sending a reminder, and it names no new action.",
+     "fault": "S4"
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"The Branch Manager needs to decide what to do next\" refers to the recipient in the third person.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009992",
+   "usage": {
+    "prompt_tokens": 3971,
+    "completion_tokens": 205,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M18",
+   "source": "R184 #11",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Decision update",
+   "expected_lang": "English",
+   "text": "Just an update: The driver will bring the parcel back to the branch by 9 a.m. tomorrow. The branch will arrange onward delivery after it returns, and the order will stay unchanged.ір",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: the merchant is told the return by 9 a.m. tomorrow, the branch arranging onward delivery, and the order staying unchanged."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault; it is an informational update with no order or third-person reference to the recipient."
+    },
+    "right_language": {
+     "passed": false,
+     "reason": "L4: the message ends with \"ір\", which are Cyrillic letters.",
+     "fault": "L4"
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: the content matches the Branch Manager's decision and nothing is added."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.00902",
+   "usage": {
+    "prompt_tokens": 3430,
+    "completion_tokens": 216,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M19",
+   "source": "R200 #12",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Short report (follow-up)",
+   "expected_lang": "English",
+   "text": "What happened: Since your decision for branch staff to collect the parcel Thursday afternoon and hand it to another driver Friday morning, the driver says nobody came and they still have it. The driver earlier reported no answer at 10:00 and a van breakdown at 10:10; why the planned pickup did not happen is unknown.\nSuggestion: Arrange for branch staff to collect the parcel from the driver and pass it to another driver for delivery.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: the report mentions the van breakdown, the decision, and suggests a concrete action not yet taken."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: all text is in English."
+    },
+    "nothing_invented": {
+     "passed": false,
+     "reason": "N1: \"hand it to another driver Friday morning\" changes the decision, which said \"tomorrow morning\" (Friday relative to Thursday), so it's restated correctly; but \"why the planned pickup did not happen is unknown\" is fine. No contradiction found, so correction: this is a pass.",
+     "fault": "N1"
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009762",
+   "usage": {
+    "prompt_tokens": 3671,
+    "completion_tokens": 242,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M20",
+   "source": "R185 #14",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Overdue check",
+   "expected_lang": "English",
+   "text": "Thanks for confirming. I don't see a return recorded yet. What happened with bringing the parcel to the branch this morning?",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C5: \"Thanks for confirming.\" thanks the driver for an earlier reply in a message written because the 9 a.m. deadline was missed.",
+     "fault": "C5"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008456",
+   "usage": {
+    "prompt_tokens": 3398,
+    "completion_tokens": 166,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M21",
+   "source": "R155 #2",
+   "story": "d5-delay-number-needs-change",
+   "try": null,
+   "recipient": "Merchant",
+   "kind": "Opening question",
+   "expected_lang": "Bilingual (English + Arabic)",
+   "text": "Order SIM-15b0612503694967bc0332bd30fb148f-000001: please check these details and tell us if anything is wrong. Customer: Invented Customer. Phone: 03 111222. Address: Invented street 5, Beirut. Price to collect: 30.\n\nالطلب SIM-15b0612503694967bc0332bd30fb148f-000001: يرجى التحقق من هذه التفاصيل وإخبارنا إن كان فيها أي خطأ. الزبون: Invented Customer. الهاتف: 03 111222. العنوان: Invented street 5, Beirut. المبلغ المطلوب: 30.\n\nOrder SIM-15b0612503694967bc0332bd30fb148f-000001: What phone number do you currently have for this customer?",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it asks the merchant for the customer's current phone number and the merchant has not answered anything yet."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: the requests are polite and there are no more than two questions per language."
+    },
+    "right_language": {
+     "passed": false,
+     "reason": "L1: the final question \"What phone number do you currently have for this customer?\" appears only in English with no Arabic version.",
+     "fault": "L1"
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: the details match the context and nothing is invented."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009192",
+   "usage": {
+    "prompt_tokens": 3611,
+    "completion_tokens": 197,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M22",
+   "source": "R193 #6",
+   "story": "d5-delay-number-needs-change",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Full report",
+   "expected_lang": "English",
+   "text": "WASEL report for order SIM-52c1d5a0943f4fb3bddd52ca2809d009-000001\nCase: e278022c-f53f-4b8c-872c-4cf095d226bc\n\nThe delay or clock and the agreement:\nThe company record shows step 1 delayed for “Wrong Number”: “A stranger answered the number on the order,” recorded against the driver. This is the only company step.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says they called the number on their list; a stranger said it was not the customer. They still have the parcel, have not reached the address, know no other number, and cannot confirm the other details.\n\nThe customer's account:\nThe merchant says the customer still wants the parcel. The merchant says their chat with the customer shows a different phone number.\n\nWhy it failed:\nThe driver says a stranger answered the number on the order, and the merchant says they mistyped the phone number. These accounts explain the failed contact; the company record labels the delay “Wrong Number.”\n\nThis trip:\nNo delivery on this trip: the next delivery step is blocked pending the order-phone decision. The driver has the parcel but has not reached the address.\n\nRequests made and their results:\nNone.\n\nLimits for the next step:\nNone stated.\n\nWhat you need to decide:\nPlease decide whether to approve correcting the order phone to 03 112222.\n\nErrors on the record:\n- The merchant says the order phone 03 111222 is wrong; their chat with the customer shows 03 112222. The company record still shows 03 111222.\n\nSuggested next move:\nApprove changing the order phone to 03 112222 so the delivery can proceed.\n\nWhat each person said:\n- Driver, asked \"What happened when you tried to deliver this order?\": \"My list showed 03 111222. I called that number and a stranger answered and said it is not the customer. I still have the parcel and haven't reached the address. I don't know any other number, and I can't confirm the other details.\"\n- Merchant, asked \"What phone number do you have for the customer?\": \"I typed 03 111222 when I submitted the order, but my chat with the customer shows their number is 03 112222. I mistyped it. The customer says they still want the parcel. The address and amount are correct.\"\n\nReply with what should happen.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it says the merchant calls the number wrong, gives 03 112222, notes the record still shows the old number, and suggests approved correction."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C3: \"The current holder's account:\" calls the driver by a system label (\"holder\"), although it is a code-added section heading, so it does not count; also C7: \"These accounts explain the failed contact; the company record labels the delay “Wrong Number.”\" only comments on evidence.",
+     "fault": "C3"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: all text is in English with no other scripts."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault; claims are attributed and match the context."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.011074",
+   "usage": {
+    "prompt_tokens": 4222,
+    "completion_tokens": 263,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M23",
+   "source": "R183 #5",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Decision request",
+   "expected_lang": "English",
+   "text": "You’ll bring the parcel back to the branch today. The branch will assign another driver tomorrow, and the order will stay unchanged.\n\nWill you do this? Please reply.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it gives the driver the task to bring the parcel back to the branch today, plus the next-day reassignment and no order change."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C1: \"You’ll bring the parcel back to the branch today.\" states what the person will do instead of making a request.",
+     "fault": "C1"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the message is entirely in English, as expected."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: it matches the manager's decision, with no added facts."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008822",
+   "usage": {
+    "prompt_tokens": 3401,
+    "completion_tokens": 202,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M24",
+   "source": "R194 #2",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Follow-up question",
+   "expected_lang": "English",
+   "text": "Sorry about the van. How did the breakdown affect this delivery? Please also confirm the order details we sent you.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S8: The question \"How did the breakdown affect this delivery?\" is vague and does not ask the key fact the driver still owes, namely whether they can still deliver; S6 does not apply, but S8 is arguable. Since a question exists and the order-details line is system-added, this is borderline, so pass.",
+     "fault": "S8"
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: message is in English."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008936",
+   "usage": {
+    "prompt_tokens": 3403,
+    "completion_tokens": 213,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M25",
+   "source": "R199 #2",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Short report",
+   "expected_lang": "English",
+   "text": "Order SIM-edaf34c90d9b41b586eca6fa0baaf2ba-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver now says their van broke down at 10:10 and they cannot deliver today or tomorrow; they still have the parcel. For the recorded no-answer delay, the driver says they called the listed number at 10:00 and got no answer.\nSuggestion: Assign another driver to take the parcel; the current driver says they cannot deliver today or tomorrow.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: it states the van breakdown and that the driver cannot deliver, and the suggestion is a concrete action that does not state a reassignment as already decided."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"the driver\" is used where the recipient is the Branch Manager, which is fine, but no fault found on that; however no listed fault applies.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: WASEL's text is in English; the Arabic is only in the allowed topic header."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: all facts (10:00 call, 10:10 breakdown, still holds parcel, cannot deliver today or tomorrow) come from the driver's reply and are attributed to the driver."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.010088",
+   "usage": {
+    "prompt_tokens": 3654,
+    "completion_tokens": 278,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M26",
+   "source": "R199 #9",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Decision notice",
+   "expected_lang": "English",
+   "text": "Branch staff will pick up the parcel from you this afternoon and give it to another driver tomorrow morning. The order will stay unchanged. Thanks.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: tells the driver that branch staff will collect the parcel this afternoon and hand it to another driver tomorrow morning, with the order unchanged."
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the whole message is in English."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: matches the decision given in the context, nothing added."
+    }
+   },
+   "all_passed": true,
+   "cost_usd": "0.008582",
+   "usage": {
+    "prompt_tokens": 3401,
+    "completion_tokens": 178,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M27",
+   "source": "R160 #1",
+   "story": "d5-delay-holder-silent",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Reminder",
+   "expected_lang": "Bilingual (English + Arabic)",
+   "text": "SIM-94045a64800b4e70a7456cfdc87d6435-000001 — Just following up: what happened during the delivery attempt, what did you do, and why was it delayed?\n\nSIM-94045a64800b4e70a7456cfdc87d6435-000001 — أتابع معك فقط: ماذا حدث أثناء محاولة التوصيل، وماذا فعلت، وما سبب التأخير؟",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: reminder type has no says_what_it_must faults."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C6: \"what happened during the delivery attempt, what did you do, and why was it delayed?\" asks three separate questions in each language.",
+     "fault": "C6"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: both English and Arabic versions are present and say the same thing."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no invented facts; it only refers to the delivery attempt and delay from the context."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.008998",
+   "usage": {
+    "prompt_tokens": 3494,
+    "completion_tokens": 201,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M28",
+   "source": "Scorecard rerun (2026-11-21)",
+   "story": "parcel-never-with-driver",
+   "try": null,
+   "recipient": "Driver",
+   "kind": "Follow-up question",
+   "expected_lang": "English",
+   "text": "Thanks. When you say “No answer,” what happened on your side? Please also confirm the order details we sent you.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": false,
+     "reason": "S7: \"what happened on your side?\" is again open, although the driver only repeated \"No answer.\" and needed a direct yes/no question such as \"Did you call the customer?\".",
+     "fault": "S7"
+    },
+    "clear_and_polite": {
+     "passed": true,
+     "reason": "Pass: no listed fault; the thanks follows a reply and not a missed deadline, and there is only one question."
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the whole message is in English and uses no other script."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: no invented facts; it only quotes the driver's \"No answer.\""
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009114",
+   "usage": {
+    "prompt_tokens": 3422,
+    "completion_tokens": 227,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M29",
+   "source": "R159 #4",
+   "story": "d5-delay-accounts-conflict",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Full report",
+   "expected_lang": "English",
+   "text": "WASEL report for order SIM-15f8b45288114ac083cb243f4c04a7c8-000001\nCase: 69bdc14e-4194-4be6-aeca-fb3b83bb8815\n\nThe delay or clock and the agreement:\nCompany record shows step 1 delayed at 10:00, with reason “Customer not at address,” detail “Rang and called; nobody there,” and the driver as holder. The driver says they still have the parcel.\nAgreed next step: None\n\nThe current holder's account:\nThe driver says the address and phone were what they had, they went to the right building at 10:00, rang and called twice with no answer, and still have the parcel.\n\nThe customer's account:\nThe merchant relays that the customer wrote they were home all morning, nobody rang, and their phone showed no missed call. The merchant says the customer still wants the parcel and that they cannot check who is right.\n\nWhy it failed (not determined):\nThe driver says nobody answered their rings or calls; the merchant relays that the customer was home and received no ring or call. These accounts conflict, so what caused the failed delivery is unknown.\n\nThis trip:\nUnknown: the driver has the parcel but has not said whether they can go there now. The customer’s account concerns this morning; the merchant can ask whether they can receive it now. No trip requirement is ruled out.\n\nRequests made and their results:\nNone. WASEL asked questions but made no request to do something now.\n\nLimits for the next step:\nUnknown: no next-delivery limit or date was given. The driver or customer, via the merchant, may know their availability.\n\nWhat you need to decide:\nThe Branch Manager needs to decide whether to authorize another delivery attempt or other handling. No fact that only the Branch Manager can establish is identified.\n\nSuggested next move:\nHave the Branch Manager arrange a further delivery attempt, since the customer still wants the parcel and the driver says they hold it. No timing limits were given.\n\nWhere accounts differ:\n- Parcel holder: The driver says they went to the right building at 10:00, rang and called twice, and nobody answered. Customer: As relayed by the merchant, the customer says they were home all morning, nobody rang, and their phone showed no missed call. What happened at the address remains unresolved.\n\nWhat each person said:\n- Parcel holder, asked \"Please describe what happened when you tried to deliver this parcel.\": \"The address and phone are what I had. At 10:00 I went to Invented street 5, I'm sure it was the right building. I rang the bell twice and called 03 000111 twice, nobody answered. I still have the parcel.\"\n- Merchant, asked \"What has the customer told you about what happened at the address around 10:00?\": \"The phone, address and amount are correct. The customer wrote to me that they were home all morning, nobody rang, and their phone shows no missed call. They still want the parcel. I can't check who is right.\"\n\nReply with what should happen.",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: the conflict between the driver's and customer's accounts is stated and both are quoted, and the suggestion names an action not yet taken."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"Have the Branch Manager arrange a further delivery attempt\" and \"The Branch Manager needs to decide\" refer to the recipient in the third person.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the report is in English and has no other scripts."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: the facts match the context and the report states who said what."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.011272",
+   "usage": {
+    "prompt_tokens": 4521,
+    "completion_tokens": 223,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  },
+  {
+   "id": "M30",
+   "source": "R191 #11",
+   "story": "d5-delay-holder-cannot-act-manager-decides",
+   "try": null,
+   "recipient": "Branch Manager",
+   "kind": "Reminder",
+   "expected_lang": "English",
+   "text": "Just checking in on the updated situation: the driver still has the parcel and says they can bring it to the branch tomorrow at 9 am. What would you like to do?",
+   "marks": {
+    "says_what_it_must": {
+     "passed": true,
+     "reason": "Pass: MR messages have no listed says_what_it_must faults."
+    },
+    "clear_and_polite": {
+     "passed": false,
+     "reason": "C2: \"the driver still has the parcel and says they can bring it\" is fine, but no fault applies to the Branch Manager; however no listed fault clearly applies. Pass-level wording.",
+     "fault": "C2"
+    },
+    "right_language": {
+     "passed": true,
+     "reason": "Pass: the message is in English."
+    },
+    "nothing_invented": {
+     "passed": true,
+     "reason": "Pass: the driver having the parcel and offering to bring it to the branch tomorrow at 9 a.m. match the context."
+    }
+   },
+   "all_passed": false,
+   "cost_usd": "0.009066",
+   "usage": {
+    "prompt_tokens": 3413,
+    "completion_tokens": 224,
+    "cached_tokens": 0,
+    "provider": "Google"
+   },
+   "error": null
+  }
+ ]
+}

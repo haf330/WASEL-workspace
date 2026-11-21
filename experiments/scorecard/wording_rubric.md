@@ -28,9 +28,10 @@ checks, reminders, decision updates/requests, and short or full reports to the B
 from"; "Yes, rewrite it").** The four marks are unchanged, but each is now a closed checklist of
 numbered faults with exact tests, scoped by message type, in **`grader_prompt.md`** — the file
 the grader sends to the model, and the one place to read or change the rules. A mark fails only
-when a listed fault clearly applies (when unsure, pass); a failed reason must start with that
-fault's code (`S1`–`S9`, `C1`–`C7`, `L1`–`L5`, `N1`–`N6`), which `grader.py` checks, and a passed
-one with `Pass:`. Its examples are not taken from the 30 calibration messages.
+when a listed fault clearly applies (when unsure, pass). Since v2.1 the model writes its reason
+first and then names one fault code (`S1`–`S9`, `C1`–`C7`, `L1`–`L5`, `N1`–`N6`) or `none`; the
+mark passes exactly when it is `none` (the schema allows only that mark's codes). Its examples are
+not taken from the 30 calibration messages.
 
 Why v1 was replaced (calibration run, `runs/2026-11-21-grader-calibration.md`): open words
 ("concise, natural", "vague", "key facts") let the grader fail M14 for lacking "please"; report

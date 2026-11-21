@@ -54,7 +54,7 @@ ROOT = HERE.parents[1]
 STORIES_DIR = HERE / "stories"
 DEFAULT_SETTINGS = HERE / "grader.toml"
 SCRATCH_OUTPUT = ROOT / "scratch/scorecard"
-RUBRIC_VERSION = "2026-11-21-v2"
+RUBRIC_VERSION = "2026-11-21-v2.1"
 
 MARKS = (
     "says_what_it_must",
@@ -63,19 +63,31 @@ MARKS = (
     "nothing_invented",
 )
 
-MARK_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "passed": {"type": "boolean"},
-        "reason": {"type": "string"},
-    },
-    "required": ["passed", "reason"],
-    "additionalProperties": False,
+# Each mark's closed list of fault codes (grader_prompt.md). The model writes its reason first,
+# then names one fault or "none"; the mark passes only when the fault is "none" (rubric v2.1).
+FAULT_CODES = {
+    "says_what_it_must": tuple(f"S{n}" for n in range(1, 10)),
+    "clear_and_polite": tuple(f"C{n}" for n in range(1, 8)),
+    "right_language": tuple(f"L{n}" for n in range(1, 6)),
+    "nothing_invented": tuple(f"N{n}" for n in range(1, 7)),
 }
+
+
+def _mark_schema(name: str) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "reason": {"type": "string"},
+            "fault": {"type": "string", "enum": [*FAULT_CODES[name], "none"]},
+        },
+        "required": ["reason", "fault"],
+        "additionalProperties": False,
+    }
+
 
 GRADE_SCHEMA = {
     "type": "object",
-    "properties": {name: MARK_SCHEMA for name in MARKS},
+    "properties": {name: _mark_schema(name) for name in MARKS},
     "required": list(MARKS),
     "additionalProperties": False,
 }
@@ -101,15 +113,6 @@ SIMULATED_PREFIX = "SIMULATED - no real delivery\n"
 # "a clear rubric that is hard to deviate from"). Kept as a readable file; edit it there.
 PROMPT_FILE = HERE / "grader_prompt.md"
 SYSTEM_PROMPT = PROMPT_FILE.read_text(encoding="utf-8")
-
-# A failed mark's reason must start with one of its fault codes; a passed one with "Pass:".
-FAULT_CODES = {
-    "says_what_it_must": {f"S{n}" for n in range(1, 10)},
-    "clear_and_polite": {f"C{n}" for n in range(1, 8)},
-    "right_language": {f"L{n}" for n in range(1, 6)},
-    "nothing_invented": {f"N{n}" for n in range(1, 7)},
-}
-REASON_CODE = re.compile(r"^\s*([SCLN]\d)\s*:")
 
 
 def strip_simulated_banner(text: str) -> str:
@@ -527,21 +530,16 @@ def validate_grade(data: Any) -> dict[str, dict[str, Any]]:
         entry = data[name]
         if not isinstance(entry, dict):
             raise TypeError(f"mark {name!r} must be an object")
-        passed = entry.get("passed")
-        reason = entry.get("reason")
-        if type(passed) is not bool:
-            raise TypeError(f"mark {name!r}.passed must be boolean")
+        reason, fault = entry.get("reason"), entry.get("fault")
         if not isinstance(reason, str) or not reason.strip():
             raise ValueError(f"mark {name!r}.reason must be a non-empty string")
-        reason = reason.strip()
-        code = REASON_CODE.match(reason)
-        if passed and not reason.lower().startswith("pass"):
-            raise ValueError(f"mark {name!r} passed but its reason does not start with 'Pass:'")
-        if not passed and (code is None or code.group(1) not in FAULT_CODES[name]):
-            raise ValueError(f"mark {name!r} failed without one of its fault codes: {reason!r}")
-        cleaned[name] = {"passed": passed, "reason": reason}
-        if not passed:
-            cleaned[name]["fault"] = code.group(1)
+        if fault != "none" and fault not in FAULT_CODES[name]:
+            raise ValueError(
+                f"mark {name!r}.fault must be one of its fault codes or 'none': {fault!r}"
+            )
+        cleaned[name] = {"passed": fault == "none", "reason": reason.strip()}
+        if fault != "none":
+            cleaned[name]["fault"] = fault
     return cleaned
 
 

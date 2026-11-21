@@ -137,6 +137,15 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Grader v2 run and v2.1 fix — 2026-11-21 (haf330)
+
+v2 on the 30 messages: **108 of 120** (v1 105), USD 0.28. Flaw: in 7 marks the reason says no fault
+applies but the mark failed (verdict chosen before the reason). **v2.1** (offline): the model
+writes `reason` then `fault` (a code or `none`); the mark passes exactly when `fault` is `none`.
+Also C4 counts the details-check greeting and S8 covers a question that asks for nothing
+missing. Read by reason, v2 would agree on 115 of 120. Next: rerun v2.1 (about USD 0.28).
+`experiments/scorecard/runs/2026-11-21-grader-v2-calibration.md`.
+
 ## Grader prompt rewritten as a closed checklist — 2026-11-21 (haf330)
 
 Owner: "a clear rubric that is hard to deviate from". Rubric v2 lives in

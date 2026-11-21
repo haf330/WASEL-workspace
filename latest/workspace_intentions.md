@@ -13,6 +13,12 @@ Owner: "Yes, run it". One paid run of the wording grader with rubric v2 on the 3
 messages (about USD 0.26), compared with `calibration_ratings.csv` and with the v1 run. No change
 to the grader in this step.
 
+**Result:** USD 0.28, 108 of 120 (v1 105). Found the grader marking fails whose own reasons say no
+fault applies (7 marks; 115/120 if read by reason) and two checklist gaps. Fixed offline as v2.1
+(reason first, then a fault code or `none` that decides the mark; C4 counts the greeting; S8
+covers a question that asks for nothing missing); 18 tests pass. See
+`experiments/scorecard/runs/2026-11-21-grader-v2-calibration.md`.
+
 ## Grader prompt as a closed checklist — intention, 2026-11-21 (haf330)
 
 Owner: "the grader should have a clear rubric that is hard to deviate from" … "Yes, rewrite it".
