@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard test-setup fixes and quick-set rerun — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, fix and rerun". Workspace tooling only, no product change: (1) `Play.auto` gets an
+`until` check so the runner stops people answering once the story's stopping point is reached;
+(2) the question budget counts only questions asked before the first report; (3) the model-played
+people's rule is reworded: give every relevant sheet fact about the matter asked, "I don't know"
+only for what the sheet does not cover, never repeat a decision. Offline tests, ruff, commit. Then
+one paid quick-set rerun (8 stories, 1 try, about USD 0.15), transcripts read, findings recorded.
+No agent fix. Touches `experiments/coordination-play/` (play.py `auto`, people.py) and
+`experiments/scorecard/`. Bases: app `16becf4`, workspace `a7cb2d5`.
+
 ## Case carries on after staff resend or confirm a message — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt `next_increment_prompt_2026-11-21.md`; owner chose "Direct, no model call" (G7,
