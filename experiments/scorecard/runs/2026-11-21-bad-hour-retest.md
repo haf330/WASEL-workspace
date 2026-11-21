@@ -65,3 +65,18 @@ line now rides on every question while the details check is unanswered (M153). T
 "I can't confirm the order details", and the decider treats that as an unexplained "I cannot":
 "What makes it hard to confirm the order details?", sent to both the driver and the merchant in
 refused-both-firm. That cost two questions.
+
+## M154: the details-check line once per person
+
+Owner: "Yes, once per person". The "Please also confirm the order details" line now goes on at
+most one question per person. One try each, USD 0.0268 (raw in ignored
+`scratch/scorecard/20261121T183923/`): **all three pass every code check.**
+
+| Story | Wait-line trial | Now | Note |
+| --- | --- | --- | --- |
+| refused-both-firm | fail: driver 3, merchant 4 | pass: driver 2, merchant 1 | No "What makes it hard to confirm…" question. Only one follow-up, so the fix was not needed. |
+| parcel-never-with-driver | pass | pass: driver 2, merchant 2 | Exercised the fix: the merchant's second question went without the line. The driver again said the parcel was never loaded. |
+| no-answer-bad-hour | 1 of 3 | pass: driver 2 | Passed by reporting with the call time unknown ("do not establish whether that restriction explains the failed contact"), so the clash was not found. One try. |
+
+Still open: no-answer-bad-hour's trip question stays separate from the call-time question
+(cause-first rule), so the story needs luck to find the clash within two driver questions.

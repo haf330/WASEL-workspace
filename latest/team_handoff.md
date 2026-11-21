@@ -28,7 +28,16 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `1a0fa29`. Read workspace `main` from Git.
+Application `main` is at `6622f84`. Read workspace `main` from Git.
+
+## Details-check reminder once per person (M154) — 2026-11-21 (Moustafa), reservation closed
+
+Owner: "Yes, once per person". App `6622f84`: the "Please also confirm the order details" line goes
+on at most one question per person; later questions go without it, so people stop being pushed
+into "I can't confirm" replies the decider then chased. 1 new test fails on `1a0fa29`; full suite
+2,569 pass. Live, one try each, USD 0.027: refused-both-firm, parcel-never-with-driver (exercised
+it) and no-answer-bad-hour pass; no-answer-bad-hour reported with the call time unknown. Open: that
+story's trip question stays separate from the call-time question (cause-first rule).
 
 ## no-answer-bad-hour extra question: retest and a wait line not kept — 2026-11-21 (Moustafa), reservation closed
 

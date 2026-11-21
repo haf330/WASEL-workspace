@@ -19,6 +19,10 @@ message writer's `also_ask_to_confirm`, budgets, endings, report format. **Reser
 `docs/coordination.md`, `README.md`; workspace M154 in `latest/stage4_coordination_discussion.md`,
 `latest/team_handoff.md`, `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`.
 
+**Result:** built. 1 new test fails on `1a0fa29`; live one try each, USD 0.0268: all three pass;
+parcel-never-with-driver exercised it. no-answer-bad-hour passed with the call time unknown.
+Reservation closed.
+
 ## Wait for another person's pending answer before a follow-up — intention, 2026-11-21 (Moustafa)
 
 Owner: "Yes, add it" (after the no-answer-bad-hour retest). Add one decider prompt line: before

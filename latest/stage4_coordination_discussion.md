@@ -1,5 +1,19 @@
 # Stage 4 coordination discussion
 
+## M154 — the details-check reminder goes on one question per person, 2026-11-21
+
+Owner (Moustafa's session): "Yes, once per person". Since M153 the fixed "Please also confirm the
+order details we sent you." line rode on every question while the check stayed unanswered.
+People answered "I can't confirm the order details", and the decider asked why ("What makes it
+hard to confirm…?"), costing two questions in refused-both-firm. Now the line goes on at most one
+question per person. Narrows M153; the scheduled reminder and the message writer's
+`also_ask_to_confirm` are unchanged. Tried first and not kept: a decide line to wait for another
+person's pending answer before a follow-up (no-answer-bad-hour still 1 of 3).
+
+**Built** app `6622f84`; the new test fails on `1a0fa29`; full suite 2,569 pass. Live, one try each: refused-both-firm,
+parcel-never-with-driver (exercised it) and no-answer-bad-hour pass. See
+`experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`.
+
 ## M153 — a pending details check does not block a first question, 2026-11-21
 
 Owner (Moustafa's session): "Let details check not block". In the quick set after M152,
