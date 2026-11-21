@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard: app confirmation run, workspace runner retired, step 5 plan — intention, 2026-11-21 (haf330)
+
+Owner: "ok do these 2". (1) One paid quick set from the app (`python -m wasel_runtime.evaluation
+run --stories quick --tries 1 --live --grade`, about USD 0.08 plus grading), saved in the local
+app database; compare with the workspace runs. If in line, retire the workspace runner (move it
+to `archive/`). (2) Write the step 5 plan (the same checks on real cases feeding "needs you") for
+the owner's approval; planning only. No agent change. Bases: app `cd38be8`, workspace `f10d1ee`.
+
 ## Scorecard into the app, step 4 (Test results on the dashboard) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, build step 4". A read-only "Test results" section on `/operations` (latest run:
