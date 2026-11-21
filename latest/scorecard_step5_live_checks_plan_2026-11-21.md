@@ -1,4 +1,6 @@
-# Step 5: the scorecard's checks on real cases — plan for approval, 2026-11-21
+# Step 5: the scorecard's checks on real cases — plan, 2026-11-21
+
+**Approved** (owner, 2026-11-22: "Approve all five"): choices L1–L5 as recommended.
 
 Owner, 2026-11-21: "ok do these 2" (this plan and the app confirmation run). Planning only;
 nothing is built. Follows `scorecard_in_app_plan_2026-11-21.md` (steps 1–4 done) and the joint

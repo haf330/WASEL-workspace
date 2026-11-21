@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard step 5 (checks on real cases) — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all five" (`scorecard_step5_live_checks_plan_2026-11-21.md`, L1–L5). The scorecard's
+message rules and question limits run on real coordination cases when the operations page is read
+(no model call, no new tables, no agent change); a broken message rule adds a "needs you" reason;
+the case page shows broken checks and question counts; a "Quality on real cases" section counts
+open cases and cases closed in the last 7 days; a recorded "Mark as reviewed" action clears the
+reason; default question limits by case kind live in one place. **Reserves (app):** new
+`src/wasel_core/evaluation/limits.py` and `live.py`, new `src/wasel_runtime/live_checks.py`,
+`case_views.py` and `case_pages.py` (one reason and one detail block only; Moustafa's reasons
+kept), `operations.py` (the review action and the quality data), `operations_page.py` (one
+section), their tests, `README.md`. Bases: app `cd38be8`, workspace `33eb856`.
+
 ## Scorecard: app confirmation run, workspace runner retired, step 5 plan — intention, 2026-11-21 (haf330)
 
 Owner: "ok do these 2". (1) One paid quick set from the app (`python -m wasel_runtime.evaluation
