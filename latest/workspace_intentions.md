@@ -15,6 +15,11 @@ times (limit 2). Run that one story 3 tries live (about USD 0.03, app `1a0fa29`,
 which step adds it. No product change in this task; a fix is the owner's next call.
 **Reserves:** `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md` (new).
 
+**Result:** USD 0.0303. Driver asked 4, 3 and 2 times; 1 of 3 tries passes. In the two failures
+the decider followed up with the driver while the merchant's answer was still pending; the try
+that passed waited. Note: `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`. Full suite
+on `1a0fa29`: 2,568 pass. No product change; fix is the owner's call. Reservation closed.
+
 ## Scorecard wording grader — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner authorized parallel work in a dedicated workspace worktree on
