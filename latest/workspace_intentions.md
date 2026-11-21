@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat address lookup — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner authorized parallel work in separate worktrees on `codex/order-address-cleanup`
+in both repos. Bases: app `16becf4`, workspace `87b354f`. Trace live callers, flags
+and tests after `9ff7c13`, then review the evidence with the owner before deletion.
+Stop if a live route reaches lookup. Reserve the order-chat lookup portions of
+`wasel_runtime/intake_turn.py`, `wasel_runtime/order_host.py`, `wasel_core/intake/tools.py`,
+the intake instructions, related intake/model tests and `docs/intake-turn.md`.
+Preserve collection, post-collection address checks and their tests. Ask before editing
+any file in the staff resend/confirm reservation. After approval, run the full offline
+suite and one paid S1, rebase before publishing and rerun the suite if the other task lands.
+Model-call relocation and the delay case year are outside this task.
+
 ## Scorecard test-setup fixes and quick-set rerun — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, fix and rerun". Workspace tooling only, no product change: (1) `Play.auto` gets an
