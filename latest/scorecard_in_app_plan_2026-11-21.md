@@ -105,7 +105,9 @@ tests for the page content.
 section on `/operations` and `/operations/test-runs/<run>`; 4 page tests (empty, latest and
 earlier runs, run page with wording marks, local-only, escaped text). Checked in a browser at
 desktop and phone width with two offline-played runs: no sideways page scroll; Arabic lines read
-right to left. Steps 1–4 are done; the paid confirmation run (about USD 0.08) is still waiting.
+right to left. Steps 1–4 are done. **Confirmation run 2026-11-22:** 8 of 9 from the app, USD 0.072, in line
+with the workspace runs (`experiments/scorecard/runs/2026-11-22-app-confirmation.md`); the
+workspace runner is retired. Step 5 plan: `scorecard_step5_live_checks_plan_2026-11-21.md`.
 
 ### Step 5 — the same checks on real cases (later, planned only)
 

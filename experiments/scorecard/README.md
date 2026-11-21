@@ -3,8 +3,9 @@
 **Moving into the app (owner, 2026-11-21; `latest/scorecard_in_app_plan_2026-11-21.md`).** The
 stories, quick set, checks, story setup, played people, runner and grading core now live in the
 app (`WASEL/src/wasel_runtime/evaluation/`, `wasel_core.evaluation.checks`; command
-`python -m wasel_runtime.evaluation`). This folder keeps the workspace runner until one paid app
-run has matched it, the grader's readers for old runs and the 30 calibration messages, the
+`python -m wasel_runtime.evaluation`). The app's confirmation run matched the workspace runs
+(2026-11-22), so the workspace runner was retired to `archive/2026-11-22-retired-scorecard-runner/`.
+This folder keeps the grader's readers for old runs and the 30 calibration messages, the
 calibration ratings and rating page, and the run write-ups in `runs/`.
 
 Owner, 2026-11-20: evaluate the coordination agent with a scorecard that is part of one plan with

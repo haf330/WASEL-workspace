@@ -137,6 +137,17 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## App confirmation run, workspace runner retired, step 5 plan — 2026-11-22 (haf330)
+
+First scorecard run from the app: quick set, 1 try, **8 of 9**, USD 0.072, saved in the local app
+database (created with `db-init`) and shown on `/operations`. The decision story passed live end to
+end for the first time. no-answer-bad-hour failed the budget (a repeated question, known agent
+problem). New setup finding: parcel-never-with-driver's driver is no longer evasive (the
+"every relevant fact" rule outweighs the sheet). Workspace runner, its tests and
+`build_stories.py` moved to `archive/2026-11-22-retired-scorecard-runner/`. Step 5 plan (checks on
+real cases, "needs you", "Mark as reviewed"): `latest/scorecard_step5_live_checks_plan_2026-11-21.md`,
+choices L1–L5 await the owner; it would touch Moustafa's `case_views.py`/`case_pages.py`.
+
 ## Scorecard into the app, step 4: Test results on the operations page — 2026-11-21 (haf330), reservation closed
 
 Owner: "Yes, build step 4". App `cd38be8` (2,602 pass): `/operations` has a read-only "Test

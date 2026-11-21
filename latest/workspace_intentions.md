@@ -15,6 +15,10 @@ app database; compare with the workspace runs. If in line, retire the workspace 
 to `archive/`). (2) Write the step 5 plan (the same checks on real cases feeding "needs you") for
 the owner's approval; planning only. No agent change. Bases: app `cd38be8`, workspace `f10d1ee`.
 
+**Result:** run 8 of 9, USD 0.072, saved in the app database; workspace runner archived; step 5
+plan written (`latest/scorecard_step5_live_checks_plan_2026-11-21.md`, choices L1–L5 await the
+owner).
+
 ## Scorecard into the app, step 4 (Test results on the dashboard) — intention and file reservation, 2026-11-21 (haf330)
 
 Owner: "Yes, build step 4". A read-only "Test results" section on `/operations` (latest run:
