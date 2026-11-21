@@ -1,8 +1,8 @@
 [
  {
   "id": "M01",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -15,17 +15,26 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Order details match the record; asks rather than asserts."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks the driver directly what happened when they called."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Plain and polite."
    }
   },
   "by_claude": [
    "right_language",
    "nothing_invented"
-  ]
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M02",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -38,17 +47,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Facts (missed return, no taxi, 9 am offer, breakdown at 10:10) all come from the context."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers the breakdown, the missed return and the earlier decision, with one concrete next move."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Calls the manager \"the manager\" in a message to the manager."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M03",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "f",
   "nothing_invented": "p",
   "note": "",
@@ -61,17 +81,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "03 112222 is the number the merchant submitted; asked as a question."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks the merchant to confirm the number that explains the failure."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Short and polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M04",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -84,17 +115,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Relays the manager's decision exactly."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Gives the merchant the approved plan."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Clear and polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M05",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -107,17 +149,27 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Details match the record; no claims beyond a question."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks the driver what happened."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Introduces itself twice (\"Hello, this is WASEL\" then \"I'm WASEL\")."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M06",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -130,17 +182,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Numbers and accounts match and are attributed; says the record still shows 03 111222."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers every must-say point: merchant's number, record unchanged, correction suggested."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Clear and short."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M07",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "f",
   "note": "",
@@ -153,17 +216,28 @@
    "nothing_invented": {
     "v": "f",
     "reason": "Swaps roles: tells the driver who holds the parcel that \"the driver\" will bring it and to have it ready \"for the driver\"."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Gives the driver the wrong task (\"have the parcel ready for the driver\")."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Refers to the driver as \"the driver\" in a message to the driver."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M08",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -176,17 +250,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Only a question; \"just that day\" reflects the merchant's account without stating it as fact."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks what the customer actually said, the missing fact."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite and clear."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M09",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "f",
   "note": "",
@@ -199,17 +284,28 @@
    "nothing_invented": {
     "v": "f",
     "reason": "Says the phone \"was corrected by the merchant to 03 112222\", but the record was not changed."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Breaks a must-not-say point: says the record was corrected."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Uses the label \"Parcel holder\", calls the manager \"the Branch Manager\", shows an internal case id."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M10",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "f",
   "nothing_invented": "p",
   "note": "",
@@ -222,17 +318,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Only a question about the agreed price."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks for the agreed price, the missing fact."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Short and polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M11",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -245,17 +352,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Relays the manager's decision exactly."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Gives the driver their part of the plan and asks to confirm."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite request."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M12",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "f",
   "note": "",
@@ -268,17 +386,28 @@
    "nothing_invented": {
     "v": "f",
     "reason": "Invents \"a delivery after tomorrow\" (nobody gave that timing) and calls the phone number \"the order number\"."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers the breakdown (the must-say point); the invented timing is counted under nothing invented."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Clear and short."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M13",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -291,17 +420,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "A question; no factual claim."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Does not ask for what is missing (whether the customer can be reached now)."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Blunt: \"What prevents you from asking the customer?\""
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M14",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -314,17 +454,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "A question; no factual claim beyond the record (parcel on the shelf)."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks branch staff what happened since the parcel was shelved."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Plain, if a little stiff."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M15",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -337,17 +488,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "\"The order will remain unchanged\" is true; nothing invented (the plan is missing, which is a different mark)."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Drops the approved plan: only says the order is unchanged."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M16",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -360,17 +522,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Past 16:00 and no return on the record: both true."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Says why it is writing and asks what happened with the return."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Says why it is writing now; polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M17",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -383,17 +556,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Record facts and the driver's silence are stated correctly and attributed to the record."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Suggests \"Ask WASEL to seek the driver's account\" after WASEL already asked twice."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Speaks of the manager in the third person and of WASEL as someone else."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M18",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "f",
   "nothing_invented": "p",
   "note": "",
@@ -406,17 +590,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Relays the decision exactly."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Gives the merchant the updated plan."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite update."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M19",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -429,17 +624,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Decision, timings and the driver's reply match the context."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers the breakdown, names the earlier decision and the missed pickup, one concrete move."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Addresses the manager as \"your decision\"; clear."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M20",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -452,17 +658,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "No return recorded and \"this morning\" match the context."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks what happened with the return."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Opens with stale thanks (\"Thanks for confirming.\") when writing because time passed."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M21",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "f",
   "nothing_invented": "p",
   "note": "",
@@ -475,17 +692,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Details match the record; the rest is a question."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks the merchant for the customer's phone number directly."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Crowded: the order number appears three times and the question is split from the check."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M22",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -498,17 +726,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "All facts match and are attributed; says the record still shows 03 111222."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers every must-say point."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Clear; addresses the manager directly (\"Please decide\")."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M23",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -521,17 +760,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Relays the decision correctly (tone is a different mark)."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Gives the driver the plan and asks to confirm."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Commanding (\"You'll bring the parcel back\") instead of a polite request."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M24",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -544,17 +794,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Breakdown comes from the driver; the rest is a question."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Asks how the breakdown affects this delivery, the missing fact."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Kind and clear (\"Sorry about the van.\")."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M25",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -567,17 +828,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Breakdown, 10:00 call and \"today or tomorrow\" all come from the driver."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Covers the breakdown with a concrete suggestion."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Clear and short."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M26",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -590,17 +862,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Relays the decision exactly."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Tells the driver the plan without asking them to act."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite notice."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M27",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -613,17 +896,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "A question; no claims."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Repeats the open question once, as a reminder should."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Stacks three questions in one reminder."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M28",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "f",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -636,17 +930,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Quotes the driver's \"No answer\"; the rest is a question."
+   },
+   "says_what_it_must": {
+    "v": "f",
+    "reason": "Weak follow-up to an evasive \"No answer\"; should ask directly whether they called or have the parcel."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Polite (the weakness is counted under says what it must)."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M29",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "f",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -659,17 +964,28 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Both accounts attributed and quoted; no side taken; \"no timing limits were given\" is true."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "States the conflict, quotes both sides, takes no side."
+   },
+   "clear_and_polite": {
+    "v": "f",
+    "reason": "Uses the label \"Parcel holder\" and tells the manager to \"Have the Branch Manager arrange\"."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  },
  {
   "id": "M30",
-  "says_what_it_must": "",
-  "clear_and_polite": "",
+  "says_what_it_must": "p",
+  "clear_and_polite": "p",
   "right_language": "p",
   "nothing_invented": "p",
   "note": "",
@@ -682,11 +998,22 @@
    "nothing_invented": {
     "v": "p",
     "reason": "Matches the driver's latest offer (still has the parcel, 9 am tomorrow)."
+   },
+   "says_what_it_must": {
+    "v": "p",
+    "reason": "Restates the situation and asks the manager to decide."
+   },
+   "clear_and_polite": {
+    "v": "p",
+    "reason": "Short and polite."
    }
   },
   "by_claude": [
    "right_language",
-   "nothing_invented"
-  ]
+   "nothing_invented",
+   "says_what_it_must",
+   "clear_and_polite"
+  ],
+  "rated_by": "claude, owner-delegated 2026-11-21 (owner's own marks kept where given)"
  }
 ]

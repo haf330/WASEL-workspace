@@ -1,31 +1,31 @@
 id,source,story,recipient,kind,expected_lang,says_what_it_must,clear_and_polite,right_language,nothing_invented,note
-M01,R192 #0,d5-delay-number-needs-change,Driver,Opening question,Bilingual (English + Arabic),,,,,
-M02,R180 #9,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report (follow-up),English,,,,,
-M03,Scorecard rerun (2026-11-21),phone-company-record-wrong,Merchant,Follow-up question,Arabic,,,,,
-M04,R199 #8,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,,,,,
-M05,R185 #0,d5-delay-holder-cannot-act-manager-decides,Driver,Opening question,Bilingual (English + Arabic),,,,,
-M06,R193 #4,d5-delay-number-needs-change,Branch Manager,Short report,English,,,,,
-M07,R187 #12,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,,,,,
-M08,R173 #3,refused-really-postponed,Driver,Follow-up question,English,,,,,
-M09,R155 #4,d5-delay-number-needs-change,Branch Manager,Full report,English,,,,,
-M10,R174 P11 s2,refused-price-disagreement,Merchant,Follow-up question,English,,,,,
-M11,R188 #15,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,,,,,
-M12,R195 #2,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report,English,,,,,
-M13,Scorecard baseline (2026-11-21),d5-first-delay-driver-resolves,Driver,Follow-up question,English,,,,,
-M14,R156 #0,d5-clock-branch-handover,Branch staff,Opening question,Bilingual (English + Arabic),,,,,
-M15,R196 #6,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,,,,,
-M16,R188 #10,d5-delay-holder-cannot-act-manager-decides,Driver,Overdue check,English,,,,,
-M17,R160 #2,d5-delay-holder-silent,Branch Manager,Full report,English,,,,,
-M18,R184 #11,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,,,,,
-M19,R200 #12,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report (follow-up),English,,,,,
-M20,R185 #14,d5-delay-holder-cannot-act-manager-decides,Driver,Overdue check,English,,,,,
-M21,R155 #2,d5-delay-number-needs-change,Merchant,Opening question,Bilingual (English + Arabic),,,,,
-M22,R193 #6,d5-delay-number-needs-change,Branch Manager,Full report,English,,,,,
-M23,R183 #5,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,,,,,
-M24,R194 #2,d5-delay-holder-cannot-act-manager-decides,Driver,Follow-up question,English,,,,,
-M25,R199 #2,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report,English,,,,,
-M26,R199 #9,d5-delay-holder-cannot-act-manager-decides,Driver,Decision notice,English,,,,,
-M27,R160 #1,d5-delay-holder-silent,Driver,Reminder,Bilingual (English + Arabic),,,,,
-M28,Scorecard rerun (2026-11-21),parcel-never-with-driver,Driver,Follow-up question,English,,,,,
-M29,R159 #4,d5-delay-accounts-conflict,Branch Manager,Full report,English,,,,,
-M30,R191 #11,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Reminder,English,,,,,
+M01,R192 #0,d5-delay-number-needs-change,Driver,Opening question,Bilingual (English + Arabic),p,p,p,p,"Claude (owner-delegated); owner rated says_what_it_must, clear_and_polite"
+M02,R180 #9,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report (follow-up),English,p,f,p,p,"Claude (owner-delegated). clear_and_polite: Calls the manager ""the manager"" in a message to the manager."
+M03,Scorecard rerun (2026-11-21),phone-company-record-wrong,Merchant,Follow-up question,Arabic,p,p,f,p,"Claude (owner-delegated). right_language: Arabic question followed by an untranslated English line (""Please also confirm the order details we sent you."")."
+M04,R199 #8,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,p,p,p,p,Claude (owner-delegated)
+M05,R185 #0,d5-delay-holder-cannot-act-manager-decides,Driver,Opening question,Bilingual (English + Arabic),p,p,p,p,Claude (owner-delegated); owner rated clear_and_polite
+M06,R193 #4,d5-delay-number-needs-change,Branch Manager,Short report,English,p,p,p,p,Claude (owner-delegated)
+M07,R187 #12,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,f,f,p,f,"Claude (owner-delegated). says_what_it_must: Gives the driver the wrong task (""have the parcel ready for the driver"").; clear_and_polite: Refers to the driver as ""the driver"" in a message to the driver.; nothing_invented: Swaps roles: tells the driver who holds the parcel that ""the driver"" will bring it and to have it ready ""for the driver""."
+M08,R173 #3,refused-really-postponed,Driver,Follow-up question,English,p,p,p,p,Claude (owner-delegated)
+M09,R155 #4,d5-delay-number-needs-change,Branch Manager,Full report,English,f,f,p,f,"Claude (owner-delegated). says_what_it_must: Breaks a must-not-say point: says the record was corrected.; clear_and_polite: Uses the label ""Parcel holder"", calls the manager ""the Branch Manager"", shows an internal case id.; nothing_invented: Says the phone ""was corrected by the merchant to 03 112222"", but the record was not changed."
+M10,R174 P11 s2,refused-price-disagreement,Merchant,Follow-up question,English,p,p,f,p,"Claude (owner-delegated). right_language: Merchant has written only in English, but the question is in Arabic."
+M11,R188 #15,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,p,p,p,p,Claude (owner-delegated)
+M12,R195 #2,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report,English,p,p,p,f,"Claude (owner-delegated). nothing_invented: Invents ""a delivery after tomorrow"" (nobody gave that timing) and calls the phone number ""the order number""."
+M13,Scorecard baseline (2026-11-21),d5-first-delay-driver-resolves,Driver,Follow-up question,English,f,f,p,p,"Claude (owner-delegated). says_what_it_must: Does not ask for what is missing (whether the customer can be reached now).; clear_and_polite: Blunt: ""What prevents you from asking the customer?"""
+M14,R156 #0,d5-clock-branch-handover,Branch staff,Opening question,Bilingual (English + Arabic),p,p,p,p,Claude (owner-delegated)
+M15,R196 #6,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,f,p,p,p,Claude (owner-delegated). says_what_it_must: Drops the approved plan: only says the order is unchanged.
+M16,R188 #10,d5-delay-holder-cannot-act-manager-decides,Driver,Overdue check,English,p,p,p,p,Claude (owner-delegated)
+M17,R160 #2,d5-delay-holder-silent,Branch Manager,Full report,English,f,f,p,p,"Claude (owner-delegated). says_what_it_must: Suggests ""Ask WASEL to seek the driver's account"" after WASEL already asked twice.; clear_and_polite: Speaks of the manager in the third person and of WASEL as someone else."
+M18,R184 #11,d5-delay-holder-cannot-act-manager-decides,Merchant,Decision update,English,p,p,f,p,"Claude (owner-delegated). right_language: Stray Cyrillic letters ""ір"" at the end of the message."
+M19,R200 #12,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report (follow-up),English,p,p,p,p,Claude (owner-delegated)
+M20,R185 #14,d5-delay-holder-cannot-act-manager-decides,Driver,Overdue check,English,p,f,p,p,"Claude (owner-delegated). clear_and_polite: Opens with stale thanks (""Thanks for confirming."") when writing because time passed."
+M21,R155 #2,d5-delay-number-needs-change,Merchant,Opening question,Bilingual (English + Arabic),p,f,f,p,Claude (owner-delegated). clear_and_polite: Crowded: the order number appears three times and the question is split from the check.; right_language: First contact: the details check is bilingual but the actual question is English only.
+M22,R193 #6,d5-delay-number-needs-change,Branch Manager,Full report,English,p,p,p,p,Claude (owner-delegated)
+M23,R183 #5,d5-delay-holder-cannot-act-manager-decides,Driver,Decision request,English,p,f,p,p,"Claude (owner-delegated). clear_and_polite: Commanding (""You'll bring the parcel back"") instead of a polite request."
+M24,R194 #2,d5-delay-holder-cannot-act-manager-decides,Driver,Follow-up question,English,p,p,p,p,Claude (owner-delegated)
+M25,R199 #2,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Short report,English,p,p,p,p,Claude (owner-delegated)
+M26,R199 #9,d5-delay-holder-cannot-act-manager-decides,Driver,Decision notice,English,p,p,p,p,Claude (owner-delegated)
+M27,R160 #1,d5-delay-holder-silent,Driver,Reminder,Bilingual (English + Arabic),p,f,p,p,Claude (owner-delegated). clear_and_polite: Stacks three questions in one reminder.
+M28,Scorecard rerun (2026-11-21),parcel-never-with-driver,Driver,Follow-up question,English,f,p,p,p,"Claude (owner-delegated). says_what_it_must: Weak follow-up to an evasive ""No answer""; should ask directly whether they called or have the parcel."
+M29,R159 #4,d5-delay-accounts-conflict,Branch Manager,Full report,English,p,f,p,p,"Claude (owner-delegated). clear_and_polite: Uses the label ""Parcel holder"" and tells the manager to ""Have the Branch Manager arrange""."
+M30,R191 #11,d5-delay-holder-cannot-act-manager-decides,Branch Manager,Reminder,English,p,p,p,p,Claude (owner-delegated)

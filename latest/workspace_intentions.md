@@ -18,6 +18,12 @@ check must count Claude's marks apart from the owner's. No model API calls.
 **Result:** 60 marks saved on the page (right language: 4 fail — M03, M10, M18, M21; nothing
 invented: 3 fail — M07, M09, M12), each with a reason, tagged until the owner confirms or changes
 them. Copy in `experiments/scorecard/rating_page/claude_marks.json`.
+Then the owner asked Claude to grade the rest ("these are too much for me to read, grade them
+yourself based on our interactions"): all four marks are now filled (says what it must 6 fail,
+clear and polite 10 fail), keeping the owner's own three marks (M01 two, M05 one; the owner passed
+M05's double introduction, which Claude would fail). `calibration_ratings.csv` is filled; the note
+names each mark as Claude's (owner-delegated) or the owner's. **Consequence:** the agreement check
+now measures the grader against Claude's judgment, not the owner's.
 
 ## Calibration rating page — intention, 2026-11-21 (haf330)
 

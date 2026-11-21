@@ -148,6 +148,10 @@ Owner asked Claude to pre-rate the factual marks: `right_language` and `nothing_
 filled for all 30 with reasons and tagged as Claude's (`by_claude`) until the owner confirms or
 changes them; `says_what_it_must` and `clear_and_polite` are the owner's. In the agreement check,
 count marks still tagged Claude's apart from the owner's (they are a model's view, not a human's).
+Later the owner delegated all ratings to Claude: all four marks are filled for the 30 and copied to
+`calibration_ratings.csv` (owner's own marks kept: M01 both judgment marks, M05 clear and polite).
+The agreement check is therefore grader vs Claude, a weaker test than grader vs the owner; say so
+when reporting it. Next: run the grader on the 30 (about USD 0.26, needs the owner's go-ahead).
 
 ## Quick set, 3 tries — 2026-11-21 night (haf330)
 
