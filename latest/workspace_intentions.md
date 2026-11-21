@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Details-check reminder once per person — intention, 2026-11-21 (Moustafa)
+
+Owner: "Yes, once per person". The fixed "Please also confirm the order details we sent you."
+line goes on at most one question per person; later questions go without it. Narrows M153 (the
+question still may be asked; only the repeat is dropped). Test that fails on `1a0fa29`, full
+suite, one live try of refused-both-firm, parcel-never-with-driver and no-answer-bad-hour (about
+USD 0.035). Base app `1a0fa29`, workspace `5dca5d9`. Not changed: the scheduled reminder, the
+message writer's `also_ask_to_confirm`, budgets, endings, report format. **Reserves:** app
+`src/wasel_core/coordination/investigation/agent.py`, `tests/integration/test_investigation_evidence.py`,
+`docs/coordination.md`, `README.md`; workspace M154 in `latest/stage4_coordination_discussion.md`,
+`latest/team_handoff.md`, `experiments/scorecard/runs/2026-11-21-bad-hour-retest.md`.
+
 ## Wait for another person's pending answer before a follow-up — intention, 2026-11-21 (Moustafa)
 
 Owner: "Yes, add it" (after the no-answer-bad-hour retest). Add one decider prompt line: before
