@@ -14,6 +14,8 @@ Owner: "Insights + weekly report" (first part of the monitoring dashboard to pla
 Write a plan for the weak-spot views and the weekly report, built only on data already recorded
 (spans, cases, actions, test runs), with choices for the owner. Planning only.
 
+**Result:** `latest/dashboard_insights_plan_2026-11-22.md`; choices I1–I5 await the owner.
+
 ## Scorecard step 5 (checks on real cases) — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (`scorecard_step5_live_checks_plan_2026-11-21.md`, L1–L5). The scorecard's

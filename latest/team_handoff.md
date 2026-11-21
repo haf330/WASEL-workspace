@@ -137,6 +137,16 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Dashboard Insights and weekly weakness report — plan, 2026-11-22 (haf330)
+
+Owner chose "Insights + weekly report" as the first monitoring-dashboard part to plan. Plan:
+`latest/dashboard_insights_plan_2026-11-22.md` — six views (top problems, where time goes, where
+money goes, where cases get stuck, why people stepped in, version against version) worked out from
+spans and the app database when read; a weekly report every Monday 08:00 Beirut, kept per week
+(schema 31), fixed-rule suggestions; "too few to judge" under 5. Choices I1–I5 await the owner.
+Still unplanned: monitoring and alerts (tool undecided), controls and release gate, rating on the
+case page.
+
 ## Step 5: scorecard checks on real cases — 2026-11-22 (haf330), reservation closed
 
 Owner: "Approve all five" (L1–L5). App `b591400` (2,611 pass): real coordination cases are checked
