@@ -289,6 +289,12 @@ both actions; "failed" sends are included with "resend once" only. G6: after eit
 the case is not woken and its reply reminder does not start; waking it is a later step.
 **Status:** implemented and checked offline (app `9c241c6`, schema 29).
 
+**Owner decision G7, 2026-11-21 (Moustafa: "Direct, no model call"; revises G6).** After a
+staff resend that arrives, or a "mark as sent", the case carries on as if the first send had
+worked, in code with no model call: the follow-up saved before the send (reminder and silence,
+decision follow-up, the agent's records) starts from the staff action, using the existing
+hours. The case is not woken. **Status:** in progress.
+
 ## P8 Test chat becomes a client
 
 **Goal.** One composition, not two. The test chat shows and drives the service.

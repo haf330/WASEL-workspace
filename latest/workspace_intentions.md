@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Case carries on after staff resend or confirm a message — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner prompt `next_increment_prompt_2026-11-21.md`; owner chose "Direct, no model call" (G7,
+revises G6). Before a question, details check, decision or report is sent, save what follows
+it (reminder and silence deadlines, decision follow-up, the agent's own "asked" and
+"details sent" records). A good send works as today. When staff resend it and it arrives, or
+mark it as sent, code applies the saved follow-up from that moment, marks the send issue
+resolved and clears the case's send mark once nothing of the case waits for staff. No model
+call, no prompt or reminder-time change, never an automatic resend. **Reserves (app):**
+`coordination/agent.py` (coordinator only), `coordination/tools.py` (decision, proposal,
+silence), `coordination/investigation/base.py`, `evidence.py`, `progress.py`, `agent.py`
+(`_ask` and the send-issue view only), `memory/coordination.py` (outbound records only),
+`wasel_runtime/operations.py` (message actions). Offline tests, an offline service check, one
+live delay case. Bases: app `16becf4`, workspace `3d35f30`.
+
 ## Scorecard quick-set baseline, live — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the quick set (8 stories, 1 try each) with model-played
