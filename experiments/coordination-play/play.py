@@ -205,6 +205,23 @@ def save_model_inputs(folder: Path, command: str, model_class=None) -> None:
     model_class.complete = complete
 
 
+def start_tracing(folder: Path, **labels):
+    """Record a live play's steps in its folder (`spans.sqlite3`) and, when the Langfuse keys are
+    in WASEL/.env, send them to Langfuse too (tracing 2h). Stop it when the command ends."""
+    from wasel_runtime.serve import LANGFUSE_NAMES, _load_names
+    from wasel_runtime.tracing import configure, langfuse_exporter, version_stamp
+
+    credentials = probe.APP / ".env"
+    if credentials.is_file():
+        _load_names(credentials, LANGFUSE_NAMES)
+    return configure(
+        folder / "spans.sqlite3",
+        record_content=True,
+        stamp=version_stamp() | {"play": folder.name} | labels,
+        export=langfuse_exporter(),
+    )
+
+
 def prepare_live(folder: Path) -> None:
     load_credentials_file(probe.APP / ".env")
     settings = load_geo_settings(agent_settings_in(folder))
@@ -1104,6 +1121,7 @@ def main() -> None:
         log_model_errors(STATE / name)
         if args.save_inputs:
             save_model_inputs(STATE / name, "start")
+        traced = start_tracing(STATE / name)
         (STATE / "current").write_text(name, encoding="utf-8")
         print(play.briefing() + "\n\n--- Agent starts ---\n", flush=True)
         try:
@@ -1111,6 +1129,7 @@ def main() -> None:
             print(play.report())
         finally:
             play.save()
+            traced.stop()
         return
     folder = current_folder()
     agent = json.loads((folder / "play.json").read_text(encoding="utf-8")).get(
@@ -1154,6 +1173,7 @@ def main() -> None:
                 if args.command == "wait":
                     label = f"wait --hours {args.hours}"
                 save_model_inputs(folder, label)
+            traced = start_tracing(folder)
             if args.command == "reply":
                 note = asyncio.run(play.reply(args.person, args.text))
             elif args.command == "poll":
@@ -1164,6 +1184,7 @@ def main() -> None:
             else:
                 note = asyncio.run(play.wait(args.hours))
             print("\n\n".join(filter(None, [note, play.report()])))
+            traced.stop()
     finally:
         play.save()
 

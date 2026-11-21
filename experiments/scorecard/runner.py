@@ -98,14 +98,31 @@ def _stop(expected: dict, now: str) -> bool:
     return expected["ending"] == "report_after_watch" and now == "reported"
 
 
-async def play_story(story: dict, folder: Path, *, factory, people_for, records: Path) -> dict:
+async def play_story(
+    story: dict, folder: Path, *, factory, people_for, records: Path, traced: bool = False
+) -> dict:
     """Play one try to its expected stopping point and summarise what happened.
-    `people_for(folder)` gives the people once the try's folder exists."""
-    sheet, expected = story["sheet"], story["expected"]
+    `people_for(folder)` gives the people once the try's folder exists. Live tries are traced
+    in their folder and, with the keys, in Langfuse (tracing 2h)."""
     play = tool.Play.create(
-        sheet, folder, "Scorecard try.", factory, records, played_by="scorecard-model-people"
+        story["sheet"],
+        folder,
+        "Scorecard try.",
+        factory,
+        records,
+        played_by="scorecard-model-people",
     )
     people = people_for(folder)
+    tracing = tool.start_tracing(folder, scorecard=story["story"]) if traced else None
+    try:
+        return await _play(play, story, people)
+    finally:
+        if tracing is not None:
+            tracing.stop()
+
+
+async def _play(play, story: dict, people) -> dict:
+    sheet, expected = story["sheet"], story["expected"]
     await play.open_case()
     scripts_done: set[int] = set()
     for _ in range(MAX_ROUNDS):
@@ -231,7 +248,9 @@ def report(results: list[dict], *, draft: bool) -> str:
     return "\n".join(lines) + "\n"
 
 
-async def run(stories, tries: int, output: Path, *, factory, people_for) -> list[dict]:
+async def run(
+    stories, tries: int, output: Path, *, factory, people_for, traced: bool = False
+) -> list[dict]:
     results = []
     for story in stories:
         summaries = []
@@ -244,6 +263,7 @@ async def run(stories, tries: int, output: Path, *, factory, people_for) -> list
                     factory=factory,
                     people_for=people_for,
                     records=output / "records",
+                    traced=traced,
                 )
             )
         results.append(score(story, summaries))
@@ -277,7 +297,14 @@ def main(argv=None) -> int:
         return played.ModelPeople(tool.agent_settings_in(folder))
 
     results = asyncio.run(
-        run(stories, args.tries, output, factory=tool.live_factory, people_for=people_for)
+        run(
+            stories,
+            args.tries,
+            output,
+            factory=tool.live_factory,
+            people_for=people_for,
+            traced=True,
+        )
     )
     (output / "results.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=1, default=str)
