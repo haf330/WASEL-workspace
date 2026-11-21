@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Dashboard Insights and weekly weakness report: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Insights + weekly report" (first part of the monitoring dashboard to plan, from
+`evaluation_and_dashboard_plan_2026-11-20.md` and `tracing_and_failure_design_2026-11-20.md` §6).
+Write a plan for the weak-spot views and the weekly report, built only on data already recorded
+(spans, cases, actions, test runs), with choices for the owner. Planning only.
+
 ## Scorecard step 5 (checks on real cases) — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (`scorecard_step5_live_checks_plan_2026-11-21.md`, L1–L5). The scorecard's
