@@ -1,7 +1,8 @@
-# Scorecard wording grader — draft rubric and model check (2026-11-21)
+# Scorecard wording grader — rubric and model check (2026-11-21)
 
-Status: **DRAFT — awaiting owner decision** on (1) the four rubric marks below and (2) the grader
-model and provider route. No grader code has been built and no paid calls have been made.
+Status: **Approved (owner, 2026-11-21: "Yes to both. Build the grader and run the 5-message test.")**
+for both (1) the four pass/fail marks below and (2) `anthropic/claude-sonnet-5.5` pinned to
+`google-vertex/global` (ZDR on, no fallback) via OpenRouter.
 
 This replaces the earlier 1–5 wording note in `latest/scorecard_design_2026-11-20.md` §3 with four
 pass/fail marks per message, each with a short one-sentence reason. **Wording grades do not decide
@@ -201,16 +202,18 @@ runs cheap while allowing deep wording checks whenever needed.
 
 ---
 
-## 4. Planned grader tool (to be built only after owner's answer)
+## 4. Grader tool
 
 - `experiments/scorecard/grader.py` — standalone CLI that reads a finished scorecard run folder
-  (`results.json` + story files) or a standalone JSON message list, grades each outgoing message
-  with the approved rubric using `wasel_runtime.geography.openrouter.OpenRouterModel`, and writes
-  `wording_grades.json` + `wording_report.md` (with per-mark pass rates, per-message reasons, and
-  total USD cost). Does **not** edit `runner.py`, `checks.py`, or `WASEL/`.
-- `experiments/scorecard/grader.toml` — explicit OpenRouter endpoint config for the approved model
-  (`dataset = "synthetic"`, `provider_terms_checked = true`, `pricing_checked_at = "2026-11-21T00:00:00Z"`).
+  (`results.json` + story files, and per-try SQLite transcripts when present), a finished
+  coordination-play run folder, or `calibration_messages.md` / JSON message lists; grades each
+  outgoing message with the approved rubric using `wasel_runtime.geography.openrouter.OpenRouterModel`;
+  and writes `wording_grades.json` + `wording_report.md` (with per-mark pass rates, per-message
+  reasons, and total USD cost). Does **not** edit `runner.py`, `checks.py`, or `WASEL/`.
+- `experiments/scorecard/grader.toml` — explicit OpenRouter endpoint config for
+  `anthropic/claude-sonnet-5.5` on `google-vertex/global` (`dataset = "synthetic"`,
+  `zero_data_retention = true`, `provider_terms_checked = true`,
+  `pricing_checked_at = "2026-11-21T00:00:00Z"`).
 - `experiments/scorecard/test_grader.py` — offline pytest suite using a fake model/transport
-  (schema validation, pass/fail aggregation, cost tracking, non-gating guarantee, error handling).
-- Verification after owner approves: offline tests pass, then **one paid try on 5 messages**
-  (~$0.03–$0.05) to verify the live OpenRouter route, strict JSON schema, and output quality.
+  (finished scorecard runs, finished play runs, calibration parsing, schema validation, pass/fail
+  aggregation, cost tracking, non-gating guarantee, error handling).

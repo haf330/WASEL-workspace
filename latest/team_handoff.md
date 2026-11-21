@@ -30,6 +30,24 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `af0f751`. Read workspace `main` from Git.
 
+## Scorecard wording grader built and 5-message live check passed — 2026-11-21 (Moustafa), reservation closed
+
+Workspace only (app untouched at `af0f751`). Owner approved ("Yes to both") the four binary
+pass/fail wording marks (`says_what_it_must`, `clear_and_polite`, `right_language`,
+`nothing_invented`, each with a reason; revises the 1–5 scale in `scorecard_design_2026-11-20.md`
+§3) and `anthropic/claude-sonnet-5.5` via `google-vertex/global` (ZDR on, no fallback, strict
+JSON schema, USD 2.00/10.00 per 1M tokens). Added `experiments/scorecard/wording_rubric.md`,
+`calibration_messages.md` (30 verbatim messages with context: 27 from R155–R200, 3 from tracked
+2026-11-21 scorecard run notes), `calibration_ratings.csv`, `grader.toml`, standalone `grader.py`
+(reads finished scorecard runs, play runs, or calibration files; informational only, never gating),
+and `test_grader.py`. Offline: 8/8 pytest pass, Ruff clean. Paid 5-message check (`M01, M03, M06,
+M12, M15`): 5/5 graded, 0 errors, USD 0.042922 (14,806 in / 1,331 out); passed `M01` and `M06`,
+caught `M03`'s leaked English line, `M12`'s invented `"after tomorrow"` timing and `"order number"`
+slip, and `M15`'s dropped plan. Open: owner's 30 ratings in `calibration_ratings.csv` before
+agreement math; note from the 5-message check to clarify during calibration that simulated order
+numbers (`Order SIM-...`) are not leaked internal IDs (flagged on `M15`). `runner.py`, `checks.py`
+and `WASEL/` untouched.
+
 ## Order chat address lookup removed — 2026-11-21 (Moustafa), reservation closed
 
 App `af0f751`, rebased on `82bd6b2`. The service's only order host uses collection mode
@@ -1966,7 +1984,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Scorecard wording grader | Moustafa’s Gemini session | Draft wording rubric, 30-message rating set and standalone wording grader in `experiments/scorecard/` (`wording_rubric.md`, `calibration_messages.md`, `calibration_ratings.csv`, `grader.py`, `grader.toml`, `test_grader.py`). Excludes `runner.py`, `checks.py`, `stories/`, pass/fail gating, agreement metrics, Langfuse scores and all of `WASEL/`. | Workspace `gemini/scorecard-wording-grader`, workspace `d571062`, app `af0f751` (read-only) | Reserved; rubric, model check and 30-message sheet awaiting owner decision before building grader |
+| Scorecard wording grader | Moustafa’s Gemini session | Approved wording rubric, 30-message rating set and standalone wording grader in `experiments/scorecard/` (`wording_rubric.md`, `calibration_messages.md`, `calibration_ratings.csv`, `grader.py`, `grader.toml`, `test_grader.py`). Excludes `runner.py`, `checks.py`, `stories/`, pass/fail gating, agreement metrics, Langfuse scores and all of `WASEL/`. | Workspace `gemini/scorecard-wording-grader`, workspace `d571062`, app `af0f751` (read-only) | Complete (8 offline tests + 5-message paid check, USD 0.0429); calibration awaits owner's 30 ratings |
 | Operations case list and timeline | Moustafa’s Codex session | Read-only operations views. File reservation in workspace intentions. Claude owns agent behavior. | Both `codex/operations-case-view`, app `af0f751`, workspace `8bf1ffa` | Reserved, sketch awaiting owner decision before implementation |
 | Order chat address lookup | Moustafa's session | Trace and review reachability before deletion. File reservation in workspace intentions. Preserve post-collection checks. | Both `codex/order-address-cleanup`, app `16becf4`, workspace `87b354f` | Complete at app `af0f751` |
 | Early reply during a delay watch | Moustafa's session, owner approved | Narrow the wake guard in `agent.py` and verify scripted delivery, quiet polling and scheduled check. Excludes Stage 4 prompts and policy, and live calls. | Both `main`; app `6744d00`, workspace `9355f7f` | Complete offline at app `46fd9f1` |

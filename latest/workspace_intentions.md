@@ -28,7 +28,13 @@ agreement calculations, a second human rater, Langfuse scores, and everything in
 Sonnet (`anthropic/claude-sonnet-5.5` via `google-vertex/global`), wrote draft
 `wording_rubric.md`, and assembled 30 verbatim calibration messages (`calibration_messages.md`,
 `calibration_ratings.csv`: 27 from R155–R200, 3 from tracked 2026-11-21 scorecard run notes).
-Awaiting owner decision on the four marks and grader model before building `grader.py`.
+**Step 2 result (owner: "Yes to both. Build the grader and run the 5-message test."):** built
+standalone `experiments/scorecard/grader.py` + `grader.toml` (`anthropic/claude-sonnet-5.5` via
+`google-vertex/global`, ZDR on, no fallback, strict JSON schema, non-gating) + `test_grader.py`.
+Offline: 8/8 pytest pass, Ruff check and format clean. Live 5-message paid try (`M01, M03, M06,
+M12, M15`): 5/5 graded, 0 errors, 2/5 all-4-pass (`M01`, `M06`), USD 0.042922 (14,806 in / 1,331
+out tokens); local report in `scratch/scorecard/paid-5msg-20261121/wording_report.md`.
+`runner.py`, `checks.py`, `stories/`, and `WASEL/` untouched. Reservation closed.
 
 ## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
 
