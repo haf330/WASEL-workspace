@@ -4,6 +4,7 @@ uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 """
 
 import asyncio
+import json
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -202,3 +203,54 @@ def test_a_story_is_played_to_its_report_and_scored(tmp_path):
     assert summary["questions_before_report"] == {"driver": 1, "merchant": 1}
     scored = runner.score(story, [summary])
     assert "ending" not in scored["failed_checks"] and "first_asked" not in scored["failed_checks"]
+
+
+def test_a_graded_run_adds_wording_results_but_never_changes_pass_or_fail(tmp_path):
+    """Owner, 2026-11-21: plug the grader into scorecard runs (informational only)."""
+    from decimal import Decimal
+
+    story = next(
+        s for s in runner.load_stories("all") if s["story"] == "phone-label-wrong-nobody-answers"
+    )
+    models = Models()
+    models.queue(
+        "decide",
+        step("ask", ask=[ask("parcel_holder", "What happened when you called?")]),
+        step("ask", ask=[ask("merchant", "What did the customer tell you?")]),
+        step("wait"),
+        step("wait"),
+        step("report"),
+    )
+    models.m["decide"].default = step("wait")
+    models.queue("write_report", REPORT)
+    people = People({"Parcel holder": "It rang, nobody answered.", "Merchant": "Nights."})
+    output = tmp_path / "run"
+    results = asyncio.run(
+        runner.run([story], 1, output, factory=models.factory, people_for=lambda folder: people)
+    )
+    before = (results[0]["pass_all"], results[0]["failed_checks"])
+
+    async def fake_model(system, user):
+        to_manager = json.loads(user)["recipient"] == "Branch Manager"
+        grade = {
+            mark: {"reason": "No listed fault applies.", "fault": "none"}
+            for mark in runner.wording.MARKS
+        }
+        if to_manager:
+            grade["clear_and_polite"] = {"reason": '"the manager" to the manager.', "fault": "C2"}
+        return grade, Decimal("0.01"), {"prompt_tokens": 10, "completion_tokens": 5}
+
+    grader_fake = runner.wording.WordingGrader(
+        runner.wording.load_geo_settings(runner.wording.DEFAULT_SETTINGS), model_fn=fake_model
+    )
+    summary = asyncio.run(runner.grade_run(output, results, grader_fake))
+
+    wording = results[0]["wording"]
+    assert wording["messages"] == summary["messages_graded"] >= 3
+    assert wording["faults"] == {"C2": 1} and wording["all_four"] == wording["messages"] - 1
+    assert (results[0]["pass_all"], results[0]["failed_checks"]) == before
+    assert (output / "wording_grades.json").is_file() and (output / "wording_report.md").is_file()
+    text = runner.report(results, draft=False, wording_summary=summary)
+    assert "never decides pass or fail" in text
+    assert f"| {story['story']} | {wording['all_four']} of {wording['messages']} | C2 |" in text
+    assert "## Wording" not in runner.report(results, draft=False)

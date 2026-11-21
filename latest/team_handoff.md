@@ -137,6 +137,14 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Grader inside scorecard runs — 2026-11-21 (haf330)
+
+Owner: "start step 2" (the grader consistency run waits for credits). `runner.py --live --grade`
+grades every outgoing message after the run (about USD 0.01 a message) and adds a "Wording" table
+to `report.md` (per story: messages passing all four marks, fault codes); the full reasons go to
+`wording_report.md`. Informational only: pass/fail comes from the code checks alone (tested).
+Offline only so far.
+
 ## Grader v2.1 calibration — 2026-11-21 (haf330)
 
 v2.1 on the 30 messages: **116 of 120 marks agree** (v1 105, v2 108), kappa 0.79–1.00 by mark,

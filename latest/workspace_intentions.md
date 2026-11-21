@@ -15,6 +15,11 @@ grades every outgoing message with the wording grader (v2.1) and adds per-story 
 and fault codes to `results.json` and `report.md`, marked informational, never gating. Offline
 tests with a fake grader model; no paid run.
 
+**Result:** built. `runner.py --live --grade` writes `wording_grades.json` and `wording_report.md`
+beside the run, adds `wording` (messages, all four passed, fault codes) to each story's result and a
+"Wording" table to `report.md`; pass/fail unchanged. 55 offline tests pass, ruff clean. Not yet
+used in a paid run.
+
 ## Grader v2.1 calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader with rubric v2.1 on the 30 calibration

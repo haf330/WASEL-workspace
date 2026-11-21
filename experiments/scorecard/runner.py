@@ -8,6 +8,9 @@ shown beside it, with how consistently the tries behaved.
     uv run --project WASEL python experiments/scorecard/runner.py --stories all --live
 
 Without `--live` nothing is run: it lists what would run and refuses unapproved endings.
+`--grade` (with `--live`, also PAID) then grades every outgoing message with the wording grader
+(`grader.py`, rubric in `grader_prompt.md`) and adds its results to the report: informational
+only, never part of pass/fail.
 `--live` makes PAID model calls (the agent and the people): only on the owner's go-ahead,
 except the quick set within its standing allowance (owner, 2026-11-20). Unapproved endings are
 refused unless `--allow-draft` (for checking the runner, never for a reported score).
@@ -28,6 +31,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "experiments/coordination-play"))
 sys.path.insert(0, str(HERE))
 import checks  # noqa: E402
+import grader as wording  # noqa: E402
 import people as played  # noqa: E402
 import play as tool  # noqa: E402
 
@@ -258,7 +262,71 @@ def score(story: dict, tries: list[dict]) -> dict:
     }
 
 
-def report(results: list[dict], *, draft: bool) -> str:
+def wording_by_story(summary: dict) -> dict[str, dict]:
+    """Per story: messages graded, how many passed all four marks, and the fault codes found."""
+    out: dict[str, dict] = {}
+    for graded in summary["results"]:
+        one = out.setdefault(
+            graded["story"], {"messages": 0, "all_four": 0, "errors": 0, "faults": Counter()}
+        )
+        one["messages"] += 1
+        if graded["error"]:
+            one["errors"] += 1
+            continue
+        one["all_four"] += graded["all_passed"]
+        for mark in wording.MARKS:
+            if fault := graded["marks"][mark].get("fault"):
+                one["faults"][fault] += 1
+    return {
+        story: one | {"faults": dict(sorted(one["faults"].items()))} for story, one in out.items()
+    }
+
+
+async def grade_run(output: Path, results: list[dict], wording_grader) -> dict:
+    """Grade every outgoing message of a finished run (PAID with a live grader). The results go
+    beside the run and into each story's result as `wording`; they never change pass/fail."""
+    (output / "results.json").write_text(
+        json.dumps(results, ensure_ascii=False, indent=1, default=str)
+    )
+    summary = await wording_grader.grade_all(wording.load_scorecard_run(output))
+    (output / "wording_grades.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    (output / "wording_report.md").write_text(wording.render_report(summary), encoding="utf-8")
+    per_story = wording_by_story(summary)
+    for result in results:
+        result["wording"] = per_story.get(
+            result["story"], {"messages": 0, "all_four": 0, "errors": 0, "faults": {}}
+        )
+    return summary
+
+
+def _wording_lines(results: list[dict], summary: dict) -> list[str]:
+    not_graded = f"; not graded: {summary['errors']}" if summary["errors"] else ""
+    lines = [
+        "",
+        "## Wording (grader, informational: never decides pass or fail)",
+        "",
+        f"Rubric {summary['rubric_version']}, {summary['model']}. Messages passing all four marks: "
+        f"{summary['all_four_passed']} of {summary['messages_graded']}{not_graded}; "
+        f"USD {summary['total_usd']}. Fault codes are defined in `grader_prompt.md`; each "
+        "message's reasons are in `wording_report.md`.",
+        "",
+        "| Story | All four pass | Fault codes |",
+        "| --- | --- | --- |",
+    ]
+    for r in results:
+        w = r.get("wording") or {}
+        faults = ", ".join(
+            f"{code} ×{n}" if n > 1 else code for code, n in w.get("faults", {}).items()
+        )
+        lines.append(
+            f"| {r['story']} | {w.get('all_four', 0)} of {w.get('messages', 0)} | {faults} |"
+        )
+    return lines
+
+
+def report(results: list[dict], *, draft: bool, wording_summary: dict | None = None) -> str:
     lines = ["# Coordination scorecard", ""]
     if draft:
         lines += [
@@ -280,6 +348,8 @@ def report(results: list[dict], *, draft: bool) -> str:
             f"| {r['story']} | {every} | {once} | {r['consistency']} | {r['questions']} "
             f"| {r['usd']} | {failed} |"
         )
+    if wording_summary is not None:
+        lines += _wording_lines(results, wording_summary)
     return "\n".join(lines) + "\n"
 
 
@@ -312,6 +382,11 @@ def main(argv=None) -> int:
     parser.add_argument("--tries", type=int, default=3)
     parser.add_argument("--live", action="store_true", help="PAID: run the agent and the people")
     parser.add_argument("--allow-draft", action="store_true", help="score unapproved endings")
+    parser.add_argument(
+        "--grade",
+        action="store_true",
+        help="PAID, with --live: grade every message with the wording grader (informational)",
+    )
     args = parser.parse_args(argv)
     stories = load_stories(args.stories)
     draft = [s["story"] for s in stories if not s.get("approved")]
@@ -320,6 +395,8 @@ def main(argv=None) -> int:
         for s in stories:
             mark = "" if s.get("approved") else " — draft"
             print(f"  {s['story']} ({s['expected']['ending']}){mark}")
+        if args.grade:
+            print("With --live, every outgoing message would then be graded (about USD 0.01 each).")
         return 0
     if draft and not args.allow_draft:
         raise SystemExit("Endings not approved by the owner: " + ", ".join(draft))
@@ -344,7 +421,17 @@ def main(argv=None) -> int:
     (output / "results.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=1, default=str)
     )
-    (output / "report.md").write_text(report(results, draft=bool(draft)), encoding="utf-8")
+    graded = None
+    if args.grade:
+        wording._load_env(None)
+        grader_live = wording.WordingGrader(wording.load_geo_settings(wording.DEFAULT_SETTINGS))
+        graded = asyncio.run(grade_run(output, results, grader_live))
+        (output / "results.json").write_text(
+            json.dumps(results, ensure_ascii=False, indent=1, default=str)
+        )
+    (output / "report.md").write_text(
+        report(results, draft=bool(draft), wording_summary=graded), encoding="utf-8"
+    )
     print(f"Report: {output / 'report.md'}")
     return 0
 

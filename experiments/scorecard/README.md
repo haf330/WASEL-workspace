@@ -25,11 +25,14 @@ endings in `latest/scorecard_design_2026-11-20.md`).
 ```bash
 uv run --project WASEL python experiments/scorecard/runner.py --stories quick --tries 3          # lists only
 uv run --project WASEL python experiments/scorecard/runner.py --stories quick --tries 1 --live   # PAID
+uv run --project WASEL python experiments/scorecard/runner.py --stories quick --tries 1 --live --grade   # PAID, plus wording grades
 uv run --project WASEL pytest experiments/scorecard/test_scorecard.py -q
 ```
 
 - `grader.py` — the wording grader (informational, never gating): four pass/fail marks per
-  outgoing message, from the closed checklist in `grader_prompt.md` (rubric v2); see
+  outgoing message, from the closed checklist in `grader_prompt.md` (rubric v2.1). `runner.py
+  --live --grade` grades a run's messages right after it and adds a "Wording" table (messages
+  passing all four marks and fault codes per story) to `report.md`; see
   `wording_rubric.md`. `rating_page/` builds the calibration rating page; ratings are in
   `calibration_ratings.csv`.
 
