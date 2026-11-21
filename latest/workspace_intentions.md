@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Grader inside scorecard runs — intention, 2026-11-21 (haf330)
+
+Owner: "start step 2" (plug the grader into the scorecard runs; the consistency run waits for
+credits). `runner.py` gets an opt-in `--grade` (off by default, paid when on): after a live run it
+grades every outgoing message with the wording grader (v2.1) and adds per-story wording results
+and fault codes to `results.json` and `report.md`, marked informational, never gating. Offline
+tests with a fake grader model; no paid run.
+
 ## Grader v2.1 calibration run — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the wording grader with rubric v2.1 on the 30 calibration
