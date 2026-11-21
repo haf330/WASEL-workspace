@@ -13,6 +13,9 @@ Owner: "Run it with 3 tries". One paid run of the quick set, 8 stories × 3 trie
 to measure the score with consistency and check the budget and people-day fixes. No product or
 agent change. Transcripts read and recorded.
 
+**Result:** 6 of 8 every try, 8 of 8 at least once, 21 of 24 tries, consistency 1.0, USD 0.20; see
+`experiments/scorecard/runs/2026-11-21-quick-3-tries.md`.
+
 ## Story budget and played people's day — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, raise it to 3 and fix the test person" (the agent architecture will be revised

@@ -137,6 +137,14 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Quick set, 3 tries — 2026-11-21 night (haf330)
+
+App `6622f84`, workspace `72bc942`: **6 of 8 stories pass every try, 8 of 8 at least once, 21 of
+24 tries**, consistency 1.0, USD 0.20 (`experiments/scorecard/runs/2026-11-21-quick-3-tries.md`).
+The budget change and the people-day fix worked. The 3 failed tries are all repeated asks of a
+person for something already answered (once with "what prevents you from asking them?"). No agent
+fix: the owner will revise the agent architecture later. This is the current scorecard baseline.
+
 ## Story budget and played people's day — 2026-11-21 (haf330)
 
 Owner: "Yes, raise it to 3 and fix the test person" (agent architecture to be revised later, so
