@@ -78,6 +78,15 @@ the same numbers.
   "needs you".
 - Test runs never appear in the real-case numbers.
 
+## Status
+
+**Built 2026-11-22** (app `b591400`, full suite 2,611 pass): `wasel_core/evaluation/limits.py` (question
+limits by kind, story exceptions listed), `live.py` (checks on a real case), `wasel_runtime/live_checks.py`
+(reads saved messages), a "needs you" reason in `case_views.py`, a "Checks" block on the case page,
+"Quality on real cases" with "Mark as reviewed" on `/operations`. 9 new tests, and a test that every
+story's limits match the shared defaults or a listed exception. Browser-checked on desktop and
+phone with two invented cases, including a review that cleared the reason.
+
 ## Costs and risks
 
 - Free: no model calls.

@@ -20,6 +20,8 @@ reason; default question limits by case kind live in one place. **Reserves (app)
 kept), `operations.py` (the review action and the quality data), `operations_page.py` (one
 section), their tests, `README.md`. Bases: app `cd38be8`, workspace `33eb856`.
 
+**Result:** app `b591400` (2,611 pass); see the handoff. Reservation closed.
+
 ## Scorecard: app confirmation run, workspace runner retired, step 5 plan — intention, 2026-11-21 (haf330)
 
 Owner: "ok do these 2". (1) One paid quick set from the app (`python -m wasel_runtime.evaluation

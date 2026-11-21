@@ -137,6 +137,18 @@ marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.00
 is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
 follow-up, so confirming one starts nothing.
 
+## Step 5: scorecard checks on real cases — 2026-11-22 (haf330), reservation closed
+
+Owner: "Approve all five" (L1–L5). App `b591400` (2,611 pass): real coordination cases are checked
+with the scorecard's message rules and question limits when the page is read (no model call, no
+table, no agent change). A message a real person saw that contacted the customer, showed an
+internal id, used another alphabet or a system label adds "Message broke a rule: …" to "needs
+you"; "the manager" and over-limit questions are shown and counted. Case page: a "Checks" block.
+`/operations`: "Quality on real cases" (open plus closed in 7 days) and a recorded "Mark as
+reviewed" action (`mark_reviewed`). Question limits now live in `wasel_core.evaluation.limits`.
+**For Moustafa:** `case_views.py` gained one reason after yours and a `checks` field;
+`case_pages.py` gained a "Checks" block before the timeline; your reasons are unchanged.
+
 ## App confirmation run, workspace runner retired, step 5 plan — 2026-11-22 (haf330)
 
 First scorecard run from the app: quick set, 1 try, **8 of 9**, USD 0.072, saved in the local app
