@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard into the app: plan — intention, 2026-11-21 (haf330)
+
+Owner, 2026-11-21: "Move it into the app" (the scorecard: stories, checks, runner, test people,
+grader), so the operations dashboard reads results from the app itself; then "Plan all steps
+first". Write one plan for steps 1–5 (checks, harness, results store, dashboard section, live
+checks) with the choices to approve. Planning only: no code in either repository.
+
 ## Approve the 14 new scorecard stories — intention and result, 2026-11-21 (haf330)
 
 Owner: "Approve all". Mark the 14 draft stories (7 self, 2 twins, 3 attack, 2 unclear) approved,
