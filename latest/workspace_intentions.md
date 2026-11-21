@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Tracing 2e (agent internals) then 2h (Langfuse) — intention and file reservation, 2026-11-21 (haf330)
+
+Owner: "Yes, 2e then 2h". **2e:** trace inside the coordination agent: each model answer and its
+corrections (`ModelCalls.ask`), each decision step and chosen action, tool use and refusals, the
+readers and the report writer, with the stage and wake reason; failures named. **Reserves (app):**
+`coordination/investigation/` (agent.py, base.py, progress.py, evidence.py; no prompt changes) and
+`coordination/tools.py` (dispatch only). **2h:** an OpenTelemetry export to Langfuse's EU cloud,
+off until the owner adds the keys, tested against a local stand-in; spans still kept locally.
+Offline tests only. Bases: app `c477c7b`, workspace `2a66b40`.
+
 ## Evaluation scorecard, build — intention, 2026-11-21 (haf330)
 
 Owner: "Build the scorecard". Workspace tooling in `experiments/scorecard/`: one file per story
