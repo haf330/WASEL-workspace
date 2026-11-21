@@ -7,6 +7,15 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**The case carries on after staff confirm a send (G7, 2026-11-21).** Each case message is
+claimed with its `follow_up` (JSON on the saved `OutboundMessage`): who it went to, whether
+the reply reminder and silence start, a decision's commitment, and the agent's own trace
+records. `CaseCoordinator.resend_message()` / `mark_message_sent()` (called by the operations
+view) apply it from the staff action with `schedule_silence()` and no model call, trace
+`send_confirmed_by_staff`, and clear `send_outcome_unresolved` / `proposal_not_sent` once none
+of the case's messages waits for staff. `store.staff_confirmed()` lets readers count a resend
+or marked message as the one it stands for.
+
 **Coordination messages that may not have arrived (2026-11-21).**
 `SQLiteCoordinationStore.unsent_outbound()` lists claimed, unknown and failed case messages
 about open cases, not marked as sent (`coordination_marked_sent`, schema 29) and not resent;

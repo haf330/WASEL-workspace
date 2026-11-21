@@ -53,6 +53,9 @@ silence), `coordination/investigation/base.py`, `evidence.py`, `progress.py`, `a
 `wasel_runtime/operations.py` (message actions). Offline tests, an offline service check, one
 live delay case. Bases: app `16becf4`, workspace `3d35f30`.
 
+**Result:** app `82bd6b2`. 5 new tests fail on `16becf4` and pass; full suite 2,565 pass.
+Offline service check and one live delay case (USD 0.0012) passed. Reservation closed.
+
 ## Scorecard quick-set baseline, live — intention, 2026-11-21 (haf330)
 
 Owner: "Yes, run it". One paid run of the quick set (8 stories, 1 try each) with model-played

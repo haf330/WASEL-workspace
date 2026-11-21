@@ -28,7 +28,23 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 59 of 94.
 
-Application `main` is at `16becf4` (tracing step 2 complete, Langfuse export). Read workspace `main` from Git.
+Application `main` is at `82bd6b2` (case carries on after staff confirm a send, G7). Read workspace `main` from Git.
+
+## Case carries on after staff resend or confirm a message — 2026-11-21 (Moustafa), reservation closed
+
+Owner: "Direct, no model call" (G7 in `service_build_plan.md`, revises G6). App `82bd6b2`: each
+case message is claimed with what its send starts (`follow_up`); after a staff resend arrives,
+or "mark as sent", the coordinator starts it from that moment: the reminder and silence for a
+question or details check, the follow-up record for a decision asking someone to act, the
+manager deadline for the report, and the agent's "asked" / "details sent" records. The agent
+no longer sees that send as an issue; the send flag clears once nothing of the case waits.
+No prompt, reminder-time or report-wording change. 5 new tests (all fail on `16becf4`); full
+suite 2,565 pass. Offline service: sends failed, restart, mark as sent and resend from the page,
+`/health` 0, reminder sent 3 h later. Live, one delay case: the driver's first message failed,
+marked as sent, the model-written reminder went out 3 h later (4 calls, USD 0.0012).
+**For haf330:** `CaseTools._send` and `CaseMessenger.send` take `follow_up`; `schedule_silence()`
+is now a module function in `tools.py`. Open: messages claimed before `82bd6b2` carry no
+follow-up, so confirming one starts nothing.
 
 ## Scorecard test-setup fixes and quick-set rerun — 2026-11-21 (haf330)
 

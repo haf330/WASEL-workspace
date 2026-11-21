@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**The case carries on after staff resend or confirm a message (2026-11-21, app `82bd6b2`).**
+G7 (revises G6): the reminder, a decision's follow-up or the manager deadline start from the
+staff action, as the first send would have started them; no model call. 5 new tests (all fail
+on `16becf4`), 2,565 pass; checked offline in the running service and once live on a delay
+case. Open: messages claimed before this change carry no follow-up.
+
 **Stuck coordination messages are visible (2026-11-21, app `9c241c6`).** A case message saved
 as claimed before a crash, or answered "unknown" or "failed", is listed on the operations page
 and counted on `/health`; staff resend it once or mark it as sent (G3–G6 in
