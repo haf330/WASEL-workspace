@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Scorecard setup: story clock and the details check — intention, 2026-11-21 (haf330)
+
+Owner: "Yes, fix them". Workspace tooling only, no product or agent change, no paid run.
+(1) d5-delay-again-after-agreement's script fires the second failed delivery at 09:15, before
+the agreed 10:00: move it past the agreed time, and make a script wait run its full length even
+if the agent sends something meanwhile. (2) The people's sheets mostly do not say whether the
+order details are right, so played people answer "I don't know" to the details check: add one
+general rule to the people prompt (the details match what you have unless what you know says a
+detail differs). Offline tests and ruff. Touches `experiments/scorecard/` (runner, that story
+file) and `experiments/coordination-play/people.py`. Base workspace `93f8d06`, app unchanged.
+
 ## Details-check reminder once per person — intention, 2026-11-21 (Moustafa)
 
 Owner: "Yes, once per person". The fixed "Please also confirm the order details we sent you."
