@@ -36,6 +36,16 @@ M12, M15`): 5/5 graded, 0 errors, 2/5 all-4-pass (`M01`, `M06`), USD 0.042922 (1
 out tokens); local report in `scratch/scorecard/paid-5msg-20261121/wording_report.md`.
 `runner.py`, `checks.py`, `stories/`, and `WASEL/` untouched. Reservation closed.
 
+## A pending details check does not block a first question — intention and file reservation, 2026-11-21 (Moustafa)
+
+Owner: "Let details check not block" (after the M152 quick set: two cancellation stories stalled
+when the decider tried three times to ask a merchant whose only unanswered message was the details
+check). WASEL may ask a person a question when everything sent to them since their last reply is
+the details check or its reminder; a pending question or decision message still blocks. Offline
+test that fails on `6a9f1ef`, full suite, rerun of the two stalled stories (about USD 0.03).
+**Reserves (app):** `coordination/investigation/agent.py` (`_ask` only) and its tests. Bases: app
+`6a9f1ef`, workspace `9fc0bb9`.
+
 ## Four agent problems from the quick-set rerun — intention and file reservation, 2026-11-21 (Moustafa)
 
 Owner prompt (2026-11-21): fix the four agent problems in `experiments/scorecard/runs/2026-11-21-quick-rerun.md`
