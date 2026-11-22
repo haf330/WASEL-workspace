@@ -64,8 +64,8 @@ rule. Full suite before committing: 2,693 pass, the 2 known failures. **Mistake 
 commit also took four files another session had staged but not committed (`version.py` reads
 `git` as UTF-8, `test_package_seams.py`, `test_evaluation_scorecard.py`, new `test_version.py`:
 fixes for the two Windows-only failures). They pass (25 tests with mine) and were kept, not
-reverted; that session should not commit them again. Open: hand back and move wording in
-`case_pages.py` and `README.md` waits for haf330's reservation; review points 3–5 for step 2.
+reverted; that session should not commit them again. The hand back and move wording in `case_pages.py`
+and `README.md` followed in app `d41f0fc`. Open: review points 3–5 for step 2.
 
 ## MB1 live check: split approvals and mid-turn corrections — 2026-11-22 (Moustafa)
 

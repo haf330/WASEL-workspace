@@ -13,6 +13,8 @@ Owner: "how about now" (after haf330's reservations closed). Bring the hand back
 page and the README's hand back and move lines in line with app `fd9b137`. Wording only.
 **Reserves (app):** `case_pages.py`, `README.md`. Bases: app `b6ff0ef`, workspace `39a895e`+.
 
+**Result:** app `d41f0fc` (wording only; 44 page tests pass). Reservation closed.
+
 ## Coordination agent: measure with the set-aside paid runs — intention and reservation, 2026-11-22 (haf330)
 
 Owner: budget is back ("i now have budget again"), then "go on" to: fix the evasive-driver story
