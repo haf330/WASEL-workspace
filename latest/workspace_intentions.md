@@ -14,6 +14,8 @@ graphs over time, service targets and alerts, with the tool choice (Grafana Clou
 page built into the app) and other choices for the owner. Planning only; nothing is built. Bases:
 app `930371b`, workspace `ae019c1`.
 
+**Result:** plan written, `monitoring_alerts_plan_2026-11-22.md`; choices M1–M6 wait for the owner.
+
 ## Dashboard Insights and weekly weakness report: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (I1–I5 in `dashboard_insights_plan_2026-11-22.md`). Build the six views

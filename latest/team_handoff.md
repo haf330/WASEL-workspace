@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Monitoring and alerts plan — 2026-11-22 (haf330), waiting for the owner
+
+Owner: "Monitoring and alerts". Plan only, nothing built: `latest/monitoring_alerts_plan_2026-11-22.md`.
+Recommends Grafana Cloud free plan (graphs, email alerts, and the only way to alert when the
+service itself is down), counts and timings only sent by OpenTelemetry like the Langfuse traces;
+five starting targets (guesses until real traffic); five right-away alerts and a daily summary,
+off until the service is really hosted; alert only on runaway spend (keeps the 2026-11-01
+no-limit decision); dashboard and alert rules kept as files. Choices M1–M6 open. Needs the owner's
+Grafana Cloud account and keys before building.
+
 ## Details-check reminder once per person (M154) — 2026-11-21 (Moustafa), reservation closed
 
 Owner: "Yes, once per person". App `6622f84`: the "Please also confirm the order details" line goes
