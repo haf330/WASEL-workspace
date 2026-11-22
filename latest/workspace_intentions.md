@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent: measure with the set-aside paid runs — intention and reservation, 2026-11-22 (haf330)
+
+Owner: budget is back ("i now have budget again"), then "go on" to: fix the evasive-driver story
+(free), run the 14 new scorecard stories live, run the quick set with wording grading, and grade
+the 30 calibration messages again to measure the grader's consistency. One try each (single-run
+rule); about USD 1 in all. Reading results only, no agent change in this task. **Reserves (app):**
+`src/wasel_runtime/evaluation/people.py` (played people's rule order) and its test. Run outputs
+stay in ignored `WASEL/data/evaluation/`; the write-up goes to `experiments/scorecard/runs/`.
+Bases: app `b6ff0ef`, workspace `b6d8dbc`.
+
 ## Neumorphic operations admin panel — intention and reservation, 2026-11-22 (haf330)
 
 Owner requested neumorphism, grouped admin navigation, gauges and charts, and a 60/30/10
