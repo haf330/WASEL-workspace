@@ -15,6 +15,8 @@ version goes live only if the quick set passes; the owner can override with a wr
 the C9 gap 10 (safe rollout with rollback rules), with choices for the owner. Planning only.
 Bases: app `5cfa9c2`, workspace `02bf622`.
 
+**Result:** plan written, `controls_release_gate_plan_2026-11-22.md`; choices R1–R6 wait for the owner.
+
 ## Monitoring and alerts: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all six" (M1–M6 in `monitoring_alerts_plan_2026-11-22.md`). Build what needs no

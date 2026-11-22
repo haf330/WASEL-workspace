@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Controls and release gate plan — 2026-11-22 (haf330), waiting for the owner
+
+Plan only: `latest/controls_release_gate_plan_2026-11-22.md`. One version fingerprint shared by
+service, traces and scorecard (today two stamps that do not match); switches for things that turn
+off or narrow (coordination master switch, per merchant, geography, alerts); a release record with
+the pass rule "no worse than live, no rule broken, a newly failing story re-played 2 of 3",
+override with a reason; with `release_gate` on, an unreleased version starts with the agent off;
+24-hour rollback watch that suggests, never acts. Choices R1–R6 open.
+
 ## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked
 
 Owner: "Approve all six" (M1–M6, `latest/monitoring_alerts_plan_2026-11-22.md`). App `5cfa9c2`
