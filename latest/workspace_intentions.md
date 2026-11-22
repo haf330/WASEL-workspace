@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Code review of the points design (M156–M158) — intention, 2026-11-22 (Moustafa)
+
+Request: "Yes, review it" — an independent code review of haf330's three offline commits
+(`3ff8392` memory, `e3fcb53` tools, `970c2d9` instructions) before their first live run.
+Reading and judging only; no app edits, no paid calls; may run the existing offline tests.
+Output: `experiments/reviews/2026-11-22-points-design-review.md` and a handoff entry for haf330.
+Bases: app `970c2d9`, workspace `fa5cbe6`.
+
 ## Coordination agent playbook and causes review — intention, 2026-11-22 (haf330)
 
 Owner: "now we went over all these, we still have to see the playbook, causes and such these
