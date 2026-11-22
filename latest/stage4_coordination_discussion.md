@@ -1,5 +1,21 @@
 # Stage 4 coordination discussion
 
+## M157 — the agent's tools are redesigned as separate tools offered by stage, 2026-11-22
+
+Owner: "Approve all nine" (`agent_tools_plan_2026-11-22.md`, T1–T9, after the C5 review). Each
+decision is thinking plus one action, chosen from separate tool shapes in the existing structured
+answer (T1). Code offers only the tools the stage allows, and with the points memory removes
+"ask" and "request a call" once there is enough to act or the person's rounds are used (T2).
+`ask` carries `to`, `point`, `question` and two likely answers with what each changes; `how`,
+`about` and `kind` are dropped and requesting a call is its own tool (T3; lightens the
+2026-11-13 likely-answers rule). `check order_steps` goes; wait for a reply, watch an agreed step
+and hand to staff are distinct; `tell` splits into answer a person and update the manager (T4).
+Every action returns done, refused or waiting with a fixed code, added to the failure catalogue
+(T5). With the points memory the decision writes no notes or readings, and the report writer
+reads the points, quotes and messages (T6). The tool list gets its own hash in the prompt version
+and fingerprint (T7). It ships with the points memory under `coordination_memory = "points"`,
+offline first (T8). MCP, native function calling and new data tools are not now (T9).
+
 ## M156 — the agent's memory is redesigned around case points, 2026-11-22
 
 Owner: "this is the time for the redesign and improvements of the agent", then approved all nine

@@ -36,7 +36,7 @@ Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 plus one action from separate tool shapes, and code offers only the tools the stage allows. It
 has a lighter `ask`, no overlapping tools, every action returning its result with a fixed code,
 no memory rewriting in the decision, and a tool-list version. It ships with the points memory
-under the same setting, offline first. Choices T1–T9 wait for the owner. Nothing reserved yet.
+under the same setting, offline first. Owner approved T1–T9 (M157). Nothing reserved yet.
 
 ## Coordination agent memory, case points (M156) — 2026-11-22 (haf330), built offline
 

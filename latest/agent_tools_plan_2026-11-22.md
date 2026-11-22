@@ -1,6 +1,7 @@
 # Coordination agent tools redesign — plan, 2026-11-22
 
-**Status:** plan only; choices T1–T9 wait for the owner. Nothing is built.
+**Approved** (owner, 2026-11-22: "Approve all nine"): T1–T9 as recommended. Recorded as M157 in
+`stage4_coordination_discussion.md`. Nothing is built yet.
 
 Owner, 2026-11-22, after the C5 Agent Tools review (6 out of 10): "Yes, plan it". This follows the
 memory redesign (M156, built offline behind `coordination_memory = "points"`) and fits with it.

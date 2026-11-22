@@ -14,8 +14,8 @@ stage, lighter `ask`, no overlapping tools, explicit action results, tool versio
 `latest/agent_tools_plan_2026-11-22.md` with choices. Planning only; no code or paid calls.
 Bases: app `3ff8392` or later, workspace `ec665da` or later.
 
-**Result:** plan written; choices T1–T9 wait for the owner. T3 would lighten the 2026-11-13
-"likely answers" rule.
+**Result:** plan written; owner approved T1–T9 ("Approve all nine"), recorded as M157; T3
+lightens the 2026-11-13 "likely answers" rule.
 
 ## Coordination agent tools against the C5 course chapter — intention and result, 2026-11-22 (haf330)
 
