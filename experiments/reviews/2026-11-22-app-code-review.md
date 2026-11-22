@@ -2,8 +2,9 @@
 
 Reviewed `6622f84..2b2900f`. File paths are relative to the workspace, and line numbers refer to app commit `2b2900f`.
 
-**Status (2026-11-22):** all 11 findings fixed with tests in app `8a27ac3`. The new Grafana
-provider rule and alerts gate still need `grafana-load` on the real stack.
+**Status (2026-11-23):** all 11 findings fixed with tests in app `8a27ac3`. The new Grafana
+provider rule, single-counted try cost, and `last_over_time` alerts gate were loaded with
+`grafana-load` and live-checked on Grafana Cloud (`loftybread1859.grafana.net`).
 
 1. **The release gate accepts a scorecard run under the wrong coordination policy.** The run plays stories with the policy loaded from `--simulator-settings` and saves the fingerprint computed from `--settings`. For example, set `reminder_hours = 8` in the service settings and run the quick set with `--settings` pointing there while leaving `--simulator-settings` at its default. The simulated coordinator uses a 2-hour reminder, but the saved run satisfies the gate's test requirement for the 8-hour version. `WASEL/src/wasel_runtime/evaluation/__main__.py:191`, `:221`, `WASEL/src/wasel_runtime/evaluation/session.py:166`.
 

@@ -7,6 +7,29 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Monitoring review fixes live-checked on Grafana Cloud — 2026-11-23 (Moustafa), done
+
+Verified the 22 Nov review fixes (findings 4–6 in `experiments/reviews/2026-11-22-app-code-review.md`,
+app `8a27ac3` / `c878a5f`) on a real Grafana Cloud stack (`loftybread1859.grafana.net`,
+`grafanacloud-prom`) from an isolated scratch service run (`scratch/grafana-live-20261123/`,
+`send_failures=0`):
+- `grafana-load --dry-run` compared against the stack (0 foreign rules/policies), then loaded
+  the 12-panel dashboard (`wasel-monitoring`) and 10 alert rules gated on
+  `last_over_time(wasel_alerts_on[1d]) == 1`.
+- One live pickup model turn (`openai/gpt-6-luna` via OpenAI, USD 0.000240425) recorded
+  `wasel.cost_usd` on `model_try` only (`model_call` `cost_usd=None`) and exported
+  `wasel_model_calls_total{provider="openai",result="ok"} = 1` and single-counted
+  `wasel_model_cost_usd_total{model="openai/gpt-6-luna",provider="OpenAI"} = 0.000240425`.
+- Switched alerts on (`alerts_on`), emitted 7 failed `azure` `model_call:decide` spans
+  (`1 -> 7` in 10m), confirmed `wasel-provider-failing` ("A model provider is failing most
+  calls.") fired in Alertmanager for `provider="azure"` and the alert email arrived, then
+  switched alerts back off (`alerts_off`, owner choice: keep alerts off until hosted).
+  `last_over_time(wasel_alerts_on[1d])` dropped to `0` on the next send and all 10 WASEL rules
+  returned to `inactive` before service stop (no silence needed).
+**For haf330:** please invite `mkj07@mail.aub.edu` to `haf330.grafana.net` and run
+`python -m wasel_runtime.monitoring grafana-load` there so that stack also gets the `8a27ac3`
+provider rule and `last_over_time` gate.
+
 ## Order chat completion check (OC6) — 2026-11-23 (Moustafa), live-checked; done
 
 App `4eb0edb`, follow-up to the entry below (owner: "Yes, fix az-2"; not separately

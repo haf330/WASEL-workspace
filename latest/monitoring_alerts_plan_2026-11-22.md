@@ -142,6 +142,17 @@ arrived too. That alert was then silenced in Grafana until 2026-11-23 08:55 UTC,
 alerts-on mark ages out. The other right-away alerts were not set off one by one; they evaluate
 healthy and use the same email path.
 
+**Review fixes live check, 2026-11-23** (`loftybread1859.grafana.net`, app `c878a5f` with the
+`8a27ac3` fixes): `grafana-load` loaded all 12 panels and 10 rules gated on
+`last_over_time(wasel_alerts_on[1d]) == 1`; a live pickup turn (`openai/gpt-6-luna` via OpenAI)
+exported `wasel_model_calls_total{provider="openai",result="ok"} = 1` and single-counted
+`wasel_model_cost_usd_total = 0.000240425` (matching `model_try` `wasel.cost_usd`, with
+`model_call` `cost_usd=None`). With alerts switched on, 7 failed `azure` calls (`1 -> 7` in
+10m) fired `wasel-provider-failing` ("A model provider is failing most calls.") and the email
+reached the owner; switching alerts back off (`alerts_off`) before stopping the service
+dropped `last_over_time(wasel_alerts_on[1d])` to `0` at the next export and returned all 10
+rules to `inactive` without needing a silence.
+
 ## Costs and risks
 
 - Free. No model calls.
