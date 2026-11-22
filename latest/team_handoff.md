@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent tools redesign: plan — 2026-11-22 (haf330), planning only
+
+`latest/agent_tools_plan_2026-11-22.md`, from the C5 review (6/10). Each decision is thinking
+plus one action from separate tool shapes, and code offers only the tools the stage allows. It
+has a lighter `ask`, no overlapping tools, every action returning its result with a fixed code,
+no memory rewriting in the decision, and a tool-list version. It ships with the points memory
+under the same setting, offline first. Choices T1–T9 wait for the owner. Nothing reserved yet.
+
 ## Coordination agent memory, case points (M156) — 2026-11-22 (haf330), built offline
 
 Owner: "yes build but do not go for live testing yet". App `3ff8392` (2,718 pass) adds the
