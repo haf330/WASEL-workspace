@@ -38,6 +38,23 @@ five sections. The overview shows today's handling gauge and seven Beirut days o
 2,701 tests passed. Browser-checked at 1360 and 375 px with synthetic cases. Design scan clear.
 The local preview uses port 8876. No production deploy.
 
+## Windows test baseline and Git decoding — 2026-11-22 (Moustafa), verified
+
+Compared clean app `d5814b1` with only the portability patch. Windows (cp1252) went from
+2,695 pass and 2 fail to 2,698 pass and 0 fail. Linux went from 2,697 pass and 0 fail to
+2,698 pass and 0 fail. Use separate pytest `--basetemp` directories for concurrent Windows
+runs to avoid a permissions error in shared temp cleanup.
+
+The package-seams check now decodes UTF-8 source before parsing. The scorecard test checks the
+TOML-decoded ledger and diagnostics paths, including a directory with an Arabic name. The
+version fingerprint decodes Git output as UTF-8, with a real Git regression for `ملف.py`. All
+three checks failed on the old Windows code and passed on app `fd9b137`, whose four portability
+files match the tested patch. The staff-actions session picked up those staged files in its commit.
+
+Follow-ups. Git-quoted untracked paths can be missed when hashing file contents. Scorecard
+settings copies use JSON surrogate-pair escapes for supplementary Unicode characters in paths,
+which TOML refuses. Both platforms report the existing Starlette `TestClient` deprecation warning.
+
 ## Staff actions step 1: two fixes — 2026-11-22 (Moustafa), done; reservation closed
 
 Owner: "Yes, fix both" (second review points 1 and 2). App `fd9b137`: hand back drops only missed
