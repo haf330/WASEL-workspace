@@ -35,7 +35,7 @@ Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 `latest/agent_instructions_plan_2026-11-22.md`, from the C4 review (6/10): rewrite the decider's
 instructions for the points design only, laid out by stage, without rules code enforces, with
 the three contradictions fixed, positive wording, principles instead of story patches, three
-short worked examples, about half the length. Choices I1–I10 wait for the owner. **For
+short worked examples, about half the length. Owner approved I1–I10 (M158). **For
 Moustafa:** nothing reserved; a build would touch `investigation/prompts/` and the playbooks.
 
 ## Coordination agent tools redesign (M157) — 2026-11-22 (haf330), built offline; reservation closed

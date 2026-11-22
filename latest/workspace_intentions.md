@@ -13,7 +13,7 @@ Owner: "Yes, plan it" (after the C4 review, 6/10): rewrite the decider's instruc
 points design. Write `latest/agent_instructions_plan_2026-11-22.md` with choices. Planning only;
 no code, prompt edits or paid calls. Bases: app `e3fcb53`, workspace `adf9511`.
 
-**Result:** plan written; choices I1–I10 wait for the owner.
+**Result:** plan written; owner approved I1–I10 ("Approve all ten"), recorded as M158.
 
 ## Coordination agent instructions against the C4 course chapter — intention, 2026-11-22 (haf330)
 

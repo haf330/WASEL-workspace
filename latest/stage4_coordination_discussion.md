@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M158 — the decider's instructions are rewritten for the points design, 2026-11-22
+
+Owner: "Approve all ten" (`agent_instructions_plan_2026-11-22.md`, I1–I10, after the C4
+review). Only the decide prompt in the points design changes; "notes" stays frozen and the
+writers and readers wait for a later pass (I1). A short shared part plus one section per stage
+(goal, how to work, when to move on); code sends the current stage only (I2). Rules code
+enforces are not repeated, with one planning line where needed (I3). The three contradictions
+with the points design are fixed (I4). Rules say what to do, with one short list of hard limits
+(I5). Story rules become general principles, reason-specific advice moves into the playbook,
+and a rule table records where each rule went (I6). Three short invented worked decisions (I7).
+About 1,500 words per decision (I8). Under `coordination_memory = "points"`, offline first
+(I9). Not now: multi-path voting, sampling changes, "take your time" phrases (I10).
+
 ## M157 — the agent's tools are redesigned as separate tools offered by stage, 2026-11-22
 
 Owner: "Approve all nine" (`agent_tools_plan_2026-11-22.md`, T1–T9, after the C5 review). Each

@@ -1,6 +1,7 @@
 # Coordination agent instructions rewrite — plan, 2026-11-22
 
-**Waiting for the owner's choices (I1–I10).** Nothing is built.
+**Approved** (owner, 2026-11-22: "Approve all ten"): I1–I10 as recommended. Recorded as M158 in
+`stage4_coordination_discussion.md`. Nothing is built yet.
 
 Owner, 2026-11-22, after the C4 Agent Personas and Thinking Mechanisms review (6 out of 10):
 "Yes, plan it". This follows the memory redesign (M156) and the tools redesign (M157), both
