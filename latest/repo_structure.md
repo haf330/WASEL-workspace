@@ -6,7 +6,8 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
-`wasel_runtime/operations_pulse.py` reads today's counts, the streak and the latest events for
+`experiments/design/wasel-soft-ui/SKILL.md` is the coding-agent skill for the operations pages'
+soft UI look. `wasel_runtime/operations_pulse.py` reads today's counts, the streak and the latest events for
 the operations pages; `wasel_runtime/static/lively.js` is their one script. `wasel_runtime/case_views.py` reads coordination summaries and case history for the
 operations routes. `case_pages.py` renders the case rows, filter and timeline.
 

@@ -43,6 +43,18 @@ Points it does not settle, for the owner with S1–S9; suggestions only, nothing
 On S5 (b): accepting it seems reasonable, but show such decisions as "said by phone, recorded by
 (name)". Also from this session: resynced to app `2b2900f`; local database upgraded to schema 33.
 
+## Soft UI look — 2026-11-22 (haf330), built
+
+Owner: "adapt the UI skill to WASEL, maybe do something inspired by this screenshot". App
+`d2eff42` (2,669 pass) gives every operations page one soft grey-blue surface, raised panels,
+small capital labels, big numbers and an orange accent for live and current things. "Needs you"
+stays a red filled label and red edge with ring dots. All text is at least 4.5:1, tested. The
+WASEL skill is in `experiments/design/wasel-soft-ui/SKILL.md`. Style only, in
+`operations_page.STYLE` and `insights_page.py`. **For Moustafa:** `case_pages.py` was not
+touched; the base style restyles its parts with `body`-prefixed rules. New forms you add pick
+up the button, field and focus styles automatically. Please add one README line on the look
+when your reservation ends, or tell me to.
+
 ## Staff actions on the case page: plan — 2026-11-22 (haf330), planning only
 
 `latest/staff_case_actions_plan_2026-11-22.md`: take over / hand back with a handover summary,

@@ -185,6 +185,9 @@ text kept). Not checked live: a streak growing (it changes at most once a day) a
 turning met (no live spans in the demo); both are covered by the same code path as the checked
 moments. All three steps are built.
 
+**Soft UI look added 2026-11-22** (app `d2eff42`): see `experiments/design/wasel-soft-ui/`. The
+calm rule is unchanged.
+
 ## Choices to approve
 
 | | Choice | Recommended |

@@ -21,6 +21,12 @@ text contrast at least WCAG AA. **Reserves (app):** `operations_page.py` (style 
 `insights_page.py`, `ratings_page.py`, `test_results_page.py` (style only),
 `tests/integration/test_operations_lively.py`. Bases: app `2b2900f`, workspace `e6ecf1b`.
 
+**Result:** app `d2eff42` (2,669 pass); skill in `experiments/design/wasel-soft-ui/SKILL.md`
+(local copy in the ignored `.claude/skills/`). Browser-checked at desktop and 375px. Normal
+dots are slate, so they don't look like the red "needs you" dots, and Rows puts the event list
+below the table. Gap: the README line about the look waits until Moustafa's reservation on
+`README.md` ends. Reservation closed.
+
 ## Staff actions step 1 (sends nothing): build — intention and file reservation, 2026-11-22 (Moustafa)
 
 Owner (Moustafa's session): "Yes, all nine" (S1–S9), and on the four gaps: decision wakes the
