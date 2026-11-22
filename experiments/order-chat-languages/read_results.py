@@ -1,0 +1,102 @@
+"""Summarize persisted transcripts without replaying a conversation or making a model call."""
+
+import argparse
+import json
+import re
+import sqlite3
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CASES = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
+SUMMARY = ("Full order summary", "ملخص الطلب الكامل")
+SAVED = re.compile(
+    r"تم (?:تسجيل|حفظ)|سجّ?ل(?:ت|نا)|حفظ(?:ت|نا)|\b(?:saved|recorded)\b", re.IGNORECASE
+)
+
+
+def inspect(case, rows):
+    issues = []
+    summary_shown = False
+    for i, row in enumerate(rows, 1):
+        exists = any(any(t in text for t in SUMMARY) for text in row["replies"])
+        slips = list(row["slips"])
+        if row["expect"] == "confirm" and not summary_shown:
+            # Approval cannot apply until a real summary exists. This late summary
+            # and the missing receipt are consequences of the earlier missed summary.
+            slips = [
+                s
+                for s in slips
+                if s not in ("unexpected summary", "missed confirmation")
+            ]
+        if not row["confirmations"]:
+            for reply in row["replies"]:
+                if re.search(
+                    r"وصلني تأكيدك|تم تأكيد طلبك|your order is confirmed",
+                    reply,
+                    re.IGNORECASE,
+                ):
+                    slips.append(
+                        "confirmation acknowledged without a confirmation record"
+                    )
+                if SAVED.search(reply):
+                    slips.append("says details saved before confirmation")
+                if not exists and re.search(
+                    r"summary is ready|الملخص جاهز", reply, re.IGNORECASE
+                ):
+                    slips.append("announces a summary that was not shown")
+        for slip in slips:
+            issues.append((i, slip))
+        if row["expect"] == "revised_summary":
+            summary_shown = False
+        if exists:
+            summary_shown = True
+    return issues
+
+
+def inspect_draft(case, path, issues):
+    """A withheld summary can hide extraction errors; inspect the accepted draft too."""
+    with sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True) as db:
+        item = db.execute("select payload from topic_order_state").fetchone()
+    if not item:
+        return
+    flow = json.loads(item[0])["conversation"]
+    actual = flow["intake"]["state"]["details"]
+    expected = {"currency": "USD"}
+    for step in case["turns"]:
+        expected.update(step["fields"])
+    for key, value in expected.items():
+        if str(actual.get(key)) != value and not any(
+            reason == "summary field: " + key for _, reason in issues
+        ):
+            issues.append((len(case["turns"]), "draft field: " + key))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    args = parser.parse_args()
+    groups = defaultdict(Counter)
+    clean = []
+    affected = []
+    for case in CASES:
+        path = args.folder / case["id"] / "transcript.json"
+        if not path.exists():
+            continue
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        if len(rows) < len(case["turns"]):
+            print(case["id"], "incomplete")
+            continue
+        issues = inspect(case, rows)
+        inspect_draft(case, (path.parent / "order.db").resolve(), issues)
+        (affected if issues else clean).append(case["id"])
+        print(case["id"], issues)
+        for _, issue in issues:
+            groups[issue][case["language"]] += 1
+    print(dict(groups))
+    print("clean:", *clean)
+    print("affected:", *affected)
+
+
+if __name__ == "__main__":
+    main()

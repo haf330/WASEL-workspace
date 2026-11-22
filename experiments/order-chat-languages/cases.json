@@ -1,0 +1,822 @@
+[
+  {
+    "id": "ar-1",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ ريما نادر, رقم التلفون +12025550110, العنوان شارع الورد، بناية قمر, الحساب 16 دولار"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "ريما نادر",
+          "customer_phone": "+12025550110",
+          "original_address": "شارع الورد، بناية قمر",
+          "order_price": "16"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "إيه بأكّد هالملخّص، ابعت الطلب"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-1",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Rima Nader, ra2mo +12025550110, el 3enwen share3 el ward, bineyet amar, el 7seb 16 dollar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Rima Nader",
+          "customer_phone": "+12025550110",
+          "original_address": "share3 el ward, bineyet amar",
+          "order_price": "16"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "eh b2akked hal summary, b3at el talab"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-1",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Lara Aoun, phone +12025550110, address Rose Lane, Moon Building, total 16 USD"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Lara Aoun",
+          "customer_phone": "+12025550110",
+          "original_address": "Rose Lane, Moon Building",
+          "order_price": "16"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "I confirm the details in this summary. Send it."
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-2",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ سامر حنا",
+          "رقم التلفون +12025550111",
+          "الحساب 17 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "سامر حنا",
+          "customer_phone": "+12025550111",
+          "order_price": "17"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "أوكي"
+        ],
+        "expect": "collect",
+        "fields": {},
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "العنوان شارع الورد، بناية قمر"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "شارع الورد، بناية قمر"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-2",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Samer Hanna",
+          "ra2mo +12025550111",
+          "el 7seb 17 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Samer Hanna",
+          "customer_phone": "+12025550111",
+          "order_price": "17"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "ok"
+        ],
+        "expect": "collect",
+        "fields": {},
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "el 3enwen share3 el ward, bineyet amar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "share3 el ward, bineyet amar"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-2",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Fadi Badr",
+          "phone +12025550111",
+          "total 17 USD"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Fadi Badr",
+          "customer_phone": "+12025550111",
+          "order_price": "17"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "ok"
+        ],
+        "expect": "collect",
+        "fields": {},
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "address Rose Lane, Moon Building"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "Rose Lane, Moon Building"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-3",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ منى عون",
+          "رقم التلفون +12025550112",
+          "الحساب 18 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "منى عون",
+          "customer_phone": "+12025550112",
+          "order_price": "18"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "خلص هيك كل التفاصيل"
+        ],
+        "expect": "ask_address",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-3",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Mona Aoun",
+          "ra2mo +12025550112",
+          "el 7seb 18 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Mona Aoun",
+          "customer_phone": "+12025550112",
+          "order_price": "18"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "khalas hek kel el tafasil"
+        ],
+        "expect": "ask_address",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-3",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Rita Hanna",
+          "phone +12025550112",
+          "total 18 USD"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Rita Hanna",
+          "customer_phone": "+12025550112",
+          "order_price": "18"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "That's everything."
+        ],
+        "expect": "ask_address",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-4",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ هلا مراد",
+          "رقم التلفون +12025550113",
+          "الحساب 19 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "هلا مراد",
+          "customer_phone": "+12025550113",
+          "order_price": "19"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "عفواً صحّح الحساب لـ 33 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "order_price": "33"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "العنوان شارع الورد، بناية قمر"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "شارع الورد، بناية قمر"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-4",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Hala Mrad",
+          "ra2mo +12025550113",
+          "el 7seb 19 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Hala Mrad",
+          "customer_phone": "+12025550113",
+          "order_price": "19"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "la2 sa77e7 el 7seb la 33 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "order_price": "33"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "el 3enwen share3 el ward, bineyet amar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "share3 el ward, bineyet amar"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-4",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Hadi Nasr",
+          "phone +12025550113",
+          "total 19 USD"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Hadi Nasr",
+          "customer_phone": "+12025550113",
+          "order_price": "19"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "Sorry, change the total to 33 USD"
+        ],
+        "expect": "collect",
+        "fields": {
+          "order_price": "33"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "address Rose Lane, Moon Building"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "Rose Lane, Moon Building"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-5",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ لينا نصر, رقم التلفون +12025550114, العنوان شارع الورد، بناية قمر, الحساب 20 دولار"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "لينا نصر",
+          "customer_phone": "+12025550114",
+          "original_address": "شارع الورد، بناية قمر",
+          "order_price": "20"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "عفواً صحّح الحساب لـ 34 دولار"
+        ],
+        "expect": "revised_summary",
+        "fields": {
+          "order_price": "34"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "إيه بأكّد هالملخّص، ابعت الطلب"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-5",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Lina Nasr, ra2mo +12025550114, el 3enwen share3 el ward, bineyet amar, el 7seb 20 dollar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Lina Nasr",
+          "customer_phone": "+12025550114",
+          "original_address": "share3 el ward, bineyet amar",
+          "order_price": "20"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "la2 sa77e7 el 7seb la 34 dollar"
+        ],
+        "expect": "revised_summary",
+        "fields": {
+          "order_price": "34"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "eh b2akked hal summary, b3at el talab"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-5",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Nina Saad, phone +12025550114, address Rose Lane, Moon Building, total 20 USD"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Nina Saad",
+          "customer_phone": "+12025550114",
+          "original_address": "Rose Lane, Moon Building",
+          "order_price": "20"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "Sorry, change the total to 34 USD"
+        ],
+        "expect": "revised_summary",
+        "fields": {
+          "order_price": "34"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "I confirm the details in this summary. Send it."
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-6",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ داني سعد",
+          "رقم التلفون +12025550115, العنوان شارع الورد، بناية قمر, الحساب 21 دولار"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "داني سعد",
+          "customer_phone": "+12025550115",
+          "original_address": "شارع الورد، بناية قمر",
+          "order_price": "21"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "إيه بأكّد هالملخّص، ابعت الطلب"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-6",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Dany Saad",
+          "ra2mo +12025550115, el 3enwen share3 el ward, bineyet amar, el 7seb 21 dollar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Dany Saad",
+          "customer_phone": "+12025550115",
+          "original_address": "share3 el ward, bineyet amar",
+          "order_price": "21"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "eh b2akked hal summary, b3at el talab"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "en-6",
+    "language": "English",
+    "turns": [
+      {
+        "lines": [
+          "Delivery for Rana Mrad",
+          "phone +12025550115, address Rose Lane, Moon Building, total 21 USD"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Rana Mrad",
+          "customer_phone": "+12025550115",
+          "original_address": "Rose Lane, Moon Building",
+          "order_price": "21"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "I confirm the details in this summary. Send it."
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-7",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ ريم حداد",
+          "رقم التلفون +12025550116",
+          "الحساب 22 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "ريم حداد",
+          "customer_phone": "+12025550116",
+          "order_price": "22"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "لحظة بعد في العنوان"
+        ],
+        "expect": "collect",
+        "fields": {},
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "العنوان شارع الورد، بناية قمر"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "شارع الورد، بناية قمر"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-7",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Rim Haddad",
+          "ra2mo +12025550116",
+          "el 7seb 22 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Rim Haddad",
+          "customer_phone": "+12025550116",
+          "order_price": "22"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "la7za ba3d fi el 3enwen"
+        ],
+        "expect": "collect",
+        "fields": {},
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "el 3enwen share3 el ward, bineyet amar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "share3 el ward, bineyet amar"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-8",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ سليم بدر, رقم التلفون +12025550117, الحساب 23 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "سليم بدر",
+          "customer_phone": "+12025550117",
+          "order_price": "23"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "عفواً صحّح الحساب لـ 33 دولار"
+        ],
+        "expect": "collect",
+        "fields": {
+          "order_price": "33"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "نسيت قلك العنوان شارع الورد، بناية قمر"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "شارع الورد، بناية قمر"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-8",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Salim Badr, ra2mo +12025550117, el 7seb 23 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Salim Badr",
+          "customer_phone": "+12025550117",
+          "order_price": "23"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "la2 sa77e7 el 7seb la 33 dollar"
+        ],
+        "expect": "collect",
+        "fields": {
+          "order_price": "33"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "nsit ellak el 3enwen share3 el ward, bineyet amar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "original_address": "share3 el ward, bineyet amar"
+        },
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "ar-9",
+    "language": "Arabic",
+    "turns": [
+      {
+        "lines": [
+          "عندي طلب لـ نادين سليم, رقم التلفون +12025550118, العنوان شارع الورد، بناية قمر, الحساب 24 دولار"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "نادين سليم",
+          "customer_phone": "+12025550118",
+          "original_address": "شارع الورد، بناية قمر",
+          "order_price": "24"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "العنوان: شارع الورد، بناية قمر, الطابق التالت"
+        ],
+        "expect": "revised_summary",
+        "fields": {
+          "clarified_address": "شارع الورد، بناية قمر, الطابق التالت"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "إيه بأكّد هالملخّص، ابعت الطلب"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  },
+  {
+    "id": "az-9",
+    "language": "Arabizi",
+    "turns": [
+      {
+        "lines": [
+          "3ande talab la Nadine Slim, ra2mo +12025550118, el 3enwen share3 el ward, bineyet amar, el 7seb 24 dollar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Nadine Slim",
+          "customer_phone": "+12025550118",
+          "original_address": "share3 el ward, bineyet amar",
+          "order_price": "24"
+        },
+        "kind": "addition"
+      },
+      {
+        "lines": [
+          "el 3enwen: share3 el ward, bineyet amar, tabe2 el telet"
+        ],
+        "expect": "revised_summary",
+        "fields": {
+          "clarified_address": "share3 el ward, bineyet amar, tabe2 el telet"
+        },
+        "kind": "correction"
+      },
+      {
+        "lines": [
+          "eh b2akked hal summary, b3at el talab"
+        ],
+        "expect": "confirm",
+        "fields": {},
+        "kind": "addition"
+      }
+    ]
+  }
+]

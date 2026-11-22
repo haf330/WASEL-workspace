@@ -15,6 +15,10 @@ fix the leading cause test-first, then repeat affected cases and four clean cont
 USD 0.10 combined limit. Preserve approval and completion policy. Exclude geography,
 coordination, staff, case pages, scorecard and model-played merchants.
 
+Owner clarification during baseline: summarize when name, phone, address and amount
+are present unless the merchant says more is coming. A newly shown or corrected
+summary still needs its own subsequent approval.
+
 ## Points against notes: the pending live runs — intention, 2026-11-22 (haf330)
 
 Owner: "run all live runs pending and tell me how much time you expect them to run for

@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Order collection (2026-11-22).** The service reader, proposal form and semantic
+reviewer share the owner's summary rule. Once name, phone, address and amount are
+present, show the summary unless the merchant says more is coming. A correction
+requires a fresh summary and subsequent approval.
+
 **Operations home and System (2026-11-22).** The local-only `/operations` route renders the case
 board, daily handling gauge, seven-day closure chart and activity. `/operations/system` groups the
 existing maintenance views and takes the redirect from their action forms. The shared admin sidebar

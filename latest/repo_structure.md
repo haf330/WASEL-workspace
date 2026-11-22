@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+`experiments/order-chat-languages/` contains fixed Lebanese Arabic, Arabizi and English
+merchant lines, expected results, an offline/live order-service runner and a transcript reader.
+
 `experiments/design/wasel-soft-ui/SKILL.md` records the operations design. `page_style.py` holds
 the shared neumorphic admin palette and sidebar styles. `operations_page.py` renders the home board and the System page.
 `operations_pulse.py` reads counts, closure history, events and scheduled-check state.
