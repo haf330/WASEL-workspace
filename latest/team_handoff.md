@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Lively dashboard step B — 2026-11-22 (haf330), built
+
+Owner: "Yes, build step B". App `7e9754e` (2,667 pass). It adds a read-only `/operations/pulse`
+(asked every 10 s while visible) and one script, `/operations/lively.js` (no libraries). There is
+an event list, "What is happening", and each card shows its latest event. Times read live, the
+agent pulses while it works, and a Calm switch stops motion. Counters tick and cases slide only
+on real changes; "needs you" never moves. Browser-checked with invented events. For Moustafa:
+no schema change; every operations page now loads the script, and pages still work without it.
+Next: step C (moments).
+
 ## Lively dashboard step A — 2026-11-22 (haf330), built
 
 Owner: "Yes, build step A". App `6f1d033` (2,664 pass). It adds a shared top bar and colours on

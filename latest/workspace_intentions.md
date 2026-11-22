@@ -19,6 +19,10 @@ and "needs you" never moves. Presentation only, no model calls. **Reserves (app)
 `wasel_runtime/static/lively.js`, their tests, `README.md`. Workspace: the demo in `scratch/`.
 Bases: app `6f1d033`, workspace `40e99c4`.
 
+**Result:** app `7e9754e` (2,667 pass). Browser-checked with invented events at desktop and
+phone width, with Calm on and off, and on a case page. Reduce-motion was not switched on live.
+Step C is not built. Reservation closed.
+
 ## Lively dashboard step A (the look, no script): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all eight" (L1–L8) and "Yes, build step A" (`lively_dashboard_plan_2026-11-22.md`).

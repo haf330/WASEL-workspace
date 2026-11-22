@@ -164,6 +164,18 @@ phone width with no sideways scroll. Two departures: the cards have no "latest e
 (it comes with step B's events), and the streak looks back at most 60 days. Steps B and C are
 not built.
 
+**Step B built 2026-11-22** (owner: "Yes, build step B"; app `7e9754e`, 2,667 pass). `/operations/pulse`, the event list
+("What is happening"), live times, the agent pulse, the Calm switch and
+`wasel_runtime/static/lively.js` are built; cards now end with the latest event. 12 tests in the
+lively test file. Checked in the browser with an invented "play events" control in the demo
+(open, move, close, agent busy): counters ticked, cases slid, new lines slid in, nothing marked
+"needs you" moved, and Calm stopped all motion. Also checked at phone width and on a case page,
+where a new timeline entry slid in and the rating forms were left alone. Departures: a target
+turning met is seen by the script between two asks (it is not saved as an event); the
+computer's reduce-motion setting is respected by the styles and the script, but the browser pane
+could not switch it on, so only Calm was checked live. One ask takes about 0.12 s with 100 open
+and 200 closed cases. Step C is not built.
+
 ## Choices to approve
 
 | | Choice | Recommended |

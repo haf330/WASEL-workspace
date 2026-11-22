@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations motion, step B (2026-11-22).** `operations_pulse.events()` reads the latest
+real events from saved cases, the trace (stage changes only), proposals, releases and test runs,
+each with a stable id. `pulse()` adds counts, whether a turn or wake is running, target states and
+a signature. `static/lively.js` asks `/operations/pulse`. When the signature changes it swaps in
+server-made parts of the same page and animates only what changed. It never builds HTML from
+data and never moves "needs you".
+
 **Operations look, step A (2026-11-22).** `operations_pulse.today()` reads today's counts and
 the streak from saved cases, their trace and `operations_actions`, and writes nothing.
 `case_pages` draws the stage track, rows or cards, the pipeline strip and the shared top bar.
