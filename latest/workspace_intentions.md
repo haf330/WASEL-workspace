@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions step 1 (sends nothing): build — intention and file reservation, 2026-11-22 (Moustafa)
+
+Owner (Moustafa's session): "Yes, all nine" (S1–S9), and on the four gaps: decision wakes the
+agent at once or at hand back; missed checks dropped at hand back but a missed manager-silent
+check still flags; one fresh agent check at hand back; "held too long" after 3 hours; hand back
+note optional, saved as a staff claim. Build step 1 only: take over / hand back with the
+handover summary from saved records, clear a flag, change the next check, close with a reason,
+record the manager's decision (pick the manager's message, or type words heard by phone: M155).
+Not now: send as staff, re-send the report, check now. Run the full suite first.
+**Reserves (app):** `case_pages.py`, `case_views.py`, `operations.py`, `http.py`, `controls.py`,
+`wasel_core/coordination/agent.py`, `wasel_core/coordination/tools.py`,
+`wasel_core/memory/coordination.py`, `wasel_core/domain/coordination.py`, their tests,
+`README.md`. Bases: app `2b2900f`, workspace `99e94c7`.
+
 ## Staff actions on the case page: plan — intention, 2026-11-22 (haf330)
 
 Owner: "go ahead" (plan the staff case actions listed on 2026-11-20: take over / hand back, send

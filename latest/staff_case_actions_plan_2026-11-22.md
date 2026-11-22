@@ -1,6 +1,16 @@
 # Staff actions on the case page — plan, 2026-11-22
 
-**Status:** plan only; choices S1–S9 wait for the owner. Nothing is built.
+**Status:** S1–S9 accepted 2026-11-22 (owner, Moustafa's session: "Yes, all nine"); S5 (b) is
+M155. Step 1 is being built. Settled with them (the review note's four gaps):
+- Hand back takes an optional short note, saved as an attributed staff claim (M14), not a fact.
+- Replies that arrive while a case is held are saved and show on the case; the case stays in
+  "needs you"; the agent takes no step until hand back.
+- At hand back, checks that fell due during the hold are dropped and listed on the timeline,
+  except that a missed "manager has not answered" check still raises its flag (it sends
+  nothing). One fresh agent check then runs at once (a normal, paid agent wake).
+- A hold older than 3 hours is flagged "held too long".
+- After a staff-recorded decision the agent wakes at once to tell people, or at hand back when
+  the case is held. A phone decision shows as "said by phone, recorded by (name)".
 
 Owner, 2026-11-20 (`implementation_plan.md`, "Operations dashboard direction"), "yes that is
 right": the case page gets logged actions: take over / hand back, send as staff, check now,

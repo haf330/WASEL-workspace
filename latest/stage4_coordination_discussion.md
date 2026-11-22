@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M155 — staff may record a manager's decision heard by phone, 2026-11-22
+
+Owner (Moustafa's session): "Yes, all nine" (staff actions plan S5 (b)). Revises M12/M33's
+evidence rule that every decision cites the manager's saved message. Staff may record the
+decision either by picking the manager's own message on the case (as the agent does) or by
+typing the words they heard from the manager another way, such as a phone call. A typed decision
+is saved with the typed words, the staff name and "by phone", and shows as "said by phone,
+recorded by (name)". Silence is still never a decision; the typed name is a record, not proof of
+who acted. After a staff-recorded decision the agent wakes at once to tell people (or at hand back
+when the case is held by staff).
+
 ## M154 — the details-check reminder goes on one question per person, 2026-11-21
 
 Owner (Moustafa's session): "Yes, once per person". Since M153 the fixed "Please also confirm the
