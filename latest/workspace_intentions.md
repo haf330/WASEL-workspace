@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions on the case page: plan — intention, 2026-11-22 (haf330)
+
+Owner: "go ahead" (plan the staff case actions listed on 2026-11-20: take over / hand back, send
+as staff, check now, re-send the report, record the manager's decision, change the next check,
+close with a reason or clear a flag). Write `staff_case_actions_plan_2026-11-22.md` with choices
+for the owner. Planning only; no app code. Bases: app `2b2900f`, workspace `b4bf6eb`.
+
 ## Lively dashboard step C (moments): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build step C" (`lively_dashboard_plan_2026-11-22.md`). Add the moments: a short
