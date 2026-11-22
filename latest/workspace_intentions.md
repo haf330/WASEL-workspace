@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points design: live re-run after the memory writer fix — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, re-run it". Play `no-answer-bad-hour` once more, live, with the points design,
+checks only. About USD 0.015. Read the transcript and records; no agent change in this task. A
+temporary points settings copy is removed after the run. Bases: app `b951428`, workspace
+`99edf29`.
+
 ## Memory writer: two rules from the smoke check — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, fix them". In the points design, code accepts a memory writer's `vague` only for a
