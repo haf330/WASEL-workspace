@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent memory against the C6 course chapter — intention and result, 2026-11-22 (haf330)
+
+Owner: "check, are we good practitioners of memory or not?" against the course's C6 Agent Memory
+notes and deck. Reading and judging only.
+
+**Result:** answered in the session, 5 out of 10. Persistence is strong (everything saved,
+structured, traced). Selection is weak: the whole growing case file goes into every call, which is
+the long-context pattern C6 warns against. State is partly good: facts are kept by code, but what
+is settled is unverified model notes, re-judged every call. There is no working memory within a
+wake, no summarising or archiving of settled points, and no cross-case episodic memory or
+reflection. No files changed.
+
 ## Coordination agent redesign: read the agent from the root — intention, 2026-11-22 (haf330)
 
 Owner: "this is the time for the redesign and improvements of the agent" and "let's start from
