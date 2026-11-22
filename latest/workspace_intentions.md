@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Neumorphic operations admin panel — intention and reservation, 2026-11-22 (haf330)
+
+Owner requested neumorphism, grouped admin navigation, gauges and charts, and a 60/30/10
+Cream Ivory, Pine Velvet and Coral Rocket palette. This supersedes the Route palette and
+flat home treatment. Apply it across the operations pages. Chart saved case closures and
+the share handled without staff. Preserve existing action rules and local access. Reserves
+`page_style.py`, `case_pages.py`, `operations_page.py`, `operations_pulse.py`, `http.py`,
+`static/lively.js`, affected tests and documentation. Bases: app `fd9b137`, workspace `c1d0354`.
+
 ## MB1 live check: two-message approval and mid-turn arrival — intention, 2026-11-22 (Moustafa)
 
 Owner asked to live-check the two untested MB1 message-burst cases from `WASEL/docs/message-bursts.md`
