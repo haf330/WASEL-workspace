@@ -5,7 +5,9 @@ M155. Step 1 is being built. Settled with them (the review note's four gaps):
 - Hand back takes an optional short note, saved as an attributed staff claim (M14), not a fact.
 - Replies that arrive while a case is held are saved and show on the case; the case stays in
   "needs you"; the agent takes no step until hand back.
-- At hand back, checks that fell due during the hold are dropped and listed on the timeline,
+- Revised 2026-11-22 (owner, "Yes, fix both", after the second review): at hand back only
+  missed reminders are dropped; every other missed check runs as usual. Original wording:
+  at hand back, checks that fell due during the hold are dropped and listed on the timeline,
   except that a missed "manager has not answered" check still raises its flag (it sends
   nothing). One fresh agent check then runs at once (a normal, paid agent wake).
 - A hold older than 2 hours is flagged "held too long" (owner, revised from 3 hours the same day).
@@ -27,6 +29,12 @@ saved in `controls.py`; the hand back note is a trace record shown to the agent 
 (the claim record only allows case roles); "move the next check" refuses when no check is
 pending; a decision can be recorded only after the report reached the manager. 2,677 pass, the same 2 fail as before. One
 live run (USD 0.006). Step 2 is not built.
+
+**Fixes after the second review (2026-11-22, owner: "Yes, fix both").**
+`experiments/reviews/2026-11-22-staff-plan-review.md` points 1 and 2, app `fd9b137`: hand back drops
+only missed reminders (a missed silence, follow-through, decided-step or manager check moves the
+case on, so it now runs as usual); "move the next check" moves a person's reminder and final
+check together and applies the night rule. Points 3–5 are for step 2 and are not settled.
 
 ## What is there today
 

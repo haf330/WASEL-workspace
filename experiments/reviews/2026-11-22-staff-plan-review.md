@@ -1,5 +1,7 @@
 # Second review of the staff case actions plan — 2026-11-22
 
+**Status (2026-11-22, Moustafa's session):** points 1 and 2 fixed with tests in app `fd9b137` (point 1's first example, a manager reply during a hold, was already kept by the build). Points 3–5 are open input for step 2.
+
 Scope: review of `latest/staff_case_actions_plan_2026-11-22.md` (with S1–S9 and the four gaps settled for step 1) against committed application code (`WASEL` `2b2900f`), focusing on what can still break in step 1's settled choices and in step 2 (**Send as staff**, **Re-send the report**, **Check now**).
 
 1. **Hand back dropping missed checks and running one fresh check loses state transitions that depend on the wake reason or deadline kind (step 1: hand back + replies during a hold).**

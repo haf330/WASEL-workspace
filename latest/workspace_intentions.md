@@ -49,6 +49,9 @@ final check together, keeping their order, with the night rule applied. **Reserv
 `case_actions.py`, `tests/integration/test_staff_case_actions.py`. Wording in `case_pages.py` and
 `README.md` waits for haf330's reservation. Bases: app `8a27ac3`, workspace `6468b98`+.
 
+**Result:** app `fd9b137` (2,693 pass, 2 known failures). The commit also took four files
+another session had staged (Windows test fixes); kept, see the handoff. Reservation closed.
+
 ## Operations home design, part 2 — intention and reservation, 2026-11-22 (haf330)
 
 Owner asked to improve the dashboard. Moustafa's review reservation is closed.

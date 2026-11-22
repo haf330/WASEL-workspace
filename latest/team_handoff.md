@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application redesign checkpoint is `d5814b1`. Read workspace `main` from Git.
 
+## Staff actions step 1: two fixes — 2026-11-22 (Moustafa), done; reservation closed
+
+Owner: "Yes, fix both" (second review points 1 and 2). App `fd9b137`: hand back drops only missed
+reminders (other missed checks run as usual; revises the earlier "drop missed checks" choice);
+"move the next check" moves a person's reminder and final check together and applies the night
+rule. Full suite before committing: 2,693 pass, the 2 known failures. **Mistake to know:** the
+commit also took four files another session had staged but not committed (`version.py` reads
+`git` as UTF-8, `test_package_seams.py`, `test_evaluation_scorecard.py`, new `test_version.py`:
+fixes for the two Windows-only failures). They pass (25 tests with mine) and were kept, not
+reverted; that session should not commit them again. Open: hand back and move wording in
+`case_pages.py` and `README.md` waits for haf330's reservation; review points 3–5 for step 2.
+
 ## MB1 live check: split approvals and mid-turn corrections — 2026-11-22 (Moustafa)
 
 Isolated `serve --test-chat` run under `scratch/mb1-live-check/run-20261122T141046Z/` against local
