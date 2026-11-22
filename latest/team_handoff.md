@@ -42,6 +42,15 @@ release warning sits in `#release-banner`, a live part in `lively.js`; read-only
 use `Path.as_uri()` (a `#` in the path works). Open: run `grafana-load` against the real stack
 to load the new provider rule and gate; not done here.
 
+## Operations home redesign — 2026-11-22 (haf330), local preview
+
+Based on app `37a9b16`. Local synthetic preview and draft patch are in
+`scratch/operations-home-preview/`. The home puts open cases first on phones and
+links to a separate System page for controls and maintenance. The preview passed
+99 affected integration tests and browser checks at 1280 and 375 px. Integrate
+only after Moustafa's review fixes land. System copy cleanup and the remaining D5
+timing effects are still open.
+
 ## Staff actions step 1 — 2026-11-22 (Moustafa), built; reservation closed
 
 Owner: "Yes, all nine" (S1–S9; S5 (b) is M155) and the four gaps settled (hand back note

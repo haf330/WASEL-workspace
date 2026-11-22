@@ -15,6 +15,14 @@ check desktop and phone layouts. Moustafa's review fixes still reserve the share
 home files, so this session's preview stays under ignored `scratch/`. Bases after
 sync: app `37a9b16`, workspace `f418da0`.
 
+**Result:** local synthetic preview and patch at `scratch/operations-home-preview/`.
+The home gives priority to cases, has a shorter route and activity layout, and links
+to System for maintenance. Checked at 1280 and 375 px, including Calm and the
+Needs you filter. 99 affected integration tests pass, Ruff passes, and Impeccable
+reported zero findings on the rendered home and System pages. The patch applies
+to `37a9b16`. System copy cleanup and the wait timer and deadline-dot motion from
+D5 remain open. Application publication waits for the existing review reservation.
+
 ## Design refresh, part 1 (outside Moustafa's files): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all eight" (D1–D8), "Start the free parts now", and yes to downloading Nunito Sans
