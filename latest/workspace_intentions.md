@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent memory redesign: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, plan it" (a memory redesign for the coordination agent from the C6 review: a memory
+writer, a guarded case state, a selected working view, clear-out; episodic memory later). Write
+`latest/agent_memory_plan_2026-11-22.md` with choices. Planning only; no code or paid calls.
+Bases: app `342688b`, workspace `07a67ec`.
+
 ## Coordination agent memory against the C6 course chapter — intention and result, 2026-11-22 (haf330)
 
 Owner: "check, are we good practitioners of memory or not?" against the course's C6 Agent Memory
