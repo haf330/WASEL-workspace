@@ -18,6 +18,11 @@ recorded". Offline tests and a browser check; no paid calls. **Reserves (app):**
 `docs/` lines on the page. Not touching Moustafa's reserved files. Bases: app `dfbf904`,
 workspace `7938771`.
 
+**Result:** app `7ef9cca`: the run stamp records `coordination_memory`; the section and run page
+show a Design line and the fingerprint, earlier runs a Design column, older runs "not recorded".
+2 new tests; 2,780 pass, the same 1 clock-dependent staff-actions failure. Browser-checked in the
+local preview. README updated. Reservation closed.
+
 ## Two Windows/Unicode follow-ups — intention and file reservation, 2026-11-22 (Moustafa)
 
 Request: "Yes, fix them" (follow-ups from the Windows test baseline entry). (1) The version

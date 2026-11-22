@@ -51,6 +51,13 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Test results show the coordination design — 2026-11-22 (haf330), done; reservation closed
+
+App `7ef9cca`: a scorecard run's stamp records `coordination_memory`, and the Test results
+section and run page show it ("points", "notes", or "not recorded" for older runs) with the
+fingerprint. Browser-checked locally. **For Moustafa:** `stamp()` gained one key; no change to
+your reserved `version.py` or `runner.py`.
+
 ## Coordination agent playbook fixes (M159) — 2026-11-22 (haf330), built offline; reservation closed
 
 App `dfbf904`: the shared playbook is fixed for both designs (unique test ids, the delay view as
