@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points against notes: the pending live runs — intention, 2026-11-22 (haf330)
+
+Owner: "run all live runs pending and tell me how much time you expect them to run for
+beforehand". One try each on app `c8a751a`: the points design on the 23 stories measured on 22
+Nov plus `phone-driver-used-old-number` (wording grades on the 9-story quick set), and the notes
+design on the same 24 stories, run in parallel. The separate "13 failed stories" run is folded
+in (a subset). Estimated about 1 h 20 min wall time, about USD 1.2–1.4. Read results; no agent
+change in this task. A temporary points settings copy is removed after. Not included: Moustafa's
+open items and `grafana-load`. Bases: app `c8a751a`, workspace `7b161fa`.
+
 ## Asking when the customer can receive (M161) — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "asking the customer for a preferred delivery date/time is not bad in itself, it is bad
