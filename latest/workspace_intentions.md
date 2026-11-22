@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions step 2: settle review points 3–5 — intention, 2026-11-22 (Moustafa)
+
+Request: "we've got usage to spare let's work", then "Staff step 2 decisions". Check review points
+3–5 of `experiments/reviews/2026-11-22-staff-plan-review.md` (send as staff, re-send the report,
+check now) against current code, put the open choices to Moustafa, and record the answers and a
+step 2 build outline in `latest/staff_case_actions_plan_2026-11-22.md`. Planning only; no app
+change, no paid calls. Bases: app `b951428`, workspace `6445a97`.
+
 ## Points design: live re-run after the memory writer fix — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, re-run it". Play `no-answer-bad-hour` once more, live, with the points design,
