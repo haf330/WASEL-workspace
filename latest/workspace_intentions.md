@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Asking when the customer can receive (M161) — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "asking the customer for a preferred delivery date/time is not bad in itself, it is bad
+when asked for no reason", then "do what is best". Points design only ("notes" stays frozen): the
+decider may ask when the customer can receive the parcel when the answer would change what
+happens (this trip, or what the manager must arrange and nobody has said), saying why; it
+proposes and promises no time. The playbook's receiving-limit note is reworded in the points view
+only. Offline tests only. **Reserves (app):** `investigation/prompts/points/`,
+`investigation/agent.py` (points view), their tests, `docs/coordination.md`. Bases: app
+`7373561`, workspace `37d7a8d`.
+
 ## Points design: two more live runs of no-answer-bad-hour — intention, 2026-11-22 (haf330)
 
 Owner: "run two more times to see if anything changes". Play `no-answer-bad-hour` with 2 tries,

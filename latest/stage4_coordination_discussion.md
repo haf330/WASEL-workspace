@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M161 — asking when the customer can receive, when there is a reason, 2026-11-22
+
+Owner, after a points try asked the merchant twice when the customer can receive: "asking the
+customer for a preferred delivery date/time is not bad in itself, it is bad when asked for no
+reason", then "do what is best". In the points design, the decider may ask when the customer can
+receive the parcel when the answer would change what happens: whether a delivery on this trip
+still works, or what the Branch Manager has to arrange and nobody has said yet. It says why it
+asks, passes on what people say in their words, and proposes and promises no time; arranging a
+later delivery stays with the manager. Replaces, for the points design only, the notes-era rule
+"never ask anyone for a preferred delivery time or which later day could work" and the playbook's
+"do not ask for it during the investigation" on the customer's receiving limit. "Notes" keeps both
+until the owner chooses between the designs.
+
 ## M160 — a 4th question per person, and one story's driver budget, 2026-11-22
 
 Owner, after the points design's live re-run: "i would like to raise it to 3" (the
