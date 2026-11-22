@@ -23,6 +23,16 @@ with the handover summary, clear the flag, move the next check, close with a rea
 manager's decision (picked message or words heard by phone). App `dacfd60`, 2,677 pass (the same 2 fail as on the untouched commit here). One live
 run (USD 0.006). Step 2 (send as staff, re-send the report, check now) is not built.
 
+**Coordination agent memory, case points (M156, 2026-11-22, app `3ff8392`).** The coordination
+work parked by M135 is reopened. A checked memory for the investigator is built behind
+`coordination_memory = "points"` (default off): points drawn up by code, a memory writer whose
+quotes code checks, question limits (a named open point, one follow-up per point, 3 rounds per
+person before the report, a safety stop at 8 per case), and "enough to act". The decider gets a
+shorter view with a transcript lookup. Tested offline only (13 new tests, 2,718 pass); by the
+owner's direction ("do not go for live testing yet") it has not run on a live model. Plan:
+`agent_memory_plan_2026-11-22.md`. Measured weakness it targets:
+`experiments/scorecard/runs/2026-11-22-measure.md`.
+
 **Lively dashboard style, step C (2026-11-22).** Moments: a closing case glows and leaves the
 list, the streak bumps or resets, and a release, test run or target met gets a short highlight.
 The release, targets and test sections refresh live without losing typed text (app `2b2900f`,

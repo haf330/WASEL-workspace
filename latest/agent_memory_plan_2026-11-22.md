@@ -2,7 +2,20 @@
 
 **Approved** (owner, 2026-11-22): AM1–AM9 as recommended ("agreed" AM9, "Approve AM4" with
 3 rounds per person and a safety stop at 8 per case, "Approve the six"). Recorded as M156 in
-`stage4_coordination_discussion.md`. Nothing is built yet.
+`stage4_coordination_discussion.md`.
+
+**Built 2026-11-22, offline only** (owner: "yes build but do not go for live testing yet"; app
+`3ff8392`, 2,718 pass). Departures from the plan:
+- "answered" and "settled" are one state (`settled`).
+- The core points are: cancellation A1 holder's account, A2 why delivery failed, A3 the
+  customer's account, A4 this trip; delay A1, A2, and A5 the holder's next step. A6 (the next
+  delivery limit) and the playbook's tests are optional. Why delivery failed is a core point, so
+  a reply that only repeats the recorded reason still allows probing.
+- The decider still writes its notes (the report writer reads them). The view keeps them and
+  adds the points; the messages are trimmed to the newest six plus those open points cite.
+- Rounds are counted by the role the question finally went to.
+- The safety stop flags the case `question_limit` (new failure code).
+Not done: any live run; the report writer does not read the points yet.
 
 Owner, 2026-11-22: "this is the time for the redesign and improvements of the agent", then a
 read-through from the root, a review against the course chapter C6 Agent Memory ("are we good

@@ -30,6 +30,16 @@ words, no message); the investigator carries out a staff-recorded decision throu
 reading disagrees. Hand-back notes reach the agent as `staff_notes` (attributed, not facts). No
 schema change.
 
+**Coordination memory, case points (M156, 2026-11-22).** `investigation/points.py` draws up a
+case's points: core report facts per card, the playbook's tests and decider-added ones. Their
+states are folded from append-only trace events (`point_asked`, `point_update`, `point_added`,
+`memory_read`). `CaseInvestigator._read_replies` runs the `write_memory` call (Luna, low
+reasoning) on new replies; code accepts updates only with a word-for-word quote from a new reply.
+`_ask_with_points` keeps the question limits and "enough to act"; `_points_view` gives the
+decider the points, the rounds and a trimmed message list; `check: transcript` restores the
+full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
+version fingerprint). The default stays `"notes"`.
+
 **Operations moments, step C (2026-11-22).** `lively.js` plays a closing moment before it swaps
 in the new list (skipped for "needs you" and when motion is off). It gives sections a highlight
 for release and run events and for a target turning met. It refreshes the wrapped

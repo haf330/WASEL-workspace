@@ -26,9 +26,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 107 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 108 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
+
+## Coordination agent memory, case points (M156) — 2026-11-22 (haf330), built offline
+
+Owner: "yes build but do not go for live testing yet". App `3ff8392` (2,718 pass) adds the
+investigator's checked memory behind `coordination_memory = "points"` (default `"notes"`, so
+nothing changes in use). It has points from code, a `write_memory` call checked word for word,
+question limits, "enough to act", and a shorter decider view with `check: transcript`. Not run
+on a live model. **For Moustafa:** the version fingerprint now includes `coordination_memory`;
+the new flag `question_limit` is in the failure catalogue; the decide prompt has a `{{memory}}`
+slot, empty in "notes".
 
 ## Coordination agent memory redesign: plan — 2026-11-22 (haf330), planning only
 

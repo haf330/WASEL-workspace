@@ -19,6 +19,11 @@ new points.py, prompts/decide.md, new prompts/write_memory.md),
 `wasel_core/coordination/tools.py` (transcript lookup), the coordination settings, their tests,
 `README.md`. Bases: app `01ac613`, workspace `e825a20`.
 
+**Result:** app `3ff8392` (2,718 pass; 13 new tests in `test_investigation_points.py`). Also
+touched `domain/policy.py`, `failures.py` (new `case.question_limit`), `settings.py` and
+`version.py` (the setting and its fingerprint), `coordination_agent.py` (writer at low
+reasoning) and `docs/coordination.md`. No live run (owner). Reservation closed.
+
 ## Coordination agent memory redesign: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (a memory redesign for the coordination agent from the C6 review: a memory
