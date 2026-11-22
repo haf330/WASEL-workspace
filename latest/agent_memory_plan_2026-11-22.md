@@ -114,6 +114,10 @@ already bound the case as a whole (each point is asked once, plus one follow-up)
 that, a per-case safety stop: 8 questions in all before the report hands the case to staff, as
 a runaway guard rather than a working limit. The manager is not counted: reports and manager
 tasks follow their own rules.
+*Rounds, not one message (owner asked, 2026-11-22).* "3 questions" means up to three separate
+messages to that person, each asking one thing, as today: one question per message and one open
+question per person at a time. The details check in the first message, reminders after silence,
+and plain thanks or updates do not count.
 
 **AM5 — Working view.** *Recommended:* points table, plus new messages, plus messages cited by
 open points; the full transcript only by lookup. *Alternative:* keep the full transcript but put
