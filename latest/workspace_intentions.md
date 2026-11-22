@@ -13,6 +13,10 @@ Owner: "run two more times to see if anything changes". Play `no-answer-bad-hour
 live, points design, checks only, about USD 0.03. Read both transcripts; no agent change.
 Temporary settings copy removed after. Bases: app `7373561`, workspace `9d52613`.
 
+**Result:** USD 0.033. Try 1 passed; try 2 failed (merchant 3, limit 2: two questions on when
+the customer can receive the parcel). Cause: the M158 rewrite dropped the explicit "never ask for
+a preferred delivery time or day" rule. Recorded in `experiments/scorecard/runs/2026-11-22-points-smoke.md`.
+
 ## Points design: live re-run of no-answer-bad-hour after M160 — intention, 2026-11-22 (haf330)
 
 Owner: "now rerun that single story once to see the result". Play `no-answer-bad-hour` once,

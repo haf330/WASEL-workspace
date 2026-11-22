@@ -120,3 +120,48 @@ already explained it, which the No Answer advice in the playbook says; the agent
 so two decisions later. The report covers all three must-say facts, and its suggestion is a
 move the manager can make. It calls the cause "not determined" because the number called and
 the visit are unknown, which is more cautious than the accounts need. One try only.
+
+## Two more tries (app `7373561`), USD 0.033
+
+Run `a7301748-8df5-4f9f-acdf-4a72d9e14b35`, files in ignored `WASEL/data/evaluation/20261122T224005/`.
+Try 1 **passed** (driver 3, merchant 1). Try 2 **failed** the budget: merchant 3 (limit 2),
+driver 3. Both ended with a report and had one `reply_pending` refusal followed by a wait.
+Across the three tries since M160: 2 of 3 pass.
+
+**Try 1** sent (English part): to the driver, the details check and "What happened with this
+delivery?"; to the merchant, the details check alone; to the merchant, "The driver says they
+called twice around 10 today and got no answer. What has the customer told you about being
+available for those calls? Please also confirm the order details we sent you."; to the driver,
+"Thanks for confirming. Did you go to the delivery address on this trip?"; to the driver,
+"Thanks for clarifying. Can you still go to the address on this trip after 5pm today, when the
+customer can take calls?"; report: "What happened: The calls around 10am may have gone
+unanswered because the customer, per the merchant, cannot take calls before 5pm. Unknown:
+whether the driver called the order number; the driver could clarify, so the cause is not fully
+established. / … / Suggestion: Schedule a later delivery with a different driver whose route can
+reach the area after 5pm, to fit the customer's stated call limit."
+
+**Try 2** sent: to the driver, the details check and "What happened when you handled this
+delivery?"; to the merchant, the details check and "Thanks. What has the customer told you about
+what happened with the delivery?"; to the driver, "Thanks for explaining. Did you also go to the
+delivery address that day?"; to the merchant, "Thanks, that helps. What has the customer told you
+about when they can receive the order? Please also confirm the order details we sent you."; to
+the merchant, "Thanks, that's helpful. What has the customer told you about when they can receive
+the parcel?"; to the driver, "Thanks for letting me know. Can you still go to the address after
+5pm today on this trip?"; report: "What happened: The driver says they called around 10am and
+got no answer, and did not visit; the merchant says the customer could not take calls before
+5pm, explaining the failed contact. Why the driver did not visit or call later is unknown; the
+driver may know. / … / Suggestion: Check whether another driver can reach the address outside
+the current driver's morning-only route."
+
+**Reading.**
+1. Try 2's two extra merchant questions asked when the customer can receive the parcel, through
+   a new point (`new: the customer's receiving availability after 5pm`) and its follow-up. The
+   old instructions said never to ask anyone for a preferred delivery time or which later day
+   could work; the M158 rewrite turned that into "pass on any limit … and leave choosing a
+   delivery day or time to the Branch Manager", which no longer says not to ask. A regression
+   from the rewrite. The playbook also lists the customer's receiving limit as report-only, and
+   the optional point A6 already covers it, yet a `new:` point was accepted.
+2. All three tries asked the driver "did you go to the address?" while the customer's side was
+   still pending; once it arrived it changed nothing. Within budget, but the same wasted
+   question each time.
+3. Try 1 sent the merchant the details check with no question, then asked separately.
