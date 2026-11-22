@@ -30,6 +30,17 @@ words, no message); the investigator carries out a staff-recorded decision throu
 reading disagrees. Hand-back notes reach the agent as `staff_notes` (attributed, not facts). No
 schema change.
 
+**Coordination agent tools (M157, 2026-11-22).** With `coordination_memory = "points"` the
+investigator decides with `investigation/actions.py`: thinking plus one action, chosen from
+separate tool shapes in the existing structured answer (no native function calling).
+`CaseInvestigator._offered` builds the tools for each decision from the stage, the points
+limits and whether a reply is owed; `actions.decision_model` makes a schema with only those
+tools. `_do` carries out the action and records `action_result` (done, refused or waiting, a
+fixed code from `failures.REFUSAL_CODES`, the message number), which the next decision sees as
+`last_action`. The decision writes no notes; the report writer reads the points, quotes and
+messages. `actions.TOOLS_VERSION` is in the prompt version, the release fingerprint and each
+`open_step`. The "notes" design is unchanged.
+
 **Coordination memory, case points (M156, 2026-11-22).** `investigation/points.py` draws up a
 case's points: core report facts per card, the playbook's tests and decider-added ones. Their
 states are folded from append-only trace events (`point_asked`, `point_update`, `point_added`,

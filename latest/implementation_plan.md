@@ -23,6 +23,13 @@ with the handover summary, clear the flag, move the next check, close with a rea
 manager's decision (picked message or words heard by phone). App `dacfd60`, 2,677 pass (the same 2 fail as on the untouched commit here). One live
 run (USD 0.006). Step 2 (send as staff, re-send the report, check now) is not built.
 
+**Coordination agent tools (M157, 2026-11-22, app `e3fcb53`).** Built offline behind the same
+`coordination_memory = "points"` setting: one action per decision from the tools the stage
+offers, a lighter ask, no overlapping tools, a result for every action with a fixed refusal
+code, no notes in the decision, a report from the points, and a tool-list version. 22 new
+tests; 2,743 pass. Not run on a live model (owner). Next, on the owner's go-ahead: the live
+comparison with the memory redesign. Plan and departures: `agent_tools_plan_2026-11-22.md`.
+
 **Coordination agent memory, case points (M156, 2026-11-22, app `3ff8392`).** The coordination
 work parked by M135 is reopened. A checked memory for the investigator is built behind
 `coordination_memory = "points"` (default off): points drawn up by code, a memory writer whose

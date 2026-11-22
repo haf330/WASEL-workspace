@@ -1,7 +1,23 @@
 # Coordination agent tools redesign — plan, 2026-11-22
 
 **Approved** (owner, 2026-11-22: "Approve all nine"): T1–T9 as recommended. Recorded as M157 in
-`stage4_coordination_discussion.md`. Nothing is built yet.
+`stage4_coordination_discussion.md`.
+
+**Built offline, 2026-11-22** (app `e3fcb53`, behind `coordination_memory = "points"`; 2,743
+tests pass; 22 new tests in `test_investigation_tools.py`, the 13 points tests moved to the new
+decision form). Not run on a live model (owner: "do not go for live testing yet"). Departures:
+- `ask` keeps an optional `holder_step` (orders with several holders), and a branch-staff
+  question on a cancellation still names its custody gap (M94). `request_call` always goes to
+  the driver.
+- At the case limit of 8 questions, asking leaves the list and the decider reports; the hand to
+  staff on an ask past 8 stays only as a backstop.
+- "Wait for a reply" is also offered while the manager's decision or the decided step is
+  awaited, while an agreed step is watched, or when the case is flagged (what the wait tool
+  itself waits on), not only while a person owes a reply.
+- In `decided`, "report to the manager" is offered when the driver's early reply changes the
+  approved plan (as before); the old "cite it in a said note" check goes with the notes.
+- A decision that names a tool not offered is sent back with a short reason, as other schema
+  errors are.
 
 Owner, 2026-11-22, after the C5 Agent Tools review (6 out of 10): "Yes, plan it". This follows the
 memory redesign (M156, built offline behind `coordination_memory = "points"`) and fits with it.

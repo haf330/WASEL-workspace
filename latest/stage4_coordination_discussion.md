@@ -16,6 +16,9 @@ reads the points, quotes and messages (T6). The tool list gets its own hash in t
 and fingerprint (T7). It ships with the points memory under `coordination_memory = "points"`,
 offline first (T8). MCP, native function calling and new data tools are not now (T9).
 
+**Built** offline, app `e3fcb53` (2,743 pass); departures are listed in the plan's status. No
+live run yet (owner).
+
 ## M156 — the agent's memory is redesigned around case points, 2026-11-22
 
 Owner: "this is the time for the redesign and improvements of the agent", then approved all nine

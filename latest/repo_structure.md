@@ -13,6 +13,8 @@ the shared neumorphic admin palette and sidebar styles. `operations_page.py` ren
 `case_views.py` reads coordination summaries and case history. `case_pages.py` renders the case
 rows, filter, timeline and the staff action forms.
 `case_actions.py` applies the staff actions on one case (staff actions plan step 1).
+`coordination/investigation/actions.py` holds the agent's tool shapes, stage lists and tool
+version (M157), with `prompts/decide_tools.md` and `prompts/write_report_points.md`.
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the

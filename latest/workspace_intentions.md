@@ -19,6 +19,10 @@ with scripted models; no paid calls. **Reserves (app):** `wasel_core/coordinatio
 `wasel_core/version.py` and the coordination settings, their tests, `docs/coordination.md`,
 `README.md`. Bases: app `3ff8392`, workspace `447ef53`.
 
+**Result:** app `e3fcb53` (2,743 pass; 22 new tests in `test_investigation_tools.py`; the points
+tests moved to the new form). The "notes" prompts and schemas are byte-identical to before. No
+live run (owner). Departures are in the plan's status. Reservation closed.
+
 ## Coordination agent tools redesign: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (a tools redesign from the C5 review: single-purpose tools offered by

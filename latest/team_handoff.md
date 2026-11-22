@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent tools redesign (M157) — 2026-11-22 (haf330), built offline; reservation closed
+
+App `e3fcb53` (2,743 pass) builds T1–T9 behind `coordination_memory = "points"`: one action per
+decision from the stage's tools (`investigation/actions.py`), `last_action` results with fixed
+refusal codes, no notes in the decision, a report from the points, and a tool-list version. The
+"notes" design is unchanged. Not run on a live model. **For Moustafa:** the fingerprint gains
+`coordination_tools`; the failure catalogue gains the `action` layer (`Source.REFUSAL`); in
+points mode `open_step` holds `{thinking, next, action}`, so play runners that read notes or
+`ask` lists need the points form before a live points run.
+
 ## Coordination agent tools redesign: plan — 2026-11-22 (haf330), planning only
 
 `latest/agent_tools_plan_2026-11-22.md`, from the C5 review (6/10). Each decision is thinking
