@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Monitoring and alerts: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Monitoring and alerts" (next part of the monitoring dashboard to plan). Write a plan for
+graphs over time, service targets and alerts, with the tool choice (Grafana Cloud free plan or a
+page built into the app) and other choices for the owner. Planning only; nothing is built. Bases:
+app `930371b`, workspace `ae019c1`.
+
 ## Dashboard Insights and weekly weakness report: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (I1–I5 in `dashboard_insights_plan_2026-11-22.md`). Build the six views
