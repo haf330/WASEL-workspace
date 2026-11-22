@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions step 1: hand back wording — intention and reservation, 2026-11-22 (Moustafa)
+
+Owner: "how about now" (after haf330's reservations closed). Bring the hand back hint on the case
+page and the README's hand back and move lines in line with app `fd9b137`. Wording only.
+**Reserves (app):** `case_pages.py`, `README.md`. Bases: app `b6ff0ef`, workspace `39a895e`+.
+
 ## Coordination agent: measure with the set-aside paid runs — intention and reservation, 2026-11-22 (haf330)
 
 Owner: budget is back ("i now have budget again"), then "go on" to: fix the evasive-driver story
