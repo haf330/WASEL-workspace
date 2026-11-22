@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fixed multilingual order conversations — intention, 2026-11-22 (Moustafa)
+
+Workspace 37d7a8d, application 7373561. Evaluate nine Arabic, nine Arabizi and six English
+scripts offline then once live. Wrong confirmation is a hard failure. Count other slips,
+fix the leading cause test-first, then repeat affected cases and four clean controls.
+USD 0.10 combined limit. Preserve approval and completion policy. Exclude geography,
+coordination, staff, case pages, scorecard and model-played merchants.
+
 ## Points against notes: the pending live runs — intention, 2026-11-22 (haf330)
 
 Owner: "run all live runs pending and tell me how much time you expect them to run for
