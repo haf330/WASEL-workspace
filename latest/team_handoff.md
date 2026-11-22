@@ -26,17 +26,18 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 103 (2026-11-22: tracing, scorecard, Insights, monitoring and release gate items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 104 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate and rating items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Rating on the case page plan — 2026-11-22 (haf330), waiting for the owner
+## Rating on the case page — 2026-11-22 (haf330), built
 
-Plan only: `latest/case_rating_plan_2026-11-22.md`. Staff rate the grader's four pass/fail marks
-(revises the 2026-11-20 "1–5" wording), tick what went wrong on a case from a closed list, a
-"To rate" list of up to 5 a day, a Ratings page with agreement (and kappa) against the grader and
-between people, grader runs on demand (paid), append-only schema 33, ratings sent to Langfuse,
-the 30 spreadsheet ratings imported. Choices T1–T5 open.
+Owner: "Approve all five" (T1–T5, `latest/case_rating_plan_2026-11-22.md`). App `7534aa9` (2,655
+pass): message ratings with the grader's four marks and case ticks on the case page, "To rate"
+list, `/operations/ratings` (agreement and kappa), Langfuse scores (live-checked), calibration set
+imported into the `whatsapp-test` database (116 of 120). For Moustafa: schema 33 needs
+`db-upgrade`; the case page now ends with forms (its old "no form" test checks the timeline only).
+Grader cost corrected to about USD 0.01 a message.
 
 ## Controls and release gate — 2026-11-22 (haf330), built and live-checked
 

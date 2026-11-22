@@ -116,9 +116,28 @@ No sign-in exists, so the typed name is a record, not proof of who rated.
   simulator's cases), with your go-ahead.
 - Pages checked in a browser on desktop and phone.
 
+## Status
+
+**Built 2026-11-22** (app `7534aa9`, full suite 2,655 pass): `wasel_runtime/ratings.py`,
+`ratings_page.py`, `wasel_core/memory/ratings.py` (schema 33 `ratings`), the "Rate the agent"
+section on the case page (fault codes shown with their meaning from the grader's rubric), the
+"To rate" list, `/operations/ratings`, the case ticks in Insights and the weekly report, and
+`python -m wasel_runtime.ratings grade --live | import-calibration`. 10 tests; browser-checked on
+desktop and phone (a message rated in the preview; a phone overflow in the fault list fixed).
+
+**Live checks:** a rating sent to the owner's Langfuse arrived as four `wasel.<mark>` scores on
+the right trace (a test-run trace; read back through Langfuse's v3 scores API, since its older
+read APIs were removed on 2026-11-16). The 30 calibration ratings and the grader's v2.1 marks were
+imported into the `whatsapp-test` database: 116 of 120 marks agree (kappa 0.79, 0.93, 1.0, 0.78).
+
+**Correction:** the plan said the grader costs about USD 0.003 a message; the calibration run cost
+about **USD 0.011 a message** (so about USD 0.50 for 50).
+
+**Not done:** a paid grader run on rated real messages: none are rated yet (no real traffic).
+
 ## Costs and risks
 
-- Free to build. Grader runs cost about USD 0.003 a message, only on demand.
+- Free to build. Grader runs cost about USD 0.01 a message (corrected), only on demand.
 - With no real traffic yet, the first ratings will be on simulator and test-chat cases.
 - Ratings are only useful if someone gives them. The "To rate" list keeps the daily ask small
   (5 messages, about 5 minutes).

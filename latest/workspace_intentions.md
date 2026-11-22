@@ -21,6 +21,8 @@ the owner's go-ahead. **Reserves (app):** new `src/wasel_core/memory/ratings.py`
 `evaluation/__main__.py` (commands), their tests, `README.md`. Bases: app `2791e37`, workspace
 `64ed208`.
 
+**Result:** app `7534aa9` (2,655 pass); commands live in `wasel_runtime.ratings` instead of `evaluation/__main__.py`. Paid grader run waits for rated real messages. Reservation closed.
+
 ## Rating on the case page: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (rating the agent's messages on the case page, the last part of the

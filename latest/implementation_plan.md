@@ -261,7 +261,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 67 of 103 tracked items. Item counts are not estimates of effort or production
+count is 67 of 104 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model
