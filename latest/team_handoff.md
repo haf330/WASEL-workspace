@@ -42,6 +42,14 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Coordination agent playbook fixes: plan — 2026-11-22 (haf330), planning only
+
+`latest/agent_playbook_plan_2026-11-22.md`, from the playbook review (6/10): unique test ids
+(the address tests clash with core points), delay causes as data with ids and real roles,
+neutral wording, `when_established` for every cause, one home for reason advice, accurate
+status lines, a structure check, no new causes until T009. Choices P1–P10 wait for the owner.
+**For Moustafa:** nothing reserved; P1 would change the playbook the "notes" design reads.
+
 ## Coordination agent instructions rewrite (M158) — 2026-11-22 (haf330), built offline; reservation closed
 
 App `970c2d9` (2,770 pass): the points design's decide prompt is a shared part plus the current
