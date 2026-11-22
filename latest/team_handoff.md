@@ -26,9 +26,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 105 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating and lively-style items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 68 of 105 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating and lively-style items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
+
+## Lively dashboard step C — 2026-11-22 (haf330), built; lively plan complete
+
+Owner: "Yes, build step C". App `2b2900f` (2,668 pass). A closing case glows with "✓ Closed",
+its dot glides to "Closed today", and then it leaves the list. The streak bumps when it grows
+and notes a reset. A release, a test run or a target turning met highlights its section.
+"Version and release", "Service targets" and "Test results" refresh live; a part with changed
+form fields waits for "Updated — show". "Needs you" never moves. The progress item is green
+(68 of 105). For Moustafa: those three sections are now wrapped in `div.live-part`; no schema
+change.
 
 ## Lively dashboard step B — 2026-11-22 (haf330), built
 

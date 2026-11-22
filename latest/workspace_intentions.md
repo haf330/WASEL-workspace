@@ -18,6 +18,10 @@ sections refresh live without losing typed text. Presentation only; "needs you" 
 `tests/integration/test_operations_lively.py`, `README.md`. Bases: app `7e9754e`, workspace
 `57adbf2`.
 
+**Result:** app `2b2900f` (2,668 pass). Browser-checked with invented close, release and test-run
+events and with typed text kept; `case_pages.py` needed no change. A streak growing and a
+target turning met were not seen live. Dashboard 68 of 105. Reservation closed.
+
 ## Lively dashboard step B (live motion): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build step B" (`lively_dashboard_plan_2026-11-22.md`, L2, L3, L5, L7). Add a

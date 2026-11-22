@@ -176,6 +176,15 @@ computer's reduce-motion setting is respected by the styles and the script, but 
 could not switch it on, so only Calm was checked live. One ask takes about 0.12 s with 100 open
 and 200 closed cases. Step C is not built.
 
+**Step C built 2026-11-22** (owner: "Yes, build step C"; app `2b2900f`, 2,668 pass). Closing moment (glow,
+"✓ Closed", dot glides to "Closed today", then leaves), streak bump and "Streak reset" note, and
+highlights for a release, a saved test run and a target turning met. Release, targets and test
+sections refresh live; a part with changed form fields waits for "Updated — show", which then
+plays its moment. Checked in the browser with invented events (close, release, test run, typed
+text kept). Not checked live: a streak growing (it changes at most once a day) and a target
+turning met (no live spans in the demo); both are covered by the same code path as the checked
+moments. All three steps are built.
+
 ## Choices to approve
 
 | | Choice | Recommended |

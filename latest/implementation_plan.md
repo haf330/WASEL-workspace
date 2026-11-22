@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Lively dashboard style, step C (2026-11-22).** Moments: a closing case glows and leaves the
+list, the streak bumps or resets, and a release, test run or target met gets a short highlight.
+The release, targets and test sections refresh live without losing typed text (app `2b2900f`,
+2,668 pass). All three steps of the lively plan are built.
+
 **Lively dashboard style, step B (2026-11-22).** Live motion from real events: a read-only
 `/operations/pulse` asked every 10 s, one small script, an event list, live times, the agent
 pulse and a Calm switch (app `7e9754e`, 2,667 pass). "Needs you" never moves. Browser-checked with invented events at

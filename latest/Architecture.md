@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations moments, step C (2026-11-22).** `lively.js` plays a closing moment before it swaps
+in the new list (skipped for "needs you" and when motion is off). It gives sections a highlight
+for release and run events and for a target turning met. It refreshes the wrapped
+`#part-release`, `#part-targets` and `#part-test-results` parts, but holds any part whose form
+fields changed until "show" is pressed.
+
 **Operations motion, step B (2026-11-22).** `operations_pulse.events()` reads the latest
 real events from saved cases, the trace (stage changes only), proposals, releases and test runs,
 each with a stable id. `pulse()` adds counts, whether a turn or wake is running, target states and
