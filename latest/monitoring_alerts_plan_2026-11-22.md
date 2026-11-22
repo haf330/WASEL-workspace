@@ -127,7 +127,16 @@ page. 11 tests on invented spans and cases, a local stand-in endpoint and a mock
 browser-checked at desktop and phone. The heartbeat is a target only in Grafana (an outside
 watcher), so the page shows four. **Not checked yet:** a real Grafana Cloud stack (no account):
 numbers arriving, the metric names Grafana gives them, the dashboard loading, and each alert's
-email. Next: the owner creates the account and adds the keys to `WASEL/.env`.
+email.
+
+**Live check, 2026-11-22** (owner's Grafana Cloud stack, EU central; keys in the ignored
+`WASEL/.env`): numbers sent and accepted; every metric name the dashboard and alerts use is stored
+as expected (`wasel_steps_total`, `wasel_step_duration_seconds_bucket`, `wasel_failures_total`,
+`wasel_model_cost_usd_total`, `wasel_model_fallbacks_total`, the gauges); `grafana-load` created
+the dashboard (12 panels), the email contact point, the 08:00 window, the notification policy and
+9 rules, all evaluating healthy and quiet (alerts off). The check left a few invented
+`live_check` points in Grafana. **Still unchecked:** an alert actually firing and its email
+arriving (needs alerts switched on for a test).
 
 ## Costs and risks
 

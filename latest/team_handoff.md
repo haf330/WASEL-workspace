@@ -30,7 +30,7 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Monitoring and alerts — 2026-11-22 (haf330), built; live check waits for a Grafana account
+## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked except alert emails
 
 Owner: "Approve all six" (M1–M6, `latest/monitoring_alerts_plan_2026-11-22.md`). App `5cfa9c2`
 (2,633 pass): Service targets on the operations page (replies within 30 s, model calls after
@@ -38,8 +38,9 @@ fallback, confirmed sends, reports within 15 min of the last answer); counts and
 Grafana Cloud every minute only when its three keys are set; dashboard and alert rules in
 `WASEL/deploy/grafana/monitoring.toml`, loaded with `python -m wasel_runtime.monitoring
 grafana-load`; alerts gated on `service.monitoring_alerts` (default off). New settings
-`monitoring_grafana`/`monitoring_alerts`; no schema change. Not yet checked against a real Grafana
-stack: the owner creates the account and adds the keys.
+`monitoring_grafana`/`monitoring_alerts`; no schema change. Live check on the owner's stack
+(`haf330.grafana.net`): numbers arrive under the expected names; dashboard and 9 rules loaded and
+evaluating healthy, quiet while alerts are off. Unchecked: an alert firing and its email.
 
 ## Details-check reminder once per person (M154) — 2026-11-21 (Moustafa), reservation closed
 
