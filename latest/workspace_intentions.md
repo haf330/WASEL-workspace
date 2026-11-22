@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Lively dashboard step B (live motion): build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, build step B" (`lively_dashboard_plan_2026-11-22.md`, L2, L3, L5, L7). Add a
+read-only `/operations/pulse` (counts, whether the agent is working, real events since the last
+ask), an activity feed, live "since" times, and one small script served by the app that asks
+every 10 s while visible and moves only what really changed (counters tick, cases and dots
+slide, new feed lines). There is also a Calm switch, the reduce-motion setting is respected,
+and "needs you" never moves. Presentation only, no model calls. **Reserves (app):**
+`operations_pulse.py`, `case_pages.py`, `operations_page.py`, `http.py`, new
+`wasel_runtime/static/lively.js`, their tests, `README.md`. Workspace: the demo in `scratch/`.
+Bases: app `6f1d033`, workspace `40e99c4`.
+
 ## Lively dashboard step A (the look, no script): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all eight" (L1–L8) and "Yes, build step A" (`lively_dashboard_plan_2026-11-22.md`).
