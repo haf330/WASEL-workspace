@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## MB1 records after the 22 Nov live check — intention, 2026-11-22 (Moustafa)
+
+Request: "ok let get to work" (the MB1 record fix offered earlier). The 2026-11-22 live check
+(two-message approvals, mid-turn corrections) passed, but `WASEL/docs/message-bursts.md`,
+`WASEL/README.md` and the dashboard still call those unchecked. Update those three statements
+and add one dated dashboard note; the item stays white (coordination re-check, real channel).
+Docs only; no code, no paid calls. Bases: app `970c2d9`, workspace `d839b94`.
+
 ## Code review of the points design (M156–M158) — intention, 2026-11-22 (Moustafa)
 
 Request: "Yes, review it" — an independent code review of haf330's three offline commits
