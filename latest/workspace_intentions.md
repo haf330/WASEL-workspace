@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent instructions rewrite (M158): build, offline only — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, build it" (I1–I10 of `agent_instructions_plan_2026-11-22.md`). Rewrite the points
+design's decide prompt: a shared part plus one section per stage chosen by code, no rules code
+enforces, the three contradictions fixed, positive wording with one hard-limits list,
+principles instead of story patches (reason-specific advice beside the playbook), three short
+worked examples, about 1,500 words, and a rule table. "Notes" stays byte-identical. Offline
+checks only; no paid calls. **Reserves (app):** `investigation/prompts/`, `investigation/agent.py`,
+new points-only advice data, their tests, `docs/coordination.md`, `README.md`. Bases: app
+`e3fcb53`, workspace `e0c9568`.
+
 ## Coordination agent instructions rewrite: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (after the C4 review, 6/10): rewrite the decider's instructions for the
