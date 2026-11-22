@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent tools against the C5 course chapter — intention and result, 2026-11-22 (haf330)
+
+Owner: "now that we are done with memory, let's look at our tools ... make the assessment we
+made for memory", against the C5 Agent Tools notes, deck and the C5.1 trust discussion. Reading
+and judging only.
+
+**Result:** answered in the session, 6 out of 10. Strong: safety and at-most-once sending,
+logging and error messages, deterministic data reads with caching, results checked before close.
+Weak: one bundled decision schema instead of single-purpose tools, heavy parameters on `ask`,
+overlapping options (`check order_steps` against the record already shown; `wait`, `quiet_wait`
+and `handoff`; `tell` and `report`), tools offered then refused by stage, and action results
+returned only as refusal text. MCP is not needed. No files changed.
+
 ## Agent memory redesign (M156): build, offline only — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "yes build but do not go for live testing yet, we still have alot of work around the
