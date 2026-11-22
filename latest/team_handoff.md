@@ -30,6 +30,19 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Staff actions plan: four gaps — 2026-11-22 (Moustafa), review note only
+
+Read of `staff_case_actions_plan_2026-11-22.md` (7 of 10: small, recorded, reuses `may_act`).
+Points it does not settle, for the owner with S1–S9; suggestions only, nothing decided:
+1. Hand back carries nothing staff learned, so the agent may ask again. Let hand back take a
+   short note, saved as an attributed staff claim (M14), not a fact.
+2. Replies that arrive while a case is held: say where they show; keep the case in "needs you".
+3. Checks that fell due during the hold could fire together or send a stale reminder after
+   hand back. Drop the missed ones and schedule one fresh check.
+4. A hold has no limit. Flag a hold older than a few hours as "held too long".
+On S5 (b): accepting it seems reasonable, but show such decisions as "said by phone, recorded by
+(name)". Also from this session: resynced to app `2b2900f`; local database upgraded to schema 33.
+
 ## Staff actions on the case page: plan — 2026-11-22 (haf330), planning only
 
 `latest/staff_case_actions_plan_2026-11-22.md`: take over / hand back with a handover summary,
