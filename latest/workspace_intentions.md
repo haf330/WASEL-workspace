@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story budget, other clashes, and a 4th question per person — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "raise it to 3, also check if this issue is also somewhere else", and "give the agent a
+small space for a 4th question per person and we would see if he would use it or not in
+general". (1) `no-answer-bad-hour` driver budget 2 to 3. (2) Check the other stories for a budget
+below the playbook's own path; report, change nothing else without the owner. (3) Points design:
+4 question rounds per person before the report (revises AM4's 3); the case safety stop stays at
+8. Offline tests only; no paid calls. **Reserves (app):**
+`evaluation/stories/no-answer-bad-hour.json`, `investigation/points.py`,
+`investigation/prompts/points/decide.md`, their tests, `docs/coordination.md`. Bases: app
+`b951428`, workspace `6445a97`.
+
 ## Staff actions step 2: settle review points 3–5 — intention, 2026-11-22 (Moustafa)
 
 Request: "we've got usage to spare let's work", then "Staff step 2 decisions". Check review points
