@@ -34,7 +34,36 @@ live run (USD 0.006). Step 2 is not built.
 `experiments/reviews/2026-11-22-staff-plan-review.md` points 1 and 2, app `fd9b137`: hand back drops
 only missed reminders (a missed silence, follow-through, decided-step or manager check moves the
 case on, so it now runs as usual); "move the next check" moves a person's reminder and final
-check together and applies the night rule. Points 3–5 are for step 2 and are not settled.
+check together and applies the night rule. Points 3–5 are for step 2 and are now settled below.
+
+## Step 2: review points 3–5 settled — 2026-11-22 (Moustafa's session)
+
+Checked against app `b951428`. Already fixed in app `01ac613`: a plain reply during a hold is no
+longer filed under the person's other open case (held cases count as waiting), and a watched
+decision closes on a new company step whatever woke the case (point 5's main risk). Staff
+actions already wake the agent through a scheduled wake, not inside the operations lock.
+
+Owner choices (Moustafa, 2026-11-22, all three as recommended):
+- **S10, staff message to a busy merchant:** it waits like the agent's messages (CR4 unchanged),
+  and the case page says plainly "Waiting: the merchant is placing an order" until it is sent.
+- **S11, stale report:** "Re-send the report" re-reads the order first and refuses when a newer
+  company step or a newer case reply exists: "The report is out of date: use Check now so the
+  agent reports again."
+- **S12, Check now limit:** refused while a wake is queued or running on the case, and at most
+  once every 10 minutes per case.
+
+Routine, decided from the evidence (no owner choice needed):
+- Staff messages are tagged (a `staff:` key) so message-rule checks, "Quality on real cases",
+  ratings and Langfuse scores skip them; they show in the timeline as "Staff (name) → role".
+- "Re-send the report" refuses while the report's first send is still listed as unsent and points
+  to the existing "Resend once" (one path for unsent messages, so no double send).
+- "Check now" schedules a wake due now with its own wake reason, like hand back.
+
+Build outline (offline first, scripted models and the pretend channel): one test per rule above
+fails before the change; then the three actions in `case_actions.py` and `case_pages.py`; then
+`README.md`, the dashboard item and the handoff. Known limit: in the points design, a staff
+question is not an agent question, so a reply to it is not counted against a point. Before
+building, check that no one has reserved the coordination files it touches.
 
 ## What is there today
 
@@ -150,3 +179,6 @@ App: `case_pages.py`, `case_views.py`, `operations.py` (new actions), `http.py`,
 | S7 | Close | Reason required; nothing sent; checks cancelled |
 | S8 | Check now | Build it, paid, tested offline only for now |
 | S9 | Handover summary | From saved records, no model |
+| S10 | Staff message to a busy merchant | Waits like the agent's, shown as waiting (owner, 2026-11-22) |
+| S11 | Stale report | Re-read first; refuse and suggest Check now (owner, 2026-11-22) |
+| S12 | Check now limit | No double wake; once per 10 minutes per case (owner, 2026-11-22) |

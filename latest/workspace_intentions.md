@@ -41,6 +41,9 @@ check now) against current code, put the open choices to Moustafa, and record th
 step 2 build outline in `latest/staff_case_actions_plan_2026-11-22.md`. Planning only; no app
 change, no paid calls. Bases: app `b951428`, workspace `6445a97`.
 
+**Result:** owner chose S10–S12 as recommended; plan and dashboard detail updated; step 2 not
+built.
+
 ## Points design: live re-run after the memory writer fix — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, re-run it". Play `no-answer-bad-hour` once more, live, with the points design,

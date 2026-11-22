@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Staff actions step 2: review points 3–5 settled — 2026-11-22 (Moustafa), planning only
+
+Owner (Moustafa) chose S10–S12 as recommended (`staff_case_actions_plan_2026-11-22.md`): a staff
+message to a merchant busy in an order waits like the agent's and is shown as waiting; "Re-send the
+report" re-reads the order and refuses an out-of-date report, pointing to Check now; Check now
+refuses a double wake and runs at most once per 10 minutes per case. Parts of review points 3 and
+5 were already fixed in app `01ac613`. Step 2 is not built; nothing reserved. **For haf330:**
+step 2 will tag staff messages so your quality checks, ratings and Langfuse scores skip them.
+
 ## Two Windows/Unicode follow-ups fixed — 2026-11-22 (Moustafa), done; reservation closed
 
 App `176af6f`. (1) The version fingerprint reads `git status --porcelain -z`. Before, Git quoted
