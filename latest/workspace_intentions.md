@@ -14,6 +14,9 @@ writer, a guarded case state, a selected working view, clear-out; episodic memor
 `latest/agent_memory_plan_2026-11-22.md` with choices. Planning only; no code or paid calls.
 Bases: app `342688b`, workspace `07a67ec`.
 
+**Result:** plan written; choices AM1–AM9 wait for the owner. AM4 would revise the
+2026-11-04 "no limit for now" on questions per person.
+
 ## Coordination agent memory against the C6 course chapter — intention and result, 2026-11-22 (haf330)
 
 Owner: "check, are we good practitioners of memory or not?" against the course's C6 Agent Memory

@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent memory redesign: plan — 2026-11-22 (haf330), planning only
+
+`latest/agent_memory_plan_2026-11-22.md`: case points (a structured state per case), a small
+memory writer per reply checked by code, a short working view for the decider, and question
+guards in code ("enough to act"). Introduced behind a setting on `main`. Reopens the parked
+coordination work (M135). Choices AM1–AM9 wait for the owner. **For Moustafa:** nothing reserved
+yet. A build would touch the investigation agent, `decide.md`, `base.py` and the coordination
+store.
+
 ## Staff actions step 1: new company step on wake and held-case reply routing — 2026-11-22 (Moustafa), done; reservation closed
 
 App `01ac613` fixes two gaps in staff actions step 1 (from `fd9b137` and later):
