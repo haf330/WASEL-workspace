@@ -1,6 +1,7 @@
 # Coordination agent playbook fixes — plan, 2026-11-22
 
-**Waiting for the owner's choices (P1–P10).** Nothing is built.
+**Approved** (owner, 2026-11-22: "Approve all ten"): P1–P10 as recommended. Recorded as M159 in
+`stage4_coordination_discussion.md`. Nothing is built yet.
 
 Owner, 2026-11-22, after the playbook and causes review (6 out of 10): "Yes, plan it". This
 follows the memory (M156), tools (M157) and instructions (M158) work, built offline behind

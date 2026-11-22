@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M159 — the playbook is fixed for both designs, 2026-11-22
+
+Owner: "Approve all ten" (`agent_playbook_plan_2026-11-22.md`, P1–P10, after the playbook
+review). One shared playbook is fixed for both designs; "notes" keeps its prompts but reads the
+fixed playbook (P1). The address tests are renamed `L1`–`L3`; core point ids are reserved (P2).
+The delay view is built from the same parts as data, with ids and real roles for its tests
+(P3). "They/their" throughout (P4). Every cause gets `when_established`, restating accepted
+rules only (P5). Reason advice moves into `playbook.json` (P6). Status lines say what each file
+is; the delay playbook is recorded as used in the simulated plays R150–R158 on the owner's
+go-ahead, still a draft for the company (P7). An offline structure check (P8). No new causes or
+reasons until T009 (P9). One change on `main`, offline first (P10).
+
 ## M158 — the decider's instructions are rewritten for the points design, 2026-11-22
 
 Owner: "Approve all ten" (`agent_instructions_plan_2026-11-22.md`, I1–I10, after the C4

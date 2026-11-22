@@ -25,7 +25,7 @@ Owner: "Yes, plan it" (after the playbook review, 6/10). Write
 `latest/agent_playbook_plan_2026-11-22.md` with choices. Planning only; no code, data edits or
 paid calls. Bases: app `970c2d9`, workspace `fa5cbe6`.
 
-**Result:** plan written; choices P1–P10 wait for the owner.
+**Result:** plan written; owner approved P1–P10 ("Approve all ten"), recorded as M159.
 
 ## Coordination agent playbook and causes review — intention, 2026-11-22 (haf330)
 
