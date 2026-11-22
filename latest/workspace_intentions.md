@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent instructions against the C4 course chapter — intention, 2026-11-22 (haf330)
+
+Owner: "we went over tools and memory, we haven't revised our instructions yet", do the same
+assessment for the C4 Agent Personas and Thinking Mechanisms notes and deck. Reading and judging
+only; no code, prompts or paid calls. Bases: app `e3fcb53`, workspace `90668da`.
+
 ## Coordination agent tools redesign (M157): build, offline only — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: build T1–T9 of `agent_tools_plan_2026-11-22.md` offline only, no live model. Each
