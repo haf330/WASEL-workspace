@@ -1,9 +1,11 @@
 # Rating on the case page — plan, 2026-11-22
 
+**Approved** (owner, 2026-11-22: "Approve all five"): choices T1–T5 as recommended. T1 revises
+the 2026-11-20 "rate 1–5" wording to the grader's four pass/fail marks.
+
 Owner, 2026-11-22: "Yes, plan it" (the last part of the monitoring dashboard). From
 `evaluation_and_dashboard_plan_2026-11-20.md` §4 ("the case page doubles as the review screen")
-and `c9_course_alignment_2026-11-20.md` gap 6 (a second rater). **Planning only; nothing is
-built.** Choices T1–T5 wait for the owner.
+and `c9_course_alignment_2026-11-20.md` gap 6 (a second rater).
 
 **Already accepted** (owner, 2026-11-20, choice 2): ratings happen on our case page and are copied
 to Langfuse. This plan does not reopen that.

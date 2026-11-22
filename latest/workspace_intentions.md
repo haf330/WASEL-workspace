@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Rating on the case page: build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all five" (T1–T5 in `case_rating_plan_2026-11-22.md`). Build message ratings
+(the grader's four pass/fail marks, fault code, note) and case problem ticks on the case page,
+a "To rate" list, a Ratings page with agreement and kappa (grader and between people), a paid
+on-demand grader command for rated real messages, Langfuse scores when its keys are set, the
+import of the 30 calibration ratings, and problem counts in Insights. Paid grader runs wait for
+the owner's go-ahead. **Reserves (app):** new `src/wasel_core/memory/ratings.py`,
+`src/wasel_runtime/ratings.py`, `ratings_page.py`, `database.py` (schema 33 only),
+`case_views.py`/`case_pages.py` (rating controls), `http.py` (routes), `operations.py`/
+`operations_page.py` (To rate list), `insights.py`/`insights_page.py` (problem counts),
+`evaluation/__main__.py` (commands), their tests, `README.md`. Bases: app `2791e37`, workspace
+`64ed208`.
+
 ## Rating on the case page: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (rating the agent's messages on the case page, the last part of the
