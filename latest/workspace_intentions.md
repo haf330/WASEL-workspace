@@ -33,6 +33,10 @@ Excludes step 2 (send as staff, re-send the report, check now).
 `src/wasel_core/coordination/investigation/base.py`, `tests/integration/test_staff_case_actions.py`,
 `README.md`. Bases: app `342688b`, workspace `2701541`.
 
+**Result:** app `01ac613` (3 new tests, all 3 verified to fail on `342688b`; full suite 2,705
+passed, 0 failed; Ruff clean). Offline scripted tests only; no live model call. Step 2 untouched.
+Reservation closed.
+
 ## Staff actions step 1: hand back wording — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner: "how about now" (after haf330's reservations closed). Bring the hand back hint on the case

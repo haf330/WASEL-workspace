@@ -18,13 +18,17 @@ case motion.
 recorded operations actions on one case (take over, hand back, clear the flag, move the next
 check, close, record the manager's decision), applied under the coordinator's case lock. A hold is
 the latest take-over/hand-back row in `operations_actions`; the coordinator's new `case_held`
-gate (beside `may_act`) refuses wakes and checks on that case only. Hand back drops checks that
-fell due (a missed manager check still flags) and schedules one `WAKE` (`handed_back`), keeping a
-pending reply wake as that wake. `CaseProposal` gains `recorded_by` and `heard_by_phone` (M155: a
-phone decision cites typed words, no message); the investigator carries out a staff-recorded
-decision through its `read_decision` reader and `_carry_out_decision`, and flags
-`staff_decision_unclear` when the reading disagrees. Hand-back notes reach the agent as
-`staff_notes` (attributed, not facts). No schema change.
+gate (beside `may_act`) refuses wakes and checks on that case only while keeping the held case in
+`_waiting_cases` within `WAITING_WINDOW` so a second plain reply is not filed under another open
+case. Hand back drops only missed reminders (other missed checks run as usual) and schedules one
+`WAKE` (`handed_back`), keeping a pending reply wake as that wake; on `handed_back` or
+`decision_recorded_by_staff` wakes (and on unseen steps during a decision watch or before carrying
+out a staff decision), the agent checks for a new company step first so a `Delivered` step is not
+missed. `CaseProposal` gains `recorded_by` and `heard_by_phone` (M155: a phone decision cites typed
+words, no message); the investigator carries out a staff-recorded decision through its
+`read_decision` reader and `_carry_out_decision`, and flags `staff_decision_unclear` when the
+reading disagrees. Hand-back notes reach the agent as `staff_notes` (attributed, not facts). No
+schema change.
 
 **Operations moments, step C (2026-11-22).** `lively.js` plays a closing moment before it swaps
 in the new list (skipped for "needs you" and when motion is off). It gives sections a highlight

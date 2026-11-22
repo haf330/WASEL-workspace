@@ -30,6 +30,24 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Staff actions step 1: new company step on wake and held-case reply routing — 2026-11-22 (Moustafa), done; reservation closed
+
+App `01ac613` fixes two gaps in staff actions step 1 (from `fd9b137` and later):
+1. After hand back (`HANDED_BACK`) or a decision staff recorded (`DECISION_RECORDED_BY_STAFF`),
+   `CaseCoordinator._wake_traced` promotes the wake to `ORDER_CHANGED` when a newer company step
+   exists, and `InvestigatorBase._loop` checks unseen company steps before carrying out a
+   staff-recorded decision or waiting on follow-through (`_close_if_decided_step_arrived`) and
+   whenever a `decision_watch` has unseen steps (`_check_decision_steps`), so a `Delivered` step
+   that came in during the hold or before the decision wake closes the case instead of being missed
+   or sending stale decision messages.
+2. `CaseCoordinator._waiting_cases` keeps a held case (`case_held`) in the waiting set for
+   `WAITING_WINDOW` based on recent case messages (non-`which:` outbound or inbound) even after a
+   first reply cancelled its waiting deadlines, so a second plain reply is not short-circuited onto
+   the person's other open case.
+Verification: 3 new tests in `tests/integration/test_staff_case_actions.py` (all 3 verified to fail
+on `342688b`), Ruff check/format clean, full suite 2,705 passed, 0 failed. Offline scripted models
+only; no live model call. Step 2 (send as staff, re-send the report, check now) untouched.
+
 ## Coordination agent measured with the set-aside paid runs — 2026-11-22 (haf330)
 
 Owner: budget back, "go on". App `342688b`: played people's behaviour comes before "give every
