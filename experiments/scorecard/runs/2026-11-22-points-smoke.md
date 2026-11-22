@@ -56,3 +56,36 @@ were around 10am."
 Both can be enforced by code in the writer's check, like the quote check. Fixed afterwards in
 app `b951428` (owner: "Yes, fix them"): code drops such updates and traces them as
 `point_update_dropped`, keeping the rest; not re-run live yet.
+
+## Re-run after the fix (app `b951428`), USD 0.013
+
+Run `50c7fe05-b27a-4d21-952c-c3e837c0cfd5`, files in ignored `WASEL/data/evaluation/20261122T221641/`.
+Ended with a report; failed only the question budget again (driver 3, limit 2; merchant 1). No
+correction rounds, no refused actions, no dropped memory updates.
+
+What the agent sent (English part): to the driver, the details check and "What happened when you
+tried to deliver this order?"; to the merchant, the details check and "Thanks. What has the
+customer told you happened when delivery was attempted?"; to the driver, "Thanks. Around what
+time did you call on each delivery attempt? I'm checking whether it was before the customer
+could take calls."; to the driver, "Thanks, that helps. Since the customer can't take calls
+before 5pm, can you still go there after 5 today on this trip?"; then the report: "What
+happened: The driver says both calls were around 10am; the merchant relays that the customer
+can't take calls before 5pm, which explains the failed contact. Unknown whether the driver also
+went to the address; they could confirm. / Earlier on this order: delayed 2 times (25 Nov, No
+Answer; 26 Nov, No Answer) / Suggestion: Have the driver confirm the parcel's location and the
+merchant confirm whether the customer can receive after 5; then arrange a later delivery with a
+route that fits. / If they stay silent: If either stays silent, hold off on scheduling until you
+know where the parcel is and when the customer can receive."
+
+Replies: driver "The details match what I have. I called the number on my list once each time,
+and nobody answered." / merchant "The customer told me they work until 5pm and can't take calls
+before then." / driver "Both times were around 10am." / driver "My route only passes that area
+in the morning, so I can't go after 5 today."
+
+**Reading.** The number question is gone (the writer settled "which number" instead of marking
+it vague). The three driver questions are now the playbook's own path for "calls at a bad hour":
+the driver's account, the time of the calls (the test for that cause), then "can you come at a
+time the customer can receive it" (that cause's `when_established`). The story allows the driver
+2 questions but must say the clash with the driver's morning route, so the playbook and the
+story's budget disagree; owner decision. The report's suggestion asks the manager to confirm
+things already known (the customer can receive after 5) or not asked (where the parcel is).

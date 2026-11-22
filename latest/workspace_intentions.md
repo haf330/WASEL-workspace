@@ -14,6 +14,11 @@ checks only. About USD 0.015. Read the transcript and records; no agent change i
 temporary points settings copy is removed after the run. Bases: app `b951428`, workspace
 `99edf29`.
 
+**Result:** USD 0.013. Report ending; failed only the question budget (driver 3, limit 2). The
+number question is gone; the three driver questions follow the playbook's path for calls at a bad
+hour, which conflicts with the story's budget (owner decision). Recorded in
+`experiments/scorecard/runs/2026-11-22-points-smoke.md`. Temporary settings removed.
+
 ## Memory writer: two rules from the smoke check — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, fix them". In the points design, code accepts a memory writer's `vague` only for a

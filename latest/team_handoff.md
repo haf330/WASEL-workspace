@@ -69,7 +69,9 @@ One live try of `no-answer-bad-hour` with the points design (USD 0.014): ended w
 failed only the question budget (driver 3, limit 2), as the "notes" runs did. No correction
 rounds or refused actions. Two memory-writer faults found, fixed offline in app `b951428`
 (`vague` only for a point the sender was asked about; `unavailable` only from someone who could
-know): `experiments/scorecard/runs/2026-11-22-points-smoke.md`. Not re-run live.
+know): `experiments/scorecard/runs/2026-11-22-points-smoke.md`. Re-run live (USD 0.013): the
+number question is gone; driver still 3, now the playbook's own path for calls at a bad hour,
+against the story's budget of 2 (owner decision pending).
 
 ## Test results show the coordination design — 2026-11-22 (haf330), done; reservation closed
 
