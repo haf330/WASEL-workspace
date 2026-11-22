@@ -35,7 +35,8 @@ Application `main` is at `6622f84`. Read workspace `main` from Git.
 `latest/lively_dashboard_plan_2026-11-22.md`: build in three steps (the look with no script; live
 motion from a small script reading a new read-only `/operations/pulse` every 10 s; moments such
 as the close celebration and the streak). Motion follows real saved events only; "needs you" and
-red never move. Choices L1–L8 wait for the owner. No app change; nothing reserved yet.
+red never move. Owner approved L1–L8 ("Approve all eight"). No app change; nothing reserved yet
+(the build reserves its files first).
 
 ## Rating on the case page — 2026-11-22 (haf330), built
 

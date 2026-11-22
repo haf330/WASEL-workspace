@@ -1,6 +1,7 @@
 # Lively, animated dashboard style — plan, 2026-11-22
 
-**Status:** plan only; choices L1–L8 wait for the owner. Nothing is built.
+**Approved** (owner, 2026-11-22: "Approve all eight"): choices L1–L8 as recommended. Nothing is
+built yet.
 
 Owner, 2026-11-20 (`implementation_plan.md`, "Operations dashboard direction"): "the entire
 interface to be a bit gamified and animated like the system is alive and enjoyable to use".
