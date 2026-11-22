@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent tools redesign: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, plan it" (a tools redesign from the C5 review: single-purpose tools offered by
+stage, lighter `ask`, no overlapping tools, explicit action results, tool versions). Write
+`latest/agent_tools_plan_2026-11-22.md` with choices. Planning only; no code or paid calls.
+Bases: app `3ff8392` or later, workspace `ec665da` or later.
+
 ## Coordination agent tools against the C5 course chapter — intention and result, 2026-11-22 (haf330)
 
 Owner: "now that we are done with memory, let's look at our tools ... make the assessment we
