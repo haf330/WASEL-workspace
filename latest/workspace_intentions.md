@@ -14,8 +14,8 @@ palette; use the installed design skills). Review with `impeccable` and `ui-ux-p
 palette options, and write `design_refresh_plan_2026-11-22.md` with choices. Planning only.
 Bases: app `d2eff42`, workspace `982532e`.
 
-**Result:** plan written; choices D1–D8 wait for the owner. D2 would revise G8 and D5 would
-revise L5.
+**Result:** plan written; owner approved D1–D8 ("Approve all eight"), revising G8 (D2) and L5
+(D5).
 
 ## Fix the 22 Nov code review findings — intention and file reservation, 2026-11-22 (Moustafa)
 

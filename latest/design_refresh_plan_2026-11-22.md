@@ -1,6 +1,8 @@
 # Design refresh for the operations pages — plan, 2026-11-22
 
-**Status:** plan only; choices D1–D8 wait for the owner. Nothing is built.
+**Approved** (owner, 2026-11-22: "Approve all eight"): D1–D8 as recommended. D2 revises G8
+(staff-action sections move off home; waiting items stay as "needs you" cards). D5 revises L5
+(real ongoing state may move as well as events). Nothing is built yet.
 
 Owner, 2026-11-22: "let's focus on enhancing the design. Right now it seems crowded, very verbose,
 not alive (no moving things around), the buttons are not alive. We also need a color palette for
