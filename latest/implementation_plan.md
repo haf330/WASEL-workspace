@@ -6,6 +6,16 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Fixes for the 22 Nov code review (2026-11-22).** All 11 findings in
+`experiments/reviews/2026-11-22-app-code-review.md` fixed, each with a test (app `8a27ac3`,
+2,687 pass with the same 2 known fails here (125 affected tests re-run after rebasing onto haf330's `37a9b16`)): the gate reads every run of a version and a scorecard run is refused when its
+stories play other coordination settings than the version it is saved for; one model request is
+one target event; cost is on each try only; a per-provider call counter feeds the provider alert;
+the alerts gate reads the latest switch value; report timing uses replies linked to the case;
+live rule checks skip unsent messages; the release warning and target totals refresh live
+(browser-checked in two tabs); a trace lookup error no longer fails a saved rating. Not
+re-checked on the real Grafana stack: `grafana-load` must be run again to load the new rules.
+
 **Staff actions on the case page, step 1 (2026-11-22).** Owner (Moustafa's session): S1–S9
 accepted, S5 (b) is M155; hand back note optional, missed checks dropped at hand back except the
 manager flag, one fresh agent wake, "held too long" after 2 hours. Built: take over / hand back

@@ -59,7 +59,11 @@ saved rating. **Reserves (app):** `evaluation/__main__.py`, `releases.py`,
 `memory/evaluation.py`, `targets.py`, `monitoring.py`, `geography/openrouter.py`,
 `wasel_core/tracing.py`, `grafana.py`, `deploy/grafana/monitoring.toml`, `live_checks.py`,
 `operations_page.py` (banner wrapper), `operations_pulse.py`, `static/lively.js`, `ratings.py`,
-`insights.py`, their tests, `README.md`. Bases: app `dacfd60`, workspace `85ba45b`.
+`insights.py`, their tests, `README.md`. Bases: app `dacfd60`, workspace `4c76b0c`.
+
+**Result:** app `8a27ac3`, 2,687 pass with the same 2 known fails here (125 affected tests re-run after rebasing onto haf330's `37a9b16`); all 11 fixed with tests; release banner refresh
+browser-checked in two tabs. Gap: the new Grafana rules are not loaded on the real stack yet.
+Reservation closed.
 
 ## Soft UI look for the operations pages — intention and file reservation, 2026-11-22 (haf330)
 

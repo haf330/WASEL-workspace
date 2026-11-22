@@ -28,7 +28,19 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 107 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
 
-Application `main` is at `dacfd60`. Read workspace `main` from Git.
+Application `main` is at `8a27ac3`. Read workspace `main` from Git.
+
+## Code review fixes — 2026-11-22 (Moustafa), done; reservation closed
+
+Owner: "if it is safe to work on go ahead yes", on the 11 findings in
+`experiments/reviews/2026-11-22-app-code-review.md`. App `8a27ac3`, 2,687 pass with the same 2 known fails here (125 affected tests re-run after rebasing onto haf330's `37a9b16`); each fix has a
+test, and the gate-baseline and rating tests were checked to fail on the old code. For haf330:
+`EvaluationResults.runs_of(fingerprint)` (gate); `tracing.usage(..., cost=False)` on the
+OpenRouter call span; new Grafana number `wasel_model_calls_total{provider,result}` (model_call
+spans only) used by the provider panel and alert; `grafana.GATE` uses `last_over_time`; the
+release warning sits in `#release-banner`, a live part in `lively.js`; read-only SQLite paths
+use `Path.as_uri()` (a `#` in the path works). Open: run `grafana-load` against the real stack
+to load the new provider rule and gate; not done here.
 
 ## Staff actions step 1 — 2026-11-22 (Moustafa), built; reservation closed
 
