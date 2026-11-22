@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent instructions rewrite: plan — 2026-11-22 (haf330), planning only
+
+`latest/agent_instructions_plan_2026-11-22.md`, from the C4 review (6/10): rewrite the decider's
+instructions for the points design only, laid out by stage, without rules code enforces, with
+the three contradictions fixed, positive wording, principles instead of story patches, three
+short worked examples, about half the length. Choices I1–I10 wait for the owner. **For
+Moustafa:** nothing reserved; a build would touch `investigation/prompts/` and the playbooks.
+
 ## Coordination agent tools redesign (M157) — 2026-11-22 (haf330), built offline; reservation closed
 
 App `e3fcb53` (2,743 pass) builds T1–T9 behind `coordination_memory = "points"`: one action per
