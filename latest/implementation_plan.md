@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Staff actions on the case page, step 1 (2026-11-22).** Owner (Moustafa's session): S1–S9
+accepted, S5 (b) is M155; hand back note optional, missed checks dropped at hand back except the
+manager flag, one fresh agent wake, "held too long" after 2 hours. Built: take over / hand back
+with the handover summary, clear the flag, move the next check, close with a reason, record the
+manager's decision (picked message or words heard by phone). App `dacfd60`, 2,677 pass (the same 2 fail as on the untouched commit here). One live
+run (USD 0.006). Step 2 (send as staff, re-send the report, check now) is not built.
+
 **Lively dashboard style, step C (2026-11-22).** Moments: a closing case glows and leaves the
 list, the streak bumps or resets, and a release, test run or target met gets a short highlight.
 The release, targets and test sections refresh live without losing typed text (app `2b2900f`,
@@ -277,7 +284,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 67 of 104 tracked items. Item counts are not estimates of effort or production
+count is 69 of 107 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

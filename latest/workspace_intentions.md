@@ -41,6 +41,10 @@ Not now: send as staff, re-send the report, check now. Run the full suite first.
 `wasel_core/memory/coordination.py`, `wasel_core/domain/coordination.py`, their tests,
 `README.md`. Bases: app `2b2900f`, workspace `99e94c7`.
 
+**Result:** app `dacfd60` (2,677 pass, the same 2 fail; baseline 2,666 pass, 2 fail here). Also touched
+`service.py`, `operations_pulse.py`, `operations_page.py`, `failures.py` and the new
+`case_actions.py`. Live run USD 0.006. Step 2 not built. Reservation closed.
+
 ## Staff actions on the case page: plan — intention, 2026-11-22 (haf330)
 
 Owner: "go ahead" (plan the staff case actions listed on 2026-11-20: take over / hand back, send

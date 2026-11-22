@@ -18,6 +18,16 @@ re-send the report, record the manager's decision for them, change the next chec
 reason or clear a flag. Also accepted on 2026-11-20 ("Add my top picks"): a short handover
 summary when staff take over. Owner, 2026-11-22: "go ahead" (plan them).
 
+## Step 1 result — 2026-11-22 (Moustafa's session)
+
+Built in app `dacfd60` (`wasel_runtime/case_actions.py`): take over / hand back with the handover
+summary, clear the flag, move the next check, close with a reason, record the manager's decision.
+Differences from the text below: a hold is read from the latest take-over/hand-back action, not
+saved in `controls.py`; the hand back note is a trace record shown to the agent as `staff_notes`
+(the claim record only allows case roles); "move the next check" refuses when no check is
+pending; a decision can be recorded only after the report reached the manager. 2,677 pass, the same 2 fail as before. One
+live run (USD 0.006). Step 2 is not built.
+
 ## What is there today
 
 - The case page (`case_pages.py`) can be read and rated. It has no case actions.

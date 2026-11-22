@@ -9,7 +9,8 @@ additions and historical layouts.
 `experiments/design/wasel-soft-ui/SKILL.md` is the coding-agent skill for the operations pages
 soft UI look. `wasel_runtime/operations_pulse.py` reads today's counts, the streak and the latest events for
 the operations pages; `wasel_runtime/static/lively.js` is their one script. `wasel_runtime/case_views.py` reads coordination summaries and case history for the
-operations routes. `case_pages.py` renders the case rows, filter and timeline.
+operations routes. `case_pages.py` renders the case rows, filter, timeline and the staff action forms;
+`case_actions.py` applies the staff actions on one case (staff actions plan step 1).
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the

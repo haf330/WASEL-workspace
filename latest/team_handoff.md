@@ -26,9 +26,28 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 68 of 105 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating and lively-style items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 107 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
 
-Application `main` is at `6622f84`. Read workspace `main` from Git.
+Application `main` is at `dacfd60`. Read workspace `main` from Git.
+
+## Staff actions step 1 — 2026-11-22 (Moustafa), built; reservation closed
+
+Owner: "Yes, all nine" (S1–S9; S5 (b) is M155) and the four gaps settled (hand back note
+optional; missed checks dropped, a missed manager check still flags; one fresh agent wake at hand
+back; a staff decision wakes the agent at once or at hand back; "held too long" after 2 hours).
+App `dacfd60`: take over / hand back with the handover summary, clear the flag, move the next check,
+close with a reason, record the manager's decision (picked message or words heard by phone).
+Baseline on untouched `2b2900f` on this Windows machine: 2,666 pass, 2 fail (package-seams
+encoding check and the scorecard settings-ledger test fail here before any change). After:
+2,677 pass, the same 2 fail; affected tests rerun after rebasing onto haf330's `d2eff42`. 11 new tests. Browser-checked take over and hand back (desktop and phone width).
+One live run, invented delay play, USD 0.006 reported: the hand back wake read the driver's held
+reply and the staff note; a phone decision was read as approve and the merchant and driver were
+told. For haf330: also touched `service.py` (wires `case_held`), `operations_pulse.py` (staff
+events in the feed), `operations_page.py` (labels), `failures.py` (new flag), new
+`case_actions.py`; `Operations.act` takes optional `fields` and takes the case lock first; no
+schema change. Open: step 2; "move the next check" needs an existing check; the version
+fingerprint reads `git` output in the Windows code page (warning only, with uncommitted
+non-ASCII changes).
 
 ## Staff actions plan: four gaps — 2026-11-22 (Moustafa), review note only
 
