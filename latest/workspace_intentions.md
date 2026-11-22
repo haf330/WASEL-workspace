@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Lively dashboard step C (moments): build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, build step C" (`lively_dashboard_plan_2026-11-22.md`). Add the moments: a short
+glow and check mark when a case closes, then it leaves the list (its dot glides to "Closed
+today"); a bump when the streak grows and a quiet note when it resets; a short highlight when a
+version is released, a target turns met or a test run is saved. The Version, targets and test
+sections refresh live without losing typed text. Presentation only; "needs you" never moves.
+**Reserves (app):** `operations_page.py`, `case_pages.py`, `static/lively.js`,
+`tests/integration/test_operations_lively.py`, `README.md`. Bases: app `7e9754e`, workspace
+`57adbf2`.
+
 ## Lively dashboard step B (live motion): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build step B" (`lively_dashboard_plan_2026-11-22.md`, L2, L3, L5, L7). Add a
