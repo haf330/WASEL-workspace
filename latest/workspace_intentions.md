@@ -20,6 +20,14 @@ new `page_style.py`, new `icons.py`, new `static/fonts/` and `static/icons/`, `h
 route, base style), `case_pages.py`, `insights_page.py`, `ratings_page.py`, `test_results_page.py`,
 new `tests/integration/test_operations_design.py`. Bases: app `dacfd60`, workspace `9acdaeb`.
 
+**Result:** app `37a9b16` (2,685 pass). New `page_style.py` (Route palette, font, buttons, explain
+"?"), `icons.py`, `static/fonts/`, `static/icons/`, `static/buttons.js`, `/operations/assets/…`
+(only those two names served). Case page, Insights, Ratings and test runs use the new look, with
+short times, blanks instead of "—", and icons in the top bar, counts and cards. Browser-checked
+(font and assets load). Not done: `/operations` itself keeps the old palette until part 2 (after
+Moustafa's review fixes), and the rating placeholders in `ratings.py` (his file) still show "—".
+Reservation closed.
+
 ## Design refresh for the operations pages: plan — intention, 2026-11-22 (haf330)
 
 Owner: "focus on enhancing the design" (crowded, verbose, not alive, dead buttons, needs a WASEL

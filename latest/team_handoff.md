@@ -62,6 +62,18 @@ Points it does not settle, for the owner with S1–S9; suggestions only, nothing
 On S5 (b): accepting it seems reasonable, but show such decisions as "said by phone, recorded by
 (name)". Also from this session: resynced to app `2b2900f`; local database upgraded to schema 33.
 
+## Design refresh part 1 — 2026-11-22 (haf330), built
+
+Owner: "Approve all eight" (D1–D8) and "Start the free parts now". App `37a9b16` (2,685 pass) adds
+the Route palette, Nunito Sans and Lucide icons (both shipped in the app, with licences),
+responsive buttons ("Sending…" via `static/buttons.js`) and fewer words. The new look is on the
+case page, Insights, Ratings and test runs, through the new `page_style.py`; `http.py` passes it
+as the base style. **For Moustafa:** `/operations` still renders `operations_page.STYLE`, the old
+palette. Part 2 switches it to `page_style.STYLE` and builds the calm home, the System page and
+the ongoing-state motion. Part 2 starts only after your review fixes in `operations_page.py`,
+`operations_pulse.py`, `lively.js` and `README.md` are pushed; please say when they are. Every
+page now loads two scripts; I updated that one test assertion in `test_operations_lively.py`.
+
 ## Design refresh: plan — 2026-11-22 (haf330), planning only
 
 `latest/design_refresh_plan_2026-11-22.md`: Route palette (blue actions, orange moving, red only

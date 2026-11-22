@@ -19,30 +19,37 @@ names are small spaced capitals. Key numbers are big. One warm orange accent mar
 or current. Tracks, fields and pressed buttons look pressed in. Nothing else shouts, so red
 ("needs you") is always the loudest thing on the page.
 
-## Tokens (CSS custom properties on `:root`)
+## Tokens (CSS custom properties on `:root`, in `wasel_runtime/page_style.py`)
+
+Palette "Route" (owner, 2026-11-22, design refresh D1): blue for actions, orange for what is
+moving, red only for "needs you".
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#e8ecf2` | page and every raised surface |
-| `--ink` | `#232a3b` | text (12.1:1 on paper) |
-| `--muted` | `#555d70` | secondary text (5.6:1) |
-| `--label` | `#5f6779` | small capital labels (4.8:1) |
-| `--hi` / `--lo` | `#ffffff` / `#c5ccd8` | light and dark shadow colours |
-| `--raised` | `6px 6px 14px var(--lo), -6px -6px 14px var(--hi)` | panels, cards, counts |
-| `--raised-sm` | `3px 3px 7px var(--lo), -3px -3px 7px var(--hi)` | buttons, chips, dots |
-| `--inset` | `inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi)` | fields, tracks, pressed buttons |
-| `--accent` | `#f26a2e` (fill) / `--accent-ink` `#b04716` (text, 4.7:1) | live, current, today |
-| `--red` | `#ac2a1f` text (5.7:1), `#c0321f` fill with white text (5.7:1) | needs you, problems |
-| `--green` | `#1d6a3c` (5.6:1) | done, met, handled alone |
-| `--edge` | `#7d8699` | 1px outline of fields and buttons (3:1 boundary) |
-| `--radius` | `18px` panels, `12px` small parts, `999px` pills |
+| `--paper` / `--card` | `#e9eef5` | page and every raised surface |
+| `--ink` | `#1e293b` | text (12.6:1 on paper) |
+| `--muted` | `#4a5568` | secondary text (6.5:1) |
+| `--label` | `#556274` | small capital labels (5.3:1) |
+| `--primary` | `#1d4ed8` | links, buttons, the chosen tab (5.8:1; white on it 6.7:1) |
+| `--accent` / `--accent-ink` | `#ea580c` / `#b4410a` | moving, current, today; fill / words (4.9:1) |
+| `--red` / `--red-fill` | `#b91c1c` | "needs you" only (5.6:1; white on it 6.5:1) |
+| `--green` | `#166534` | done, met, handled alone (6.1:1) |
+| `--amber` | `#92580a` | at risk (5.0:1) |
+| `--hi` / `--lo` | `#ffffff` / `#c3cbd8` | light and dark shadow colours |
+| `--raised`, `--raised-sm`, `--raised-lg`, `--inset` | paired shadows | panels, buttons, hover lift, pressed |
+| `--edge` | `#7b879b` | 1px outline of fields and buttons (3.1:1) |
+| `--radius` | `18px` | panels; `12px` small parts; `999px` pills |
+
+Font: Nunito Sans (variable, OFL), shipped in `static/fonts/` and served at
+`/operations/assets/fonts/…`. Icons: Lucide line icons (ISC) in `static/icons/`, drawn inline with
+`icons.icon(name)`, always beside a word.
 
 ## Rules
 
 1. **One surface.** Panels use `--paper` and a shadow, never a different fill. Only state
    colours (red, green, accent soft) change a fill.
-2. **Orange is for fills and marks, not words.** Never put white or small text on orange (4.1:1
-   fails). Orange words use `--accent-ink`.
+2. **Orange is for fills and marks, not words.** Never put white or small text on orange (3.6:1
+   fails). Orange words use `--accent-ink`. Buttons and links are blue, never orange.
 3. **Red wins.** "Needs you" uses the red fill label with the words "Needs you", a red edge, and
    no motion (the calm rule, lively plan L7). No other part may use red or a stronger shadow.
 4. **Controls stay findable.** Shadows alone are too faint (1.4:1). Buttons, fields and selects
@@ -52,9 +59,9 @@ or current. Tracks, fields and pressed buttons look pressed in. Nothing else sho
    the main page title stays normal. Key numbers are large, tabular, `--ink`.
 6. **Words and colour together.** No state is shown by colour alone (stage words, flag chips,
    "Needs you", "✓ Closed").
-7. **Readable fonts.** System sans-serif (`system-ui`). No monospace body text and no fonts from
-   outside (the pages are local-only and must work offline); monospace only for codes and
-   fingerprints.
+7. **Readable fonts.** Nunito Sans from the app, then the system sans-serif. No monospace body
+   text and nothing loaded from outside (the pages are local-only and must work offline);
+   monospace only for codes and fingerprints.
 8. **Motion** follows the lively plan: real events only, never on "needs you", off under
    reduce-motion and the Calm switch.
 9. **Phone.** At 700px and below, shadows shrink to `--raised-sm`, panels go single column, and
@@ -69,6 +76,13 @@ or current. Tracks, fields and pressed buttons look pressed in. Nothing else sho
 - **Track** (stage dots, pipeline lanes): pressed-in; the current dot is an orange fill.
 - **Chip**: small raised pill; inside "needs you" it turns red-soft with red text.
 - **Table**: sits in a panel; no grid lines, only soft row separators.
+
+## Buttons and words
+
+- Buttons lift on hover, sink on press (about 180 ms, only when motion is allowed) and show
+  "Sending…" after a click (`static/buttons.js`). One blue `button.primary` per area at most.
+- Explanations sit behind a small "?" (`<details class='explain'>`). Empty values stay blank,
+  never "—". Times are short ("21 Nov 14:00") with the full time on hover.
 
 ## Check before finishing
 
