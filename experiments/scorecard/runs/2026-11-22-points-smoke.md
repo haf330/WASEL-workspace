@@ -53,5 +53,6 @@ were around 10am."
    though only the driver could know. General principle: a point is unavailable only when a
    person who could know it says they do not.
 
-Both can be enforced by code in the writer's check, like the quote check. Not changed in this
-task.
+Both can be enforced by code in the writer's check, like the quote check. Fixed afterwards in
+app `b951428` (owner: "Yes, fix them"): code drops such updates and traces them as
+`point_update_dropped`, keeping the rest; not re-run live yet.

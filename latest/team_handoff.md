@@ -67,8 +67,9 @@ change, no paid call; nothing reserved.
 
 One live try of `no-answer-bad-hour` with the points design (USD 0.014): ended with a report,
 failed only the question budget (driver 3, limit 2), as the "notes" runs did. No correction
-rounds or refused actions. Two memory-writer faults found, not yet fixed:
-`experiments/scorecard/runs/2026-11-22-points-smoke.md`.
+rounds or refused actions. Two memory-writer faults found, fixed offline in app `b951428`
+(`vague` only for a point the sender was asked about; `unavailable` only from someone who could
+know): `experiments/scorecard/runs/2026-11-22-points-smoke.md`. Not re-run live.
 
 ## Test results show the coordination design — 2026-11-22 (haf330), done; reservation closed
 

@@ -16,6 +16,10 @@ rules. Offline tests only; no paid calls. **Reserves (app):** `investigation/poi
 `investigation/agent.py` (`_read_replies`), `prompts/write_memory.md`, their tests,
 `docs/coordination.md`. Bases: app `7ef9cca`, workspace `8a0f5ea`.
 
+**Result:** app `b951428` (rebased on Moustafa's `176af6f` and `bfc1f60`); 2 new tests; 2,786
+pass. Dropped updates are traced as `point_update_dropped`. Only the points design's writer
+prompt changed. Not re-run live. Reservation closed.
+
 ## Points design: one-story live smoke check — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, run one". Play the story `no-answer-bad-hour` once, live (Luna on Azure), with
