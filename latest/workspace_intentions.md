@@ -27,6 +27,17 @@ Bases: app `970c2d9`, workspace `fa5cbe6`.
 (`experiments/reviews/2026-11-22-points-design-probes.py`). The design's own 75 tests pass. App
 untouched (probe copy removed); no paid calls.
 
+## Coordination agent playbook fixes (M159): build, offline only — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, build it" (P1–P10 of `agent_playbook_plan_2026-11-22.md`). Fix the shared
+playbook for both designs: address tests renamed `L1`–`L3`, delay view built from the same parts
+as data with test ids and real roles, "they/their", `when_established` for every cause restating
+accepted rules, advice moved into `playbook.json`, accurate status lines, a structure check. No
+new causes or reasons. Offline tests only; no paid calls. **Reserves (app):**
+`investigation/playbook.json`, `delay_playbook.json`, `roles.json`, `playbook_advice.json`,
+`investigation/agent.py`, their tests, `docs/coordination.md`, `README.md`. Bases: app
+`970c2d9`, workspace `2226a43`.
+
 ## Coordination agent playbook fixes: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (after the playbook review, 6/10). Write
