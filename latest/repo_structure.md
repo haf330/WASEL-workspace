@@ -7,8 +7,8 @@ Dated entries up to this date were moved unchanged to
 additions and historical layouts.
 
 `experiments/design/wasel-soft-ui/SKILL.md` records the operations design. `page_style.py` holds
-the shared Route palette. `operations_page.py` renders the home board and the System page.
-`operations_pulse.py` reads today's counts, events and whether a case has a scheduled check.
+the shared neumorphic admin palette and sidebar styles. `operations_page.py` renders the home board and the System page.
+`operations_pulse.py` reads counts, closure history, events and scheduled-check state.
 `static/lively.js` refreshes the pages and `static/buttons.js` gives action feedback.
 `case_views.py` reads coordination summaries and case history. `case_pages.py` renders the case
 rows, filter, timeline and the staff action forms.

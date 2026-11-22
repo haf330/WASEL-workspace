@@ -28,7 +28,15 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 107 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
 
-Application redesign checkpoint is `d5814b1`. Read workspace `main` from Git.
+Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
+
+## Neumorphic operations admin panel — 2026-11-22 (haf330), built; reservation closed
+
+App `b6ff0ef` applies Cream Ivory, Pine Velvet and Coral Rocket across the operations pages.
+The sidebar groups daily work, performance and administration. System groups its controls in
+five sections. The overview shows today's handling gauge and seven Beirut days of case closures.
+2,701 tests passed. Browser-checked at 1360 and 375 px with synthetic cases. Design scan clear.
+The local preview uses port 8876. No production deploy.
 
 ## Staff actions step 1: two fixes — 2026-11-22 (Moustafa), done; reservation closed
 

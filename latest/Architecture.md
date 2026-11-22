@@ -8,8 +8,9 @@ the sections below keep the accepted contracts, terminology and design philosoph
 status entries as short sections under this one.
 
 **Operations home and System (2026-11-22).** The local-only `/operations` route renders the case
-board, counts and activity. `/operations/system` renders the existing maintenance views and takes
-the redirect from their action forms. Both use `page_style.STYLE` and the existing read-only pulse.
+board, daily handling gauge, seven-day closure chart and activity. `/operations/system` groups the
+existing maintenance views and takes the redirect from their action forms. The shared admin sidebar
+and palette use `page_style.STYLE`. The read-only pulse refreshes charts from saved case records.
 Active work and saved check times drive home motion. Staff flags, Calm and reduced motion suppress
 case motion.
 

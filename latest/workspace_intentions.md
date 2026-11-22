@@ -16,6 +16,10 @@ the share handled without staff. Preserve existing action rules and local access
 `page_style.py`, `case_pages.py`, `operations_page.py`, `operations_pulse.py`, `http.py`,
 `static/lively.js`, affected tests and documentation. Bases: app `fd9b137`, workspace `c1d0354`.
 
+**Result:** app `b6ff0ef` adds the shared admin sidebar, five System groups and two saved-case
+charts. Full suite 2,701 passed. Browser checks at 1360 and 375 px, final design scan clear.
+The progress map remains 69 of 107. Reservation closed.
+
 ## MB1 live check: two-message approval and mid-turn arrival — intention, 2026-11-22 (Moustafa)
 
 Owner asked to live-check the two untested MB1 message-burst cases from `WASEL/docs/message-bursts.md`

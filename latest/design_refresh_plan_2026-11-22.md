@@ -11,6 +11,12 @@ WASEL", and to use the installed design skills.
 Part 2 puts the case list ahead of the route strip on desktop and phones. System holds the
 maintenance pages and actions. Home keeps a short status link and links to active staff queues.
 
+**Owner revision, 2026-11-22.** The screenshot sets the neumorphic direction. This supersedes
+D1 and the flat part 2 treatment. Use Cream Ivory `#F5EFE3` for most surfaces, Pine Velvet
+`#203C32` for navigation and key panels, and Coral Rocket `#EF795F` for emphasis, in an
+approximate 60/30/10 balance. Group admin navigation by work, performance and maintenance.
+The overview uses saved cases for today's handling gauge and seven-day closure chart.
+
 ## What the design skills found
 
 Skills used: `impeccable` (design review and its pattern checker), `ui-ux-pro-max` (palette and

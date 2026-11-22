@@ -240,9 +240,9 @@ controls. Hosting (owner, 2026-11-20): "ok free eu cloud for now" — Langfuse E
 plan, invented data only; Core (about $29/month) at pilot once Talabetak agrees; self-host only if
 required later. Not implemented. Open (owner raised): Grafana/Prometheus for system metrics and
 alerts, and a dashboard section to track and act on active cases.
-**Operations dashboard design (2026-11-22):** the home uses the Route palette and prioritizes
-open cases and staff alerts. System holds maintenance and release controls. Saved work and case
-check times drive the home motion. See [the approved plan](design_refresh_plan_2026-11-22.md).
+**Operations admin panel (2026-11-22):** Cream Ivory, Pine Velvet and Coral Rocket replace Route.
+The overview charts saved closures and shows staff alerts and open cases. The shared sidebar groups
+daily work, performance and administration. See [the design decisions](design_refresh_plan_2026-11-22.md).
 
 **Operations dashboard direction (owner, 2026-11-20):** case list (order, kind, stage, waiting on
 whom and since when, next check, flags, cost; filters, "needs a person first"), a case page
