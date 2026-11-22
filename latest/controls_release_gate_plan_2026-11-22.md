@@ -151,8 +151,14 @@ mean?" routing question still goes out when a person writes in.
 **Also changed while building:** the rollback watch counts targets only from the release onward
 (a slow hour before the release is not the new version's).
 
-**Not done:** one real candidate run through the gate (paid, about USD 0.07, waits for the
-owner's go-ahead). Pickup and geography have no quick-set stories, so the gate does not test them.
+**Real candidate run, 2026-11-22** (owner: "Yes, run it"): quick set, one try, `--settings
+examples/whatsapp-test.toml`, USD 0.083, run `f980a73d`. The run's fingerprint matched the
+service's (`7877d1e43431`, commit `2791e37`). 7 of 9 passed; no message rule broken. Failed:
+no-answer-bad-hour (driver asked 3 times, limit 2) and d5-delay-holder-cannot-act-manager-decides
+(ended open with no report; merchant asked 3 times, limit 1), both known agent problems. Verdict:
+**passes** as a first release (nothing to be worse than; failures listed). Not released: making it
+the baseline is the owner's call. Pickup and geography have no quick-set stories, so the gate does
+not test them.
 
 ## Costs and risks
 

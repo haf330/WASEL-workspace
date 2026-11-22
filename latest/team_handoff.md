@@ -26,11 +26,11 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 66 of 103 (2026-11-22: tracing, scorecard, Insights, monitoring and release gate items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 103 (2026-11-22: tracing, scorecard, Insights, monitoring and release gate items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Controls and release gate — 2026-11-22 (haf330), built; paid candidate run waits
+## Controls and release gate — 2026-11-22 (haf330), built and live-checked
 
 Owner: "Approve all six" (R1–R6, `latest/controls_release_gate_plan_2026-11-22.md`). App `2791e37`
 (2,645 pass): one version fingerprint (`wasel_runtime.version`) on the service, traces
@@ -40,7 +40,8 @@ the coordinator's new `may_act` hook; release gate with schema 32 `releases`; `r
 setting (default off) keeps an unreleased version's agent off; 24-hour rollback watch and a
 `consider-going-back` Grafana alert (loaded). Departure: switched off, cases still open (shown in
 "needs you") but the agent takes no step. For Moustafa: schema 32 needs `db-upgrade`;
-`Operations.act` takes an optional `detail`.
+`Operations.act` takes an optional `detail`. Real candidate run (USD 0.083): fingerprints match, 7 of 9,
+no rule broken, verdict passes as a first release; not released yet (owner's call).
 
 ## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked
 
