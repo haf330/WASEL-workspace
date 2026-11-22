@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat claims and reply language — intention, 2026-11-23 (Moustafa)
+
+Workspace f4723de, application c878a5f. In the fixed multilingual order chats, stop replies
+that say an order is confirmed or saved when no confirmation is recorded, and that announce a
+summary that is not shown; each fix starts from a failing test. Owner decisions today: an
+Arabizi merchant may get English or Arabic, but one language for the whole order (revises NC4
+for order chat); an absent optional address detail never holds the summary or approval
+(extends SV15). Then replay the affected cases and four clean ones once live (about USD 0.05).
+Not now: address extraction, currency, the Arabic comma, geography, coordination, staff pages,
+the monitoring session's files.
+
 ## Fixed multilingual order conversations — intention, 2026-11-22 (Moustafa)
 
 Workspace 37d7a8d, application 7373561. Evaluate nine Arabic, nine Arabizi and six English

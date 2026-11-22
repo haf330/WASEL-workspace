@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order chat claims and reply language — 2026-11-23 (Moustafa), reserved
+
+App `c878a5f`. Reserved: order-chat reply checks in `wasel_runtime/intake_turn.py`,
+`wasel_core/intake/` (replies, review, semantic, collection prompt) and their tests;
+`experiments/order-chat-languages/`. Not the monitoring files.
+
 ## Multilingual order chat — 2026-11-22 (Moustafa)
 
 App `c878a5f` shares the owner-approved completion rule across the three model inputs.
