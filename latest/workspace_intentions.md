@@ -14,6 +14,16 @@ files". Review the investigator's playbooks, causes, tests and role limits the s
 memory, tools and instructions. Reading and judging only; no code or paid calls. Bases: app
 `970c2d9`, workspace `f2a664e`.
 
+**Result:** answered in the session, 6 out of 10. Strong: causes with the questions that test
+them, `only_when`, a cause that settles the case on its own, "help, not a script", clear role
+limits (can and cannot), all marked as drafts (T009). Weak, checked in code: the "Address not
+found" tests A1–A3 share ids with the core points A1–A3, so in the points design they are hidden;
+the delay-only causes' tests have no ids (and one names `current_holder`, not a role), so they
+never become points; the delay view is made by rewriting cancellation text and drops the checks
+and customer-side tests; "he/his/him" 34 times; `when_established` on 4 of 17 causes; stale
+status lines (the delay file still says it needs approval before live use); no check of ids or
+roles; reason advice now in two files. No files changed apart from this entry.
+
 ## Coordination agent instructions rewrite (M158): build, offline only — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build it" (I1–I10 of `agent_instructions_plan_2026-11-22.md`). Rewrite the points
