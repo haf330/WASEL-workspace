@@ -21,6 +21,8 @@ The real candidate run is paid and waits for the owner's go-ahead. **Reserves (a
 `settings.py`, the coordination driver's wake gate, their tests, `README.md`. Bases: app
 `5cfa9c2`, workspace `7782f37`.
 
+**Result:** app `2791e37` (2,645 pass); the paid candidate run waits. See the handoff. Reservation closed.
+
 ## Controls and release gate: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (controls and the release gate, the next part of the monitoring dashboard).

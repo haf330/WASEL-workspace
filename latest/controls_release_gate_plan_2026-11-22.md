@@ -133,6 +133,27 @@ A **"Version and release"** section on the operations page:
   owner's go-ahead).
 - Pages checked in a browser on desktop and phone.
 
+## Status
+
+**Built 2026-11-22** (app `2791e37`, full suite 2,645 pass): `version.py` (one fingerprint),
+`controls.py` (switches), `releases.py` and `wasel_core/memory/releases.py` (schema 32
+`releases`), the coordinator's `may_act` hook, the "Version and release" section, the
+`consider-going-back` alert (loaded into the owner's Grafana; 10 rules healthy). 12 tests on
+invented runs and a scripted coordination service; browser-checked on desktop and phone (a
+release pressed in the preview).
+
+**Departure from the plan (R2):** switched off, the agent does not stop cases from opening.
+Company events are still read and cases opened, so staff see them in "needs you" ("Agent
+switched off"); the agent takes no step and sends nothing, and the waiting work runs once it is
+on again. Not opening cases would hide them from staff. The coordinator's "which order did you
+mean?" routing question still goes out when a person writes in.
+
+**Also changed while building:** the rollback watch counts targets only from the release onward
+(a slow hour before the release is not the new version's).
+
+**Not done:** one real candidate run through the gate (paid, about USD 0.07, waits for the
+owner's go-ahead). Pickup and geography have no quick-set stories, so the gate does not test them.
+
 ## Costs and risks
 
 - Free to build; each candidate test about USD 0.07–0.10.

@@ -26,18 +26,21 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 66 of 102 (2026-11-22: tracing, scorecard, Insights and monitoring items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 66 of 103 (2026-11-22: tracing, scorecard, Insights, monitoring and release gate items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Controls and release gate plan — 2026-11-22 (haf330), waiting for the owner
+## Controls and release gate — 2026-11-22 (haf330), built; paid candidate run waits
 
-Plan only: `latest/controls_release_gate_plan_2026-11-22.md`. One version fingerprint shared by
-service, traces and scorecard (today two stamps that do not match); switches for things that turn
-off or narrow (coordination master switch, per merchant, geography, alerts); a release record with
-the pass rule "no worse than live, no rule broken, a newly failing story re-played 2 of 3",
-override with a reason; with `release_gate` on, an unreleased version starts with the agent off;
-24-hour rollback watch that suggests, never acts. Choices R1–R6 open.
+Owner: "Approve all six" (R1–R6, `latest/controls_release_gate_plan_2026-11-22.md`). App `2791e37`
+(2,645 pass): one version fingerprint (`wasel_runtime.version`) on the service, traces
+(`wasel.version.fingerprint`), scorecard run stamps and releases; switches on the operations page
+(coordination agent for everyone or per merchant, Grafana alerts; geography unchanged) through
+the coordinator's new `may_act` hook; release gate with schema 32 `releases`; `release_gate`
+setting (default off) keeps an unreleased version's agent off; 24-hour rollback watch and a
+`consider-going-back` Grafana alert (loaded). Departure: switched off, cases still open (shown in
+"needs you") but the agent takes no step. For Moustafa: schema 32 needs `db-upgrade`;
+`Operations.act` takes an optional `detail`.
 
 ## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked
 
