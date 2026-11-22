@@ -11,7 +11,7 @@ asks, passes on what people say in their words, and proposes and promises no tim
 later delivery stays with the manager. Replaces, for the points design only, the notes-era rule
 "never ask anyone for a preferred delivery time or which later day could work" and the playbook's
 "do not ask for it during the investigation" on the customer's receiving limit. "Notes" keeps both
-until the owner chooses between the designs.
+until the owner chooses between the designs. Built offline in app `c8a751a`.
 
 ## M160 — a 4th question per person, and one story's driver budget, 2026-11-22
 

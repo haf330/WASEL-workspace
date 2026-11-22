@@ -18,6 +18,9 @@ only. Offline tests only. **Reserves (app):** `investigation/prompts/points/`,
 `investigation/agent.py` (points view), their tests, `docs/coordination.md`. Bases: app
 `7373561`, workspace `37d7a8d`.
 
+**Result:** app `c8a751a` (2,787 pass; one new test). The points prompt stays under its word limit
+(a redundant line trimmed). "Notes" unchanged. Not run live. Reservation closed.
+
 ## Points design: two more live runs of no-answer-bad-hour — intention, 2026-11-22 (haf330)
 
 Owner: "run two more times to see if anything changes". Play `no-answer-bad-hour` with 2 tries,

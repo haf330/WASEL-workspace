@@ -72,6 +72,12 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Asking when the customer can receive, with a reason (M161) — 2026-11-22 (haf330), offline; reservation closed
+
+App `c8a751a`: in the points design the decider may ask when the customer can receive when the
+answer would change what happens; it proposes and promises no time. "Notes" keeps "never ask".
+Not run live.
+
 ## A 4th question per person, one story budget (M160) — 2026-11-22 (haf330), offline; reservation closed
 
 App `eb0f866`: points design allows 4 question rounds per person (was 3); `no-answer-bad-hour`
