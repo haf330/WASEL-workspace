@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points design: one-story live smoke check — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, run one". Play the story `no-answer-bad-hour` once, live (Luna on Azure), with
+`coordination_memory = "points"` (memory, tools, instructions, fixed playbook), checks only, no
+wording grades. About USD 0.03. Read the whole transcript and the case records; no agent change
+in this task. A temporary points copy of `examples/simulator.toml` is removed after the run.
+Bases: app `7ef9cca`, workspace `3dbf5e0`.
+
 ## Test results page shows the coordination design — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, add it". The Test results page labels a run by app commit and prompt version only,
