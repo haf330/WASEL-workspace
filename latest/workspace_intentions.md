@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions step 1: new company step on wake and held-case reply routing — intention and reservation, 2026-11-22 (Moustafa)
+
+Owner asked to fix two remaining gaps in staff actions step 1 (app `fd9b137` and later):
+1. After hand back (or a decision staff recorded), the agent checks for a new company step first,
+   so a "Delivered" that came in during the hold is not missed.
+2. While a case is held, it still counts as waiting for that person's reply, so a second plain
+   reply is not filed under the person's other open case.
+3. Add a test for each, verified to fail on the old code.
+Excludes step 2 (send as staff, re-send the report, check now).
+**Reserves (app):** `src/wasel_core/coordination/agent.py`,
+`src/wasel_core/coordination/investigation/base.py`, `tests/integration/test_staff_case_actions.py`,
+`README.md`. Bases: app `342688b`, workspace `2701541`.
+
 ## Staff actions step 1: hand back wording — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner: "how about now" (after haf330's reservations closed). Bring the hand back hint on the case
