@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Controls and release gate: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, plan it" (controls and the release gate, the next part of the monitoring dashboard).
+Write a plan from `evaluation_and_dashboard_plan_2026-11-20.md` §4–§6 (choice 3 accepted: a new
+version goes live only if the quick set passes; the owner can override with a written reason) and
+the C9 gap 10 (safe rollout with rollback rules), with choices for the owner. Planning only.
+Bases: app `5cfa9c2`, workspace `02bf622`.
+
 ## Monitoring and alerts: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all six" (M1–M6 in `monitoring_alerts_plan_2026-11-22.md`). Build what needs no
