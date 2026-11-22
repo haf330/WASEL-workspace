@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## MB1 records after the live check — 2026-11-22 (Moustafa), done
+
+App `033b033`: `docs/message-bursts.md` and `README.md` now describe the 22 Nov live check (two-message
+approvals in English and Arabic, both mid-turn corrections) instead of calling them unchecked, and
+`docs/message-bursts.md` lists the `outcome=task` record as open. Dashboard: message-bursts evidence and one dated
+note; still white (coordination re-check, real channel), 69/108. **For haf330:** the renderer is not
+on this machine, so `implementation_progress.html` got the same two text edits as the source
+(escaped as the renderer escapes them). Unescaping its embedded page gives the new source exactly. Regenerate if you prefer.
+
 ## Code review of the points design (M156–M158) — 2026-11-22 (Moustafa), review only
 
 App `970c2d9`, 7 of 10: `experiments/reviews/2026-11-22-points-design-review.md`. **For haf330,

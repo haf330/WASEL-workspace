@@ -15,6 +15,10 @@ Request: "ok let get to work" (the MB1 record fix offered earlier). The 2026-11-
 and add one dated dashboard note; the item stays white (coordination re-check, real channel).
 Docs only; no code, no paid calls. Bases: app `970c2d9`, workspace `d839b94`.
 
+**Result:** app `033b033` (burst doc and README). Dashboard: evidence updated, one dated note,
+still 69/108, item white. Export edited in step with the source (renderer not installed here);
+the unescaped export holds the new source exactly.
+
 ## Code review of the points design (M156–M158) — intention, 2026-11-22 (Moustafa)
 
 Request: "Yes, review it" — an independent code review of haf330's three offline commits
