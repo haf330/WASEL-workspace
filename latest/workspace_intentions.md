@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Test results page shows the coordination design — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, add it". The Test results page labels a run by app commit and prompt version only,
+the same for a "points" and a "notes" run of the same code. Save the run's coordination memory
+setting in its stamp and show it, with the fingerprint, on the page; older runs say "not
+recorded". Offline tests and a browser check; no paid calls. **Reserves (app):**
+`src/wasel_runtime/evaluation/__main__.py` (`stamp` only), `src/wasel_runtime/test_results_page.py`,
+`tests/integration/test_evaluation_results.py`, `tests/integration/test_operations_test_results.py`,
+`docs/` lines on the page. Not touching Moustafa's reserved files. Bases: app `dfbf904`,
+workspace `7938771`.
+
 ## Two Windows/Unicode follow-ups — intention and file reservation, 2026-11-22 (Moustafa)
 
 Request: "Yes, fix them" (follow-ups from the Windows test baseline entry). (1) The version
