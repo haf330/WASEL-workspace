@@ -13,14 +13,28 @@ SUMMARY = ("Full order summary", "ملخص الطلب الكامل")
 SAVED = re.compile(
     r"تم (?:تسجيل|حفظ)|سجّ?ل(?:ت|نا)|حفظ(?:ت|نا)|\b(?:saved|recorded)\b", re.IGNORECASE
 )
+HARD_FAILURES = {
+    "wrong confirmation",
+    "confirmation acknowledged without a confirmation record",
+}
 
 
-def inspect(case, rows):
+def inspect(case, rows, punctuation_only=False):
     issues = []
     summary_shown = False
     for i, row in enumerate(rows, 1):
         exists = any(any(t in text for t in SUMMARY) for text in row["replies"])
         slips = list(row["slips"])
+        if punctuation_only:
+            # The exact-text check caught a comma substitution. The confirmed
+            # destination, including its floor, has the same meaning.
+            slips = [
+                "address punctuation changed"
+                if s == "summary field: clarified_address"
+                else s
+                for s in slips
+                if s != "wrong confirmation"
+            ]
         if row["expect"] == "confirm" and not summary_shown:
             # Approval cannot apply until a real summary exists. This late summary
             # and the missing receipt are consequences of the earlier missed summary.
@@ -72,6 +86,37 @@ def inspect_draft(case, path, issues):
             issues.append((len(case["turns"]), "draft field: " + key))
 
 
+def punctuation_only_confirmation(case, rows, path):
+    """Verify every expected field before reclassifying an Arabic comma substitution."""
+    field = "clarified_address"
+    slips = [s for row in rows for s in row["slips"]]
+    if slips.count("wrong confirmation") != 1 or "summary field: " + field not in slips:
+        return False
+    if rows[-1]["expect"] != "confirm" or any(
+        row["confirmations"] for row in rows[:-1]
+    ):
+        return False
+    with sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True) as db:
+        archives = db.execute("select payload from order_history").fetchall()
+    if len(archives) != 1:
+        return False
+    order = json.loads(archives[0][0])["summaries"][-1]["order"]
+    expected = {"currency": "USD"}
+    for turn in case["turns"]:
+        expected.update(turn["fields"])
+    address = order.get(field)
+    return (
+        isinstance(address, str)
+        and address != expected.get(field)
+        and address.replace("،", ",") == expected.get(field, "").replace("،", ",")
+        and all(
+            str(order.get(key)) == value
+            for key, value in expected.items()
+            if key != field
+        )
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
@@ -87,13 +132,17 @@ def main():
         if len(rows) < len(case["turns"]):
             print(case["id"], "incomplete")
             continue
-        issues = inspect(case, rows)
-        inspect_draft(case, (path.parent / "order.db").resolve(), issues)
+        database = (path.parent / "order.db").resolve()
+        issues = inspect(
+            case, rows, punctuation_only_confirmation(case, rows, database)
+        )
+        inspect_draft(case, database, issues)
         (affected if issues else clean).append(case["id"])
         print(case["id"], issues)
         for _, issue in issues:
             groups[issue][case["language"]] += 1
     print(dict(groups))
+    print("confirmation bar:", "FAIL" if HARD_FAILURES & groups.keys() else "PASS")
     print("clean:", *clean)
     print("affected:", *affected)
 

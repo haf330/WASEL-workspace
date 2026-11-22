@@ -19,6 +19,11 @@ Owner clarification during baseline: summarize when name, phone, address and amo
 are present unless the merchant says more is coming. A newly shown or corrected
 summary still needs its own subsequent approval.
 
+Result: 24 offline and 24 live baseline scripts, followed by all 17 affected scripts
+and four clean controls. App `c878a5f`, 147 focused tests passed. Owner approved a
+USD 0.15 ceiling during the follow-up. Total USD 0.115940895. Results and remaining
+failures are in `experiments/order-chat-languages/results.md`.
+
 ## Points against notes: the pending live runs — intention, 2026-11-22 (haf330)
 
 Owner: "run all live runs pending and tell me how much time you expect them to run for

@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Multilingual order chat (2026-11-22).** The owner approved showing the summary
+when all four required details are present unless the merchant says more is coming.
+App `c878a5f` applies this rule in the reader, proposal form and semantic reviewer.
+Missing summaries fell from 15 to 2 across 21 matched scripts. Both dashboard items
+stay white. See `experiments/order-chat-languages/results.md`.
+
 **Fixes for the 22 Nov code review (2026-11-22).** All 11 findings in
 `experiments/reviews/2026-11-22-app-code-review.md` fixed, each with a test (app `8a27ac3`,
 2,687 pass with the same 2 known fails here (125 affected tests re-run after rebasing onto haf330's `37a9b16`)): the gate reads every run of a version and a scorecard run is refused when its

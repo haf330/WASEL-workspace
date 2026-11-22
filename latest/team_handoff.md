@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Multilingual order chat — 2026-11-22 (Moustafa)
+
+App `c878a5f` shares the owner-approved completion rule across the three model inputs.
+Fixed scripts exercised Arabic, Arabizi and English. Missing summaries fell from 15 to 2
+on the same 21 cases. One Arabizi reply acknowledged an unrecorded confirmation.
+Both dashboard items remain white. See `experiments/order-chat-languages/results.md`.
+
 **Priority (M135, owner, 2026-11-15; revises M116):** coordination is parked; build the
 remaining areas, then return to it. Start point and regression sets:
 `coordination_parked_2026-11-15.md`. Next: message routing and conversation memory, designed
