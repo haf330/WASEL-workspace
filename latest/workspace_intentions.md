@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Rating on the case page: plan — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, plan it" (rating the agent's messages on the case page, the last part of the
+monitoring dashboard). Write a plan from `evaluation_and_dashboard_plan_2026-11-20.md` §4 and
+choice 2 (accepted: rate on our case page, copied to Langfuse) and C9 gap 6 (a second rater),
+with choices for the owner. Planning only. Bases: app `2791e37`, workspace `62d6c13`.
+
 ## Controls and release gate: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all six" (R1–R6 in `controls_release_gate_plan_2026-11-22.md`). Build one version
