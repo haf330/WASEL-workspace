@@ -13,6 +13,17 @@ Owner: "we went over tools and memory, we haven't revised our instructions yet",
 assessment for the C4 Agent Personas and Thinking Mechanisms notes and deck. Reading and judging
 only; no code, prompts or paid calls. Bases: app `e3fcb53`, workspace `90668da`.
 
+**Result:** answered in the session, 6 out of 10. Strong: one job per model call with its own
+prompt and schema, clear inputs and outputs, one shared voice for every message, a
+think-act-observe loop (now with `last_action`), lower reasoning for the small calls, and heavy
+testing (plays, question sets, scorecard). Weak: the decide prompt is long (about 3,100–3,600
+words, about 40 "do not"/"never") and grew rule by rule from plays; in the points design some
+shared lines now conflict with code (one follow-up "in total, to anyone" against one per point
+and person; a stray "rejection message 0" line; "few messages are not quality goals" against
+the question limits); rules that code now enforces are still repeated; the steps are not laid
+out per stage with goal, action and when to move on; no short worked decision in the new tool
+form. No files changed apart from this entry.
+
 ## Coordination agent tools redesign (M157): build, offline only — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: build T1–T9 of `agent_tools_plan_2026-11-22.md` offline only, no live model. Each
