@@ -1,5 +1,22 @@
 # Stage 4 coordination discussion
 
+## M156 — the agent's memory is redesigned around case points, 2026-11-22
+
+Owner: "this is the time for the redesign and improvements of the agent", then approved all nine
+choices of `agent_memory_plan_2026-11-22.md` ("agreed" AM9, "Approve AM4", "Approve the six").
+Reopens the coordination work parked by M135. Each case keeps a fixed list of the points it
+needs, drawn up by code from the report topics and the playbook's tests (AM1). One small model
+call per reply updates the points; code checks its quotes and that points only move forward
+(AM2). A settled point reopens only on a newer message (AM3). An ask must name an open point,
+with one follow-up per point. At most 3 question rounds per person before the report; reminders,
+the details check and plain updates do not count. A safety stop at 8 per case hands the case to
+staff. The manager is not counted (AM4; revises "no limit for now", 2026-11-04). The decider
+sees the points, new messages and the messages open points cite; the full transcript is a
+lookup (AM5). Once the needed points are settled, unavailable or disputed, code refuses further
+asks (AM6). A vague answer gets one follow-up, then the point is unavailable (AM7). The change is
+built behind a setting on `main` and compared with the old design on the same stories (AM8).
+Memory across cases waits for a separate plan (AM9).
+
 ## M155 — staff may record a manager's decision heard by phone, 2026-11-22
 
 Owner (Moustafa's session): "Yes, all nine" (staff actions plan S5 (b)). Revises M12/M33's

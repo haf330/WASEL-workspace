@@ -1,8 +1,8 @@
 # Coordination agent memory redesign — plan, 2026-11-22
 
-**Status:** plan only. AM9 approved (owner, 2026-11-22: "agreed"). AM4 approved ("Approve AM4":
-per person, 3 rounds before the report, safety stop at 8 per case; revises "no limit for now",
-2026-11-04). AM1–AM3 and AM5–AM8 wait for the owner. Nothing is built.
+**Approved** (owner, 2026-11-22): AM1–AM9 as recommended ("agreed" AM9, "Approve AM4" with
+3 rounds per person and a safety stop at 8 per case, "Approve the six"). Recorded as M156 in
+`stage4_coordination_discussion.md`. Nothing is built yet.
 
 Owner, 2026-11-22: "this is the time for the redesign and improvements of the agent", then a
 read-through from the root, a review against the course chapter C6 Agent Memory ("are we good
@@ -192,9 +192,9 @@ the run write-ups.
 | AM1 | Where points come from | Fixed list per case kind (report topics + playbook tests), by code |
 | AM2 | Who writes memory | A small model call per reply, checked by code |
 | AM3 | Settled points | Locked; reopen only by citing a newer message |
-| AM4 | Question limits | Ask names an open point; one follow-up per point; 3 per person before the report; safety stop at 8 per case (**approved**) |
+| AM4 | Question limits | Ask names an open point; one follow-up per point; 3 per person before the report; safety stop at 8 per case |
 | AM5 | Decider's view | Points table + new messages + cited messages; full transcript by lookup |
 | AM6 | "Enough to act" | In code: no more asks once the needed points are done |
 | AM7 | Vague answers | One follow-up, then marked unavailable |
 | AM8 | Introduction | Behind a setting on `main`, old and new compared on the same stories |
-| AM9 | Cross-case memory | Not now; separate plan later (**approved**) |
+| AM9 | Cross-case memory | Not now; separate plan later |

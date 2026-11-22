@@ -35,7 +35,7 @@ Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 `latest/agent_memory_plan_2026-11-22.md`: case points (a structured state per case), a small
 memory writer per reply checked by code, a short working view for the decider, and question
 guards in code ("enough to act"). Introduced behind a setting on `main`. Reopens the parked
-coordination work (M135). Choices AM1–AM9 wait for the owner. **For Moustafa:** nothing reserved
+coordination work (M135). Owner approved AM1–AM9 (M156). **For Moustafa:** nothing reserved
 yet. A build would touch the investigation agent, `decide.md`, `base.py` and the coordination
 store.
 
