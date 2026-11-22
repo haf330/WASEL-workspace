@@ -1,10 +1,11 @@
 # Monitoring and alerts — plan, 2026-11-22
 
+**Approved** (owner, 2026-11-22: "Approve all six"): choices M1–M6 as recommended.
+
 Owner, 2026-11-22: "Monitoring and alerts" (the next part of the monitoring dashboard to plan,
 after Insights). From `evaluation_and_dashboard_plan_2026-11-20.md` §3 and §5.6,
 `tracing_and_failure_design_2026-11-20.md` §4–5 and the monitoring additions in
-`evaluation_dashboard_deployment_research_2026-11-20.md`. **Planning only; nothing is built.**
-Choices M1–M6 wait for the owner.
+`evaluation_dashboard_deployment_research_2026-11-20.md`. 
 
 ## What it is for
 

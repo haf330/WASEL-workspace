@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Monitoring and alerts: build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all six" (M1–M6 in `monitoring_alerts_plan_2026-11-22.md`). Build what needs no
+account: numbers sent by OpenTelemetry to Grafana Cloud when its keys are set (nothing sent
+otherwise), the targets worked out in the app from spans and the database, a Targets line on the
+operations page, the Grafana dashboard and alert rules as files with a load command, alerts off
+until a setting marks the service as really hosted. No model calls. The live check (numbers
+arriving, each alert's email) waits for the owner's Grafana Cloud account. **Reserves (app):** new
+`src/wasel_runtime/monitoring.py`, `src/wasel_runtime/targets.py`, `deploy/grafana/`,
+`settings.py` (monitoring settings only), `service.py` (start/stop only), `serve.py` (key names
+only), `__main__.py` (one command), `operations.py`/`operations_page.py` (Targets line), their
+tests, `README.md`. Bases: app `930371b`, workspace `65e3ed3`.
+
 ## Monitoring and alerts: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Monitoring and alerts" (next part of the monitoring dashboard to plan). Write a plan for
