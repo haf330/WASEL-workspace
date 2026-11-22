@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points design: live re-run of no-answer-bad-hour after M160 — intention, 2026-11-22 (haf330)
+
+Owner: "now rerun that single story once to see the result". Play `no-answer-bad-hour` once,
+live, points design (4 rounds per person; story driver budget 3), checks only, about USD 0.015.
+Read the transcript and records; no agent change. Temporary settings copy removed after. Bases:
+app `7373561`, workspace `c5076cf`.
+
 ## phone-driver-used-old-number driver budget to 3 — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, raise it". The story's driver budget 2 to 3 (the playbook's path for "called another
