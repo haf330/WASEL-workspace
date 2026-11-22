@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent redesign: read the agent from the root — intention, 2026-11-22 (haf330)
+
+Owner: "this is the time for the redesign and improvements of the agent" and "let's start from
+the very root, what the first agent receives and how things progress throughout the case". Read
+the code and explain, in plain words, what starts a case, what the agent is given on each wake,
+what it may do, and how a case moves to a report, a decision, a watch and a close. Reading and
+explaining only; no code or paid calls. Reopens the parked coordination work (M135). Bases: app
+`342688b`, workspace `2701541`.
+
 ## Staff actions step 1: new company step on wake and held-case reply routing — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner asked to fix two remaining gaps in staff actions step 1 (app `fd9b137` and later):
