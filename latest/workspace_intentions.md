@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent tools redesign (M157): build, offline only — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: build T1–T9 of `agent_tools_plan_2026-11-22.md` offline only, no live model. Each
+decision is thinking plus one action from separate tool shapes offered by stage, a lighter
+`ask`, no overlapping tools, an explicit `last_action` result with fixed refusal codes, no memory
+writing in the decision, a report written from points, and a tool-list hash in the version.
+Ships behind `coordination_memory = "points"`; "notes" stays exactly as it is. Offline tests
+with scripted models; no paid calls. **Reserves (app):** `wasel_core/coordination/investigation/`
+(agent.py, base.py, points.py, new actions.py, prompts/), `wasel_core/failures.py`,
+`wasel_core/version.py` and the coordination settings, their tests, `docs/coordination.md`,
+`README.md`. Bases: app `3ff8392`, workspace `447ef53`.
+
 ## Coordination agent tools redesign: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (a tools redesign from the C5 review: single-purpose tools offered by
