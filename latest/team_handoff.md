@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Two Windows/Unicode follow-ups fixed — 2026-11-22 (Moustafa), done; reservation closed
+
+App `176af6f`. (1) The version fingerprint reads `git status --porcelain -z`. Before, Git quoted
+a new file's path when it had a space or a non-ASCII letter, and that file was never hashed. The
+fingerprint is unchanged for paths Git never quoted. (2) Scorecard settings copies write paths as
+TOML strings (`runner.toml_string`), so a folder name with a letter outside the BMP loads. The 3
+new test cases all fail on `033b033`. App `bfc1f60`: `test_clear_flag_move_the_next_check_and_close`
+moved the check to "this time tomorrow", which the night rule moves to 08:00 when the run is in the
+Beirut evening; it now uses noon. Full suite on Windows: 2,772 pass, 1 fail (that test, which also
+fails without the change); after both commits and rebasing onto haf330's `7ef9cca`, the 50
+affected tests pass. Ruff clean. No paid calls; no dashboard item changes.
+
 ## MB1 records after the live check — 2026-11-22 (Moustafa), done
 
 App `033b033`: `docs/message-bursts.md` and `README.md` now describe the 22 Nov live check (two-message

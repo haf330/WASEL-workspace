@@ -57,6 +57,10 @@ A failing test first for each. No paid calls. **Reserves (app):** `src/wasel_run
 `tests/integration/test_evaluation_scorecard.py`. Not touching haf330's M159 files. Bases: app
 `033b033`, workspace `33f1f8d`.
 
+**Result:** app `176af6f` (both fixes, 3 new test cases, each failing on the old code) and
+`bfc1f60` (a time-of-day test fix found by the full run). Full suite 2,772 pass, 1 fail before
+that test fix. Reservation closed.
+
 ## MB1 records after the 22 Nov live check — intention, 2026-11-22 (Moustafa)
 
 Request: "ok let get to work" (the MB1 record fix offered earlier). The 2026-11-22 live check
