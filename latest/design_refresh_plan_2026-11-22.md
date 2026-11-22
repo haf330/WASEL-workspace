@@ -2,11 +2,14 @@
 
 **Approved** (owner, 2026-11-22: "Approve all eight"): D1–D8 as recommended. D2 revises G8
 (staff-action sections move off home; waiting items stay as "needs you" cards). D5 revises L5
-(real ongoing state may move as well as events). Nothing is built yet.
+(real ongoing state may move as well as events).
 
 Owner, 2026-11-22: "let's focus on enhancing the design. Right now it seems crowded, very verbose,
 not alive (no moving things around), the buttons are not alive. We also need a color palette for
 WASEL", and to use the installed design skills.
+
+Part 2 puts the case list ahead of the route strip on desktop and phones. System holds the
+maintenance pages and actions. Home keeps a short status link and links to active staff queues.
 
 ## What the design skills found
 

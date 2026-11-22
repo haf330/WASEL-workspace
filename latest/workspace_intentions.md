@@ -25,6 +25,10 @@ phone layout. Reserves `operations_page.py`, `case_pages.py`, `http.py`,
 `operations_pulse.py`, `static/lively.js`, their tests and `README.md`.
 Bases: app `8a27ac3`, workspace `6468b98` plus this session's preview record.
 
+**Result:** app `d5814b1` integrates the redesign and saved-check motion after the code review
+fixes. 2,697 passed in the full suite, with the four test-results tests rerun after fixing
+the backlink. The progress map was regenerated at 69 of 107. Reservation closed.
+
 ## Operations home design preview — intention, 2026-11-22 (haf330)
 
 Owner asked to improve the recently edited dashboard UI and use the design skills.

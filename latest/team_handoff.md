@@ -28,7 +28,16 @@ merchant” wording, and the play runner continuing after a refused `step`.
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
 pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 107 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
 
-Application `main` is at `8a27ac3`. Read workspace `main` from Git.
+Application redesign checkpoint is `d5814b1`. Read workspace `main` from Git.
+
+## Operations home design, part 2 — 2026-11-22 (haf330), built; reservation closed
+
+App `d5814b1` puts the case list first, moves maintenance and its actions to System, and
+uses saved checks for home motion. It preserves the review fixes in `8a27ac3`, including the
+live release warning and target totals. Full suite 2,697 passed, then all four test-results
+tests passed after updating the backlink. The synthetic preview was browser-checked at 1280
+and 375 px with Calm. The final home and System responses passed the design checker. No deploy.
+`case_pages.py` and `README.md` are free for Moustafa's staff-action follow-up.
 
 ## Code review fixes — 2026-11-22 (Moustafa), done; reservation closed
 

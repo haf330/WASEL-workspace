@@ -6,10 +6,12 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
-`experiments/design/wasel-soft-ui/SKILL.md` is the coding-agent skill for the operations pages
-soft UI look. `wasel_runtime/operations_pulse.py` reads today's counts, the streak and the latest events for
-the operations pages; `wasel_runtime/static/lively.js` is their one script. `wasel_runtime/case_views.py` reads coordination summaries and case history for the
-operations routes. `case_pages.py` renders the case rows, filter, timeline and the staff action forms;
+`experiments/design/wasel-soft-ui/SKILL.md` records the operations design. `page_style.py` holds
+the shared Route palette. `operations_page.py` renders the home board and the System page.
+`operations_pulse.py` reads today's counts, events and whether a case has a scheduled check.
+`static/lively.js` refreshes the pages and `static/buttons.js` gives action feedback.
+`case_views.py` reads coordination summaries and case history. `case_pages.py` renders the case
+rows, filter, timeline and the staff action forms.
 `case_actions.py` applies the staff actions on one case (staff actions plan step 1).
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,

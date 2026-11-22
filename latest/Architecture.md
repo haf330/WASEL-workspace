@@ -7,6 +7,12 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations home and System (2026-11-22).** The local-only `/operations` route renders the case
+board, counts and activity. `/operations/system` renders the existing maintenance views and takes
+the redirect from their action forms. Both use `page_style.STYLE` and the existing read-only pulse.
+Active work and saved check times drive home motion. Staff flags, Calm and reduced motion suppress
+case motion.
+
 **Staff actions on the case page, step 1 (2026-11-22).** `wasel_runtime.case_actions` adds six
 recorded operations actions on one case (take over, hand back, clear the flag, move the next
 check, close, record the manager's decision), applied under the coordinator's case lock. A hold is
