@@ -135,8 +135,12 @@ as expected (`wasel_steps_total`, `wasel_step_duration_seconds_bucket`, `wasel_f
 `wasel_model_cost_usd_total`, `wasel_model_fallbacks_total`, the gauges); `grafana-load` created
 the dashboard (12 panels), the email contact point, the 08:00 window, the notification policy and
 9 rules, all evaluating healthy and quiet (alerts off). The check left a few invented
-`live_check` points in Grafana. **Still unchecked:** an alert actually firing and its email
-arriving (needs alerts switched on for a test).
+`live_check` points in Grafana. **Alert emails (owner approved the test):** a test batch with
+alerts on and one broken rule waiting fired "a message broke a rule" and its email reached the
+owner; when the batch stopped, "the service stopped" fired about 6 minutes later and its email
+arrived too. That alert was then silenced in Grafana until 2026-11-23 08:55 UTC, when the test's
+alerts-on mark ages out. The other right-away alerts were not set off one by one; they evaluate
+healthy and use the same email path.
 
 ## Costs and risks
 

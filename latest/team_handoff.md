@@ -26,11 +26,11 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 65 of 102 (2026-11-22: tracing, scorecard, Insights and monitoring items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 66 of 102 (2026-11-22: tracing, scorecard, Insights and monitoring items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked except alert emails
+## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked
 
 Owner: "Approve all six" (M1–M6, `latest/monitoring_alerts_plan_2026-11-22.md`). App `5cfa9c2`
 (2,633 pass): Service targets on the operations page (replies within 30 s, model calls after
@@ -40,7 +40,8 @@ Grafana Cloud every minute only when its three keys are set; dashboard and alert
 grafana-load`; alerts gated on `service.monitoring_alerts` (default off). New settings
 `monitoring_grafana`/`monitoring_alerts`; no schema change. Live check on the owner's stack
 (`haf330.grafana.net`): numbers arrive under the expected names; dashboard and 9 rules loaded and
-evaluating healthy, quiet while alerts are off. Unchecked: an alert firing and its email.
+evaluating healthy, quiet while alerts are off. Two alerts fired on purpose and both emails reached
+the owner; "service stopped" is silenced in Grafana until 2026-11-23 08:55 UTC (test leftover).
 
 ## Details-check reminder once per person (M154) — 2026-11-21 (Moustafa), reservation closed
 
