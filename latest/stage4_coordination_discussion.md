@@ -13,6 +13,9 @@ and a rule table records where each rule went (I6). Three short invented worked 
 About 1,500 words per decision (I8). Under `coordination_memory = "points"`, offline first
 (I9). Not now: multi-path voting, sampling changes, "take your time" phrases (I10).
 
+**Built** offline, app `970c2d9` (2,770 pass); departures in the plan's status, rule table in
+`agent_instructions_rule_table_2026-11-22.md`. No live run yet (owner).
+
 ## M157 — the agent's tools are redesigned as separate tools offered by stage, 2026-11-22
 
 Owner: "Approve all nine" (`agent_tools_plan_2026-11-22.md`, T1–T9, after the C5 review). Each

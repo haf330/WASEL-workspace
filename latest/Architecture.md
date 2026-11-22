@@ -30,6 +30,13 @@ words, no message); the investigator carries out a staff-recorded decision throu
 reading disagrees. Hand-back notes reach the agent as `staff_notes` (attributed, not facts). No
 schema change.
 
+**Coordination agent instructions (M158, 2026-11-22).** The points design's decide prompt is
+built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
+the current stage's section, picked by `decision_stage` from the case file (`stage`, and
+`manager_instruction` for a manager task), filled from `points/cards.json`. Reason advice in
+`playbook_advice.json` joins the playbook in the points view only. "Notes" keeps `decide.md` and
+the cards, pinned by a hash test.
+
 **Coordination agent tools (M157, 2026-11-22).** With `coordination_memory = "points"` the
 investigator decides with `investigation/actions.py`: thinking plus one action, chosen from
 separate tool shapes in the existing structured answer (no native function calling).

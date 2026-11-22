@@ -14,7 +14,9 @@ the shared neumorphic admin palette and sidebar styles. `operations_page.py` ren
 rows, filter, timeline and the staff action forms.
 `case_actions.py` applies the staff actions on one case (staff actions plan step 1).
 `coordination/investigation/actions.py` holds the agent's tool shapes, stage lists and tool
-version (M157), with `prompts/decide_tools.md` and `prompts/write_report_points.md`.
+version (M157), with `prompts/write_report_points.md`. `prompts/points/` holds the points
+design's decide prompt by stage and its card text, and `playbook_advice.json` its reason advice
+(M158).
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the

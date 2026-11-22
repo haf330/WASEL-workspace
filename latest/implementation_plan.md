@@ -23,6 +23,12 @@ with the handover summary, clear the flag, move the next check, close with a rea
 manager's decision (picked message or words heard by phone). App `dacfd60`, 2,677 pass (the same 2 fail as on the untouched commit here). One live
 run (USD 0.006). Step 2 (send as staff, re-send the report, check now) is not built.
 
+**Coordination agent instructions (M158, 2026-11-22, app `970c2d9`).** The points design's
+decide prompt is rewritten by stage: about 40–50% shorter, 9 negatives, no rules code enforces,
+the three contradictions gone, three worked examples, reason advice beside the playbook. 27 new
+offline checks; 2,770 pass. Not run on a live model. Next, on the owner's go-ahead: the live
+comparison of the points design (memory, tools, instructions) against notes.
+
 **Coordination agent tools (M157, 2026-11-22, app `e3fcb53`).** Built offline behind the same
 `coordination_memory = "points"` setting: one action per decision from the tools the stage
 offers, a lighter ask, no overlapping tools, a result for every action with a fixed refusal

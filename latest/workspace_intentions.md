@@ -18,6 +18,9 @@ checks only; no paid calls. **Reserves (app):** `investigation/prompts/`, `inves
 new points-only advice data, their tests, `docs/coordination.md`, `README.md`. Bases: app
 `e3fcb53`, workspace `e0c9568`.
 
+**Result:** app `970c2d9` (2,770 pass; 27 new checks). "Notes" prompts unchanged (hash test).
+Rule table written. Departures in the plan's status. No live run. Reservation closed.
+
 ## Coordination agent instructions rewrite: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (after the C4 review, 6/10): rewrite the decider's instructions for the

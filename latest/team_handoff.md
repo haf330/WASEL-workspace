@@ -30,6 +30,15 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent instructions rewrite (M158) — 2026-11-22 (haf330), built offline; reservation closed
+
+App `970c2d9` (2,770 pass): the points design's decide prompt is a shared part plus the current
+stage's section (`investigation/prompts/points/`), about 40–50% shorter, with three worked
+examples and reason advice beside the playbook. "Notes" is unchanged and pinned by a hash test.
+Rule table: `agent_instructions_rule_table_2026-11-22.md`. Not run on a live model. **For
+Moustafa:** prompt snapshots of the points design now differ per stage
+(`runtime_identity()["points_prompts"][card][stage]`).
+
 ## Coordination agent instructions rewrite: plan — 2026-11-22 (haf330), planning only
 
 `latest/agent_instructions_plan_2026-11-22.md`, from the C4 review (6/10): rewrite the decider's

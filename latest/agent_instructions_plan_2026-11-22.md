@@ -1,7 +1,21 @@
 # Coordination agent instructions rewrite — plan, 2026-11-22
 
 **Approved** (owner, 2026-11-22: "Approve all ten"): I1–I10 as recommended. Recorded as M158 in
-`stage4_coordination_discussion.md`. Nothing is built yet.
+`stage4_coordination_discussion.md`.
+
+**Built offline, 2026-11-22** (app `970c2d9`, in the points design; 2,770 tests pass; 27 new
+checks in `test_investigation_instructions.py`). Rule table:
+`agent_instructions_rule_table_2026-11-22.md`. Not run on a live model. Departures:
+- Size: about 1,620–2,250 words per decision (from 3,160–3,620), above the ~1,500 aim. The
+  shared voice (about 320 words) stays whole because questions go out as written, and the delay
+  card keeps its watch-time rules. An offline check holds it under 2,300.
+- Reason advice is in a points-only file beside the playbook (`playbook_advice.json`), not in
+  `playbook.json`, because the playbook is also shown to the frozen "notes" design.
+- The third example depends on the card: a close on a company step for cancellations (which
+  cannot watch), a watched agreed step for delays.
+- The points design has its own per-card text (`prompts/points/cards.json`) with the same facts,
+  since the notes cards name notes-era actions; the M156/M157 points-only prompt files are
+  replaced. Negatives: 9 per prompt, voice included.
 
 Owner, 2026-11-22, after the C4 Agent Personas and Thinking Mechanisms review (6 out of 10):
 "Yes, plan it". This follows the memory redesign (M156) and the tools redesign (M157), both
