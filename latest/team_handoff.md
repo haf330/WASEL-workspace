@@ -51,6 +51,17 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Coordination agent playbook fixes (M159) — 2026-11-22 (haf330), built offline; reservation closed
+
+App `dfbf904`: the shared playbook is fixed for both designs (unique test ids, the delay view as
+data, `when_established` for every cause, neutral wording, advice in `playbook.json`, current
+status lines) with `tests/unit/test_playbook_structure.py`. Both designs' inputs change; the
+"notes" prompts do not. Not run on a live model. **For Moustafa:** test ids `A1`–`A3` (address)
+are now `L1`–`L3` and Wrong Number's `K3` is `K4`; `playbook_advice.json` is gone. Also,
+`test_staff_case_actions.py::test_clear_flag_move_the_next_check_and_close` fails when run after
+21:00 Beirut time, on the unchanged commit too (its expected check time falls outside working
+hours); left untouched, it is in the staff-actions files.
+
 ## Coordination agent playbook fixes: plan — 2026-11-22 (haf330), planning only
 
 `latest/agent_playbook_plan_2026-11-22.md`, from the playbook review (6/10): unique test ids

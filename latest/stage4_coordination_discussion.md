@@ -12,6 +12,8 @@ is; the delay playbook is recorded as used in the simulated plays R150–R158 on
 go-ahead, still a draft for the company (P7). An offline structure check (P8). No new causes or
 reasons until T009 (P9). One change on `main`, offline first (P10).
 
+**Built** offline, app `dfbf904`; departures in the plan's status. No live run yet (owner).
+
 ## M158 — the decider's instructions are rewritten for the points design, 2026-11-22
 
 Owner: "Approve all ten" (`agent_instructions_plan_2026-11-22.md`, I1–I10, after the C4

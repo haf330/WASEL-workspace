@@ -53,6 +53,10 @@ new causes or reasons. Offline tests only; no paid calls. **Reserves (app):**
 `investigation/agent.py`, their tests, `docs/coordination.md`, `README.md`. Bases: app
 `970c2d9`, workspace `2226a43`.
 
+**Result:** app `dfbf904` (rebased on Moustafa's docs-only `033b033`); 8 new structure checks;
+2,778 pass, 1 fail that also fails on the unchanged commit (see the handoff). "Notes" prompts
+unchanged. README reviewed, no change needed. Departures in the plan's status. Reservation closed.
+
 ## Coordination agent playbook fixes: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (after the playbook review, 6/10). Write

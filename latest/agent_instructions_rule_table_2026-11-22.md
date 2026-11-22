@@ -78,6 +78,9 @@ unchanged.
 | "Speed and few messages are not quality goals" | Replaced by the question budget: 3 per person, most important first |
 | Missing trip feasibility or next-delivery limits are no reason to keep asking | cancellation card `done`, unchanged in meaning |
 
+M159 (2026-11-22) moved the "No Answer" advice from `playbook_advice.json` into `playbook.json`,
+shown in both designs.
+
 ## Dropped
 
 | Old rule | Why |

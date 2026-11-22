@@ -34,8 +34,13 @@ schema change.
 built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
 the current stage's section, picked by `decision_stage` from the case file (`stage`, and
 `manager_instruction` for a manager task), filled from `points/cards.json`. Reason advice in
-`playbook_advice.json` joins the playbook in the points view only. "Notes" keeps `decide.md` and
-the cards, pinned by a hash test.
+Reason advice is part of the playbook (M159). "Notes" keeps `decide.md` and the cards, pinned by
+a hash test.
+
+**Playbooks (M159, 2026-11-22).** `playbook_for` and `delay_playbook_for` build both views from
+the same parts as data: each cause's `when_established` action plus the playbook's `then`, test
+ids that never repeat a core point's id, and the delay-only causes with ids and real roles.
+`tests/unit/test_playbook_structure.py` checks the files.
 
 **Coordination agent tools (M157, 2026-11-22).** With `coordination_memory = "points"` the
 investigator decides with `investigation/actions.py`: thinking plus one action, chosen from

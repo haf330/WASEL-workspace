@@ -1,7 +1,20 @@
 # Coordination agent playbook fixes — plan, 2026-11-22
 
 **Approved** (owner, 2026-11-22: "Approve all ten"): P1–P10 as recommended. Recorded as M159 in
-`stage4_coordination_discussion.md`. Nothing is built yet.
+`stage4_coordination_discussion.md`.
+
+**Built offline, 2026-11-22** (app `dfbf904`; 8 new structure checks in
+`tests/unit/test_playbook_structure.py`; 2,778 pass, 1 unrelated fail, see the handoff). The
+"notes" prompts are unchanged; both designs read the fixed playbook. Departures:
+- Besides the address tests, Wrong Number's call test is renamed `K3` to `K4`: it asked a
+  different question from No Answer's `K3`, and an id now means one question.
+- `when_established` holds the action only; each playbook's `then` adds its next step (report
+  for a cancellation, the delay report or watch rules for a delay). The delay-only causes follow
+  the same form, so the postponed cause's old "report if … watch only …" text now comes from the
+  delay `then`.
+- The delay view's first step becomes the test `E0` (the current holder's own account, from the
+  driver or branch staff), like the cancellation view.
+- The "Pattern D …" note is dropped from the delay file's matching reasons list.
 
 Owner, 2026-11-22, after the playbook and causes review (6 out of 10): "Yes, plan it". This
 follows the memory (M156), tools (M157) and instructions (M158) work, built offline behind
