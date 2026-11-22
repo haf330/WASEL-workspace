@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff actions step 1: two fixes from the second review — intention and reservation, 2026-11-22 (Moustafa)
+
+Owner: "Yes, fix both" (`experiments/reviews/2026-11-22-staff-plan-review.md` points 1 and 2).
+Hand back drops only missed reminders; other missed checks run as usual after hand back (revises
+the earlier "drop missed checks" choice). "Move the next check" moves a person's reminder and its
+final check together, keeping their order, with the night rule applied. **Reserves (app):**
+`case_actions.py`, `tests/integration/test_staff_case_actions.py`. Wording in `case_pages.py` and
+`README.md` waits for haf330's reservation. Bases: app `8a27ac3`, workspace `6468b98`+.
+
 ## Operations home design, part 2 — intention and reservation, 2026-11-22 (haf330)
 
 Owner asked to improve the dashboard. Moustafa's review reservation is closed.
