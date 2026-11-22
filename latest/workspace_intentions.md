@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Lively, animated dashboard style: plan — intention, 2026-11-22 (haf330)
+
+Plan (not build) the "lively, animated" style the owner asked for on 2026-11-20 for the
+operations pages (`/operations`, case list and page, Insights, Ratings, Test results): which
+touches first, whether to add JavaScript and how pages update live, the rows/cards switch, the
+real events motion follows, accessibility, phone width and performance, and how it is tested.
+Presentation only: no behaviour or data change, no model calls. Write
+`lively_dashboard_plan_2026-11-22.md` with choices for the owner; no app code. Bases: app
+`7534aa9`, workspace `c3b8bb9`.
+
 ## Rating on the case page: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (T1–T5 in `case_rating_plan_2026-11-22.md`). Build message ratings
