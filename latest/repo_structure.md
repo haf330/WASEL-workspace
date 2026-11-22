@@ -12,7 +12,7 @@ the shared neumorphic admin palette and sidebar styles. `operations_page.py` ren
 `static/lively.js` refreshes the pages and `static/buttons.js` gives action feedback.
 `case_views.py` reads coordination summaries and case history. `case_pages.py` renders the case
 rows, filter, timeline and the staff action forms.
-`case_actions.py` applies the staff actions on one case (staff actions plan step 1).
+`case_actions.py` applies the staff actions on one case (staff actions plan steps 1 and 2).
 `coordination/investigation/actions.py` holds the agent's tool shapes, stage lists and tool
 version (M157), with `prompts/write_report_points.md`. `prompts/points/` holds the points
 design's decide prompt by stage and its card text (M158). `playbook.json`, `delay_playbook.json`

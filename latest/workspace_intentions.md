@@ -96,6 +96,11 @@ reasons only), `wasel_core/coordination/tools.py` (wake names, staff tag in the 
 `tests/integration/test_staff_case_actions.py`; `README.md`. Bases: app `7373561`, workspace
 `46f9683`.
 
+**Result:** app `f027aa5` (rebased onto M161 `c8a751a`); also added
+`CaseCoordinator.company_history`. 7 new tests fail before the change; full suite 2,793 pass;
+113 affected tests pass after the rebase; browser-checked with invented data. Dashboard item
+green, 70/108. No paid calls. Reservation closed.
+
 ## Staff actions step 2: settle review points 3–5 — intention, 2026-11-22 (Moustafa)
 
 Request: "we've got usage to spare let's work", then "Staff step 2 decisions". Check review points

@@ -65,6 +65,10 @@ fails before the change; then the three actions in `case_actions.py` and `case_p
 question is not an agent question, so a reply to it is not counted against a point. Before
 building, check that no one has reserved the coordination files it touches.
 
+**Step 2 result (2026-11-22, Moustafa's session).** Built in app `f027aa5` as settled above:
+send as staff, re-send the report, check now. 7 new tests fail before the change; full suite
+2,793 pass; browser-checked with invented data. Offline only (S8); no live run.
+
 ## What is there today
 
 - The case page (`case_pages.py`) can be read and rated. It has no case actions.

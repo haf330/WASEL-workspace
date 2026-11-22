@@ -26,9 +26,24 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 69 of 108 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 70 of 108 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added; staff actions step 2 green).
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
+
+## Staff actions step 2 built — 2026-11-22 (Moustafa), done; reservation closed
+
+App `f027aa5` (rebased onto your M161 `c8a751a`). Send as staff (only while taken over, as
+typed, no reply reminder; held like the agent's messages for a merchant placing an order, and
+the result and timeline say so), re-send the report (once an hour; refused while its first
+send is unsent, or after a newer reply or company step; restarts the manager's checks), check
+now (new wake reason `check_now`; refused while held, agent off, a wake waiting, or within 10
+minutes). 7 new tests fail before the change; full suite 2,793 pass, 0 fail; browser-checked
+with invented data. Offline only (S8). **For haf330:** staff messages have keys starting
+`staff:`; `live_checks` and `ratings` skip them, and the agent's case file marks them
+`sent_by: staff` (`CaseTools.observation`). New `WakeReason.CHECK_NOW` is in `LOOK_AFRESH`
+and the new `STAFF_WAKES` (a newer company step is checked first), and new
+`CaseCoordinator.company_history(case)` reads the order now. Known limit: in the points design a
+staff question is not an agent question, so its reply is not counted against a point.
 
 ## Staff actions step 2: review points 3–5 settled — 2026-11-22 (Moustafa), planning only
 

@@ -30,6 +30,17 @@ words, no message); the investigator carries out a staff-recorded decision throu
 reading disagrees. Hand-back notes reach the agent as `staff_notes` (attributed, not facts). No
 schema change.
 
+**Staff actions on the case page, step 2 (2026-11-22, S3, S4, S8, S10–S12).** Three more case
+actions in `case_actions`: send as staff (`CaseMessenger.send` with a `staff:` key and no
+follow-up plan, so no reply reminder; the merchant outbox holds it like the agent's messages),
+re-send the report (the saved report text under `staff:report:<proposal>:<n>`, then
+`schedule_silence(..., restart=True)` for the manager; refused when the first send is in
+`unsent_outbound()`, within an hour, or when an inbound message or a company step
+(`CaseCoordinator.company_history`) is newer than the report), and check now (a `WAKE` with
+`check_now`, one of the coordinator's `STAFF_WAKES` that check a newer company step first).
+`live_checks` and `ratings` skip `staff:` messages; `CaseTools.observation` marks them
+`sent_by: staff`. Offline only; no schema change.
+
 **Coordination agent instructions (M158, 2026-11-22).** The points design's decide prompt is
 built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
 the current stage's section, picked by `decision_stage` from the case file (`stage`, and

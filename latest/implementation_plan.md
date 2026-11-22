@@ -21,7 +21,8 @@ accepted, S5 (b) is M155; hand back note optional, missed checks dropped at hand
 manager flag, one fresh agent wake, "held too long" after 2 hours. Built: take over / hand back
 with the handover summary, clear the flag, move the next check, close with a reason, record the
 manager's decision (picked message or words heard by phone). App `dacfd60`, 2,677 pass (the same 2 fail as on the untouched commit here). One live
-run (USD 0.006). Step 2 (send as staff, re-send the report, check now) is not built.
+run (USD 0.006). Step 2 (send as staff, re-send the report, check now; S10–S12) built in app
+`f027aa5`, offline-tested and browser-checked; no live run (S8).
 
 **Coordination agent playbooks (M159, 2026-11-22, app `dfbf904`).** The shared playbook is
 fixed for both designs: unique test ids (the address tests no longer hide behind core points),
