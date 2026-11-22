@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Rating on the case page plan — 2026-11-22 (haf330), waiting for the owner
+
+Plan only: `latest/case_rating_plan_2026-11-22.md`. Staff rate the grader's four pass/fail marks
+(revises the 2026-11-20 "1–5" wording), tick what went wrong on a case from a closed list, a
+"To rate" list of up to 5 a day, a Ratings page with agreement (and kappa) against the grader and
+between people, grader runs on demand (paid), append-only schema 33, ratings sent to Langfuse,
+the 30 spreadsheet ratings imported. Choices T1–T5 open.
+
 ## Controls and release gate — 2026-11-22 (haf330), built and live-checked
 
 Owner: "Approve all six" (R1–R6, `latest/controls_release_gate_plan_2026-11-22.md`). App `2791e37`

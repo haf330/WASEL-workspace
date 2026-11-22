@@ -14,6 +14,8 @@ monitoring dashboard). Write a plan from `evaluation_and_dashboard_plan_2026-11-
 choice 2 (accepted: rate on our case page, copied to Langfuse) and C9 gap 6 (a second rater),
 with choices for the owner. Planning only. Bases: app `2791e37`, workspace `62d6c13`.
 
+**Result:** plan written, `case_rating_plan_2026-11-22.md`; choices T1–T5 wait for the owner.
+
 ## Controls and release gate: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all six" (R1–R6 in `controls_release_gate_plan_2026-11-22.md`). Build one version
