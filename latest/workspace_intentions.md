@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Soft UI look for the operations pages — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "approve, and still, adapt the UI skill to WASEL, maybe do something inspired by this
+screenshot" (a neumorphic smart-home dashboard: one soft grey-blue surface, raised cards with
+paired light and dark shadows, large radius, small spaced capital labels, big numbers, one warm
+orange accent, inset tracks and pill controls). S1–S9 were already recorded by Moustafa's
+session, which is building staff actions step 1 and holds `case_pages.py`, `case_views.py`,
+`http.py`, `README.md` and others; this work does not touch them. Write a WASEL version of the
+neumorphism skill (reusable, in `experiments/design/`), then restyle through the shared base
+style only. Presentation only. Keeps the calm rule: "needs you" stays red, labelled and still;
+text contrast at least WCAG AA. **Reserves (app):** `operations_page.py` (style only),
+`insights_page.py`, `ratings_page.py`, `test_results_page.py` (style only),
+`tests/integration/test_operations_lively.py`. Bases: app `2b2900f`, workspace `e6ecf1b`.
+
 ## Staff actions step 1 (sends nothing): build — intention and file reservation, 2026-11-22 (Moustafa)
 
 Owner (Moustafa's session): "Yes, all nine" (S1–S9), and on the four gaps: decision wakes the
