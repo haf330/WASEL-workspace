@@ -156,8 +156,9 @@ examples/whatsapp-test.toml`, USD 0.083, run `f980a73d`. The run's fingerprint m
 service's (`7877d1e43431`, commit `2791e37`). 7 of 9 passed; no message rule broken. Failed:
 no-answer-bad-hour (driver asked 3 times, limit 2) and d5-delay-holder-cannot-act-manager-decides
 (ended open with no report; merchant asked 3 times, limit 1), both known agent problems. Verdict:
-**passes** as a first release (nothing to be worse than; failures listed). Not released: making it
-the baseline is the owner's call. Pickup and geography have no quick-set stories, so the gate does
+**passes** as a first release (nothing to be worse than; failures listed). **Released** as the
+first baseline (owner, 2026-11-22: "Yes, release it"), in the `whatsapp-test` database, by
+`releases.release` with the gate passing (no override). Pickup and geography have no quick-set stories, so the gate does
 not test them.
 
 ## Costs and risks

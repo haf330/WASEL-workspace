@@ -41,7 +41,8 @@ setting (default off) keeps an unreleased version's agent off; 24-hour rollback 
 `consider-going-back` Grafana alert (loaded). Departure: switched off, cases still open (shown in
 "needs you") but the agent takes no step. For Moustafa: schema 32 needs `db-upgrade`;
 `Operations.act` takes an optional `detail`. Real candidate run (USD 0.083): fingerprints match, 7 of 9,
-no rule broken, verdict passes as a first release; not released yet (owner's call).
+no rule broken, verdict passes as a first release; released as the first baseline (owner) in
+the `whatsapp-test` database.
 
 ## Monitoring and alerts — 2026-11-22 (haf330), built and live-checked
 
