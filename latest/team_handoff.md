@@ -51,6 +51,13 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Points design live smoke check — 2026-11-22 (haf330)
+
+One live try of `no-answer-bad-hour` with the points design (USD 0.014): ended with a report,
+failed only the question budget (driver 3, limit 2), as the "notes" runs did. No correction
+rounds or refused actions. Two memory-writer faults found, not yet fixed:
+`experiments/scorecard/runs/2026-11-22-points-smoke.md`.
+
 ## Test results show the coordination design — 2026-11-22 (haf330), done; reservation closed
 
 App `7ef9cca`: a scorecard run's stamp records `coordination_memory`, and the Test results

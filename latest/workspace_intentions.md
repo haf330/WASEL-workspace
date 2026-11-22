@@ -15,6 +15,12 @@ wording grades. About USD 0.03. Read the whole transcript and the case records; 
 in this task. A temporary points copy of `examples/simulator.toml` is removed after the run.
 Bases: app `7ef9cca`, workspace `3dbf5e0`.
 
+**Result:** USD 0.014. Ended correctly with a report; failed only the question budget (driver 3,
+limit 2), like the earlier "notes" runs (3, 3, 4). Mechanics worked: no correction rounds, no
+refused actions, every memory quote accepted. Two memory-writer faults found (an unasked point
+marked vague; "unavailable" from someone who could not know). Record:
+`experiments/scorecard/runs/2026-11-22-points-smoke.md`. Temporary settings file removed.
+
 ## Test results page shows the coordination design — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, add it". The Test results page labels a run by app commit and prompt version only,
