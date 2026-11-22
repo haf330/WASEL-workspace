@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Design refresh, part 1 (outside Moustafa's files): build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all eight" (D1–D8), "Start the free parts now", and yes to downloading Nunito Sans
+(31 KB, OFL) and about 20 Lucide icons (ISC) into the app ("and maybe download anything you see
+could make the overall thing better"). Build now: the Route palette, responsive buttons, font and
+icons in a new shared style; the case list and case page (fewer words, blanks for "—", short times,
+icons); Insights, Ratings and test-run pages on the new style. The home page, System page and the
+motion for ongoing work follow after Moustafa's review fixes are pushed (he holds
+`operations_page.py`, `operations_pulse.py`, `static/lively.js`, `README.md`). **Reserves (app):**
+new `page_style.py`, new `icons.py`, new `static/fonts/` and `static/icons/`, `http.py` (asset
+route, base style), `case_pages.py`, `insights_page.py`, `ratings_page.py`, `test_results_page.py`,
+new `tests/integration/test_operations_design.py`. Bases: app `dacfd60`, workspace `9acdaeb`.
+
 ## Design refresh for the operations pages: plan — intention, 2026-11-22 (haf330)
 
 Owner: "focus on enhancing the design" (crowded, verbose, not alive, dead buttons, needs a WASEL
