@@ -87,7 +87,8 @@ rounds or refused actions. Two memory-writer faults found, fixed offline in app 
 (`vague` only for a point the sender was asked about; `unavailable` only from someone who could
 know): `experiments/scorecard/runs/2026-11-22-points-smoke.md`. Re-run live (USD 0.013): the
 number question is gone; driver still 3, now the playbook's own path for calls at a bad hour,
-against the story's budget of 2 (owner decision pending).
+against the story's budget of 2; owner raised it to 3 (M160). Third run passed (USD 0.013;
+driver 3, merchant 1, no 4th question).
 
 ## Test results show the coordination design — 2026-11-22 (haf330), done; reservation closed
 

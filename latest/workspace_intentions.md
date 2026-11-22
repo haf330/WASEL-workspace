@@ -14,6 +14,10 @@ live, points design (4 rounds per person; story driver budget 3), checks only, a
 Read the transcript and records; no agent change. Temporary settings copy removed after. Bases:
 app `7373561`, workspace `c5076cf`.
 
+**Result:** passed (USD 0.013): report ending, driver 3, merchant 1, no 4th question. One
+`reply_pending` refusal, then a wait. One unneeded driver question ("did you go to the
+address?"). Recorded in `experiments/scorecard/runs/2026-11-22-points-smoke.md`.
+
 ## phone-driver-used-old-number driver budget to 3 — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, raise it". The story's driver budget 2 to 3 (the playbook's path for "called another
