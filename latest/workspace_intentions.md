@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Operations home design preview — intention, 2026-11-22 (haf330)
+
+Owner asked to improve the recently edited dashboard UI and use the design skills.
+Interpret the target as `/operations`. Apply approved D1–D8 to a local preview and
+check desktop and phone layouts. Moustafa's review fixes still reserve the shared
+home files, so this session's preview stays under ignored `scratch/`. Bases after
+sync: app `37a9b16`, workspace `f418da0`.
+
 ## Design refresh, part 1 (outside Moustafa's files): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all eight" (D1–D8), "Start the free parts now", and yes to downloading Nunito Sans
