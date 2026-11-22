@@ -46,6 +46,22 @@ account, which number, then a call request: 3); not changed, owner to decide. Al
 Number has no "time of the call" test though `phone-label-wrong-nobody-answers` needs one. The
 other over-budget runs were over-asking, not the playbook. Not run live. Reservation closed.
 
+## Staff actions step 2: build — intention and file reservation, 2026-11-22 (Moustafa)
+
+Request: "Yes, build it" (step 2 of `staff_case_actions_plan_2026-11-22.md`, S3, S4, S8, S10–S12).
+Send as staff (only while taken over; no reply reminder; held like the agent's messages for a busy
+merchant and shown as waiting; tagged `staff:` so quality checks and ratings skip it and the agent
+sees it as sent by staff), re-send the report (while it waits and was sent; refused while its
+first send is unsent, within an hour of the last send, or when a newer company step or reply
+exists; restarts the manager's checks), check now (not held, agent on; no double wake; once per
+10 minutes; a new `check_now` wake reason). A failing test first for each rule; offline, scripted
+models and the pretend channel; no paid calls. **Reserves (app):** `wasel_runtime/case_actions.py`,
+`case_pages.py`, `case_views.py`, `http.py` (case action fields), `live_checks.py`, `ratings.py`;
+`wasel_core/domain/coordination.py` (`WakeReason`), `wasel_core/coordination/agent.py` (staff wake
+reasons only), `wasel_core/coordination/tools.py` (wake names, staff tag in the message view);
+`tests/integration/test_staff_case_actions.py`; `README.md`. Bases: app `7373561`, workspace
+`46f9683`.
+
 ## Staff actions step 2: settle review points 3–5 — intention, 2026-11-22 (Moustafa)
 
 Request: "we've got usage to spare let's work", then "Staff step 2 decisions". Check review points
