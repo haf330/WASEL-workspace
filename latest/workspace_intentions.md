@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## phone-driver-used-old-number driver budget to 3 — intention, 2026-11-22 (haf330)
+
+Owner: "Yes, raise it". The story's driver budget 2 to 3 (the playbook's path for "called another
+number": the account, which number, then a call request), as an owner-approved exception in
+`evaluation/limits.py`. Offline tests only. **Reserves (app):** that story file and
+`evaluation/limits.py`. Bases: app `eb0f866`, workspace `c9c2a84`.
+
 ## Story budget, other clashes, and a 4th question per person — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "raise it to 3, also check if this issue is also somewhere else", and "give the agent a
