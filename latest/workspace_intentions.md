@@ -19,6 +19,13 @@ below the playbook's own path; report, change nothing else without the owner. (3
 `investigation/prompts/points/decide.md`, their tests, `docs/coordination.md`. Bases: app
 `b951428`, workspace `6445a97`.
 
+**Result:** app `eb0f866` (2,786 pass; also `evaluation/limits.py`, where the story is now an
+owner-approved exception). Recorded as M160. Budget check of the other stories: one more clash,
+`phone-driver-used-old-number` (driver 2, but the playbook's path for "called another number" is
+account, which number, then a call request: 3); not changed, owner to decide. Also a gap: Wrong
+Number has no "time of the call" test though `phone-label-wrong-nobody-answers` needs one. The
+other over-budget runs were over-asking, not the playbook. Not run live. Reservation closed.
+
 ## Staff actions step 2: settle review points 3–5 — intention, 2026-11-22 (Moustafa)
 
 Request: "we've got usage to spare let's work", then "Staff step 2 decisions". Check review points

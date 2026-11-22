@@ -63,6 +63,13 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## A 4th question per person, one story budget (M160) — 2026-11-22 (haf330), offline; reservation closed
+
+App `eb0f866`: points design allows 4 question rounds per person (was 3); `no-answer-bad-hour`
+allows the driver 3 (an owner-approved exception in `evaluation/limits.py`). Story and real-case
+limits otherwise unchanged. Open for the owner: `phone-driver-used-old-number` has the same
+clash (driver 2, playbook path 3). **For Moustafa:** `STORY_EXCEPTIONS` gained one entry.
+
 ## Points design live smoke check — 2026-11-22 (haf330)
 
 One live try of `no-answer-bad-hour` with the points design (USD 0.014): ended with a report,

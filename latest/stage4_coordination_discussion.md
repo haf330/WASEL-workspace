@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M160 — a 4th question per person, and one story's driver budget, 2026-11-22
+
+Owner, after the points design's live re-run: "i would like to raise it to 3" (the
+`no-answer-bad-hour` story's driver budget, 2 to 3: the playbook's path for calls at a bad hour
+is the driver's account, the call time, and whether they can come when the customer can), and
+"give the agent a small space for a 4th question per person and we would see if he would use it
+or not in general". Revises AM4 (M156): 4 question rounds per person before the report in the
+points design (was 3); the case safety stop stays at 8. Story budgets and the real-case question
+limits (`evaluation/limits.py`) are unchanged apart from that one story, so a 4th question still
+shows as over a limit. Built in app `eb0f866`, offline only.
+
 ## M159 — the playbook is fixed for both designs, 2026-11-22
 
 Owner: "Approve all ten" (`agent_playbook_plan_2026-11-22.md`, P1–P10, after the playbook
