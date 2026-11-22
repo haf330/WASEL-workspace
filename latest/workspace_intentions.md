@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Design refresh for the operations pages: plan — intention, 2026-11-22 (haf330)
+
+Owner: "focus on enhancing the design" (crowded, verbose, not alive, dead buttons, needs a WASEL
+palette; use the installed design skills). Review with `impeccable` and `ui-ux-pro-max`, show
+palette options, and write `design_refresh_plan_2026-11-22.md` with choices. Planning only.
+Bases: app `d2eff42`, workspace `982532e`.
+
+**Result:** plan written; choices D1–D8 wait for the owner. D2 would revise G8 and D5 would
+revise L5.
+
 ## Fix the 22 Nov code review findings — intention and file reservation, 2026-11-22 (Moustafa)
 
 Owner (Moustafa's session): "if it is safe to work on go ahead yes", on the 11 findings in

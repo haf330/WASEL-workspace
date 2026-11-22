@@ -62,6 +62,14 @@ Points it does not settle, for the owner with S1–S9; suggestions only, nothing
 On S5 (b): accepting it seems reasonable, but show such decisions as "said by phone, recorded by
 (name)". Also from this session: resynced to app `2b2900f`; local database upgraded to schema 33.
 
+## Design refresh: plan — 2026-11-22 (haf330), planning only
+
+`latest/design_refresh_plan_2026-11-22.md`: Route palette (blue actions, orange moving, red only
+for "needs you"), a calm home with a new System page, fewer words, responsive buttons, motion
+for real ongoing state, Nunito Sans and line icons. Choices D1–D8 wait for the owner. **For
+Moustafa:** D2 would move the staff-action sections off the home page, revising your G8. Nothing
+in `case_pages.py` changes until your staff actions step 1 lands.
+
 ## Soft UI look — 2026-11-22 (haf330), built
 
 Owner: "adapt the UI skill to WASEL, maybe do something inspired by this screenshot". App
