@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent playbook and causes review — intention, 2026-11-22 (haf330)
+
+Owner: "now we went over all these, we still have to see the playbook, causes and such these
+files". Review the investigator's playbooks, causes, tests and role limits the same way as
+memory, tools and instructions. Reading and judging only; no code or paid calls. Bases: app
+`970c2d9`, workspace `f2a664e`.
+
 ## Coordination agent instructions rewrite (M158): build, offline only — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build it" (I1–I10 of `agent_instructions_plan_2026-11-22.md`). Rewrite the points
