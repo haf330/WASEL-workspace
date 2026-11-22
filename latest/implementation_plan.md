@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Lively dashboard style, step A (2026-11-22).** Owner approved L1–L8
+(`lively_dashboard_plan_2026-11-22.md`). Step A is built: a shared top bar and colours on the
+operations pages, today's counts and streak, the pipeline strip, a stage track on each case, and
+rows or cards (app `6f1d033`, 2,664 pass). No scripts or motion yet. Browser-checked at desktop and phone. Next: step B, live
+motion from real events.
+
 **Operations case views (G8, 2026-11-21).** Staff can filter the open cases and read a
 single case's timeline. Offline S4 browser verification covers the list, Needs you filter
 and case page at desktop and phone widths. Ratings and staff case actions remain deferred.

@@ -7,6 +7,11 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations look, step A (2026-11-22).** `operations_pulse.today()` reads today's counts and
+the streak from saved cases, their trace and `operations_actions`, and writes nothing.
+`case_pages` draws the stage track, rows or cards, the pipeline strip and the shared top bar.
+The view choice comes from `?view=` or the `wasel_cases_as` cookie. There are still no scripts.
+
 **Coordination case views (G8, 2026-11-21).** The operations page reads open cases from
 the application database, including when the coordinator is offline. The detail view joins
 case-scoped words, company steps, decisions and proposals from saved records. Trace links

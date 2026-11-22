@@ -26,9 +26,18 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 104 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate and rating items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 67 of 105 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating and lively-style items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
+
+## Lively dashboard step A — 2026-11-22 (haf330), built
+
+Owner: "Yes, build step A". App `6f1d033` (2,664 pass). It adds a shared top bar and colours on
+the five operations pages, and today's counts with a streak of days where every closed case
+needed no person (new read-only `operations_pulse.py`). It also adds a pipeline strip, a stage
+track on each case, and the case list as rows or cards (`?view=`, kept in a cookie). There is
+no script or motion yet. For Moustafa: no schema change. A needs-you test now checks only the
+case list section, because the strip above it shows every open case. Next: step B (live motion).
 
 ## Lively dashboard style: plan — 2026-11-22 (haf330), planning only
 

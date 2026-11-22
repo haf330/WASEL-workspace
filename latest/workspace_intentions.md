@@ -19,6 +19,9 @@ look for the five operations pages. Presentation only, read-only counts, no scri
 `operations_pulse.py` (counts and streak), their tests, `README.md`. Bases: app `7534aa9`,
 workspace `3bf163d`.
 
+**Result:** app `6f1d033` (2,664 pass), browser-checked at desktop and phone. Cards have no
+"latest event" line until step B. Steps B and C are not built. Reservation closed.
+
 ## Lively, animated dashboard style: plan — intention, 2026-11-22 (haf330)
 
 Plan (not build) the "lively, animated" style the owner asked for on 2026-11-20 for the

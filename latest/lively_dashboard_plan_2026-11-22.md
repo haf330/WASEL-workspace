@@ -154,6 +154,16 @@ route and the script file), a new `operations_pulse.py` (counts, events, streak)
 script file, their tests, `README.md`. Workspace: the demo under `scratch/`. Reserved when the
 build is approved.
 
+## Status
+
+**Step A built 2026-11-22** (owner: "Yes, build step A"; app `6f1d033`, 2,664 pass). New `wasel_runtime/operations_pulse.py`
+reads today's counts and the streak. `case_pages.py` draws the stage track, rows or cards, the
+pipeline strip and the shared top bar on all five pages. 9 new tests. The view choice is kept in
+a cookie on the server, not in browser storage (no script yet). Browser-checked at desktop and
+phone width with no sideways scroll. Two departures: the cards have no "latest event" line yet
+(it comes with step B's events), and the streak looks back at most 60 days. Steps B and C are
+not built.
+
 ## Choices to approve
 
 | | Choice | Recommended |
