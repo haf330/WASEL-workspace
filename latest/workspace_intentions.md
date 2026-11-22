@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Operations home design, part 2 — intention and reservation, 2026-11-22 (haf330)
+
+Owner asked to improve the dashboard. Moustafa's review reservation is closed.
+Integrate the local home and System preview on `main`, preserve live review fixes,
+finish the approved small presentation effects, and verify routes, controls and
+phone layout. Reserves `operations_page.py`, `case_pages.py`, `http.py`,
+`operations_pulse.py`, `static/lively.js`, their tests and `README.md`.
+Bases: app `8a27ac3`, workspace `6468b98` plus this session's preview record.
+
 ## Operations home design preview — intention, 2026-11-22 (haf330)
 
 Owner asked to improve the recently edited dashboard UI and use the design skills.
