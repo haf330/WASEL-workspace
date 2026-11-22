@@ -30,6 +30,18 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Code review of the points design (M156–M158) — 2026-11-22 (Moustafa), review only
+
+App `970c2d9`, 7 of 10: `experiments/reviews/2026-11-22-points-design-review.md`. **For haf330,
+before the first live points run:** (1) when a branch holds the parcel, questions are saved under
+`branch_staff` but the limits count `parcel_holder`, so the holder is never limited (probe: 4
+questions to one staff contact, `ask` still offered); questions to the Branch Manager as fallback
+are not counted at all. (2) `points.fold` counts "one follow-up" across everyone, not per person.
+(3) Owner question: one person's "I don't know" closes a point others in `who` could answer, and
+code does not check that a quote's sender is in `who`. Probes in
+`experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
+change, no paid call; nothing reserved.
+
 ## Coordination agent instructions rewrite (M158) — 2026-11-22 (haf330), built offline; reservation closed
 
 App `970c2d9` (2,770 pass): the points design's decide prompt is a shared part plus the current

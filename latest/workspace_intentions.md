@@ -15,6 +15,10 @@ Reading and judging only; no app edits, no paid calls; may run the existing offl
 Output: `experiments/reviews/2026-11-22-points-design-review.md` and a handoff entry for haf330.
 Bases: app `970c2d9`, workspace `fa5cbe6`.
 
+**Result:** 7 out of 10; two limit bugs and one design question, each confirmed by an offline probe
+(`experiments/reviews/2026-11-22-points-design-probes.py`). The design's own 75 tests pass. App
+untouched (probe copy removed); no paid calls.
+
 ## Coordination agent playbook and causes review — intention, 2026-11-22 (haf330)
 
 Owner: "now we went over all these, we still have to see the playbook, causes and such these
