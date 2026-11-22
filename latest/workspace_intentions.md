@@ -7,6 +7,25 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## MB1 live check: two-message approval and mid-turn arrival — intention, 2026-11-22 (Moustafa)
+
+Owner asked to live-check the two untested MB1 message-burst cases from `WASEL/docs/message-bursts.md`
+and the "Message bursts" dashboard item under decisions B1–B8:
+1. Run an isolated service with `--test-chat`, its own settings, databases, usage directory and port
+   under ignored `scratch/` so it cannot clash with any service another session is running.
+2. Play one English and one Arabic order to the review step and approve each split across two messages.
+3. Play another order and send a correction while the agent is still working on its reply (checking
+   mid-turn arrival under B5/B6).
+4. Quote all sent/received messages verbatim; report reply count, confirmation count, order details,
+   saved turn records and traces; fix with a test and replay once only if a fault against B1–B8
+   appears in unheld files.
+Constraints: stop and ask before spending over USD 0.10, adding any new rule, or editing files held
+by other sessions (`case_actions.py`, `test_staff_case_actions.py`, or any workspace files dirty
+from another session). Out of scope now: coordination decision re-check and real message channel.
+Bases: app `8a27ac3` (local working tree; unrelated edits in `case_actions.py` and
+`test_staff_case_actions.py` untouched; remote `d5814b1` not pulled over dirty tree),
+workspace `b140aa1`.
+
 ## Staff actions step 1: two fixes from the second review — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner: "Yes, fix both" (`experiments/reviews/2026-11-22-staff-plan-review.md` points 1 and 2).
