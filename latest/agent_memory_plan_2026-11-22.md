@@ -1,6 +1,7 @@
 # Coordination agent memory redesign — plan, 2026-11-22
 
-**Status:** plan only; choices AM1–AM9 wait for the owner. Nothing is built.
+**Status:** plan only. AM9 approved (owner, 2026-11-22: "agreed"). AM4 discussed (per person or
+per case), see below. AM1–AM3 and AM5–AM8 wait for the owner. Nothing is built.
 
 Owner, 2026-11-22: "this is the time for the redesign and improvements of the agent", then a
 read-through from the root, a review against the course chapter C6 Agent Memory ("are we good
@@ -105,6 +106,14 @@ cited that changes it. The decider can ask to reopen it, but must cite that mess
 follow-up per point per person; at most 3 questions per person before the report, after which
 the point is marked unavailable and goes into the report. Revises "no limit for now"
 (2026-11-04). *Alternative:* point guards only, with no per-person cap.
+*Per person or per case (owner asked, 2026-11-22).* Recommended: **per person**, because that
+is where the burden lands (one driver getting six questions). It also matches the approved
+story budgets (driver 2–3, merchant 1–2, staff 2), and a case with more people does not starve
+one person to question another. A per-case limit would force those trade-offs. The point guards
+already bound the case as a whole (each point is asked once, plus one follow-up). On top of
+that, a per-case safety stop: 8 questions in all before the report hands the case to staff, as
+a runaway guard rather than a working limit. The manager is not counted: reports and manager
+tasks follow their own rules.
 
 **AM5 — Working view.** *Recommended:* points table, plus new messages, plus messages cited by
 open points; the full transcript only by lookup. *Alternative:* keep the full transcript but put
@@ -178,9 +187,9 @@ the run write-ups.
 | AM1 | Where points come from | Fixed list per case kind (report topics + playbook tests), by code |
 | AM2 | Who writes memory | A small model call per reply, checked by code |
 | AM3 | Settled points | Locked; reopen only by citing a newer message |
-| AM4 | Question limits | Ask names an open point; one follow-up per point; 3 per person before the report |
+| AM4 | Question limits | Ask names an open point; one follow-up per point; 3 per person before the report; safety stop at 8 per case |
 | AM5 | Decider's view | Points table + new messages + cited messages; full transcript by lookup |
 | AM6 | "Enough to act" | In code: no more asks once the needed points are done |
 | AM7 | Vague answers | One follow-up, then marked unavailable |
 | AM8 | Introduction | Behind a setting on `main`, old and new compared on the same stories |
-| AM9 | Cross-case memory | Not now; separate plan later |
+| AM9 | Cross-case memory | Not now; separate plan later (**approved**) |
