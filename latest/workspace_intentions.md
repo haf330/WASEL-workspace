@@ -25,6 +25,11 @@ rule); about USD 1 in all. Reading results only, no agent change in this task. *
 stay in ignored `WASEL/data/evaluation/`; the write-up goes to `experiments/scorecard/runs/`.
 Bases: app `b6ff0ef`, workspace `b6d8dbc`.
 
+**Result:** app `342688b` (2,702 pass; the played people's behaviour comes before "give every
+fact"). USD 1.06: 14 new stories 4 of 14, quick set 6 of 9 (wording 33 of 39 messages), grader
+consistency 117 of 120 marks. Main agent weakness: too many questions to the same person. See
+`experiments/scorecard/runs/2026-11-22-measure.md`. Reservation closed.
+
 ## Neumorphic operations admin panel — intention and reservation, 2026-11-22 (haf330)
 
 Owner requested neumorphism, grouped admin navigation, gauges and charts, and a 60/30/10

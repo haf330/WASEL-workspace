@@ -30,6 +30,16 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 
+## Coordination agent measured with the set-aside paid runs — 2026-11-22 (haf330)
+
+Owner: budget back, "go on". App `342688b`: played people's behaviour comes before "give every
+fact" (the evasive driver hides things again). USD 1.06, one try each. New stories 4 of 14, quick
+set 6 of 9, wording 33 of 39 messages pass all marks, grader consistency 117 of 120 marks.
+The main weakness is asking the same person too often (10 of 13 failures). The agent also
+reports instead of solving in "self" stories, and stalls on vague answers.
+`experiments/scorecard/runs/2026-11-22-measure.md`. **For Moustafa:** the simulator database
+needed `db-upgrade` before results could be saved.
+
 ## Neumorphic operations admin panel — 2026-11-22 (haf330), built; reservation closed
 
 App `b6ff0ef` applies Cream Ivory, Pine Velvet and Coral Rocket across the operations pages.
