@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Agent memory redesign (M156): build, offline only — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "yes build but do not go for live testing yet, we still have alot of work around the
+agent". Build M156 behind the `memory = "points"` setting (default off): case points from code,
+a memory writer per reply checked by code, question guards (a named open point, one follow-up
+per point, 3 rounds per person before the report, a safety stop at 8 per case), "enough to act",
+the decider's working view and a transcript lookup. Offline tests only, with scripted models; no
+paid calls. **Reserves (app):** `wasel_core/coordination/investigation/` (agent.py, base.py,
+new points.py, prompts/decide.md, new prompts/write_memory.md),
+`wasel_core/coordination/tools.py` (transcript lookup), the coordination settings, their tests,
+`README.md`. Bases: app `01ac613`, workspace `e825a20`.
+
 ## Coordination agent memory redesign: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (a memory redesign for the coordination agent from the C6 review: a memory
