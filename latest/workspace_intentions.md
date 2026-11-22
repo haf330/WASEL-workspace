@@ -14,6 +14,9 @@ as staff, check now, re-send the report, record the manager's decision, change t
 close with a reason or clear a flag). Write `staff_case_actions_plan_2026-11-22.md` with choices
 for the owner. Planning only; no app code. Bases: app `2b2900f`, workspace `b4bf6eb`.
 
+**Result:** plan written, `staff_case_actions_plan_2026-11-22.md`; choices S1–S9 wait for the
+owner. S5 (b) would revise M12/M33's evidence rule.
+
 ## Lively dashboard step C (moments): build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Yes, build step C" (`lively_dashboard_plan_2026-11-22.md`). Add the moments: a short

@@ -30,6 +30,14 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Staff actions on the case page: plan — 2026-11-22 (haf330), planning only
+
+`latest/staff_case_actions_plan_2026-11-22.md`: take over / hand back with a handover summary,
+send as staff, re-send the report, record the manager's decision, change the next check, check
+now, close with a reason, clear a flag. Two build steps (first the actions that send nothing).
+Choices S1–S9 wait for the owner; S5 (typing words heard by phone) would revise M12/M33.
+Nothing reserved yet.
+
 ## Lively dashboard step C — 2026-11-22 (haf330), built; lively plan complete
 
 Owner: "Yes, build step C". App `2b2900f` (2,668 pass). A closing case glows with "✓ Closed",
