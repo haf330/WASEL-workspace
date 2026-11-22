@@ -20,6 +20,8 @@ arriving, each alert's email) waits for the owner's Grafana Cloud account. **Res
 only), `__main__.py` (one command), `operations.py`/`operations_page.py` (Targets line), their
 tests, `README.md`. Bases: app `930371b`, workspace `65e3ed3`.
 
+**Result:** app `5cfa9c2` (2,633 pass); live Grafana check waits for the account. See the handoff. Reservation closed.
+
 ## Monitoring and alerts: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Monitoring and alerts" (next part of the monitoring dashboard to plan). Write a plan for

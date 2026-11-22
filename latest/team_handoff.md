@@ -26,19 +26,20 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 65 of 101 (2026-11-22: tracing, scorecard and Insights items added).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 65 of 102 (2026-11-22: tracing, scorecard, Insights and monitoring items added).
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
-## Monitoring and alerts plan — 2026-11-22 (haf330), waiting for the owner
+## Monitoring and alerts — 2026-11-22 (haf330), built; live check waits for a Grafana account
 
-Owner: "Monitoring and alerts". Plan only, nothing built: `latest/monitoring_alerts_plan_2026-11-22.md`.
-Recommends Grafana Cloud free plan (graphs, email alerts, and the only way to alert when the
-service itself is down), counts and timings only sent by OpenTelemetry like the Langfuse traces;
-five starting targets (guesses until real traffic); five right-away alerts and a daily summary,
-off until the service is really hosted; alert only on runaway spend (keeps the 2026-11-01
-no-limit decision); dashboard and alert rules kept as files. Choices M1–M6 open. Needs the owner's
-Grafana Cloud account and keys before building.
+Owner: "Approve all six" (M1–M6, `latest/monitoring_alerts_plan_2026-11-22.md`). App `5cfa9c2`
+(2,633 pass): Service targets on the operations page (replies within 30 s, model calls after
+fallback, confirmed sends, reports within 15 min of the last answer); counts and timings sent to
+Grafana Cloud every minute only when its three keys are set; dashboard and alert rules in
+`WASEL/deploy/grafana/monitoring.toml`, loaded with `python -m wasel_runtime.monitoring
+grafana-load`; alerts gated on `service.monitoring_alerts` (default off). New settings
+`monitoring_grafana`/`monitoring_alerts`; no schema change. Not yet checked against a real Grafana
+stack: the owner creates the account and adds the keys.
 
 ## Details-check reminder once per person (M154) — 2026-11-21 (Moustafa), reservation closed
 

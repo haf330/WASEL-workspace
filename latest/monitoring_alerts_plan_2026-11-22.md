@@ -116,6 +116,19 @@ revision of that decision).
 - The operations page shows the Targets line, checked in a browser on desktop and phone.
 - Fewer than 1,000 metric series in use (well under the free limit).
 
+## Status
+
+**Built 2026-11-22** (app `5cfa9c2`, full suite 2,633 pass): `wasel_runtime/targets.py` (the four
+targets, met / at risk / missed / too few), `monitoring.py` (numbers to Grafana Cloud every minute
+when `GRAFANA_OTLP_ENDPOINT`, `GRAFANA_INSTANCE_ID` and `GRAFANA_OTLP_TOKEN` are set),
+`grafana.py` and `deploy/grafana/monitoring.toml` (12 panels, 6 right-away and 3 daily alerts, each
+gated on `service.monitoring_alerts`), a Service targets table and a Grafana row on the operations
+page. 11 tests on invented spans and cases, a local stand-in endpoint and a mocked Grafana API;
+browser-checked at desktop and phone. The heartbeat is a target only in Grafana (an outside
+watcher), so the page shows four. **Not checked yet:** a real Grafana Cloud stack (no account):
+numbers arriving, the metric names Grafana gives them, the dashboard loading, and each alert's
+email. Next: the owner creates the account and adds the keys to `WASEL/.env`.
+
 ## Costs and risks
 
 - Free. No model calls.
