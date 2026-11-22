@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Two Windows/Unicode follow-ups — intention and file reservation, 2026-11-22 (Moustafa)
+
+Request: "Yes, fix them" (follow-ups from the Windows test baseline entry). (1) The version
+fingerprint reads `git status --porcelain`, which quotes paths with spaces or non-ASCII letters,
+so such new files are not hashed; read NUL-separated output instead. (2) Scorecard settings
+copies write paths with `json.dumps`, whose `\ud83d…` pairs TOML refuses; write a TOML string.
+A failing test first for each. No paid calls. **Reserves (app):** `src/wasel_runtime/version.py`,
+`src/wasel_runtime/evaluation/runner.py` (`settings_copy` only), `tests/unit/test_version.py`,
+`tests/integration/test_evaluation_scorecard.py`. Not touching haf330's M159 files. Bases: app
+`033b033`, workspace `33f1f8d`.
+
 ## MB1 records after the 22 Nov live check — intention, 2026-11-22 (Moustafa)
 
 Request: "ok let get to work" (the MB1 record fix offered earlier). The 2026-11-22 live check
