@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Memory writer: two rules from the smoke check — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Yes, fix them". In the points design, code accepts a memory writer's `vague` only for a
+point a question asked the sender about, and `unavailable` only from a person who could know the
+point; other updates are dropped with a trace, the rest kept. The writer's prompt states both
+rules. Offline tests only; no paid calls. **Reserves (app):** `investigation/points.py`,
+`investigation/agent.py` (`_read_replies`), `prompts/write_memory.md`, their tests,
+`docs/coordination.md`. Bases: app `7ef9cca`, workspace `8a0f5ea`.
+
 ## Points design: one-story live smoke check — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, run one". Play the story `no-answer-bad-hour` once, live (Luna on Azure), with
