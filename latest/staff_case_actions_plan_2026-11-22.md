@@ -8,7 +8,7 @@ M155. Step 1 is being built. Settled with them (the review note's four gaps):
 - At hand back, checks that fell due during the hold are dropped and listed on the timeline,
   except that a missed "manager has not answered" check still raises its flag (it sends
   nothing). One fresh agent check then runs at once (a normal, paid agent wake).
-- A hold older than 3 hours is flagged "held too long".
+- A hold older than 2 hours is flagged "held too long" (owner, revised from 3 hours the same day).
 - After a staff-recorded decision the agent wakes at once to tell people, or at hand back when
   the case is held. A phone decision shows as "said by phone, recorded by (name)".
 

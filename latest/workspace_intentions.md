@@ -11,7 +11,7 @@ before substantive work, then add a short result to that entry when it finishes.
 
 Owner (Moustafa's session): "Yes, all nine" (S1–S9), and on the four gaps: decision wakes the
 agent at once or at hand back; missed checks dropped at hand back but a missed manager-silent
-check still flags; one fresh agent check at hand back; "held too long" after 3 hours; hand back
+check still flags; one fresh agent check at hand back; "held too long" after 2 hours (revised from 3 the same day); hand back
 note optional, saved as a staff claim. Build step 1 only: take over / hand back with the
 handover summary from saved records, clear a flag, change the next check, close with a reason,
 record the manager's decision (pick the manager's message, or type words heard by phone: M155).
