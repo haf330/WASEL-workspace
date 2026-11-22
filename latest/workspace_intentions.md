@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Lively dashboard step A (the look, no script): build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all eight" (L1–L8) and "Yes, build step A" (`lively_dashboard_plan_2026-11-22.md`).
+Build step A only: stage track on each case, rows/cards switch (`?view=`), flags as chips with
+"needs you" first and still, a header strip of today's counts (open, needs you, closed today,
+handled without a person today, streak), the pipeline strip of open cases by stage, and one shared
+look for the five operations pages. Presentation only, read-only counts, no script, no model calls.
+**Reserves (app):** `operations_page.py`, `case_pages.py`, `insights_page.py`, `ratings_page.py`,
+`test_results_page.py`, `case_views.py` (stage data), `http.py` (view choice), new
+`operations_pulse.py` (counts and streak), their tests, `README.md`. Bases: app `7534aa9`,
+workspace `3bf163d`.
+
 ## Lively, animated dashboard style: plan — intention, 2026-11-22 (haf330)
 
 Plan (not build) the "lively, animated" style the owner asked for on 2026-11-20 for the
