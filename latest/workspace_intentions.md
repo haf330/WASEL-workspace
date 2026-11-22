@@ -16,6 +16,10 @@ what it may do, and how a case moves to a report, a decision, a watch and a clos
 explaining only; no code or paid calls. Reopens the parked coordination work (M135). Bases: app
 `342688b`, workspace `2701541`.
 
+**Result:** explained in the session (entry, case file, decide loop, writers and readers, wakes,
+report, decision, watch, close). Measured on self-call-again-request: 12 wakes, 26 decide calls of
+about 13,000 input tokens each, per-person question cap effectively off (50). No files changed.
+
 ## Staff actions step 1: new company step on wake and held-case reply routing — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner asked to fix two remaining gaps in staff actions step 1 (app `fd9b137` and later):
