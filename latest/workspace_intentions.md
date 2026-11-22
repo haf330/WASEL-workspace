@@ -7,6 +7,21 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix the 22 Nov code review findings — intention and file reservation, 2026-11-22 (Moustafa)
+
+Owner (Moustafa's session): "if it is safe to work on go ahead yes", on the 11 findings in
+`experiments/reviews/2026-11-22-app-code-review.md`. Small product fixes with clear expected
+behaviour, each with a test; no new policy. Gate run refused when its stories play other
+coordination settings than the saved version; gate reads runs by version; one model request is
+one event; cost on the try only; per-provider call counter for the alert; alerts gate reads the
+latest switch value; report timing uses replies linked to the case; live rule checks skip unsent
+messages; release banner and target totals refresh live; a trace lookup error never fails a
+saved rating. **Reserves (app):** `evaluation/__main__.py`, `releases.py`,
+`memory/evaluation.py`, `targets.py`, `monitoring.py`, `geography/openrouter.py`,
+`wasel_core/tracing.py`, `grafana.py`, `deploy/grafana/monitoring.toml`, `live_checks.py`,
+`operations_page.py` (banner wrapper), `operations_pulse.py`, `static/lively.js`, `ratings.py`,
+`insights.py`, their tests, `README.md`. Bases: app `dacfd60`, workspace `85ba45b`.
+
 ## Soft UI look for the operations pages — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "approve, and still, adapt the UI skill to WASEL, maybe do something inspired by this
