@@ -26,6 +26,20 @@ Bases: app `8a27ac3` (local working tree; unrelated edits in `case_actions.py` a
 `test_staff_case_actions.py` untouched; remote `d5814b1` not pulled over dirty tree),
 workspace `b140aa1`.
 
+**Result:** passed on all cases in one isolated run (`scratch/mb1-live-check/run-20261122T141046Z/`,
+`serve --test-chat` on its own port/settings/databases, `openai/gpt-6-luna` via OpenAI on OpenRouter,
+16 calls, USD 0.008565420, 0 failures/refusals). Case 1 (English `"yes"` + `"go ahead"`) and Case 2
+(Arabic `"نعم"` + `"تفضل"`) each ran as one 2-message burst turn, sent one reply (the company order
+number), confirmed once with exact details, and kept both messages in `order_history.sources`. Case 3
+tested both mid-turn paths while `active_turn_workers=1`: during collection (B5), Turn 8 skipped its
+stale reply (`wasel.replies=0`) and Turn 9 sent one summary with the corrected name and price; during
+approval (B6), Turn 10 stopped before confirming (`outcome=superseded`, `wasel.superseded=True`, no
+30 USD order), Turn 11 read `"yes"` + `"wait, change the price to 35 USD"` together and sent one
+updated 35 USD summary, and final confirmation created one 35 USD order. No code fault against B1–B8.
+Doc/dashboard updates in `WASEL/docs/message-bursts.md`, `WASEL/README.md` and
+`latest/implementation-progress-source.html` deferred because other sessions currently hold dirty
+files in `WASEL/` and `latest/implementation-progress-source.html`.
+
 ## Staff actions step 1: two fixes from the second review — intention and reservation, 2026-11-22 (Moustafa)
 
 Owner: "Yes, fix both" (`experiments/reviews/2026-11-22-staff-plan-review.md` points 1 and 2).

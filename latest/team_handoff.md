@@ -30,6 +30,28 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application redesign checkpoint is `d5814b1`. Read workspace `main` from Git.
 
+## MB1 live check: split approvals and mid-turn corrections — 2026-11-22 (Moustafa)
+
+Isolated `serve --test-chat` run under `scratch/mb1-live-check/run-20261122T141046Z/` against local
+app `8a27ac3` (unrelated dirty files untouched), `openai/gpt-6-luna` via OpenAI on OpenRouter,
+16 calls, USD 0.008565420, 0 failures/refusals. All three cases passed under B1–B8:
+- English (`"yes"` + `"go ahead"`) and Arabic (`"نعم"` + `"تفضل"`) split approvals each ran as one
+  2-message burst (`turns.sqlite3` `messages=2`), sent one reply (company order number), confirmed
+  once with exact details (`SIM-...-000001`, `SIM-...-000002`), and kept both burst messages in
+  `order_history.sources`.
+- Mid-turn collection correction (B5, arriving 118 ms into the active proposal call) held without
+  blocking, skipped Turn 8's stale collecting reply (`wasel.replies=0`), and sent one summary on
+  Turn 9 with the corrected name (`Sami Nassar`) and price (`30 USD`).
+- Mid-turn approval correction (B6, `"wait, change the price to 35 USD"` arriving 97 ms into the
+  active `"yes"` proposal call) stopped confirmation (`turns.sqlite3` `outcome=superseded`, trace
+  `wasel.superseded=True`, no 30 USD order created), re-read both messages together (`messages=2`),
+  sent one updated 35 USD summary, and confirmed once after `"yes, go ahead"` (`SIM-...-000003`).
+Minor observations (no B1–B8 fault): Turn 8's B5 skip inside `intake_turn` logs `outcome=task` in
+`turns.sqlite3` (and `wasel.replies=0` in spans) rather than `outcome=reply_skipped`. Still open
+(not now): coordination decision re-check and real channel. Pending doc/dashboard sync:
+`WASEL/docs/message-bursts.md`, `WASEL/README.md` and `latest/implementation-progress-source.html`
+were left untouched because other sessions currently hold edits in `WASEL/` and the dashboard source.
+
 ## Operations home design, part 2 — 2026-11-22 (haf330), built; reservation closed
 
 App `d5814b1` puts the case list first, moves maintenance and its actions to System, and
