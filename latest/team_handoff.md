@@ -30,6 +30,13 @@ pickup: synthetic workflows done; real company work blocked on T001–T008. Dash
 
 Application `main` is at `6622f84`. Read workspace `main` from Git.
 
+## Lively dashboard style: plan — 2026-11-22 (haf330), planning only
+
+`latest/lively_dashboard_plan_2026-11-22.md`: build in three steps (the look with no script; live
+motion from a small script reading a new read-only `/operations/pulse` every 10 s; moments such
+as the close celebration and the streak). Motion follows real saved events only; "needs you" and
+red never move. Choices L1–L8 wait for the owner. No app change; nothing reserved yet.
+
 ## Rating on the case page — 2026-11-22 (haf330), built
 
 Owner: "Approve all five" (T1–T5, `latest/case_rating_plan_2026-11-22.md`). App `7534aa9` (2,655

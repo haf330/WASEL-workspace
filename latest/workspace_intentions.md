@@ -17,6 +17,9 @@ Presentation only: no behaviour or data change, no model calls. Write
 `lively_dashboard_plan_2026-11-22.md` with choices for the owner; no app code. Bases: app
 `7534aa9`, workspace `c3b8bb9`.
 
+**Result:** plan written, `lively_dashboard_plan_2026-11-22.md`; choices L1–L8 wait for the owner.
+No app change.
+
 ## Rating on the case page: build — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "Approve all five" (T1–T5 in `case_rating_plan_2026-11-22.md`). Build message ratings
