@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Controls and release gate: build — intention and file reservation, 2026-11-22 (haf330)
+
+Owner: "Approve all six" (R1–R6 in `controls_release_gate_plan_2026-11-22.md`). Build one version
+fingerprint (service, traces, scorecard runs), the switches (coordination master, per merchant,
+alerts; geography exists), release records with the gate verdict and override, the start check
+behind `service.release_gate`, the 24-hour rollback watch, and a "Version and release" section.
+The real candidate run is paid and waits for the owner's go-ahead. **Reserves (app):** new
+`src/wasel_runtime/version.py`, `src/wasel_runtime/releases.py`,
+`src/wasel_core/memory/releases.py`, `database.py` (schema 32 only), `service.py`,
+`operations.py`, `operations_page.py`, `case_views.py` (one flag), `tracing/__init__.py` (stamp),
+`evaluation/__main__.py` (stamp), `monitoring.py`, `deploy/grafana/monitoring.toml`,
+`settings.py`, the coordination driver's wake gate, their tests, `README.md`. Bases: app
+`5cfa9c2`, workspace `7782f37`.
+
 ## Controls and release gate: plan — intention, 2026-11-22 (haf330)
 
 Owner: "Yes, plan it" (controls and the release gate, the next part of the monitoring dashboard).

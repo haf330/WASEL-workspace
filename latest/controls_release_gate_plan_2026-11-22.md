@@ -1,9 +1,10 @@
 # Controls and the release gate — plan, 2026-11-22
 
+**Approved** (owner, 2026-11-22: "Approve all six"): choices R1–R6 as recommended.
+
 Owner, 2026-11-22: "Yes, plan it" (the next part of the monitoring dashboard, after Insights and
 monitoring). From `evaluation_and_dashboard_plan_2026-11-20.md` §4–§6 and
-`c9_course_alignment_2026-11-20.md` gap 10. **Planning only; nothing is built.** Choices R1–R6
-wait for the owner.
+`c9_course_alignment_2026-11-20.md` gap 10.
 
 **Already accepted** (owner, 2026-11-20, choice 3): a new version goes live only if the quick set
 passes; the owner can override with a written reason. This plan makes that concrete; it does not
