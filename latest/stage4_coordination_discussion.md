@@ -9,7 +9,9 @@ is the driver's account, the call time, and whether they can come when the custo
 or not in general". Revises AM4 (M156): 4 question rounds per person before the report in the
 points design (was 3); the case safety stop stays at 8. Story budgets and the real-case question
 limits (`evaluation/limits.py`) are unchanged apart from that one story, so a 4th question still
-shows as over a limit. Built in app `eb0f866`, offline only.
+shows as over a limit. Built in app `eb0f866`, offline only. Then "Yes, raise it": the
+`phone-driver-used-old-number` driver budget is 3 as well (account, which number, then the call
+request), app `7373561`.
 
 ## M159 — the playbook is fixed for both designs, 2026-11-22
 

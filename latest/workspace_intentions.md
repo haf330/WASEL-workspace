@@ -14,6 +14,8 @@ number": the account, which number, then a call request), as an owner-approved e
 `evaluation/limits.py`. Offline tests only. **Reserves (app):** that story file and
 `evaluation/limits.py`. Bases: app `eb0f866`, workspace `c9c2a84`.
 
+**Result:** app `7373561` (2,786 pass). Reservation closed.
+
 ## Story budget, other clashes, and a 4th question per person — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "raise it to 3, also check if this issue is also somewhere else", and "give the agent a

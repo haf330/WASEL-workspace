@@ -76,8 +76,8 @@ change, no paid call; nothing reserved.
 
 App `eb0f866`: points design allows 4 question rounds per person (was 3); `no-answer-bad-hour`
 allows the driver 3 (an owner-approved exception in `evaluation/limits.py`). Story and real-case
-limits otherwise unchanged. Open for the owner: `phone-driver-used-old-number` has the same
-clash (driver 2, playbook path 3). **For Moustafa:** `STORY_EXCEPTIONS` gained one entry.
+limits otherwise unchanged. `phone-driver-used-old-number` had the same clash (driver 2,
+playbook path 3); owner: "Yes, raise it", now 3 (app `7373561`). **For Moustafa:** `STORY_EXCEPTIONS` gained one entry.
 
 ## Points design live smoke check — 2026-11-22 (haf330)
 
