@@ -89,3 +89,39 @@ The 4 that fail:
   the customer") the played driver answered "I don't know".
 
 Notes fails the first three as well, so they are shared limits, not points faults.
+
+## The 8 stories again after M166–M167, USD 0.099
+
+Owner: "yes". Run `f8084f6c-f265-4971-ad22-2ab02c436be0`, points, one try each, app `f6ad43b`,
+files in ignored `WASEL/data/evaluation/points-8-m167-20261123/` (its own results database,
+`WASEL/data/points-run/`, as the shared local one needs a schema upgrade). **3 of 8 pass**
+(refused-both-firm, self-handover-later-today, twin-wrong-entrance-address-change, which failed
+before). Before: 2 of the 6 that ran. Questions: 28 in all (before, on the 6 that ran: 23).
+
+What changed in the messages:
+- self-call-again-request does what the story wants with the driver: "Please call the customer
+  once more now and tell me what happens." → "I called again. They answered and said they're
+  home. I'll deliver now." → watched, closed. It fails only because it first asked the merchant
+  "Has the customer told you what happened when the driver called at 10:00?" (merchant not to
+  be contacted).
+- twin-wrong-entrance-address-change passes with 3 questions (was 4, two of them playbook
+  checks).
+- No reworded repeats; two re-asks were refused by code (`point_asked_before`).
+
+Still failing, and why:
+1. **The one try-again is spent before the detail arrives** (self-merchant-confirms-details,
+   self-wrong-entrance). The agent first asked the driver to call the customer for the flat or the
+   way in; the played driver answered "I haven't called them yet" (their facts have no such call).
+   When the merchant then gave the floor or the front entrance, `request_call` was refused
+   (`call_requested`). In self-wrong-entrance it passed the entrance with `answer_person` ("The
+   merchant says the main entrance is at the front…"), which asks nothing, so the driver never
+   replied and the case went to staff.
+2. **A routine question to the merchant about the customer** is still asked in delay cases
+   (self-call-again-request; in self-wrong-entrance also "Has the customer told you if they can
+   receive the parcel today?").
+3. **Driver questions over the story budget**: unclear-merchant-says-ok 3 (limit 2: "What do you
+   plan to do next with the parcel?" then "Could you still go back there today…?");
+   unclear-vague-tomorrow 4 (limit 2), including the odd "Did the customer say that during the
+   delivery attempt or before?".
+4. Played drivers do not act on a call request their facts do not cover, which makes the
+   try-again stories noisier than real cases.

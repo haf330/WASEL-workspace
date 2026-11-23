@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 8 stories after M166–M167 — 2026-11-23 (haf330)
+
+One try each (app `f6ad43b`, USD 0.099): **3 of 8 pass** (before: 2 of the 6 that ran).
+self-call-again-request now asks for the second call and closes, failing only on a merchant
+question. Remaining causes: the one try-again is spent before the merchant's detail arrives;
+a routine merchant question about the customer; driver questions over story budgets. Record and
+quotes: `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Fewer odd questions (M166–M167) — 2026-11-23 (haf330), offline + live replays; reservation closed
 
 App `f6ad43b`, points design only ("notes" and `roles.json` unchanged). Owner: yes to M166 (the
