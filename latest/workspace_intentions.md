@@ -15,8 +15,8 @@ shared points decision prompt, check both cards offline, and propose any behavio
 owner review. Reserves only `prompts/points/decide.md`. Bases: app `6baa634`, workspace `8ef693f`.
 
 **Result:** app `56cbbfa`. Both points cards render the edited line and 75 offline checks pass.
-The proposed refactor would let decision-relevant evidence drive questions and leave missing report
-fields unknown. The owner has yet to decide on that change. No live verification of the text edit.
+No live verification of the text edit. The owner then agreed the Decider's goal, stopping
+conditions and handoff rule for the prompt draft (M170). The wider refactor is still in discussion.
 
 ## Owner coordination play — intention, 2026-11-23 (haf330)
 

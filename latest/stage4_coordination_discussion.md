@@ -1,5 +1,30 @@
 # Stage 4 coordination discussion
 
+## M170 — the Decider's goal and when to hand off, 2026-11-23
+
+Agreed direction for the Decider prompt refactor, shared by cancellation and delay. The Decider
+is the investigator. Its goal is to help bring the case to an outcome supported by evidence that
+the people involved have authority to carry out. Each turn returns one allowed action toward
+that goal.
+
+- **Close** when a company record confirms the outcome the case was tracking.
+- **Hand off** when the next decision needs the Branch Manager, or a fact that could change what
+  happens is missing and WASEL has no useful way to get it. Give the manager the evidence, what
+  is uncertain and what they need to decide or check. The investigation can end while the case
+  remains open for the decision or follow-up.
+- **Wait or watch** when a specific reply or agreed action is pending. Identify what will trigger
+  the next check. The case stays open.
+- **Keep investigating** when a specific question or record check could change what happens next.
+  Leave other gaps open.
+
+Owner: “yes your recommendation is on point.” Before handing off, ask a targeted question if the
+answer is reasonably available and could materially change the decision the manager faces. For
+example, when the merchant says to use another address but provides none, ask for the full address.
+When the decision is clear and further questions are unlikely to help, hand off with any remaining
+uncertainty visible. An empty report field alone is insufficient reason to delay.
+
+Recorded for the prompt draft. Implementation and verification are pending.
+
 ## M169 — a try-again with a new detail past the driver's 3 questions, 2026-11-23
 
 Owner: "Yes, allow it". A live replay (self-wrong-entrance) showed the decider meaning to pass

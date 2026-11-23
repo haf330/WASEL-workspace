@@ -11,7 +11,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 App `56cbbfa`: removed the requested qualifier after `role_limits` from the shared points
 decision prompt. Both cards render the edit; 75 offline checks pass. R201 is stopped and its
-record awaits the owner's result. Broader investigation changes are under discussion.
+record awaits the owner's result. The owner agreed the Decider's goal and handoff criteria for
+the draft shared by delays and cancellations (M170 in `stage4_coordination_discussion.md`).
 
 ## The 8 stories after M168–M169 — 2026-11-23 (haf330)
 
