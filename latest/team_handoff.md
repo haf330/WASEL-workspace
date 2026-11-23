@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Try again past the driver's questions (M169) — 2026-11-23 (haf330), offline; reservation closed
+
+App `6baa634`: a live replay showed the decider writing the driver's try-again to the merchant
+once the driver's 3 rounds were used. Now `request_call` stays offered past those rounds while
+someone else replied after WASEL last wrote to the driver (owner: "Yes, allow it"); "enough to
+act" and the case stop still apply. Free replay: the request is offered at that decision. Not
+run live. **For Moustafa:** `actions.offered` gained `retry_open`.
+
 ## Try again after a new detail (M168) — 2026-11-23 (haf330), offline; reservation closed
 
 App `80ad629`: in the points design a further try-again request is allowed once someone other

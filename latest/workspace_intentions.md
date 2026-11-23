@@ -29,6 +29,9 @@ design only: once someone other than the driver replied after the driver's last 
 WASEL, a try-again request may go to the driver even past their 3 rounds; the case stop at 8
 still applies. Offline tests and a free replay. Bases: app `80ad629`, workspace `67bc5ad`.
 
+**Result:** app `6baa634`. New test passes with 143 affected tests. Free replay: at the entrance
+story's decision 9 the try-again request is now offered to the driver (before: gone). Not run live.
+
 ## Try again after a new detail (M168) — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, change it" (after the 8-story run, 3 of 8). Points design only: the driver may be
