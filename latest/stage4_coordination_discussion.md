@@ -7,7 +7,10 @@ replaces the blanket instruction to wait for every reachable person's account be
 If a reachable holder could provide evidence that materially affects the Branch Manager's
 decision, ask them. Otherwise hand off with the available evidence and the remaining uncertainty.
 Existing role and holder-contact rules still apply to any question. Test a cancellation ready for
-the manager with an unasked holder whose account could only add history. Implementation pending.
+the manager with an unasked holder whose account could only add history.
+
+M170–M177 are implemented in app `cd7de11`. Verification and pending full-story work are
+recorded in the team handoff.
 
 ## M176 — completed case points do not block a useful question, 2026-11-23
 

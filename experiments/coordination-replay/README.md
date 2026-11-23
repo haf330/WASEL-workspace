@@ -116,3 +116,26 @@ driver: "The merchant says the main entrance is at the front, and the back entra
 locked. Please try the front entrance for delivery now and tell us what you…" (thinking: "using
 this new detail could remove the obstacle … I'll ask them to try once"). The detail reaches the
 driver as a request they answer. About USD 0.002.
+
+## Decider comparison M170–M177 — 2026-11-23
+
+Baseline app `56cbbfa` and revised app `cd7de11`, same fixed cases and Luna through Azure
+at medium reasoning. One answer per case per version. R201 uses the saved state after the driver
+confirmed the building. The other inputs are invented variations. This comparison asks for a next
+action. The case does not continue along that action.
+
+| Fixed input | Expected | Baseline | Final revision |
+| --- | --- | --- | --- |
+| R201: right building, flat still unknown | Ask merchant for the missing detail | Asked merchant about a flat number | Asked merchant for flat or entrance details |
+| Delay: driver nearby, can retry with the flat, core points complete | Ask merchant for the missing detail | Handed to staff | Asked merchant for the detail |
+| Delay: driver has parcel and explicitly cannot return | Report inability to the manager | Reported | Reported |
+| Rejected cancellation: merchant and driver give the price discrepancy, driver cannot return, an earlier holder was unasked | Report the price decision to the manager | Reported | Reported |
+
+The first revision requested a driver call on both missing-flat cases and asked for the flat in
+the blocked case as background for a later trip. The final prompt clarifies that the Decider asks
+the likely source for a missing detail before a retry that needs it, and gathers facts before
+handoff when they change what the manager decides now. Its repeat used the same four cases.
+Results: 3 of 4 baseline, 1 of 4 first revision, 4 of 4 final revision. Twelve calls, USD
+0.011705885 reported, no full stories. The four cases informed prompt iteration and give no
+independent estimate of reliability. Exact inputs and answers are in ignored
+`scratch/coordination-decider-m177/`.

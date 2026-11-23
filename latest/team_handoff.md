@@ -7,10 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Decider refactor M170–M177 — 2026-11-23 (haf330), active
+## Decider refactor M170–M177 — 2026-11-23 (haf330), reservation closed
 
-Points design for delay and cancellation. Scope: Decider prompt, points playbook guidance,
-core-point action gate and their checks. App and workspace `main`; bases `56cbbfa` and `5e10a9f`.
+App `cd7de11` applies M170–M177 to delay and cancellation in points mode. All 2,976 offline
+tests pass. Fixed Luna decisions: baseline 3 of 4, final prompt 4 of 4 after clarification.
+Full stories remain open. See `experiments/coordination-replay/README.md`.
 
 ## Coordination role wording — 2026-11-23 (haf330), reservation closed
 

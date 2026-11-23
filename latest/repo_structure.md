@@ -29,8 +29,9 @@ rows, filter, timeline and the staff action forms.
 `case_actions.py` applies the staff actions on one case (staff actions plan steps 1 and 2).
 `coordination/investigation/actions.py` holds the agent's tool shapes, stage lists and tool
 version (M157), with `prompts/write_report_points.md`. `prompts/points/` holds the points
-design's decide prompt by stage and its card text (M158). `playbook.json`, `delay_playbook.json`
-and `roles.json` hold the playbooks and role limits; reason advice is in `playbook.json` (M159).
+design's shared decide prompt, stage instructions and card text (M158, revised M170–M177).
+`playbook.json` and `delay_playbook.json` hold the source guidance. The Decider assembles
+the applicable slice and adapts its advice for points. `roles.json` holds the role limits.
 
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the

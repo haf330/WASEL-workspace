@@ -15,6 +15,10 @@ core-point hard stop, and verify the decision and authority rules. Keep notes, t
 output schema and playbook delivery for the first comparison. Reserve the Decider, points
 instructions and affected tests. Bases: app `56cbbfa`, workspace `5e10a9f`.
 
+**Result:** app `cd7de11`. Removed the core-point gate and the points cancellation requirement
+to contact other holders before waiting on a relevant reply. Verified with 2,976 offline tests
+and a paid fixed-decision comparison. See the handoff and replay notes for limits.
+
 ## Coordination prompt wording and refactor review — intention, 2026-11-23 (haf330)
 
 Owner requested removing the qualifier after `role_limits` and reviewing Robb Clarke's

@@ -75,16 +75,17 @@ detail someone gave), and `points_role_limits` gives the decider that role limit
 `roles.json` keeps the old one for "notes". A point written "A4: …" reads as A4; a free name on a
 call request becomes a new point.
 
-**Coordination agent instructions (M158, 2026-11-22).** The points design's decide prompt is
+**Coordination agent instructions (M158, revised by M170–M177).** The points design's decide prompt is
 built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
 the current stage's section, picked by `decision_stage` from the case file (`stage`, and
-`manager_instruction` for a manager task), filled from `points/cards.json`. Reason advice in
-Reason advice is part of the playbook (M159). "Notes" keeps `decide.md` and the cards, pinned by
+`manager_instruction` for a manager task), filled from `points/cards.json`. The rules card and case evidence precede the turn request.
+Playbook advice is optional in points mode. "Notes" keeps `decide.md` and the cards, pinned by
 a hash test.
 
 **Playbooks (M159, 2026-11-22).** `playbook_for` and `delay_playbook_for` build both views from
-the same parts as data: each cause's `when_established` action plus the playbook's `then`, test
-ids that never repeat a core point's id, and the delay-only causes with ids and real roles.
+the same parts as data: cause checks with unique test IDs, suggested actions, and delay-only
+causes with real roles. The points versions follow the evidence and distinguish delivery details
+for the same address from a record change.
 `tests/unit/test_playbook_structure.py` checks the files.
 
 **Coordination agent tools (M157, 2026-11-22).** With `coordination_memory = "points"` the
@@ -103,9 +104,9 @@ case's points: core report facts per card, the playbook's tests and decider-adde
 states are folded from append-only trace events (`point_asked`, `point_update`, `point_added`,
 `memory_read`). `CaseInvestigator._read_replies` runs the `write_memory` call (Luna, low
 reasoning) on new replies; code accepts updates only with a word-for-word quote from a new reply.
-`_ask_with_points` keeps the question limits and "enough to act"; `_points_view` gives the
-decider the points, the rounds and a trimmed message list; `check: transcript` restores the
-full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
+`_ask_with_points` keeps the question limits. Completing the core points no longer removes
+questions and allowed retries (M176). `_points_view` gives the Decider the points, the rounds
+and a trimmed message list. `read_transcript` restores the full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
 version fingerprint). The default stays `"notes"`.
 
 **Operations moments, step C (2026-11-22).** `lively.js` plays a closing moment before it swaps
