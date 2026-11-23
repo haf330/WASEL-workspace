@@ -14,6 +14,9 @@ against the simulator: steps, files, tests, live-run cost, done criteria. Planni
 product code, no paid calls. New file `latest/order_amendments_build_plan_2026-11-23.md`.
 Bases: app `16b8d62`, workspace `9f5e422`.
 
+**Result:** plan written (six steps, live check about USD 0.03); two scope choices and the
+go-ahead await the owner. See the handoff entry.
+
 ## Order chat: price with no currency — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, fix it" (last fresh-chat slip, f3 in all three languages). A price written

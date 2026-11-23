@@ -20,6 +20,16 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order amendments build plan — 2026-11-23 (Moustafa), plan only
+
+`latest/order_amendments_build_plan_2026-11-23.md`: six steps against the simulator
+(change operation and change lookup, a "Change an order" menu task that always asks which
+order, the order chat starting from the current order, a sending job, the Change requests
+list, one live check of about USD 0.03). Found in the code: a new simulated order has no
+status steps, so it does not read as New Order yet. Awaits the owner: go-ahead, and two
+scope choices (leave out orders still being sent, and website orders, for now). No code.
+**For haf330:** step 2 adds a third `TopicKind`.
+
 ## Order amendments rules settled (AM5–AM8) — 2026-11-23 (Moustafa), design only
 
 Owner accepted the last open points in `latest/order_amendments_discussion.md`: always ask

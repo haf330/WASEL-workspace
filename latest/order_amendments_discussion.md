@@ -125,5 +125,5 @@ every change; a change during creation waits for the creation result.
 
 ## Still open
 
-- The build plan (steps, files, checks, live-run cost) needs its own go-ahead (AM2).
+- The build plan (`order_amendments_build_plan_2026-11-23.md`) needs its own go-ahead (AM2).
 - New company question added under T003 (status cut-off, removing parcels, cancellation).
