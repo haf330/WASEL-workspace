@@ -7,6 +7,21 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Fewer odd questions (M166–M167) — 2026-11-23 (haf330), offline + live replays; reservation closed
+
+App `f6ad43b`, points design only ("notes" and `roles.json` unchanged). Owner: yes to M166 (the
+driver may be asked once in a case to try again on this trip: another call, or a floor, flat or
+entrance someone gave; no record change) and to plan items 1, 2, 3, 5
+(`latest/agent_questions_plan_2026-11-23.md`); item 4 declined (predicted answers stay). Built:
+untouched playbook tests are not listed as points; one question per point and person
+(`point_asked_before`, replaces the one follow-up); "ask only what the next step needs"; one
+try-again request per case (`call_requested`); "A4: …" reads as A4. 15 live decision replays
+(about USD 0.03): 13 skip the odd question, e.g. "Please try the 3rd floor, flat on the left now"
+instead of a report; `experiments/coordination-replay/README.md`. Full suite before the rebase:
+2,965 pass, 2 fail (the change_requests upgrade tests, fixed meanwhile in `ff389d8`). Not run as
+full stories yet. **For Moustafa:** two new refusal codes in `failures.REFUSAL_CODES`; the points
+prompts and `TOOLS_VERSION` changed.
+
 ## Staff case actions clock test fixed — 2026-11-23 (Moustafa), offline-tested; reservation closed
 
 App `aee1df0`: `desk` in `tests/integration/test_staff_case_actions.py` now pins
@@ -319,8 +334,8 @@ it failed. Record: `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`. R
 cheap single-decision checks: `experiments/coordination-replay/`.
 
 **Open:**
-1. Owner decision pending: may WASEL pass a detail someone gave (floor, entrance) to the driver
-   and ask them once to call again, to finish this trip? Blocks self-merchant-confirms-details,
+1. Settled 2026-11-23 (M166, yes; built in app `f6ad43b`). Was: may WASEL pass a detail someone
+   gave (floor, entrance) to the driver and ask them once to call again, to finish this trip? Blocks self-merchant-confirms-details,
    self-wrong-entrance, self-call-again-request (notes fails them too). Today: "no delivery
    instruction", `request_call` only for a wrong or corrected number.
 2. Odd, unnecessary questions: playbook check questions after a full first answer, rewording a

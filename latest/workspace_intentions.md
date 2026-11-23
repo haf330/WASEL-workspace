@@ -29,6 +29,10 @@ choices to loosen or remove them; build only what the owner approves, points des
 ("notes" frozen); check with the decision replay tool (live replays and full runs only after
 asking). Bases: app `d5aade9`, workspace `7263a1a`. No file reservation yet.
 
+**Result:** app `f6ad43b`. Owner approved plan items 1, 2, 3, 5 (M167; item 4 declined) and M166.
+Offline tests pass; 15 live decision replays (about USD 0.03), 13 without the odd question. No
+full story run. See the handoff entry.
+
 ## Order changes step 6 (live check) — intention, 2026-11-23 (Moustafa)
 
 Owner: "Yes, run step 6". New folder `experiments/order-changes/`: seven invented change

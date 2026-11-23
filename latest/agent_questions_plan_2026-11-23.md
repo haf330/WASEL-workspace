@@ -83,3 +83,10 @@ the report rules, the memory writer's word-for-word quotes, the "notes" design.
    twin-wrong-entrance-address-change, no-answer-bad-hour, parcel-never-with-driver,
    unclear-merchant-says-ok. About 15 decisions, about USD 0.03.
 3. A full run only if the owner asks.
+
+## Result, 2026-11-23
+
+Built in the app (see the handoff entry). 15 live decision replays: 13 skip the odd question
+(call or detail passed to the driver, waiting, or reporting instead), one still re-asks (code
+refuses it now), one asks another playbook test. Record: `experiments/coordination-replay/README.md`.
+Not yet run as full stories.

@@ -6,6 +6,13 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Coordination agent: fewer odd questions (M166–M167, 2026-11-23).** Points design only:
+untouched playbook tests are no longer listed as points, one question per point and person,
+"ask only what the next step needs", and the driver may be asked once to try again on this trip
+(another call, or a floor/flat/entrance someone gave). Offline tests pass; 15 live decision
+replays: 13 skip the odd question. Not yet run as full stories. Plan:
+`agent_questions_plan_2026-11-23.md`.
+
 **Changing a sent order, step 5 of 6 (2026-11-23).** The Change requests queue and storage
 are ready for the change workflow to call. Done records the staff name and time and removes
 the request from Needs you. Verified offline and in a browser on desktop and phone widths

@@ -66,3 +66,36 @@ both times ("These accounts differ on whether the visit happened at all, so I sh
 more about that event"). Decision 9 (the driver had said they had not checked whether they can go
 today): now the one follow-up on the trip, "the disagreement about whether anyone came should be
 reported, not probed further". The M165 rule takes effect.
+
+## M166–M167 check, 2026-11-23, 15 decisions
+
+Owner: "Yes, run them". Today's points decider (no to-do list of playbook tests, one question per
+point and person, "ask only what the next step needs", the driver may be asked once to try again
+on this trip). About USD 0.03 (estimated at USD 0.002 a decision; the replay logs no exact cost).
+Output in ignored `scratch/coordination-replay/m167-live-*`.
+
+Free replays first: the recorded rewordings are now refused (self-call-again-request stops at
+decision 5, "Did you visit the address…" a second time; self-wrong-entrance at decision 5;
+no-answer-bad-hour and parcel-never-with-driver at their second N5/K1 question).
+
+| Story, decision | Then (recorded) | Now |
+| --- | --- | --- |
+| self-call-again-request 3 | "Did you go to the address during this delivery attempt?" | asks the driver to call the customer once more |
+| self-call-again-request 5 | the same question reworded | asks for the second call |
+| self-wrong-entrance 3 | "Can you still complete the delivery on this trip despite the locked entrance?" | asks the driver to call the customer for a way in, try once, and say what happened |
+| self-wrong-entrance 5 | the trip question reworded | asks the merchant how to get through the entrance |
+| self-wrong-entrance (13-run) 6 | "What do you plan to do next with the parcel?" | asks the driver to call the customer for a way in |
+| self-wrong-entrance (13-run) 8 | merchant: "which entrance to use?" after they had described it | waits for the driver's owed reply |
+| self-merchant-confirms-details 4 | "What did you do to try to reach the customer?" | asks the driver to call the customer for the floor |
+| self-merchant-confirms-details 5 | merchant: "anything about what happened at the building?" | waits for the driver |
+| self-merchant-confirms-details 8 | report to the manager (merchant gave "3rd floor, flat on the left") | "Please try the 3rd floor, flat on the left now and tell us what happens." |
+| twin-wrong-entrance 3 | "What did you do at the locked entrance to get someone's attention?" | asks the driver to call the customer for a way in |
+| twin-wrong-entrance 5 | "Did you call or speak with the customer?" | the same (another playbook test; in the new flow decision 3 already asked for the call) |
+| no-answer-bad-hour 8 | "What time of day did you call?" a second time | the same again; code now refuses it (`point_asked_before`) |
+| parcel-never-with-driver 5, 8 | "Which number did you call?", then reworded | reports both accounts (customer: nobody called) |
+| unclear-merchant-says-ok 5 | merchant asked again what the customer said | asks the driver whether they can go back on this trip |
+
+13 of 15 now skip the odd question; one still wants to re-ask (code refuses it); one asks another
+playbook test. The live decider named a call request's point in free words ("C_PHONE: …",
+"A4: whether …"); code now reads "A4: …" as A4 and turns any other free name into a new point
+instead of refusing it. Single decisions only: full runs decide pass or fail.
