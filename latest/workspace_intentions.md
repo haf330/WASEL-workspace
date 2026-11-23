@@ -21,6 +21,14 @@ possessive ("the order for سامي نصر") and the shown order uses the person
 **Result:** app `c6477d5`, 437 summary and service tests pass, the seven change chats pass
 offline; no live re-run (only code-written text changed). See the handoff.
 
+## Try again past the driver's 3 questions (M169) — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, allow it", after a live replay showed the agent writing the driver's try-again to
+the merchant because the driver's 3 questions were used and `request_call` was gone. Points
+design only: once someone other than the driver replied after the driver's last message from
+WASEL, a try-again request may go to the driver even past their 3 rounds; the case stop at 8
+still applies. Offline tests and a free replay. Bases: app `80ad629`, workspace `67bc5ad`.
+
 ## Try again after a new detail (M168) — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, change it" (after the 8-story run, 3 of 8). Points design only: the driver may be

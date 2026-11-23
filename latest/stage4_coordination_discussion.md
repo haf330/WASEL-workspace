@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M169 — a try-again with a new detail past the driver's 3 questions, 2026-11-23
+
+Owner: "Yes, allow it". A live replay (self-wrong-entrance) showed the decider meaning to pass
+the merchant's entrance detail to the driver but writing it to the merchant: the driver had
+used 3 question rounds, so `request_call` was not offered. In the points design a try-again
+request stays offered past the driver's rounds once someone other than the driver replied after
+WASEL's last question or request to the driver; it is an ask to act, not another question. The
+case safety stop at 8 and "enough to act" still apply. Refines AM4 for this one tool.
+
 ## M168 — another try-again after someone else's new detail, 2026-11-23
 
 Owner: "Yes, change it", after the 8-story run (3 of 8): the one try-again (M166) was spent on a
