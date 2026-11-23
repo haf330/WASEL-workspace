@@ -294,6 +294,33 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Where the coordination agent work stands, and the owner's next direction — 2026-11-23 (haf330)
+
+**Owner, 2026-11-23, after reading the failing points stories:** "the agent's questions sometimes
+are somewhat odd … some were really odd and unnecessary. we have to work towards a way where the
+agent is less constrained since i can see constraints acting on his own reasoning, we should make
+it more coherent and less odd questions and interrogations." Next session starts from this.
+
+**State (points design, behind `coordination_memory = "points"`, app `70941da`+):** M156 memory,
+M157 tools, M158 instructions, M159 playbook, M161–M165 fixes. Latest runs: the 24-story
+comparison (notes 16, points 11), then fixes; points now passes 5 of the 13 and 2 of the 6 next
+it failed. Record: `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`. Replay tool for
+cheap single-decision checks: `experiments/coordination-replay/`.
+
+**Open:**
+1. Owner decision pending: may WASEL pass a detail someone gave (floor, entrance) to the driver
+   and ask them once to call again, to finish this trip? Blocks self-merchant-confirms-details,
+   self-wrong-entrance, self-call-again-request (notes fails them too). Today: "no delivery
+   instruction", `request_call` only for a wrong or corrected number.
+2. Odd, unnecessary questions: playbook check questions after a full first answer, rewording a
+   question after an unclear reply, questions with no reason. The owner reads these as
+   constraints distorting the agent's reasoning; the direction is fewer, more coherent questions.
+3. Played people sometimes answer oddly (a driver who "doesn't know what they did", a manager who
+   only says "please find out"); this makes stories noisier than real cases.
+4. Two stories (unclear-merchant-says-ok, unclear-vague-tomorrow) were lost to a connection drop
+   on 2026-11-23 and not re-run; the outage run `0a830431-…` is still saved (deleting it waits for
+   the owner).
+
 ## Disputed events are not asked about (M165) — 2026-11-23 (haf330), offline + replay; reservation closed
 
 App `70941da`: when first-hand accounts disagree on whether something happened, the points
