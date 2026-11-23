@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M172 — the playbook gives optional investigation advice, 2026-11-23
+
+Owner: “agreed with you.” For the shared Decider draft, keep possible explanations, clues,
+suggested checks and possible next actions in the playbook. Use a suggestion when it fits the
+case evidence and could move the case forward. Put authority rules in the instructions and
+enforce them in code where actions run. The address guidance should distinguish a missing
+delivery detail for the same address from a change to the address on the order (M166).
+Review the content before changing when it is supplied. Delivery of the playbook to the model
+is still open. Recorded for drafting; implementation and verification pending.
+
 ## M171 — act on a concrete obstacle while other facts are unknown, 2026-11-23
 
 Owner: “ok” to the Decider's evidence rule for the shared cancellation and delay prompt draft.
