@@ -31,6 +31,8 @@ for order chat); an absent optional address detail never holds the summary or ap
 Not now: address extraction, currency, the Arabic comma, geography, coordination, staff pages,
 the monitoring session's files.
 
+Result: built and tested offline (app `dc74cdf`); live replay not run yet; reservation closed.
+
 ## Fixed multilingual order conversations — intention, 2026-11-22 (Moustafa)
 
 Workspace 37d7a8d, application 7373561. Evaluate nine Arabic, nine Arabizi and six English

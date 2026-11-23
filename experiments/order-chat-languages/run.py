@@ -165,7 +165,8 @@ class Scripted:
         }, {}
 
 
-def evaluate(case, folder, endpoint):
+def evaluate(case, folder, endpoint, *, one_language=False):
+    """`one_language`: check Arabizi replies under OC4 (2026-11-23), not the earlier rule."""
     folder.mkdir(parents=True)
     base = load_settings(APP / "examples/simulator.toml")
     settings = base.model_copy(
@@ -189,6 +190,7 @@ def evaluate(case, folder, endpoint):
     fields, rows = {}, []
     previous_correct_summary = False
     count = 0
+    order_arabic = None
     for i, step in enumerate(case["turns"]):
         before = len(service.messaging.messages)
         fields.update(step["fields"])
@@ -248,9 +250,14 @@ def evaluate(case, folder, endpoint):
         ):
             slips.append("missing address question")
         for reply in replies:
-            if (case["language"] != "English") != bool(
-                AR.search(reply.splitlines()[0])
-            ):
+            arabic = bool(AR.search(reply.splitlines()[0]))
+            if case["language"] == "Arabizi" and one_language:
+                # OC4 (owner, 2026-11-23): English or Arabic, one language per order.
+                order_arabic = arabic if order_arabic is None else order_arabic
+                wrong = arabic != order_arabic
+            else:
+                wrong = (case["language"] != "English") != arabic
+            if wrong:
                 slips.append("reply language")
         rows.append(
             {
@@ -270,7 +277,7 @@ def evaluate(case, folder, endpoint):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["offline", "baseline", "rerun"])
+    parser.add_argument("phase", choices=["offline", "baseline", "rerun", "claims"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--total-limit", type=Decimal, default=Decimal("0.10"))
     args = parser.parse_args()
@@ -283,7 +290,9 @@ def main():
     endpoint = None
     if args.phase != "offline":
         load_credentials_file(APP / ".env")
-        budget = CappedUsage(DATA / "paid-calls.db", args.total_limit)
+        # The claims replay (2026-11-23) has its own ledger and limit.
+        ledger = "paid-calls-claims.db" if args.phase == "claims" else "paid-calls.db"
+        budget = CappedUsage(DATA / ledger, args.total_limit)
         endpoint = PricedEndpoint(
             os.environ["OPENROUTER_API_KEY"],
             budget,
@@ -297,7 +306,12 @@ def main():
         output = output / datetime.now().strftime("%Y%m%d-%H%M%S")
     offline_errors = []
     for case in cases:
-        slips = evaluate(case, output / case["id"], endpoint or Scripted(case))
+        slips = evaluate(
+            case,
+            output / case["id"],
+            endpoint or Scripted(case),
+            one_language=args.phase in ("offline", "claims"),
+        )
         print(case["id"], slips, flush=True)
         if args.phase == "offline" and slips:
             offline_errors.append(case["id"])

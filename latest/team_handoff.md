@@ -7,11 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Order chat claims and reply language — 2026-11-23 (Moustafa), reserved
+## Order chat claims and reply language — 2026-11-23 (Moustafa), built offline; reservation closed
 
-App `c878a5f`. Reserved: order-chat reply checks in `wasel_runtime/intake_turn.py`,
-`wasel_core/intake/` (replies, review, semantic, collection prompt) and their tests;
-`experiments/order-chat-languages/`. Not the monitoring files.
+App `dc74cdf`. Before confirmation, code replaces a reply that acknowledges a confirmation,
+says details are saved, announces a summary that is not shown, or leaves the order's language
+(OC1–OC4, `replies.reply_problem` / `safe_reply`). One reply language per order, fixed at the
+first turn: Arabic script gets Arabic, Arabizi may get English or Arabic (owner, today; revises
+NC4 for order chat). With geography deferred, a finding that only says optional address detail
+is absent no longer holds the summary (OC5, extends SV15). 18 new tests (17 failed before);
+484 order-chat tests pass; all 24 scripts pass offline. Not done: the live replay (11 affected
++ 4 clean cases, `run.py claims`, own ledger) and the full-suite result. `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+fails at night on the unchanged commit too. **For haf330:** intake sessions save a new
+`reply_language`; replies are matched by regex, a safety net behind the prompt.
 
 ## Multilingual order chat — 2026-11-22 (Moustafa)
 

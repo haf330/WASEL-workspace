@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Order chat claims and language (2026-11-23).** App `dc74cdf` replaces pre-confirmation
+replies that claim a confirmation or saved details, announce an unshown summary or switch
+language; one reply language per order (revises NC4 for order chat); absent optional address
+detail no longer holds the summary. Offline only; live replay pending.
+
 **Multilingual order chat (2026-11-22).** The owner approved showing the summary
 when all four required details are present unless the merchant says more is coming.
 App `c878a5f` applies this rule in the reader, proposal form and semantic reviewer.

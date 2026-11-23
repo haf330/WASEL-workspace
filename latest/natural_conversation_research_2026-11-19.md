@@ -119,6 +119,8 @@ company data is reachable.
 - **NC4 Replies only in English or Arabic**, while understanding whatever people write
   (dialects, Arabizi, mixed). This revises current behaviour where order chat and pickup also
   reply in Arabizi; the change applies when the voice work is built.
+  *Revised 2026-11-23 for order chat (owner, Moustafa's session, OC4):* Arabizi may get English
+  or Arabic, but one language per order; Arabic script still gets Arabic.
 - **NC5 No real Talabetak chat examples for now**; the voice guide is written from our own runs.
 - NC6–NC11 (suggestions within our rules, label once, one order confirmation, automated records
   unchanged, structured first messages, names): see `naturalness_baseline_2026-11-19.md`.
