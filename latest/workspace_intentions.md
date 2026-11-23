@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decider full-story comparison — intention, 2026-11-23 (haf330)
+
+Owner: “ok let's get moving” after discussing full-story validation. Compare one paid try per
+version in points mode on four approved scorecard stories excluded from the prompt tuning set.
+Cover same-trip recovery, manager decision and closure, and two rejected cancellations. Score
+endings and question budgets, then read the transcripts for unnecessary questions and missed
+actions. Keep synthetic runs isolated and leave product behavior alone. App baseline `56cbbfa`,
+revised `cd7de11`; workspace base `e241d4e`.
+
 ## Decider refactor M170–M177 — intention, 2026-11-23 (haf330)
 
 Owner approved implementation in the points design for delay and cancellation and a paid
