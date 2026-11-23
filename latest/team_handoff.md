@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Retry evidence experiment — 2026-11-23 (haf330)
+
+Isolated candidate prompt: check driver ability before a retry if it matters and is unknown.
+Fixed decision variants: candidate 6/6, app `cd7de11` 2/6. Twelve Luna calls, USD 0.0079.
+The candidate needs full-story checks before any application change. See the full-story comparison.
+
 ## Decider full-story comparison — 2026-11-23 (haf330)
 
 Points `56cbbfa` versus `cd7de11`, five approved stories outside the prompt tuning set, one try

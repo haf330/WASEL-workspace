@@ -14,6 +14,9 @@ only the evidence about whether the driver can still act. Compare the current po
 one candidate instruction in isolated Luna calls. Product files are outside scope. Bases: app
 `cd7de11`, workspace `3bb1155`.
 
+**Result:** 12 live decisions for USD 0.0079. Current prompt matched 2/6 expected actions and
+the candidate matched 6/6. See the full-story comparison for inputs, wording caveat and limits.
+
 ## Diagnose Decider full-story failures — intention, 2026-11-23 (haf330)
 
 Owner asked to analyze the full-story findings and discuss options. Check saved turns and tool

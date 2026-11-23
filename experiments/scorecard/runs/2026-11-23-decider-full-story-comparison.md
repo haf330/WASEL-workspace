@@ -80,6 +80,35 @@ question when a viable retry depends on resolving that uncertainty, and a handof
 evidence rules it out. Keep the question cap while testing the action sequence. These are
 proposed changes, based on saved traces and code inspection.
 
+## Isolated retry evidence check
+
+App `cd7de11`. Reconstructed the breakdown decision offline after the first two recorded
+decisions and the driver's recorded no-answer reply. Reused that state and tool schema. Added
+one sentence to the driver reply for each of the able and blocked variations. Two live tries per
+prompt and condition, Luna through Azure, USD 0.007861390 total. No actions executed.
+
+Candidate wording, replacing the existing retry instruction in the isolated prompt:
+
+> Use `request_call` to retry a failed call or use a detail already supplied when the evidence
+> supports the driver still being able to take that action on this trip. Use their account or
+> other current evidence to establish they can act, since parcel possession tells you who has
+> the parcel. If driver ability is unknown and the answer could make a specific retry feasible,
+> ask the driver whether they can still act before requesting the retry. If the evidence rules
+> the retry out, use the handoff rules.
+
+| Driver ability | Expected next action | Current, matches | Candidate, matches |
+| --- | --- | --- | --- |
+| Unknown, original reply | Ask driver whether delivery is still possible | 0/2 | 2/2 |
+| Able if the customer answers | Request another call | 2/2 | 2/2 |
+| Explicitly unable today or tomorrow | Report inability | 0/2 | 2/2 |
+
+The current prompt asked the merchant about availability or requested a call when ability was
+unknown. In both blocked tries it asked for parcel location, which can be useful if custody is
+unclear. The candidate asked the driver about ability when unknown and reported both blocked tries.
+One candidate retry said to deliver if the customer answered. A successful call only establishes
+contact. This comparison scored the next action choice. Wording and full stories remain to be
+checked. Inputs, prompt variants and outputs are in ignored `scratch/retry-evidence-20261123/`.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in
