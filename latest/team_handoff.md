@@ -141,6 +141,12 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Decision replay tool — 2026-11-23 (haf330), built; offline-checked
+
+`experiments/coordination-replay/`: replays a saved points try with recorded answers and asks
+today's decider live at chosen decisions (about USD 0.002 each, owner's go-ahead). Offline it
+reproduces all 13 latest points tries exactly. Workspace only; no app change.
+
 ## "I don't know" is an answer (M164) — 2026-11-23 (haf330), offline; reservation closed
 
 App `12e243d`: points instructions; the delay prompt is now exactly at its 2,300-word limit.

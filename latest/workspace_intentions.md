@@ -16,6 +16,10 @@ continues with the recorded answer). An offline mode makes no model call and mus
 saved conversation. No app change; live calls only with the owner's go-ahead. **Reserves
 (workspace):** `experiments/coordination-replay/`. Bases: app `12e243d`, workspace `c98656f`.
 
+**Result:** built; offline it reproduces all 13 tries of the latest points run exactly and stops
+with the reason where today's rules refuse a recorded answer. The simulated clock is pinned to
+the original's time at each model call. Live mode not used yet. Reservation closed.
+
 ## "I don't know" is an answer (M164) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "yes do it" (after unclear-merchant-says-ok spent the driver's last question on "What
