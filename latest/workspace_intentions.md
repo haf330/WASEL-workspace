@@ -31,7 +31,8 @@ for order chat); an absent optional address detail never holds the summary or ap
 Not now: address extraction, currency, the Arabic comma, geography, coordination, staff pages,
 the monitoring session's files.
 
-Result: built and tested offline (app `dc74cdf`); live replay not run yet; reservation closed.
+Result: built and tested (app `dc74cdf`); live replay of 15 cases USD 0.024, targeted slips 0,
+one completion slip left (az-2); reservation closed.
 
 ## Fixed multilingual order conversations — intention, 2026-11-22 (Moustafa)
 

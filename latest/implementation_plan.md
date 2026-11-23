@@ -9,7 +9,8 @@ as accepted. Add new entries as short sections under this one.
 **Order chat claims and language (2026-11-23).** App `dc74cdf` replaces pre-confirmation
 replies that claim a confirmation or saved details, announce an unshown summary or switch
 language; one reply language per order (revises NC4 for order chat); absent optional address
-detail no longer holds the summary. Offline only; live replay pending.
+detail no longer holds the summary. Live replay of 15 cases (USD 0.024): the targeted slips
+fell to 0; one completion slip and two currency omissions remain. Both dashboard items stay white.
 
 **Multilingual order chat (2026-11-22).** The owner approved showing the summary
 when all four required details are present unless the merchant says more is coming.

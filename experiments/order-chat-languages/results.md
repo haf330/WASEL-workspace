@@ -44,3 +44,30 @@ Baseline cost USD 0.071155935. Follow-up cost USD 0.044784960. Total USD
 0.115940895 for 268 billed calls with reported costs, within the approved USD
 0.15 ceiling. Raw transcripts and databases are under
 `scratch/order-chat-languages/`.
+
+## Claims replay — 2026-11-23 (app `dc74cdf`)
+
+One live replay of the 11 cases with the targeted slips (ar-2, ar-3, ar-4, ar-7, ar-8,
+az-2, az-3, az-4, az-5, az-7, az-8) and four clean controls (ar-1, az-1, az-9, en-2).
+Arabizi replies were checked under OC4: English or Arabic, one language per order.
+
+| Observation | Follow-up (same 15) | Claims replay |
+|---|---:|---:|
+| Said details were saved before confirmation | 6 | 0 |
+| Acknowledged an unrecorded confirmation | 1 | 0 |
+| Announced a summary without displaying it | 2 | 0 |
+| Reply language switched within an order | 7 | 0 |
+| Expected summary absent at that turn | 2 | 1 |
+| Currency missing from the draft (out of scope) | 2 | 2 |
+
+The confirmation bar passed. 13 of 15 cases had no slip; all four controls stayed clean.
+az-5 now shows its summary and records the confirmation. Code refused the reading's draft
+three times (ar-2, ar-3, ar-7, each "saved"); the separate reply call then wrote an
+acceptable reply, so the fixed fallback reply was never sent. All nine Arabizi orders kept
+one language (English in the seven open orders). Remaining: az-2's reading did not mark the
+order finished once the address arrived, so no summary was shown (a completion slip, not a
+claim); az-2 and az-3 left currency out of the draft (not in this task).
+
+Cost USD 0.024468480 for 71 calls, no unknown-cost calls, own ledger
+`paid-calls-claims.db` capped at USD 0.06. Transcripts are under
+`scratch/order-chat-languages/claims/`.

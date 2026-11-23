@@ -7,7 +7,7 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Order chat claims and reply language — 2026-11-23 (Moustafa), built offline; reservation closed
+## Order chat claims and reply language — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `dc74cdf`. Before confirmation, code replaces a reply that acknowledges a confirmation,
 says details are saved, announces a summary that is not shown, or leaves the order's language
@@ -15,8 +15,9 @@ says details are saved, announces a summary that is not shown, or leaves the ord
 first turn: Arabic script gets Arabic, Arabizi may get English or Arabic (owner, today; revises
 NC4 for order chat). With geography deferred, a finding that only says optional address detail
 is absent no longer holds the summary (OC5, extends SV15). 18 new tests (17 failed before);
-484 order-chat tests pass; all 24 scripts pass offline. Not done: the live replay (11 affected
-+ 4 clean cases, `run.py claims`, own ledger) and the full-suite result. `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+484 order-chat tests pass; all 24 scripts pass offline. Live replay (11 affected + 4 clean,
+USD 0.024): no saved, confirmed or summary claim, no language switch, confirmation bar passed;
+one completion slip (az-2) and two currency omissions remain (`results.md`). Full-suite result pending. `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
 fails at night on the unchanged commit too. **For haf330:** intake sessions save a new
 `reply_language`; replies are matched by regex, a safety net behind the prompt.
 
