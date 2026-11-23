@@ -14,8 +14,9 @@ App `16b8d62`: a price quoted with a collection label and no currency ("collect 
 Code had refused those quotes as unsupported wording. The order prompt now says not to ask
 for a currency when a default is supplied. 27 new tests (failed before) and 4 guards; full
 suite 2,899 pass, 1 fail (the known staff-actions clock test). The three f3 chats replayed
-live clean (USD 0.0062). The fresh set has no open slip; whether "Collect messages and
-identify when to summarize" turns green is the owner's call. **For haf330:** new
+live clean (USD 0.0062). The fresh set has no open slip. Owner: "Yes, turn it green";
+"Collect messages and identify when to summarize" is green, dashboard 71 of 108 (renderer
+not on this machine; the rendered page got the same escaped edits). **For haf330:** new
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
@@ -136,7 +137,7 @@ merchant” wording, and the play runner continuing after a refused `step`.
 
 **Other areas.** Stage 0 complete. Stage 1 geography: `ToolLoopResolver` in place; the reviewed regression gate is met
 (see geography publication below); independent production acceptance remains open. Stage 2 intake/check/review/submission and Stage 3
-pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 70 of 108 (2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added; staff actions step 2 green).
+pickup: synthetic workflows done; real company work blocked on T001–T008. Dashboard 71 of 108 (2026-11-23: order message collection green; 2026-11-22: tracing, scorecard, Insights, monitoring, release gate, rating, lively-style and staff action items added; staff actions step 2 green).
 
 Application admin checkpoint is `b6ff0ef`. Read workspace `main` from Git.
 

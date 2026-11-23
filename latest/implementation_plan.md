@@ -18,8 +18,9 @@ never-tuned set of 15 chats (`experiments/order-chat-fresh/`) had 10 clean and m
 owner's bar; app `d444108` (OC9) then reads Arabizi "lira" as LBP (az-f2 replay clean). The owner
 does not count an Arabic name kept in Latin letters as a slip. App `16b8d62` (OC10) accepts a price
 quoted with a collection label and no currency, using the account default (three f3 chats replayed
-live clean). No open slip remains in the fresh set; turning the item green is the owner's call.
-Both dashboard items stay white until then.
+live clean). No open slip remains in the fresh set. Owner, 2026-11-23: "Collect messages and
+identify when to summarize" is green (71 of 108); "Natural-language review / correction
+conversation" stays white (real channel and broad review accuracy open).
 
 **Multilingual order chat (2026-11-22).** The owner approved showing the summary
 when all four required details are present unless the merchant says more is coming.
@@ -349,7 +350,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 69 of 107 tracked items. Item counts are not estimates of effort or production
+count is 71 of 108 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model
