@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Try again after a new detail (M168) — 2026-11-23 (haf330), offline; reservation closed
+
+App `80ad629`: in the points design a further try-again request is allowed once someone other
+than the driver replied since the last one (owner: "Yes, change it"). A free replay of the floor
+story shows the floor now passed to the driver with a request. Not run live; the entrance story
+passed the detail without a request (`answer_person`), which a live decision would show anew.
+
 ## The 8 stories after M166–M167 — 2026-11-23 (haf330)
 
 One try each (app `f6ad43b`, USD 0.099): **3 of 8 pass** (before: 2 of the 6 that ran).

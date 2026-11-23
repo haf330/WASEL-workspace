@@ -68,8 +68,8 @@ re-send the report (the saved report text under `staff:report:<proposal>:<n>`, t
 
 **Fewer odd questions (M166–M167, 2026-11-23).** In the points design `points.view` lists a
 playbook test only once touched; `_ask_with_points` refuses a second question to the same
-person on a point (`point_asked_before`) and a second try-again request per case
-(`call_requested`); `request_call` asks the driver to try again on this trip (another call or a
+person on a point (`point_asked_before`) and a second try-again request unless
+someone other than the driver replied since the last (`call_requested`, M168); `request_call` asks the driver to try again on this trip (another call or a
 detail someone gave), and `points_role_limits` gives the decider that role limit while
 `roles.json` keeps the old one for "notes". A point written "A4: …" reads as A4; a free name on a
 call request becomes a new point.

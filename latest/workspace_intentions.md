@@ -28,6 +28,10 @@ asked to try again once more when, since the last such request, someone other th
 replied (new information such as a floor or entrance). A plain repeat call stays once. Offline
 tests, then a free replay check of the two stories. Bases: app `f6ad43b`, workspace `b2276f7`.
 
+**Result:** app `80ad629`. New test passes with the points tests (121 affected tests). Free replay
+of the last run's floor story: the request "The merchant says the flat is on the left on the 3rd
+floor. Please try delivery using that detail now…", refused before, now goes out. Not run live.
+
 ## Coordination agent: fewer odd questions — intention, 2026-11-23 (haf330)
 
 Owner: the agent's questions are "somewhat odd … really odd and unnecessary"; make it "less
