@@ -141,6 +141,10 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## "I don't know" is an answer (M164) — 2026-11-23 (haf330), offline; reservation closed
+
+App `12e243d`: points instructions; the delay prompt is now exactly at its 2,300-word limit.
+
 ## Question count restarts at a watched step (M163) — 2026-11-23 (haf330), offline; reservation closed
 
 App `5d3edf0`: in the points design the question rounds count only questions since the latest

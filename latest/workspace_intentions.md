@@ -17,6 +17,10 @@ the M158 rewrite dropped. Offline tests only. **Reserves (app):**
 `investigation/prompts/points/`, `tests/integration/test_investigation_instructions.py`. Bases:
 app `5d3edf0` or later, workspace `0e55200`.
 
+**Result:** app `12e243d` (1 new test; 2,817 pass, the same 1 staff-actions failure). Two delay
+passages shortened to stay within the 2,300-word limit (now exactly 2,300); the negatives check
+now ignores quoted words. Not run live. Reservation closed.
+
 ## Order chat currency and address text — intention and file reservation, 2026-11-23 (Moustafa)
 
 Goal: every order-chat summary carries the stated currency and the address as written. Owner
