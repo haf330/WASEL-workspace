@@ -58,7 +58,7 @@ Arabizi replies were checked under OC4: English or Arabic, one language per orde
 | Announced a summary without displaying it | 2 | 0 |
 | Reply language switched within an order | 7 | 0 |
 | Expected summary absent at that turn | 2 | 1 |
-| Currency missing from the draft (out of scope) | 2 | 2 |
+| Currency missing from the draft (out of scope) | 3 | 2 |
 
 The confirmation bar passed. 13 of 15 cases had no slip; all four controls stayed clean.
 az-5 now shows its summary and records the confirmation. Code refused the reading's draft
