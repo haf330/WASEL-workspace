@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points design: the 13 failed stories after M162 — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, run them". Points design, one try each, checks only, on the 13 stories points failed
+in the 24-story comparison. About USD 0.20 and 50 min. Compare with that run and notes' results;
+no agent change. Temporary settings copy removed after. Bases: app `a999aaa` or later, workspace
+`4e0647f`.
+
 ## Back to 3 questions per person; clear answers settle points — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, fix both" (after points 11 of 24 against notes 16 of 24). Points design: (1) 3
