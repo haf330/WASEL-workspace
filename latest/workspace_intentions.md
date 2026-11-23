@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order amendments build plan — intention, 2026-11-23 (Moustafa)
+
+Owner: "Yes, draft the plan" (after AM1–AM8). Write a build plan for changing a sent order
+against the simulator: steps, files, tests, live-run cost, done criteria. Planning only; no
+product code, no paid calls. New file `latest/order_amendments_build_plan_2026-11-23.md`.
+Bases: app `16b8d62`, workspace `9f5e422`.
+
 ## Order chat: price with no currency — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, fix it" (last fresh-chat slip, f3 in all three languages). A price written
