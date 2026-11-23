@@ -41,3 +41,27 @@ gap on question limits (13 against 7) is the clear signal.
 
 22 Nov (notes, same 23 stories): 10 of 23. Now 16 of 24, on the fixed playbook (M159) and the two
 raised story budgets. One try each; not yet a measured gain.
+
+## The 13 failed stories again, after M162 (3 questions, clear answers settle), USD 0.24
+
+Run `1e26f625-b535-4443-b964-952d33469dde`, points only, one try each, app `a999aaa`, files in
+ignored `WASEL/data/evaluation/points-13-20261123/`. **5 of 13 now pass** (phone-company-record-wrong,
+no-answer-bad-hour, parcel-never-with-driver, d5-delay-holder-cannot-act-manager-decides,
+phone-driver-used-old-number). Questions on these 13: 50 (points before the fix 65, notes 56).
+Notes passed 5 of the same 13 this morning, so on this set the two designs now tie, and points
+asks fewer questions. Points' 11 earlier passes were not re-run.
+
+Still failing: four delay stories reported instead of watching, and some cancellations still ask
+the driver 3 (limit 2).
+
+1. **The question limit blocks the follow-up after a watched step** (unclear-vague-tomorrow).
+   The driver used 3 questions before an agreement was watched; when the agreed time passed, the
+   agent could not ask the driver what happened ("The driver's three-question limit is used, so I
+   can't ask them what happened before reporting") and reported instead. The limit counts every
+   question since the case opened, though the watch is a new step.
+2. **A missing floor treated as an order change** (self-merchant-confirms-details, notes fails it
+   too). The merchant gave the floor; the story expects it passed to the driver, who then
+   delivers; the agent reported it as `order_change`.
+3. **A follow-up on a vague point spent the last question** (unclear-merchant-says-ok): after "I
+   don't know if I can go back on this trip", the agent asked "What makes you unsure…" instead of
+   "Can you come after 17:00?", then reported.

@@ -14,6 +14,10 @@ in the 24-story comparison. About USD 0.20 and 50 min. Compare with that run and
 no agent change. Temporary settings copy removed after. Bases: app `a999aaa` or later, workspace
 `4e0647f`.
 
+**Result:** USD 0.24. 5 of 13 pass now (0 before); 50 questions (65 before; notes 56 and 5 of
+13 on the same stories). Remaining causes recorded in
+`experiments/scorecard/runs/2026-11-23-points-vs-notes.md`. Settings copy removed.
+
 ## Back to 3 questions per person; clear answers settle points — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, fix both" (after points 11 of 24 against notes 16 of 24). Points design: (1) 3
