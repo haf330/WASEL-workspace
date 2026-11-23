@@ -1,5 +1,21 @@
 # Fresh order chats: results
 
+## Lira replay — 2026-11-23 (app `d444108`, OC9)
+
+Owner chose to fix the "lira" slip first. A logged diagnostic replay of az-f2 before the fix
+showed the cause: the model read "1500000 lira" as LBP each time, code refused the wording
+each time, and the model's second correction then broke the answer format (a junk key), which
+failed the turn. A failed turn is retried by the service and then gets the existing "we are
+slow" and "the team will follow up" notes (K3); this experiment runs one attempt, so it saw
+silence. That retry design is unchanged. App `d444108` reads `lira`, `liras`, `leira` and
+`lera` as LBP (16 new tests, failed before; full suite 2,868 pass, 1 fail: the known
+staff-actions clock test). Live replay of az-f2 (`run.py replay-lira az-f2`): summary with
+`1500000 LBP` at the address turn, confirmed on "ok mashi, akkid"; no slip. Diagnostic plus
+replay cost USD 0.0075 (ledger total USD 0.052436530).
+
+The other two slips (Arabic name in Latin letters; price with no currency answered with a
+question) are unchanged and wait for the owner.
+
 ## Live run — 2026-11-23 (app `a359855`)
 
 One live run of all 15 chats after all 15 passed offline. GPT-6 Luna through the order

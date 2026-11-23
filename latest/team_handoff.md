@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Arabizi "lira" read as LBP (OC9) — 2026-11-23 (Moustafa), live-checked; reservation closed
+
+App `d444108`: `lira`, `liras`, `leira`, `lera` count as LBP in price evidence (owner: fix
+this fresh-chat slip first). 16 new tests (failed before); full suite 2,868 pass, 1 fail (the
+known staff-actions clock test). Logged replay showed the cause of the silent turn: repeated
+refusal of the lira price, then a malformed correction; the service's existing retry and
+"slow"/"team" notes (K3) are unchanged. az-f2 live replay clean (USD 0.0075 with the
+diagnostic). Still open for the owner: Arabic name confirmed in Latin letters; price with no
+currency answered with a question. **For haf330:** `_CURRENCY` in `intake/grounding.py` gained
+Latin pound words.
+
 ## Order chat on 15 fresh chats — 2026-11-23 (Moustafa), live-checked; no product change
 
 App `a359855`, unchanged. New never-tuned set `experiments/order-chat-fresh/` (5 chats each

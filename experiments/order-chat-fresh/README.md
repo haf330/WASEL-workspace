@@ -37,7 +37,7 @@ WASEL/.venv/Scripts/python.exe experiments/order-chat-fresh/run.py live
 `offline` uses a scripted model and a fresh folder each time. `live` calls the real model
 through OpenRouter with a USD 0.10 cap (`--total-limit`) and its own ledger
 `scratch/order-chat-fresh/paid-calls.db`; an existing live folder stops an accidental
-repeat. Transcripts and databases go to `scratch/order-chat-fresh/`. Results are in
+repeat (`replay-lira` is the OC9 replay phase with the same ledger). Transcripts and databases go to `scratch/order-chat-fresh/`. Results are in
 `results.md`.
 
 Not covered: LBP amounts written with comma thousands (`1,500,000`), which the application

@@ -211,7 +211,7 @@ def evaluate(case, folder, endpoint):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["offline", "live"])
+    parser.add_argument("phase", choices=["offline", "live", "replay-lira"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--total-limit", type=Decimal, default=Decimal("0.10"))
     args = parser.parse_args()
@@ -222,7 +222,7 @@ def main():
             parser.error("case IDs must be known and unique")
         cases = [by_id[key] for key in args.ids]
     endpoint = None
-    if args.phase == "live":
+    if args.phase != "offline":
         load_credentials_file(APP / ".env")
         budget = _base.CappedUsage(DATA / "paid-calls.db", args.total_limit)
         endpoint = _base.PricedEndpoint(

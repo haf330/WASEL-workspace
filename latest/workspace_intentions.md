@@ -17,6 +17,9 @@ summary timing or order fields. Tests first, then a live replay of az-f2 (about 
 `src/wasel_runtime/order_task.py` as needed, and their tests. Bases: app `a359855`,
 workspace `c0aa69d`.
 
+**Result:** app `d444108` (lira words only; `order_task.py` unchanged, the silence was the
+existing retry path). az-f2 replay clean. See the handoff entry.
+
 ## Order chat on fresh, never-tuned chats — intention, 2026-11-23 (Moustafa)
 
 Tells whether "Collect messages and identify when to summarize" can turn green. Owner today:
