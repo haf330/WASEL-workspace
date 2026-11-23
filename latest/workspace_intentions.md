@@ -13,6 +13,9 @@ Owner asked to analyze the full-story findings and discuss options. Check saved 
 rules for the first avoidable action in each failure. Propose focused changes and regression
 checks. Scope is diagnosis and discussion. Bases: app `cd7de11`, workspace `1fe4894`.
 
+**Result:** Verified the four recorded decision sequences against the saved traces and checked
+tool rules. Added proposed remedies to the full-story comparison. No behavior changes or calls.
+
 ## Decider full-story comparison — intention, 2026-11-23 (haf330)
 
 Owner: “ok let's get moving” after discussing full-story validation. Compare one paid try per

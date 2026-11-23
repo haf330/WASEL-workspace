@@ -55,6 +55,31 @@ The after-five story also shows why a retry can consume the driver round needed 
 question. One try per version and model-played replies limit conclusions about reliability.
 The application was unchanged during this comparison.
 
+## Follow-up diagnosis
+
+- The breakdown retry's reason cites parcel possession. The trace shows no evidence of the
+  driver's ability to continue by then. An open question about the delivery attempt would let
+  the driver describe a different obstacle. If their ability is still material and unclear,
+  ask about that before asking them to act.
+- In after-five the second retry was phrased as a factual `ask`. The one-retry rule checks
+  `request_call`, and both actions used up driver rounds in the trace. Keep a capacity question
+  distinct from asking someone to perform an action. The existing retry reopening rule uses a
+  reply from another person as a proxy for new information. Check whether the content addresses
+  the obstacle before using it as grounds for another request.
+- In wrong-number the manager's record-correction decision was supported before the Decider
+  asked about availability. The permission to try a merchant-supplied replacement number before
+  manager approval is a separate product question. A retry should not delay an actionable report
+  unless its result could change the decision.
+- In postponement the Decider called the accounts first-hand and conflicting. The merchant
+  relayed the customer, and "refused" could refer to that attempt rather than the order. Compare
+  source, event and scope before invoking the M165 rule for contradictory first-hand accounts.
+
+First proposed check: keep the captured missed-contact evidence fixed and vary whether the
+driver can still make the trip. Expect a possible retry when ability is supported, a targeted
+question when a viable retry depends on resolving that uncertainty, and a handoff when the
+evidence rules it out. Keep the question cap while testing the action sequence. These are
+proposed changes, based on saved traces and code inspection.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in
