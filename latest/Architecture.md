@@ -31,6 +31,11 @@ and palette use `page_style.STYLE`. The read-only pulse refreshes charts from sa
 Active work and saved check times drive home motion. Staff flags, Calm and reduced motion suppress
 case motion.
 
+**Change requests (AM8, 2026-11-23).** Application schema 34 keeps the merchant's exact words,
+order number, status when asked, merchant ID and request time. The System staff queue counts open
+requests in the home page's Needs you total. Done stores the typed staff name and closure time
+alongside the operations audit entry in one SQLite transaction. This queue does not wake a case.
+
 **Staff actions on the case page, step 1 (2026-11-22).** `wasel_runtime.case_actions` adds six
 recorded operations actions on one case (take over, hand back, clear the flag, move the next
 check, close, record the manager's decision), applied under the coordinator's case lock. A hold is

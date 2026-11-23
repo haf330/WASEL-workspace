@@ -35,6 +35,10 @@ calls. Offline tests first, then desktop and phone browser checks with invented 
 new `memory/change_requests.py`; new `tests/integration/test_operations_change_requests.py`.
 Both branches: `main`. Bases: app `a6121e5`, workspace `31a28d2`.
 
+**Result:** app `3c94abc` (on top of step 3, `87797af`), 96 affected tests passed.
+Desktop and phone browser checks passed with invented data. See the handoff for the recorder
+signature. Reservation closed.
+
 ## Order changes step 3 (change conversation) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 3". After a New Order pick, the order chat starts from the current

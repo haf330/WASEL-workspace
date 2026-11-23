@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order changes step 5: Change requests — 2026-11-23 (Moustafa), offline-tested; reservation closed
+
+App `3c94abc`: SQLite schema 34 stores the order number, status when asked, merchant ID,
+exact words and request time. The System staff queue counts open requests under Needs you.
+Done records the same typed staff name as case actions and the closure time. Separate from
+Turns to retry and coordination. Two new tests failed first; 96 affected tests passed.
+Headless Edge with invented order SIM-4012 at 1440 px and 390 px, including Done. No model calls.
+**For steps 3–4:** `wasel_core.memory.change_requests.record_change_request(database,
+order_number=..., status=..., merchant_words=..., merchant_id=..., requested_at=...,
+request_id=...)` returns the stored ID. Use the original words and a timezone-aware time,
+`status=None` when unknown and the same optional UUID and fields for a retry. The change
+workflow still needs to call it and send the merchant reply.
+
 ## Price with no currency (OC10) — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `16b8d62`: a price quoted with a collection label and no currency ("collect 40",

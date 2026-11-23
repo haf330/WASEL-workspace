@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Changing a sent order, step 5 of 6 (2026-11-23).** The Change requests queue and storage
+are ready for the change workflow to call. Done records the staff name and time and removes
+the request from Needs you. Verified offline and in a browser on desktop and phone widths
+with an invented request. The chat and sending workflow still need to call the recorder.
+
 **Changing a sent order, step 3 of 6 (2026-11-23).** After a New Order pick the order chat
 runs on a copy of the current order: six editable details, "(was: …)" lines before the
 unchanged summary (AM12), newest summary only (AM3), "never mind" vs "cancel the whole order"
