@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M177 — cancellation handoff follows decision relevance, 2026-11-23
+
+Owner: “yes.” Apply M170's handoff rule to rejected cancellations in the points refactor. This
+replaces the blanket instruction to wait for every reachable person's account before reporting.
+If a reachable holder could provide evidence that materially affects the Branch Manager's
+decision, ask them. Otherwise hand off with the available evidence and the remaining uncertainty.
+Existing role and holder-contact rules still apply to any question. Test a cancellation ready for
+the manager with an unasked holder whose account could only add history. Implementation pending.
+
 ## M176 — completed case points do not block a useful question, 2026-11-23
 
 Owner chose the recommendation (“your recommendation”). In the points refactor for delay and
