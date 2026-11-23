@@ -11,6 +11,13 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
+**Changing a sent order, step 6 of 6: live check (2026-11-23).** Seven invented change chats
+(`experiments/order-changes/`) with the real order model and the simulated company: address and
+combined price + phone changes in English, Lebanese Arabic and Arabizi, plus a picked-up order
+to staff. All clean, 31 calls, USD 0.015. Owner's look: the unchanged summary labels the new
+address "Original address"; the shown order is bilingual before the language is known; Arabic
+"Done" repeats "تم". The item stays white: the real company's change operation is unknown (T003).
+
 **Changing a sent order, step 4 of 6 (2026-11-23).** A confirmed change is sent by the
 background worker: re-read first (only New Order; a detail changed meanwhile stops it),
 one claimed send, then "Done", refused, failed, not-sent (staff hook) or unknown (one saved

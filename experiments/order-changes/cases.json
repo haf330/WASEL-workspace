@@ -1,0 +1,133 @@
+[
+  {
+    "id": "en-c1",
+    "language": "English",
+    "about": "address change: the customer moved",
+    "order": {"customer_name": "Ahmad Saleh", "customer_phone": "+9613111222", "address": "Hamra, Makdessi street", "price": "25"},
+    "turns": [
+      {
+        "lines": ["Ahmad moved, please deliver to Achrafieh, Sassine street, near the Sodeco bridge"],
+        "expect": "summary",
+        "fields": {"original_address": "Achrafieh, Sassine street, near the Sodeco bridge"},
+        "kind": "correction"
+      },
+      {"lines": ["yes go ahead"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"address": "Achrafieh, Sassine street, near the Sodeco bridge"}
+  },
+  {
+    "id": "en-c2",
+    "language": "English",
+    "about": "price, then phone before the yes: one combined change",
+    "order": {"customer_name": "Rana Haddad", "customer_phone": "+9613444555", "address": "Jounieh, main road", "price": "25"},
+    "turns": [
+      {
+        "lines": ["the price is 30 dollars now, not 25"],
+        "expect": "summary",
+        "fields": {"order_price": "30"},
+        "quotes": {"order_price": "30 dollars"},
+        "kind": "correction"
+      },
+      {
+        "lines": ["and her number changed to 03 123 456"],
+        "expect": "summary",
+        "fields": {"customer_phone": "+9613123456"},
+        "quotes": {"customer_phone": "03 123 456"},
+        "kind": "correction"
+      },
+      {"lines": ["ok confirm"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"order_price": "30", "customer_phone": "+9613123456"}
+  },
+  {
+    "id": "ar-c1",
+    "language": "Arabic",
+    "about": "address change in Lebanese Arabic",
+    "order": {"customer_name": "سامي نصر", "customer_phone": "+9613666777", "address": "الحمرا، شارع المكحول", "price": "20"},
+    "turns": [
+      {
+        "lines": ["سامي انتقل، العنوان الجديد الأشرفية، شارع ساسين، بناية الصفدي"],
+        "expect": "summary",
+        "fields": {"original_address": "الأشرفية، شارع ساسين، بناية الصفدي"},
+        "kind": "correction"
+      },
+      {"lines": ["تمام ابعتو"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"address": "الأشرفية، شارع ساسين، بناية الصفدي"}
+  },
+  {
+    "id": "ar-c2",
+    "language": "Arabic",
+    "about": "price, then phone in Lebanese Arabic",
+    "order": {"customer_name": "ليلى خوري", "customer_phone": "+9613888999", "address": "جونية، الطريق العام", "price": "20"},
+    "turns": [
+      {
+        "lines": ["صار السعر 35 دولار"],
+        "expect": "summary",
+        "fields": {"order_price": "35"},
+        "quotes": {"order_price": "35 دولار"},
+        "kind": "correction"
+      },
+      {
+        "lines": ["ورقمها صار 71 222 333"],
+        "expect": "summary",
+        "fields": {"customer_phone": "+96171222333"},
+        "quotes": {"customer_phone": "71 222 333"},
+        "kind": "correction"
+      },
+      {"lines": ["اوكي ابعت"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"order_price": "35", "customer_phone": "+96171222333"}
+  },
+  {
+    "id": "az-c1",
+    "language": "Arabizi",
+    "about": "address change in Arabizi",
+    "order": {"customer_name": "Karim Aoun", "customer_phone": "+9613222333", "address": "Dekwaneh, near the church", "price": "15"},
+    "turns": [
+      {
+        "lines": ["3abbe l address: Hamra, share3 Bliss, bineyet Rizk"],
+        "expect": "summary",
+        "fields": {"original_address": "Hamra, share3 Bliss, bineyet Rizk"},
+        "kind": "correction"
+      },
+      {"lines": ["tamem ib3ato"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"address": "Hamra, share3 Bliss, bineyet Rizk"}
+  },
+  {
+    "id": "az-c2",
+    "language": "Arabizi",
+    "about": "price, then phone in Arabizi",
+    "order": {"customer_name": "Nour Fares", "customer_phone": "+9613999000", "address": "Zalka, highway", "price": "15"},
+    "turns": [
+      {
+        "lines": ["l se3er sar 40 dollar"],
+        "expect": "summary",
+        "fields": {"order_price": "40"},
+        "quotes": {"order_price": "40 dollar"},
+        "kind": "correction"
+      },
+      {
+        "lines": ["w ra2ma sar 03 555 666"],
+        "expect": "summary",
+        "fields": {"customer_phone": "+9613555666"},
+        "quotes": {"customer_phone": "03 555 666"},
+        "kind": "correction"
+      },
+      {"lines": ["eh ib3at"], "expect": "confirm", "fields": {}}
+    ],
+    "final": {"order_price": "40", "customer_phone": "+9613555666"}
+  },
+  {
+    "id": "en-c3",
+    "language": "English",
+    "about": "the order was already picked up: words typed first go to staff, no model call",
+    "order": {"customer_name": "Maya Khalil", "customer_phone": "+9613777888", "address": "Verdun, Rashid Karami street", "price": "50"},
+    "picked_up": true,
+    "before_pick": ["please change the address to Badaro, near the park"],
+    "turns": [],
+    "final": {"address": "Verdun, Rashid Karami street"},
+    "staff": "Picked Up"
+  }
+]

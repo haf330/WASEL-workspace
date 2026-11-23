@@ -43,6 +43,17 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order changes step 6: live check and full run — 2026-11-23 (Moustafa), done; build complete
+
+`experiments/order-changes/`: seven invented change chats, real order model, simulated company:
+address and combined price + phone changes in English, Lebanese Arabic and Arabizi, plus a
+picked-up order to staff. All clean (31 calls, USD 0.015), every message in `results.md`. For the
+owner: the unchanged summary labels the new address "Original address"; the shown order is
+bilingual before the language is known; Arabic "Done" repeats "تم". Full suite for the build
+(app `d5aade9` + working tree): 2,962 pass, 2 fail, both upgrade tests missing step 5's
+`change_requests` table; fixed in app `ff389d8` (75 pass in those files). The item stays white
+(T003). Not shown on the operations page yet: a change job stopped for a manual check.
+
 ## Order changes step 4: sending the change — 2026-11-23 (Moustafa), offline-tested; pushed
 
 App `d5aade9`: on the yes the change task links the change reference to its topic and queues a

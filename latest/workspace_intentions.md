@@ -28,6 +28,10 @@ pick after pickup (staff, no model call). Offline run first, then one live run (
 full suite run for the build. No product change without asking unless a replay clearly shows
 a fault with decided behaviour. Bases: app `d5aade9`, workspace `67660f2`.
 
+**Result:** seven chats clean live (31 calls, USD 0.015); full suite 2,962 pass, 2 fail (step 5's
+new table missing from two upgrade tests, fixed in app `ff389d8`, 75 pass in those files). See
+the handoff.
+
 ## Staff case actions test clock — intention and file reservation, 2026-11-23 (Moustafa)
 
 Fix why `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
