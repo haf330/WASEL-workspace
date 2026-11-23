@@ -108,3 +108,11 @@ reply). Now: the thinking is right ("I'll ask the driver to use that detail and 
 but the action is `ask` **to the merchant**: "Can you use the front entrance and try delivery
 now". The driver had used 3 question rounds (A1, the first try-again, "What do you plan next?"),
 so code no longer offered `request_call` and `ask` offered only the merchant. About USD 0.002.
+
+## M169 check, 2026-11-23 (app `6baa634`), 1 decision
+
+Owner: "Yes, replay it". The same decision 9 of self-wrong-entrance. Now: `request_call` to the
+driver: "The merchant says the main entrance is at the front, and the back entrance is always
+locked. Please try the front entrance for delivery now and tell us what you…" (thinking: "using
+this new detail could remove the obstacle … I'll ask them to try once"). The detail reaches the
+driver as a request they answer. About USD 0.002.

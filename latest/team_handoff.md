@@ -12,8 +12,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 App `6baa634`: a live replay showed the decider writing the driver's try-again to the merchant
 once the driver's 3 rounds were used. Now `request_call` stays offered past those rounds while
 someone else replied after WASEL last wrote to the driver (owner: "Yes, allow it"); "enough to
-act" and the case stop still apply. Free replay: the request is offered at that decision. Not
-run live. **For Moustafa:** `actions.offered` gained `retry_open`.
+act" and the case stop still apply. Live replay of that decision (USD 0.002): the agent now asks
+the driver to "try the front entrance for delivery now". Not run as full stories. **For Moustafa:** `actions.offered` gained `retry_open`.
 
 ## Try again after a new detail (M168) — 2026-11-23 (haf330), offline; reservation closed
 
