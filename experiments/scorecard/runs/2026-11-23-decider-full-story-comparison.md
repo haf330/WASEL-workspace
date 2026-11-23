@@ -150,6 +150,14 @@ the customer's window is known, and require an actual agreement as well as the e
 Inputs, isolated settings, prompts, run IDs, transcripts and scorecards are in ignored
 `scratch/retry-full-20261123/`. The application still uses `cd7de11`.
 
+### Manual commitment check (M178)
+
+Clear acceptance depends on the question and answer together. Applied to the 12 saved tries,
+it marks one unsupported watch per version, both in the after-five story. All four nearby-driver
+tries had a clear commitment to deliver. The candidate's after-five watch was its extra
+scorecard pass. Requiring a commitment as a separate condition leaves both versions at 3/6.
+This is a manual review of the saved runs. The automated scorecard results above are preserved.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in

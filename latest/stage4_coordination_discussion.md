@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M178 — confirm an agreement before watching, 2026-11-23
+
+Owner: “yes” to counting clear acceptance in context. Watch an allowed step when the person
+who must act has committed to it. “Yes, 17:30 works” can be acceptance of “Will you deliver at
+17:30?” An answer to “When could you go?” establishes availability. If a viable plan still
+lacks acceptance, ask for confirmation. Where possible, get the customer's receiving window
+first, then use one question to confirm the driver's plan at the time that works for both.
+
+Check the commitment from the exchange as a separate scorecard condition. A later observed
+delivery can confirm the outcome while leaving a premature watch as an error. Manual review
+of saved runs is recorded in the full-story comparison. Automated scoring is pending.
+
 ## M177 — cancellation handoff follows decision relevance, 2026-11-23
 
 Owner: “yes.” Apply M170's handoff rule to rejected cancellations in the points refactor. This
