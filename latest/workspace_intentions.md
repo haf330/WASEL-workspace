@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 2 (menu task) — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, start step 2". A "Change an order" menu task that always lists the merchant's
+own unfinished orders WASEL sent (AM5, AM9) as choices, even when one fits, and reads the
+status when she picks (AM1). No order chat, sending or staff list yet (steps 3-5). Offline
+tests; no model calls. **Reserves (app):** `wasel_core/conversation/topics.py`,
+`conversation/front_door.py`, `memory/topics.py` as needed, new
+`wasel_runtime/change_task.py`, the service wiring and test chat menu, and their tests.
+Bases: app `9ac8a47`, workspace `7e848e7`.
+
 ## Order changes step 1 (simulator) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 1" (AM9). Build step 1 of `order_amendments_build_plan_2026-11-23.md`:
