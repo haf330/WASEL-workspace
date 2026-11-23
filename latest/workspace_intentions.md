@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Back to 3 questions per person; clear answers settle points — intention and file reservation, 2026-11-23 (haf330)
+
+Owner: "Yes, fix both" (after points 11 of 24 against notes 16 of 24). Points design: (1) 3
+question rounds per person again (reverts M160's 4th); (2) each core point asks one fact
+("whether delivery on this trip is possible", without "and why"; "what the holder will do next"),
+and the memory writer settles a clear short answer, a "no" or a "cannot", and gives no update when
+someone says they have not done a requested step yet. Offline tests only. **Reserves (app):**
+`investigation/points.py`, `prompts/write_memory.md`, `prompts/points/decide.md`, their tests,
+`docs/coordination.md`. Bases: app `c878a5f`, workspace `947887a`.
+
 ## Points against notes: re-run after the outage — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, re-run now". The same two runs as the entry below (points on 24 stories with the
