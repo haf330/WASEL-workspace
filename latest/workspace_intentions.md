@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decision replay, first live use — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, run them". Replay three saved points tries and ask today's decider live at the
+decisions behind M162–M164: unclear-merchant-says-ok ("What makes you unsure…" and the report
+after it), unclear-vague-tomorrow (the report after the watched step), refused-both-firm (the
+3rd driver question). About 5 decisions, about USD 0.01. No agent change. Bases: app `12e243d`
+or later, workspace `3ad3f17`.
+
 ## Decision replay tool — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, build it". A workspace experiment, `experiments/coordination-replay/`: replay a saved
