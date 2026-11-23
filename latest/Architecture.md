@@ -7,6 +7,13 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Changing a sent order, step 1 (2026-11-23).** A company port `CompanyOrderChangePort`
+(list the merchant's open orders, change one order once per reference, look a change up) is
+implemented only by the simulator and its HTTP client. Statuses and rules are assumed
+(AM1-AM9, T003): New Order only, at least one parcel, only WASEL-created orders carry the six
+changeable details. Nothing in the service uses it yet; plan:
+`order_amendments_build_plan_2026-11-23.md`.
+
 **Order collection (2026-11-22).** The service reader, proposal form and semantic
 reviewer share the owner's summary rule. Once name, phone, address and amount are
 present, show the summary unless the merchant says more is coming. A correction

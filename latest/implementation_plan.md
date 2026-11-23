@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Changing a sent order, step 1 of 6 (2026-11-23).** Owner accepted the build plan with
+two exclusions (AM9). Built the company side in the simulator: open-order list, change once
+per reference (changed, rejected, not allowed, failed, unknown) and change lookup, over the
+simulator's web entry too. Offline tests only; no model calls. Next: step 2, the "Change an
+order" menu task.
+
 **Order chat claims and language (2026-11-23).** App `dc74cdf` replaces pre-confirmation
 replies that claim a confirmation or saved details, announce an unshown summary or switch
 language; one reply language per order (revises NC4 for order chat); absent optional address

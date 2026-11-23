@@ -18,6 +18,9 @@ model calls, no menu or chat changes. **Reserves (app):** new `ports/order_chang
 `client.py` if the simulator's web entry carries the other operations. Bases: app `16b8d62`,
 workspace `6fffc94`.
 
+**Result:** app `9ac8a47`, offline-tested (also touched two tests pinning the simulator
+schema). See the handoff entry.
+
 ## Order amendments build plan — intention, 2026-11-23 (Moustafa)
 
 Owner: "Yes, draft the plan" (after AM1–AM8). Write a build plan for changing a sent order

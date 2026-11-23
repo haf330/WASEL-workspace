@@ -20,6 +20,18 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order changes step 1: simulator — 2026-11-23 (Moustafa), offline-tested; reservation closed
+
+App `9ac8a47`: `CompanyOrderChangePort` with `list_open_orders`, `change_order` (once per
+reference; changed, rejected, not_allowed, failed, unknown) and `lookup_change` (applied,
+not_applied, inconclusive), in the simulator and its web client. Assumed (AM1-AM9, T003): no
+steps yet counts as New Order; Canceled/Returned/Delivered/Paid are finished; website orders
+have no details and cannot change. 22 new tests (failed before: module missing). Full suite:
+2,918 pass, 3 fail; two were tests pinning simulator schema 4, now read the constant (59 pass
+in the affected files); the third is the known night-time staff clock test. No model calls.
+Next: step 2, the "Change an order" menu task. **For haf330:** simulator schema is 5
+(`order_changes`); an applied change also updates `order_details` (coordination reads).
+
 ## Order amendments build plan — 2026-11-23 (Moustafa), plan only
 
 `latest/order_amendments_build_plan_2026-11-23.md`: six steps against the simulator
