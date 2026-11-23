@@ -1,5 +1,23 @@
 # Fresh order chats: results
 
+## Price with no currency replay — 2026-11-23 (app `16b8d62`, OC10)
+
+Cause, from the saved f3 runs: the model proposed the right amount in all three languages,
+quoting "collect 40", "الحساب 30" and "7sab 35". Code refused each quote as "unsupported price
+wording" because those labels were unknown. The chat then asked for the amount or the
+currency, and the semantic review repeated the doubt. In ar-f3 the model also said the
+currency "cannot be inferred from a company default". App `16b8d62` accepts a quote that
+starts with a collection label (`collect`, `to collect`, `collection`, `cod`, `amount`,
+`الحساب`, `المبلغ`, `el 7sab`/`7seb`/`se3r`). Finding price statements in other messages keeps
+the strict labels. The order prompt says a bare amount is complete and the supplied default
+applies. 27 new tests failed before the change and 4 guards pass. Full suite: 2,899 pass,
+1 fail (the known staff-actions clock test). All 15 chats pass offline.
+
+Live replay (`run.py replay-currency ar-f3 az-f3 en-f3`): all three clean. Each showed the
+summary on the first message with `30 USD`, `35 USD` or `40 USD` and was confirmed on the
+merchant's yes. Cost USD 0.0062 (ledger total USD 0.058627430). The fresh set now has no open
+slip; the three f3 chats are no longer untuned. Turning the item green is the owner's call.
+
 ## Lira replay — 2026-11-23 (app `d444108`, OC9)
 
 Owner chose to fix the "lira" slip first. A logged diagnostic replay of az-f2 before the fix

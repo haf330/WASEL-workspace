@@ -18,6 +18,10 @@ fields. **Reserves (app):** `src/wasel_core/intake/grounding.py`, `intake/state.
 `intake/collection_instructions.md`, `intake/instructions.md` and their tests. Bases: app
 `d444108`, workspace `7f40a34`.
 
+**Result:** app `16b8d62` (collection labels in cited price quotes, one prompt line;
+`state.py` and `instructions.md` unchanged). Three f3 chats replayed live clean, USD 0.0062.
+See the handoff entry.
+
 ## Order chat: "lira" price and the silent reply — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Silent lira reply" (first of the three fresh-chat slips). Read Latin "lira" as LBP

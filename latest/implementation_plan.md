@@ -15,9 +15,11 @@ order but says no_change is asked once); 8-case replay clean. App `a359855` (OC7
 currency written with the cited price and drops a leading address label; the experiment checker
 treats an Arabic comma as a comma (OC8). 9-case replay (USD 0.015): no slip. A fresh,
 never-tuned set of 15 chats (`experiments/order-chat-fresh/`) had 10 clean and missed the
-owner's bar; app `d444108` (OC9) then reads Arabizi "lira" as LBP (az-f2 replay clean). Two slips remain:
-an Arabic name confirmed in Latin letters, and a price with no currency answered with a question.
-Both dashboard items stay white.
+owner's bar; app `d444108` (OC9) then reads Arabizi "lira" as LBP (az-f2 replay clean). The owner
+does not count an Arabic name kept in Latin letters as a slip. App `16b8d62` (OC10) accepts a price
+quoted with a collection label and no currency, using the account default (three f3 chats replayed
+live clean). No open slip remains in the fresh set; turning the item green is the owner's call.
+Both dashboard items stay white until then.
 
 **Multilingual order chat (2026-11-22).** The owner approved showing the summary
 when all four required details are present unless the merchant says more is coming.

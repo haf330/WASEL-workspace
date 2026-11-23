@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Price with no currency (OC10) — 2026-11-23 (Moustafa), live-checked; reservation closed
+
+App `16b8d62`: a price quoted with a collection label and no currency ("collect 40",
+"الحساب 30", "el 7sab 35") is accepted and takes the account default, shown in the summary.
+Code had refused those quotes as unsupported wording. The order prompt now says not to ask
+for a currency when a default is supplied. 27 new tests (failed before) and 4 guards; full
+suite 2,899 pass, 1 fail (the known staff-actions clock test). The three f3 chats replayed
+live clean (USD 0.0062). The fresh set has no open slip; whether "Collect messages and
+identify when to summarize" turns green is the owner's call. **For haf330:** new
+`_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
+scanning keeps `_LABEL`.
+
 ## Arabizi "lira" read as LBP (OC9) — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `d444108`: `lira`, `liras`, `leira`, `lera` count as LBP in price evidence (owner: fix

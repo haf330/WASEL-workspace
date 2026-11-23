@@ -211,7 +211,8 @@ def evaluate(case, folder, endpoint):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["offline", "live", "replay-lira"])
+    # replay-lira: OC9 (az-f2); replay-currency: OC10 (the three f3 chats).
+    parser.add_argument("phase", choices=["offline", "live", "replay-lira", "replay-currency"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--total-limit", type=Decimal, default=Decimal("0.10"))
     args = parser.parse_args()
