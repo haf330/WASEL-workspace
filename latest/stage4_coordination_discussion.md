@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M174 — the Decider writes its investigation questions, 2026-11-23
+
+Owner: “ok.” For the first comparison in cancellation and delay, the Decider continues to
+choose the recipient and write the exact question when it chooses to ask. The message writer
+keeps its current assignments. This keeps question selection and wording together for
+evaluation. Recorded for drafting; implementation pending.
+
 ## M173 — retain the playbook slice for the first comparison, 2026-11-23
 
 Owner: “ok.” First test the revised Decider instructions and playbook with the existing delivery
