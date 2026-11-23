@@ -17,6 +17,10 @@ file. No product file changes; no model calls. **Reserves (app):**
 `tests/integration/test_staff_case_actions.py`. Both branches: `main`. Bases: app `3c94abc`,
 workspace `c7e71b1`.
 
+**Result:** app `aee1df0`. Pinned `company.state.now` in `desk` via `pytest.MonkeyPatch.context()`
+to a fixed base time (`2026-11-22 10:00 UTC`) plus the simulator's offset; verified at 12:00 and
+22:00 Beirut time and across all 22 tests in `test_staff_case_actions.py`. Reservation closed.
+
 ## Order changes step 4 (sending the change) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 4". On the merchant's yes, a durable background job reads the order

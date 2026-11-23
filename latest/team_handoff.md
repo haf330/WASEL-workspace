@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Staff case actions clock test fixed — 2026-11-23 (Moustafa), offline-tested; reservation closed
+
+App `aee1df0`: `desk` in `tests/integration/test_staff_case_actions.py` now pins
+`company.state.now` via `pytest.MonkeyPatch.context()` to a fixed base time (`2026-11-22 10:00 UTC`)
+plus the simulator's `offset`, instead of reading `datetime.now(UTC)` on each call. Before, two
+reads of the real clock in `test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+differed by a few milliseconds whenever `now + 3h 01m` fell inside Beirut working hours (08:00–21:00)
+and passed only when the night clamp truncated both to `08:00:00`. Faked-clock runs at 12:00 and
+22:00 Beirut and all 22 tests in `test_staff_case_actions.py` pass. No product file changed.
+
 ## Order changes step 5: Change requests — 2026-11-23 (Moustafa), offline-tested; reservation closed
 
 App `3c94abc`: SQLite schema 34 stores the order number, status when asked, merchant ID,
