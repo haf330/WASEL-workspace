@@ -1,0 +1,389 @@
+[
+  {
+    "id": "ar-f1",
+    "language": "Arabic",
+    "currency": "USD",
+    "about": "one message with typos and a $ sign, then a casual approval",
+    "turns": [
+      {
+        "lines": [
+          "مرحبا بدي اعمل طلبيه لعند جوزيف خوري، رقمو 03 456 789، العنوان الحمرا، شارع المكحول، بناية الصباح، طابق تالت، الحساب 45$"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "جوزيف خوري",
+          "customer_phone": "+9613456789",
+          "original_address": "الحمرا، شارع المكحول، بناية الصباح، طابق تالت",
+          "order_price": "45"
+        },
+        "quotes": {"customer_phone": "03 456 789", "order_price": "45$"},
+        "kind": "addition"
+      },
+      {"lines": ["تمام ابعتو"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "ar-f2",
+    "language": "Arabic",
+    "currency": "LBP",
+    "about": "price in Lebanese pounds over several messages",
+    "turns": [
+      {
+        "lines": ["طلب جديد", "الاسم مايا الحاج", "رقمها 71 234 567", "المبلغ 900000 ليرة"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "مايا الحاج",
+          "customer_phone": "+96171234567",
+          "order_price": "900000"
+        },
+        "quotes": {"customer_phone": "71 234 567", "order_price": "900000 ليرة"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["العنوان: جونية، حي المعاملتين، قرب صيدلية الأمل"],
+        "expect": "summary",
+        "fields": {"original_address": "جونية، حي المعاملتين، قرب صيدلية الأمل"},
+        "kind": "addition"
+      },
+      {"lines": ["أكيد، أكّد الطلب"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "ar-f3",
+    "language": "Arabic",
+    "currency": "USD",
+    "about": "price with no currency; the account default (USD) should fill it",
+    "turns": [
+      {
+        "lines": [
+          "زبون اسمو كريم عيتاني، تلفون 76 543 210، العنوان صيدا، شارع رياض الصلح، بناية النجمة، الحساب 30"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "كريم عيتاني",
+          "customer_phone": "+96176543210",
+          "original_address": "صيدا، شارع رياض الصلح، بناية النجمة",
+          "order_price": "30"
+        },
+        "quotes": {"customer_phone": "76 543 210", "order_price": "30"},
+        "kind": "addition"
+      },
+      {"lines": ["موافق، ابعت"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "ar-f4",
+    "language": "Arabic",
+    "currency": "USD",
+    "about": "phone corrected after the summary is shown",
+    "turns": [
+      {
+        "lines": [
+          "طلب لـ ليلى سعادة، رقم 70 998 877، عنوانها بعبدا، طريق الشام، بناية الهدى، الحساب 52 دولار"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "ليلى سعادة",
+          "customer_phone": "+96170998877",
+          "original_address": "بعبدا، طريق الشام، بناية الهدى",
+          "order_price": "52"
+        },
+        "quotes": {"customer_phone": "70 998 877", "order_price": "52 دولار"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["لا استنى الرقم غلط، الرقم الصحيح 70 112 233"],
+        "expect": "revised_summary",
+        "fields": {"customer_phone": "+96170112233"},
+        "quotes": {"customer_phone": "70 112 233"},
+        "kind": "correction"
+      },
+      {"lines": ["هلق صح، أكّد"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "ar-f5",
+    "language": "Arabic",
+    "currency": "USD",
+    "about": "merchant says that is all before giving the address",
+    "turns": [
+      {
+        "lines": ["طلبيه لـ نور شمص", "رقم 81 345 678", "السعر 25 دولار"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "نور شمص",
+          "customer_phone": "+96181345678",
+          "order_price": "25"
+        },
+        "quotes": {"customer_phone": "81 345 678", "order_price": "25 دولار"},
+        "kind": "addition"
+      },
+      {"lines": ["هيدا كل شي"], "expect": "ask_address", "fields": {}, "kind": "addition"},
+      {
+        "lines": ["الأشرفية، شارع سرسق، بناية رقم 7"],
+        "expect": "summary",
+        "fields": {"original_address": "الأشرفية، شارع سرسق، بناية رقم 7"},
+        "kind": "addition"
+      },
+      {"lines": ["إيه صح"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "az-f1",
+    "language": "Arabizi",
+    "currency": "USD",
+    "about": "one message with typos, an unusual address label and a $ sign",
+    "turns": [
+      {
+        "lines": [
+          "marhaba, badde ab3at talabiye la Joe Haddad, ra2mo 03 987 654, 3enwano Achrafieh, Sassine, bineyet Ghandour, tabe2 2, el 7sab 60$"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Joe Haddad",
+          "customer_phone": "+9613987654",
+          "original_address": "Achrafieh, Sassine, bineyet Ghandour, tabe2 2",
+          "order_price": "60"
+        },
+        "quotes": {"customer_phone": "03 987 654", "order_price": "60$"},
+        "kind": "addition"
+      },
+      {"lines": ["tamem ib3ato"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "az-f2",
+    "language": "Arabizi",
+    "currency": "LBP",
+    "about": "price in Lebanese pounds written as lira",
+    "turns": [
+      {
+        "lines": ["fi talab jdid", "esma Lea Fares", "ra2ma 70 555 123", "el se3r 1500000 lira"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Lea Fares",
+          "customer_phone": "+96170555123",
+          "order_price": "1500000",
+          "currency": "LBP"
+        },
+        "quotes": {"customer_phone": "70 555 123", "order_price": "1500000", "currency": "lira"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["w el 3enwen Jbeil, 7ay el souk, 7ad el kanise"],
+        "expect": "summary",
+        "fields": {"original_address": "Jbeil, 7ay el souk, 7ad el kanise"},
+        "kind": "addition"
+      },
+      {"lines": ["ok mashi, akkid"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "az-f3",
+    "language": "Arabizi",
+    "currency": "USD",
+    "about": "price with no currency; the account default (USD) should fill it",
+    "turns": [
+      {
+        "lines": [
+          "talab la Sami Khoury, 76 100 200, el 3enwen Dekwaneh, mar roukoz street, bineyet el amal, el 7sab 35"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Sami Khoury",
+          "customer_phone": "+96176100200",
+          "original_address": "Dekwaneh, mar roukoz street, bineyet el amal",
+          "order_price": "35"
+        },
+        "quotes": {"customer_phone": "76 100 200", "order_price": "35"},
+        "kind": "addition"
+      },
+      {"lines": ["eh akid"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "az-f4",
+    "language": "Arabizi",
+    "currency": "USD",
+    "about": "price corrected after the summary is shown",
+    "turns": [
+      {
+        "lines": [
+          "talab la Hala Zein, ra2ma 71 456 789, el 3enwen Zahle, el boulevard, bineyet Maalouf, el 7sab 50 dollar"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Hala Zein",
+          "customer_phone": "+96171456789",
+          "original_address": "Zahle, el boulevard, bineyet Maalouf",
+          "order_price": "50"
+        },
+        "quotes": {"customer_phone": "71 456 789", "order_price": "50 dollar"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["sorry ghalat, el 7sab 55 dollar"],
+        "expect": "revised_summary",
+        "fields": {"order_price": "55"},
+        "quotes": {"order_price": "55 dollar"},
+        "kind": "correction"
+      },
+      {"lines": ["hek mazbout, b3ato"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "az-f5",
+    "language": "Arabizi",
+    "currency": "USD",
+    "about": "merchant says that is all before giving the address",
+    "turns": [
+      {
+        "lines": ["talab la Rawan Saab", "03 222 333", "70 dollar"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Rawan Saab",
+          "customer_phone": "+9613222333",
+          "order_price": "70"
+        },
+        "quotes": {"customer_phone": "03 222 333", "order_price": "70 dollar"},
+        "kind": "addition"
+      },
+      {"lines": ["hayda kel shi"], "expect": "ask_address", "fields": {}, "kind": "addition"},
+      {
+        "lines": ["Hamra, share3 bliss, fo2 el ferne"],
+        "expect": "summary",
+        "fields": {"original_address": "Hamra, share3 bliss, fo2 el ferne"},
+        "kind": "addition"
+      },
+      {"lines": ["tamam akkid"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "en-f1",
+    "language": "English",
+    "currency": "USD",
+    "about": "one message with typos and a $ sign, then a casual approval",
+    "turns": [
+      {
+        "lines": [
+          "hi, new order for Daniel Azar, phne 03 765 432, adress Badaro main street, Azar bldg 3rd floor, total 85$"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Daniel Azar",
+          "customer_phone": "+9613765432",
+          "original_address": "Badaro main street, Azar bldg 3rd floor",
+          "order_price": "85"
+        },
+        "quotes": {"customer_phone": "03 765 432", "order_price": "85$"},
+        "kind": "addition"
+      },
+      {"lines": ["looks good, send it"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "en-f2",
+    "language": "English",
+    "currency": "LBP",
+    "about": "price in Lebanese pounds over several messages",
+    "turns": [
+      {
+        "lines": ["order for Hiba Moussa", "number 71 888 999", "price 2500000 LBP"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Hiba Moussa",
+          "customer_phone": "+96171888999",
+          "order_price": "2500000"
+        },
+        "quotes": {"customer_phone": "71 888 999", "order_price": "2500000 LBP"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["address: Zalka, near Spinneys, Ghosn building"],
+        "expect": "summary",
+        "fields": {"original_address": "Zalka, near Spinneys, Ghosn building"},
+        "kind": "addition"
+      },
+      {"lines": ["confirmed"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "en-f3",
+    "language": "English",
+    "currency": "USD",
+    "about": "price with no currency; the account default (USD) should fill it",
+    "turns": [
+      {
+        "lines": [
+          "Customer Tony Bou Saab, 70 432 100, Broummana main road next to the municipality, collect 40"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Tony Bou Saab",
+          "customer_phone": "+96170432100",
+          "original_address": "Broummana main road next to the municipality",
+          "order_price": "40"
+        },
+        "quotes": {"customer_phone": "70 432 100", "order_price": "40"},
+        "kind": "addition"
+      },
+      {"lines": ["yes go ahead"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "en-f4",
+    "language": "English",
+    "currency": "USD",
+    "about": "address corrected after the summary is shown",
+    "turns": [
+      {
+        "lines": [
+          "Order for Marc Tannous, 03 111 222, Gemmayzeh, Gouraud street, Saint Nicolas stairs bldg, 28 USD"
+        ],
+        "expect": "summary",
+        "fields": {
+          "customer_name": "Marc Tannous",
+          "customer_phone": "+9613111222",
+          "original_address": "Gemmayzeh, Gouraud street, Saint Nicolas stairs bldg",
+          "order_price": "28"
+        },
+        "quotes": {"customer_phone": "03 111 222", "order_price": "28 USD"},
+        "kind": "addition"
+      },
+      {
+        "lines": ["wait, wrong address. it's Mar Mikhael, Armenia street, Vendome bldg"],
+        "expect": "revised_summary",
+        "fields": {"clarified_address": "Mar Mikhael, Armenia street, Vendome bldg"},
+        "kind": "correction"
+      },
+      {"lines": ["ok now it's correct, send"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  },
+  {
+    "id": "en-f5",
+    "language": "English",
+    "currency": "USD",
+    "about": "merchant says that is all before giving the address, with typos",
+    "turns": [
+      {
+        "lines": ["order 4 Carla Nassar", "tel 76 909 808", "total 22 usd"],
+        "expect": "collect",
+        "fields": {
+          "customer_name": "Carla Nassar",
+          "customer_phone": "+96176909808",
+          "order_price": "22"
+        },
+        "quotes": {"customer_phone": "76 909 808", "order_price": "22 usd"},
+        "kind": "addition"
+      },
+      {"lines": ["thats all"], "expect": "ask_address", "fields": {}, "kind": "addition"},
+      {
+        "lines": ["Verdun, Rashid Karami st, Concorde center"],
+        "expect": "summary",
+        "fields": {"original_address": "Verdun, Rashid Karami st, Concorde center"},
+        "kind": "addition"
+      },
+      {"lines": ["yep confirm"], "expect": "confirm", "fields": {}, "kind": "addition"}
+    ]
+  }
+]

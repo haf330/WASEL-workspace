@@ -17,6 +17,9 @@ typos and a correction after the summary. New folder `experiments/order-chat-fre
 0.03, cap USD 0.10). No product fix, no change to summary timing, approval or order fields
 without asking. Bases: app `a359855`, workspace `3f7dbb6`.
 
+**Result:** 15 chats pass offline; live run USD 0.045, 10 clean, bar not met (item stays
+white). See the handoff entry and `experiments/order-chat-fresh/results.md`.
+
 ## Changing an order already sent to the company — design only, intention, 2026-11-23 (Moustafa)
 
 Picks up existing-order changes, set aside under CR15 (16 Nov). Agree with the owner how a

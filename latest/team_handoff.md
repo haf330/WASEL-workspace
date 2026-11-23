@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order chat on 15 fresh chats — 2026-11-23 (Moustafa), live-checked; no product change
+
+App `a359855`, unchanged. New never-tuned set `experiments/order-chat-fresh/` (5 chats each
+in Lebanese Arabic, Arabizi, English: LBP, no currency, typos, correction after summary,
+Lebanese phone numbers); all 15 pass offline. One live run (USD 0.045): 10 clean. Owner's
+bar (no wrong confirmation, ≤1 slip per language) not met, so "Collect messages and
+identify when to summarize" stays white. Slips (`results.md`): an Arabic name confirmed as
+"Joseph Khoury"; a price with no currency is not used, the chat asks instead (all three
+languages); Arabizi "1500000 lira" refused, then the merchant's yes got no reply (turn
+failure). Fixes await the owner's decision.
+
 ## Changing a sent order (amendments) — 2026-11-23 (Moustafa), design only
 
 `latest/order_amendments_discussion.md`: three example chats and the owner's AM1–AM4, all
