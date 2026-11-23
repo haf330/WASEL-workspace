@@ -18,6 +18,9 @@ possessive ("the order for سامي نصر") and the shown order uses the person
 `change_task.py`, `change_jobs.py` and tests that quote summary or change text. Bases: app
 `ff389d8`, workspace (current).
 
+**Result:** app `c6477d5`, 437 summary and service tests pass, the seven change chats pass
+offline; no live re-run (only code-written text changed). See the handoff.
+
 ## Coordination agent: fewer odd questions — intention, 2026-11-23 (haf330)
 
 Owner: the agent's questions are "somewhat odd … really odd and unnecessary"; make it "less

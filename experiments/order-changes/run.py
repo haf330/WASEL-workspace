@@ -45,8 +45,8 @@ from wasel_runtime.simulator.state import SimulatorState  # noqa: E402
 APP = _base.APP
 DATA = _base.ROOT / "scratch/order-changes"
 AR, TITLES = _base.AR, _base.TITLES
-CHANGES = ("Changes to ", "التعديلات على طلب")
-DONE = ("Done. ", "تم. ")
+CHANGES = ("Changes to ", "التعديلات على طلب")  # "the order for …" since the wording fix
+DONE = ("Done. ", "تم تعديل طلب")
 DRIVER = ParcelHolder(kind="person", reference="synthetic:driver", display_name="Driver")
 
 

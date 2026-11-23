@@ -58,6 +58,16 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order change wording fixes — 2026-11-23 (Moustafa), offline-tested; pushed
+
+App `c6477d5`. AM13 (owner): every summary labels a single address "Address" (العنوان) and
+keeps "Original address" only beside a clarified delivery address; `is_order_summary` still
+accepts the older wording, so saved reviews and history stay valid. Change messages now say
+"the order for …" (no English possessive on Arabic names), the shown order uses the person's
+known language (both until known, CR8), and the Arabic "Done" is "تم تعديل طلب …". 437 summary
+and service tests pass; the seven change chats pass offline; not re-run live, since only
+code-written text changed. **For haf330:** new-order summaries now read "Address:".
+
 ## Order changes step 6: live check and full run — 2026-11-23 (Moustafa), done; build complete
 
 `experiments/order-changes/`: seven invented change chats, real order model, simulated company:
