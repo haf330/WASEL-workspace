@@ -20,16 +20,16 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
-## Order changes step 2: menu task — 2026-11-23 (Moustafa), offline-tested; local commit, not pushed
+## Order changes step 2: menu task — 2026-11-23 (Moustafa), offline-tested; pushed
 
-App `a6121e5` (local): "Change an order" menu task (`TopicKind.CHANGE`, `change_task.py`):
+App `a6121e5`: "Change an order" menu task (`TopicKind.CHANGE`, `change_task.py`):
 lists the merchant's orders WASEL sent (newest ten, numbered text plus choices), always asks
 which one, keeps words typed first, reads the status on the pick; past New Order or gone is
 said plainly (staff hand-off is step 5); a New Order pick says changing is not available yet
 (step 3). Unfinished change closes like a pickup (AM10, owner). Menu: `wasel-menu:change`,
 `/change`, test chat button. 18 new tests; affected files pass; browser-checked in the test
-chat. Owner direction: per step, affected tests and a local commit; one full suite run and
-one push of both repos at the end of the build. **For haf330:** `CLOSED_NOT_KEPT` in
+chat. Owner direction: each step is committed and pushed after its affected tests; the full
+suite runs once at the end of the build, so `main` may briefly hold steps without a full run. **For haf330:** `CLOSED_NOT_KEPT` in
 `front_door.py` replaces the pickup-only checks.
 
 ## Order changes step 1: simulator — 2026-11-23 (Moustafa), offline-tested; reservation closed
