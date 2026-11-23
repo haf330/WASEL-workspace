@@ -89,7 +89,7 @@ her it went to staff.
 
 ## Decisions
 
-All four are our assumptions against the simulated company, not company rules (T003 open).
+All are our assumptions against the simulated company, not company rules (T003 open).
 
 **AM1 — change only while New Order (owner, 2026-11-23: "Yes, New Order only").** Rule 1.
 Any later status (In Warehouse, Transfer, Picked Up, …) goes to staff. WASEL reads the status
@@ -103,12 +103,27 @@ simulator").** Rule 2. Building still needs its own go-ahead and plan.
 **AM4 — whole-order cancellation goes to staff for now (owner, 2026-11-23: "Yes, staff for
 now").** Rule 4. Removing parcels lowers the parcel count; at least one stays.
 
+**AM5 — always ask which order (owner, 2026-11-23: "Ask, never guess").** Rule 5. The
+merchant picks from a list of her own unfinished orders (customer, area, price), even when
+only one fits.
+
+**AM6 — all six details can change (owner, 2026-11-23: "Yes, all six").** Rule 6. Customer
+name, phone, address, price and currency, parcel count and description, each checked by the
+same rules as a new order; geography stays deferred.
+
+**AM7 — failed sends as proposed (owner, 2026-11-23: "Yes, as proposed").** Rule 7. Refused
+for bad details: back to the change. Not New Order any more: to staff. No clear answer: look
+the order up before any retry; never send twice blindly.
+
+**AM8 — staff requests in a new list on the operations page (owner, 2026-11-23: "New list on
+ops page").** A "Change requests" list shows the order, its status, the merchant's exact
+words and a Done button. It does not wake the coordination agent and is separate from the
+waiting-for-the-team list of failed messages.
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
 ## Still open
 
-- Rules 5–7 (which order, what can change, failed sends) are proposals, not yet accepted.
-- How a request "goes to staff": the existing staff takeover, a staff case, or a new list.
-  To settle before building.
+- The build plan (steps, files, checks, live-run cost) needs its own go-ahead (AM2).
 - New company question added under T003 (status cut-off, removing parcels, cancellation).

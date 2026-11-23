@@ -20,6 +20,14 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order amendments rules settled (AM5–AM8) — 2026-11-23 (Moustafa), design only
+
+Owner accepted the last open points in `latest/order_amendments_discussion.md`: always ask
+which order (AM5); all six new-order details can change, same checks (AM6); failed sends as
+proposed, lookup before any retry (AM7); requests WASEL cannot do go to a new "Change
+requests" list on the operations page with the merchant's exact words (AM8). No code. Next:
+a build plan, which needs its own go-ahead (AM2).
+
 ## Arabizi "lira" read as LBP (OC9) — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `d444108`: `lira`, `liras`, `leira`, `lera` count as LBP in price evidence (owner: fix
