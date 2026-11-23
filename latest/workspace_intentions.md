@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination agent: fewer odd questions — intention, 2026-11-23 (haf330)
+
+Owner: the agent's questions are "somewhat odd … really odd and unnecessary"; make it "less
+constrained", "more coherent", fewer interrogations. Owner decision today (asked first): yes,
+WASEL may pass a detail someone gave (floor, entrance) to the driver and ask the driver once to
+call again, for this trip only, with no order record changed. Plan: find which rules in the
+points prompts, playbooks and code limits (`agent.py`, `points.py`) push odd questions; propose
+choices to loosen or remove them; build only what the owner approves, points design only
+("notes" frozen); check with the decision replay tool (live replays and full runs only after
+asking). Bases: app `d5aade9`, workspace `7263a1a`. No file reservation yet.
+
 ## Order changes step 6 (live check) — intention, 2026-11-23 (Moustafa)
 
 Owner: "Yes, run step 6". New folder `experiments/order-changes/`: seven invented change
