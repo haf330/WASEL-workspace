@@ -17,7 +17,7 @@ NC4 for order chat). With geography deferred, a finding that only says optional 
 is absent no longer holds the summary (OC5, extends SV15). 18 new tests (17 failed before);
 484 order-chat tests pass; all 24 scripts pass offline. Live replay (11 affected + 4 clean,
 USD 0.024): no saved, confirmed or summary claim, no language switch, confirmation bar passed;
-one completion slip (az-2) and two currency omissions remain (`results.md`). Full-suite result pending. `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+one completion slip (az-2) and two currency omissions remain (`results.md`). Full suite at `dc74cdf`: 2,813 pass, 1 fail (the staff test below). `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
 fails at night on the unchanged commit too. **For haf330:** intake sessions save a new
 `reply_language`; replies are matched by regex, a safety net behind the prompt.
 
