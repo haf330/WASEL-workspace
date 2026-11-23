@@ -11,7 +11,9 @@ status entries as short sections under this one.
 (list the merchant's open orders, change one order once per reference, look a change up) is
 implemented only by the simulator and its HTTP client. Statuses and rules are assumed
 (AM1-AM9, T003): New Order only, at least one parcel, only WASEL-created orders carry the six
-changeable details. Nothing in the service uses it yet; plan:
+changeable details. Step 2 adds a third menu task, `TopicKind.CHANGE` ("Order change"),
+which lists her orders, always asks which one and reads its status on the pick; like a
+pickup it is closed, not kept, when unfinished (AM10). Plan:
 `order_amendments_build_plan_2026-11-23.md`.
 
 **Order collection (2026-11-22).** The service reader, proposal form and semantic

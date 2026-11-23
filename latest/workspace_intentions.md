@@ -17,6 +17,9 @@ tests; no model calls. **Reserves (app):** `wasel_core/conversation/topics.py`,
 `wasel_runtime/change_task.py`, the service wiring and test chat menu, and their tests.
 Bases: app `9ac8a47`, workspace `7e848e7`.
 
+**Result:** app `a6121e5` (local; pushed with the full run at the end of the build, owner
+direction). See the handoff entry.
+
 ## Order changes step 1 (simulator) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 1" (AM9). Build step 1 of `order_amendments_build_plan_2026-11-23.md`:

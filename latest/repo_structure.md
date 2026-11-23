@@ -8,7 +8,9 @@ additions and historical layouts.
 
 Order changes (2026-11-23): `domain/order_change.py`, `ports/order_change.py`,
 `wasel_runtime/simulator/change.py` and `tests/integration/test_simulator_order_change.py`;
-the simulator database is schema 5 (`order_changes`).
+the simulator database is schema 5 (`order_changes`). Step 2: `wasel_runtime/change_task.py`
+and `tests/integration/test_service_order_change.py`; `scratch/order-change-demo/` (ignored)
+serves the test chat with invented orders.
 
 `experiments/order-chat-languages/` contains fixed Lebanese Arabic, Arabizi and English
 merchant lines, expected results, an offline/live order-service runner and a transcript reader.

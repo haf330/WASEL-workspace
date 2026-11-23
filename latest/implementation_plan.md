@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Changing a sent order, step 2 of 6 (2026-11-23).** A "Change an order" menu task lists
+the merchant's orders WASEL sent (newest ten), always asks which one, reads the status on
+the pick and says plainly when it is past New Order; an unfinished change closes (AM10).
+Offline tests and a browser check in the test chat; no model calls. Next: step 3, the change
+conversation.
+
 **Changing a sent order, step 1 of 6 (2026-11-23).** Owner accepted the build plan with
 two exclusions (AM9). Built the company side in the simulator: open-order list, change once
 per reference (changed, rejected, not allowed, failed, unknown) and change lookup, over the
