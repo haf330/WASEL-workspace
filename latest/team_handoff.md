@@ -14,8 +14,9 @@ this fresh-chat slip first). 16 new tests (failed before); full suite 2,868 pass
 known staff-actions clock test). Logged replay showed the cause of the silent turn: repeated
 refusal of the lira price, then a malformed correction; the service's existing retry and
 "slow"/"team" notes (K3) are unchanged. az-f2 live replay clean (USD 0.0075 with the
-diagnostic). Still open for the owner: Arabic name confirmed in Latin letters; price with no
-currency answered with a question. **For haf330:** `_CURRENCY` in `intake/grounding.py` gained
+diagnostic). Owner: an Arabic name recorded in Latin letters is not a problem; skipped, not a
+slip. Recounted, the fresh set meets the bar (one no-currency slip per language); the item's
+status is the owner's call. **For haf330:** `_CURRENCY` in `intake/grounding.py` gained
 Latin pound words.
 
 ## Order chat on 15 fresh chats — 2026-11-23 (Moustafa), live-checked; no product change

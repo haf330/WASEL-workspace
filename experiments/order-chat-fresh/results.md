@@ -14,7 +14,10 @@ staff-actions clock test). Live replay of az-f2 (`run.py replay-lira az-f2`): su
 replay cost USD 0.0075 (ledger total USD 0.052436530).
 
 The other two slips (Arabic name in Latin letters; price with no currency answered with a
-question) are unchanged and wait for the owner.
+question) are unchanged. Owner, 2026-11-23: the name in Latin letters "isn't really much of a
+problem"; it is not fixed and no longer counts as a slip or a wrong confirmation. Recounted
+with that and the az-f2 replay: no wrong confirmation, one slip per language (the f3
+no-currency chats), which meets the bar. az-f2 is no longer untuned after OC9.
 
 ## Live run — 2026-11-23 (app `a359855`)
 
