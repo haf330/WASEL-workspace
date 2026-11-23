@@ -1,5 +1,27 @@
 # Stage 4 coordination discussion
 
+## M167 — fewer odd questions: no to-do list, one question per point, judgment, 2026-11-23
+
+Owner, after reading the failing points stories: the questions are "somewhat odd … really odd
+and unnecessary"; the agent should be "less constrained", "more coherent", with fewer
+interrogations. Plan `latest/agent_questions_plan_2026-11-23.md`; owner: "Yes, build 1, 2, 3,
+5". Points design only: (Q1) the playbook's tests are no longer listed in `points` until touched;
+the playbook stays as background; (Q2) a person is asked about a point once; a reply finishes the
+point for them, and they are asked again only with new information (`new:`), which replaces AM7's
+one follow-up; (Q3) the cause-testing rules give way to "ask only what changes the next step".
+Q4 (one short reason instead of two predicted answers) declined: "i remember predicting the
+answers previously improved the output". Q5 is M166.
+
+## M166 — WASEL may help the driver finish this trip, 2026-11-23
+
+Owner, asked first in the session: "Yes". When someone gives a missing delivery detail (floor,
+flat, entrance), WASEL may pass it to the driver and ask the driver once in a case to try again
+on this trip, including another call to the customer, and to say what happened. No order record
+changes; WASEL proposes no time or date; a real address change still goes to the Branch Manager.
+Revises the 2026-11-13 role limit that allowed a call request only after a wrong or corrected
+number, and "no delivery instruction", for the points design only (notes frozen). Unblocks
+self-merchant-confirms-details, self-wrong-entrance and self-call-again-request.
+
 ## M165 — a disputed event's details are not asked about, 2026-11-23
 
 Owner, after a replay showed the agent asking "What did the man say when he refused the
