@@ -14,6 +14,10 @@ support-agent principles against the coordination design. Apply the wording chan
 shared points decision prompt, check both cards offline, and propose any behavior changes for
 owner review. Reserves only `prompts/points/decide.md`. Bases: app `6baa634`, workspace `8ef693f`.
 
+**Result:** app `56cbbfa`. Both points cards render the edited line and 75 offline checks pass.
+The proposed refactor would let decision-relevant evidence drive questions and leave missing report
+fields unknown. The owner has yet to decide on that change. No live verification of the text edit.
+
 ## Owner coordination play — intention, 2026-11-23 (haf330)
 
 Run `self-merchant-confirms-details` once in the points design after M166–M169. The owner

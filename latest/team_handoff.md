@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Coordination role wording — 2026-11-23 (haf330), reservation closed
+
+App `56cbbfa`: removed the requested qualifier after `role_limits` from the shared points
+decision prompt. Both cards render the edit; 75 offline checks pass. R201 is stopped and its
+record awaits the owner's result. Broader investigation changes are under discussion.
+
 ## The 8 stories after M168–M169 — 2026-11-23 (haf330)
 
 One try each (app `6baa634`, USD 0.101): **2 of 8** (previous run 3; single stories flip). The
