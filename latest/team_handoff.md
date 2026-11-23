@@ -118,6 +118,11 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Question count restarts at a watched step (M163) — 2026-11-23 (haf330), offline; reservation closed
+
+App `5d3edf0`: in the points design the question rounds count only questions since the latest
+watched agreed step. Not run live.
+
 ## Back to 3 questions; clear answers settle points (M162) — 2026-11-23 (haf330), offline; reservation closed
 
 App `a999aaa`: points design back to 3 questions per person; one fact per core point; the memory

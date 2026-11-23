@@ -6,6 +6,7 @@ Owner: "Yes, do it", after unclear-vague-tomorrow reported instead of following 
 step because the driver's 3 questions were used before the agreement. In the points design the
 rounds per person (and the case safety stop) count only questions asked since the latest
 watched agreed step started: following up that step is a new conversation. Refines AM4.
+Built in app `5d3edf0`, offline.
 
 ## M162 — back to 3 questions per person; clear answers settle points, 2026-11-23
 

@@ -15,6 +15,9 @@ watched step is not blocked by questions asked before it. Offline tests only. **
 `investigation/agent.py` (`_rounds`), its tests, `docs/coordination.md`. Bases: app `a999aaa` or
 later, workspace `4cdc51f`.
 
+**Result:** app `5d3edf0`; the watch test now checks the count restarts; 2,816 pass, the same 1
+staff-actions failure as on Moustafa's `f027aa5`. Not run live. Reservation closed.
+
 ## Points design: the 13 failed stories after M162 — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Points design, one try each, checks only, on the 13 stories points failed
