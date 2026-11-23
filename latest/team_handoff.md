@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Decider refactor M170–M177 — 2026-11-23 (haf330), active
+
+Points design for delay and cancellation. Scope: Decider prompt, points playbook guidance,
+core-point action gate and their checks. App and workspace `main`; bases `56cbbfa` and `5e10a9f`.
+
 ## Coordination role wording — 2026-11-23 (haf330), reservation closed
 
 App `56cbbfa`: removed the requested qualifier after `role_limits` from the shared points

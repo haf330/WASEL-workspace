@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decider refactor M170–M177 — intention, 2026-11-23 (haf330)
+
+Owner approved implementation in the points design for delay and cancellation and a paid
+comparison on fixed cases. Refactor the Decider prompt and points playbook guidance, remove the
+core-point hard stop, and verify the decision and authority rules. Keep notes, the existing
+output schema and playbook delivery for the first comparison. Reserve the Decider, points
+instructions and affected tests. Bases: app `56cbbfa`, workspace `5e10a9f`.
+
 ## Coordination prompt wording and refactor review — intention, 2026-11-23 (haf330)
 
 Owner requested removing the qualifier after `role_limits` and reviewing Robb Clarke's
