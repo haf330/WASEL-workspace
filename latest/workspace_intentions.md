@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Watch deadline experiment M179 — intention, 2026-11-24 (haf330)
+
+Owner: “ok” to the paid deadline check. Compare specific and open-ended driver commitments
+against the same receiving window with the isolated M178 candidate as control. For a specific
+17:30 commitment, exercise the simulator without a delivery update and verify the scheduled
+check and follow-up. Product files are outside scope. Bases: app `cd7de11`, workspace `9d8bd37`.
+
 ## Watch commitment experiment M178 — intention, 2026-11-23 (haf330)
 
 Owner: “ok go on.” Use the retry-evidence candidate as the control and isolate the M178 watch
