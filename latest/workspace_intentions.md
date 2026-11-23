@@ -7,6 +7,22 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 4 (sending the change) — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, start step 4". On the merchant's yes, a durable background job reads the order
+again (AM1: only New Order; a detail changed meanwhile stops it), claims the send, sends once
+under the change's reference and reports under the topic: changed ("Done" with the changes),
+refused (reasons, nothing changed, start again from the menu, as a refused new order), not
+allowed now (to staff through a hook step 5 can fill), failed, unknown (one saved lookup on a
+later pass, never a blind resend; still unclear stops for a manual check). A restart while
+sending looks the change up first. Offline tests; no model calls. **Reserves (app):** new
+`wasel_runtime/change_jobs.py` (its own `change_jobs` table in the application database,
+created like the confirmed-order `jobs` table, no `memory/database.py` edit),
+`change_task.py`, `service.py` (wiring and `work_once`), the `CHANGE_UNAVAILABLE` text in
+`conversation/front_door.py`, and tests. Not touched: the step 5 session's files
+(`memory/database.py`, `memory/change_requests.py`, operations modules, `http.py`). Bases:
+app `87797af`, workspace `93c02ce`.
+
 ## Order changes step 5 (Change requests) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Build the AM8 operations queue and SQLite storage. Record the order number, status when asked,
