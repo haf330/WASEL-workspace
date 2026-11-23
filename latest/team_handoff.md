@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order chat currency and address text (OC7, OC8) — 2026-11-23 (Moustafa), live-checked; reservation closed
+
+App `a359855`. When a reading proposes a price but no currency and the draft has none, code
+records the currency written with the cited price ("17 dollar"); the account default fills
+only silence and the summary already shows it (OC7, owner). A plain leading label ("el
+3enwen", "العنوان:", "Address:") is not kept in the address. The experiment checker treats
+`،` and `,` in an address as the same (OC8, owner; no product change). 33 new tests (26
+failed before, 7 guards); full suite 2,849 pass, 1 fail (the known staff-actions clock
+test, also failing without this change). Live replay of 9 cases (USD 0.015): no slip
+(`experiments/order-chat-languages/results.md`). **For haf330:** a price change can now set
+`currency` in the draft without a currency change in the proposal; `accepted` still lists
+only proposed fields.
+
 ## Monitoring review fixes live-checked on Grafana Cloud — 2026-11-23 (Moustafa), done
 
 Verified the 22 Nov review fixes (findings 4–6 in `experiments/reviews/2026-11-22-app-code-review.md`,

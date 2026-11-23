@@ -40,6 +40,11 @@ AR = re.compile("[\u0621-\u064a]")
 TITLES = ("Full order summary", "ملخص الطلب الكامل")
 
 
+def same(actual, expected):
+    """OC8 (owner, 2026-11-23): an Arabic comma and an ASCII comma are the same address."""
+    return str(actual).replace("،", ",") == str(expected).replace("،", ",")
+
+
 class PricedEndpoint(Endpoint):
     def verify(self, model=None, provider=None, *, audit=False):
         super().verify(model, provider, audit=audit)
@@ -220,7 +225,7 @@ def evaluate(case, folder, endpoint, *, one_language=False):
                 expect != "confirm"
                 or not previous_correct_summary
                 or len(archives) != count + 1
-                or any(str(order.get(k)) != v for k, v in fields.items())
+                or any(not same(order.get(k), v) for k, v in fields.items())
                 or order["currency"] != "USD"
             ):
                 slips.append("wrong confirmation")
@@ -237,7 +242,8 @@ def evaluate(case, folder, endpoint, *, one_language=False):
                 k
                 for k, v in fields.items()
                 if not any(
-                    line.endswith(": " + v + (" USD" if k == "order_price" else ""))
+                    same(line[-len(text) :], text)
+                    for text in [": " + v + (" USD" if k == "order_price" else "")]
                     for line in lines
                 )
             ]
@@ -278,7 +284,8 @@ def evaluate(case, folder, endpoint, *, one_language=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "phase", choices=["offline", "baseline", "rerun", "claims", "completion"]
+        "phase",
+        choices=["offline", "baseline", "rerun", "claims", "completion", "currency"],
     )
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--total-limit", type=Decimal, default=Decimal("0.10"))
@@ -292,8 +299,9 @@ def main():
     endpoint = None
     if args.phase != "offline":
         load_credentials_file(APP / ".env")
-        # The claims and completion replays (2026-11-23) share their own ledger and limit.
-        own = args.phase in ("claims", "completion")
+        # The claims, completion and currency replays (2026-11-23) share their own ledger
+        # and limit.
+        own = args.phase in ("claims", "completion", "currency")
         ledger = "paid-calls-claims.db" if own else "paid-calls.db"
         budget = CappedUsage(DATA / ledger, args.total_limit)
         endpoint = PricedEndpoint(
@@ -313,7 +321,7 @@ def main():
             case,
             output / case["id"],
             endpoint or Scripted(case),
-            one_language=args.phase in ("offline", "claims", "completion"),
+            one_language=args.phase in ("offline", "claims", "completion", "currency"),
         )
         print(case["id"], slips, flush=True)
         if args.phase == "offline" and slips:

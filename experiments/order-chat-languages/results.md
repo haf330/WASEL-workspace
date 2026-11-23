@@ -86,3 +86,24 @@ prompt grew by the first reading's answer plus the check text, followed by the r
 the summary. No other case shows that pattern, so the model finished the other seven by
 itself. Cost USD 0.014879230 for 40 calls (claims ledger total USD 0.039347710 of the
 USD 0.06 cap). Transcripts are under `scratch/order-chat-languages/completion/`.
+
+## Currency and address replay — 2026-11-23 (app `a359855`)
+
+Slips left from the replays above: the draft had no currency although the merchant wrote
+"dollar" or "دولار" (az-2, az-3, ar-8, az-8; the summary already showed the account default
+USD), and the summary showed the Arabizi label "el 3enwen" ("the address") as part of the
+address (az-2, az-4 in the follow-up). Code now records the currency written with the cited
+price when the reading leaves it out, and drops a plain leading address label (OC7). Owner
+decision OC8: this checker treats `،` and `,` in an address as the same, so ar-9's comma
+substitution is no longer a slip; `read_results.py` now reads the earlier follow-up's ar-9
+as clean.
+
+One live replay of az-2, az-3, az-4, ar-8, az-8 and ar-9 with the controls ar-1, az-1 and
+en-2: all nine had no slip and the confirmation bar passed. Every open draft has `USD`; every
+shown or confirmed address is the merchant's text without the label. The currency evidence
+in each draft is the cited price quote, which is what the code fix records; a reading could
+also have proposed it with the same quote, so the run does not prove which one did. ar-9's
+confirmed `clarified_address` this time kept the merchant's ASCII comma.
+
+Cost USD 0.014936455 for 42 calls, no unknown-cost calls (claims ledger total USD
+0.054284165 of a USD 0.10 cap). Transcripts are under `scratch/order-chat-languages/currency/`.

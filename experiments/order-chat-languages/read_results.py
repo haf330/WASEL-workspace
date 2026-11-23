@@ -26,14 +26,12 @@ def inspect(case, rows, punctuation_only=False):
         exists = any(any(t in text for t in SUMMARY) for text in row["replies"])
         slips = list(row["slips"])
         if punctuation_only:
-            # The exact-text check caught a comma substitution. The confirmed
-            # destination, including its floor, has the same meaning.
+            # Runs before OC8 (2026-11-23) flagged a comma substitution in the exact-text
+            # check. The confirmed destination, including its floor, is the same address.
             slips = [
-                "address punctuation changed"
-                if s == "summary field: clarified_address"
-                else s
+                s
                 for s in slips
-                if s != "wrong confirmation"
+                if s not in ("wrong confirmation", "summary field: clarified_address")
             ]
         if row["expect"] == "confirm" and not summary_shown:
             # Approval cannot apply until a real summary exists. This late summary
@@ -80,7 +78,9 @@ def inspect_draft(case, path, issues):
     for step in case["turns"]:
         expected.update(step["fields"])
     for key, value in expected.items():
-        if str(actual.get(key)) != value and not any(
+        # OC8 (owner, 2026-11-23): an Arabic comma and an ASCII comma are the same address.
+        differs = str(actual.get(key)).replace("،", ",") != value.replace("،", ",")
+        if differs and not any(
             reason == "summary field: " + key for _, reason in issues
         ):
             issues.append((len(case["turns"]), "draft field: " + key))

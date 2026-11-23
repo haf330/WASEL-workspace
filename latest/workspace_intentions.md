@@ -73,6 +73,10 @@ clean ones (about USD 0.03). **Reserves (app):** `wasel_core/intake/state.py`,
 `intake/grounding.py`, their tests; `experiments/order-chat-languages/`. Not monitoring,
 geography, coordination, staff pages or reply wording. Bases: app `5d3edf0`, workspace `0e55200`.
 
+**Result:** app `a359855` (OC7 currency and address label; 33 new tests, 26 failed before;
+full suite 2,849 pass, 1 known staff-actions failure). Checker comma rule (OC8) applied. Live
+replay of 9 cases, USD 0.015: no slip. Reservation closed.
+
 ## Question count restarts when an agreed step is watched (M163) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, do it". Points design: the per-person question rounds (and the case safety stop)

@@ -11,7 +11,9 @@ replies that claim a confirmation or saved details, announce an unshown summary 
 language; one reply language per order (revises NC4 for order chat); absent optional address
 detail no longer holds the summary. Live replay of 15 cases (USD 0.024): the targeted slips
 fell to 0. The completion slip (az-2) is fixed in app `4eb0edb` (a reading that completes the
-order but says no_change is asked once); 8-case replay clean. Two currency omissions remain.
+order but says no_change is asked once); 8-case replay clean. App `a359855` (OC7) records the
+currency written with the cited price and drops a leading address label; the experiment checker
+treats an Arabic comma as a comma (OC8). 9-case replay (USD 0.015): no slip.
 Both dashboard items stay white.
 
 **Multilingual order chat (2026-11-22).** The owner approved showing the summary
