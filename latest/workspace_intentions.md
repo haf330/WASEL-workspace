@@ -15,6 +15,11 @@ quick set graded; notes on the same 24), one try each, in parallel, about 1 h 20
 change; no coordination code). The broken notes run from the outage stays saved; deleting it
 waits for the owner. Bases: app `c878a5f`, workspace `c3f2223`.
 
+**Result:** notes 16 of 24, points 11 of 24 (question-limit failures 7 against 13). Points uses
+the 4th question, its memory writer marks clear answers vague (inviting follow-ups), and it keeps
+asking optional tests after a dispute. Cost USD 1.15 with grading. Record:
+`experiments/scorecard/runs/2026-11-23-points-vs-notes.md`. Temporary settings removed.
+
 ## Order chat claims and reply language — intention, 2026-11-23 (Moustafa)
 
 Workspace f4723de, application c878a5f. In the fixed multilingual order chats, stop replies

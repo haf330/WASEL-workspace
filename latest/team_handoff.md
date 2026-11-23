@@ -100,6 +100,13 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Points against notes, 24 stories — 2026-11-23 (haf330)
+
+One try each (app `c878a5f`): **notes 16 of 24, points 11 of 24**; points failed question limits
+13 times against 7. Causes and examples: `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+The outage run `0a830431-…` (notes "1 of 24", no model calls) is still saved; deleting it waits
+for the owner.
+
 ## Asking when the customer can receive, with a reason (M161) — 2026-11-22 (haf330), offline; reservation closed
 
 App `c8a751a`: in the points design the decider may ask when the customer can receive when the
