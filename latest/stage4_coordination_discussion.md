@@ -9,6 +9,10 @@ Use a targeted question to obtain a fact that could unlock that step. An unavail
 no reason to keep asking about it. Apply the evidence and handoff rules in M170–M171 to whatever
 can happen next. Recorded for drafting; implementation and verification pending.
 
+Owner confirmed the draft guard (“ok”): name the action the answer could make possible. If
+the evidence rules it out, move on and reconsider only when new information addresses the
+blocker. Test both a nearby driver who needs the flat and a driver who cannot return this trip.
+
 ## M174 — the Decider writes its investigation questions, 2026-11-23
 
 Owner: “ok.” For the first comparison in cancellation and delay, the Decider continues to
