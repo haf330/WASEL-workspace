@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M175 — prioritize a feasible same-trip recovery, 2026-11-23
+
+Owner: “yes,” with the warning that the Decider may ask unnecessary questions to get the parcel
+moving on the same trip when it cannot. In both delay and cancellation, prioritize an allowed
+step that could help complete delivery on this trip when the evidence supports a realistic path.
+Use a targeted question to obtain a fact that could unlock that step. An unavailable retry gives
+no reason to keep asking about it. Apply the evidence and handoff rules in M170–M171 to whatever
+can happen next. Recorded for drafting; implementation and verification pending.
+
 ## M174 — the Decider writes its investigation questions, 2026-11-23
 
 Owner: “ok.” For the first comparison in cancellation and delay, the Decider continues to
