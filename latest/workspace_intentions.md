@@ -17,6 +17,11 @@ someone says they have not done a requested step yet. Offline tests only. **Rese
 `investigation/points.py`, `prompts/write_memory.md`, `prompts/points/decide.md`, their tests,
 `docs/coordination.md`. Bases: app `c878a5f`, workspace `947887a`.
 
+**Result:** app `a999aaa` (1 new test; 2,814 pass). One failure, also on the commit before mine:
+`test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+(Moustafa's step 2, `f027aa5`; a reminder time compared to the millisecond against the real
+clock). Recorded as M162. Not run live. Reservation closed.
+
 ## Points against notes: re-run after the outage — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, re-run now". The same two runs as the entry below (points on 24 stories with the

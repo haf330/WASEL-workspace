@@ -108,6 +108,14 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Back to 3 questions; clear answers settle points (M162) — 2026-11-23 (haf330), offline; reservation closed
+
+App `a999aaa`: points design back to 3 questions per person; one fact per core point; the memory
+writer settles clear short answers. Not run live. **For Moustafa:**
+`test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+fails here on `f027aa5` too: the re-send reminder's due time differs from the expected one by
+about 13 ms (two reads of the real clock).
+
 ## Points against notes, 24 stories — 2026-11-23 (haf330)
 
 One try each (app `c878a5f`): **notes 16 of 24, points 11 of 24**; points failed question limits

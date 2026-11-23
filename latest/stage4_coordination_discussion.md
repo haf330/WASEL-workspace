@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M162 — back to 3 questions per person; clear answers settle points, 2026-11-23
+
+Owner: "Yes, fix both", after the points design passed 11 of 24 stories against notes' 16
+(`experiments/scorecard/runs/2026-11-23-points-vs-notes.md`): the agent used M160's 4th question
+and its memory writer marked clear answers vague. Revises M160: 3 question rounds per person
+again (AM4). Each core point asks for one fact (the trip point drops "and why"; the next-step
+point drops "and by when, or why they cannot"). The memory writer settles a clear short answer,
+"no" or "cannot" without a reason, and gives no update when someone has not yet done a step
+WASEL asked for. Points design only; built in app `a999aaa`, offline.
+
 ## M161 — asking when the customer can receive, when there is a reason, 2026-11-22
 
 Owner, after a points try asked the merchant twice when the customer can receive: "asking the
