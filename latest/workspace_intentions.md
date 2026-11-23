@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 1 (simulator) — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, start step 1" (AM9). Build step 1 of `order_amendments_build_plan_2026-11-23.md`:
+a company port for changing an order and looking up a change, and a read listing a merchant's
+unfinished orders; simulator only, rules labelled assumed (T003). Offline tests first; no
+model calls, no menu or chat changes. **Reserves (app):** new `ports/order_change.py`,
+`domain/order_change.py`, `simulator/change.py` and tests; small additions to
+`simulator/company.py`, `simulator/state.py` (schema upgrade), `simulator/http.py` /
+`client.py` if the simulator's web entry carries the other operations. Bases: app `16b8d62`,
+workspace `6fffc94`.
+
 ## Order amendments build plan — intention, 2026-11-23 (Moustafa)
 
 Owner: "Yes, draft the plan" (after AM1–AM8). Write a build plan for changing a sent order

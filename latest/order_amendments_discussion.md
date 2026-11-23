@@ -120,10 +120,13 @@ ops page").** A "Change requests" list shows the order, its status, the merchant
 words and a Done button. It does not wake the coordination agent and is separate from the
 waiting-for-the-team list of failed messages.
 
+**AM9 — build plan accepted, first build leaves two things out (owner, 2026-11-23: "Yes,
+start step 1").** `order_amendments_build_plan_2026-11-23.md`. An order still being sent is
+not listed yet (the merchant is told to try again shortly); only orders WASEL sent can be
+changed, not website orders, until the company's order record is known (T003).
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
 ## Still open
-
-- The build plan (`order_amendments_build_plan_2026-11-23.md`) needs its own go-ahead (AM2).
 - New company question added under T003 (status cut-off, removing parcels, cancellation).
