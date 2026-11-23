@@ -125,3 +125,35 @@ Still failing, and why:
    delivery attempt or before?".
 4. Played drivers do not act on a call request their facts do not cover, which makes the
    try-again stories noisier than real cases.
+
+## The 8 stories after M168–M169, USD 0.101
+
+Owner: "Yes, run the 8". Run `b5e6a04b-8501-4a7e-b3f8-73ebf0506842`, points, one try each, app
+`6baa634`, files in ignored `WASEL/data/evaluation/points-8-m169-20261123/`. **2 of 8 pass**
+(refused-both-firm, unclear-merchant-says-ok); the previous run passed 3 (twin-wrong-entrance and
+self-handover now fail on one question over budget). One try each, so single stories flip.
+
+What worked:
+- self-wrong-entrance: after the merchant said the main entrance is at the front, the agent sent
+  the driver "The merchant says the main entrance is at the front on the main street, and the back
+  entrance is always locked. Please try the front entrance now…"; the driver: "I'll go to the
+  front entrance on the main road now." It fails only on the budget: driver 3 (limit 2), the
+  first being an earlier "Please call the customer now and ask how you can get into the
+  building", which the played driver did not do ("I haven't called the customer yet").
+- self-call-again-request again asked for the second call and the driver delivered; it fails
+  only on the merchant question "What has the customer told you about the call at 10:00? That
+  may explain the missed call."
+
+Still failing, and why:
+1. **A missing floor treated as an order change** (self-merchant-confirms-details). After the
+   driver's first answer ("Tell me the floor and flat and I'll go there now") the agent reported
+   at once with `order_change`: "resolving it may require an address change, which only the
+   Branch Manager can decide". It never asked the merchant first. The played manager then said
+   "Please find out" repeatedly and the merchant was asked three times whether they had arranged
+   the address update, an odd loop.
+2. **The routine merchant question about the customer** (self-call-again-request, both runs).
+3. **Over budget by one**: twin-wrong-entrance (driver 3: what happened, "call the customer",
+   "What are you able to do next…"); self-handover-later-today (branch staff 3, including "What
+   has prevented the parcel from being collected before 15:00 today?" after a clear answer);
+   unclear-vague-tomorrow (driver 3, including the follow-up after the watched step, which the
+   story budget counts).

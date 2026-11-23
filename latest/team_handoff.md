@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 8 stories after M168–M169 — 2026-11-23 (haf330)
+
+One try each (app `6baa634`, USD 0.101): **2 of 8** (previous run 3; single stories flip). The
+entrance story now passes the front entrance to the driver, who goes; it fails on budget by one.
+New finding: a missing floor was reported as an order change without asking the merchant. Record:
+`experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Try again past the driver's questions (M169) — 2026-11-23 (haf330), offline; reservation closed
 
 App `6baa634`: a live replay showed the decider writing the driver's try-again to the merchant
