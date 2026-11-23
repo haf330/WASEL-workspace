@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat: "lira" price and the silent reply — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Silent lira reply" (first of the three fresh-chat slips). Read Latin "lira" as LBP
+in price evidence, and find and fix why the merchant's yes after a price question got no
+reply (turn failure "quote needs one actual merchant source"). No change to approval,
+summary timing or order fields. Tests first, then a live replay of az-f2 (about USD 0.005).
+**Reserves (app):** `src/wasel_core/intake/grounding.py`, `intake/state.py`,
+`src/wasel_runtime/order_task.py` as needed, and their tests. Bases: app `a359855`,
+workspace `c0aa69d`.
+
 ## Order chat on fresh, never-tuned chats — intention, 2026-11-23 (Moustafa)
 
 Tells whether "Collect messages and identify when to summarize" can turn green. Owner today:
