@@ -99,3 +99,12 @@ no-answer-bad-hour and parcel-never-with-driver at their second N5/K1 question).
 playbook test. The live decider named a call request's point in free words ("C_PHONE: …",
 "A4: whether …"); code now reads "A4: …" as A4 and turns any other free name into a new point
 instead of refusing it. Single decisions only: full runs decide pass or fail.
+
+## M168 check, 2026-11-23 (app `80ad629`), 1 decision
+
+Owner: "Yes, replay it". self-wrong-entrance from run `f8084f6c-…`, decision 9, after the merchant
+said the main entrance is at the front. Then: `answer_person` to the driver (no question, so no
+reply). Now: the thinking is right ("I'll ask the driver to use that detail and try delivery"),
+but the action is `ask` **to the merchant**: "Can you use the front entrance and try delivery
+now". The driver had used 3 question rounds (A1, the first try-again, "What do you plan next?"),
+so code no longer offered `request_call` and `ask` offered only the merchant. About USD 0.002.
