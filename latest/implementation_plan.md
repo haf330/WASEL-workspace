@@ -10,8 +10,10 @@ as accepted. Add new entries as short sections under this one.
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off
 when another answer is unlikely to change the manager's decision. Completed report points no
 longer gate questions or otherwise allowed retries. Four fixed decisions with Luna: baseline 3 of
-4, final draft 4 of 4 after clarification. Full stories remain open. See
-`experiments/coordination-replay/README.md`.
+4, final draft 4 of 4 after clarification. In five full stories outside the tuning set, points
+baseline passed 5/5 and the revised Decider passed 2/5. The revised Decider reached four expected
+endings and used 15 questions before report versus 10. See
+`experiments/scorecard/runs/2026-11-23-decider-full-story-comparison.md`.
 
 **Coordination agent: fewer odd questions (M166–M167, 2026-11-23).** Points design only:
 untouched playbook tests are no longer listed as points, one question per point and person,

@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Decider full-story comparison — 2026-11-23 (haf330)
+
+Points `56cbbfa` versus `cd7de11`, five approved stories outside the prompt tuning set, one try
+each, USD 0.0993. Baseline 5/5, revised 2/5, question counts 10 versus 15. Revised reached four
+expected endings and made early retry requests before the trip was established. No product
+change. See `experiments/scorecard/runs/2026-11-23-decider-full-story-comparison.md`.
+
 ## Decider refactor M170–M177 — 2026-11-23 (haf330), reservation closed
 
 App `cd7de11` applies M170–M177 to delay and cancellation in points mode. All 2,976 offline

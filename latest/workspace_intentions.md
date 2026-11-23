@@ -16,6 +16,10 @@ endings and question budgets, then read the transcripts for unnecessary question
 actions. Keep synthetic runs isolated and leave product behavior alone. App baseline `56cbbfa`,
 revised `cd7de11`; workspace base `e241d4e`.
 
+**Result:** Added a fifth approved story to test recovery before a retry was agreed. Baseline
+5/5, revised 2/5, ten completed synthetic tries for USD 0.0993. Updated the dashboard and saved
+the transcript findings in the scorecard run record. No product change.
+
 ## Decider refactor M170–M177 — intention, 2026-11-23 (haf330)
 
 Owner approved implementation in the points design for delay and cancellation and a paid
