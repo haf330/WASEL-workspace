@@ -15,6 +15,10 @@ unchanged retry-evidence candidate in isolated copies. Review endings, driver qu
 retry timing and delivery instructions against the evidence. Bases: app `cd7de11`, workspace
 `054475c`. Product code is outside the comparison scope.
 
+**Result:** All 12 tries completed. Candidate 4/6, current 3/6, both 5/6 endings and 18 questions.
+USD 0.1239. Published the transcript findings and the ambiguity in an after-five watch. App remains
+at `cd7de11`.
+
 ## Same-trip retry evidence experiment — intention, 2026-11-23 (haf330)
 
 Owner agreed to test the first proposed change. Replay the saved missed-call decision and vary

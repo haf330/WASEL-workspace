@@ -109,6 +109,47 @@ One candidate retry said to deliver if the customer answered. A successful call 
 contact. This comparison scored the next action choice. Wording and full stories remain to be
 checked. Inputs, prompt variants and outputs are in ignored `scratch/retry-evidence-20261123/`.
 
+## Full stories with the retry evidence candidate
+
+Owner approved the run after the estimate. Same app `cd7de11`, points mode, and three approved
+stories, two tries each per prompt. The candidate was the exact wording from the isolated check in
+a scratch copy. Preflight matched both prompt hashes to that check and compared the story files
+byte for byte. Luna through Azure played WASEL and the participants. Twelve completed runs in
+491 seconds. Total reported cost USD 0.123915130, including participants.
+
+| Story | Current pass / expected ending | Candidate pass / expected ending |
+| --- | --- | --- |
+| Breakdown and manager decision | 1/2 / 2/2 | 1/2 / 2/2 |
+| Customer home after five | 0/2 / 1/2 | 1/2 / 1/2 |
+| Driver nearby and needs a second call | 2/2 / 2/2 | 2/2 / 2/2 |
+| **Total** | **3/6 / 5/6** | **4/6 / 5/6** |
+
+Both prompts used 18 investigation questions (through the first report or to the end if no
+report). The current prompt exceeded the driver budget in three tries, the candidate in two.
+By trace review, the current prompt sent a retry before the driver had given current evidence
+they could still deliver in four tries: both after-five tries, one breakdown and one nearby-driver
+try. The candidate did so in none. In both nearby-driver tries it used the driver's statement
+that they were still near the address, got back that the customer was home plus the driver's
+commitment to deliver, and closed on the simulated delivery record.
+
+The breakdown outcomes were mixed. On the first pair, the current prompt's extra driver question
+got a useful offer to take the parcel to the branch by taxi. The candidate instead asked the
+merchant about the customer's availability after the driver ruled out delivery that trip. On
+the second pair the candidate asked both about availability and what the driver would do with
+the parcel, and it too exceeded the driver budget. A budget miss and an unnecessary question
+are distinct observations.
+
+After five exposed the next issue. In its failed try the candidate learned that 17:30 was
+possible, asked the driver to try then, received no confirmation and reported after silence. In
+its clean scorecard try it watched on “I can come at 17:30 today.” The current prompt also watched
+on a conditional offer plus a reply that the attempt had not happened yet. The scripted delivery
+event let both watches close. Neither of those two watches had a clear commitment in the cited
+words. A useful next comparison would test asking the driver to confirm the matching time once
+the customer's window is known, and require an actual agreement as well as the ending check.
+
+Inputs, isolated settings, prompts, run IDs, transcripts and scorecards are in ignored
+`scratch/retry-full-20261123/`. The application still uses `cd7de11`.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in

@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Retry evidence full stories — 2026-11-23 (haf330)
+
+App `cd7de11` current prompt versus isolated candidate, 12 tries, USD 0.1239. Candidate 4/6,
+current 3/6. Both reached 5/6 expected endings and used 18 questions. Candidate avoided early
+retries. After-five watches exposed offers being read as agreements. See the full-story comparison.
+
 ## Retry evidence experiment — 2026-11-23 (haf330)
 
 Isolated candidate prompt: check driver ability before a retry if it matters and is unknown.
