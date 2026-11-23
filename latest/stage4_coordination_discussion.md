@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M173 — retain the playbook slice for the first comparison, 2026-11-23
+
+Owner: “ok.” First test the revised Decider instructions and playbook with the existing delivery
+of playbook context: give the Decider the slice for the recorded reason on each decision in both
+cancellation and delay. Compare against fixed cases. If irrelevant checks still recur, consider
+lookup on demand in a separate comparison. Recorded for drafting; implementation pending.
+
 ## M172 — the playbook gives optional investigation advice, 2026-11-23
 
 Owner: “agreed with you.” For the shared Decider draft, keep possible explanations, clues,
