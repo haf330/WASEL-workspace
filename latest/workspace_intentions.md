@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Question count restarts when an agreed step is watched (M163) — intention and file reservation, 2026-11-23 (haf330)
+
+Owner: "Yes, do it". Points design: the per-person question rounds (and the case safety stop)
+count only questions asked since the latest watched agreed step started, so following up a
+watched step is not blocked by questions asked before it. Offline tests only. **Reserves (app):**
+`investigation/agent.py` (`_rounds`), its tests, `docs/coordination.md`. Bases: app `a999aaa` or
+later, workspace `4cdc51f`.
+
 ## Points design: the 13 failed stories after M162 — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Points design, one try each, checks only, on the 13 stories points failed

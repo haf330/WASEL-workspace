@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M163 — the question count restarts when an agreed step is watched, 2026-11-23
+
+Owner: "Yes, do it", after unclear-vague-tomorrow reported instead of following up a watched
+step because the driver's 3 questions were used before the agreement. In the points design the
+rounds per person (and the case safety stop) count only questions asked since the latest
+watched agreed step started: following up that step is a new conversation. Refines AM4.
+
 ## M162 — back to 3 questions per person; clear answers settle points, 2026-11-23
 
 Owner: "Yes, fix both", after the points design passed 11 of 24 stories against notes' 16
