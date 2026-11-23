@@ -38,3 +38,22 @@ Offline on the 13 tries of points run `1e26f625-…` (`WASEL/data/evaluation/poi
 all 13 reproduced their conversations exactly, with no model call. On a try from the earlier
 4-question run (`points-quick-20261123/refused-both-firm`) it stopped at decision 10, where
 today's 3-question limit refuses the recorded 4th driver question. The live mode is not yet used.
+
+## First live use, 2026-11-23 (app `12e243d`), 7 decisions
+
+Owner: "Yes, run them". Three tries of points run `1e26f625-…`, each reproduced exactly up to the
+asked decisions. Then = the recorded action (code before M163/M164); Now = today's decider.
+
+- **unclear-merchant-says-ok, decision 8.** Then: "What makes you unsure whether you can go back
+  on this trip?" Now: waits for the merchant's pending answer. The M164 rule ("I don't know" is
+  an answer) takes effect. Decision 12: report in both (the driver's three questions were already
+  used in the recorded state).
+- **unclear-vague-tomorrow, decisions 11–12** (after the agreed 11:00 passed). Then: asked branch
+  staff, then reported because "the driver's three-question limit is used". Now: asks the driver
+  "what happened with the delivery today at 11:00?" both times. M163 takes effect.
+- **refused-both-firm, decisions 3, 4, 9.** Decision 3: then "Who was the man who refused the
+  parcel?", now asks whether the driver can still go today. Decision 4: then the trip question,
+  now "What did the man say when he refused the parcel?", another detail of an event the customer
+  says never happened. Decision 9: then repeats the trip question, now waits.
+
+Open: questions about the details of a disputed event (refused-both-firm) are still asked.

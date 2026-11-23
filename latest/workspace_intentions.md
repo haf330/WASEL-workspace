@@ -15,6 +15,10 @@ after it), unclear-vague-tomorrow (the report after the watched step), refused-b
 3rd driver question). About 5 decisions, about USD 0.01. No agent change. Bases: app `12e243d`
 or later, workspace `3ad3f17`.
 
+**Result:** 7 decisions replayed live (about USD 0.015); all three tries reproduced exactly up to
+them. M164 and M163 change the choices as intended; still open: questions about the details of a
+disputed event (refused-both-firm). Recorded in `experiments/coordination-replay/README.md`.
+
 ## Decision replay tool — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, build it". A workspace experiment, `experiments/coordination-replay/`: replay a saved
