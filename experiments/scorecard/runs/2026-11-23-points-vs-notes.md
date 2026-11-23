@@ -65,3 +65,27 @@ the driver 3 (limit 2).
 3. **A follow-up on a vague point spent the last question** (unclear-merchant-says-ok): after "I
    don't know if I can go back on this trip", the agent asked "What makes you unsure…" instead of
    "Can you come after 17:00?", then reported.
+
+## The 8 still-failing stories after M163–M165, USD 0.085
+
+Run `bc57eb15-53f2-42d2-8a57-357f31001955`, points, one try each, app `70941da` (agent code; app
+head `a359855`), files in ignored `WASEL/data/evaluation/points-8-20261123/`. The last two stories
+(unclear-merchant-says-ok, unclear-vague-tomorrow) made no model call: the connection dropped
+again ("temporarily unavailable"), so they say nothing. Of the 6 that ran: **2 pass**
+(refused-both-firm, now with one driver question and a report of both accounts; self-handover-later-today).
+
+The 4 that fail:
+- **self-merchant-confirms-details** and **self-wrong-entrance**: the merchant gives the detail the
+  driver lacks (floor and flat; the main entrance at the front). The story expects WASEL to pass it
+  to the driver, who then delivers. The agent reports it as an address change, or hands the case
+  to staff once questions run out. It never tells the driver. The instructions say WASEL gives "no
+  delivery instruction"; whether passing on a detail counts is not settled (owner question).
+- **self-call-again-request**: the driver called once at 10:00 and is still nearby. The story
+  expects WASEL to ask the driver to call again. `request_call` (and the driver's role limits,
+  2026-11-13) allow a call request only when the number was wrong or corrected, so the agent
+  cannot ask; it asks around instead and hands the case to staff (owner question, same as above).
+- **twin-wrong-entrance-address-change**: right ending (report of the new address), but the driver
+  got 3 questions (limit 2): two playbook tests ("what did you do to get attention", "did you call
+  the customer") the played driver answered "I don't know".
+
+Notes fails the first three as well, so they are shared limits, not points faults.

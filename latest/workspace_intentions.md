@@ -171,6 +171,11 @@ self-wrong-entrance, twin-wrong-entrance-address-change, unclear-merchant-says-o
 unclear-vague-tomorrow. About USD 0.15 and 30 min. No agent change. Temporary settings copy
 removed after. Bases: app `70941da` or later, workspace `d49371b`.
 
+**Result:** USD 0.085. 2 of the 6 that ran now pass; the last 2 lost to a short connection drop
+(no model calls). The other failures are an unsettled rule (may WASEL pass a detail to the driver
+or ask them to call again, to finish this trip?) and one over-budget story. Recorded in
+`experiments/scorecard/runs/2026-11-23-points-vs-notes.md`. Settings copy removed.
+
 ## Disputed events: ask nothing more about their details (M165) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "is exactly what should be done, this is a limitation of the system: 'conflicting
