@@ -129,6 +129,15 @@ changed, not website orders, until the company's order record is known (T003).
 pickup").** After 24 hours idle, or on "Save and start new", the change task closes and the
 merchant is told nothing was changed; it is never kept as a draft (as CR7 for pickups).
 
+**AM11 — a separate "cancel the order" reading in change chats (owner, 2026-11-23: "Separate
+reading").** "Never mind" closes the change with "Nothing was changed"; "cancel the whole
+order" ends it with her words kept for staff (AM4; the list is step 5). The value is refused
+outside change chats.
+
+**AM12 — "(was: …)" lines in a short message before the summary (owner, 2026-11-23: "Short
+message first").** The full summary stays exactly as for new orders, so its checks are
+unchanged. Revises the build plan's "the summary marks changed lines".
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
