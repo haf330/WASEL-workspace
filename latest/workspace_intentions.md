@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Decision replay tool — intention and file reservation, 2026-11-23 (haf330)
+
+Owner: "Yes, build it". A workspace experiment, `experiments/coordination-replay/`: replay a saved
+scorecard try by feeding back its recorded model answers and people's replies, and at chosen
+decisions ask today's points decider once, live, showing what it would do now (the play then
+continues with the recorded answer). An offline mode makes no model call and must reproduce the
+saved conversation. No app change; live calls only with the owner's go-ahead. **Reserves
+(workspace):** `experiments/coordination-replay/`. Bases: app `12e243d`, workspace `c98656f`.
+
 ## "I don't know" is an answer (M164) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "yes do it" (after unclear-merchant-says-ok spent the driver's last question on "What
