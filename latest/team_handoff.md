@@ -141,6 +141,12 @@ code does not check that a quote's sender is in `who`. Probes in
 `experiments/reviews/2026-11-22-points-design-probes.py`; the design's 75 tests pass. No app
 change, no paid call; nothing reserved.
 
+## Disputed events are not asked about (M165) — 2026-11-23 (haf330), offline + replay; reservation closed
+
+App `70941da`: when first-hand accounts disagree on whether something happened, the points
+decider reports both accounts and asks nothing more about that event. A live replay of
+refused-both-firm shows it reporting instead of asking. Full runs not repeated yet.
+
 ## Decision replay tool — 2026-11-23 (haf330), built; offline-checked
 
 `experiments/coordination-replay/`: replays a saved points try with recorded answers and asks

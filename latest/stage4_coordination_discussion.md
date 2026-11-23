@@ -8,7 +8,8 @@ of the system: 'conflicting accounts', lies, misinformation and so on". In the p
 when first-hand accounts disagree on whether something happened at all, the decider asks nothing
 more about that event's details: they cannot settle it. It reports both accounts as given; who
 is right is the Branch Manager's to judge. WASEL cannot establish the truth between people's
-accounts; it records them and names what nobody reachable can settle.
+accounts; it records them and names what nobody reachable can settle. Built in app `70941da`;
+checked by a live decision replay (`experiments/coordination-replay/README.md`).
 
 ## M164 — "I don't know" is an answer, 2026-11-23
 

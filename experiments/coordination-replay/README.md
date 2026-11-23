@@ -57,3 +57,12 @@ asked decisions. Then = the recorded action (code before M163/M164); Now = today
   says never happened. Decision 9: then repeats the trip question, now waits.
 
 Open: questions about the details of a disputed event (refused-both-firm) are still asked.
+
+## M165 check, 2026-11-23 (app `70941da`), 3 decisions
+
+refused-both-firm again (the customer says nobody came; the driver says a man refused at the
+door). Decisions 3 and 4: then "Who was the man…" and the trip question; now `report_to_manager`
+both times ("These accounts differ on whether the visit happened at all, so I should ask nothing
+more about that event"). Decision 9 (the driver had said they had not checked whether they can go
+today): now the one follow-up on the trip, "the disagreement about whether anyone came should be
+reported, not probed further". The M165 rule takes effect.

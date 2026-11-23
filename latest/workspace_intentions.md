@@ -17,6 +17,11 @@ live replay of refused-both-firm (about USD 0.005). **Reserves (app):**
 `investigation/prompts/points/`, `tests/integration/test_investigation_instructions.py`,
 `docs/coordination.md`. Bases: app `12e243d` or later, workspace `88a81ad`.
 
+**Result:** app `70941da` (1 new test; 2,818 pass, the same staff-actions failure). Two lines that
+repeated tool descriptions dropped to stay within the word limit (2,296). Live replay of
+refused-both-firm (3 decisions, about USD 0.006): the agent now reports both accounts instead of
+asking about the disputed visit. Reservation closed.
+
 ## Decision replay, first live use — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Replay three saved points tries and ask today's decider live at the
