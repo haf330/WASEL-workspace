@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Same-trip retry evidence experiment — intention, 2026-11-23 (haf330)
+
+Owner agreed to test the first proposed change. Replay the saved missed-call decision and vary
+only the evidence about whether the driver can still act. Compare the current points prompt with
+one candidate instruction in isolated Luna calls. Product files are outside scope. Bases: app
+`cd7de11`, workspace `3bb1155`.
+
 ## Diagnose Decider full-story failures — intention, 2026-11-23 (haf330)
 
 Owner asked to analyze the full-story findings and discuss options. Check saved turns and tool
