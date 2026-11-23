@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat on fresh, never-tuned chats — intention, 2026-11-23 (Moustafa)
+
+Tells whether "Collect messages and identify when to summarize" can turn green. Owner today:
+pass bar is no wrong confirmation and at most one small slip per language; 15 new chats (5
+each in Lebanese Arabic, Arabizi, English) including an LBP price, a price with no currency,
+typos and a correction after the summary. New folder `experiments/order-chat-fresh/` only;
+`experiments/order-chat-languages/` untouched. Offline run, then one live run (about USD
+0.03, cap USD 0.10). No product fix, no change to summary timing, approval or order fields
+without asking. Bases: app `a359855`, workspace `3f7dbb6`.
+
 ## Changing an order already sent to the company — design only, intention, 2026-11-23 (Moustafa)
 
 Picks up existing-order changes, set aside under CR15 (16 Nov). Agree with the owner how a
