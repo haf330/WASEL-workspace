@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes wording fixes — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, fix wording" (the three live-check findings) and AM13. (1) Summaries label a single
+address "Address", keeping "Original address" only beside a clarified address; older saved
+summaries must still validate. (2) Change messages name the customer without an English
+possessive ("the order for سامي نصر") and the shown order uses the person's known language.
+(3) Arabic "Done" without the repeated "تم". Offline tests; re-run the seven live change chats
+(about USD 0.015) only if needed. **Reserves (app):** `domain/order_summary.py`,
+`change_task.py`, `change_jobs.py` and tests that quote summary or change text. Bases: app
+`ff389d8`, workspace (current).
+
 ## Coordination agent: fewer odd questions — intention, 2026-11-23 (haf330)
 
 Owner: the agent's questions are "somewhat odd … really odd and unnecessary"; make it "less

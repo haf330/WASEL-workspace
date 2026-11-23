@@ -138,6 +138,11 @@ outside change chats.
 message first").** The full summary stays exactly as for new orders, so its checks are
 unchanged. Revises the build plan's "the summary marks changed lines".
 
+**AM13 — the summary says "Address" unless there is a clarified address (owner, 2026-11-23:
+"\"Address\" when no correction").** Every summary, new orders included, labels a single
+address "Address" (العنوان); with a clarified delivery address it keeps "Original address" and
+"Clarified delivery address". Revises the summary wording only; older saved summaries stay valid.
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
