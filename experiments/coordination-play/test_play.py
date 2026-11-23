@@ -69,7 +69,8 @@ def again(folder, models):
 
 
 def test_every_scenario_is_listed_with_its_sheets_and_no_answer_given_away(folder, models, records):
-    assert len(tool.load_cases()) == 23
+    stories = [case for case in tool.load_cases() if case["id"].startswith(("self-", "twin-"))]
+    assert len(tool.load_cases()) == 37 and len(stories) == 9  # plus the scorecard's new stories
     assert len(tool.d5.cases()) == 8
     play = tool.Play.create(
         tool.find_case(SCENARIO), folder, "Offline check.", models.factory, records
@@ -79,6 +80,22 @@ def test_every_scenario_is_listed_with_its_sheets_and_no_answer_given_away(folde
     assert "Parcel holder" in text and "Branch Manager" in text
     assert tool.find_case(SCENARIO)["true_cause"] not in text
     assert "wrong label" in play.answer()
+
+
+def test_a_scorecard_story_plays_in_the_points_design(folder, models, records):
+    """Owner, 2026-11-23: play the newer stories with the points design, as before."""
+    play = tool.Play.create(
+        tool.find_case("self-wrong-entrance"),
+        folder,
+        "Offline check.",
+        models.factory,
+        records,
+        memory="points",
+    )
+    again = tool.Play(folder, models.factory)
+    assert play.meta["coordination_memory"] == "points"
+    assert again.policy.coordination_memory == "points"
+    assert "locked back entrance" in again.briefing()
 
 
 def test_silent_person_is_marked_so_the_owner_does_not_reply(folder, models, records):

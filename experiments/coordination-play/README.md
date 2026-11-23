@@ -25,6 +25,11 @@ uv run --project WASEL python experiments/coordination-play/play.py list
 uv run --project WASEL python experiments/coordination-play/play.py start d5-first-delay-driver-resolves --change "First D5 owner-played delay check after D4."
 ```
 
+Since 2026-11-23 (owner: "let me make the plays with the agent like we used to do") `list` also
+shows the app's approved scorecard stories (`self-*`, `twin-*`, `attack-*`, `unclear-*`) under
+their story names, and `start … --memory points` plays the points design (M156–M169); the
+default stays `notes`. The run record notes the design.
+
 | Command | Behavior |
 | --- | --- |
 | `start CASE --change "Why." [--save-inputs]` | Set up the order and run record, then the first wake (paid). `--save-inputs` saves every model input of the whole play in its folder before each call goes out (owner, 2026-11-20, after R197 lost its inputs). |

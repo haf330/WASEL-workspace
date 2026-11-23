@@ -54,6 +54,9 @@ ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "scratch/coordination-play"
 RECORDS = ROOT / "experiments/coordination-runs"
 CASES = ROOT / "experiments/coordination-investigation/cases.json"
+# The app's scorecard stories (owner, 2026-11-23: "let me make the plays with the agent like we
+# used to do"): their sheets play here too, under the story's name.
+STORIES = probe.APP / "src/wasel_runtime/evaluation/stories"
 AGENT_SETTINGS = probe.APP / "examples/coordination-decision.toml"
 # What the owner types, and the probe's name for that person.
 PEOPLE = {
@@ -78,7 +81,15 @@ MAX_STEPS_PER_WAIT = 50
 def load_cases() -> list[dict]:
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     assert cases["synthetic"] is True
-    return cases["cases"] + d5.cases()
+    found = cases["cases"] + d5.cases()
+    known = {case["id"] for case in found}
+    for path in sorted(STORIES.glob("*.json")):
+        story = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(story, dict) or "sheet" not in story:
+            continue  # quick_set.json
+        if story.get("approved") and story["sheet"]["id"] not in known:
+            found.append(story["sheet"])
+    return found
 
 
 def unsupported_statuses(case: dict) -> list[str]:
@@ -241,6 +252,9 @@ class Play:
         settings = probe.settings_in(folder)
         self.company = SimulatedCompany(settings)
         self.policy = FilePolicy(settings).get_policy()
+        memory = self.meta.get("coordination_memory")
+        if memory:
+            self.policy = self.policy.model_copy(update={"coordination_memory": memory})
         self.store = SQLiteCoordinationStore(
             SQLiteDatabase(settings.application_database, dataset="synthetic")
         )
@@ -259,6 +273,7 @@ class Play:
         second: dict | None = None,
         played_by: str = "owner",
         save_inputs: bool = False,
+        memory: str = "notes",
     ):
         """Set up the order and the run record. Makes no model calls, and wakes nobody yet.
 
@@ -297,6 +312,7 @@ class Play:
         record.manifest["scenario_sheets"] = {"primary": case, "second": second}
         record.manifest["entry"] = d5.entry(case)
         record.manifest["played_by"] = played_by
+        record.manifest["coordination_memory"] = memory
         record.manifest["simulation"] = {
             key: [value.model_dump(mode="json") for value in getattr(company.settings, key)]
             for key in ("branch_staff", "branch_managers", "coordination_limits")
@@ -327,6 +343,7 @@ class Play:
             "run_id": record.manifest["id"],
             "records": str(records),
             "save_inputs": save_inputs,
+            "coordination_memory": memory,
         }
         (folder / "play.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
         return cls(folder, factory)
@@ -1080,6 +1097,12 @@ def main() -> None:
         action="store_true",
         help="Save every model input of this play; `finish` copies them into the run record.",
     )
+    starting.add_argument(
+        "--memory",
+        choices=("notes", "points"),
+        default="notes",
+        help="The coordination design to play (M156): notes, or the points design.",
+    )
     commands.add_parser("show", help="Scenario, order details and private sheets.")
     every = commands.add_parser("messages", help="The agent's new messages per person.")
     every.add_argument("--all", action="store_true", help="The whole conversation.")
@@ -1128,6 +1151,7 @@ def main() -> None:
             second=second,
             played_by=args.played_by,
             save_inputs=args.save_inputs,
+            memory=args.memory,
         )
         prepare_live(STATE / name)
         log_model_errors(STATE / name)
