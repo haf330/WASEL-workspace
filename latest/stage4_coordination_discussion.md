@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M176 — completed case points do not block a useful question, 2026-11-23
+
+Owner chose the recommendation (“your recommendation”). In the points refactor for delay and
+cancellation, completing the core points is no longer a hard stop on asking or requesting an
+otherwise allowed retry. Case points keep the evidence and uncertainties. The Decider uses
+M170–M175 to decide whether an answer could change a feasible next action. Keep role permissions,
+question limits, and the existing retry conditions from M166, M168 and M169. This revises AM6's
+core-point gate, including its use in M169. Recorded for drafting; implementation pending.
+
 ## M175 — prioritize a feasible same-trip recovery, 2026-11-23
 
 Owner: “yes,” with the warning that the Decider may ask unnecessary questions to get the parcel
