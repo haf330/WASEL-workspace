@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M164 — "I don't know" is an answer, 2026-11-23
+
+Owner: "yes do it". In the points design an "I don't know" is an answer: the decider asks nobody
+why they don't know or what they meant, and asks again only with new information that could let
+them answer, once. "Ask why first" applies to a plain "I cannot". Restores the notes-era "never
+ask them to explain what they meant" and "do not rephrase a question they already answered",
+which the M158 rewrite dropped.
+
 ## M163 — the question count restarts when an agreed step is watched, 2026-11-23
 
 Owner: "Yes, do it", after unclear-vague-tomorrow reported instead of following up a watched

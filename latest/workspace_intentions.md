@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## "I don't know" is an answer (M164) — intention and file reservation, 2026-11-23 (haf330)
+
+Owner: "yes do it" (after unclear-merchant-says-ok spent the driver's last question on "What
+makes you unsure…"). Points instructions: an "I don't know" is an answer; ask nobody why they
+don't know or what they meant; ask again only with new information that could let them answer,
+once; "ask why first" applies to a plain "I cannot". Restores what the notes-era text said and
+the M158 rewrite dropped. Offline tests only. **Reserves (app):**
+`investigation/prompts/points/`, `tests/integration/test_investigation_instructions.py`. Bases:
+app `5d3edf0` or later, workspace `0e55200`.
+
 ## Order chat currency and address text — intention and file reservation, 2026-11-23 (Moustafa)
 
 Goal: every order-chat summary carries the stated currency and the address as written. Owner
