@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 6 (live check) — intention, 2026-11-23 (Moustafa)
+
+Owner: "Yes, run step 6". New folder `experiments/order-changes/`: seven invented change
+chats through the service with the real order model and the simulated company: an address
+change and a price + phone change in each of English, Lebanese Arabic and Arabizi, plus one
+pick after pickup (staff, no model call). Offline run first, then one live run (about USD
+0.03, cap USD 0.10, standing approval), every message quoted in `results.md`. Then the one
+full suite run for the build. No product change without asking unless a replay clearly shows
+a fault with decided behaviour. Bases: app `d5aade9`, workspace `67660f2`.
+
 ## Staff case actions test clock — intention and file reservation, 2026-11-23 (Moustafa)
 
 Fix why `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
