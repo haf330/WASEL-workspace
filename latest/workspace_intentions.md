@@ -31,6 +31,9 @@ no paid calls in this step. **Reserves (app):** `wasel_runtime/change_task.py`,
 and `domain/order_summary.py` as needed, and their tests. Bases: app `a6121e5`, workspace
 `fb64e3a`.
 
+**Result:** app `87797af`, pushed after affected tests (`order_summary.py` and `review.py`
+unchanged; `intake/history.py` retains the shown company order as a source). See the handoff.
+
 ## Order changes step 2 (menu task) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 2". A "Change an order" menu task that always lists the merchant's

@@ -20,6 +20,22 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order changes step 3: change conversation — 2026-11-23 (Moustafa), offline-tested; pushed
+
+App `87797af`: after a New Order pick the order chat runs on a copy of the current order
+(`ChangeHost` in `change_task.py`). Its first WASEL message (`c0`, marked `source:
+company_order`) shows the order; words typed before the pick are the first merchant message.
+Six editable details only; in a change chat a new address replaces the old (`replace_address`).
+Owner today: AM11, a `cancel_order` reading refused outside change chats; AM12, a short
+"Changes to …" message with "(was: …)" lines just before the unchanged summary. After the yes
+the task lists the confirmed changes and says nothing was changed (step 4 sends). Affected tests:
+26 change tests, 808 order-chat tests pass; no real model yet (step 6). Step 2 full run:
+2,938 pass, 1 known fail. **For haf330 / the step 5 session:** shared intake gains
+`editable_fields`, `allow_cancel_order`, `cancel_order` (saved) and `replace_address`;
+`run_turn` reads `host.prompt` / `host.review_prompt` when set; `confirmed_history` keeps a
+transcript entry with `source: company_order` as a source. Step 3 does not yet call
+`record_change_request` (cancel_order and past-New-Order still only say so).
+
 ## Order changes step 2: menu task — 2026-11-23 (Moustafa), offline-tested; pushed
 
 App `a6121e5`: "Change an order" menu task (`TopicKind.CHANGE`, `change_task.py`):

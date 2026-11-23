@@ -13,7 +13,10 @@ implemented only by the simulator and its HTTP client. Statuses and rules are as
 (AM1-AM9, T003): New Order only, at least one parcel, only WASEL-created orders carry the six
 changeable details. Step 2 adds a third menu task, `TopicKind.CHANGE` ("Order change"),
 which lists her orders, always asks which one and reads its status on the pick; like a
-pickup it is closed, not kept, when unfinished (AM10). Plan:
+pickup it is closed, not kept, when unfinished (AM10). Step 3 runs the order chat on a copy
+of the current order (`ChangeHost`: six editable details, the new address replaces the old,
+added instructions); the shared intake gains a `cancel_order` reading allowed only there
+(AM11), and a short "(was: …)" message precedes the unchanged summary (AM12). Plan:
 `order_amendments_build_plan_2026-11-23.md`.
 
 **Order collection (2026-11-22).** The service reader, proposal form and semantic
