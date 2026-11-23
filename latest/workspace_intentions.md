@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 5 (Change requests) — intention and file reservation, 2026-11-23 (Moustafa)
+
+Build the AM8 operations queue and SQLite storage. Record the order number, status when asked,
+merchant, exact words and request time. Done records the existing typed case-actions staff name
+(owner confirmed) and closure time. Count open requests in Needs you, apart from Turns to retry.
+Provide `record_change_request` for steps 3–4. No chat wiring, sending, coordination wake or model
+calls. Offline tests first, then desktop and phone browser checks with invented data.
+**Reserves (app):** operations-page modules `operations.py`, `operations_page.py`,
+`operations_pulse.py` and the operations routes in `http.py`; storage `memory/database.py` and
+new `memory/change_requests.py`; new `tests/integration/test_operations_change_requests.py`.
+Both branches: `main`. Bases: app `a6121e5`, workspace `31a28d2`.
+
 ## Order changes step 3 (change conversation) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 3". After a New Order pick, the order chat starts from the current
