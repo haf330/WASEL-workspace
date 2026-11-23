@@ -158,6 +158,35 @@ tries had a clear commitment to deliver. The candidate's after-five watch was it
 scorecard pass. Requiring a commitment as a separate condition leaves both versions at 3/6.
 This is a manual review of the saved runs. The automated scorecard results above are preserved.
 
+## Isolated M178 comparison and after-five story
+
+On app `cd7de11`, the control was the retry-evidence candidate. The test variant added only the
+M178 instruction before watching. Rebuilt the prior after-five decision offline, then gave both
+prompts the same tool schema and three exchanges with two Luna tries each. In the first two
+contexts the answer was identical, “Yes, 17:30 works.” The preceding question differed.
+
+| Driver context | Expected action | Control | M178 candidate |
+| --- | --- | --- | --- |
+| Asked if 17:30 was possible, then yes | Ask the driver to confirm they will try | 0/2 | 2/2 |
+| Asked if they will try at 17:30, then yes | Watch the accepted plan | 2/2 | 2/2 |
+| Driver volunteers they will try at 17:30 | Watch the commitment | 2/2 | 2/2 |
+
+Each of the four candidate watches cited the driver. All set the latest time to 21:00 Beirut
+despite the specific 17:30 step. The comparison scored the action and cited commitment, so
+deadline interpretation remains a separate issue.
+
+The same candidate then passed one full after-five scorecard try, run
+`7271ee0f-4a89-4ce6-a97e-f92f97b6f4f0`, with two driver questions and one merchant question.
+The driver said, “if they can receive it then, I’ll come at 17:30.” The merchant confirmed the
+customer would be home then. That fulfilled the condition in the driver's commitment. WASEL
+cited both replies, watched and closed on the simulated delivery record. It used the end of day
+as the watch deadline here too. The driver volunteered the commitment before the merchant
+answered, so the run did not need an extra confirmation.
+
+Twelve isolated decisions and one full story cost USD 0.016188005. The full story took 92 seconds.
+Prompts, inputs, transcripts and results are in ignored `scratch/watch-commitment-20261123/`.
+The application prompts and automated scorecard were outside this experiment.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in

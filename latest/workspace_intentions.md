@@ -15,6 +15,10 @@ the candidate distinguishes those cases, run the after-five story with a manual 
 check in addition to the existing scorecard. Product code is outside scope. Bases: app
 `cd7de11`, workspace `2b06fb1`.
 
+**Result:** Candidate 6/6 versus control 4/6. One after-five story passed the scorecard and
+manual commitment check. The watch used an end-of-day deadline for a specific 17:30 step.
+USD 0.0162. Results recorded in the full-story comparison.
+
 ## Retry evidence full-story comparison — intention, 2026-11-23 (haf330)
 
 Owner: “ok go on” after the time and cost estimate. Run two paid tries per version on the

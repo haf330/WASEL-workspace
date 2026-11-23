@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Watch commitment experiment M178 — 2026-11-23 (haf330)
+
+Isolated candidate 6/6 versus retry control 4/6. One after-five full story passed with a
+conditional driver commitment confirmed by the merchant, within budget. USD 0.0162 total.
+Watch deadline selection still needs work. See the full-story comparison.
+
 ## Retry evidence full stories — 2026-11-23 (haf330)
 
 App `cd7de11` current prompt versus isolated candidate, 12 tries, USD 0.1239. Candidate 4/6,
