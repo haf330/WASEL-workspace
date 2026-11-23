@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M168 — another try-again after someone else's new detail, 2026-11-23
+
+Owner: "Yes, change it", after the 8-story run (3 of 8): the one try-again (M166) was spent on a
+call before the merchant gave the floor or the entrance, so the detail could not be passed with
+a request. In the points design a further try-again request is allowed once someone other than
+the driver has replied since the last one; a plain repeat call stays once. Refines M166.
+
 ## M167 — fewer odd questions: no to-do list, one question per point, judgment, 2026-11-23
 
 Owner, after reading the failing points stories: the questions are "somewhat odd … really odd

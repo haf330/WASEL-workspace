@@ -21,6 +21,13 @@ possessive ("the order for سامي نصر") and the shown order uses the person
 **Result:** app `c6477d5`, 437 summary and service tests pass, the seven change chats pass
 offline; no live re-run (only code-written text changed). See the handoff.
 
+## Try again after a new detail (M168) — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, change it" (after the 8-story run, 3 of 8). Points design only: the driver may be
+asked to try again once more when, since the last such request, someone other than the driver
+replied (new information such as a floor or entrance). A plain repeat call stays once. Offline
+tests, then a free replay check of the two stories. Bases: app `f6ad43b`, workspace `b2276f7`.
+
 ## Coordination agent: fewer odd questions — intention, 2026-11-23 (haf330)
 
 Owner: the agent's questions are "somewhat odd … really odd and unnecessary"; make it "less
