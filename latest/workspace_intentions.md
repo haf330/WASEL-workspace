@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order changes step 3 (change conversation) — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, start step 3". After a New Order pick, the order chat starts from the current
+order; the merchant's words change only what she names, with the same checks (AM6); the
+summary marks changed lines "(was: …)"; a further change before Yes joins the same pending
+change and only the newest summary can be confirmed (AM3); "cancel the whole order" ends the
+task for staff (AM4, list in step 5). Sending is step 4. Offline scripts in three languages;
+no paid calls in this step. **Reserves (app):** `wasel_runtime/change_task.py`,
+`order_host.py`, `intake_turn.py`, `wasel_core/intake/` (state, grounding, review, prompts)
+and `domain/order_summary.py` as needed, and their tests. Bases: app `a6121e5`, workspace
+`fb64e3a`.
+
 ## Order changes step 2 (menu task) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 2". A "Change an order" menu task that always lists the merchant's
