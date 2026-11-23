@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M179 — use the committed time for the watch, 2026-11-23
+
+Owner: “ok good enough” to the proposed deadline rule. Use and quote the time in the accepted
+commitment. A 17:30 attempt gives a 17:30 deadline and, with the configured 30-minute grace
+period, an 18:00 company-record check. Use the end-of-day fallback when the commitment itself
+gives only an open-ended window such as “after 17:00 today.” The customer's receiving window
+establishes feasibility. Test both forms against the same receiving window. Implementation and
+verification pending.
+
 ## M178 — confirm an agreement before watching, 2026-11-23
 
 Owner: “yes” to counting clear acceptance in context. Watch an allowed step when the person
