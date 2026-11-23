@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Owner coordination play — intention, 2026-11-23 (haf330)
+
+Run `self-merchant-confirms-details` once in the points design after M166–M169. The owner
+approved paid calls and supplies all role replies and simulated events. Save model inputs,
+publish the opening and finished run record, and review the agent's exact messages. No code
+changes during the play. Bases: app `6baa634`, workspace `604c6b3`.
+
 ## Order changes wording fixes — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, fix wording" (the three live-check findings) and AM13. (1) Summaries label a single
