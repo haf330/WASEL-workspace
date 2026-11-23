@@ -125,6 +125,10 @@ start step 1").** `order_amendments_build_plan_2026-11-23.md`. An order still be
 not listed yet (the merchant is told to try again shortly); only orders WASEL sent can be
 changed, not website orders, until the company's order record is known (T003).
 
+**AM10 — an unfinished change closes like a pickup (owner, 2026-11-23: "Close it, like
+pickup").** After 24 hours idle, or on "Save and start new", the change task closes and the
+merchant is told nothing was changed; it is never kept as a draft (as CR7 for pickups).
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
