@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Diagnose Decider full-story failures — intention, 2026-11-23 (haf330)
+
+Owner asked to analyze the full-story findings and discuss options. Check saved turns and tool
+rules for the first avoidable action in each failure. Propose focused changes and regression
+checks. Scope is diagnosis and discussion. Bases: app `cd7de11`, workspace `1fe4894`.
+
 ## Decider full-story comparison — intention, 2026-11-23 (haf330)
 
 Owner: “ok let's get moving” after discussing full-story validation. Compare one paid try per
