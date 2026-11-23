@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Staff case actions test clock — intention and file reservation, 2026-11-23 (Moustafa)
+
+Fix why `test_staff_case_actions.py::test_re_send_the_report_once_an_hour_and_only_while_it_is_current`
+reads the real clock and fails by time of day. Run the test at a failing daytime hour and a
+passing night hour with a faked clock first, then pin the `desk` fixture's simulator clock in
+`tests/integration/test_staff_case_actions.py`, re-run at both hours and run the whole test
+file. No product file changes; no model calls. **Reserves (app):**
+`tests/integration/test_staff_case_actions.py`. Both branches: `main`. Bases: app `3c94abc`,
+workspace `c7e71b1`.
+
 ## Order changes step 4 (sending the change) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Yes, start step 4". On the merchant's yes, a durable background job reads the order
