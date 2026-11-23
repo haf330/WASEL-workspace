@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat currency and address text — intention and file reservation, 2026-11-23 (Moustafa)
+
+Goal: every order-chat summary carries the stated currency and the address as written. Owner
+decisions today: (OC7) a currency stated next to the cited price is recorded by code when the
+model leaves it out; the account default fills only silence (already shown in the summary);
+(OC8) the experiment checker treats `،` and `,` in an address as the same, no product change.
+Plan: failing tests first, then fix currency (az-2, az-3, ar-8, az-8) and a leading address
+label kept in the address ("el 3enwen", az-2, az-4); one live replay of those cases plus three
+clean ones (about USD 0.03). **Reserves (app):** `wasel_core/intake/state.py`,
+`intake/grounding.py`, their tests; `experiments/order-chat-languages/`. Not monitoring,
+geography, coordination, staff pages or reply wording. Bases: app `5d3edf0`, workspace `0e55200`.
+
 ## Question count restarts when an agreed step is watched (M163) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "Yes, do it". Points design: the per-person question rounds (and the case safety stop)
