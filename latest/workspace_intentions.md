@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points design: the 8 still-failing stories after M163–M165 — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, run them". Points design, one try each, checks only: refused-both-firm,
+self-call-again-request, self-handover-later-today, self-merchant-confirms-details,
+self-wrong-entrance, twin-wrong-entrance-address-change, unclear-merchant-says-ok,
+unclear-vague-tomorrow. About USD 0.15 and 30 min. No agent change. Temporary settings copy
+removed after. Bases: app `70941da` or later, workspace `d49371b`.
+
 ## Disputed events: ask nothing more about their details (M165) — intention and file reservation, 2026-11-23 (haf330)
 
 Owner: "is exactly what should be done, this is a limitation of the system: 'conflicting
