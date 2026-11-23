@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Coordination prompt wording and refactor review — intention, 2026-11-23 (haf330)
+
+Owner requested removing the qualifier after `role_limits` and reviewing Robb Clarke's
+support-agent principles against the coordination design. Apply the wording change to the
+shared points decision prompt, check both cards offline, and propose any behavior changes for
+owner review. Reserves only `prompts/points/decide.md`. Bases: app `6baa634`, workspace `8ef693f`.
+
 ## Owner coordination play — intention, 2026-11-23 (haf330)
 
 Run `self-merchant-confirms-details` once in the points design after M166–M169. The owner
