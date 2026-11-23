@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Points against notes: re-run after the outage — intention, 2026-11-23 (haf330)
+
+Owner: "Yes, re-run now". The same two runs as the entry below (points on 24 stories with the
+quick set graded; notes on the same 24), one try each, in parallel, about 1 h 20 min, about USD
+1.3, after the connection tested stable again. App now `c878a5f` (Moustafa's order-collection
+change; no coordination code). The broken notes run from the outage stays saved; deleting it
+waits for the owner. Bases: app `c878a5f`, workspace `c3f2223`.
+
 ## Order chat claims and reply language — intention, 2026-11-23 (Moustafa)
 
 Workspace f4723de, application c878a5f. In the fixed multilingual order chats, stop replies
