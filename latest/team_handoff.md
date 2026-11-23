@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Changing a sent order (amendments) — 2026-11-23 (Moustafa), design only
+
+`latest/order_amendments_discussion.md`: three example chats and the owner's AM1–AM4, all
+assumed against the simulator (T003 open): change only while New Order (else staff), build on
+the simulator with rules labelled assumed, one pending change per order, whole cancellation
+to staff. Open: rules 5–7 and how a request reaches staff. No code; building needs its own
+go-ahead. **For haf330:** the simulator has no change operation yet; AM2 would add one.
+
 ## Order chat currency and address text (OC7, OC8) — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `a359855`. When a reading proposes a price but no currency and the draft has none, code

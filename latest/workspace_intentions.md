@@ -27,6 +27,10 @@ what can go wrong), walk the owner through three example chats, record accepted 
 No product code, no change to the order chat, approval rule or order fields; no `WASEL/` or
 `experiments/` edits. Bases: app `a359855`, workspace `a3dc183`.
 
+**Result:** note written; owner accepted AM1–AM4 (New Order only, simulator first, one pending
+change per order, whole cancellation to staff). Rules 5–7 and the staff hand-over remain
+open. T003 follow-up added. No code; dashboard `amend` stays white (evidence text updated).
+
 ## Points design: the 8 still-failing stories after M163–M165 — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Points design, one try each, checks only: refused-both-firm,

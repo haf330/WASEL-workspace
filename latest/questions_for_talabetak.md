@@ -327,6 +327,13 @@ When does an edit require approval or a cancellation and replacement order? Does
 
 Purpose: distinguish correction of information before submission from amendment of an existing operational order, without accidentally creating duplicates or silently changing information already used for delivery.
 
+Follow-up, 2026-11-23 (from `order_amendments_discussion.md`): until you answer, WASEL assumes
+a merchant may change an order only while it is "New Order" and sends any later request to
+your staff (AM1). Is that the right cut-off, or may changes continue while the parcel is in
+the warehouse? If a customer wants fewer parcels, is that an edit of the parcel count or a
+partial cancellation with its own status? Can a merchant cancel a whole order themselves, or
+does it always go through your staff?
+
 ## T004 — Order price and receipt delivery charge
 
 Status: Product behavior clarified by the user; integration details open.
