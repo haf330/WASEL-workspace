@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Disputed events: ask nothing more about their details (M165) — intention and file reservation, 2026-11-23 (haf330)
+
+Owner: "is exactly what should be done, this is a limitation of the system: 'conflicting
+accounts', lies, misinformation and so on". Points instructions: when first-hand accounts
+disagree on whether something happened at all, the decider asks nothing more about that event's
+details and reports both accounts as given; who is right is the Branch Manager's to judge. Then a
+live replay of refused-both-firm (about USD 0.005). **Reserves (app):**
+`investigation/prompts/points/`, `tests/integration/test_investigation_instructions.py`,
+`docs/coordination.md`. Bases: app `12e243d` or later, workspace `88a81ad`.
+
 ## Decision replay, first live use — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Replay three saved points tries and ask today's decider live at the
