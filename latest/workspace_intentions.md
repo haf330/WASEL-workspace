@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order chat: price with no currency — intention and file reservation, 2026-11-23 (Moustafa)
+
+Owner: "Yes, fix it" (last fresh-chat slip, f3 in all three languages). A price written
+with no currency ("collect 40") is used with the account default currency and shown in the
+summary, as the accepted rules say (Stage 2 plan; OC7: the default fills silence). A
+written currency still wins; conflicts still ask. Tests first, then a live replay of the
+three f3 chats (about USD 0.015, cap 0.10). No change to approval, summary timing or order
+fields. **Reserves (app):** `src/wasel_core/intake/grounding.py`, `intake/state.py`,
+`intake/collection_instructions.md`, `intake/instructions.md` and their tests. Bases: app
+`d444108`, workspace `7f40a34`.
+
 ## Order chat: "lira" price and the silent reply — intention and file reservation, 2026-11-23 (Moustafa)
 
 Owner: "Silent lira reply" (first of the three fresh-chat slips). Read Latin "lira" as LBP
