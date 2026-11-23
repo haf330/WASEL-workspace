@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Retry evidence full-story comparison — intention, 2026-11-23 (haf330)
+
+Owner: “ok go on” after the time and cost estimate. Run two paid tries per version on the
+breakdown, after-five and needed second-call stories. Compare the current points prompt and the
+unchanged retry-evidence candidate in isolated copies. Review endings, driver question budgets,
+retry timing and delivery instructions against the evidence. Bases: app `cd7de11`, workspace
+`054475c`. Product code is outside the comparison scope.
+
 ## Same-trip retry evidence experiment — intention, 2026-11-23 (haf330)
 
 Owner agreed to test the first proposed change. Replay the saved missed-call decision and vary
