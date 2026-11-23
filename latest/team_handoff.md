@@ -43,6 +43,21 @@ not on this machine; the rendered page got the same escaped edits). **For haf330
 `_QUOTE_LABEL` in `intake/grounding.py` is used only for cited quotes; price-context
 scanning keeps `_LABEL`.
 
+## Order changes step 4: sending the change — 2026-11-23 (Moustafa), offline-tested; pushed
+
+App `d5aade9`: on the yes the change task links the change reference to its topic and queues a
+`ChangeJobs` job (own `change_jobs` table in the application database, `change_jobs.py`); no
+acknowledgment at the yes (NC8). `Service.work_once` runs it after confirmed orders: re-read
+(only New Order; any of the six details changed meanwhile stops it), claimed single send,
+then "Done" with the "(was: …)" lines, refused reasons, failed, not sent (to Change requests),
+or unknown (one saved lookup after `lookup_wait_seconds`, never a resend; still unclear →
+`blocked`). A crash after the claim leaves `sending`; the next pass looks it up. Wired to step
+5's `record_change_request` (request id = change reference at sending time): not sent, "cancel
+the whole order", and a pick past New Order when she typed her change first. Front door's
+reply to an old sent order now points to Change an order. Affected tests: 39 change tests and
+530 service-level tests pass. **For haf330:** `work_once` also runs `change_jobs`; a blocked
+change job is not yet shown on the operations page (only in `change_jobs`).
+
 ## Order changes step 3: change conversation — 2026-11-23 (Moustafa), offline-tested; pushed
 
 App `87797af`: after a New Order pick the order chat runs on a copy of the current order

@@ -16,7 +16,10 @@ which lists her orders, always asks which one and reads its status on the pick; 
 pickup it is closed, not kept, when unfinished (AM10). Step 3 runs the order chat on a copy
 of the current order (`ChangeHost`: six editable details, the new address replaces the old,
 added instructions); the shared intake gains a `cancel_order` reading allowed only there
-(AM11), and a short "(was: …)" message precedes the unchanged summary (AM12). Plan:
+(AM11), and a short "(was: …)" message precedes the unchanged summary (AM12). Step 4: a
+confirmed change becomes a durable `ChangeJobs` job (own table in the application database)
+run by the background worker: re-read (New Order, unchanged details), claimed single send,
+result under the topic, one saved lookup for an unknown result, never a resend. Plan:
 `order_amendments_build_plan_2026-11-23.md`.
 
 **Order collection (2026-11-22).** The service reader, proposal form and semantic

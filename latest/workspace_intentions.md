@@ -37,6 +37,9 @@ created like the confirmed-order `jobs` table, no `memory/database.py` edit),
 (`memory/database.py`, `memory/change_requests.py`, operations modules, `http.py`). Bases:
 app `87797af`, workspace `93c02ce`.
 
+**Result:** app `d5aade9`, pushed after affected tests; step 5 landed meanwhile, so the staff
+hook is wired to `record_change_request`. See the handoff entry.
+
 ## Order changes step 5 (Change requests) — intention and file reservation, 2026-11-23 (Moustafa)
 
 Build the AM8 operations queue and SQLite storage. Record the order number, status when asked,

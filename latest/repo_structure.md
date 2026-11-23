@@ -12,6 +12,7 @@ the simulator database is schema 5 (`order_changes`). Step 2: `wasel_runtime/cha
 and `tests/integration/test_service_order_change.py`; `scratch/order-change-demo/` (ignored)
 serves the test chat with invented orders. Step 3: `intake/change_instructions.md`,
 `intake/change_review_instructions.md` and `tests/integration/test_service_order_change_chat.py`.
+Step 4: `wasel_runtime/change_jobs.py` and `tests/integration/test_service_order_change_send.py`.
 Step 5: `wasel_core/memory/change_requests.py` provides `record_change_request` and
 `tests/integration/test_operations_change_requests.py` covers the staff queue and storage.
 

@@ -11,6 +11,13 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
+**Changing a sent order, step 4 of 6 (2026-11-23).** A confirmed change is sent by the
+background worker: re-read first (only New Order; a detail changed meanwhile stops it),
+one claimed send, then "Done", refused, failed, not-sent (staff hook) or unknown (one saved
+lookup later, never a resend). Offline tests, including a crash while sending. Wired to
+step 5's Change requests: not sent, cancel the whole order, a pick past New Order with typed
+words. Next: the live check (step 6).
+
 **Changing a sent order, step 3 of 6 (2026-11-23).** After a New Order pick the order chat
 runs on a copy of the current order: six editable details, "(was: …)" lines before the
 unchanged summary (AM12), newest summary only (AM3), "never mind" vs "cancel the whole order"
