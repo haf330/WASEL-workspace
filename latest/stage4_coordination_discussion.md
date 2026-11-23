@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M171 — act on a concrete obstacle while other facts are unknown, 2026-11-23
+
+Owner: “ok” to the Decider's evidence rule for the shared cancellation and delay prompt draft.
+Use the company record for recorded events and order details, and people's messages for what they
+saw, did or agreed to. Keep each claim tied to its source. Treat a recorded failure reason as a
+reported explanation. Keep unresolved possibilities visible.
+
+If a first-hand account identifies a concrete obstacle and there is an allowed next step, use
+that account to take the step. In R201 the driver reached the building but could not find the
+flat. Ask for the missing address detail without first checking whether the customer was home.
+That question matters only if the answer could change what happens next. M165 still applies to
+conflicting first-hand accounts. Recorded for drafting; implementation and verification pending.
+
 ## M170 — the Decider's goal and when to hand off, 2026-11-23
 
 Agreed direction for the Decider prompt refactor, shared by cancellation and delay. The Decider
