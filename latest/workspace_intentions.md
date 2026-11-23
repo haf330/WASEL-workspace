@@ -45,6 +45,13 @@ in (a subset). Estimated about 1 h 20 min wall time, about USD 1.2–1.4. Read r
 change in this task. A temporary points settings copy is removed after. Not included: Moustafa's
 open items and `grafana-load`. Bases: app `c8a751a`, workspace `7b161fa`.
 
+**Result: no usable results.** Started 23:03 Beirut; the machine lost its internet connection
+during the runs (name lookups failed; provider calls "temporarily unavailable"). Notes finished
+at 00:35 and was saved as run `0a830431-8a92-4d93-8b26-30c520db9311`: 1 of 24, but 22 stories
+made no model call (USD 0.008 in all), so it measures the outage, not the agent; it now shows on
+Test results and counts for the notes version. Both points invocations stopped on the error
+and saved nothing. Connection back at 00:40 (slow). Temporary settings removed. Nothing compared.
+
 ## Asking when the customer can receive (M161) — intention and file reservation, 2026-11-22 (haf330)
 
 Owner: "asking the customer for a preferred delivery date/time is not bad in itself, it is bad
