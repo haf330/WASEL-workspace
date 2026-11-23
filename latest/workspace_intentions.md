@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Changing an order already sent to the company — design only, intention, 2026-11-23 (Moustafa)
+
+Picks up existing-order changes, set aside under CR15 (16 Nov). Agree with the owner how a
+merchant changes a sent order (new address, new price, one parcel fewer) before any code. Write
+`latest/order_amendments_discussion.md` (what the merchant says, what WASEL checks and sends,
+what can go wrong), walk the owner through three example chats, record accepted decisions
+(AM1, AM2, …) with source and date, and add company questions to `questions_for_talabetak.md`.
+No product code, no change to the order chat, approval rule or order fields; no `WASEL/` or
+`experiments/` edits. Bases: app `a359855`, workspace `a3dc183`.
+
 ## Points design: the 8 still-failing stories after M163–M165 — intention, 2026-11-23 (haf330)
 
 Owner: "Yes, run them". Points design, one try each, checks only: refused-both-firm,
