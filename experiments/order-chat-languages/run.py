@@ -277,7 +277,9 @@ def evaluate(case, folder, endpoint, *, one_language=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=["offline", "baseline", "rerun", "claims"])
+    parser.add_argument(
+        "phase", choices=["offline", "baseline", "rerun", "claims", "completion"]
+    )
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--total-limit", type=Decimal, default=Decimal("0.10"))
     args = parser.parse_args()
@@ -290,8 +292,9 @@ def main():
     endpoint = None
     if args.phase != "offline":
         load_credentials_file(APP / ".env")
-        # The claims replay (2026-11-23) has its own ledger and limit.
-        ledger = "paid-calls-claims.db" if args.phase == "claims" else "paid-calls.db"
+        # The claims and completion replays (2026-11-23) share their own ledger and limit.
+        own = args.phase in ("claims", "completion")
+        ledger = "paid-calls-claims.db" if own else "paid-calls.db"
         budget = CappedUsage(DATA / ledger, args.total_limit)
         endpoint = PricedEndpoint(
             os.environ["OPENROUTER_API_KEY"],
@@ -310,7 +313,7 @@ def main():
             case,
             output / case["id"],
             endpoint or Scripted(case),
-            one_language=args.phase in ("offline", "claims"),
+            one_language=args.phase in ("offline", "claims", "completion"),
         )
         print(case["id"], slips, flush=True)
         if args.phase == "offline" and slips:

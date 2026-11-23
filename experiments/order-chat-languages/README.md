@@ -27,8 +27,9 @@ and rerun share one paid-call database. Run one process at a time. Existing live
 case folders prevent accidental repeats. The offline command uses a fresh folder.
 The default cumulative cap is USD 0.10. For this follow-up the owner approved
 `--total-limit 0.15` after the baseline cost USD 0.071155935.
-The 2026-11-23 claims replay uses `run.py claims` followed by case IDs. It keeps its
-own ledger, `paid-calls-claims.db`, with `--total-limit` as its own cap. From that phase
+The 2026-11-23 claims replay uses `run.py claims` followed by case IDs; the completion
+replay uses `run.py completion`. Both keep their own ledger, `paid-calls-claims.db`, with
+`--total-limit` as its cap. From that phase
 (and offline) an Arabizi reply may be English or Arabic, but one language per order
 (OC4); earlier phases checked Arabizi against Arabic only.
 Raw replies, routes and confirmation counts are in each case's transcript.

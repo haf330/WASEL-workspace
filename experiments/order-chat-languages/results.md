@@ -71,3 +71,18 @@ claim); az-2 and az-3 left currency out of the draft (not in this task).
 Cost USD 0.024468480 for 71 calls, no unknown-cost calls, own ledger
 `paid-calls-claims.db` capped at USD 0.06. Transcripts are under
 `scratch/order-chat-languages/claims/`.
+
+## Completion replay — 2026-11-23 (app `4eb0edb`)
+
+az-2 above showed no summary: the address arrived as the fourth detail, but the reading
+said `no_change`. App `4eb0edb` (OC6) asks such a reading once more to apply the completion
+rule (`finished` or `continue`); the second answer may change only the intent. One live
+replay of az-2, az-7, az-8, ar-2 and ar-7 (details arriving over several turns) and the
+controls ar-1, az-1 and en-2: all eight had no slip and the confirmation bar passed.
+
+Evidence that the check ran is indirect: this run predates the trace field
+`completion_check`. In the call ledger, az-2's third turn has one extra proposal call whose
+prompt grew by the first reading's answer plus the check text, followed by the review and
+the summary. No other case shows that pattern, so the model finished the other seven by
+itself. Cost USD 0.014879230 for 40 calls (claims ledger total USD 0.039347710 of the
+USD 0.06 cap). Transcripts are under `scratch/order-chat-languages/completion/`.

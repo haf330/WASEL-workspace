@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order chat completion check (OC6) — 2026-11-23 (Moustafa), live-checked; done
+
+App `4eb0edb`, follow-up to the entry below (owner: "Yes, fix az-2"; not separately
+reserved). A reading that completes the four details but says `no_change` is asked once for
+`finished` or `continue`; only its intent may change. 2 new tests (failed before); 564
+affected tests pass; 24 scripts pass offline. Live replay of 8 cases (USD 0.015): all clean,
+az-2 now shows its summary (`results.md`). **For haf330:** the scripted `Model` in
+`test_service.py` answers the check with `continue`, so a completing turn makes one extra
+proposal call in those tests.
+
 ## Order chat claims and reply language — 2026-11-23 (Moustafa), live-checked; reservation closed
 
 App `dc74cdf`. Before confirmation, code replaces a reply that acknowledges a confirmation,

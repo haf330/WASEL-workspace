@@ -58,7 +58,8 @@ Not now: address extraction, currency, the Arabic comma, geography, coordination
 the monitoring session's files.
 
 Result: built and tested (app `dc74cdf`); live replay of 15 cases USD 0.024, targeted slips 0,
-one completion slip left (az-2); reservation closed.
+one completion slip left (az-2); reservation closed. Follow-up the same day (owner: "Yes, fix
+az-2"): completion check in app `4eb0edb`, live replay of 8 cases clean (USD 0.015).
 
 ## Fixed multilingual order conversations — intention, 2026-11-22 (Moustafa)
 
