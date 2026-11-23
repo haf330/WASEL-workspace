@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Watch commitment experiment M178 — intention, 2026-11-23 (haf330)
+
+Owner: “ok go on.” Use the retry-evidence candidate as the control and isolate the M178 watch
+wording. Compare fixed contexts for availability, acceptance and a volunteered commitment. If
+the candidate distinguishes those cases, run the after-five story with a manual commitment
+check in addition to the existing scorecard. Product code is outside scope. Bases: app
+`cd7de11`, workspace `2b06fb1`.
+
 ## Retry evidence full-story comparison — intention, 2026-11-23 (haf330)
 
 Owner: “ok go on” after the time and cost estimate. Run two paid tries per version on the
