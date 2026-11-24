@@ -14,6 +14,10 @@ earlier prompt versions: M178 only, plus M179, plus step 1, plus M180. Use two L
 and find where confirmation turns into a watch. Diagnosis only, with no product or prompt
 changes. Bases: app `32d76c9`, workspace `089b9c4`.
 
+**Result:** 8 decisions, USD 0.007. Before step 1, confirmation happened in 2/4 tries. From step 1
+onwards it was 0/6. M178 alone was 1/2 today, compared with 2/2 on 23 Nov. Small samples. No
+changes made. See the points-vs-notes record.
+
 ## Stopped order changes on the operations page — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, show them". A change job that stopped (manual check after the one lookup, a

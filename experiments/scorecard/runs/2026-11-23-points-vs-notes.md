@@ -359,3 +359,24 @@ The candidate fixed the handover with no guard lost. **New finding:** the availa
 fails with both prompts. On 23 Nov the M178 prompt asked for confirmation in 2/2 tries on this
 fixture. The later step-1 or M180 sentences may have weakened it; that is untested. Added to app
 `32d76c9`. Inputs and outputs in ignored `scratch/scheduled-step-20261124/`.
+
+### Where the M178 confirmation weakened, 2026-11-24, USD 0.007 (diagnosis only)
+
+Owner: "find but do no fix anything yet". The same availability-only decision ("Is 17:30 today a
+time you could make?" "Yes, 17:30 works.") ran with two Luna tries on each rebuilt prompt. The
+M178 and M178+M179 rebuilds match the hashes tested on 23–24 Nov byte for byte.
+
+| Prompt | Asked to confirm | Watched |
+| --- | --- | --- |
+| M178 only (2/2 on 23 Nov) | 1 | 1 (deadline 21:00) |
+| + M179 deadline | 1 | 1 |
+| + step 1 sentence | 0 | 2 |
+| + M180 sentence | 0 | 2 |
+| + M182 (current app, from the M182 check) | 0 | 2 |
+
+Before step 1: 2 of 4 tries confirmed. From step 1 on: 0 of 6. Two inferences, both unproven:
+the M178 rule was never fully reliable, so its 2/2 on 23 Nov was partly luck; and the step-1
+sentence seems to tip the rest to a watch. In the watching tries the thinking reads "17:30
+works" as acceptance ("the driver accepted 17:30 as a time they can make"). Two tries per
+prompt cannot separate a real effect from noise. No change was made. Outputs are in ignored
+`scratch/confirm-regression-20261124/`.

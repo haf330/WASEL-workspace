@@ -14,6 +14,12 @@ error) under System as "Stopped order changes", display only, counted in the att
 50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
 (needs an owner decision).
 
+## M178 confirmation regression search — 2026-11-24 (haf330), diagnosis only
+
+Availability-only "17:30 works" case: M178 and M178+M179 confirmed in 2/4 tries. Step 1, M180 and
+M182 prompts confirmed in 0/6. M178 alone is less reliable than the 23 Nov 2/2. Step 1 likely
+pushes it further. No fix yet (owner). USD 0.007.
+
 ## M182 scheduled-step watch — 2026-11-24 (haf330)
 
 App `32d76c9` watches a next step the holder reports as scheduled. Saved decisions: handover 2/2
