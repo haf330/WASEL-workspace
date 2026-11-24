@@ -206,6 +206,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Report writer: causes settled accounts explain — 2026-11-24 (haf330)
+
+App `dbb9a6c`: the points report writer no longer writes "Unknown: why delivery failed" when settled
+accounts together explain it, and counts a matched details check as that person's account. Replayed
+on 6 saved reports (USD 0.03): both bad ones improve, four good ones unchanged. The replay tool
+gained `--call write_report`.
+
 ## Try-again requests leave the scorecard budget — 2026-11-24 (haf330)
 
 App `b8b2229` (owner: "Yes, stop counting it"). Re-scored from saved records, the latest 13-story run

@@ -130,6 +130,9 @@ confirmed in the details check counts as their account when the record questions
 replaying the writer on saved reports (two bad, some good; paid, cents). Bases: app `b8b2229`
 (or later), workspace `0f36047`.
 
+**Result:** app `dbb9a6c`. Replay before/after on 6 saved reports, USD 0.03: both bad reports improve
+(one fully, one on the record error), four good ones unchanged. 3,036 offline pass.
+
 ## Budget without try-again requests, stuck cases, a wording run — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, stop counting it, but also ... when a case gets stuck, is it flagged ... also, i want

@@ -961,3 +961,24 @@ The report is written by a separate call (`write_report`, prompt `write_report.m
 - **phone-merchant-gave-wrong: not the writer.** The report follows the evidence: the played driver
   mixed the numbers, and the merchant, never asked to check their chat with the customer, kept
   saying 70 is right.
+
+### Report writer change, replayed on saved reports, 2026-11-24, USD 0.03
+
+Owner: "Yes, change and test". App `dbb9a6c`: two sentences in `write_report_points.md` (a point
+nobody answered directly is not unknown when settled accounts together explain it; contradicting
+accounts do not; a matched details check is that person's account of each detail). Tested with
+`experiments/coordination-replay/replay.py --call write_report` (new option: the saved case is
+replayed and only the report writer is asked live), one live writer call per report, before and
+after. Files in ignored `scratch/writer-20261124/`.
+
+| Report | Before (today's prompt) | After |
+| --- | --- | --- |
+| no-answer-bad-hour | cause unknown | the 10am calls came before the customer could answer; clear. Suggestion still not "after 5pm" |
+| phone-label-wrong | cause unknown | "Wrong Number" shown wrong by the merchant's confirmation; cause still hedged ("may explain") |
+| d5-delay-number-needs-change | number wrong, clear | same |
+| visit-time-disputed | conflict, unknown | same (no overreach) |
+| price-accounts-conflict | disputed | same |
+| refused-really-postponed | "conflict, unresolved" | same; suggestion: accept next Tuesday |
+
+Both bad reports improve, one fully on the cause and one on the record error; the four good ones
+keep their reading. One try each, so this is a direction, not a rate. 3,036 offline pass.

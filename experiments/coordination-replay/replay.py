@@ -78,7 +78,7 @@ class Diverged(Exception):
 
 
 class Replay:
-    def __init__(self, try_folder: Path, live: set | str):
+    def __init__(self, try_folder: Path, live: set | str, call: str = "decide"):
         db = sqlite3.connect(try_folder / "application.sqlite3")
         trace = [
             json.loads(p)
@@ -114,6 +114,7 @@ class Replay:
             t for msgs in self.threads.values() for d, t in msgs if d == "wasel_said"
         ]
         self.live = live
+        self.call = call  # the model call asked live: `decide` or `write_report`
         self.used: dict[str, int] = {}
         self.live_answers: dict[int, dict] = {}
         self.diverged: str | None = None
@@ -150,7 +151,7 @@ def replay_calls(replay: Replay):
             extra = {"check": check} if check is not None else {}
             if schema is not None:
                 extra["schema"] = schema
-            if name == "decide" and replay.wants_live(index):
+            if name == replay.call and replay.wants_live(index):
                 try:
                     found = await ModelCalls(self.models).ask(
                         name, content, context, lambda *a, **k: None, **extra
@@ -199,8 +200,8 @@ class ReplayPeople:
         return None
 
 
-async def play(try_folder: Path, out: Path, live, env_file: Path) -> dict:
-    replay = Replay(try_folder, live)
+async def play(try_folder: Path, out: Path, live, env_file: Path, call="decide") -> dict:
+    replay = Replay(try_folder, live, call)
     if live:
         _credentials(env_file)
     else:
@@ -275,6 +276,8 @@ async def play(try_folder: Path, out: Path, live, env_file: Path) -> dict:
         "decisions_replayed": replay.used.get("decide", 0),
         "recorded_steps": replay.recorded_steps,
         "live": replay.live_answers,
+        "call": call,
+        "recorded": replay.answers.get(call, []),
         "mismatch": getattr(replay, "mismatch", None),
     }
 
@@ -290,7 +293,25 @@ def short(action: dict) -> str:
     )
 
 
+REPORT_PARTS = ("cause", "problem_clear", "this_trip", "record_errors", "differences", "suggestion")
+
+
+def render_reports(found: dict) -> str:
+    lines = [f"# Report writer replay of {found['story']}", ""]
+    for index, then in enumerate(found["recorded"]):
+        now = found["live"].get(index)
+        lines.append(f"## Report {index + 1}")
+        for part in REPORT_PARTS:
+            lines.append(f"- **{part}** then: {then.get(part)}")
+            if now is not None:
+                lines.append(f"  - now: {now.get(part, now.get('error'))}")
+        lines.append("")
+    return "\n".join(lines)
+
+
 def render(found: dict) -> str:
+    if found.get("call") == "write_report":
+        return render_reports(found)
     lines = [
         f"# Replay of {found['story']}",
         "",
@@ -321,6 +342,9 @@ def main() -> None:
         "--live", default="", help="'all' or decision numbers such as 3,4 (PAID)"
     )
     parser.add_argument("--env-file", type=Path, default=APP / ".env")
+    parser.add_argument(
+        "--call", default="decide", choices=("decide", "write_report"), help="the call asked live"
+    )
     args = parser.parse_args()
     try_folder = (STARTED_IN / args.try_folder).resolve()
     out = (STARTED_IN / args.out).resolve()
@@ -330,7 +354,7 @@ def main() -> None:
         "all" if args.live == "all" else {int(n) - 1 for n in args.live.split(",") if n}
     )
     out.mkdir(parents=True)
-    found = asyncio.run(play(try_folder, out / "play", live, args.env_file))
+    found = asyncio.run(play(try_folder, out / "play", live, args.env_file, args.call))
     (out / "replay.json").write_text(
         json.dumps(found, ensure_ascii=False, indent=1), "utf-8"
     )
