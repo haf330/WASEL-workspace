@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Refuse a question with invalid text instead of crashing — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, fix and rerun". In `_ask`, a question or request whose text fails message
+validation, such as stray letters, becomes a refusal (`bad_text`) the decider can rewrite. It no
+longer raises out of the wake. Add a test, run the suite, then rerun the 8 stories once (paid). Bases:
+app `bdf8b7c`, workspace `5fcf54f`.
+
 ## 8 stories after M184 and customer lines — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the 8-story set once on app `bdf8b7c` with one paid try per story. The
