@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M187 — one clear re-ask after a reply that does not answer, 2026-11-24
+
+Owner: "Yes, allow one re-ask". This revises M167 narrowly. When a person's reply does not address
+the question, such as a bare "ok", and the memory writer marks the point `vague`, WASEL may ask
+that person once more, clearly. A real answer, including "I don't know" (`unavailable`, M164),
+still finishes the point for them. Implementation pending.
+
 ## M186 — the scorecard's question budget ends at the watch, 2026-11-24
 
 Owner: "Yes, stop counting it". A story's per-person question budget counts only questions asked

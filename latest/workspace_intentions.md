@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## One re-ask after a non-answer (M187) — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, allow one re-ask". Code: allow a second question to the same person on a point whose
+state is `vague`, once. Prompt: say a reply that does not address the question is not an answer and
+gets one clear re-ask. Offline tests first. Ask before paid checks. Bases: app `bc299f6`, workspace
+`0325030`.
+
 ## Question budget ends at the watch (M186) — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, stop counting it". In the scorecard, count a story's per-person question budget only
