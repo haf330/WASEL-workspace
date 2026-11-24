@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Enforce one follow-up per person in a manager task — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, enforce it". In points mode during a manager task, count each person's questions
+since that task began. Once a person has had the requested question and one follow-up, `ask`
+no longer offers them for that task. A new task starts a fresh count. Show the count in the
+decider's view. Add offline tests and replay the saved merchant-says-ok story with no calls.
+Bases: app `50c7b49`, workspace `1041227`.
+
 ## M180 later-agreement sentence — intention, 2026-11-24 (haf330)
 
 Owner: "yes go ahead" to the proposed wording. In an isolated copy, add one general sentence
