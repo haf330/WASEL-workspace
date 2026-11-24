@@ -7,6 +7,11 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply the "will you" step question — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, add it". Add the tested line to the points decide prompt's role limits. Run the
+offline tests and update the docs and records. No paid calls. Bases: app `27c7578`, workspace `0c7de9f`.
+
 ## Ask "will you" when asking someone to take a step — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test it" (after M188). In an isolated copy, add one general line to the role section:
