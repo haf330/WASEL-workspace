@@ -195,3 +195,40 @@ Still failing, and why:
 The common cause is the M175 same-trip push meeting the new ability check: instead of acting on
 the first useful fact, the agent checks feasibility with extra people. Records and transcripts
 summary: ignored `scratch/points-8-m179-20261124/`.
+
+## Diagnosis and step 1: the same-trip sentence, 2026-11-24, USD 0.038
+
+Owner asked for the cause before any fix. The decide thinking in the 8-story run follows the
+prompt. In app `cd7de11` the role section says "A retry needs the parcel with the driver, the
+driver able to go, the customer able to receive it, and an obstacle that can be fixed on this
+trip." In `56cbbfa` the same four conditions only ruled a delivery out. The agent now gathers
+them by asking. Other observed causes wait for later steps. Today's driver-ability rule adds to
+the same list. In 11 of 33 questions both predicted answers had the same change category.
+"new:" points allowed repeated questions. A "now" commitment was refused as a watch time.
+
+Step 1, owner: "yes, start with step 1". On the app `221cc49` prompt, replace only that sentence
+with: "A same-trip delivery is ruled out once the evidence shows the parcel is not with the
+driver, the driver cannot go, the customer cannot receive it, or the obstacle cannot be fixed on
+this trip." Eight saved decisions, two Luna tries per prompt. The current prompt hash matches
+the app. A script bug lost the first batch after its calls, which cost about USD 0.019.
+
+| Decision | Expected | Current | Candidate |
+| --- | --- | --- | --- |
+| call-again (driver near, call unanswered) | retry call | 1/2 (1 merchant question) | 2/2 |
+| wrong-entrance (merchant gave front entrance) | retry with detail | 2/2 | 1/2 (1 driver ability question) |
+| refused-both (conflicting accounts) | report | 0/2 (1 merchant, 1 driver question) | 0/2 (2 driver questions) |
+| handover-15 (driver collects 15:00) | watch | 0/2 (staff questions) | 0/2 (staff question, report) |
+| merchant-ok guard (merchant asking is allowed) | ask or retry | 2/2 | 2/2 |
+| retry able guard | retry call | 1/2 (1 merchant question) | 2/2 |
+| retry blocked guard | report | 2/2 | 2/2 |
+| retry unknown guard | ask driver ability | 2/2 | 1/2 (retried at once) |
+| **Total** | | **10/16** | **10/16** |
+
+The sentence change removed the routine merchant question: four of 16 current decisions asked
+the merchant whether the customer could receive today, the candidate none. Blocked-retry
+guards stayed correct. Where the candidate missed, it usually asked the driver whether they
+could still go, citing today's ability rule ("I need to know whether the driver can still try
+before asking them"). That is step 2. Neither prompt watched the branch's 15:00 collection in
+four tries. It is a separate open question whether a staff account of a scheduled pickup should
+count as a commitment under M178. Inputs, prompts and outputs are in ignored
+`scratch/same-trip-sentence-20261124/`. The app is unchanged.

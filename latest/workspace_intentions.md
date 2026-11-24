@@ -16,6 +16,11 @@ run where the agent asked the merchant about receiving today, plus the saved abl
 retry decisions as controls. Two Luna tries per prompt and decision. Other diagnosis items wait.
 Product files are outside scope. Bases: app `221cc49`, workspace `7909444`.
 
+**Result:** 32 decisions, USD 0.019, plus about USD 0.019 lost to a script bug. Both prompts
+10/16. The candidate removed all four routine merchant questions and kept the blocked guards
+correct. Driver ability questions from today's rule remain (step 2). Neither watched the 15:00
+branch pickup. See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Apply retry, M178 and M179 prompt changes — intention, 2026-11-24 (haf330)
 
 Owner: “yes, go ahead” to adding the three tested changes to the app, then rerunning the

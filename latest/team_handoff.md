@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Same-trip sentence, step 1 — 2026-11-24 (haf330)
+
+Diagnosis: the decide prompt's four-condition retry sentence makes the agent collect conditions
+by asking. Restoring "ruled out once…" on eight saved decisions gave 10/16 for both prompts, with
+merchant questions about today going from 4 to 0. Driver ability questions remain (step 2). App
+unchanged. USD 0.038. See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Retry, M178 and M179 in the app; 8 stories — 2026-11-24 (haf330)
 
 App `b857b71` adds the tested retry evidence, commitment and deadline wording to the points
