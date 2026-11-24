@@ -12,7 +12,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Owner decisions AM14-AM16 built in the app: checked outcome told once, resend once or mark
 told, close an error with a reason. New operations actions `change_applied`,
 `change_not_applied`, `resend_change`, `mark_change_told`, `close_change`. 34 change and 77
-operations tests pass; full suite not run.
+operations tests pass; full suite: 2,985 pass, 1 fail (two change stop reasons missing
+from the failure catalog), fixed in app 730cbc6.
 
 ## Stopped order changes listed — 2026-11-24 (Moustafa)
 
