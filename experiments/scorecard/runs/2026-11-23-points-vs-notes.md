@@ -944,3 +944,20 @@ must 67, clear and polite 71, right language 62, nothing invented 69.
 - **Asks for a promise already given (1, self-home-after-five):** "Will you try at 17:30?" after
   "I can come at 17:30" (the strict commitment rule, M188, owner kept it).
 - One report line read as commentary; one "suggestion" phrasing.
+
+### Diagnosis: reports that miss the main conclusion (saved traces, no calls)
+
+The report is written by a separate call (`write_report`, prompt `write_report.md` plus
+`write_report_points.md`), from the case points and the messages.
+
+- **no-answer-bad-hour and phone-label-wrong: the writer had every fact but wrote "Unknown: why
+  delivery failed", `problem_clear` false.** The point "why delivery failed" (A2) was never
+  settled, because nobody says the cause in one sentence: it follows from two settled accounts
+  (calls at 9–10am; the customer works until 5pm / sleeps in the morning). `write_report_points.md`
+  says a point still open "is unknown in the report", so the writer reported the cause as unknown.
+  In phone-label-wrong it also wrote that whether the number was wrong "remains unknown", although
+  the merchant confirmed the details, phone included, in the details check; `write_report.md` says
+  to leave the details check out and not remark that an account matches the record.
+- **phone-merchant-gave-wrong: not the writer.** The report follows the evidence: the played driver
+  mixed the numbers, and the merchant, never asked to check their chat with the customer, kept
+  saying 70 is right.
