@@ -31,6 +31,14 @@ Restarting the 8 regular stories × 3 tries with `coordination_memory = "points"
 ignored `WASEL/data/evaluation/points-8-3try-fcfedac/`. Stop before USD 0.45 cumulative (including
 USD 0.0114 from the aborted `dc4fa41` attempt). Bases: app `fcfedac`, workspace `b316a1c`.
 
+**Stopped at 5 of 8 stories, 2026-11-24 (`USD 0.1223` cumulative):** 15 finished tries (`USD 0.0913`)
+scored **14 of 15 pass; 4 of 5 stories 3/3** (`self-call-again-request` 3/3, `self-wrong-entrance`
+2/3 with 3/3 watched & closed and 0 Cause-A failures, `twin` 3/3, `handover` 3/3,
+`merchant-confirms-details` 3/3). Blocked in `unclear-merchant-says-ok` T1 (and a 3-story retry
+`points-3remaining-3try-fcfedac/`) when OpenRouter `azure` switched from HTTP `502` to HTTP `403`
+(`provider_access_denied`, no fallback because `temporary=False`; key has `USD 44.58` remaining).
+See `experiments/scorecard/runs/2026-11-24-8-stories-3-tries-points-partial.md`.
+
 ## 8 stories × 3 tries, true `points` baseline on `dc4fa41` — intention, 2026-11-24 (Moustafa)
 
 Owner: "ok" (release decide-prompt reservation; run the 8 regular stories × 3 tries with

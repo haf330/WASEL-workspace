@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## 5-story `points` 3-try results on `fcfedac` (blocked at 5 of 8 by Azure 403) — 2026-11-24 (Moustafa)
+
+On `fcfedac` (`coordination_memory = "points"`, `8193130c46e9`), the first 5 stories finished
+(**14 of 15 tries pass; 4 of 5 stories 3/3**, `USD 0.0913`; `USD 0.1223` cumulative with aborted
+retries): `self-call-again-request` **3/3**, `self-wrong-entrance` **2/3** (3/3 watched & closed;
+T3 flagged `agent_stalled` on `point_settled` + `reply_pending` refusals before closing), `twin`
+**3/3**, `handover` **3/3**, `merchant-confirms-details` **3/3**. **Cause A dropped to 0/6** on
+`call-again` + `wrong-entrance` with no prompt edits. The last 3 stories (`merchant-says-ok`,
+`tomorrow`, `refused-both-firm`) are blocked by OpenRouter `azure` returning HTTP `403`
+(`provider_access_denied`, `temporary=False`, stopping fallback to `openai`; OpenRouter key
+`limit_remaining = USD 44.58`). Awaits owner on waiting for Azure or running `openai` first. See
+`experiments/scorecard/runs/2026-11-24-8-stories-3-tries-points-partial.md`.
+
 ## Showcase readiness without Talabetak — 2026-11-24 (haf330)
 
 Owner: the WASEL repo will be shared with the graders; the demo must run on the simulator
