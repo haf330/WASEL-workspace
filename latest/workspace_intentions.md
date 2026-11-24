@@ -15,6 +15,9 @@ the saved merchant-says-ok "Can you try delivery then?" decision, the window-kno
 openings, wrong-entrance, the van breakdown and availability. Two Luna tries each. No product
 change. Bases: app `27c7578`, workspace `3871517`.
 
+**Result:** 28 decisions, USD 0.018. Commitment questions in 4/4 versus 0/4. Guards held or
+improved (van breakdown 2/2 versus 0/2). Candidate 12/14, current 10/14. No app change.
+
 ## Uncontactable people and the story timing tie — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix those two". (1) `ask` should not offer a person the case has no contact for,

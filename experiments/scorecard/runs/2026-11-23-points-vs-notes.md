@@ -791,3 +791,24 @@ cannot contact, such as branch staff without a contact; the driver stays offered
 `scripted_wait_hours` ends a story's `wait_until` one minute before the named time. A scripted
 company step at the agreed time plus 30 minutes now comes before WASEL's record check. Two tests;
 3,024 offline pass. Full stories not rerun.
+
+## "Will you" when asking someone to take a step, 2026-11-24, USD 0.018
+
+Owner: "Yes, test it" (after M188). Added to the role limits: "When you ask someone to take a
+step, ask whether they will take it, not whether they can, so that a yes is their commitment."
+The current prompt matches app `27c7578` (`eeafe0abe8c64ec2`). Seven saved decisions, two Luna
+tries each.
+
+| Decision | Current | Candidate |
+| --- | --- | --- |
+| merchant-says-ok after "home after 17:00" | 1 "Can you try…?", 1 conditional request | 2/2 "Will you try delivery then on this trip?" |
+| window known (earlier capture) | 2 "Can you still…?" | 2/2 "Will you…?" |
+| openings (two stories) | 4/4 "what happened?" | 4/4 |
+| wrong-entrance retry | 2/2 one conditional request | 2/2 |
+| van breakdown (report) | 0/2 (parcel questions) | 2/2 |
+| availability (decision only) | 0/2 watched | 0/2 watched |
+| **Total** | **10/14** | **12/14** |
+
+The line turns every step question into a commitment question (4/4, versus 0/4). Retries stay one
+conditional request and openings are unchanged. In the app, M183's check still refuses the
+availability watch at the decision. No app change. Outputs are in ignored `scratch/will-step-20261124/`.
