@@ -744,3 +744,15 @@ before the first report or the first watched agreed step. Test added; 3,020 offl
 Rescoring the saved M185 run (`4f704af0-…`) from its trace gives **7 of 8**. unclear-vague-tomorrow
 goes from driver 3 to 2 and passes. The handover's branch staff count drops from 2 to 1.
 unclear-merchant-says-ok still fails. This is a rescore of saved data, not a new run.
+
+### Diagnosis: the vague "ok" is not followed up (code, decisions, saved trace)
+
+This is a policy conflict, not a model slip. M167 (owner, 2026-11-23) asks each person about a
+point once. Their reply finishes the point, and they are asked again only with new information.
+That replaced AM7's one follow-up for a vague answer. Code enforces it with `point_asked_before`,
+whatever the reply was. The memory writer marked the merchant's "ok" as `vague`, not
+`unavailable`, but the code treats both alike. unclear-merchant-says-ok (approved 2026-11-21,
+before M167) expects at least two merchant questions, so it tests the AM7 behaviour M167 replaced.
+Earlier passing runs re-asked under a different point label. Options for the owner: (1) allow one
+clear re-ask when the reply did not address the question (`vague`), keeping M167 for real answers
+such as "I don't know"; (2) keep M167 and drop the story's merchant minimum. No change made.
