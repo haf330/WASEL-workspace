@@ -831,3 +831,15 @@ Both failures are driver budget only (3, limit 2). The endings were right:
 - **refused-both-firm:** a call request, then two more driver questions about whether the customer
   can receive today. The driver had relayed only "nobody came", and both questions asked for the
   same missing fact. This is the same-trip push in a cancellation conflict, still open.
+
+### Diagnosis: the rejected cancellation keeps asking about today (saved trace, no calls)
+
+In run `4e274380-…` the driver's first reply said "I can go there today". From then on every
+decision pursued a same-trip delivery: a call request, then "did the customer say they can receive
+it today?" to the driver, the same question twice to the merchant, then the driver again. Only then
+did it report. The same fact was asked under new point labels (`X1`, then `X2`). M167 counts per
+point and does not see a renamed point. The prompt's same-trip priority (M175) applies to rejected
+cancellations as well as delays. The cancellation card's handoff rule ("report when the decision
+is clear and more holder accounts are unlikely to change it") does not say when a same-trip attempt
+has had its chance. The conflict rule held: no questions about the disputed visit. Not an M187
+effect: the vague mark came on the last reply. No change made.
