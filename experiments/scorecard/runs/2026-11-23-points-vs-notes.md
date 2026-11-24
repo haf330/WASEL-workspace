@@ -896,3 +896,28 @@ Old passes and new failures compared trace by trace.
 3. **Repeated call requests across sides** in the two wrong-number stories (phone-company-record-
    wrong, phone-merchant-gave-wrong): the request and the number are re-sent to driver and
    merchant.
+
+## The 13 failures after the not-yet wait and customer parts, 2026-11-24, USD 0.17
+
+Owner: "Yes, run them". App `2838d49` (not-yet wait `dc4fa41` plus customer parts for 16
+stories). Three earlier attempts stopped on provider errors: the Azure route for Luna returned 502
+and then 403, and the played people have no fallback route (about USD 0.06 lost). This run used a
+scratch copy of `examples/coordination-decision.toml` with the OpenAI route first, the same
+model. Run `fd7e9dd3-b244-41d2-ac24-6924ffd81315`, files in ignored
+`WASEL/data/evaluation/points-notyet-20261124/`. **6 of 13 pass** (was 0 of 13):
+d5-delay-holder-cannot-act, no-answer-bad-hour, phone-label-wrong, price-accounts-conflict,
+refused-really-postponed, twin-home-after-five-fails.
+
+- The "Will you call now?" loop is gone. With a customer part the played driver now calls and
+  reports the result. The new wait was used once (phone-company-record-wrong).
+- **5 failures are one driver question over budget, from the call request plus one follow-up:**
+  d5-delay-number-needs-change and visit-time-disputed ("can you still deliver on this trip?"
+  after the call), self-home-after-five ("will you try at 17:30?" after "I can come at 17:30",
+  M178; ending right), phone-company-record-wrong (where the number came from, then the request),
+  d5-delay-accounts-conflict (also asks the merchant twice whether the customer can receive now).
+  The budgets of 2 were set before drivers could be asked to call.
+- **phone-merchant-gave-wrong:** two call requests; the played driver dialled the customer's real
+  number from the customer part, which confused the numbers (a setup flaw of that part).
+- **address-vague:** stalls. The merchant answered "I can ask the customer" and then "Yes, I'll
+  ask", but the played merchant never comes back with the landmark, and WASEL neither waits nor
+  reports.

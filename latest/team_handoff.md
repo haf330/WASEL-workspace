@@ -170,7 +170,9 @@ App `dc4fa41`: when the driver answers a try-again request with "not yet", WASEL
 the result on a fresh no-reply timer and then reports, instead of asking "Will you call now?".
 3,027 offline pass. Live check blocked: the provider returned 502 errors on three tries.
 App `2838d49` adds the customer's side of a call to 16 of the other 29 stories
-(`experiments/scorecard/customer-parts-draft.md`), 3,028 offline pass. Next: the live check.
+(`experiments/scorecard/customer-parts-draft.md`), 3,028 offline pass. Live check on the 13
+failures, OpenAI route first (Azure down): **6 of 13**, was 0. The not-yet loop is gone; 5 fail by
+one driver question (call request plus a follow-up). Details in the run record.
 
 ## Side-effect check: the other 29 stories — 2026-11-24 (haf330)
 
