@@ -59,6 +59,12 @@ stories and story hashes, 3 tries each, default settings, on app `bb75791` (incl
 contactable-`ask` and timing-tie fixes and the "will you" line). No product or prompt changes.
 Same outputs as the stopped run. Bases: app `bb75791`, workspace `0b3d217`.
 
+**Result:** USD 0.307. 10 of 24 tries pass. Stable passes: twin, refused-both-firm. Coin-flips
+(2/3): handover, tomorrow. Stable fails (0/3): call-again, wrong-entrance, floor, merchant-says-ok.
+The main cause, in 7 of 14 failures: WASEL keeps asking about what already happened instead of
+asking the driver to take the next step. Output went to `points-8-3try-bb75791/`, not the stopped
+run's folder. See `experiments/scorecard/runs/2026-11-24-8-stories-3-tries.md`.
+
 ## 3-try baseline of the 8 stories — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start now" (cost over USD 0.10 approved: "You can spend over the limit"). Run the same

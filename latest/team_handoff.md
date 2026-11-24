@@ -7,17 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Active: 3-try baseline of the 8 stories — 2026-11-24 (Moustafa)
+## 8 stories × 3 tries, baseline — 2026-11-24 (Moustafa)
 
-Restarted on app `bb75791`, 3 tries, owner cap USD 0.80. Earlier attempt:
-
-
-Stopped on app `3450f13` after the first story, as your `27c7578` fixes made that commit a
-poor baseline. Agent USD 0.099. **For haf330:** self-call-again-request failed 3 of 3 here (your
-single try passed). WASEL asked the merchant (budget 1), who "had not checked", then re-asked
-them 5–8 times and went back and forth with the manager. That is a different loop from the
-uncontactable-staff stall. A 3-try restart on `27c7578` awaits the owner. Please don't run a
-3-try set as well.
+App `bb75791`, USD 0.307 (plus about 0.11 for a stopped attempt on `3450f13`): **10 of 24 tries**.
+Stable passes: twin, refused-both-firm. Coin-flips (2/3): handover, tomorrow. Stable fails (0/3):
+call-again, wrong-entrance, floor, merchant-says-ok. Main cause, in 7 of 14 failures: WASEL asks
+more about what already happened instead of asking the driver to take the next step (call again,
+go to the front entrance). Next: the floor sent to the manager (3), "can you go" asked before the
+receiving window (2). Re-asking "I haven't checked" up to 8 times cost 40%. **For haf330:** your
+single try on `ce6fde6` passed call-again and the floor story; together, each is 1 of 4. No fixes
+made. See `experiments/scorecard/runs/2026-11-24-8-stories-3-tries.md`.
 
 ## Full suite after today's order-change work — 2026-11-24 (Moustafa)
 
