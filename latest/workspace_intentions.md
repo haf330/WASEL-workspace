@@ -13,6 +13,9 @@ Owner: "Yes, rerun them". Run the 8-story set once on app `39295e4` with one pai
 covers the "now" watch time, the unreachable merchant-says-ok customer and M185. Review the
 transcripts. No product changes during the run. Bases: app `39295e4`, workspace `c0589a0`.
 
+**Result:** Stopped in the third story by an empty played-driver reply that was not retried.
+Harness fix in app `4765299`. The first two stories went cleanly. A rerun awaits the owner.
+
 ## Apply the later-agreement fixes — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add both". Add the tested manager-line exception and the find-out trigger to the

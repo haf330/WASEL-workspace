@@ -706,3 +706,14 @@ trigger makes WASEL ask for the agreed time in all six "tomorrow" tries, includi
 follow-up that used to ask about today. No guard got worse. The rejected cancellation still
 pushes a same-trip call under every version, a separate open item. No app change. Outputs are in
 ignored `scratch/later-conflict-20261124/`.
+
+## 8-story rerun after M185 stopped by a played-person error, 2026-11-24
+
+Owner: "Yes, rerun them". App `39295e4`. The run stopped in the third story, self-wrong-entrance.
+The provider returned an empty reply for the played driver (`invalid_model_response`). The
+played-person caller retried only temporary failures, so the run ended without a results file.
+It was a test-harness failure, not WASEL's. Before it: call-again asked, requested, watched the
+driver's "now" commitment with no `bad_time` refusal, and closed. The floor story asked the driver
+and the merchant, requested, watched and closed. Its first request was refused once for a settled
+point. Fixed in app `4765299`: an empty played-person reply is retried like a temporary failure,
+with a test added. Partial files are in ignored `WASEL/data/evaluation/points-8-m185-20261124/`.
