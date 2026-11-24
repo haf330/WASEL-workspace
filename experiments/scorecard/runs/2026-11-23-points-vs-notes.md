@@ -263,3 +263,30 @@ conflicting accounts) never reported in eight tries per variant. Each try treate
 still has the parcel" as a possible same-trip delivery. **handover-15** never watched the 15:00
 collection. Inputs and outputs are in ignored `scratch/driver-ability-20261124/`. The app is
 unchanged.
+
+## The 8 stories after step 1 in the app, 2026-11-24, USD 0.106
+
+Owner: "ok". App `119a1dd` (step-1 sentence; ability rule kept; offline 2,976 pass). Run
+`2b469a01-946c-4f3a-988c-160463c38b68`, one try each, files in ignored
+`WASEL/data/evaluation/points-8-step1-20261124/`. **4 of 8 pass** (previous run 2): call-again,
+merchant-confirms-details, twin-wrong-entrance and refused-both-firm. No story asked the merchant
+the routine receiving-today question first. Call-again now asks for the second call at once
+("Could you call the customer again during this trip?"). The driver called, reached the customer
+and the case closed. The floor story passed with three questions.
+
+Still failing, and why:
+1. **self-wrong-entrance** (driver 4, limit 2): WASEL asked the driver to call the customer about
+   access. The played driver twice replied "I haven't called the customer yet". WASEL then asked
+   the merchant and passed the front entrance; the driver went. The ending was right.
+2. **unclear-merchant-says-ok**: the driver was asked twice whether they could still go back. Both
+   times the driver replied that they did not know when the customer would be home. After the
+   played manager asked about "a driver and route", WASEL asked the driver about the route four
+   times despite "I haven't checked yet, so I don't know". It did not watch "Yes, I can come at
+   17:30 today" after the customer's window was known.
+3. **unclear-vague-tomorrow**: WASEL reported right after "الزبون قال بكرا". After the manager
+   asked it to find out, the driver gave the agreed tomorrow 11:00 delivery. WASEL then asked the
+   manager to decide instead of watching it. The previous run watched it. Once same-trip
+   delivery is ruled out, a later agreed step now goes to the manager.
+4. **self-handover-later-today**: WASEL asked branch staff whether the driver had confirmed the
+   15:00 pickup and then reported. This matches the saved-decision finding: a scheduled step
+   reported by staff is not treated as watchable under M178.

@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Step 1 in the app; 8 stories 4 of 8 — 2026-11-24 (haf330)
+
+App `119a1dd`: the four same-trip conditions now rule a retry out instead of listing checks.
+Offline 2,976 pass. 8 stories, one try each, USD 0.106: **4 of 8** (was 2). Remaining causes:
+repeated questions after "I don't know"; a later agreed delivery reported instead of watched;
+the staff-reported 15:00 pickup not watched (M178). See the points-vs-notes record.
+
 ## Driver ability rule, step 2 — 2026-11-24 (haf330)
 
 Removing today's ability rule scored 8/16 with or without step 1 (current and step 1: 10/16).

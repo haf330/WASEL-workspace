@@ -14,6 +14,11 @@ decide prompt's four-condition retry sentence with the tested "ruled out once…
 the driver ability rule. Run offline tests, then one paid try per story of the same 8-story set,
 and compare with the earlier run. Bases: app `221cc49`, workspace `3c7f82c`.
 
+**Result:** App `119a1dd`; 2,976 offline pass. 8 stories, one try each: **4 of 8** (was 2),
+USD 0.106. The routine merchant question is gone. Remaining: repeated "I don't know" follow-ups,
+an agreed later delivery sent to the manager instead of watched, and the staff-reported 15:00
+pickup not watched. See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Driver ability rule, step 2 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, run step 2". Test today's driver-ability retry rule on the same eight saved
