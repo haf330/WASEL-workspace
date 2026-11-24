@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply the later-agreement fixes — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, add both". Add the tested manager-line exception and the find-out trigger to the
+points decide prompt. Run the offline tests and update the docs and records. No paid calls. Bases:
+app `c944c38`, workspace `0095247`.
+
 ## Later-agreement rule conflict — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test both". In isolated copies, test (A) the manager line plus "unless the people
