@@ -271,3 +271,25 @@ What would you like to change?
 ```text
 Should I change the price to 35 USD instead of 3,000,000 LBP? Other order details can’t be changed here.
 ```
+
+## Fix: "Other details can't be changed here" only when asked (2026-11-24)
+
+Owner: "Yes, fix that line". Real order model, change chat, one try each unless noted.
+
+1. **First rewording** ("Only when the merchant asks to change something else, say briefly
+   that it cannot be changed here; otherwise do not mention other details"), `other_details.py`,
+   6 chats, USD 0.0033: the three unclear prices and "35 not 20" no longer mentioned other
+   details, and the Arabic delivery-time request was told it cannot be changed. But "please
+   change the delivery date to tomorrow" got the unchanged full summary and "Confirm these
+   details", with no word about the date.
+2. **Control**, `other_details_control.py`, USD 0.0023: that English date request with the old
+   line said it cannot be changed 2 of 2; with the first rewording 0 of 2 (both showed the
+   summary). The rewording caused it.
+3. **Tested wording**, `other_details_variant.py`, 6 chats, USD 0.0020: "When the merchant
+   asks to change anything else (for example a delivery date or time), that is not a change:
+   do not use intent finished; reply briefly that it cannot be changed here. Otherwise do not
+   mention other details." Date 2 of 2 ("The delivery date can’t be changed here.", no
+   summary); Arabic time "ما فينا نعدّل وقت التسليم من هنا" (the runner's pattern missed
+   "ما فينا" at first; fixed); the three unclear prices asked only "30 or 35?". 6 of 6.
+
+App `ac60ff7` holds the tested wording. Total for the fix USD 0.0076.

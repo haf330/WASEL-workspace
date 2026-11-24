@@ -333,6 +333,12 @@ re-check before order confirmation and pickup requests are implemented and verif
 prepared, needs the owner's go-ahead), the re-check in coordination, real channel. See
 `message_bursts_discussion.md`.
 
+**Change chat: unchangeable details only when asked (2026-11-24).** App `ac60ff7` rewords one
+line of `change_instructions.md`: a request outside the six details is not a change and gets a
+short "cannot be changed here"; otherwise other details are not mentioned. Live: 6 of 6 with
+the tested wording; a first rewording made a date request show the unchanged summary (0 of 3)
+and was dropped. `experiments/price-two-amounts/results.md`.
+
 **Two amounts in one price clause (PE2, 2026-11-24).** App `35928a3`: code no longer holds a
 price clause with several amounts; the model decides and asks. Quote, currency and separator
 checks kept. 8 live change chats, USD 0.0053: four "35 not 20" (Arabic, English, Arabizi)

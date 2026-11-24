@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Change chat: unchangeable details only when asked — 2026-11-24 (Moustafa)
+
+App `ac60ff7`: one line of `change_instructions.md`. A request outside the six details is not
+a change; the reply says briefly it cannot be changed here; otherwise other details are not
+mentioned. Live 6 of 6 with this wording. A first rewording made "change the delivery date"
+show the unchanged summary (0 of 3; old line 2 of 2) and was dropped. 27 change tests pass;
+full suite not run. USD 0.0076.
+
 ## PE2: two amounts in one price clause — 2026-11-24 (Moustafa)
 
 Owner revision PE2 (`core_order_intake_discussion.md`). App `35928a3`: `check_price_context`

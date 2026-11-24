@@ -125,6 +125,10 @@ the three unclear price chats (no line expected), two asks for a detail outside 
 expected), and one "35 not 20" for regression. Cap USD 0.05 (standing approval), expected
 about USD 0.005. Bases: app `561631c`, workspace `19a3f08`.
 
+**Result:** App `ac60ff7`. The first rewording broke a date request (unchanged summary shown,
+0 of 3 versus 2 of 2 before); a second wording that also says "not a change, do not use
+finished" passed 6 of 6. 18 live calls, USD 0.0076. 27 change tests pass; full suite not run.
+
 ## Two amounts in a price clause (PE2) — intention, 2026-11-24 (Moustafa)
 
 Owner: remove the code rule that refuses two amounts in one price clause; keep the quote and
