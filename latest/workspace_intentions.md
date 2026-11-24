@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Accept a "now" watch time — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, fix it". A watch time at or just before the current minute, as when the words are
+"now", becomes now. The usual 30-minute record check follows. It is no longer refused as
+`bad_time`. Other past times are still refused. Add tests and replay the stalled floor story
+offline. No paid calls. Bases: app `561631c`, workspace `b7b2c15`.
+
 ## Refuse a question with invalid text instead of crashing — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix and rerun". In `_ask`, a question or request whose text fails message
