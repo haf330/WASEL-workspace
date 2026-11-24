@@ -15,6 +15,9 @@ trigger: a report that the customer asked for a later time means asking whether 
 Replay the saved "tomorrow" decisions, the agreed 11:00 and the two report guards. Two Luna tries
 each. No product change. Bases: app `c944c38`, workspace `f57eb1a`.
 
+**Result:** 36 decisions, USD 0.029. Current 6/12, manager 9/12, both 10/12. With both, every
+"tomorrow" try asked for the agreed time and the guards held or improved. No app change.
+
 ## merchant-says-ok customer unreachable — 2026-11-24 (haf330)
 
 Owner: "yes, make the customer not answer". Changed that story's customer line so the merchant's

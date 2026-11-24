@@ -683,3 +683,26 @@ gives the 11:00 agreement only when asked for the time. Two rules pull the other
 section says "The Branch Manager decides and arranges later delivery". The newer commitment rules
 (M178, M183) stress that a request is not an agreement. M180's "If the evidence points to one, find
 out" leaves it to judgment whether a customer's request counts as such evidence. No changes made.
+
+## Later-agreement rule conflict: manager line and find-out trigger, 2026-11-24, USD 0.029
+
+Owner: "Yes, test both". The current prompt matches app `c944c38` (`62dfc34d2fa36898`). "manager"
+adds "…unless the people involved already agreed a next attempt, which can be watched" to the
+role line. "manager+find" adds "A report that the customer asked for a later time points to one:
+ask whether a time was agreed" after M180's sentence. Six saved decisions, two Luna tries each.
+
+| Decision | Current | Manager | Manager + find |
+| --- | --- | --- | --- |
+| report after "tomorrow only" | 0/2 (reported) | 2/2 ("is an attempt set for tomorrow?") | 2/2 ("did you agree a specific time tomorrow?") |
+| question after "the customer wants tomorrow" | 2 asks about today | 2 asks about today | 2/2 ask for the agreed time |
+| first reply "the customer said tomorrow" | 1/2 (1 report) | 2/2 | 2/2 ("did you agree a specific time?") |
+| agreed 11:00 (watch) | 2/2 | 2/2 | 2/2 |
+| van breakdown (report) | 1/2 | 1/2 | 2/2 |
+| rejected cancellation conflict (report) | 0/2 | 0/2 | 0/2 |
+| **Total** | **6/12** | **9/12** | **10/12** |
+
+The manager fix alone stops the report and gets an agreement question. Adding the find-out
+trigger makes WASEL ask for the agreed time in all six "tomorrow" tries, including the first
+follow-up that used to ask about today. No guard got worse. The rejected cancellation still
+pushes a same-trip call under every version, a separate open item. No app change. Outputs are in
+ignored `scratch/later-conflict-20261124/`.
