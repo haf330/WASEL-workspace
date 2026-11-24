@@ -462,3 +462,25 @@ Still failing, and why:
    agent looked for a same-trip delivery instead of closing.
 4. **Story budget counts the follow-up after a watch** (vague-tomorrow), a scorecard question.
 No fixes made.
+
+### Diagnosis: the extra question before a retry (saved traces, no calls)
+
+- **The rule sets the order.** The ability rule says "ask … whether they will take that step …
+  before requesting the retry". In self-wrong-entrance the driver had said "I'm nearby". WASEL
+  still reasoned "Before asking for a retry, I need the driver's commitment to try it". It asked
+  "Can you try the main entrance on this trip?" and then sent the request, two messages for one
+  step. The "if ability is unknown" condition was lost. A request already asks the driver to
+  act and report, so a separate commitment question repeats it.
+- **It compounds.** refused-both-firm asked "Can you call…?", then "Will you call now…?", and
+  then sent the request, three driver messages.
+- **Code (wasted decisions, no messages):** wrong-entrance's request was refused twice as
+  `point_settled`, because it named the point the earlier question had settled.
+- **Code (stuck case):** after the request, the driver said "I'll call now and let you know".
+  The reply ended the owed reply, so `wait_for_reply` was not offered. A cancellation cannot watch,
+  so WASEL handed the case to staff ("No wait action is available here"). A promised result
+  after a request is not something WASEL can wait for.
+- merchant-says-ok shows the rule used where needed. The customer's window was known and the
+  driver's ability was not, so "Can you still go then and try…?" got a 17:30 commitment and a
+  watch.
+
+Fix options are recorded for discussion only.
