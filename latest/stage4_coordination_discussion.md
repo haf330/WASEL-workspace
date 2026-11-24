@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M181 — enforce one follow-up per person in a manager task, 2026-11-24
+
+Owner: "Yes, enforce it". `manager_task.md` already said "Ask one follow-up at most". Question
+limits were off during a task, and in unclear-merchant-says-ok the driver was asked about the
+route three times. Code now gives each person the task's question and one follow-up, counted
+from the latest task. A new task starts a fresh count. Implemented in app `0daaff8`. Offline
+tests and a replay pass. Full stories pending.
+
 ## M180 — keep watching a later agreed attempt, 2026-11-24
 
 Owner: "Yes, keep watching", after unclear-vague-tomorrow reported a later agreed delivery to the

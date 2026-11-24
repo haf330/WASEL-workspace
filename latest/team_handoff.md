@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M181 manager task follow-up limit — 2026-11-24 (haf330)
+
+App `0daaff8` enforces the task's question plus one follow-up per person in a manager task.
+2,978 offline pass; a replay of the route loop stops at the second route question. No paid calls.
+Next: the 15:00 staff pickup (needs owner) and two code refusals.
+**For Moustafa:** new refusal code `task_question_limit` and `question_rounds.manager_task`.
+
 ## M180 later agreement in the app — 2026-11-24 (haf330)
 
 Owner kept watching a later agreed attempt (M180). App `50c7b49` adds one sentence: when the trip

@@ -15,6 +15,10 @@ no longer offers them for that task. A new task starts a fresh count. Show the c
 decider's view. Add offline tests and replay the saved merchant-says-ok story with no calls.
 Bases: app `50c7b49`, workspace `1041227`.
 
+**Result:** App `0daaff8`: task count per person, `ask` drops the person after two, backstop
+refusal `task_question_limit`, count shown in the view. Two new tests; 2,978 offline pass. The
+offline replay of merchant-says-ok now stops at the second route question. No paid calls.
+
 ## M180 later-agreement sentence — intention, 2026-11-24 (haf330)
 
 Owner: "yes go ahead" to the proposed wording. In an isolated copy, add one general sentence

@@ -107,7 +107,8 @@ case's points: core report facts per card, the playbook's tests and decider-adde
 states are folded from append-only trace events (`point_asked`, `point_update`, `point_added`,
 `memory_read`). `CaseInvestigator._read_replies` runs the `write_memory` call (Luna, low
 reasoning) on new replies; code accepts updates only with a word-for-word quote from a new reply.
-`_ask_with_points` keeps the question limits. Completing the core points no longer removes
+`_ask_with_points` keeps the question limits. In a manager task, `_task_rounds` counts each person's questions since
+the latest task (M181: the question plus one follow-up). Completing the core points no longer removes
 questions and allowed retries (M176). `_points_view` gives the Decider the points, the rounds
 and a trimmed message list. `read_transcript` restores the full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
 version fingerprint). The default stays `"notes"`.
