@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fold the ability check into the request — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, test it". In an isolated copy, replace the ability rule's "ask … before requesting
+the retry" with a conditional request: when driver ability is unknown, ask them to take the
+step on this trip if they can and to say why if they cannot. Replay the saved wrong-entrance,
+refused-both and merchant-says-ok decisions that asked before requesting. Use the earlier
+guards: availability, nearby retry, van breakdown and ability unknown. Two Luna tries each.
+Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`, workspace
+`763f7a7`.
+
 ## Order being sent, step 2 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 2". After a creation result is reported, a kept change for that order
