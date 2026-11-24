@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Ask "will you" instead of "can you" — intention, 2026-11-24 (haf330)
+
+Owner: "yes, test option 1". In an isolated copy, add one general line: when asking whether
+someone can take a step, ask whether they will take it, so a yes is their commitment. Replay the
+saved merchant-says-ok "can you still go back?" decisions (before the report and in the manager
+task) and the ability-unknown decision. Include the guards for availability-only confirmation,
+nearby-driver retry and van breakdown. Use two Luna tries each. No product change. Bases: app
+`00db576`, workspace `27a9629`.
+
 ## Find what broke the M178 confirmation — intention, 2026-11-24 (haf330)
 
 Owner: "find but do no fix anything yet". Run the saved availability-only decision on four
