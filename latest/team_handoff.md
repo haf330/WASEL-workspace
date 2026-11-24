@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Showcase readiness without Talabetak — 2026-11-24 (haf330)
+
+Owner: the WASEL repo will be shared with the graders; the demo must run on the simulator
+alone. App `315c45f`: README opens with "Start here" and `examples/demo.toml` runs the service
+with the test chat, pickup and coordination (default `notes` design, M156). Full suite on
+`fcfedac`: 3,028 pass. Offline acceptance S1–S4 pass; `offline_service.py` now answers the
+OC6 completion check. **For Moustafa:** pass `--simulator-settings examples/demo.toml
+--settings examples/demo.toml` to show a scorecard run on the demo's Test results page.
+Open: a paid check of the README demo steps; which design (`notes` or `points`) graders see.
+
 ## Correction: the 3-try baseline ran `notes`, not `points` — 2026-11-24 (Moustafa)
 
 Trace check on `f6d01711-…` (`points-8-3try-bb75791/`, USD 0.00): `examples/simulator.toml` omits

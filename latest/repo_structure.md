@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Demo (2026-11-24): `examples/demo.toml` runs the service with the test chat, pickup and
+coordination in `data/demo/`; the README opens with a reviewer "Start here".
+
 Order changes (2026-11-23): `domain/order_change.py`, `ports/order_change.py`,
 `wasel_runtime/simulator/change.py` and `tests/integration/test_simulator_order_change.py`;
 the simulator database is schema 5 (`order_changes`). Step 2: `wasel_runtime/change_task.py`

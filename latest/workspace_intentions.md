@@ -17,6 +17,12 @@ start to the README; label what is simulated. Not in scope: coordination prompts
 code or stories (Moustafa's sessions own them; the true `points` baseline is running). No paid
 runs without asking. Bases: app `fcfedac`, workspace `986b485`.
 
+**Result:** app `315c45f`: README "Start here" (what WASEL does, what is simulated, tests,
+browser demo, scorecard) and `examples/demo.toml`; demo started and both pages opened in a
+browser (no model calls). Full suite on `fcfedac`: 3,028 pass. Offline acceptance S1–S4 pass
+after teaching `offline_service.py` the OC6 completion check (S1/S2 had stopped on it). Not
+done: a paid walkthrough of the README demo steps; a saved scorecard run for graders.
+
 ## 8 stories × 3 tries, true `points` baseline on `fcfedac` — intention, 2026-11-24 (Moustafa)
 
 Restarting the 8 regular stories × 3 tries with `coordination_memory = "points"` on app `fcfedac`

@@ -41,6 +41,19 @@ class OrderModel:
         time.sleep(self.delay)
         if "semantic_request" in raw:  # the review's one repair attempt: propose again
             raw = raw["semantic_request"]
+        # OC6 (app 4eb0edb): a reading that completes the order but says no_change is asked
+        # once to apply the completion rule. Answer the same request again, as finished.
+        complete = "completion_check" in raw
+        if complete:
+            raw = next(
+                found
+                for found in (
+                    json.loads(m["content"])
+                    for m in reversed(messages)
+                    if m.get("role") != "tool" and str(m.get("content") or "").startswith("{")
+                )
+                if "request" in found
+            )
         if "request" not in raw:
             raise ValueError(
                 f"offline model: unexpected call {raw.get('validation_error') or sorted(raw)}"
@@ -72,6 +85,8 @@ class OrderModel:
                         "evidence": [{"message_id": message["id"], "excerpt": excerpt}],
                     }
             answer["changes"] = list(seen.values())
+            if complete:
+                answer |= {"intent": "finished", "intent_evidence": cite}
         call = {"id": "p", "function": {"name": "propose_order_changes"}}
         call["function"]["arguments"] = json.dumps(answer)
         return {"tool_calls": [call]}, {}
