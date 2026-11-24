@@ -95,6 +95,14 @@ Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`,
 change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
 asked about a scheduled attempt. No app change.
 
+## Two amounts in a price clause (PE2) — intention, 2026-11-24 (Moustafa)
+
+Owner: remove the code rule that refuses two amounts in one price clause; keep the quote and
+currency checks; the model decides and asks if unsure; log a revision; about 8 live chats
+(Arabic, English, Arabizi; "35 not 20" and genuinely unclear cases), cap USD 0.05. Plan: PE2
+in `core_order_intake_discussion.md`, a narrow change in `grounding.py`, tests, then the live
+chats. Shared with new orders. Bases: app `bdf8b7c`, workspace `6a76a55`.
+
 ## Arabic "35, not 20" question — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, look into it". Diagnosis only, no product change. Replay the change turn with

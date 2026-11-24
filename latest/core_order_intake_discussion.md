@@ -54,6 +54,24 @@ against `intake/grounding.py`; no code changed yet.
 **Accepted by the owner, 2026-11-16 ("Yes, change the rule").** PE1 revises the 2026-10-31
 decision for the cross-message case as written above. Implementation authorized.
 
+## PE2 — two amounts in one price clause: the model decides — accepted 2026-11-24
+
+**Owner, 2026-11-24:** "Remove the rule that refuses two amounts in a 'price' clause. Keep the
+checks that the number is in her words and the currency matches. The model decides what she
+meant and asks if unsure." Found by the order-change live check: "السعر صار 35 دولار مش 20" and
+"price 35 dollars, not 20" were refused by code although the model read 35 correctly
+(`experiments/order-being-sent/results.md`).
+
+- **Supersedes** PE1's "Two different prices inside one message still need clarification" and
+  the 2026-10-31 hold, for amounts inside one price clause only: such a clause no longer makes
+  the price unclear. The model's reading and its own question decide.
+- **Kept:** the cited quote must be a bare price in her words (a quote with two numbers goes
+  back to the model for a tighter one); currency conflicts and number separators ("1,000")
+  inside a clause; different amounts in separate price clauses or messages without a cited
+  correction (PE1); a new full summary and fresh confirmation for every price.
+- **Risk:** a genuinely unclear clause ("price 21 or 25") is now caught only by the model and
+  the second-model review, then by the merchant reading the summary.
+
 ## Owner-approved bounded foreign phone repair — 2026-10-31
 
 Owner says go ahead on the five sanitized P2 bare country-prefixed formats, with
