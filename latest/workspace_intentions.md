@@ -17,8 +17,8 @@ paid calls. Bases: app `a9b001e`, workspace `c834ee2`.
 
 **Result:** App `474b232`: the optional story `customer` line reaches only the driver's sheet. A
 driver asked to call reports what the customer says. Two tests; 3,008 offline pass. Drafts for
-7 stories are in `experiments/scorecard/customer-parts-draft.md`, awaiting owner review. No story
-file changed. No paid calls.
+7 stories are in `experiments/scorecard/customer-parts-draft.md`. Owner: "Yes, add them". Added
+to the story files in app `bdf8b7c`; 3,008 offline pass. No paid calls.
 
 ## Request gate and new-fact retry reopening — intention, 2026-11-24 (haf330)
 

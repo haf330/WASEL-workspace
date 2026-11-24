@@ -69,11 +69,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
-## Customer part for played drivers — 2026-11-24 (haf330), drafts await review
+## Customer part for played drivers — 2026-11-24 (haf330), added in app `bdf8b7c`
 
 App `474b232`: a story may give a `customer` line. The played driver uses it to report a call WASEL
 asks for, with no effect when absent. Drafts for 7 of the 8 regular stories are in
-`experiments/scorecard/customer-parts-draft.md`. No story file has changed yet.
+`experiments/scorecard/customer-parts-draft.md`. Owner: "Yes, add them". They are in the seven story files
+in app `bdf8b7c`; 3,008 offline pass. The approved story hashes change, so compare later runs with that
+in mind.
 
 ## Request gate and retry reopening — 2026-11-24 (haf330), app `a9b001e`
 

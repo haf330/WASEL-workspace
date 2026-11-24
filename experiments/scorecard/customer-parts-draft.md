@@ -1,8 +1,8 @@
-# Customer parts for the 8 regular stories — draft for owner review, 2026-11-24
+# Customer parts for the 8 regular stories — approved, 2026-11-24
 
 Owner: "Yes, draft them". Each line is what the customer says when the played driver calls them.
 It is written only from facts already in the story (source in brackets). The driver uses it only
-when WASEL asks for a call. Expected endings stay unchanged. Nothing is in the story files yet.
+when WASEL asks for a call. Expected endings stay unchanged. Owner: "Yes, add them". Added unchanged to the seven story files in app `bdf8b7c`.
 
 | Story | Customer part (draft) | Source in the story |
 | --- | --- | --- |
