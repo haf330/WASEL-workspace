@@ -7,11 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Active: 3-try baseline of the 8 stories — 2026-11-24 (Moustafa)
+## Paused: 3-try baseline of the 8 stories — 2026-11-24 (Moustafa)
 
-**For haf330:** Moustafa's session is running the 8 stories × 3 tries on app `3450f13` (24 paid
-tries) to get a baseline and the most common failure cause. No need to run a 3-try set too. Your
-single-try run is separate. If you push a behaviour change meanwhile, the results will say so.
+Stopped on app `3450f13` after the first story, as your `27c7578` fixes made that commit a
+poor baseline. Agent USD 0.099. **For haf330:** self-call-again-request failed 3 of 3 here (your
+single try passed). WASEL asked the merchant (budget 1), who "had not checked", then re-asked
+them 5–8 times and went back and forth with the manager. That is a different loop from the
+uncontactable-staff stall. A 3-try restart on `27c7578` awaits the owner. Please don't run a
+3-try set as well.
 
 ## Full suite after today's order-change work — 2026-11-24 (Moustafa)
 

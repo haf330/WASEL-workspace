@@ -25,6 +25,16 @@ story, tries passed and the first wrong step of each failed try; group failures 
 stable passes, stable fails and coin-flips. Runs alongside haf330's single try on the same commit,
 separate output folder on Moustafa's machine. Bases: app `3450f13`, workspace `52072ff`.
 
+**Stopped, 2026-11-24:** stopped by Moustafa's session in the first story's third try, once
+haf330 recorded `3450f13`'s test-setup timing tie and the uncontactable-`ask` stall (both fixed
+in app `27c7578`). A baseline on `3450f13` would measure known bugs. Spent: agent USD 0.099, plus
+played people not recorded (the run ended early). self-call-again-request failed 3 of 3 (try 3
+was still running) the same way: after the driver's account, WASEL asked the merchant (budget
+1; the story expects no merchant contact). The merchant said they had not checked, and WASEL
+re-asked them 5–8 times under new wordings, then went back and forth with the manager. That loop
+does not involve uncontactable people, so `27c7578` probably does not change it. Files in ignored
+`WASEL/data/evaluation/points-8-3try-20261124/`. A restart on `27c7578` awaits the owner.
+
 ## 8 stories after M186–M187 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the 8-story set once on app `3450f13` with one paid try per story. It
