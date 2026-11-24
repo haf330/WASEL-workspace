@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 3-try baseline of the 8 stories — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, start now" (cost over USD 0.10 approved: "You can spend over the limit"). Run the same
+8 stories 3 times each on app `3450f13` (M186 scoring, M187 re-ask), default settings, 24 paid
+tries, about USD 0.25–0.35. Stop and ask before USD 0.35. No product or prompt changes. Record, per
+story, tries passed and the first wrong step of each failed try; group failures by cause; name
+stable passes, stable fails and coin-flips. Runs alongside haf330's single try on the same commit,
+separate output folder on Moustafa's machine. Bases: app `3450f13`, workspace `52072ff`.
+
 ## 8 stories after M186–M187 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the 8-story set once on app `3450f13` with one paid try per story. It
