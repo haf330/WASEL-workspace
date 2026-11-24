@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order being sent, step 1 — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, start step 1". Build step 1 of `order_amendments_in_flight_plan_2026-11-24.md`:
+the Change an order list also shows the merchant's own orders still being sent (pending or
+unknown), from WASEL's record. Picking one keeps her words with no model call and replies
+once that her change is kept. No change to sending; step 2 (starting the change on the
+result) not included. Offline tests only. Bases: app `730cbc6`, workspace `0eddc8b`.
+
 ## Changes to an order still being sent — intention, 2026-11-24 (Moustafa)
 
 Owner: choose and plan the next part of order changes, a change asked while the order is
