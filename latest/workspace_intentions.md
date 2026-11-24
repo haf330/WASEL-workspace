@@ -88,6 +88,9 @@ that lack it. Test on saved decisions first (paid, asked first). Bases: app `27d
 **Progress:** agent side built in app `dc4fa41`: after a "not yet" to a try-again request, WASEL
 waits once for the result on a fresh no-reply timer, then reports. 3,027 offline tests pass. Not
 yet tried on real model calls; the stories' customer lines are still to do.
+Live check of the 13 stories blocked by provider errors (502) on three tries, about USD 0.05 lost.
+Customer parts drafted and approved ("Yes, add them"); added to 16 stories in app `2838d49`, 3,028
+offline pass. Live check of both changes still to do.
 
 ## The other 29 stories once, a side-effect check — intention, 2026-11-24 (haf330)
 

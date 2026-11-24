@@ -21,10 +21,11 @@ Notes for review:
 - In refused-both-firm the customer only repeats their account. They give no receiving time,
   because the story has none.
 
-# Customer parts for the other stories — draft, 2026-11-24
+# Customer parts for the other stories — approved, 2026-11-24
 
 Owner: "Both, agent first", then "Do stories now". Same rules as above: only facts already in the
-story, the driver uses it only when WASEL asks for a call, expected endings unchanged. Where the
+story, the driver uses it only when WASEL asks for a call, expected endings unchanged. Owner: "Yes, add them". Added unchanged to the 16 story files in
+app `2838d49`. Where the
 story does not say whether the customer can receive now, the part says nothing about it.
 
 | Story | Customer part (draft) | Source in the story |
