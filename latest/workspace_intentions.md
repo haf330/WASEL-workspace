@@ -17,6 +17,10 @@ guards: availability, nearby retry, van breakdown and ability unknown. Two Luna 
 Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`, workspace
 `763f7a7`.
 
+**Result:** 20 decisions, USD 0.015. One message in 6/6 target tries, versus 3/6 currently. The
+change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
+asked about a scheduled attempt. No app change.
+
 ## Order being sent, step 2 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 2". After a creation result is reported, a kept change for that order

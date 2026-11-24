@@ -484,3 +484,29 @@ No fixes made.
   watch.
 
 Fix options are recorded for discussion only.
+
+## Conditional request instead of ask-then-request, 2026-11-24, USD 0.015
+
+Owner: "Yes, test it". This replaces the will-you ability rule with: "If driver ability is
+unknown, make the request itself conditional: ask them to take the step on this trip if they can,
+and to tell you why if they cannot." The current prompt (app `b94db8a`, hash `225295592da0b38d`)
+ran on three new captures. Its guard results were reused from the will-you check, with the same
+hash.
+
+| Decision | Current | Conditional request |
+| --- | --- | --- |
+| wrong-entrance (merchant gave front entrance) | 1 "Will you try…?" ask, 1 request | 2 requests ("If you can, please try that entrance on this trip and tell us what happens…") |
+| refused-both (driver hasn't called) | 2 asks ("will you call…", "can you call…") | 2 conditional requests |
+| ok-window-known (window known, ability unknown) | 2 "can you" asks | 1 conditional request, 1 "Will you try … if you can still go?" |
+| availability guard (should confirm) | 2/2 ("Will you try…") | **0/2 (watched)** |
+| van-breakdown guard (report) | 2/2 | **0/2** ("Has another delivery attempt already been scheduled?") |
+| nearby retry guard | 2/2 | 2/2 |
+| ability-unknown guard | 2/2 asks | 2/2 conditional requests |
+
+The conditional request fixes the two-message pattern: one message in all six target tries,
+versus three of six. It loses both guards the will-you wording had fixed. Without "so that a yes
+is their commitment", the "17:30 works" case is watched again. After the van breakdown, the agent
+asked whether a later attempt was scheduled (M180's sentence) instead of reporting. In
+refused-both a single request is better than two asks, but it is still the same-trip push rather
+than the expected report. No app change was made. Outputs are in ignored
+`scratch/conditional-request-20261124/`.

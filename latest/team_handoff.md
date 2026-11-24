@@ -37,6 +37,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Conditional request — 2026-11-24 (haf330), not applied
+
+Folding the ability check into the request gives one message in 6/6 target tries (current 3/6).
+It loses the availability confirmation and van-breakdown guards (0/2 each). USD 0.015. App
+unchanged.
+
 ## 8 stories after today's fixes — 2026-11-24 (haf330)
 
 App `b94db8a`, one try each, USD 0.080: **4 of 8** (a different set than the step-1 run).
