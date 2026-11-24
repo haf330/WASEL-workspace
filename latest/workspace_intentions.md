@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reword the ability rule to ask "will you" — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, test that". In an isolated copy, change only the ability rule's question: ask the
+driver whether they will take the step on this trip if it is possible, so a yes is their
+commitment. Run the same six saved decisions, two Luna tries each. Reuse the current-prompt
+results from the option 1 check. No product change. Bases: app `00db576`, workspace `d87cea0`.
+
 ## Ask "will you" instead of "can you" — intention, 2026-11-24 (haf330)
 
 Owner: "yes, test option 1". In an isolated copy, add one general line: when asking whether
