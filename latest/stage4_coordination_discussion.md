@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M188 — keep the commitment check strict on "can you", 2026-11-24
+
+Owner: "No, keep strict". "Yes, I can come at 17:30" in reply to "Can you…?" stays availability
+under M178/M183, and the watch is refused until the person accepts a "will you" question. No
+change to `read_commitment`. To avoid the extra question, WASEL should ask the commitment form when
+it asks someone to take a step.
+
 ## M187 — one clear re-ask after a reply that does not answer, 2026-11-24
 
 Owner: "Yes, allow one re-ask". This revises M167 narrowly. When a person's reply does not address

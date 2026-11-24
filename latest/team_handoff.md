@@ -104,8 +104,8 @@ error) under System as "Stopped order changes", display only, counted in the att
 
 App `27c7578`: `ask` no longer offers people the case cannot contact (code). A story's scripted wait
 ends one minute early, so the scripted company step precedes the 30-minute record check (test
-setup). 3,024 offline pass. Open: the commitment check's reading of "Yes, I can come at 17:30" to
-"can you" (owner decision) and a literal played driver.
+setup). 3,024 offline pass. Owner kept the commitment check strict (M188). Open: WASEL's
+"can you" phrasing when it asks someone to take a step, and a literal played driver.
 
 ## 8 stories after M187 — 2026-11-24 (haf330)
 
