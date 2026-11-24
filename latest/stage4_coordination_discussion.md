@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M185 — a customer's later-time request prompts asking for the agreed time, 2026-11-24
+
+Owner: "Yes, test both", then "Yes, add both". The role line keeps later delivery with the
+Branch Manager "unless the people involved already agreed a next attempt, which can be watched"
+(M130, M180). A report that the customer asked for a later time is a sign of such an agreement, so
+WASEL asks whether a time was agreed before handing off. Implemented in app `39295e4`. Saved
+decisions: 10/12 versus 6/12. Full stories pending.
+
 ## M184 — retry after the account; reopen only on a settled fact, 2026-11-24
 
 Owner: "Yes, prompt first", then "Yes, do both". The conditional retry request (M183) is used

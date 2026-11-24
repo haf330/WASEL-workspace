@@ -16,7 +16,8 @@ one follow-up (M181). App `32d76c9` watches a step the holder reports as schedul
 App `b94db8a` asks whether the driver *will* take a step, so a yes is a commitment. App
 `837cc1b` replaces that with a conditional request and adds a separate commitment check before a delay
 watch (M183). App `a9b001e` requests a retry only after the driver's account and reopens one
-only on a settled new fact (M184). Full-story acceptance pending.
+only on a settled new fact (M184). App `39295e4` asks for an agreed later time before handing off
+(M185). Full-story acceptance pending.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

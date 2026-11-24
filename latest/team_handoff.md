@@ -85,11 +85,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
-## Later-agreement conflict — 2026-11-24 (haf330), not applied
+## Later-agreement conflict — 2026-11-24 (haf330), applied in app `39295e4`
 
 The manager line now ends "…unless the people involved already agreed a next attempt". A customer's
 later-time request triggers asking whether a time was agreed. Saved decisions: current 6/12,
-manager 9/12, both 10/12; every "tomorrow" try asked for the agreed time. USD 0.029. App unchanged.
+manager 9/12, both 10/12; every "tomorrow" try asked for the agreed time. USD 0.029. Owner: "Yes, add both". 3,018 offline
+pass. Full stories not rerun.
 
 ## merchant-says-ok customer unreachable — 2026-11-24 (haf330)
 
