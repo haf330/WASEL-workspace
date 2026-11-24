@@ -16,6 +16,10 @@ task) and the ability-unknown decision. Include the guards for availability-only
 nearby-driver retry and van breakdown. Use two Luna tries each. No product change. Bases: app
 `00db576`, workspace `27a9629`.
 
+**Result:** 24 decisions, USD 0.016. Commitment questions appeared in 2 of 8 candidate questions
+and 0 of 8 current ones. The ability rule wording seems to dominate. Availability guard: 1/2
+versus 0/2. Van-breakdown guard: 1/2 versus 0/2, now asking about parcel location. No app change.
+
 ## Find what broke the M178 confirmation — intention, 2026-11-24 (haf330)
 
 Owner: "find but do no fix anything yet". Run the saved availability-only decision on four

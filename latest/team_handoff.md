@@ -14,6 +14,12 @@ error) under System as "Stopped order changes", display only, counted in the att
 50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
 (needs an owner decision).
 
+## Option 1 "will you" line — 2026-11-24 (haf330), not applied
+
+A general "ask whether they will take it" line produced commitment questions in 2 of 8 tries
+(current 0/8). The ability rule's "whether they can still act" seems to win. Van-breakdown guard
+weak with both (current 0/2). USD 0.016. App unchanged.
+
 ## M178 confirmation regression search — 2026-11-24 (haf330), diagnosis only
 
 Availability-only "17:30 works" case: M178 and M178+M179 confirmed in 2/4 tries. Step 1, M180 and

@@ -380,3 +380,27 @@ sentence seems to tip the rest to a watch. In the watching tries the thinking re
 works" as acceptance ("the driver accepted 17:30 as a time they can make"). Two tries per
 prompt cannot separate a real effect from noise. No change was made. Outputs are in ignored
 `scratch/confirm-regression-20261124/`.
+
+## Option 1: ask "will you" instead of "can you", 2026-11-24, USD 0.016
+
+Owner: "yes, test option 1". Added to the shared role limits before "You promise nothing": "When
+you ask whether someone can take a step, ask whether they will take it, so that a yes is their
+commitment." Six saved decisions, two Luna tries each. The current prompts match app `00db576`
+for the investigating and manager-task stages.
+
+| Decision | Current | Candidate |
+| --- | --- | --- |
+| ok-early (driver: nobody home at 12:00) | 2 "can/could you still go back" | 1 "Will you go back on this trip if the customer can receive it?", 1 merchant question |
+| ok-task (manager: check if the driver can go) | 2 "can/could you go back" | 2 "Will you be able to go back…", still an ability question |
+| retry-unknown | 2 "can you still…" | 2 "can you still…" |
+| availability guard (should confirm) | 0/2 (watched) | 1/2 ("Will you try delivery at 17:30 today…?") |
+| nearby-driver guard (retry) | 2/2 | 2/2 |
+| van-breakdown guard (report) | 0/2 (parcel questions) | 1/2 |
+
+A true commitment question appeared in 2 of 8 candidate questions, against 0 of 8 with the
+current prompt. In the investigating stage the ability rule ("ask the driver whether they can
+still act") seems to win over the general line. In the manager task the model kept the ability
+sense with "Will you be able to". The effect is small. No app change was made. The van-breakdown
+guard asked where the parcel was in three of four tries, compared with 2/2 reports in the M180
+check. It may be noise or a drift since M182; it is unconfirmed. Outputs are in ignored
+`scratch/will-you-20261124/`.
