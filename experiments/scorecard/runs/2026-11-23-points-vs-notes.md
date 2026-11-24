@@ -510,3 +510,17 @@ asked whether a later attempt was scheduled (M180's sentence) instead of reporti
 refused-both a single request is better than two asks, but it is still the same-trip push rather
 than the expected report. No app change was made. Outputs are in ignored
 `scratch/conditional-request-20261124/`.
+
+### Conditional request with the commitment clause, 2026-11-24, USD 0.009
+
+Owner: "Yes, test that". Wording: "If driver ability is unknown, make the request itself
+conditional: ask them to take the step on this trip if they can, so that a yes is their
+commitment, and to tell you why if they cannot." Same seven decisions, candidate only, two tries.
+
+The targets stayed at one message in 6/6 tries: requests in wrong-entrance and refused-both,
+and one "Can you still try … after 17:00?" ask in each ok-window try. The guards did not come
+back. The availability case watched in 0/2 confirmation tries, and the van breakdown asked about
+a scheduled attempt or where the parcel would be kept (0/2). The clause alone does not restore
+the confirmation. In the will-you version, the separate "ask the driver whether they will…"
+question did that. The van-breakdown report has varied between prompt versions today: 2/2,
+0/2, 2/2, 0/2 and 0/2. Since M180 it often asks about a later attempt. No app change.

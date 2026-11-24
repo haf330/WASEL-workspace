@@ -42,6 +42,8 @@ error) under System as "Stopped order changes", display only, counted in the att
 Folding the ability check into the request gives one message in 6/6 target tries (current 3/6).
 It loses the availability confirmation and van-breakdown guards (0/2 each). USD 0.015. App
 unchanged.
+Adding "so that a yes is their commitment" kept one message (6/6) but not the guards (0/2
+each), USD 0.009.
 
 ## 8 stories after today's fixes — 2026-11-24 (haf330)
 

@@ -14,6 +14,10 @@ wording only. Make the request conditional, so that a yes is their commitment, a
 to say why if they cannot. Reuse the current-prompt results. No product change. Bases: app
 `ae6aee6`, workspace `507d7e7`.
 
+**Result:** 14 decisions, USD 0.009. One message in 6/6 target tries. The availability and
+van-breakdown guards stayed at 0/2. The commitment clause does not restore confirmation. No app
+change.
+
 ## Fold the ability check into the request — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test it". In an isolated copy, replace the ability rule's "ask … before requesting
