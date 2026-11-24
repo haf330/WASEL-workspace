@@ -13,6 +13,10 @@ Owner: "Yes, fix and rerun". In self-wrong-entrance, the played driver should ac
 entrance however it is worded, not only "the front gate on the main road". The expected ending is
 unchanged. Then run the 8 stories once (paid) on the result. Bases: app `bb75791`, workspace `c2e7652`.
 
+**Result:** Driver line changed in app `ce6fde6`. Rerun 6 of 8, USD 0.071. Both failures are only
+over the driver budget: merchant-says-ok had an extra call contact, and refused-both-firm asked
+twice for the receiving-today fact.
+
 ## Apply the "will you" step question — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add it". Add the tested line to the points decide prompt's role limits. Run the

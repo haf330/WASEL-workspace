@@ -103,6 +103,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## 8 stories after setup fixes and will-you — 2026-11-24 (haf330)
+
+App `ce6fde6`, one try each, USD 0.071: **6 of 8**. The timing-tie fix shows: "tomorrow" and the
+handover pass on their scripted steps. Both failures are only over the driver budget. merchant-says-ok
+needs a third driver contact after the failed call. refused-both-firm still pushes a same-trip call
+and asks twice about today.
+
 ## "Will you" step questions — 2026-11-24 (haf330)
 
 App `bb75791`: WASEL asks whether someone will take a step, not whether they can (M188 follow-up).

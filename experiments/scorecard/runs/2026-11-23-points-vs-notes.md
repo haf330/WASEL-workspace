@@ -812,3 +812,22 @@ tries each.
 The line turns every step question into a commitment question (4/4, versus 0/4). Retries stay one
 conditional request and openings are unchanged. In the app, M183's check still refuses the
 availability watch at the decision. No app change. Outputs are in ignored `scratch/will-step-20261124/`.
+
+## The 8 stories after the will-you line and setup fixes, 2026-11-24, USD 0.071
+
+Owner: "Yes, fix and rerun". App `ce6fde6`, including the reachable-people fix, the scripted-wait
+margin, the will-you step question and the looser wrong-entrance driver line. Run
+`4e274380-24bf-46e7-a211-51b7398d6b3e`, one try each, files in ignored
+`WASEL/data/evaluation/points-8-will-20261124/`. **6 of 8 pass**: call-again, floor, wrong-entrance,
+twin, "tomorrow" and the 15:00 handover. "Tomorrow" and the handover pass on their scripted company
+steps now that the timing tie is gone. Wrong-entrance passes in two questions.
+
+Both failures are driver budget only (3, limit 2). The endings were right:
+- **unclear-merchant-says-ok:** what happened, then a call request; the customer did not answer.
+  Next came the merchant "ok", one clear re-ask that got "home after 17:00" (M187), and
+  "Will you return then to deliver?" to the driver, answered "Yes, I can come at 17:30 today".
+  The failed call is a third driver contact. The story's budget of 2 was set before drivers
+  could make calls.
+- **refused-both-firm:** a call request, then two more driver questions about whether the customer
+  can receive today. The driver had relayed only "nobody came", and both questions asked for the
+  same missing fact. This is the same-trip push in a cancellation conflict, still open.
