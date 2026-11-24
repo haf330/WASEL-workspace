@@ -35,6 +35,13 @@ only, no paid calls. Bases: app `3450f13`, workspace `72b5e56`.
 
 **Result:** App `27c7578`: both fixes, two tests, 3,024 offline pass. No paid calls.
 
+## 3-try baseline of the 8 stories, restart — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, cap USD 0.80" (new cap for this restart; stop and ask before passing it). Same 8
+stories and story hashes, 3 tries each, default settings, on app `bb75791` (includes `27c7578`'s
+contactable-`ask` and timing-tie fixes and the "will you" line). No product or prompt changes.
+Same outputs as the stopped run. Bases: app `bb75791`, workspace `0b3d217`.
+
 ## 3-try baseline of the 8 stories — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start now" (cost over USD 0.10 approved: "You can spend over the limit"). Run the same

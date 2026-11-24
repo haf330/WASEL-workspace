@@ -7,7 +7,10 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Paused: 3-try baseline of the 8 stories — 2026-11-24 (Moustafa)
+## Active: 3-try baseline of the 8 stories — 2026-11-24 (Moustafa)
+
+Restarted on app `bb75791`, 3 tries, owner cap USD 0.80. Earlier attempt:
+
 
 Stopped on app `3450f13` after the first story, as your `27c7578` fixes made that commit a
 poor baseline. Agent USD 0.099. **For haf330:** self-call-again-request failed 3 of 3 here (your
