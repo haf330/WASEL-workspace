@@ -91,6 +91,11 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## M187 one re-ask after a non-answer — 2026-11-24 (haf330)
+
+App `3450f13`: when a person's own reply leaves a point `vague` (a bare "ok"), WASEL may ask them once
+more. "I don't know" still finishes the point. 3,022 offline pass. Live check pending.
+
 ## M186 question budget ends at the watch — 2026-11-24 (haf330)
 
 App `bc299f6`: a story's question budget counts only up to the first report or watched step. The saved

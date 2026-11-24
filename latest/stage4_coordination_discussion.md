@@ -5,7 +5,8 @@
 Owner: "Yes, allow one re-ask". This revises M167 narrowly. When a person's reply does not address
 the question, such as a bare "ok", and the memory writer marks the point `vague`, WASEL may ask
 that person once more, clearly. A real answer, including "I don't know" (`unavailable`, M164),
-still finishes the point for them. Implementation pending.
+still finishes the point for them. Implemented in app `3450f13` (code gate plus one prompt line); offline
+tests pass. The live check is pending.
 
 ## M186 — the scorecard's question budget ends at the watch, 2026-11-24
 

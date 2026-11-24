@@ -14,6 +14,10 @@ state is `vague`, once. Prompt: say a reply that does not address the question i
 gets one clear re-ask. Offline tests first. Ask before paid checks. Bases: app `bc299f6`, workspace
 `0325030`.
 
+**Result:** App `3450f13`. A second question on a point the same person left `vague` is allowed once,
+and the investigating prompt says a non-answer gets one clear re-ask. Two tests; 3,022 offline
+pass. No paid calls yet.
+
 ## Question budget ends at the watch (M186) — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, stop counting it". In the scorecard, count a story's per-person question budget only
