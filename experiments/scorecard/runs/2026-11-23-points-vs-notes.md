@@ -982,3 +982,18 @@ after. Files in ignored `scratch/writer-20261124/`.
 
 Both bad reports improve, one fully on the cause and one on the record error; the four good ones
 keep their reading. One try each, so this is a direction, not a rate. 3,036 offline pass.
+
+### Report writer: what a limit plainly means, 2026-11-24, USD 0.02
+
+Owner: "Fix the suggestion". Cause: the writer kept "works until 5pm and can't take calls before
+then" as a limit on calls only, so it suggested a morning attempt without a call. App `219c259`: one
+sentence in `write_report_points.md`: when combining limits, use what each plainly means for the
+attempt and say it is the writer's reading. Replayed on 4 saved reports, one call each:
+
+- no-answer-bad-hour: suggestion now "an attempt after 5pm ... clashes with this driver's
+  morning-only route" (the story's must-say). Its cause line is hedged again this try.
+- phone-label-wrong: cause now "morning unavailability"; suggestion: a receiving time outside the
+  morning.
+- refused-really-postponed: unchanged ("next Tuesday"); the cause still reads it as a conflict.
+- d5-delay-number-needs-change: unchanged in substance; it now asks to confirm the person reached is
+  the customer before approving the number change.

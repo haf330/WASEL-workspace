@@ -132,6 +132,8 @@ replaying the writer on saved reports (two bad, some good; paid, cents). Bases: 
 
 **Result:** app `dbb9a6c`. Replay before/after on 6 saved reports, USD 0.03: both bad reports improve
 (one fully, one on the record error), four good ones unchanged. 3,036 offline pass.
+Owner: "Fix the suggestion". App `219c259`: limits read by what they plainly mean; the 5pm suggestion
+is now right on replay (USD 0.02).
 
 ## Budget without try-again requests, stuck cases, a wording run — intention, 2026-11-24 (haf330)
 

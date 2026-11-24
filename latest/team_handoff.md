@@ -212,6 +212,8 @@ App `dbb9a6c`: the points report writer no longer writes "Unknown: why delivery 
 accounts together explain it, and counts a matched details check as that person's account. Replayed
 on 6 saved reports (USD 0.03): both bad ones improve, four good ones unchanged. The replay tool
 gained `--call write_report`.
+App `219c259` adds: combine limits by what they plainly mean; the 5pm report now suggests an
+attempt after 5pm and names the clash with the morning route (replay, USD 0.02).
 
 ## Try-again requests leave the scorecard budget — 2026-11-24 (haf330)
 
