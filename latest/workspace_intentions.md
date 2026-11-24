@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Stopped order changes on the operations page — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, show them". A change job that stopped (manual check after the one lookup, a
+result message not confirmed sent, or an unexpected error) gets its own list on the operations
+page: order, merchant, what was asked to change, why it stopped, the claimed message, since.
+Display only; no staff action on these jobs yet. Counted in the attention summary. Offline
+tests, no paid calls. Bases: app `32d76c9`, workspace `089b9c4`.
+
 ## M182 scheduled-step watch — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, watch it". Draft one general sentence in the delay watching card, in an isolated
