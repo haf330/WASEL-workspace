@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply the "will you" ability rule — intention, 2026-11-24 (haf330)
+
+Owner: "ok add the rewording thing". Replace the ability rule's question in the points
+investigating prompt with the tested wording: ask whether the driver will take the step if it
+is possible, so that a yes is their commitment. Run the offline tests, then update the docs and
+records. No paid run. Bases: app `00db576`, workspace `93fd142`.
+
 ## Reword the ability rule to ask "will you" — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test that". In an isolated copy, change only the ability rule's question: ask the
