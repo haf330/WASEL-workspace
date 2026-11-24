@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## `notes` vs `points` safeguard (`6ffd8e7`) and full 8-story `points` baseline — 2026-11-24 (Moustafa)
+
+- **App `6ffd8e7`:** Added `examples/simulator-points.toml` (`coordination_memory = "points"`) and
+  printed ``Coordination memory: `<mode>`.`` in evaluation `report.md` (`runner.report` /
+  `evaluation.__main__`), with two offline tests (`ruff check` clean; 30 evaluation & demo tests
+  pass). Use `--simulator-settings examples/simulator-points.toml --settings examples/simulator-points.toml`
+  when running `points` so `notes` vs `points` cannot be confused again.
+- **8-story × 3-try `points` baseline complete (`USD 0.00` extra):** Combined `points-8-3try-fcfedac`
+  (first 5 stories, 14/15) with M189's `points-m189-openai-first` (last 3 stories on `fcfedac`, 4/9)
+  instead of repeating a paid 9-try run: **18 of 24 tries pass (5/8 stories 3/3)** vs 10/24 in `notes`
+  (`bb75791`), and **Cause A dropped 7/7 → 0/7** (`unclear-vague-tomorrow` 3/3,
+  `refused-both-firm` 1/3, `unclear-merchant-says-ok` 0/3). Table in
+  `experiments/scorecard/runs/2026-11-24-8-stories-3-tries-points-partial.md`.
+
 ## M189 evaluation — full points baseline and manager-task repeat, 2026-11-24 (Moustafa)
 
 The owner-approved OpenAI-first continuation completed the other nine tries on `fcfedac`

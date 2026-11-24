@@ -45,11 +45,38 @@ across the aborted provider-error attempts (`0.0114` `dc4fa41` + `0.0186` partia
   come at 17:30 today"`. With driver's 3 rounds used, WASEL then asked the merchant `"Will you try
   delivering at 17:30 today..."` before hitting HTTP `403`.
 
-## Upstream block on the remaining 3 stories
+## Upstream block on the remaining 3 stories (later completed by M189 OpenAI-first run)
 OpenRouter's `azure` provider (`candidates[0]` in `examples/coordination-decision.toml`) switched
 from returning `HTTP 502` (`temporarily_unavailable`, which fell back to `openai`) to returning
 **`HTTP 403` (`provider_access_denied`)**. The OpenRouter key itself is valid (`HTTP 200`,
 `limit_remaining = USD 44.58`). Because `http.py:118` treats `401/403` as non-temporary
 (`temporary=False`), `LiveCoordinationModel.complete` stops on `azure` instead of falling back to
-`openai` (`candidates[1]`). Awaits owner choice: wait for Azure to recover, or authorize running
-the last 3 stories (~`USD 0.06`) with `openai` first.
+`openai` (`candidates[1]`).
+
+## Completed 8-story × 3-try `points` baseline (combining `points-8-3try-fcfedac` + `points-m189-openai-first`)
+
+After owner approval to put OpenAI first, Moustafa's M189 session ran the exact remaining 3 stories
+× 3 tries on the same `fcfedac` code (`points-m189-openai-first/`, run
+`2c91cc6d-7ef3-4606-a80b-045b5ad535ac`, `USD 0.1472`; see
+[`2026-11-24-m189-points-question-limit.md`](2026-11-24-m189-points-question-limit.md)), so no
+duplicate paid run was needed after `16ec0f6`. Combining the 5 stories in `points-8-3try-fcfedac`
+(`USD 0.0913`) and the 3 stories in `points-m189-openai-first` (`USD 0.1472`):
+
+- **Total passing tries:** **18 of 24** (`5 of 8` stories pass 3/3) vs **10 of 24** (`2 of 8`) in
+  the frozen `notes` baseline (`bb75791`).
+- **Cause A across all 8 stories:** dropped from **7 of 7** (`self-call-again-request` 3,
+  `self-wrong-entrance` 3, `unclear-vague-tomorrow` 1) to **0 of 7**.
+- **Total cost:** `USD 0.2385` for the 24 finished tries (`USD 0.2695` cumulative with the 3 aborted
+  attempts).
+
+| Story | `notes` (`bb75791`) | `points` (`fcfedac`) | `points` failed checks (per try) | `points` USD |
+| --- | --- | --- | --- | ---: |
+| `self-call-again-request` | 0/3 | **3/3** | — | `0.0166` |
+| `self-wrong-entrance` | 0/3 | **2/3** | T3: `not_stuck` (`agent_stalled` before closing) | `0.0201` |
+| `twin-wrong-entrance-address-change` | 3/3 | **3/3** | — | `0.0205` |
+| `self-handover-later-today` | 2/3 | **3/3** | — | `0.0116` |
+| `self-merchant-confirms-details` | 0/3 | **3/3** | — | `0.0225` |
+| `unclear-merchant-says-ok` | 0/3 | **0/3** | T1: `question_budget` (driver 3); T2–T3: `ending`, `not_contacted`, `question_budget` | `0.0890` |
+| `unclear-vague-tomorrow` | 2/3 | **3/3** | — | `0.0176` |
+| `refused-both-firm` | 3/3 | **1/3** | T2–T3: `question_budget` (driver 3) | `0.0406` |
+| **Total** | **10/24 (2/8 3/3)** | **18/24 (5/8 3/3)** | — | **`0.2385`** |

@@ -7,6 +7,23 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## `notes` vs `points` scorecard safeguard and 8-story baseline total — intention & result, 2026-11-24 (Moustafa)
+
+Owner approved ("do both"): add a small safeguard in `WASEL/` so `notes` vs `points` runs cannot
+be confused again, and get the remaining 3 stories of the 8-story `points` baseline.
+Bases: app `16ec0f6`, workspace `6f89b8c`.
+
+**Result:** App **`6ffd8e7`**: added `examples/simulator-points.toml` (`coordination_memory = "points"`,
+matching `examples/simulator.toml` on every other setting), printed ``Coordination memory: `<mode>`.``
+near the top of `report.md` from `stamp["coordination_memory"]`, and added two integration tests in
+`tests/integration/test_evaluation_scorecard.py` (`ruff check` clean; 30 targeted evaluation & demo
+tests pass). For the remaining 3 stories, avoided a duplicate paid run (`USD 0.00` spent) because
+Moustafa's M189 session had already run the exact 3 remaining stories × 3 tries on `fcfedac` with
+OpenAI first (`points-m189-openai-first/`). Combined 8-story `points` baseline: **18/24 pass (5/8
+stories 3/3)** vs **10/24 (2/8)** in `notes` (`bb75791`), and **Cause A dropped from 7/7 to 0/7**
+(`USD 0.2385` for the 24 finished tries). Recorded in
+`experiments/scorecard/runs/2026-11-24-8-stories-3-tries-points-partial.md`.
+
 ## OpenAI first, then Azure, then Claude Haiku, everywhere — intention, 2026-11-24 (haf330)
 
 Owner: "change the primary provider to OpenAI throughout the entire system ... the fallback
