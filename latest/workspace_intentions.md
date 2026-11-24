@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Driver ability rule, step 2 — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, run step 2". Test today's driver-ability retry rule on the same eight saved
+decisions. Use two new variants, each restoring the earlier `request_call` sentence: one alone
+and one combined with the step-1 sentence. Reuse step 1's current and step-1-only results as
+the comparison. Two Luna tries per decision. Product files are outside scope. Bases: app
+`221cc49`, workspace `3ac56d4`.
+
 ## Same-trip checklist sentence, step 1 — intention, 2026-11-24 (haf330)
 
 Owner: "yes, start with step 1" of the diagnosis, one change at a time. In an isolated copy,
