@@ -77,6 +77,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## 8 stories after the bad-text fix — 2026-11-24 (haf330)
+
+App \`1b898b7\` (\`bad_text\` refusal instead of a crash). One try each, USD 0.078: **4 of 8**,
+with the handover passing for the first time. Open: a "now" watch time is refused (\`bad_time\`)
+and stalled the floor story. merchant-says-ok fails only its merchant-question minimum, which
+predates the customer line. "Tomorrow" did not ask the agreed time.
+
 ## Customer part for played drivers — 2026-11-24 (haf330), added in app `bdf8b7c`
 
 App `474b232`: a story may give a `customer` line. The played driver uses it to report a call WASEL

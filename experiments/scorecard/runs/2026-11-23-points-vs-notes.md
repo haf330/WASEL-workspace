@@ -635,3 +635,29 @@ conditional request, watched and closed. The floor story asked the driver, then 
 passed the floor in a conditional request, watched and closed. Its request was sent twice: the
 first was refused for a settled point, and the second was sent. Partial files are in ignored
 `WASEL/data/evaluation/points-8-m184-20261124/`.
+
+## The 8 stories after the bad-text fix, 2026-11-24, USD 0.078
+
+Owner: "Yes, fix and rerun". App `1b898b7`, which includes M183, M184, the customer lines and the
+`bad_text` refusal. Run `3b1f3f07-64ca-4e30-9d79-c9f2ae80cdba`, one try each, files in ignored
+`WASEL/data/evaluation/points-8-badtext-20261124/`. **4 of 8 pass**: call-again in one
+question, self-wrong-entrance in two, twin-wrong-entrance and, for the first time,
+self-handover-later-today. That story watched the scheduled 15:00 collection and closed. No crash.
+The commitment check read commitment three times and scheduled once, with no refusals.
+
+Failures:
+1. **self-merchant-confirms-details stalled on a "now" watch time.** The driver said "Yes, I'll
+   go there now". WASEL set the deadline to the current minute, as M179 says. The code refused it
+   twice as `bad_time` ("must be a future local time"), the case hit three refusals and was
+   flagged `agent_stalled`. The same refusal hit call-again and merchant-says-ok, but those
+   recovered. The played driver also first said "I haven't tried that flat yet". The sheet says
+   "If told the floor and flat, say you will go there now". The request's "if you can" wording
+   may have read as a task the sheet does not cover.
+2. **unclear-merchant-says-ok** fails only `min_questions` (merchant asked 0, expected ≥2). With
+   the customer line, the driver called the customer, so WASEL had no need to ask the merchant.
+   The story's expectation predates the customer line.
+3. **unclear-vague-tomorrow:** WASEL asked whether the customer could receive today, not what was
+   agreed. It reported, then followed manager tasks to the merchant and driver about the missed
+   call. The played driver gives the 11:00 agreement only when asked the time.
+4. **refused-both-firm** ended as expected (report) but asked the driver 3 times (limit 2). With
+   the customer line the driver called and relayed "nobody came", and WASEL asked a follow-up.
