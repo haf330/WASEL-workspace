@@ -39,7 +39,9 @@ Bases: app `8c082fa`, workspace `53ae3fb`.
 
 **Result (offline):** app `16ec0f6`. Full suite 3,033 pass. OpenRouter's public listing (free):
 OpenAI and Haiku-through-Anthropic pass the order chat's route checks; every Azure route was
-listed unavailable at the time. Not yet run with real calls on Haiku in any role.
+listed unavailable at the time. **Live check (owner "Yes, run it", about USD 0.018):** see the
+handoff; fix in app `5e23a03` (published from a temporary worktree because another session had
+unfinished edits in `WASEL/`).
 
 ## Showcase readiness without Talabetak — intention, 2026-11-24 (haf330)
 

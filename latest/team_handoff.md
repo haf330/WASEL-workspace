@@ -52,8 +52,15 @@ provider-side failure, an HTTP 401/403 access refusal included, moves to the nex
 (`next_route_may_help`); our own key, ledger, input-size and reached limits do not. The order
 chat's Haiku route moved to Anthropic (Vertex Europe no longer listed) and is on by default
 (revises K2). Full suite 3,033 pass. **For Moustafa:** the scratch "OpenAI first" settings
-copies are no longer needed; a run on `16ec0f6` or later uses this order. Haiku has not yet
-answered a real call in any role.
+copies are no longer needed; a run on `16ec0f6` or later uses this order.
+**Haiku live check (Haiku as the only route, about USD 0.018):** Haiku through Anthropic
+refuses a forced tool call, so the order chat now lets non-OpenAI routes choose the tool (app
+`5e23a03`). Order chat, 2 fresh chats (`en-f1`, `ar-f1`): calls work, but slips Luna does not
+make: English "total 85$" was refused by the price check (cited with "total"), so the price was
+asked again; Arabic showed the summary one message late and kept "العنوان" in the address. No
+wrong confirmation. One structured call each for coordination decide, report and routing,
+pickup and the address step: all accepted the real formats and answered sensibly. Haiku is fit
+as a last resort, not as a main model. Scripts in ignored `scratch/haiku-check/`.
 
 ## Showcase readiness without Talabetak — 2026-11-24 (haf330)
 
