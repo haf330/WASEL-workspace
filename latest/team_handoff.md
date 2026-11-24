@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
+
+This session owns the question-limit code (the per-person, per-fact ask limit in coordination
+investigation) and its tests. The parallel session fixing "asks about the past instead of the
+next step" owns the decide prompt. Neither edits the other's files; both pull before each commit.
+Base app `27d71d2`. Rule not yet decided; nothing built.
+
 ## 8 stories × 3 tries, baseline — 2026-11-24 (Moustafa)
 
 App `bb75791`, USD 0.307 (plus about 0.11 for a stopped attempt on `3450f13`): **10 of 24 tries**.

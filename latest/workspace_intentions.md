@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Question limit after "I haven't checked" — intention, 2026-11-24 (Moustafa)
+
+Owner prompt: stop WASEL re-asking the same person for the same thing after "I haven't checked
+yet" (up to 8 times in the 3-try baseline, 40% of its cost). List every repeat in the baseline
+traces, agree the rule with the owner, then enforce it in code with tests and an offline replay
+of the saved looping decisions. Runs alongside the session fixing "asks about the past instead of
+the next step" (owner-authorized parallel work on `main`): this session touches only the
+question-limit code and its tests, never the decide prompt or story files. Paid check (call-again,
+wrong-entrance, floor story, 3 tries each) only after the other session's paid run is recorded.
+Bases: app `27d71d2`, workspace `0a1ff86`.
+
 ## The other 29 stories once, a side-effect check — intention, 2026-11-24 (haf330)
 
 Owner: "run the other 30 stories once", after agreeing to stop adding fixes and check for side
