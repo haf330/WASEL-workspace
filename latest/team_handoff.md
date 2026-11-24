@@ -69,6 +69,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## 8 stories after M183 — 2026-11-24 (haf330)
+
+App `25289b2`, one try each, USD 0.115: **3 of 8** (was 4). The commitment check read every case
+right. The conditional request made the agent open with and repeat retry requests. Played
+drivers answer "I haven't called yet" because their sheets hold no call result. No fixes yet.
+
 ## M183 conditional retry and watch commitment check — 2026-11-24 (haf330)
 
 App `837cc1b`: a retry with unknown driver ability is one conditional request. A `read_commitment`

@@ -13,6 +13,10 @@ Owner: "Yes, rerun them". Run the same 8-story set once on app `25289b2` with on
 Compare it with the previous run (4 of 8) and review the transcripts against M183. No product
 changes during the run. Bases: app `25289b2`, workspace `b3cef51`.
 
+**Result:** 3 of 8, USD 0.115. The commitment check made every read correctly. The conditional
+request led to opening and repeated requests. Played drivers cannot report a call their sheet
+lacks. refused-both now reports. See the points-vs-notes record.
+
 ## M183 conditional retry and watch commitment check — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, split them" / "Yes, still watch". In the app, replace the ability rule with the

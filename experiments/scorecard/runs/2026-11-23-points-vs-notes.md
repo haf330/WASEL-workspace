@@ -548,3 +548,29 @@ availability twice. After the reader was told a yes means what the question aske
 The last row is strict M178. In the merchant-says-ok story it will cost one more driver question
 than the passing run did. Full stories were not rerun. Outputs are in ignored
 `scratch/commitment-check-20261124/`.
+
+## The 8 stories after M183, 2026-11-24, USD 0.115
+
+Owner: "Yes, rerun them". App `25289b2`, with coordination code equal to `837cc1b`. Run
+`eb4f5531-b0aa-4017-8c8d-fb2a427cf0dd`, one try each, files in ignored
+`WASEL/data/evaluation/points-8-m183-20261124/`. **3 of 8 pass**: call-again,
+merchant-confirms-details and twin-wrong-entrance. The previous run passed 4. refused-both-firm
+now reports as expected and fails only on the driver budget.
+
+**The commitment check behaved correctly.** It read "I'm delivering it now", "I'll go there now"
+and "I'll go to the front gate on the main road now" as commitments, and the branch's 15:00
+collection as scheduled. It made no false refusals and no failed calls.
+
+**The conditional request changed the agent's openings.** In unclear-merchant-says-ok the first
+message was a request: "If you can still act on this trip, please call the customer again now…".
+That came before the driver's own account. It sent the request four times, two refused as
+`call_requested`. In unclear-vague-tomorrow it chose a retry request and merchant questions
+instead of asking about an agreed later attempt. It reported without the 11:00 agreement. The
+previous run watched it. The played drivers replied "I haven't called again yet" every time. The
+story sheets give them no call result to report: the merchant-says-ok driver sheet holds only
+the 12:00 visit and the 17:30 offer. A real driver would call. So these requests are partly
+unplayable in the simulation, but leading with them and repeating them are agent choices.
+
+Still open: the handover overdue check races the 15:30 company step; after the collection the
+agent asks the driver about same-day delivery instead of closing. Requests naming a settled point
+are refused as `point_settled`. No fixes made.
