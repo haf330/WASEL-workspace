@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories after M180–M182 and the will-you rule — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, rerun them". Run the same 8-story set once on the current app, with one paid try per
+story. Compare it with the step-1 run (4 of 8) and review the transcripts against the fixes. No
+product changes during the run. Bases: app `b94db8a`, workspace `82aeac3`.
+
 ## Apply the "will you" ability rule — intention, 2026-11-24 (haf330)
 
 Owner: "ok add the rewording thing". Replace the ability rule's question in the points
