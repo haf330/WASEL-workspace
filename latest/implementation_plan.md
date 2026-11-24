@@ -6,6 +6,10 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Provider order (2026-11-24).** Owner: OpenAI first, then Azure, then Claude Haiku 5.5 for
+every model; an access refusal moves to the next route. App `16ec0f6`, offline tests only;
+Haiku not yet checked with real calls.
+
 **Showcase readiness (2026-11-24).** The WASEL repo will be shared with the graders. App
 `315c45f` adds a README "Start here" and `examples/demo.toml` (service, test chat, pickup and
 coordination on the simulator). Full suite 3,028 pass; offline acceptance S1–S4 pass. No

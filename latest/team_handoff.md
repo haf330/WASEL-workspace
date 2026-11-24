@@ -30,6 +30,17 @@ T3 flagged `agent_stalled` on `point_settled` + `reply_pending` refusals before 
 `limit_remaining = USD 44.58`). Awaits owner on waiting for Azure or running `openai` first. See
 `experiments/scorecard/runs/2026-11-24-8-stories-3-tries-points-partial.md`.
 
+## OpenAI, then Azure, then Claude Haiku everywhere — 2026-11-24 (haf330)
+
+Owner direction. App `16ec0f6`: coordination, pickup and address settings (examples, deploy,
+demo) list OpenAI, Azure, then `anthropic/claude-haiku-5.5` through Anthropic; any
+provider-side failure, an HTTP 401/403 access refusal included, moves to the next route
+(`next_route_may_help`); our own key, ledger, input-size and reached limits do not. The order
+chat's Haiku route moved to Anthropic (Vertex Europe no longer listed) and is on by default
+(revises K2). Full suite 3,033 pass. **For Moustafa:** the scratch "OpenAI first" settings
+copies are no longer needed; a run on `16ec0f6` or later uses this order. Haiku has not yet
+answered a real call in any role.
+
 ## Showcase readiness without Talabetak — 2026-11-24 (haf330)
 
 Owner: the WASEL repo will be shared with the graders; the demo must run on the simulator
