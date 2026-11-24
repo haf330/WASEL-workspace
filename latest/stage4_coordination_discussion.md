@@ -6,6 +6,8 @@ Owner: "No, keep strict". "Yes, I can come at 17:30" in reply to "Can you…?" s
 under M178/M183, and the watch is refused until the person accepts a "will you" question. No
 change to `read_commitment`. To avoid the extra question, WASEL should ask the commitment form when
 it asks someone to take a step.
+Owner: "Yes, add it". The decide prompt says to ask whether someone will take a step, not whether
+they can (app `bb75791`). Saved decisions: commitment questions 4/4 versus 0/4.
 
 ## M187 — one clear re-ask after a reply that does not answer, 2026-11-24
 

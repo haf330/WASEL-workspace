@@ -100,6 +100,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## "Will you" step questions — 2026-11-24 (haf330)
+
+App `bb75791`: WASEL asks whether someone will take a step, not whether they can (M188 follow-up).
+Saved decisions 12/14 versus 10/14; commitment questions 4/4 versus 0/4. 3,024 offline pass. Full
+stories not rerun. Open: the literal played driver in self-wrong-entrance.
+
 ## Uncontactable people and timing tie — 2026-11-24 (haf330)
 
 App `27c7578`: `ask` no longer offers people the case cannot contact (code). A story's scripted wait

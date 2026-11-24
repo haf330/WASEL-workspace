@@ -17,7 +17,7 @@ App `b94db8a` asks whether the driver *will* take a step, so a yes is a commitme
 `837cc1b` replaces that with a conditional request and adds a separate commitment check before a delay
 watch (M183). App `a9b001e` requests a retry only after the driver's account and reopens one
 only on a settled new fact (M184). App `39295e4` asks for an agreed later time before handing off
-(M185). App `3450f13` allows one clear re-ask after a non-answer (M187). Full-story acceptance pending.
+(M185). App `3450f13` allows one clear re-ask after a non-answer (M187). App `bb75791` asks "will you" for a step (M188). Full-story acceptance pending.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

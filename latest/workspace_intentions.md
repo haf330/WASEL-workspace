@@ -12,6 +12,9 @@ before substantive work, then add a short result to that entry when it finishes.
 Owner: "Yes, add it". Add the tested line to the points decide prompt's role limits. Run the
 offline tests and update the docs and records. No paid calls. Bases: app `27c7578`, workspace `0c7de9f`.
 
+**Result:** App `bb75791`, prompt hash matching the tested version (`86c7c85ec13631d1`); 3,024
+offline pass. Full stories not rerun.
+
 ## Ask "will you" when asking someone to take a step — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test it" (after M188). In an isolated copy, add one general line to the role section:
