@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Coordination code rules sorted into keep and drop — 2026-11-25 (haf330)
+
+Read-only review of app `219c259`: 14 rules to keep (privacy, right person, real actions,
+evidence, loop guards), 10 to drop or loosen (mostly the points design's question limits), 4 for
+the owner. No code changed; awaits owner. See `latest/coordination-code-rules-sort-2026-11-25.md`.
+
 ## `notes` vs `points` safeguard (`6ffd8e7`) and full 8-story `points` baseline — 2026-11-24 (Moustafa)
 
 - **App `6ffd8e7`:** Added `examples/simulator-points.toml` (`coordination_memory = "points"`) and

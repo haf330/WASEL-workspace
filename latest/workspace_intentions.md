@@ -15,6 +15,10 @@ each into keep (protects an order, money, data or a real-world action) or drop (
 behaviour the model can judge). No product change; the owner decides what to remove.
 Bases: app `219c259`, workspace `bf66bb1`.
 
+**Result (2026-11-25):** 14 keep, 10 drop or loosen, 4 for the owner, in
+`latest/coordination-code-rules-sort-2026-11-25.md`. Most drops are the points design's
+question limits (D1–D4). Nothing changed in `WASEL/`.
+
 ## `notes` vs `points` scorecard safeguard and 8-story baseline total — intention & result, 2026-11-24 (Moustafa)
 
 Owner approved ("do both"): add a small safeguard in `WASEL/` so `notes` vs `points` runs cannot
