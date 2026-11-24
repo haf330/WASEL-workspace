@@ -39,6 +39,14 @@ question-limit code and its tests, never the decide prompt or story files. Paid 
 wrong-entrance, floor story, 3 tries each) only after the other session's paid run is recorded.
 Bases: app `27d71d2`, workspace `0a1ff86`.
 
+## "Not yet" means wait for the result — intention, 2026-11-24 (haf330)
+
+Owner: "Both, agent first", after the 29-story diagnosis. Agent: when someone asked to take a
+step on this trip replies that they have not done it yet, WASEL waits for the result instead of
+asking them to promise it. Then the stories: add the customer's side of a call to the stories
+that lack it. Test on saved decisions first (paid, asked first). Bases: app `27d71d2`, workspace
+`6607064`.
+
 ## The other 29 stories once, a side-effect check — intention, 2026-11-24 (haf330)
 
 Owner: "run the other 30 stories once", after agreeing to stop adding fixes and check for side
