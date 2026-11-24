@@ -843,3 +843,36 @@ cancellations as well as delays. The cancellation card's handoff rule ("report w
 is clear and more holder accounts are unlikely to change it") does not say when a same-trip attempt
 has had its chance. The conflict rule held: no questions about the disputed visit. Not an M187
 effect: the vague mark came on the last reply. No change made.
+
+## Side-effect check: the other 29 stories, 2026-11-24, USD 0.31
+
+Owner: "run the other 30 stories once" (29 exist outside the regular 8). The first run, on app
+`ce6fde6`, crashed in d5-cancellation-branch-holder: the notes-era cancellation staff schema
+replaced the points tools schema. Fixed in app `27d71d2` (test fails without it, 3,025 pass). Run
+`8b994afe-e0be-43e4-8508-ce39a336648e` on `27d71d2`, one try each, files in ignored
+`WASEL/data/evaluation/points-others-b-20261124/`. **16 of 29 pass.**
+
+- **Earlier passes that now fail (7 of 17):** no-answer-bad-hour, phone-company-record-wrong,
+  d5-delay-number-needs-change, d5-delay-holder-cannot-act-manager-decides, self-home-after-five,
+  twin-home-after-five-fails, refused-really-postponed. The other 10 still pass.
+- **No earlier points result, now fail (6):** address-vague (stalled with no report),
+  d5-delay-accounts-conflict, phone-label-wrong-nobody-answers, phone-merchant-gave-wrong,
+  price-accounts-conflict, visit-time-disputed. All are over a question budget.
+- **No earlier points result, now pass (6):** cannot-be-determined, d5-cancellation-branch-holder,
+  d5-clock-branch-handover, merchant-has-not-spoken-to-customer, phone-record-wrong-silent-driver,
+  refused-price-disagreement.
+
+**Main cause, in about 8 of the 13 failures:** WASEL sends the conditional call request (M183):
+"call if you can, else say why". The played driver answers "I haven't called yet, I don't know
+what will happen", because the people prompt says to answer so when the sheet does not cover a
+request. That is neither a commitment nor a refusal. The retry tool then refuses a second request,
+and the decider asks "Will you call now?" (M188 wording), a third driver question. A real driver
+would usually say yes or no. So this is partly the test's played person and partly the agent
+needing a commitment it cannot get.
+
+**Other causes:** a clear re-ask (M187) used after a real answer (refused-really-postponed: "just
+to be clear, agreed or only asked?"; no-answer-bad-hour asks the merchant three times about
+after 5). In refused-really-postponed the agent first asked the merchant, not the driver (the M185
+later-time line). In phone-merchant-gave-wrong and phone-company-record-wrong the agent repeats
+the call request to both sides. In self-home-after-five it reported to the manager before the
+agreed 17:30 attempt. In address-vague it stalled after the second call request. No change made.

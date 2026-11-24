@@ -109,6 +109,14 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Side-effect check: the other 29 stories — 2026-11-24 (haf330)
+
+App `27d71d2` (fixes a crash when branch staff hold a cancelled parcel), one try each, USD 0.31:
+**16 of 29**. 7 of 17 earlier passes now fail. The common cause: after the conditional call
+request, the played driver says "I haven't called yet", and WASEL asks "Will you call now?",
+a third driver question. The new commitment rules meet a played-person rule that never commits.
+No fix made; owner to decide. Details in `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## 8 stories after setup fixes and will-you — 2026-11-24 (haf330)
 
 App `ce6fde6`, one try each, USD 0.071: **6 of 8**. The timing-tie fix shows: "tomorrow" and the

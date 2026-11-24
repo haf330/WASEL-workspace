@@ -25,6 +25,10 @@ effects. There are 29 approved stories outside the regular 8. Run each once on a
 about USD 0.30) and compare each with its latest earlier points result. Report regressions and
 make no fixes. Bases: app `ce6fde6`, workspace `d45e1c3`.
 
+**Result:** The first run crashed in d5-cancellation-branch-holder: the old cancellation staff
+schema replaced the points tools. Fixed in app `27d71d2`, rerun on it, USD 0.31: **16 of 29**.
+7 of the 17 stories with an earlier pass now fail, mostly over a question budget. No fixes made.
+
 ## Loosen the wrong-entrance driver line and rerun — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix and rerun". In self-wrong-entrance, the played driver should act on the main
