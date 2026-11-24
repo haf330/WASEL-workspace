@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order being sent, step 4 live check — 2026-11-24 (Moustafa), plan done
+
+App `25289b2` (fix found by the offline dry run: a failed first change turn lost the kept
+words; now kept until the chat answers, with a test). Live, 3 chats, USD 0.0032: English
+created and not created clean; Arabic created started correctly but the model asked which
+price she meant for "السعر صار 35 دولار مش 20". One try; not fixed. Full suite not run. See
+`experiments/order-being-sent/results.md`.
+
 ## Order being sent, step 3 — 2026-11-24 (Moustafa)
 
 App `9747500`: the 24-hour idle close (AM10) gives a kept change its own notice (order still

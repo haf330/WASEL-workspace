@@ -59,6 +59,11 @@ then not created. Orders are confirmed with the free scripted chat; only the cha
 the real order model. Cap USD 0.10 (standing approval), expected about USD 0.02. No product
 change. Bases: app `9747500`, workspace `9763dc0`.
 
+**Result:** The offline dry run first found a bug (a failed first change turn lost the kept
+words), fixed in app `25289b2` with a test before paying. Live: 7 calls, USD 0.0032. en-created
+and en-not-created clean; ar-created's change chat started with her words but asked which
+price she meant instead of changing it. One try only.
+
 ## Order being sent, step 3 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 3". The existing 24-hour idle close (AM10) already closes a kept

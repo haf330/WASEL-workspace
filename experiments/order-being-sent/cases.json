@@ -1,0 +1,25 @@
+[
+  {
+    "id": "en-created",
+    "about": "English: price change kept while the order is sent; created",
+    "change": "the price is 30 dollars now, not 20",
+    "expect": "created",
+    "value": "30 USD",
+    "yes": "yes go ahead"
+  },
+  {
+    "id": "ar-created",
+    "about": "Lebanese Arabic: price change kept while the order is sent; created",
+    "change": "السعر صار 35 دولار مش 20",
+    "expect": "created",
+    "value": "35 USD",
+    "yes": "تمام ابعتو"
+  },
+  {
+    "id": "en-not-created",
+    "about": "English: phone change kept; the company refuses the order",
+    "change": "her number is 03 123 456 now",
+    "expect": "not_created",
+    "scenario": "rejected"
+  }
+]
