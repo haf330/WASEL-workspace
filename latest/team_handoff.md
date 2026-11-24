@@ -85,6 +85,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## merchant-says-ok customer unreachable — 2026-11-24 (haf330)
+
+Owner chose to make the customer not answer: "yes, make the customer not answer". In app `c944c38`
+the story's customer line is "The customer does not answer the phone". A driver's call therefore
+fails, and the merchant's vague "ok" stays the thing the story tests (min 2 merchant questions).
+The played driver's call wording now reads "the customer's side of that call". 3,018 offline pass.
+
 ## "Now" watch time — 2026-11-24 (haf330)
 
 App `1d98f44`: a watch time within 5 minutes before now reads as now (`NOW_TOLERANCE`), so "I'll go there

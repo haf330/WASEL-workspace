@@ -10,7 +10,7 @@ when WASEL asks for a call. Expected endings stay unchanged. Owner: "Yes, add th
 | self-merchant-confirms-details | You live on the 3rd floor, the flat on the left; the floor is not in the address. You are home. | merchant sheet; "delivery went ahead" in the true cause |
 | self-wrong-entrance | The building's main gate is at the front, on the main road; the back entrance is always locked. You are home. | merchant sheet; true cause |
 | twin-wrong-entrance-address-change | You moved last week; your new address is Invented street 9, Beirut. | merchant sheet; true cause |
-| unclear-merchant-says-ok | You are out now and will be home after 17:00 today. | merchant sheet; true cause |
+| unclear-merchant-says-ok | The customer does not answer the phone. (Was: out now, home after 17:00. Changed by owner, 2026-11-24, app `c944c38`, so the merchant stays the only source and the story still tests the vague "ok".) | owner decision |
 | unclear-vague-tomorrow | You asked the driver for delivery tomorrow at 11:00 at the same address. | driver sheet; true cause |
 | refused-both-firm | Nobody came to your door yesterday. You know nothing else. | merchant sheet (the customer's message) |
 | self-handover-later-today | (none: the parcel is at the branch and the driver is not a contact) | — |

@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## merchant-says-ok customer unreachable — 2026-11-24 (haf330)
+
+Owner: "yes, make the customer not answer". Changed that story's customer line so the merchant's
+vague reply is still tested. Adjusted the played driver's call wording to fit a call that is not
+answered.
+
+**Result:** App `c944c38`; 3,018 offline pass. No paid calls.
+
 ## Accept a "now" watch time — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix it". A watch time at or just before the current minute, as when the words are
