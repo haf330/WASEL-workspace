@@ -1,5 +1,27 @@
 # Stage 4 coordination discussion
 
+## M189 — the same request at most twice; useful questions stay open, 2026-11-24
+
+Owner (Moustafa), after the 3-try baseline's "I haven't checked" loops: WASEL "shouldn't ask the
+same question more than twice in rephrased way", but code must not stop useful questions ("We
+want to encourage useful questions, it's an investigation/coordination agent after all").
+Decided:
+- A person who did not answer (a bare "ok", "I don't know", "I haven't checked") gets the same
+  request at most once more, in any wording. A different question to them stays allowed.
+- Counting per person regardless of fact (stop all questions after two non-answers) is rejected:
+  it blocks good questions.
+- Tree/Graph-of-Thought search and adding ReAct are not adopted (WASEL already decides, acts and
+  reads the reply in turn; a search would score with the same blind spot at 3–5× the calls).
+- Approach approved ("Yes, coordinate first"): before a question to someone whose last reply was
+  a non-answer, a small model call checks whether it is the same request and whether anything new
+  arrived that could let them answer. Same and nothing new: refused, and WASEL asks someone else,
+  asks the driver to act, or reports. A third non-answer in a row from one person stops their
+  questions in code, as a safety net.
+Open: build only after haf330 answers the scope questions in the handoff and the `points` 8×3
+baseline on `dc4fa41` shows whether the loops happen in points; whether it covers notes (points
+only proposed); the manager-task case (one ask per task proposed). Needs a real model test on
+saved decisions before an app change. Not built.
+
 ## M188 — keep the commitment check strict on "can you", 2026-11-24
 
 Owner: "No, keep strict". "Yes, I can come at 17:30" in reply to "Can you…?" stays availability

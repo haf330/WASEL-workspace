@@ -33,8 +33,8 @@ USD 0.0114; 25 offline tests pass).
 
 ## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
 
-Owner direction: WASEL should keep asking useful questions; code should stop only a re-ask of
-the same thing, in any wording, from a person who already could not answer. Proposal, not built:
+Owner decision M189 (`stage4_coordination_discussion.md`): the same request at most twice, in
+any wording; useful different questions stay allowed. Approved approach, not built:
 before a question to someone whose last reply was a non-answer ("ok", "I don't know", "I haven't
 checked"), a small model call checks (1) is it the same request as before, (2) has anything new
 arrived that could let them answer. Same and nothing new: refused, WASEL moves on (ask someone
