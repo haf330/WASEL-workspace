@@ -15,6 +15,9 @@ unknown), from WASEL's record. Picking one keeps her words with no model call an
 once that her change is kept. No change to sending; step 2 (starting the change on the
 result) not included. Offline tests only. Bases: app `730cbc6`, workspace `0eddc8b`.
 
+**Result:** App `ae6aee6`. 7 new tests, 249 affected pass; lint clean; full suite not run.
+No model calls. Starting the change on the result is step 2.
+
 ## Changes to an order still being sent — intention, 2026-11-24 (Moustafa)
 
 Owner: choose and plan the next part of order changes, a change asked while the order is

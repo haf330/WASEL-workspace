@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order being sent, step 1 — 2026-11-24 (Moustafa)
+
+App `ae6aee6`: Change an order lists her orders still being sent (pending or unknown), from
+WASEL's saved summary, marked "being sent". A pick keeps her words, with no model call. 7 new
+and 249 affected tests pass; full suite not run. Until step 2, a kept change waits and closes
+like any unfinished change (AM10). Known gap: in the moment between the company creating the
+order and the result being reported, it can be listed twice. **For haf330:** new
+`SQLiteTopicMemory.orders_being_sent`.
+
 ## Changes to an order still being sent — 2026-11-24 (Moustafa), planning only
 
 Owner chose waiting: AM17–AM20 in `order_amendments_discussion.md`. Four-step plan in
