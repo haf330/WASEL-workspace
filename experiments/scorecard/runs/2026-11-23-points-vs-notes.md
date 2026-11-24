@@ -670,3 +670,16 @@ as now, and the 30-minute record check follows. Stored times re-read later and o
 behave as before. Unit test added; 3,018 offline pass. A no-call replay of the stalled floor story
 got past the old `bad_time` refusal and reached the commitment check, which the original run never
 called. The replay ends there because no answer was recorded. Full stories not rerun.
+
+### Diagnosis: "tomorrow" does not find the agreed time (saved traces, no calls)
+
+Three runs of unclear-vague-tomorrow. In the run that watched the 11:00, after the driver's
+"the customer said tomorrow", WASEL asked "is a delivery attempt scheduled for tomorrow?" and got
+the agreement. The M183 and bad-text runs first asked whether the customer could receive today,
+which spent a driver question. The bad-text run then reported with this reasoning: "The customer's
+request for tomorrow is not an accepted delivery plan from the driver, and later delivery must be
+arranged by the Branch Manager." It never asked whether the driver had agreed. The played driver
+gives the 11:00 agreement only when asked for the time. Two rules pull the other way. The role
+section says "The Branch Manager decides and arranges later delivery". The newer commitment rules
+(M178, M183) stress that a request is not an agreement. M180's "If the evidence points to one, find
+out" leaves it to judgment whether a customer's request counts as such evidence. No changes made.
