@@ -69,6 +69,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Request gate — 2026-11-24 (haf330), not applied
+
+Gating the conditional request on the driver's account: openings asked "what happened?" in 4/4
+tries, versus 2/4 currently. Retries after the account stayed one message. USD 0.015. App unchanged.
+The code fix for repeated requests (M168 proxy) is next.
+
 ## 8 stories after M183 — 2026-11-24 (haf330)
 
 App `25289b2`, one try each, USD 0.115: **3 of 8** (was 4). The commitment check read every case

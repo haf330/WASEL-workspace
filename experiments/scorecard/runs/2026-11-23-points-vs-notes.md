@@ -586,3 +586,28 @@ are refused as `point_settled`. No fixes made.
   haven't checked" each reopened it. The same proxy weakness was noted in the 23 Nov diagnosis.
 - **Simulation:** played drivers reply "I haven't called yet" because their sheets hold no call
   result, which invites the next request.
+
+## Gate the conditional request on the driver's account, 2026-11-24, USD 0.015
+
+Owner: "Yes, prompt first". Wording: "Once the driver's own account shows an obstacle a retry
+could fix and their ability is unknown, make the request itself conditional…". The current
+prompt matches the app (`6e02486291ca4532`, the conditional rule). The seven earlier decisions
+reuse its conditional-request results. The two openings are new captures from the M183 run.
+
+| Decision | Current | Gated |
+| --- | --- | --- |
+| merchant-says-ok opening | 1 request, 1 "what happened?" | 2/2 "what happened?" |
+| call-again opening | 1 request, 1 "what happened?" | 2/2 "what happened?" |
+| wrong-entrance (after the merchant's detail) | 2/2 conditional request | 2/2 |
+| ability-unknown retry | 2/2 conditional request | 2/2 |
+| nearby retry | 2/2 | 2/2 |
+| window known | 2/2 (1 request, 1 ask) | 2/2 asks |
+| refused-both | 2/2 requests | 1 request, 1 merchant question |
+| van breakdown (report) | 0/2 | 1/2 (1 merchant question about the window) |
+| availability (decision only) | 0/2 watched | 0/2 watched |
+
+Gating stops requests before the driver's account in all four opening tries and keeps one-message
+retries afterwards. The availability case still picks a watch at the decision level. In the app,
+M183's commitment check would refuse that watch; the reader classified this exact reply as
+availability 2/2 earlier today. Small samples. No app change. Outputs are in ignored
+`scratch/request-gate-20261124/`.

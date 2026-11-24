@@ -14,6 +14,9 @@ driver's account shows an obstacle a retry could fix. Replay the two saved openi
 the M183 run and the earlier retry and guard decisions. Two Luna tries each. The code fix for
 repeated requests comes later. No product change. Bases: app `5d47e4b`, workspace `da0f15a`.
 
+**Result:** 22 decisions, USD 0.015. Opening "what happened?" questions rose from 2/4 to 4/4.
+Retries after the account stayed one message. Other guards were similar. No app change.
+
 ## 8 stories after M183 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the same 8-story set once on app `25289b2` with one paid try per story.
