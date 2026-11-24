@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Loosen the wrong-entrance driver line and rerun — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, fix and rerun". In self-wrong-entrance, the played driver should act on the main
+entrance however it is worded, not only "the front gate on the main road". The expected ending is
+unchanged. Then run the 8 stories once (paid) on the result. Bases: app `bb75791`, workspace `c2e7652`.
+
 ## Apply the "will you" step question — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add it". Add the tested line to the points decide prompt's role limits. Run the
