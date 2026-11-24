@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stopped order changes listed — 2026-11-24 (Moustafa)
+
+App `00db576` lists stopped change jobs (manual check, unconfirmed result message, unexpected
+error) under System as "Stopped order changes", display only, counted in the attention links.
+50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
+(needs an owner decision).
+
 ## M182 scheduled-step watch — 2026-11-24 (haf330)
 
 App `32d76c9` watches a next step the holder reports as scheduled. Saved decisions: handover 2/2

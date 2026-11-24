@@ -15,6 +15,10 @@ page: order, merchant, what was asked to change, why it stopped, the claimed mes
 Display only; no staff action on these jobs yet. Counted in the attention summary. Offline
 tests, no paid calls. Bases: app `32d76c9`, workspace `089b9c4`.
 
+**Result:** App `00db576`: `ChangeJobs.stopped()`, `Operations.stopped_changes` and the System
+list; an unconfirmed result message is recorded as `message_unconfirmed`. Three new tests; 50
+change and 77 operations tests pass, lint clean. Full suite not run. Gap: no staff action yet.
+
 ## M182 scheduled-step watch — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, watch it". Draft one general sentence in the delay watching card, in an isolated

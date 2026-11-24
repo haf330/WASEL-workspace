@@ -36,6 +36,12 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
+**Stopped order changes on the operations page (2026-11-24).** A change job that stops for
+a manual check, an unconfirmed result message or an unexpected error is listed under System
+with the order, merchant, the "(was: …)" lines, her words, why it stopped and any claimed
+message, and counted in the attention links. Display only: no staff action yet, and an
+unconfirmed message is never resent. Offline tests only.
+
 **Order change wording fixes (2026-11-23).** AM13: summaries label a single address
 "Address" (older saved wording still matches). Change messages say "the order for سامي نصر"
 (no English possessive), the shown order uses the person's known language, and the Arabic

@@ -19,7 +19,9 @@ added instructions); the shared intake gains a `cancel_order` reading allowed on
 (AM11), and a short "(was: …)" message precedes the unchanged summary (AM12). Step 4: a
 confirmed change becomes a durable `ChangeJobs` job (own table in the application database)
 run by the background worker: re-read (New Order, unchanged details), claimed single send,
-result under the topic, one saved lookup for an unknown result, never a resend. Plan:
+result under the topic, one saved lookup for an unknown result, never a resend. A stopped
+change job (manual check, unconfirmed result message, unexpected error) is listed under
+System's "Stopped order changes", display only. Plan:
 `order_amendments_build_plan_2026-11-23.md`.
 
 **Order collection (2026-11-22).** The service reader, proposal form and semantic
