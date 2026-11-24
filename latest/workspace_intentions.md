@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply retry, M178 and M179 prompt changes — intention, 2026-11-24 (haf330)
+
+Owner: “yes, go ahead” to adding the three tested changes to the app, then rerunning the
+8-story set once. Copy the exact tested wording into the points prompt: the retry evidence
+instruction, the M178 commitment check and the M179 deadline rule. Run offline tests, then one
+paid try per story of the 8-story set, and review which earlier failures remain. Bases: app
+`cd7de11`, workspace `c815b59`.
+
 ## Watch deadline experiment M179 — intention, 2026-11-24 (haf330)
 
 Owner: “ok” to the paid deadline check. Compare specific and open-ended driver commitments
