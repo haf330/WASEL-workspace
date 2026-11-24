@@ -7,6 +7,19 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## OpenAI first, then Azure, then Claude Haiku, everywhere — intention, 2026-11-24 (haf330)
+
+Owner: "change the primary provider to OpenAI throughout the entire system ... the fallback
+would be Azure and then Claude Haiku". Revises the coordination settings (Azure first,
+2026-11-12) and K2 (Haiku off by default in the order chat). Plan: every agent model settings
+file (coordination, pickup, address/geography; examples, deploy and demo copies) lists OpenAI,
+Azure, then `anthropic/claude-haiku-5.5` through Anthropic (its Google Vertex Europe route is no
+longer listed on OpenRouter); the order chat's Haiku route is on by default; a provider access
+refusal (HTTP 401/403) or other provider-side failure moves to the next route instead of
+stopping. The scorecard's wording grader (Claude Sonnet, an independent judge) is unchanged.
+Offline tests, then a small paid check of Haiku on each role with the owner's go-ahead.
+Bases: app `8c082fa`, workspace `53ae3fb`.
+
 ## Showcase readiness without Talabetak — intention, 2026-11-24 (haf330)
 
 Owner: assume no Talabetak deployment before the deadline; the WASEL repo will be shared with
