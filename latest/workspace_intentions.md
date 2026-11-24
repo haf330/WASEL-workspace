@@ -13,6 +13,10 @@ Owner: "Yes, rerun them". Run the 8-story set once on app `bdf8b7c` with one pai
 run includes M184 and the stories' new customer lines, so story hashes differ from earlier runs.
 Review the transcripts. No product changes during the run. Bases: app `bdf8b7c`, workspace `9d663aa`.
 
+**Result:** Stopped in the third story by a crash. A stray letter in the decider's request text
+failed message validation outside the refusal path. No results file. See the points-vs-notes
+record. Fix awaits the owner.
+
 ## Customer part for played drivers — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, draft them". Draft an optional customer part for the 8 regular stories, using only

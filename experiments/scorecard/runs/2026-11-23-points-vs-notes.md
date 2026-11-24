@@ -621,3 +621,17 @@ unavailable, so neither counts. A new test covers the "ok" case. Two M168/M169 t
 merchant's detail. 3,006 offline pass. No-call replay of the M183 merchant-says-ok try: the
 request sent after the merchant's "ok" is now refused (`call_requested`), and the replay stops
 there. Full stories not rerun.
+
+## 8-story rerun after M184 stopped by a crash, 2026-11-24
+
+Owner: "Yes, rerun them". App `bdf8b7c`. The run stopped in the third story, self-wrong-entrance,
+with no results file. The decider's `request_call` text contained a stray Chinese letter ("或").
+`_ask` builds `base.Written` outside its refusal handling, so the stray-letter validation error
+propagated and ended the whole run. The decision schema does not check stray letters, so the
+model was never asked to correct it. This bug predates today's changes. In a live service it
+would fail that wake.
+The two finished stories went as intended: call-again asked "what happened?", sent one
+conditional request, watched and closed. The floor story asked the driver, then the merchant,
+passed the floor in a conditional request, watched and closed. Its request was sent twice: the
+first was refused for a settled point, and the second was sent. Partial files are in ignored
+`WASEL/data/evaluation/points-8-m184-20261124/`.
