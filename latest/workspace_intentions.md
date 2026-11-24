@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Gate the conditional request on the driver's account — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, prompt first". In an isolated copy, make the conditional request apply once the
+driver's account shows an obstacle a retry could fix. Replay the two saved opening decisions from
+the M183 run and the earlier retry and guard decisions. Two Luna tries each. The code fix for
+repeated requests comes later. No product change. Bases: app `5d47e4b`, workspace `da0f15a`.
+
 ## 8 stories after M183 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the same 8-story set once on app `25289b2` with one paid try per story.

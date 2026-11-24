@@ -574,3 +574,15 @@ unplayable in the simulation, but leading with them and repeating them are agent
 Still open: the handover overdue check races the 15:30 company step; after the collection the
 agent asks the driver about same-day delivery instead of closing. Requests naming a settled point
 are refused as `point_settled`. No fixes made.
+
+### Diagnosis: early and repeated requests after M183 (saved traces, no calls)
+
+- **Early (prompt):** retry requests appeared in 6/8 stories, compared with 4/8 in the run
+  before. In two stories a request was the first message. The conditional rule starts "If driver
+  ability is unknown". Ability is always unknown at the start of a case, so the rule reads as a
+  reason to request before the driver's own account.
+- **Repeated (code):** `_may_request_again` (M168) reopens a request after any non-empty reply
+  from someone other than the driver. In unclear-merchant-says-ok the merchant's "ok" and "I
+  haven't checked" each reopened it. The same proxy weakness was noted in the 23 Nov diagnosis.
+- **Simulation:** played drivers reply "I haven't called yet" because their sheets hold no call
+  result, which invites the next request.
