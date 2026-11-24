@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories after M184 and customer lines — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, rerun them". Run the 8-story set once on app `bdf8b7c` with one paid try per story. The
+run includes M184 and the stories' new customer lines, so story hashes differ from earlier runs.
+Review the transcripts. No product changes during the run. Bases: app `bdf8b7c`, workspace `9d663aa`.
+
 ## Customer part for played drivers — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, draft them". Draft an optional customer part for the 8 regular stories, using only
