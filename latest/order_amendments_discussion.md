@@ -156,6 +156,27 @@ with the "(was: …)" lines, or nothing changed), and the staff name and time ar
 reason").** Staff checks with the company and tells the merchant if needed. The close sends
 nothing and saves the reason, name and time. New orders keep no action for this case.
 
+**AM17 — a change asked while the order is being sent waits (owner, 2026-11-24: "Yes, all
+four, go with waiting").** Keeps the accepted "Instructions received during submission" rule;
+AM9 had only left it out of the first build. Refusing with "try again in a minute" was
+rejected: sending is usually seconds, up to the 180 s address limit when geography is on, but
+an unclear company answer can wait for a lookup or a staff check for hours.
+
+**AM18 — her words are kept and used once the order is created (same answer).** WASEL replies
+that the order is still being sent and her change is kept. When the result is created, the
+normal change chat starts with her kept words: "(was: …)" lines, full summary, Yes/No. Later
+messages join the same change (AM3). The in-flight order shows in the Change an order list,
+marked as being sent, from WASEL's own confirmed order.
+
+**AM19 — not created: one added line, nothing else (same answer).** The result message keeps
+its next step and adds "Your change wasn't used because the order wasn't created." The kept
+change closes.
+
+**AM20 — unknown result: the kept change waits up to 24 hours (same answer).** As AM10; then
+it closes with "nothing was changed". A staff "created" within that time starts the change
+chat as AM18. The owner accepted the one new step after a creation result is reported; the
+sending job, its retries and checks are unchanged.
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 

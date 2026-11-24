@@ -16,6 +16,11 @@ with the owner, and draft a short build plan. Planning only. No change to how ne
 sent without asking. Not now: website orders, Talabetak's change support. Bases: app
 `a865c5e`, workspace `c041ba7`.
 
+**Result:** Full suite recorded by the owner's other session (2,985 pass, 1 fail, fixed in app
+`730cbc6`); my own run was stopped. Owner chose waiting (AM17–AM20). Plan written in
+`order_amendments_in_flight_plan_2026-11-24.md`, not built. Dashboard unchanged (no status
+change).
+
 ## 8 stories after M180–M182 and the will-you rule — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the same 8-story set once on the current app, with one paid try per

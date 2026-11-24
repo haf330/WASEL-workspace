@@ -37,6 +37,10 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
+**Proposed: changing an order still being sent (2026-11-24).** Owner chose waiting
+(AM17–AM20). Plan in `order_amendments_in_flight_plan_2026-11-24.md`, four steps, awaiting
+the go-ahead. Not built. The change list today omits an order being sent (step 1 fixes it).
+
 **Staff actions on stopped order changes (2026-11-24).** AM14-AM16 built: "Checked: change
 applied / not applied" after a manual check (the merchant hears once), resend once or mark as
 told for an unconfirmed result, Close with a written reason for an unexpected error (nothing

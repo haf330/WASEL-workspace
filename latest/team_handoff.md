@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Changes to an order still being sent — 2026-11-24 (Moustafa), planning only
+
+Owner chose waiting: AM17–AM20 in `order_amendments_discussion.md`. Four-step plan in
+`order_amendments_in_flight_plan_2026-11-24.md`, not started. Found: the change list omits an
+order being sent and can say "no orders"; AM9's "try again shortly" was never built. App
+`730cbc6` unchanged. **For haf330:** step 2 adds a hook after `FrontDoor.report_result`.
+
 ## Staff actions on stopped order changes — 2026-11-24 (Moustafa)
 
 Owner decisions AM14-AM16 built in the app: checked outcome told once, resend once or mark
