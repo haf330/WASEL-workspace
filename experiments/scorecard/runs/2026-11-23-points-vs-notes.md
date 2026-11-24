@@ -404,3 +404,27 @@ sense with "Will you be able to". The effect is small. No app change was made. T
 guard asked where the parcel was in three of four tries, compared with 2/2 reports in the M180
 check. It may be noise or a drift since M182; it is unconfirmed. Outputs are in ignored
 `scratch/will-you-20261124/`.
+
+## Ability rule reworded to "will you", 2026-11-24, USD 0.008
+
+Owner: "Yes, test that". This version changes only the ability rule, with no general line: "If
+driver ability is unknown and the answer could make a specific retry feasible, ask the driver
+whether they will take that step on this trip if it is possible, so that a yes is their
+commitment, before requesting the retry." It used the same six decisions, two tries each. The
+current-prompt results were reused from the option 1 check, with identical prompt hashes. The
+manager-task prompt has no ability rule, so ok-task ran unchanged.
+
+| Decision | Current | Reworded |
+| --- | --- | --- |
+| availability guard (should confirm) | 0/2 (watched) | 2/2 ("Will you try delivering at 17:30 today, when the customer can receive it?") |
+| van-breakdown guard (report) | 0/2 (parcel questions) | 2/2 |
+| nearby-driver guard (retry) | 2/2 | 2/2 |
+| ok-early (nobody home at 12:00, no window known) | 2 "can you still go back" to the driver | 2 merchant questions about today's receiving window |
+| retry-unknown | 2 "can you still…" | 1 "Can you still deliver…", 1 immediate retry |
+| ok-task (manager task, unchanged prompt) | 2 "can/could you go back" | 2 "can you go…" |
+
+The rewording fixed the confirmation guard and both report/retry guards held. In ok-early it
+asked the merchant for the customer's window before asking the driver. M178 says to get that
+window first, and this story expects two merchant questions. It is also the question type step 1
+removed, though here the driver has no window and cannot simply call. One retry-unknown try still
+asked "can you". No app change was made. Outputs are in ignored `scratch/ability-will-20261124/`.

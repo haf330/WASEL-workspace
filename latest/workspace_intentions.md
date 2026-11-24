@@ -14,6 +14,11 @@ driver whether they will take the step on this trip if it is possible, so a yes 
 commitment. Run the same six saved decisions, two Luna tries each. Reuse the current-prompt
 results from the option 1 check. No product change. Bases: app `00db576`, workspace `d87cea0`.
 
+**Result:** 12 decisions, USD 0.008. Availability confirmation went from 0/2 to 2/2, using "Will
+you try…". Van breakdown went from 0/2 to 2/2. The nearby retry held. With no window known,
+ok-early asked the merchant for it first. One retry-unknown try still asked "can you". No app
+change.
+
 ## Ask "will you" instead of "can you" — intention, 2026-11-24 (haf330)
 
 Owner: "yes, test option 1". In an isolated copy, add one general line: when asking whether
