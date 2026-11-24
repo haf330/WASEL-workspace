@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Same-trip checklist sentence, step 1 — intention, 2026-11-24 (haf330)
+
+Owner: "yes, start with step 1" of the diagnosis, one change at a time. In an isolated copy,
+restore the old meaning of the decide prompt's same-trip sentence: the four conditions rule a
+retry out, rather than listing what to confirm first. Replay the saved decisions from the 8-story
+run where the agent asked the merchant about receiving today, plus the saved able and blocked
+retry decisions as controls. Two Luna tries per prompt and decision. Other diagnosis items wait.
+Product files are outside scope. Bases: app `221cc49`, workspace `7909444`.
+
 ## Apply retry, M178 and M179 prompt changes — intention, 2026-11-24 (haf330)
 
 Owner: “yes, go ahead” to adding the three tested changes to the app, then rerunning the
