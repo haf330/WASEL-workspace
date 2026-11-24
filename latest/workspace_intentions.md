@@ -41,6 +41,13 @@ Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`,
 change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
 asked about a scheduled attempt. No app change.
 
+## Order being sent, step 3 — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, start step 3". The existing 24-hour idle close (AM10) already closes a kept
+change; give it its own notice (the order is still being checked, nothing was changed, try
+again after the result) and test that a later created result starts nothing (AM20). No
+change to sending. Offline tests. Bases: app `72a4bfa`, workspace `53e9b27`.
+
 ## Order being sent, step 2 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 2". After a creation result is reported, a kept change for that order
