@@ -14,8 +14,8 @@ validation, such as stray letters, becomes a refusal (`bad_text`) the decider ca
 longer raises out of the wake. Add a test, run the suite, then rerun the 8 stories once (paid). Bases:
 app `bdf8b7c`, workspace `5fcf54f`.
 
-**Result:** App \`1b898b7\`: \`bad_text\` refusal and test; 3,009 offline pass. Rerun 4 of 8, USD
-0.078, no crash. The handover passes for the first time. A "now" watch time refused as \`bad_time\`
+**Result:** App `1b898b7`: `bad_text` refusal and test; 3,009 offline pass. Rerun 4 of 8, USD
+0.078, no crash. The handover passes for the first time. A "now" watch time refused as `bad_time`
 stalled the floor story. See the points-vs-notes record.
 
 ## 8 stories after M184 and customer lines — intention, 2026-11-24 (haf330)

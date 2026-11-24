@@ -79,8 +79,8 @@ error) under System as "Stopped order changes", display only, counted in the att
 
 ## 8 stories after the bad-text fix — 2026-11-24 (haf330)
 
-App \`1b898b7\` (\`bad_text\` refusal instead of a crash). One try each, USD 0.078: **4 of 8**,
-with the handover passing for the first time. Open: a "now" watch time is refused (\`bad_time\`)
+App `1b898b7` (`bad_text` refusal instead of a crash). One try each, USD 0.078: **4 of 8**,
+with the handover passing for the first time. Open: a "now" watch time is refused (`bad_time`)
 and stalled the floor story. merchant-says-ok fails only its merchant-question minimum, which
 predates the customer line. "Tomorrow" did not ask the agreed time.
 
