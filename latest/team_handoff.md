@@ -208,7 +208,7 @@ error) under System as "Stopped order changes", display only, counted in the att
 
 ## Try-again requests leave the scorecard budget — 2026-11-24 (haf330)
 
-App `fc92024` (owner: "Yes, stop counting it"). Re-scored from saved records, the latest 13-story run
+App `b8b2229` (owner: "Yes, stop counting it"). Re-scored from saved records, the latest 13-story run
 passes 11 of 13. Still failing: address-vague (handed to staff while waiting for the merchant's
 landmark) and d5-delay-accounts-conflict (merchant asked twice, budget 1).
 

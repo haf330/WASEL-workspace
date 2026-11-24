@@ -129,7 +129,7 @@ a run for the wording". Scorecard: a try-again request no longer counts against 
 question budget. Answer whether a stuck case is flagged for staff. Find how to run the wording
 grader and run it (paid). Bases: app `2838d49`, workspace `2b571cf`.
 
-**Progress:** app `fc92024` leaves try-again requests out of the scorecard budget; 3,034 offline pass.
+**Progress:** app `b8b2229` leaves try-again requests out of the scorecard budget; 3,034 offline pass.
 Re-scored from saved records, the latest 13-story run passes 11 of 13 (address-vague handed to
 staff; d5-delay-accounts-conflict asks the merchant twice). A stuck case is flagged
 (`agent_stalled`, or the agent's own handoff) and shows as needing staff on the operations page.
