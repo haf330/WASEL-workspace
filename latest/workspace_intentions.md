@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories after M185 — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, rerun them". Run the 8-story set once on app `39295e4` with one paid try per story. This
+covers the "now" watch time, the unreachable merchant-says-ok customer and M185. Review the
+transcripts. No product changes during the run. Bases: app `39295e4`, workspace `c0589a0`.
+
 ## Apply the later-agreement fixes — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add both". Add the tested manager-line exception and the find-out trigger to the
