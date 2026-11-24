@@ -756,3 +756,30 @@ before M167) expects at least two merchant questions, so it tests the AM7 behavi
 Earlier passing runs re-asked under a different point label. Options for the owner: (1) allow one
 clear re-ask when the reply did not address the question (`vague`), keeping M167 for real answers
 such as "I don't know"; (2) keep M167 and drop the story's merchant minimum. No change made.
+
+## The 8 stories after M186–M187, 2026-11-24, USD 0.096
+
+Owner: "Yes, rerun them". App `3450f13`, run `6fe41498-242e-43b3-8c35-e7ea7660ff08`, one try each,
+files in ignored `WASEL/data/evaluation/points-8-m187-20261124/`. **3 of 8 pass** (call-again,
+merchant-confirms-details, twin-wrong-entrance). The previous run passed 6. Single tries vary
+widely, and several failures come from the test setup.
+
+- **M187 worked:** in unclear-merchant-says-ok the merchant's "ok" got one clear re-ask: "Has the
+  customer told you whether they can receive the parcel today?" It answered "They'll be home after
+  17:00 today."
+- **Commitment check strictness:** WASEL then asked the driver "Can you try delivery then on this
+  trip?" and got "Yes, I can come at 17:30 today." `read_commitment` read this as availability
+  twice, as M178/M183 define it. The watch was refused with the driver's questions used up.
+- **Asking someone who cannot be contacted (code):** after that, WASEL asked branch staff, who
+  have no contact in these stories, and got `no_contact` repeatedly. merchant-says-ok and
+  self-wrong-entrance ended `agent_stalled`. `ask` offers branch staff although they cannot be
+  reached.
+- **Timing tie (test setup):** unclear-vague-tomorrow and self-handover-later-today script the
+  company step at exactly the watch deadline plus the 30-minute check (11:30, 15:30). This time
+  the overdue check ran first both times. The played people answered from their start-of-story
+  facts, and the cases went to the manager. The previous run ordered them the other way and both
+  passed.
+- **Literal played driver:** in self-wrong-entrance the merchant said "the main entrance is on the
+  street side". The driver's sheet reacts only to "the front gate on the main road", so the driver
+  did not act on it.
+- **refused-both-firm** reported as expected; it failed on the driver budget (3).

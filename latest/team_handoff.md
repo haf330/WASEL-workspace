@@ -97,6 +97,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## 8 stories after M187 — 2026-11-24 (haf330)
+
+App `3450f13`, one try each, USD 0.096: **3 of 8** (previous run 6). M187's re-ask worked. New
+issues: `ask` offers uncontactable branch staff, which stalls cases (code). Story company steps tie
+with the 30-minute check (test setup). The commitment check refuses "Yes, I can come at 17:30" to
+"can you" (policy, M178). Nothing fixed yet.
+
 ## M187 one re-ask after a non-answer — 2026-11-24 (haf330)
 
 App `3450f13`: when a person's own reply leaves a point `vague` (a bare "ok"), WASEL may ask them once

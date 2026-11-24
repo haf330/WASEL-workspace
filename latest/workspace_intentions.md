@@ -22,6 +22,11 @@ Owner: "Yes, rerun them". Run the 8-story set once on app `3450f13` with one pai
 checks M187 live in merchant-says-ok and scores with the M186 budget. No product changes during
 the run. Bases: app `3450f13`, workspace `9a68ff7`.
 
+**Result:** 3 of 8, USD 0.096. M187 re-ask worked. Failures: the commitment check refused
+"Yes, I can come at 17:30" to a "can you" question; `ask` offers uncontactable branch staff, which
+stalls cases; the story timing ties at the 30-minute check; and a literal played driver. See the
+points-vs-notes record.
+
 ## One re-ask after a non-answer (M187) — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, allow one re-ask". Code: allow a second question to the same person on a point whose
