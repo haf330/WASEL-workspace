@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M183 conditional retry and watch commitment check — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, split them" / "Yes, still watch". In the app, replace the ability rule with the
+tested conditional request. Add a `read_commitment` model call before a points-design delay
+watch. A commitment or scheduled step watches. Availability or an offer refuses with a fixed
+code. A failed check watches and records the failure. Add offline tests, then run a live check
+on saved decisions (about USD 0.02). Ask before full stories. Bases: app `ae6aee6`, workspace
+`5308926`.
+
 ## Conditional request with the commitment clause — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test that". Same seven saved decisions and two Luna tries, run on the combined

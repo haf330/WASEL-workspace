@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M183 — split retry wording from the watch commitment check, 2026-11-24
+
+Owner: "Yes, split them", then "Yes, still watch". When driver ability is unknown, a retry is
+one conditional request: try the step on this trip if they can, or say why not. Before a delay
+watch in the points design, a separate model call reads the cited reply, its sender and WASEL's
+preceding question. It classifies them as a commitment, a step the holder reports as scheduled
+(M182), or availability or an offer. Availability or an offer refuses the watch and points
+WASEL to M178's single confirmation question. If the check fails, the watch proceeds and the
+failure is recorded. The M179 follow-up remains the safety net. Manager-approved plans are not
+checked. Implementation and verification pending.
+
 ## M182 — watch a step the branch reports as scheduled, 2026-11-24
 
 Owner: "Yes, watch it". In self-handover-later-today, branch staff said the assigned driver is due
