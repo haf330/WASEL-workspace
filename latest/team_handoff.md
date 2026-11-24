@@ -15,7 +15,12 @@ with the test chat, pickup and coordination (default `notes` design, M156). Full
 `fcfedac`: 3,028 pass. Offline acceptance S1–S4 pass; `offline_service.py` now answers the
 OC6 completion check. **For Moustafa:** pass `--simulator-settings examples/demo.toml
 --settings examples/demo.toml` to show a scorecard run on the demo's Test results page.
-Open: a paid check of the README demo steps; which design (`notes` or `points`) graders see.
+Live walkthrough (app `536f6b3`, about USD 0.01): the README order gave the right summary and
+a created order; a delayed website order opened a case, the agent asked the driver what
+happened, then which number was called, and is watching the promised retry. README steps
+corrected (pick the website order; the panel counts only the sender's cases). Open: which
+design (`notes` or `points`) graders see; the demo's coordination spending line reads the
+shared `data/coordination-usage.sqlite3` ledger, so it includes other local runs.
 
 ## Correction: the 3-try baseline ran `notes`, not `points` — 2026-11-24 (Moustafa)
 

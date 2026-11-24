@@ -9,7 +9,8 @@ as accepted. Add new entries as short sections under this one.
 **Showcase readiness (2026-11-24).** The WASEL repo will be shared with the graders. App
 `315c45f` adds a README "Start here" and `examples/demo.toml` (service, test chat, pickup and
 coordination on the simulator). Full suite 3,028 pass; offline acceptance S1–S4 pass. No
-dashboard status changes. Paid demo walkthrough not yet run.
+dashboard status changes. Live walkthrough of the README demo (about USD 0.01): order created;
+a delay case questioned the driver and is watching the promised retry (app `536f6b3`).
 
 **Retry evidence, M178 and M179 (2026-11-24).** Points prompt in app `b857b71`: check the
 driver can still act before a retry, watch only an accepted or volunteered commitment, and use

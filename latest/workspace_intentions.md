@@ -21,7 +21,8 @@ runs without asking. Bases: app `fcfedac`, workspace `986b485`.
 browser demo, scorecard) and `examples/demo.toml`; demo started and both pages opened in a
 browser (no model calls). Full suite on `fcfedac`: 3,028 pass. Offline acceptance S1–S4 pass
 after teaching `offline_service.py` the OC6 completion check (S1/S2 had stopped on it). Not
-done: a paid walkthrough of the README demo steps; a saved scorecard run for graders.
+done: a saved scorecard run for graders. Owner then approved the paid walkthrough: done,
+about USD 0.01, README corrected in app `536f6b3`.
 
 ## 8 stories × 3 tries, true `points` baseline on `fcfedac` — intention, 2026-11-24 (Moustafa)
 
