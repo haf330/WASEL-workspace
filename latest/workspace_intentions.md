@@ -15,6 +15,11 @@ and one combined with the step-1 sentence. Reuse step 1's current and step-1-onl
 the comparison. Two Luna tries per decision. Product files are outside scope. Bases: app
 `221cc49`, workspace `3ac56d4`.
 
+**Result:** 32 decisions, USD 0.022. Each variant scored 8/16, compared with 10/16 for the
+current and step-1 prompts. Removing the rule did not remove driver questions. It lost the
+blocked-retry guard. Keep the rule. Step 1 alone is best. refused-both and the 15:00 handover
+fail under every variant. See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Same-trip checklist sentence, step 1 — intention, 2026-11-24 (haf330)
 
 Owner: "yes, start with step 1" of the diagnosis, one change at a time. In an isolated copy,

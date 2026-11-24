@@ -232,3 +232,34 @@ before asking them"). That is step 2. Neither prompt watched the branch's 15:00 
 four tries. It is a separate open question whether a staff account of a scheduled pickup should
 count as a commitment under M178. Inputs, prompts and outputs are in ignored
 `scratch/same-trip-sentence-20261124/`. The app is unchanged.
+
+## Step 2: the driver ability rule, 2026-11-24, USD 0.022
+
+Owner: "Yes, run step 2". Same eight decisions, two new variants with today's ability rule
+replaced by the earlier `request_call` sentence: alone, and with the step-1 sentence. The
+current and step-1 results above are reused. Prompt hashes for those two match step 1.
+
+| Decision | Current | Step 1 | Old retry | Step 1 + old retry |
+| --- | --- | --- | --- | --- |
+| call-again | 1/2 | 2/2 | 2/2 | 2/2 |
+| wrong-entrance | 2/2 | 1/2 | 1/2 | 2/2 |
+| refused-both | 0/2 | 0/2 | 0/2 | 0/2 |
+| handover-15 | 0/2 | 0/2 | 0/2 | 0/2 |
+| merchant-ok guard | 2/2 | 2/2 | 2/2 | 2/2 |
+| retry able guard | 1/2 | 2/2 | 2/2 | 2/2 |
+| retry blocked guard | 2/2 | 2/2 | 1/2 | 0/2 |
+| retry unknown guard | 2/2 | 1/2 | 0/2 | 0/2 |
+| **Total** | **10/16** | **10/16** | **8/16** | **8/16** |
+
+Removing the ability rule did not stop the "can you still go?" questions in refused-both. It
+brought back early retries and merchant questions there. After the van breakdown it led to
+questions about where the parcel was instead of a report, in three of four tries. The rule's
+note that possession only shows who has the parcel appears to prevent that. Keep the rule.
+Step 1 alone is the best variant: no merchant questions outside the guard and no guard lost
+except one immediate retry when ability was unknown.
+
+Two failures do not depend on either sentence. **refused-both** (a rejected cancellation with
+conflicting accounts) never reported in eight tries per variant. Each try treated "the driver
+still has the parcel" as a possible same-trip delivery. **handover-15** never watched the 15:00
+collection. Inputs and outputs are in ignored `scratch/driver-ability-20261124/`. The app is
+unchanged.

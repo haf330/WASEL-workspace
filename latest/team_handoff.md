@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Driver ability rule, step 2 — 2026-11-24 (haf330)
+
+Removing today's ability rule scored 8/16 with or without step 1 (current and step 1: 10/16).
+It lost the van-breakdown guard, so keep the rule. Step 1 alone is the best variant. Rejected
+cancellation with conflicting accounts and the 15:00 branch handover fail under all variants.
+App unchanged. USD 0.022.
+
 ## Same-trip sentence, step 1 — 2026-11-24 (haf330)
 
 Diagnosis: the decide prompt's four-condition retry sentence makes the agent collect conditions
