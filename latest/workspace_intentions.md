@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Customer part for played drivers — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, draft them". Draft an optional customer part for the 8 regular stories, using only
+facts already in each story. Show it for owner review before any story file changes. Add support
+so a played driver asked to call the customer reports what the customer says from that part.
+Stories without the part behave as now and expected endings stay unchanged. Offline tests only, no
+paid calls. Bases: app `a9b001e`, workspace `c834ee2`.
+
 ## Request gate and new-fact retry reopening — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, do both". (1) Add the tested account gate to the conditional request rule. (2) In
