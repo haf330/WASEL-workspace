@@ -21,11 +21,21 @@ haf330 and parallel sessions:** (1) no machine-difference rerun of `call-again` 
 
 ## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
 
-This session owns the question-limit code (the per-person, per-fact ask limit in coordination
-investigation) and its tests. The parallel decide-prompt session released its reservation on
-`prompts/points/` and is running the `points` 8 × 3 baseline on `dc4fa41`. Neither edits the
-other's files; both pull before each commit.
-Base app `27d71d2`. Rule not yet decided; nothing built.
+Owner direction: WASEL should keep asking useful questions; code should stop only a re-ask of
+the same thing, in any wording, from a person who already could not answer. Proposal, not built:
+before a question to someone whose last reply was a non-answer ("ok", "I don't know", "I haven't
+checked"), a small model call checks (1) is it the same request as before, (2) has anything new
+arrived that could let them answer. Same and nothing new: refused, WASEL moves on (ask someone
+else, ask the driver to act, or report). A third non-answer in a row from one person stops their
+questions in code, as a safety net. Tree/Graph-of-Thought search was weighed and rejected: same
+blind spot, 3–5× the calls. Real model test on saved decisions before any app change.
+
+**For haf330:** your `dc4fa41` "not yet" wait covers the driver after `request_call`, not a
+merchant's "I haven't checked" after an `ask`. No overlap in behaviour; both live in `agent.py`
+(mine near `_ask_with_points`). Two questions: (1) would you rather extend "wait once for the
+result" to an `ask` that asked someone to check something, instead of my check? (2) Any planned
+edits near `_ask_with_points`? Nothing is built until the `points` 8×3 baseline on `dc4fa41`
+(running in the parallel session) shows whether these loops happen in points at all.
 
 ## 8 stories × 3 tries, baseline — 2026-11-24 (Moustafa)
 
