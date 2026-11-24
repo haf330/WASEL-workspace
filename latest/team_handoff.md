@@ -121,6 +121,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## "Not yet" waits for the result — 2026-11-24 (haf330)
+
+App `dc4fa41`: when the driver answers a try-again request with "not yet", WASEL waits once for
+the result on a fresh no-reply timer and then reports, instead of asking "Will you call now?".
+3,027 offline pass; no live check yet. Next: customer lines for the 29 stories.
+
 ## Side-effect check: the other 29 stories — 2026-11-24 (haf330)
 
 App `27d71d2` (fixes a crash when branch staff hold a cancelled parcel), one try each, USD 0.31:

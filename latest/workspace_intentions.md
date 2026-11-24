@@ -47,6 +47,10 @@ asking them to promise it. Then the stories: add the customer's side of a call t
 that lack it. Test on saved decisions first (paid, asked first). Bases: app `27d71d2`, workspace
 `6607064`.
 
+**Progress:** agent side built in app `dc4fa41`: after a "not yet" to a try-again request, WASEL
+waits once for the result on a fresh no-reply timer, then reports. 3,027 offline tests pass. Not
+yet tried on real model calls; the stories' customer lines are still to do.
+
 ## The other 29 stories once, a side-effect check — intention, 2026-11-24 (haf330)
 
 Owner: "run the other 30 stories once", after agreeing to stop adding fixes and check for side
