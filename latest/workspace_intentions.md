@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Changes to an order still being sent — intention, 2026-11-24 (Moustafa)
+
+Owner: choose and plan the next part of order changes, a change asked while the order is
+still being sent (left out by AM9). First run the full app suite, since no 24 Nov full run is
+recorded, and fix failures. Then explain the case with one example, settle the open choices
+with the owner, and draft a short build plan. Planning only. No change to how new orders are
+sent without asking. Not now: website orders, Talabetak's change support. Bases: app
+`a865c5e`, workspace `c041ba7`.
+
 ## 8 stories after M180–M182 and the will-you rule — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the same 8-story set once on the current app, with one paid try per
