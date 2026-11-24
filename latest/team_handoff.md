@@ -69,11 +69,11 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
-## Request gate — 2026-11-24 (haf330), not applied
+## Request gate and retry reopening — 2026-11-24 (haf330), app `a9b001e`
 
 Gating the conditional request on the driver's account: openings asked "what happened?" in 4/4
-tries, versus 2/4 currently. Retries after the account stayed one message. USD 0.015. App unchanged.
-The code fix for repeated requests (M168 proxy) is next.
+tries, versus 2/4 currently. Retries after the account stayed one message. USD 0.015. Owner: "Yes, do both". In app `a9b001e` with the code fix: a try-again request reopens
+only when someone else's reply settled a point (no paid calls; 3,006 pass). Full stories not rerun.
 
 ## 8 stories after M183 — 2026-11-24 (haf330)
 

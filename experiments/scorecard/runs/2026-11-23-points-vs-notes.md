@@ -611,3 +611,13 @@ retries afterwards. The availability case still picks a watch at the decision le
 M183's commitment check would refuse that watch; the reader classified this exact reply as
 availability 2/2 earlier today. Small samples. No app change. Outputs are in ignored
 `scratch/request-gate-20261124/`.
+
+## Request gate and new-fact reopening in the app, 2026-11-24 (no paid calls)
+
+Owner: "Yes, do both". App `a9b001e`: the account-gated conditional request, as tested above. Another
+try-again request now reopens only when a reply from someone other than the driver, after the
+last request, settled a case point. The memory writer marks "ok" as vague and "I don't know" as
+unavailable, so neither counts. A new test covers the "ok" case. Two M168/M169 tests now settle the
+merchant's detail. 3,006 offline pass. No-call replay of the M183 merchant-says-ok try: the
+request sent after the merchant's "ok" is now refused (`call_requested`), and the replay stops
+there. Full stories not rerun.

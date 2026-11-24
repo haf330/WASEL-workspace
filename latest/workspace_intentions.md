@@ -15,6 +15,9 @@ the driver after the last request settled a case point. An "ok" or "I don't know
 reopen it. Offline tests and a no-call replay of the merchant-says-ok story. Bases: app `5d47e4b`,
 workspace `193b30a`.
 
+**Result:** App `a9b001e`: prompt gate plus settled-fact reopening; 3,006 offline pass; the replay
+refuses the request after "ok". No paid calls. Full stories not rerun.
+
 ## Gate the conditional request on the driver's account — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, prompt first". In an isolated copy, make the conditional request apply once the

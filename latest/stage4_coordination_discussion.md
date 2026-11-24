@@ -1,5 +1,13 @@
 # Stage 4 coordination discussion
 
+## M184 — retry after the account; reopen only on a settled fact, 2026-11-24
+
+Owner: "Yes, prompt first", then "Yes, do both". The conditional retry request (M183) is used
+once the driver's own account shows an obstacle a retry could fix. Revises M168's reopening
+signal: a reply from someone else must have settled a case point, not just exist. Implemented in
+app `a9b001e`. Saved decisions: openings asked "what happened?" in 4/4 tries. Offline tests pass. Full
+stories pending.
+
 ## M183 — split retry wording from the watch commitment check, 2026-11-24
 
 Owner: "Yes, split them", then "Yes, still watch". When driver ability is unknown, a retry is
