@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Apply step 1 and rerun the 8 stories — intention, 2026-11-24 (haf330)
+
+Owner: "ok" to adding the step-1 sentence to the app and running full stories. Replace the
+decide prompt's four-condition retry sentence with the tested "ruled out once…" wording. Keep
+the driver ability rule. Run offline tests, then one paid try per story of the same 8-story set,
+and compare with the earlier run. Bases: app `221cc49`, workspace `3c7f82c`.
+
 ## Driver ability rule, step 2 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, run step 2". Test today's driver-ability retry rule on the same eight saved
