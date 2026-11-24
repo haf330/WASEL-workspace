@@ -14,6 +14,9 @@ Owner: "Yes, fix it". A watch time at or just before the current minute, as when
 `bad_time`. Other past times are still refused. Add tests and replay the stalled floor story
 offline. No paid calls. Bases: app `561631c`, workspace `b7b2c15`.
 
+**Result:** App `1d98f44`; 3,018 offline pass. The replay shows the "now" watch passing the time check.
+No paid calls.
+
 ## Refuse a question with invalid text instead of crashing — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix and rerun". In `_ask`, a question or request whose text fails message

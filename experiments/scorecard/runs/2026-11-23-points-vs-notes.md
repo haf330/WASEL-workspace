@@ -661,3 +661,12 @@ Failures:
    call. The played driver gives the 11:00 agreement only when asked the time.
 4. **refused-both-firm** ended as expected (report) but asked the driver 3 times (limit 2). With
    the customer line the driver called and relayed "nobody came", and WASEL asked a follow-up.
+
+## "Now" watch time accepted, 2026-11-24 (no paid calls)
+
+Owner: "Yes, fix it". App `1d98f44`: `read_local` takes a past tolerance (`NOW_TOLERANCE`, 5 minutes)
+for a watch's latest time and a follow-through time read as the words are given. Such a time reads
+as now, and the 30-minute record check follows. Stored times re-read later and older past times
+behave as before. Unit test added; 3,018 offline pass. A no-call replay of the stalled floor story
+got past the old `bad_time` refusal and reached the commitment check, which the original run never
+called. The replay ends there because no answer was recorded. Full stories not rerun.

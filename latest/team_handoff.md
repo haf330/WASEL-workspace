@@ -85,6 +85,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## "Now" watch time — 2026-11-24 (haf330)
+
+App `1d98f44`: a watch time within 5 minutes before now reads as now (`NOW_TOLERANCE`), so "I'll go there
+now" is watched with the usual 30-minute check. 3,018 offline pass. No paid calls.
+**For Moustafa:** `read_local` gained an optional `past_tolerance`.
+
 ## 8 stories after the bad-text fix — 2026-11-24 (haf330)
 
 App `1b898b7` (`bad_text` refusal instead of a crash). One try each, USD 0.078: **4 of 8**,
