@@ -199,6 +199,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Try-again requests leave the scorecard budget — 2026-11-24 (haf330)
+
+App `6ffd8e7` (owner: "Yes, stop counting it"). Re-scored from saved records, the latest 13-story run
+passes 11 of 13. Still failing: address-vague (handed to staff while waiting for the merchant's
+landmark) and d5-delay-accounts-conflict (merchant asked twice, budget 1).
+
 ## "Not yet" waits for the result — 2026-11-24 (haf330)
 
 App `dc4fa41`: when the driver answers a try-again request with "not yet", WASEL waits once for
