@@ -333,6 +333,12 @@ re-check before order confirmation and pickup requests are implemented and verif
 prepared, needs the owner's go-ahead), the re-check in coordination, real channel. See
 `message_bursts_discussion.md`.
 
+**Two amounts in one price clause (PE2, 2026-11-24).** App `35928a3`: code no longer holds a
+price clause with several amounts; the model decides and asks. Quote, currency and separator
+checks kept. 8 live change chats, USD 0.0053: four "35 not 20" (Arabic, English, Arabizi)
+changed to 35, three "30 or 35, not sure" got the model's question, a two-currency price
+stayed held. See `core_order_intake_discussion.md` and `experiments/price-two-amounts/`.
+
 **Price corrections (PE1, 2026-11-16).** A correction cited from a later merchant message
 now supersedes earlier stated prices (owner revision of the 2026-10-31 rule). Verified
 offline; a real-model recheck is open. See `core_order_intake_discussion.md`.

@@ -7,7 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Arabic "35, not 20" diagnosis — 2026-11-24 (Moustafa), no fix yet
+## PE2: two amounts in one price clause — 2026-11-24 (Moustafa)
+
+Owner revision PE2 (`core_order_intake_discussion.md`). App `35928a3`: `check_price_context`
+no longer holds a price clause with several amounts; outside a quote only a digit comma is a
+separator. Quote, currency and separator checks kept. 693 affected tests pass; full suite not
+run. Live, 8 change chats, USD 0.0053: all as expected. Side finding: questions add "Other
+details can't be changed here" unasked (change instructions). Shared with new orders.
+
+## Arabic "35, not 20" diagnosis — 2026-11-24 (Moustafa), superseded by PE2
 
 Not the model: it read price 35 correctly 5 of 5. The shared price check (`check_price_context`)
 refuses a clause that starts with a price label and holds two amounts, negated or not, so

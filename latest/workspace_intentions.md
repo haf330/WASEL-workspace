@@ -114,6 +114,10 @@ currency checks; the model decides and asks if unsure; log a revision; about 8 l
 in `core_order_intake_discussion.md`, a narrow change in `grounding.py`, tests, then the live
 chats. Shared with new orders. Bases: app `bdf8b7c`, workspace `6a76a55`.
 
+**Result:** App `35928a3`; 693 affected tests pass, full suite not run. Live: 8 chats, 17 calls,
+USD 0.0053, all as expected. The model adds "Other details can't be changed here" to its
+questions unasked; not changed.
+
 ## Arabic "35, not 20" question — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, look into it". Diagnosis only, no product change. Replay the change turn with
