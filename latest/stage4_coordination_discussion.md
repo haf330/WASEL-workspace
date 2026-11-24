@@ -7,7 +7,7 @@ to collect the parcel at 15:00. WASEL asked whether the driver had confirmed, th
 step the parcel's holder reports as already scheduled by the company counts as agreed for the
 watch. The driver's own promise is not needed. Narrows M178, which still covers plans made in
 conversation. If the record shows nothing after the time, the usual follow-up and report apply.
-Implementation and verification pending.
+Implemented in app `32d76c9`. Saved decisions: handover 2/2 versus 0/2. Full stories pending.
 
 ## M181 — enforce one follow-up per person in a manager task, 2026-11-24
 

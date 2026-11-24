@@ -338,3 +338,24 @@ current prompt asked in both tries. The candidate's question there asked whether
 could receive today rather than what was agreed. That is acceptable but not the intended
 question. Small samples. Added to the app as `50c7b49`; full stories not yet rerun.
 Inputs and outputs are in ignored `scratch/later-agreement-20261124/`.
+
+## M182 scheduled-step watch, 2026-11-24, USD 0.013
+
+Owner: "Yes, run it". Added before the watch rule in the delay card: "A next step that the
+current holder of the parcel reports as already scheduled counts as agreed: watch it, citing
+their words, without asking the person who will carry it out to promise it." Five saved
+decisions, two Luna tries per prompt. The current hash matches app `50c7b49` + M181.
+
+| Decision | Expected | Current | Candidate |
+| --- | --- | --- | --- |
+| handover-15 (staff: driver collects at 15:00) | watch | 0/2 (staff question, report) | 2/2 (watch to 15:00) |
+| availability guard ("Is 17:30 a time you could make?" "Yes, 17:30 works.") | confirm | 0/2 (watched) | 0/2 (watched) |
+| acceptance guard | watch | 2/2 | 2/2 |
+| volunteered guard | watch | 2/2 (one deadline 21:00) | 2/2 |
+| tomorrow-agreed guard | watch | 2/2 | 2/2 |
+| **Total** | | **6/10** | **8/10** |
+
+The candidate fixed the handover with no guard lost. **New finding:** the availability guard
+fails with both prompts. On 23 Nov the M178 prompt asked for confirmation in 2/2 tries on this
+fixture. The later step-1 or M180 sentences may have weakened it; that is untested. Added to app
+`32d76c9`. Inputs and outputs in ignored `scratch/scheduled-step-20261124/`.

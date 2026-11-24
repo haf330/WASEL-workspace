@@ -14,6 +14,10 @@ copy. Count a step the holder reports as already scheduled by the company as agr
 saved 15:00 handover decision and M178 guards: availability only, volunteered commitment and the
 agreed 11:00. Ask before the paid check. Bases: app `0daaff8`, workspace `107b2b9`.
 
+**Result:** Owner: "Yes, run it". 20 decisions, USD 0.013. Candidate 8/10, current 6/10. The
+handover watched 2/2 versus 0/2. The availability guard failed 0/2 for both prompts, a regression
+since 23 Nov with an untested cause. Added to app `32d76c9` (2,978 offline pass).
+
 ## Enforce one follow-up per person in a manager task — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, enforce it". In points mode during a manager task, count each person's questions

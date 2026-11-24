@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M182 scheduled-step watch — 2026-11-24 (haf330)
+
+App `32d76c9` watches a next step the holder reports as scheduled. Saved decisions: handover 2/2
+versus 0/2; guards held, USD 0.013. New: the M178 availability guard now watches in 0/2 tries with
+both prompts. The 23 Nov result was 2/2. Cause not yet tested. Two code refusals remain.
+
 ## M181 manager task follow-up limit — 2026-11-24 (haf330)
 
 App `0daaff8` enforces the task's question plus one follow-up per person in a manager task.
