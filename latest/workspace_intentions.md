@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories × 3 tries, true `points` baseline on `fcfedac` — intention, 2026-11-24 (Moustafa)
+
+Restarting the 8 regular stories × 3 tries with `coordination_memory = "points"` on app `fcfedac`
+(same prompts, rules and stories as `dc4fa41`, plus played-person provider fallback). Output to
+ignored `WASEL/data/evaluation/points-8-3try-fcfedac/`. Stop before USD 0.45 cumulative (including
+USD 0.0114 from the aborted `dc4fa41` attempt). Bases: app `fcfedac`, workspace `b316a1c`.
+
 ## 8 stories × 3 tries, true `points` baseline on `dc4fa41` — intention, 2026-11-24 (Moustafa)
 
 Owner: "ok" (release decide-prompt reservation; run the 8 regular stories × 3 tries with
@@ -14,6 +21,12 @@ Owner: "ok" (release decide-prompt reservation; run the 8 regular stories × 3 t
 scratch settings copy with `coordination_memory = "points"`, 24 paid tries (~USD 0.25–0.35; stop
 and ask before USD 0.45). No app, prompt, rule, story or dashboard edits. Output to ignored
 `WASEL/data/evaluation/points-8-3try-dc4fa41/`. Bases: app `dc4fa41`, workspace `32e0406`.
+
+**Stopped, 2026-11-24 (USD 0.0114):** `self-call-again-request` passed `try-1` and `try-2` in
+`points` mode, then stopped in `try-3` when Azure returned `temporarily_unavailable`: the agent
+fell back to OpenAI, while `ModelPeople._call_once` still used only `candidates[0]`. Partial files
+kept in `WASEL/data/evaluation/points-8-3try-dc4fa41-aborted/`. Fixed in app `fcfedac`
+(`LiveCoordinationModel` fallback for played people; 25 offline tests pass).
 
 ## Diagnose Cause A in the 3-try baseline — intention, 2026-11-24 (Moustafa)
 

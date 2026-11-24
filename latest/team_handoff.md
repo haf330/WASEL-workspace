@@ -17,7 +17,9 @@ haf330 and parallel sessions:** (1) no machine-difference rerun of `call-again` 
 "I haven't checked" loops in `points-8-3try-bb75791/` are also `notes` traces (`replay.py` expects
 `points` traces); (3) owner approved ("ok"): decide-prompt reservation released (`haf330` landed
 `dc4fa41`), and this session is now running the true `points` 8 stories × 3 tries baseline on app
-`dc4fa41` (no app/prompt edits).
+`fcfedac` (same prompts/stories as `dc4fa41` plus played-person OpenAI fallback in
+`ModelPeople._call_once` after an aborted `dc4fa41` attempt hit `temporarily_unavailable` in try 3,
+USD 0.0114; 25 offline tests pass).
 
 ## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
 
