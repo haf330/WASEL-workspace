@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Find what broke the M178 confirmation — intention, 2026-11-24 (haf330)
+
+Owner: "find but do no fix anything yet". Run the saved availability-only decision on four
+earlier prompt versions: M178 only, plus M179, plus step 1, plus M180. Use two Luna tries each
+and find where confirmation turns into a watch. Diagnosis only, with no product or prompt
+changes. Bases: app `32d76c9`, workspace `089b9c4`.
+
 ## Stopped order changes on the operations page — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, show them". A change job that stopped (manual check after the one lookup, a
