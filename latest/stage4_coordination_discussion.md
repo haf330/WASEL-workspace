@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M182 — watch a step the branch reports as scheduled, 2026-11-24
+
+Owner: "Yes, watch it". In self-handover-later-today, branch staff said the assigned driver is due
+to collect the parcel at 15:00. WASEL asked whether the driver had confirmed, then reported. A
+step the parcel's holder reports as already scheduled by the company counts as agreed for the
+watch. The driver's own promise is not needed. Narrows M178, which still covers plans made in
+conversation. If the record shows nothing after the time, the usual follow-up and report apply.
+Implementation and verification pending.
+
 ## M181 — enforce one follow-up per person in a manager task, 2026-11-24
 
 Owner: "Yes, enforce it". `manager_task.md` already said "Ask one follow-up at most". Question

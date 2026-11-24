@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M182 scheduled-step watch — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, watch it". Draft one general sentence in the delay watching card, in an isolated
+copy. Count a step the holder reports as already scheduled by the company as agreed. Capture the
+saved 15:00 handover decision and M178 guards: availability only, volunteered commitment and the
+agreed 11:00. Ask before the paid check. Bases: app `0daaff8`, workspace `107b2b9`.
+
 ## Enforce one follow-up per person in a manager task — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, enforce it". In points mode during a manager task, count each person's questions
