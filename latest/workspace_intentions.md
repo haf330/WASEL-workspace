@@ -106,6 +106,14 @@ Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`,
 change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
 asked about a scheduled attempt. No app change.
 
+## Unasked "other details can't be changed" — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, fix that line". In `intake/change_instructions.md`, say other details cannot be
+changed here only when the merchant asks to change one. Live check with the real order model:
+the three unclear price chats (no line expected), two asks for a detail outside the six (line
+expected), and one "35 not 20" for regression. Cap USD 0.05 (standing approval), expected
+about USD 0.005. Bases: app `561631c`, workspace `19a3f08`.
+
 ## Two amounts in a price clause (PE2) — intention, 2026-11-24 (Moustafa)
 
 Owner: remove the code rule that refuses two amounts in one price clause; keep the quote and
