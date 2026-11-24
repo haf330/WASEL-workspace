@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Order being sent, step 2 — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, start step 2". After a creation result is reported, a kept change for that order
+starts: created → the change chat runs with her kept words (AM18); not created → one added
+line and the kept change closes (AM19). Once per kept change, under the person's lock, safe on
+restart. The sending job is unchanged. Offline tests with the scripted model. Bases: app
+`ae6aee6`, workspace `b49173d`.
+
 ## Order being sent, step 1 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 1". Build step 1 of `order_amendments_in_flight_plan_2026-11-24.md`:
