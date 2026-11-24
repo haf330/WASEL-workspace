@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M189 evaluation — full points baseline and manager-task repeat, 2026-11-24 (Moustafa)
+
+The owner-approved OpenAI-first continuation completed the other nine tries on `fcfedac`
+(24 total, USD 0.147177 for the continuation). The clear repeat was merchant-ok try 2 across
+renewed manager tasks on the same point `X1`. All three merchant-ok tries got a useful M187
+re-ask. On 12 saved decisions, a cross-task point-history check and selective Luna each caught
+both excess points asks and blocked none of nine useful decisions. Recommend keeping ordinary
+investigations as they are and considering the zero-call manager-task fix separately. Evidence
+and build prompt are in `experiments/scorecard/runs/2026-11-24-m189-points-question-limit.md`.
+
 ## 5-story `points` 3-try results on `fcfedac` (blocked at 5 of 8 by Azure 403) — 2026-11-24 (Moustafa)
 
 On `fcfedac` (`coordination_memory = "points"`, `8193130c46e9`), the first 5 stories finished
