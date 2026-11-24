@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order being sent, step 2 — 2026-11-24 (Moustafa)
+
+App `72a4bfa`: right after a creation result is delivered, `FrontDoor.report_result` hands it
+to the active task (`result_arrived`). A kept change then runs the change chat with her words
+(created) or closes with one line (not created); a failed start retries on her next message.
+Closes step 1's "listed twice" gap. 12 change-sending and 355 affected tests pass; full suite
+not run; no live check yet (step 4). **For haf330:** new `FrontDoor.result_errors`; any
+handler may add `result_arrived`.
+
 ## Order being sent, step 1 — 2026-11-24 (Moustafa)
 
 App `ae6aee6`: Change an order lists her orders still being sent (pending or unknown), from

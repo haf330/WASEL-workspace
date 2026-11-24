@@ -40,6 +40,10 @@ line and the kept change closes (AM19). Once per kept change, under the person's
 restart. The sending job is unchanged. Offline tests with the scripted model. Bases: app
 `ae6aee6`, workspace `b49173d`.
 
+**Result:** App `72a4bfa`. 12 change-sending and 355 affected tests pass; full suite not run.
+AM19's line goes as its own message right after the result message, not inside it, so the
+sending job's text is untouched.
+
 ## Order being sent, step 1 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 1". Build step 1 of `order_amendments_in_flight_plan_2026-11-24.md`:

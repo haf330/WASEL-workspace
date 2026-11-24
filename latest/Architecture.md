@@ -12,7 +12,8 @@ status entries as short sections under this one.
 implemented only by the simulator and its HTTP client. Statuses and rules are assumed
 (AM1-AM9, T003): New Order only, at least one parcel, only WASEL-created orders carry the six
 changeable details. Her orders still being sent are listed too, and a pick keeps her words
-until the result (AM17-AM18; starting the change then is not built yet). Step 2 adds a
+until the result (AM17-AM18). After `FrontDoor.report_result`, the active task may act on it
+(`result_arrived`): created runs the change chat with the kept words, not created closes. Step 2 adds a
 third menu task, `TopicKind.CHANGE` ("Order change"),
 which lists her orders, always asks which one and reads its status on the pick; like a
 pickup it is closed, not kept, when unfinished (AM10). Step 3 runs the order chat on a copy
