@@ -143,6 +143,19 @@ unchanged. Revises the build plan's "the summary marks changed lines".
 address "Address" (العنوان); with a clarified delivery address it keeps "Original address" and
 "Clarified delivery address". Revises the summary wording only; older saved summaries stay valid.
 
+**AM14 — staff record a manual check like a new order (owner, 2026-11-24: "Same as new
+orders").** On a stopped change that needs a manual check, staff press "Change applied" or
+"Change not applied" after checking with the company. WASEL then tells the merchant once ("Done…"
+with the "(was: …)" lines, or nothing changed), and the staff name and time are saved.
+
+**AM15 — an unconfirmed result message: resend once or mark as told (owner, 2026-11-24:
+"Resend once or mark told").** The same rules as new orders: at most one resend, then only
+"Mark as told".
+
+**AM16 — an unexpected error closes with a written reason (owner, 2026-11-24: "Close with a
+reason").** Staff checks with the company and tells the merchant if needed. The close sends
+nothing and saves the reason, name and time. New orders keep no action for this case.
+
 Already accepted earlier and not asked again: full updated summary and fresh confirmation for
 every change; a change during creation waits for the creation result.
 
