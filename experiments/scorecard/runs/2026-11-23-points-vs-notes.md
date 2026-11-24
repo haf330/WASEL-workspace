@@ -876,3 +876,23 @@ after 5). In refused-really-postponed the agent first asked the merchant, not th
 later-time line). In phone-merchant-gave-wrong and phone-company-record-wrong the agent repeats
 the call request to both sides. In self-home-after-five it reported to the manager before the
 agreed 17:30 attempt. In address-vague it stalled after the second call request. No change made.
+
+### Diagnosis of the 29-story failures (saved traces, no calls)
+
+Old passes and new failures compared trace by trace.
+
+1. **A request the played person cannot carry out (about 11 of 13).** Since M175 and M183 the
+   agent now asks the driver to call or try again on this trip, where the old passes asked a
+   question and reported. These 29 stories have no `customer` line, so the played driver can only
+   say "I haven't called yet". The retry tool then refuses a second request ("wait for the
+   result, or report"). The decider works around it with `ask`: "Will you call now?" (M188
+   wording), a third question. In address-vague `ask` is refused too (same point), and the case
+   stalls with no report. no-answer-bad-hour shows the same with the merchant ("Will you check
+   …?"). Two causes meet: the stories cannot play out a call, and the agent treats "not yet" as
+   a missing promise instead of waiting for the result.
+2. **The agreed-attempt question (M180/M185), 2 stories.** d5-delay-holder-cannot-act asks the
+   driver "has a next attempt been agreed?" as a third question. refused-really-postponed asks the
+   merchant whether "next Tuesday" was agreed, gets "they asked for it", and re-asks once (M187).
+3. **Repeated call requests across sides** in the two wrong-number stories (phone-company-record-
+   wrong, phone-merchant-gave-wrong): the request and the number are re-sent to driver and
+   merchant.
