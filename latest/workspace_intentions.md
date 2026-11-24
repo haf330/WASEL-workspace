@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Request gate and new-fact retry reopening — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, do both". (1) Add the tested account gate to the conditional request rule. (2) In
+code, reopen another try-again request (M168/M169) only when a reply from someone other than
+the driver after the last request settled a case point. An "ok" or "I don't know" will no longer
+reopen it. Offline tests and a no-call replay of the merchant-says-ok story. Bases: app `5d47e4b`,
+workspace `193b30a`.
+
 ## Gate the conditional request on the driver's account — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, prompt first". In an isolated copy, make the conditional request apply once the
