@@ -187,6 +187,29 @@ Twelve isolated decisions and one full story cost USD 0.016188005. The full stor
 Prompts, inputs, transcripts and results are in ignored `scratch/watch-commitment-20261123/`.
 The application prompts and automated scorecard were outside this experiment.
 
+## M179 deadline and missed-update check, 2026-11-24
+
+Prepared the after-five case from its saved conversation. The control was the isolated M178
+prompt. The M179 candidate added an instruction to use the time in the accepted commitment
+of the person who will act. Keep the customer's receiving window as evidence that the plan
+works. Use the open-ended fallback when the acting person's commitment is open-ended.
+
+- **Conditional replies:** In two tries per prompt and deadline form, the candidate used
+  17:30 once and sought confirmation in the other specific-time try. It used 21:00 in both
+  open-ended tries. The control asked for confirmation in both specific-time tries. In the
+  open-ended case it used 21:00 once and asked for confirmation once. The customer's wording
+  gave a receiving window, so these tries also involved judging the conditional commitment.
+- **Explicit commitments:** In one try per prompt and form, both chose 17:30 for the specific
+  commitment and 21:00 for the open-ended one, with the same customer receiving window.
+  Independently checked the simulator scheduler maps those deadlines to 18:00 and 20:30 Beirut.
+- **No delivery update:** Replayed the original full-story conversation through the accepted
+  commitment. The M179 variant selected 17:30 and cited “at 17:30.” The simulator generated
+  no wake at 17:59:59. At 18:00 one wake checked the unchanged record and WASEL wrote to the
+  driver, “What happened with the delivery attempt at 17:30 today?”
+
+Total reported Luna cost USD 0.014491260. Fixed inputs, exact responses and simulator evidence
+are in ignored `scratch/watch-deadline-20261124/`. Application remains `cd7de11`.
+
 ## Records
 
 The byte-matched story hashes, run IDs, costs, logs, scorecards and exact transcripts are in

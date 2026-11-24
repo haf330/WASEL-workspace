@@ -14,6 +14,9 @@ against the same receiving window with the isolated M178 candidate as control. F
 17:30 commitment, exercise the simulator without a delivery update and verify the scheduled
 check and follow-up. Product files are outside scope. Bases: app `cd7de11`, workspace `9d8bd37`.
 
+**Result:** Checked both deadline forms. The specific commitment replay stayed quiet until 18:00,
+then asked the driver what happened. USD 0.0145. Findings are in the full-story comparison.
+
 ## Watch commitment experiment M178 — intention, 2026-11-23 (haf330)
 
 Owner: “ok go on.” Use the retry-evidence candidate as the control and isolate the M178 watch

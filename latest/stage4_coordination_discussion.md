@@ -6,8 +6,8 @@ Owner: “ok good enough” to the proposed deadline rule. Use and quote the tim
 commitment. A 17:30 attempt gives a 17:30 deadline and, with the configured 30-minute grace
 period, an 18:00 company-record check. Use the end-of-day fallback when the commitment itself
 gives only an open-ended window such as “after 17:00 today.” The customer's receiving window
-establishes feasibility. Test both forms against the same receiving window. Implementation and
-verification pending.
+establishes feasibility. The isolated comparison and the simulator check at 18:00 are recorded
+in the full-story comparison. Application implementation is pending.
 
 ## M178 — confirm an agreement before watching, 2026-11-23
 

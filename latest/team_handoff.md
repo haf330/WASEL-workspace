@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Watch deadline experiment M179 — 2026-11-24 (haf330)
+
+Isolated candidate on `cd7de11`: specific 17:30 commitment led to an 18:00 record check and one
+driver follow-up with no delivery update. Open-ended deadline and scheduler fallback checked
+separately. USD 0.0145. See the full-story comparison. Application change pending.
+
 ## Watch commitment experiment M178 — 2026-11-23 (haf330)
 
 Isolated candidate 6/6 versus retry control 4/6. One after-five full story passed with a
