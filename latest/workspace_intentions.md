@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Uncontactable people and the story timing tie — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, fix those two". (1) `ask` should not offer a person the case has no contact for,
+such as branch staff in stories without them. (2) Remove the tie between a story's scripted
+company step and the 30-minute record check, so the step order is deterministic. Offline tests
+only, no paid calls. Bases: app `3450f13`, workspace `72b5e56`.
+
 ## 3-try baseline of the 8 stories — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start now" (cost over USD 0.10 approved: "You can spend over the limit"). Run the same
