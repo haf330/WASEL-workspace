@@ -41,6 +41,14 @@ Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`,
 change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
 asked about a scheduled attempt. No app change.
 
+## Order being sent, step 4 live check — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, run step 4". Three invented chats in `experiments/order-being-sent/`: price
+change kept while sending, then created (English, Lebanese Arabic), and a phone change kept,
+then not created. Orders are confirmed with the free scripted chat; only the change chat uses
+the real order model. Cap USD 0.10 (standing approval), expected about USD 0.02. No product
+change. Bases: app `9747500`, workspace `9763dc0`.
+
 ## Order being sent, step 3 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 3". The existing 24-hour idle close (AM10) already closes a kept
