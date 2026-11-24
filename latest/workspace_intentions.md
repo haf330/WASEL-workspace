@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Later-agreement rule conflict — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, test both". In isolated copies, test (A) the manager line plus "unless the people
+involved already agreed a next attempt, which can be watched", and (A+B) A plus a stronger M180
+trigger: a report that the customer asked for a later time means asking whether a time was agreed.
+Replay the saved "tomorrow" decisions, the agreed 11:00 and the two report guards. Two Luna tries
+each. No product change. Bases: app `c944c38`, workspace `f57eb1a`.
+
 ## merchant-says-ok customer unreachable — 2026-11-24 (haf330)
 
 Owner: "yes, make the customer not answer". Changed that story's customer line so the merchant's
