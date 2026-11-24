@@ -13,6 +13,9 @@ Owner: "Yes, stop counting it". In the scorecard, count a story's per-person que
 up to the first watched agreed step. Add a test and rescore the saved M185 run offline. No paid
 calls. Bases: app `4765299`, workspace `b30f225`.
 
+**Result:** App `bc299f6`; 3,020 offline pass. The saved M185 run rescores 7 of 8 ("tomorrow" now
+passes). No paid calls.
+
 ## 8 stories after M185 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the 8-story set once on app `39295e4` with one paid try per story. This

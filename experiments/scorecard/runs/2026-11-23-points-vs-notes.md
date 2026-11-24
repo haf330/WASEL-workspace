@@ -736,3 +736,11 @@ Failures:
    that answers nothing gets one clear follow-up. The rule "'I don't know' is an answer: ask again
    only with new information" (M164), together with one question per point and person (M167),
    seems to cover "ok" as well.
+
+## M186: question budget ends at the watch, 2026-11-24 (no paid calls)
+
+Owner: "Yes, stop counting it". App `bc299f6`: `runner.asked_before_budget_ends` counts questions
+before the first report or the first watched agreed step. Test added; 3,020 offline pass.
+Rescoring the saved M185 run (`4f704af0-…`) from its trace gives **7 of 8**. unclear-vague-tomorrow
+goes from driver 3 to 2 and passes. The handover's branch staff count drops from 2 to 1.
+unclear-merchant-says-ok still fails. This is a rescore of saved data, not a new run.

@@ -91,6 +91,11 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## M186 question budget ends at the watch — 2026-11-24 (haf330)
+
+App `bc299f6`: a story's question budget counts only up to the first report or watched step. The saved
+M185 run rescores 7 of 8. Only merchant-says-ok fails: the vague "ok" is not followed up.
+
 ## 8 stories after M185 — 2026-11-24 (haf330)
 
 App `4765299`, one try each, USD 0.065: **6 of 8**, the best today. Open: "tomorrow" fails only

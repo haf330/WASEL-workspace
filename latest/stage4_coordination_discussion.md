@@ -4,7 +4,7 @@
 
 Owner: "Yes, stop counting it". A story's per-person question budget counts only questions asked
 before the first watched agreed step. The follow-up after a watched step is a new conversation,
-matching M163's question count. Implementation pending.
+matching M163's question count. Implemented in app `bc299f6`. The saved M185 run rescored 7/8.
 
 ## M185 — a customer's later-time request prompts asking for the agreed time, 2026-11-24
 
