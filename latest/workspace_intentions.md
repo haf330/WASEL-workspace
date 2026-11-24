@@ -122,6 +122,14 @@ question-limit code and its tests, never the decide prompt or story files. Paid 
 wrong-entrance, floor story, 3 tries each) only after the other session's paid run is recorded.
 Bases: app `27d71d2`, workspace `0a1ff86`.
 
+## Report writer: causes from settled accounts — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, change and test". Two lines in the report writer's instructions: an unsettled "why it
+failed" point does not force "Unknown" when settled accounts together explain it; a detail someone
+confirmed in the details check counts as their account when the record questions it. Test by
+replaying the writer on saved reports (two bad, some good; paid, cents). Bases: app `b8b2229`
+(or later), workspace `0f36047`.
+
 ## Budget without try-again requests, stuck cases, a wording run — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, stop counting it, but also ... when a case gets stuck, is it flagged ... also, i want
