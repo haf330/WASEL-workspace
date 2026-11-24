@@ -15,15 +15,16 @@ Trace check on `f6d01711-…` (`points-8-3try-bb75791/`, USD 0.00): `examples/si
 `roles.json`, where same-trip retry/detail requests are forbidden and M166–M188 do not apply. **For
 haf330 and parallel sessions:** (1) no machine-difference rerun of `call-again` is needed; (2) the 8×
 "I haven't checked" loops in `points-8-3try-bb75791/` are also `notes` traces (`replay.py` expects
-`points` traces); (3) the decide-prompt session has made no prompt edits (`prompts/points/decide.md`
-did not run in `f6d01711-…`) and awaits the owner's go-ahead on running a true `points` 3-try
-baseline on `27d71d2`.
+`points` traces); (3) owner approved ("ok"): decide-prompt reservation released (`haf330` landed
+`dc4fa41`), and this session is now running the true `points` 8 stories × 3 tries baseline on app
+`dc4fa41` (no app/prompt edits).
 
 ## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
 
 This session owns the question-limit code (the per-person, per-fact ask limit in coordination
-investigation) and its tests. The parallel session fixing "asks about the past instead of the
-next step" owns the decide prompt. Neither edits the other's files; both pull before each commit.
+investigation) and its tests. The parallel decide-prompt session released its reservation on
+`prompts/points/` and is running the `points` 8 × 3 baseline on `dc4fa41`. Neither edits the
+other's files; both pull before each commit.
 Base app `27d71d2`. Rule not yet decided; nothing built.
 
 ## 8 stories × 3 tries, baseline — 2026-11-24 (Moustafa)

@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories × 3 tries, true `points` baseline on `dc4fa41` — intention, 2026-11-24 (Moustafa)
+
+Owner: "ok" (release decide-prompt reservation; run the 8 regular stories × 3 tries with
+`coordination_memory = "points"` once `affb914` landed). App `dc4fa41` in an isolated worktree,
+scratch settings copy with `coordination_memory = "points"`, 24 paid tries (~USD 0.25–0.35; stop
+and ask before USD 0.45). No app, prompt, rule, story or dashboard edits. Output to ignored
+`WASEL/data/evaluation/points-8-3try-dc4fa41/`. Bases: app `dc4fa41`, workspace `32e0406`.
+
 ## Diagnose Cause A in the 3-try baseline — intention, 2026-11-24 (Moustafa)
 
 Owner asked to prove from the saved traces why WASEL kept asking about what already happened in 7 of
@@ -25,8 +33,9 @@ design, because `examples/simulator.toml` omits `coordination_memory` (default `
 Cause-A tries WASEL followed `prompts/decide.md`, `delay.json` and `roles.json` (which forbid
 same-trip retry/detail requests except after a wrong/corrected number and require testing causes
 before next steps). This also accounts for the 8× "I haven't checked" loop, the floor-to-manager
-reports, and the gap against haf330's `ce6fde6` `points` run without any machine difference. Next
-step awaits the owner.
+reports, and the gap against haf330's `ce6fde6` `points` run without any machine difference. Owner
+("ok"): released the decide-prompt reservation and authorized the true `points` 8 × 3 baseline once
+`affb914` landed (`dc4fa41`).
 
 ## Question limit after "I haven't checked" — intention, 2026-11-24 (Moustafa)
 
