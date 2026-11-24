@@ -783,3 +783,11 @@ widely, and several failures come from the test setup.
   street side". The driver's sheet reacts only to "the front gate on the main road", so the driver
   did not act on it.
 - **refused-both-firm** reported as expected; it failed on the driver budget (3).
+
+## Uncontactable people and the timing tie fixed, 2026-11-24 (no paid calls)
+
+Owner: "Yes, fix those two". App `27c7578`. (1) `contactable` drops from `ask` anyone the case
+cannot contact, such as branch staff without a contact; the driver stays offered. (2)
+`scripted_wait_hours` ends a story's `wait_until` one minute before the named time. A scripted
+company step at the agreed time plus 30 minutes now comes before WASEL's record check. Two tests;
+3,024 offline pass. Full stories not rerun.

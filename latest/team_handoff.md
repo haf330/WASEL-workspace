@@ -97,6 +97,13 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## Uncontactable people and timing tie — 2026-11-24 (haf330)
+
+App `27c7578`: `ask` no longer offers people the case cannot contact (code). A story's scripted wait
+ends one minute early, so the scripted company step precedes the 30-minute record check (test
+setup). 3,024 offline pass. Open: the commitment check's reading of "Yes, I can come at 17:30" to
+"can you" (owner decision) and a literal played driver.
+
 ## 8 stories after M187 — 2026-11-24 (haf330)
 
 App `3450f13`, one try each, USD 0.096: **3 of 8** (previous run 6). M187's re-ask worked. New

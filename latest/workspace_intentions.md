@@ -14,6 +14,8 @@ such as branch staff in stories without them. (2) Remove the tie between a story
 company step and the 30-minute record check, so the step order is deterministic. Offline tests
 only, no paid calls. Bases: app `3450f13`, workspace `72b5e56`.
 
+**Result:** App `27c7578`: both fixes, two tests, 3,024 offline pass. No paid calls.
+
 ## 3-try baseline of the 8 stories — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start now" (cost over USD 0.10 approved: "You can spend over the limit"). Run the same
