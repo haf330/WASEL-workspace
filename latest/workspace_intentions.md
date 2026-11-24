@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Showcase readiness without Talabetak — intention, 2026-11-24 (haf330)
+
+Owner: assume no Talabetak deployment before the deadline; the WASEL repo will be shared with
+the graders, so the agent, evaluation, test chat and operations pages must run on the simulator
+alone. This session: check how a newcomer starts the demo today; run the full suite and the
+offline acceptance run on current main; add a tracked, documented demo setup and a grader quick
+start to the README; label what is simulated. Not in scope: coordination prompts, decide/agent
+code or stories (Moustafa's sessions own them; the true `points` baseline is running). No paid
+runs without asking. Bases: app `fcfedac`, workspace `986b485`.
+
 ## 8 stories × 3 tries, true `points` baseline on `fcfedac` — intention, 2026-11-24 (Moustafa)
 
 Restarting the 8 regular stories × 3 tries with `coordination_memory = "points"` on app `fcfedac`
