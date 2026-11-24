@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Sort the coordination agent's code rules into keep and drop — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, sort them" (after asking whether heavy code constraints are normal). Read-only
+review of the coordination agent's code rules in `WASEL/src/wasel_core/coordination/`; sort
+each into keep (protects an order, money, data or a real-world action) or drop (scripts
+behaviour the model can judge). No product change; the owner decides what to remove.
+Bases: app `219c259`, workspace `bf66bb1`.
+
 ## `notes` vs `points` scorecard safeguard and 8-story baseline total — intention & result, 2026-11-24 (Moustafa)
 
 Owner approved ("do both"): add a small safeguard in `WASEL/` so `notes` vs `points` runs cannot
