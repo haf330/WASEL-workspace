@@ -921,3 +921,26 @@ refused-really-postponed, twin-home-after-five-fails.
 - **address-vague:** stalls. The merchant answered "I can ask the customer" and then "Yes, I'll
   ask", but the played merchant never comes back with the landmark, and WASEL neither waits nor
   reports.
+
+### Wording grades of the 13-story run, 2026-11-24, USD 0.87
+
+Owner: "yes grade it". The run's own grader step (`runner.grade`, rubric `2026-11-21-v2.1`,
+Sonnet 5.5) on the saved results of run `fd7e9dd3-…`, no replay; files `wording_report.md` and
+`wording_grades.json` beside it. **55 of 72 messages pass all four marks.** By mark: says what it
+must 67, clear and polite 71, right language 62, nothing invented 69.
+
+- **Bilingual first message to the merchant (7):** the code's opening details check carries an
+  Arabic copy; the grader counts it as the wrong language. This is the designed first-contact
+  form, so it is a rubric question, not an agent fault.
+- **Reports that miss the main conclusion (3):** no-answer-bad-hour does not say the next attempt
+  must be after 5pm (clash with the morning route); phone-label-wrong says it is unknown whether
+  the number was wrong although the merchant said it is right, and does not link no answer to the
+  night shift; phone-merchant-gave-wrong does not name the typed 70 vs 71 (that story's played
+  driver also mixed the numbers).
+- **"Call the customer on the order number" (2):** means the phone number on the order, but reads
+  like the order ID.
+- **Arabic to someone whose sheet says English (3, phone-merchant-gave-wrong):** the played people
+  wrote Arabizi and WASEL answered in Arabic script.
+- **Asks for a promise already given (1, self-home-after-five):** "Will you try at 17:30?" after
+  "I can come at 17:30" (the strict commitment rule, M188, owner kept it).
+- One report line read as commentary; one "suggestion" phrasing.
