@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M180 — keep watching a later agreed attempt, 2026-11-24
+
+Owner: "Yes, keep watching", after unclear-vague-tomorrow reported a later agreed delivery to the
+manager. Confirms M130 for the points design. When the customer agreed a later attempt with the
+person who will make it and nothing on the order changes, watch it quietly. Report only if it
+fails, as now. M178 still applies: watch only a commitment by the person who will act. To apply
+it, a delivery ruled out for this trip should not go straight to the manager while a later
+agreement may exist. Ask the person who would know whether a time was agreed. Whether a driver
+controls the next day's route remains unverified (T009). Implementation and verification pending.
+
 ## M179 — use the committed time for the watch, 2026-11-23
 
 Owner: “ok good enough” to the proposed deadline rule. Use and quote the time in the accepted
