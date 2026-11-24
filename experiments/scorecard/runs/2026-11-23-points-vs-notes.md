@@ -290,3 +290,28 @@ Still failing, and why:
 4. **self-handover-later-today**: WASEL asked branch staff whether the driver had confirmed the
    15:00 pickup and then reported. This matches the saved-decision finding: a scheduled step
    reported by staff is not treated as watchable under M178.
+
+### Diagnosis of the four step-1 failures (saved traces, no calls)
+
+- **unclear-vague-tomorrow:** the agent reported right after the driver's "الزبون قال بكرا". It
+  reasoned that this ruled out the trip and that "no later delivery has been agreed". It did not
+  ask whether a time had been agreed. The 11:00 agreement came out only during the manager task.
+  That stage has no watch, so it went to the manager. The prompt still follows M130. The open
+  policy question is below. Separately, the overdue follow-up got `use_staff_contact` when the
+  holder route was the driver. Branch staff then got `no_contact`, and the case stalled. The
+  refusal text names a staff contact that does not exist (code).
+- **unclear-merchant-says-ok:** `manager_task.md` allows "one follow-up at most". In this task the
+  agent asked the driver about the route three times after "I haven't checked yet". No code
+  limit applies in that stage. In this run 13 of 27 questions predicted the same change for both
+  answers (diagnosis item 3). Three `update_manager` decisions were refused as "one message per
+  person per wake".
+- **self-handover-later-today:** M178 led to asking staff whether the driver had confirmed the
+  15:00 pickup. The driver was not contactable, so the answer could not be obtained. Whether a
+  branch's scheduled step counts as a commitment is a policy gap in M178.
+- **self-wrong-entrance:** WASEL's first `request_call` was reasonable. The played driver twice
+  replied that they had not called yet, so this is mostly the simulation. The "now" watch was
+  refused as `bad_time` again (diagnosis item 4) and recovered with no deadline.
+
+Open policy question: when the customer and driver agree a later attempt, should WASEL watch it
+(M130) or report it for the manager to arrange? M130 is a working rule. Whether a driver controls
+the next day's route is unverified (T009).
