@@ -14,6 +14,10 @@ investigating prompt with the tested wording: ask whether the driver will take t
 is possible, so that a yes is their commitment. Run the offline tests, then update the docs and
 records. No paid run. Bases: app `00db576`, workspace `93fd142`.
 
+**Result:** App `b94db8a`, prompt hash matching the tested version; 2,981 offline pass. Saved
+decisions: availability confirmation 2/2 versus 0/2. Reading a volunteered vague reply is
+still model judgment. Full stories not rerun.
+
 ## Reword the ability rule to ask "will you" — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test that". In an isolated copy, change only the ability rule's question: ask the

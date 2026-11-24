@@ -14,11 +14,11 @@ error) under System as "Stopped order changes", display only, counted in the att
 50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
 (needs an owner decision).
 
-## Ability rule reworded to "will you" — 2026-11-24 (haf330), not applied
+## Ability rule reworded to "will you" — 2026-11-24 (haf330), applied in app `b94db8a`
 
 Rewording the ability rule itself: availability confirmation 2/2 (current 0/2), van breakdown 2/2
-(0/2), nearby retry 2/2. With no receiving window, it asks the merchant first. USD 0.008. App
-unchanged, awaiting the owner.
+(0/2), nearby retry 2/2. With no receiving window, it asks the merchant first. USD 0.008. Owner:
+"ok add the rewording thing". 2,981 offline pass; full stories not rerun.
 
 ## Option 1 "will you" line — 2026-11-24 (haf330), not applied
 
