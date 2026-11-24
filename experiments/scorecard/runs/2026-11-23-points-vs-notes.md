@@ -524,3 +524,27 @@ a scheduled attempt or where the parcel would be kept (0/2). The clause alone do
 the confirmation. In the will-you version, the separate "ask the driver whether they will…"
 question did that. The van-breakdown report has varied between prompt versions today: 2/2,
 0/2, 2/2, 0/2 and 0/2. Since M180 it often asks about a later attempt. No app change.
+
+## M183 in the app: conditional retry and watch commitment check, 2026-11-24, USD 0.003
+
+Owner: "Yes, split them" / "Yes, still watch". App `837cc1b`. The ability rule is the tested
+conditional request. A new `read_commitment` call runs before a points-design delay watch. Three
+offline tests cover a commitment, availability (`not_committed`) and a failed check that still
+watches. 3,004 pass. The live reader check (Luna, two tries each) used wording from the saved
+stories. The first prompt scored 14/16: "Yes, 17:30 works" to "Will you try…?" was read as
+availability twice. After the reader was told a yes means what the question asked: **16/16**.
+
+| Case | Expected | Result |
+| --- | --- | --- |
+| "Is 17:30 a time you could make?" / "Yes, 17:30 works." | availability | 2/2 |
+| "Will you try delivery at 17:30 today?" / "Yes, 17:30 works." | commitment | 2/2 |
+| volunteered "I'll try delivery at 17:30 today." | commitment | 2/2 |
+| "I'll deliver now." | commitment | 2/2 |
+| branch staff: driver due to collect at 15:00 | scheduled | 2/2 |
+| driver: agreed tomorrow 11:00 with the customer | commitment | 2/2 |
+| merchant: customer home after 17:00 (only source) | availability | 2/2 |
+| "Can you still go then…?" / "Yes, I can come at 17:30 today." | availability | 2/2 |
+
+The last row is strict M178. In the merchant-says-ok story it will cost one more driver question
+than the passing run did. Full stories were not rerun. Outputs are in ignored
+`scratch/commitment-check-20261124/`.

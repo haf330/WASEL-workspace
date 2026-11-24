@@ -53,6 +53,15 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## M183 conditional retry and watch commitment check — 2026-11-24 (haf330)
+
+App `837cc1b`: a retry with unknown driver ability is one conditional request. A `read_commitment`
+call checks the cited words before a points delay watch. Availability or an offer refuses the
+watch (`not_committed`). A failed check still watches. 3,004 offline pass; live reader 16/16,
+USD 0.003. Full stories not rerun. **For Moustafa:** new model call `read_commitment` (also in
+`Models` test defaults), refusal `not_committed`, traces `commitment_checked` and
+`commitment_check_failed`.
+
 ## Conditional request — 2026-11-24 (haf330), not applied
 
 Folding the ability check into the request gives one message in 6/6 target tries (current 3/6).

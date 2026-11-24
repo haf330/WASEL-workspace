@@ -86,6 +86,8 @@ call request becomes a new point.
 built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
 the current stage's section, picked by `decision_stage` from the case file (`stage`, and
 `manager_instruction` for a manager task), filled from `points/cards.json`. The rules card and case evidence precede the turn request.
+Before a points delay watch, `_commitment_refused` runs `read_commitment` on the cited words and
+WASEL's preceding question (M183; a failed call still watches).
 The delay card's watching section requires an accepted or volunteered commitment (M178) and
 takes the deadline from that commitment's time (M179); the investigating section asks for current
 evidence of driver ability before `request_call`.

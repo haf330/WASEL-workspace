@@ -13,8 +13,9 @@ remain the main failure. App `119a1dd` (24 Nov) makes the four same-trip conditi
 rule a retry out: 8 stories 4 of 8. App `50c7b49` looks for an agreed later attempt before
 handing off (M180). App `0daaff8` limits each person in a manager task to the question and
 one follow-up (M181). App `32d76c9` watches a step the holder reports as scheduled (M182).
-App `b94db8a` asks whether the driver *will* take a step, so a yes is a commitment. Full-story
-acceptance pending.
+App `b94db8a` asks whether the driver *will* take a step, so a yes is a commitment. App
+`837cc1b` replaces that with a conditional request and adds a separate commitment check before a delay
+watch (M183). Full-story acceptance pending.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

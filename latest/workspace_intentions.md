@@ -16,6 +16,10 @@ code. A failed check watches and records the failure. Add offline tests, then ru
 on saved decisions (about USD 0.02). Ask before full stories. Bases: app `ae6aee6`, workspace
 `5308926`.
 
+**Result:** App `837cc1b` (rebased on Moustafa's `9747500`): conditional request, `read_commitment`
+check, `not_committed` code and traces. 3,004 offline pass. Live reader check 16/16 after one
+wording fix (first 14/16), USD 0.003. Full stories not rerun.
+
 ## Conditional request with the commitment clause — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test that". Same seven saved decisions and two Luna tries, run on the combined
