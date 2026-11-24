@@ -16,6 +16,8 @@ transcripts. No product changes during the run. Bases: app `39295e4`, workspace 
 **Result:** Stopped in the third story by an empty played-driver reply that was not retried.
 Harness fix in app `4765299`. The first two stories went cleanly. A rerun awaits the owner.
 
+Owner: "Yes, rerun". Rerunning the same 8 stories once on app `4765299`.
+
 ## Apply the later-agreement fixes — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add both". Add the tested manager-line exception and the find-out trigger to the
