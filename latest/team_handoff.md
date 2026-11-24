@@ -19,8 +19,10 @@ Live walkthrough (app `536f6b3`, about USD 0.01): the README order gave the righ
 a created order; a delayed website order opened a case, the agent asked the driver what
 happened, then which number was called, and is watching the promised retry. README steps
 corrected (pick the website order; the panel counts only the sender's cases). Open: which
-design (`notes` or `points`) graders see; the demo's coordination spending line reads the
-shared `data/coordination-usage.sqlite3` ledger, so it includes other local runs.
+design (`notes` or `points`) graders see. Fixed after: the demo has its own usage records
+(`examples/demo-coordination.toml`, `demo-pickup.toml`; app `8c082fa`; full suite 3,031 pass).
+**For Moustafa:** a change to `coordination-decision.toml` or `pickup-luna.toml` must be made in
+the demo copy too; `tests/integration/test_demo_settings.py` fails until it is.
 
 ## Correction: the 3-try baseline ran `notes`, not `points` — 2026-11-24 (Moustafa)
 
