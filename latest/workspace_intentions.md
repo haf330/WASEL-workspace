@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## 8 stories after M183 — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, rerun them". Run the same 8-story set once on app `25289b2` with one paid try per story.
+Compare it with the previous run (4 of 8) and review the transcripts against M183. No product
+changes during the run. Bases: app `25289b2`, workspace `b3cef51`.
+
 ## M183 conditional retry and watch commitment check — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, split them" / "Yes, still watch". In the app, replace the ability rule with the
