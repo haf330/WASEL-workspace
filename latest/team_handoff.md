@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Full suite after today's order-change work — 2026-11-24 (Moustafa)
+
+App `ac60ff7`: **3,017 pass**, 0 fail (30 min). Covers order being sent steps 1–3 and the
+kept-change fix, PE2 and the change-instruction wording, plus haf330's coordination commits
+up to `1b898b7`. Later app commits were not in this run.
+
 ## Change chat: unchangeable details only when asked — 2026-11-24 (Moustafa)
 
 App `ac60ff7`: one line of `change_instructions.md`. A request outside the six details is not
