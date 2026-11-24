@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Order being sent, step 3 — 2026-11-24 (Moustafa)
+
+App `9747500`: the 24-hour idle close (AM10) gives a kept change its own notice (order still
+being checked, nothing changed); a later created result starts nothing (AM20). 15
+change-sending and 182 affected tests pass; full suite not run. **For haf330:** the idle close
+asks a task for `closing_notice(topic)` when it has one.
+
 ## Order being sent, step 2 — 2026-11-24 (Moustafa)
 
 App `72a4bfa`: right after a creation result is delivered, `FrontDoor.report_result` hands it

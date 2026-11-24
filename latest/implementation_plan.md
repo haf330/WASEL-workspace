@@ -37,11 +37,11 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
-**Changing an order still being sent, steps 1–2 of 4 (2026-11-24).** Owner chose waiting
+**Changing an order still being sent, steps 1–3 of 4 (2026-11-24).** Owner chose waiting
 (AM17–AM20; plan `order_amendments_in_flight_plan_2026-11-24.md`). The change list shows her
 orders still being sent; a pick keeps her words. When the result arrives, created starts the
-change chat with them and not created closes with one line. Offline tests only. Next: step 3,
-the 24-hour close for an unknown result.
+change chat with them and not created closes with one line. After 24 idle hours a kept change
+closes with its own notice. Offline tests only. Next: step 4, the live check.
 
 **Staff actions on stopped order changes (2026-11-24).** AM14-AM16 built: "Checked: change
 applied / not applied" after a manual check (the merchant hears once), resend once or mark as

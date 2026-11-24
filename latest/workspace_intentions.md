@@ -48,6 +48,9 @@ change; give it its own notice (the order is still being checked, nothing was ch
 again after the result) and test that a later created result starts nothing (AM20). No
 change to sending. Offline tests. Bases: app `72a4bfa`, workspace `53e9b27`.
 
+**Result:** App `9747500`. 15 change-sending and 182 affected tests pass; full suite not run.
+The 24 hours count from her last message, as AM10 does, not from the pick.
+
 ## Order being sent, step 2 — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, start step 2". After a creation result is reported, a kept change for that order
