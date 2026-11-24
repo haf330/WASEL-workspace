@@ -8,6 +8,15 @@ changes. Run `f6d01711-5fb0-4385-a47f-b08d1828dc7e`, files in ignored
 `d5bd1fbf…`, merchant-confirms `8df5c1dc…`, merchant-says-ok `ad932176…`, tomorrow `cf79db30…`,
 refused-both-firm `0fa16d6a…`.
 
+**Correction, 2026-11-24 (trace check, no calls):** This run (and the stopped `3450f13` attempt)
+actually played **`coordination_memory = "notes"`**, not `"points"`. `examples/simulator.toml` leaves
+`coordination_memory` unset (default `"notes"` in `settings.py`); `wasel.sqlite3` recorded
+`"coordination_memory": "notes"` (`fingerprint`: `090a69bf73f9`), and every `decide` trace used the
+`notes`/`ledger`/`next` schema with `prompts/decide.md` and `roles.json` (no `write_memory`, no
+`read_commitment`, no `request_call` retry tool). M166, M167, M175, M183, M187 and `bb75791`'s "will
+you" line did not run here, which explains Causes A, B, C and D as well as the difference from
+haf330's `ce6fde6` `points` run.
+
 **Cost:** USD 0.307 (agent 0.293, played people 0.013). An earlier attempt on `3450f13` was
 stopped after the first story (agent USD 0.099; people not recorded), so the day's total is about
 USD 0.42.

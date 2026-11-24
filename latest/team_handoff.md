@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Correction: the 3-try baseline ran `notes`, not `points` — 2026-11-24 (Moustafa)
+
+Trace check on `f6d01711-…` (`points-8-3try-bb75791/`, USD 0.00): `examples/simulator.toml` omits
+`coordination_memory` (default `"notes"`), so `wasel.sqlite3` stamped the run
+`coordination_memory = "notes"` (`090a69bf73f9`) and every `decide` call ran `prompts/decide.md` and
+`roles.json`, where same-trip retry/detail requests are forbidden and M166–M188 do not apply. **For
+haf330 and parallel sessions:** (1) no machine-difference rerun of `call-again` is needed; (2) the 8×
+"I haven't checked" loops in `points-8-3try-bb75791/` are also `notes` traces (`replay.py` expects
+`points` traces); (3) the decide-prompt session has made no prompt edits (`prompts/points/decide.md`
+did not run in `f6d01711-…`) and awaits the owner's go-ahead on running a true `points` 3-try
+baseline on `27d71d2`.
+
 ## Active: question limit after "I haven't checked" — 2026-11-24 (Moustafa)
 
 This session owns the question-limit code (the per-person, per-fact ask limit in coordination

@@ -7,6 +7,27 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Diagnose Cause A in the 3-try baseline — intention, 2026-11-24 (Moustafa)
+
+Owner asked to prove from the saved traces why WASEL kept asking about what already happened in 7 of
+14 failed tries of `f6d01711-…` (`points-8-3try-bb75791/`), check M175, M167, M183 and the "will you"
+line, and settle prompt ownership and the machine-difference check before any prompt change or paid
+run. Runs in an isolated worktree alongside the question-limit and scorecard-compare sessions; no
+app, prompt, rule, story or dashboard edits, and no paid calls yet. Bases: app `27d71d2`, workspace
+`2e223ed` (started at `0a1ff86`).
+
+**Result (diagnosis, USD 0.00):** `wasel.sqlite3` (`evaluation_runs` stamp for `f6d01711-…`:
+`coordination_memory = "notes"`, fingerprint `090a69bf73f9`) and `coordination_trace` (`notes` /
+`ledger` / `next` schema, zero `write_memory` or `read_commitment` calls) prove that both
+`points-8-3try-bb75791/` and the earlier stopped `points-8-3try-20261124/` ran the frozen **notes**
+design, because `examples/simulator.toml` omits `coordination_memory` (default `"notes"` in
+`settings.py`). None of M166, M167, M175, M183, M187 or `bb75791`'s "will you" line ran. In all 7
+Cause-A tries WASEL followed `prompts/decide.md`, `delay.json` and `roles.json` (which forbid
+same-trip retry/detail requests except after a wrong/corrected number and require testing causes
+before next steps). This also accounts for the 8× "I haven't checked" loop, the floor-to-manager
+reports, and the gap against haf330's `ce6fde6` `points` run without any machine difference. Next
+step awaits the owner.
+
 ## Question limit after "I haven't checked" — intention, 2026-11-24 (Moustafa)
 
 Owner prompt: stop WASEL re-asking the same person for the same thing after "I haven't checked
