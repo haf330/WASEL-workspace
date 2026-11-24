@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Retry, M178 and M179 in the app; 8 stories — 2026-11-24 (haf330)
+
+App `b857b71` adds the tested retry evidence, commitment and deadline wording to the points
+prompt (2,976 offline pass). 8 stories, one try each, USD 0.109: **2 of 8**. Floor and deadline
+fixed; a routine "can the customer receive today?" to the merchant and awkward driver ability
+questions now cause most failures. See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Watch deadline experiment M179 — 2026-11-24 (haf330)
 
 Isolated candidate on `cd7de11`: specific 17:30 commitment led to an 18:00 record check and one

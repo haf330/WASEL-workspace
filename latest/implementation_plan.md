@@ -6,6 +6,11 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Retry evidence, M178 and M179 (2026-11-24).** Points prompt in app `b857b71`: check the
+driver can still act before a retry, watch only an accepted or volunteered commitment, and use
+its time as the deadline. 8 stories, one try each: 2 of 8. Same-trip checks with extra people
+remain the main failure. Full-story acceptance pending.
+
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off
 when another answer is unlikely to change the manager's decision. Completed report points no

@@ -75,10 +75,13 @@ detail someone gave), and `points_role_limits` gives the decider that role limit
 `roles.json` keeps the old one for "notes". A point written "A4: …" reads as A4; a free name on a
 call request becomes a new point.
 
-**Coordination agent instructions (M158, revised by M170–M177).** The points design's decide prompt is
+**Coordination agent instructions (M158, revised by M170–M179).** The points design's decide prompt is
 built by `agent._points_decide` from `investigation/prompts/points/`: the shared `decide.md` plus
 the current stage's section, picked by `decision_stage` from the case file (`stage`, and
 `manager_instruction` for a manager task), filled from `points/cards.json`. The rules card and case evidence precede the turn request.
+The delay card's watching section requires an accepted or volunteered commitment (M178) and
+takes the deadline from that commitment's time (M179); the investigating section asks for current
+evidence of driver ability before `request_call`.
 Playbook advice is optional in points mode. "Notes" keeps `decide.md` and the cards, pinned by
 a hash test.
 

@@ -15,6 +15,11 @@ instruction, the M178 commitment check and the M179 deadline rule. Run offline t
 paid try per story of the 8-story set, and review which earlier failures remain. Bases: app
 `cd7de11`, workspace `c815b59`.
 
+**Result:** App `b857b71` holds the exact tested wording; 2,976 offline tests pass. 8 stories,
+one try each: 2 of 8, USD 0.109. Missing floor and watch deadline improved. A routine merchant
+question about receiving today and awkward driver ability questions remain the main failures.
+See `experiments/scorecard/runs/2026-11-23-points-vs-notes.md`.
+
 ## Watch deadline experiment M179 — intention, 2026-11-24 (haf330)
 
 Owner: “ok” to the paid deadline check. Compare specific and open-ended driver commitments

@@ -157,3 +157,41 @@ Still failing, and why:
    has prevented the parcel from being collected before 15:00 today?" after a clear answer);
    unclear-vague-tomorrow (driver 3, including the follow-up after the watched step, which the
    story budget counts).
+
+## The 8 stories after the retry, M178 and M179 prompt changes, 2026-11-24, USD 0.109
+
+Owner: "yes, go ahead". Run `8754413b-f07a-48c2-a902-5b873ad32e12`, points, one try each, app
+`b857b71` (the exact prompt tested in the M179 comparison; offline 2,976 pass). Files in ignored
+`WASEL/data/evaluation/points-8-m179-20261124/`. **2 of 8 pass** (twin-wrong-entrance and
+refused-both-firm). The previous run, on the older app `6baa634` before M170–M177, also passed 2
+but a different pair (unclear-merchant-says-ok instead of twin-wrong-entrance). One try each.
+
+What improved:
+- **Missing floor:** the agent now asked the merchant for the floor and flat first, got "3rd
+  floor, flat on the left" and passed it to the driver, who went. It fails only on the driver
+  budget (3, limit 2): the played driver replied "I don't have a floor or flat number from the
+  order", so the detail was sent twice.
+- **Watch deadline:** in unclear-vague-tomorrow the merchant's "tomorrow at 11:00" gave a
+  watch to tomorrow 11:00. After it passed with no record, WASEL asked the driver once what
+  happened.
+
+Still failing, and why:
+1. **A routine "can the customer receive it today?" to the merchant** in five stories
+   (self-call-again-request, self-wrong-entrance, unclear-merchant-says-ok, refused-both-firm,
+   self-handover-later-today). In self-call-again-request the driver was nearby and could simply
+   call again. In self-handover-later-today the merchant was asked three times and said "I don't
+   know" each time; the report then suggested keeping the parcel at the branch instead of
+   releasing it for the 15:00 pickup.
+2. **Awkward ability questions to the driver:** "If I ask you to call the customer to check
+   whether they can receive the parcel today, can you still go back on this trip?" and "With the
+   main entrance detail, can you still make another delivery attempt on this trip?" got "I don't
+   know" replies. In self-wrong-entrance the merchant's front-entrance detail was never passed to
+   the driver as a request (the previous run did pass it); the case was reported.
+3. **A question after a clear commitment:** in self-call-again-request, after "The customer
+   answered and said they're home. I'll deliver now.", WASEL asked "What happened with the
+   delivery after you called?" and sent a reminder before watching.
+4. **Over budget by one** in four stories, mostly from items 1–3.
+
+The common cause is the M175 same-trip push meeting the new ability check: instead of acting on
+the first useful fact, the agent checks feasibility with extra people. Records and transcripts
+summary: ignored `scratch/points-8-m179-20261124/`.
