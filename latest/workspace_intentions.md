@@ -18,6 +18,9 @@ Harness fix in app `4765299`. The first two stories went cleanly. A rerun awaits
 
 Owner: "Yes, rerun". Rerunning the same 8 stories once on app `4765299`.
 
+**Result:** Rerun 6 of 8, USD 0.065, the best today. "Tomorrow" fails only the budget count of a
+post-watch follow-up. merchant-says-ok reported after the vague "ok" instead of one clear follow-up.
+
 ## Apply the later-agreement fixes — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, add both". Add the tested manager-line exception and the find-out trigger to the

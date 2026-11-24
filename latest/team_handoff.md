@@ -91,6 +91,12 @@ App `00db576` lists stopped change jobs (manual check, unconfirmed result messag
 error) under System as "Stopped order changes", display only, counted in the attention links.
 50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
+## 8 stories after M185 — 2026-11-24 (haf330)
+
+App `4765299`, one try each, USD 0.065: **6 of 8**, the best today. Open: "tomorrow" fails only
+because the story budget counts the post-watch follow-up (owner call). merchant-says-ok treats the
+merchant's vague "ok" as an answer and reports instead of asking once more clearly.
+
 ## Later-agreement conflict — 2026-11-24 (haf330), applied in app `39295e4`
 
 The manager line now ends "…unless the people involved already agreed a next attempt". A customer's

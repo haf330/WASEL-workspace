@@ -717,3 +717,22 @@ driver's "now" commitment with no `bad_time` refusal, and closed. The floor stor
 and the merchant, requested, watched and closed. Its first request was refused once for a settled
 point. Fixed in app `4765299`: an empty played-person reply is retried like a temporary failure,
 with a test added. Partial files are in ignored `WASEL/data/evaluation/points-8-m185-20261124/`.
+
+## The 8 stories after M185, 2026-11-24, USD 0.065
+
+Owner: "Yes, rerun". App `4765299`, run `4f704af0-7367-4221-bcab-1691f1cb452a`, one try each, files
+in ignored `WASEL/data/evaluation/points-8-m185b-20261124/`. **6 of 8 pass**, the best so far
+today: call-again, merchant-confirms-details, self-wrong-entrance, twin-wrong-entrance,
+refused-both-firm and self-handover-later-today. No crash and no `bad_time` refusal.
+
+Failures:
+1. **unclear-vague-tomorrow** behaved as intended and fails only the driver budget (3, limit 2).
+   It asked "did you agree a specific time tomorrow?" (M185), got the 11:00 agreement and watched
+   it. After the deadline it asked once what happened. The story budget counts that follow-up,
+   while M163 restarts WASEL's own count after a watch.
+2. **unclear-merchant-says-ok:** the customer did not answer the driver's call. The merchant's
+   "ok" was read as vague. WASEL then reported, reasoning "The merchant has already been asked;
+   without new information, asking again is not useful." The story exists to check that a reply
+   that answers nothing gets one clear follow-up. The rule "'I don't know' is an answer: ask again
+   only with new information" (M164), together with one question per point and person (M167),
+   seems to cover "ok" as well.
