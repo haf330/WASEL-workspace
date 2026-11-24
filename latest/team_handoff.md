@@ -14,6 +14,13 @@ error) under System as "Stopped order changes", display only, counted in the att
 50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
 (needs an owner decision).
 
+## 8 stories after today's fixes — 2026-11-24 (haf330)
+
+App `b94db8a`, one try each, USD 0.080: **4 of 8** (a different set than the step-1 run).
+merchant-says-ok passes; refused-both-firm regressed. M180 and M182 watched as intended. Open
+issues: ability question plus request takes two messages; same-trip push in a cancellation
+conflict; a watched collection did not close; the story budget counts the post-watch follow-up.
+
 ## Ability rule reworded to "will you" — 2026-11-24 (haf330), applied in app `b94db8a`
 
 Rewording the ability rule itself: availability confirmation 2/2 (current 0/2), van breakdown 2/2

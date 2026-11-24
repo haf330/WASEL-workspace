@@ -13,6 +13,11 @@ Owner: "Yes, rerun them". Run the same 8-story set once on the current app, with
 story. Compare it with the step-1 run (4 of 8) and review the transcripts against the fixes. No
 product changes during the run. Bases: app `b94db8a`, workspace `82aeac3`.
 
+**Result:** 4 of 8, USD 0.080. Merchant-says-ok now passes; refused-both-firm regressed. M180
+and M182 behaved as intended. Remaining issues: ability questions plus requests, the same-trip
+push on a cancellation conflict, a watched collection that did not close, and the story budget
+counting post-watch follow-ups. See the points-vs-notes record.
+
 ## Apply the "will you" ability rule — intention, 2026-11-24 (haf330)
 
 Owner: "ok add the rewording thing". Replace the ability rule's question in the points

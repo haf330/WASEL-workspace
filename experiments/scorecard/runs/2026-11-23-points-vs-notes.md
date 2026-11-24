@@ -428,3 +428,37 @@ asked the merchant for the customer's window before asking the driver. M178 says
 window first, and this story expects two merchant questions. It is also the question type step 1
 removed, though here the driver has no window and cannot simply call. One retry-unknown try still
 asked "can you". No app change was made. Outputs are in ignored `scratch/ability-will-20261124/`.
+
+## The 8 stories after M180–M182 and the will-you rule, 2026-11-24, USD 0.080
+
+Owner: "Yes, rerun them". App `b94db8a`, run `4aa3767d-3722-4b74-8173-77d18593f441`, one try each,
+files in ignored `WASEL/data/evaluation/points-8-final-20261124/`. **4 of 8 pass** (step-1 run:
+4 of 8, a different set). It passed call-again, merchant-confirms-details, twin-wrong-entrance
+and, newly, unclear-merchant-says-ok. refused-both-firm, which passed in the step-1 run, failed.
+
+What the fixes did:
+- **M180 (unclear-vague-tomorrow):** WASEL asked "is a delivery attempt scheduled for tomorrow?",
+  got the agreed 11:00 and watched it. At the deadline it asked the driver what happened. The
+  story fails only on the driver budget (3, limit 2): the story counts the follow-up after the
+  watch, while M163 restarts WASEL's own count there.
+- **M182 (self-handover-later-today):** WASEL watched the 15:00 collection the branch reported.
+  The overdue check fired at 15:30 before the scripted company step, which also falls at 15:30.
+  This timing tie is an inference. Staff then confirmed the collection and the record showed it.
+  WASEL asked the driver "Can you still deliver the parcel on this trip today?" instead of
+  closing on the watched step. The driver stayed silent, so it reported.
+- **M181:** no manager-task loop this run.
+
+Still failing, and why:
+1. **Ability question plus request = two messages for one step** (self-wrong-entrance,
+   refused-both-firm). WASEL asked "Can you try the main entrance on this trip?" and "Will you call
+   the customer now…?". It then sent the request as well. The rule says to ask before requesting,
+   which doubles the driver questions. In wrong-entrance the driver had already said they were
+   nearby.
+2. **Same-trip push in a rejected cancellation with conflicting accounts** (refused-both-firm): it
+   pursued a call and asked the merchant about today, then handed to staff. The handoff thinking
+   says "No wait action is available here" right after the request. That may be a code gap
+   (unconfirmed). The saved decisions showed this in 0 of 16 tries earlier today.
+3. **A watched non-delivery step does not close** (handover): after the collection happened, the
+   agent looked for a same-trip delivery instead of closing.
+4. **Story budget counts the follow-up after a watch** (vague-tomorrow), a scorecard question.
+No fixes made.
