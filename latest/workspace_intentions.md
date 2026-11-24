@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M180 later-agreement sentence — intention, 2026-11-24 (haf330)
+
+Owner: "yes go ahead" to the proposed wording. In an isolated copy, add one general sentence
+after the step-1 sentence: when delivery on this trip is ruled out, people may already have
+agreed a watchable next attempt; when the evidence points to one, find out before handing off.
+Replay the saved "tomorrow" report decision, a decision with the agreed 11:00 known, and three
+guards: van breakdown, rejected cancellation conflict and nearby driver. Two Luna tries per
+prompt. Product files are outside scope. Bases: app `e3f0bb4`, workspace `19810f0`.
+
 ## Apply step 1 and rerun the 8 stories — intention, 2026-11-24 (haf330)
 
 Owner: "ok" to adding the step-1 sentence to the app and running full stories. Replace the
