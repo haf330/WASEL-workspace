@@ -73,6 +73,11 @@ as told for an unconfirmed result message; close with a written reason for an un
 error (no message). Reuse the new-order action flow and its action log. Offline tests and a
 browser check; no paid calls. Bases: app `00db576`, workspace `9371ac5`.
 
+**Result:** App: `ChangeJobs.staff_actions`/`staff_act`, `Operations._change_action`, five
+actions and an Actions column. Claims now save the expected prior result state. Five new
+tests; 34 change and 77 operations tests pass, lint clean. Rendered page checked in the browser
+pane (rows, buttons, no sideways scroll). Full suite not run.
+
 ## Stopped order changes on the operations page — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, show them". A change job that stopped (manual check after the one lookup, a

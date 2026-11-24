@@ -37,6 +37,11 @@ are ready for the change workflow to call. Done records the staff name and time 
 the request from Needs you. Verified offline and in a browser on desktop and phone widths
 with an invented request. The chat and sending workflow still need to call the recorder.
 
+**Staff actions on stopped order changes (2026-11-24).** AM14-AM16 built: "Checked: change
+applied / not applied" after a manual check (the merchant hears once), resend once or mark as
+told for an unconfirmed result, Close with a written reason for an unexpected error (nothing
+sent). All go through the operations action log. Offline tests and a rendered-page check.
+
 **Stopped order changes on the operations page (2026-11-24).** A change job that stops for
 a manual check, an unconfirmed result message or an unexpected error is listed under System
 with the order, merchant, the "(was: …)" lines, her words, why it stopped and any claimed

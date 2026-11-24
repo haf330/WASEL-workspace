@@ -21,7 +21,9 @@ confirmed change becomes a durable `ChangeJobs` job (own table in the applicatio
 run by the background worker: re-read (New Order, unchanged details), claimed single send,
 result under the topic, one saved lookup for an unknown result, never a resend. A stopped
 change job (manual check, unconfirmed result message, unexpected error) is listed under
-System's "Stopped order changes", display only. Plan:
+System's "Stopped order changes", where staff record a checked outcome (WASEL tells the
+merchant once), resend an unconfirmed message once or mark it told, or close an error with a
+reason (AM14-AM16). Plan:
 `order_amendments_build_plan_2026-11-23.md`.
 
 **Order collection (2026-11-22).** The service reader, proposal form and semantic

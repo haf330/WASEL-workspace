@@ -7,12 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Staff actions on stopped order changes — 2026-11-24 (Moustafa)
+
+Owner decisions AM14-AM16 built in the app: checked outcome told once, resend once or mark
+told, close an error with a reason. New operations actions `change_applied`,
+`change_not_applied`, `resend_change`, `mark_change_told`, `close_change`. 34 change and 77
+operations tests pass; full suite not run.
+
 ## Stopped order changes listed — 2026-11-24 (Moustafa)
 
 App `00db576` lists stopped change jobs (manual check, unconfirmed result message, unexpected
 error) under System as "Stopped order changes", display only, counted in the attention links.
-50 change and 77 operations tests pass; full suite not run. Next: a staff action to close them
-(needs an owner decision).
+50 change and 77 operations tests pass; full suite not run. Staff actions followed (above).
 
 ## 8 stories after today's fixes — 2026-11-24 (haf330)
 
