@@ -16,6 +16,10 @@ Replay the saved "tomorrow" report decision, a decision with the agreed 11:00 kn
 guards: van breakdown, rejected cancellation conflict and nearby driver. Two Luna tries per
 prompt. Product files are outside scope. Bases: app `e3f0bb4`, workspace `19810f0`.
 
+**Result:** 20 decisions, USD 0.014. Candidate 10/10, current 8/10. With the agreed 11:00, the
+candidate watched in both tries. The current prompt reported once. Guards held. Added to app
+`50c7b49` (2,976 offline pass). Full stories not rerun.
+
 ## Apply step 1 and rerun the 8 stories — intention, 2026-11-24 (haf330)
 
 Owner: "ok" to adding the step-1 sentence to the app and running full stories. Replace the

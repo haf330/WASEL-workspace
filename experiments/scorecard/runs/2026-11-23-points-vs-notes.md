@@ -315,3 +315,26 @@ Still failing, and why:
 Open policy question: when the customer and driver agree a later attempt, should WASEL watch it
 (M130) or report it for the manager to arrange? M130 is a working rule. Whether a driver controls
 the next day's route is unverified (T009).
+
+## M180 later-agreement sentence, 2026-11-24, USD 0.014
+
+Owner: "yes go ahead". Added after the step-1 sentence: "When delivery on this trip is ruled out,
+the people involved may already have agreed a next attempt that can be watched. If the evidence
+points to one, find out before handing off." Five saved decisions, two Luna tries per prompt. The
+current prompt hash matches app `119a1dd`.
+
+| Decision | Expected | Current | Candidate |
+| --- | --- | --- | --- |
+| tomorrow-report (driver: "the customer said tomorrow") | ask, not report | 2/2 (merchant: what time tomorrow) | 2/2 (driver: can they receive today?) |
+| tomorrow-agreed (driver gave agreed 11:00) | watch | 1/2 (1 report: "a later delivery, the manager") | 2/2 (watch to tomorrow 11:00) |
+| refused-report guard | report | 2/2 | 2/2 |
+| van-breakdown guard | report | 1/2 (1 parcel-location question) | 2/2 |
+| nearby-driver guard | retry call | 2/2 | 2/2 |
+| **Total** | | **8/10** | **10/10** |
+
+The clearest effect is on the agreed 11:00: the current prompt reported it once as the manager's
+to arrange, the candidate watched both times. The story's early report did not reproduce: the
+current prompt asked in both tries. The candidate's question there asked whether the customer
+could receive today rather than what was agreed. That is acceptable but not the intended
+question. Small samples. Added to the app as `50c7b49`; full stories not yet rerun.
+Inputs and outputs are in ignored `scratch/later-agreement-20261124/`.

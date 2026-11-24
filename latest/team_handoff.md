@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M180 later agreement in the app — 2026-11-24 (haf330)
+
+Owner kept watching a later agreed attempt (M180). App `50c7b49` adds one sentence: when the trip
+is ruled out, find out about an agreed next attempt before handing off. Saved decisions: 10/10
+versus 8/10, guards held, USD 0.014. Full stories not rerun. Next: repeat questions in the
+manager task, the 15:00 staff pickup (needs owner), and two code refusals.
+
 ## Step 1 in the app; 8 stories 4 of 8 — 2026-11-24 (haf330)
 
 App `119a1dd`: the four same-trip conditions now rule a retry out instead of listing checks.

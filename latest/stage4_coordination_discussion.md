@@ -8,7 +8,8 @@ person who will make it and nothing on the order changes, watch it quietly. Repo
 fails, as now. M178 still applies: watch only a commitment by the person who will act. To apply
 it, a delivery ruled out for this trip should not go straight to the manager while a later
 agreement may exist. Ask the person who would know whether a time was agreed. Whether a driver
-controls the next day's route remains unverified (T009). Implementation and verification pending.
+controls the next day's route remains unverified (T009). Implemented in app `50c7b49`
+(decide prompt). Saved-decision check: 10/10 versus 8/10. Full stories pending.
 
 ## M179 — use the committed time for the watch, 2026-11-23
 
