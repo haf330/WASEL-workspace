@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Question budget ends at the watch (M186) — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, stop counting it". In the scorecard, count a story's per-person question budget only
+up to the first watched agreed step. Add a test and rescore the saved M185 run offline. No paid
+calls. Bases: app `4765299`, workspace `b30f225`.
+
 ## 8 stories after M185 — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, rerun them". Run the 8-story set once on app `39295e4` with one paid try per story. This

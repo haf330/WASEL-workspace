@@ -1,5 +1,11 @@
 # Stage 4 coordination discussion
 
+## M186 — the scorecard's question budget ends at the watch, 2026-11-24
+
+Owner: "Yes, stop counting it". A story's per-person question budget counts only questions asked
+before the first watched agreed step. The follow-up after a watched step is a new conversation,
+matching M163's question count. Implementation pending.
+
 ## M185 — a customer's later-time request prompts asking for the agreed time, 2026-11-24
 
 Owner: "Yes, test both", then "Yes, add both". The role line keeps later delivery with the
