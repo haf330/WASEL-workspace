@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Conditional request with the commitment clause — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, test that". Same seven saved decisions and two Luna tries, run on the combined
+wording only. Make the request conditional, so that a yes is their commitment, and ask the driver
+to say why if they cannot. Reuse the current-prompt results. No product change. Bases: app
+`ae6aee6`, workspace `507d7e7`.
+
 ## Fold the ability check into the request — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, test it". In an isolated copy, replace the ability rule's "ask … before requesting
