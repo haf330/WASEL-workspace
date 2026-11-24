@@ -65,6 +65,14 @@ changes. Bases: app `32d76c9`, workspace `089b9c4`.
 onwards it was 0/6. M178 alone was 1/2 today, compared with 2/2 on 23 Nov. Small samples. No
 changes made. See the points-vs-notes record.
 
+## Staff actions on stopped order changes — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, build them" (AM14-AM16). On the Stopped order changes list: "Change applied" /
+"Change not applied" for a manual check (WASEL tells the merchant once); resend once or mark
+as told for an unconfirmed result message; close with a written reason for an unexpected
+error (no message). Reuse the new-order action flow and its action log. Offline tests and a
+browser check; no paid calls. Bases: app `00db576`, workspace `9371ac5`.
+
 ## Stopped order changes on the operations page — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, show them". A change job that stopped (manual check after the one lookup, a
