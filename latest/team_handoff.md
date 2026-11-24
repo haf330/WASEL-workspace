@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Arabic "35, not 20" diagnosis — 2026-11-24 (Moustafa), no fix yet
+
+Not the model: it read price 35 correctly 5 of 5. The shared price check (`check_price_context`)
+refuses a clause that starts with a price label and holds two amounts, negated or not, so
+"السعر صار 35 دولار مش 20" and "price 35 dollars, not 20" get a question; without the label
+they pass. Affects new orders too. 9 runs, USD 0.0068. Owner decision pending. See
+`experiments/order-being-sent/results.md`.
+
 ## Order being sent, step 4 live check — 2026-11-24 (Moustafa), plan done
 
 App `25289b2` (fix found by the offline dry run: a failed first change turn lost the kept

@@ -236,3 +236,24 @@ Your change wasn't used because the order for Rana Khoury wasn't created.
 
 لم يُستخدم تعديلك لأن طلب Rana Khoury لم يُنشأ.
 ```
+
+## Diagnosis: why "السعر صار 35 دولار مش 20" got a question (2026-11-24)
+
+`diagnose.py`, app `5d47e4b`, real order model, 9 runs, 25 calls, USD 0.0068.
+
+| Variant | Price changed |
+|---|---|
+| Arabic "السعر صار 35 دولار مش 20", kept while sending | 0 of 3 |
+| Same words typed after the order is shown | 0 of 2 |
+| Arabic "صار السعر 35 دولار" | 2 of 2 |
+| English "the price is 35 dollars now, not 20" | 2 of 2 |
+
+The model read the change correctly every time (price 35, USD, finished; the review also
+said "supported"). The application's own price check refused it before the summary:
+`check_price_context` in `wasel_core/intake/grounding.py` treats a clause that starts with a
+price label ("السعر", "price", "price:") and holds two amounts as ambiguous, with no exception
+for a negated amount. The model then wrote the question. Offline, free: "price 35 dollars, not
+20" and "price: 35 dollars not 20" are refused the same way; "the price is 35 dollars now, not
+20" and "صار 35 دولار مش 20" pass (no label at the start). "السعر 35 دولار و التوصيل 5 دولار"
+(price plus delivery) is also refused, which may be right. The kept-change path is not involved;
+the check is shared with new orders. No fix made.

@@ -59,6 +59,10 @@ while sending (3 tries), the same words typed after the order is shown (2), Arab
 "مش 20" (2), and English "35 dollars now, not 20" (2). Cap USD 0.05, expected about USD 0.015.
 Bases: app `5d47e4b`, workspace `288d343`.
 
+**Result:** 9 runs, USD 0.0068. Arabic with "مش 20" changed 0 of 5; without it 2 of 2; English
+2 of 2. The model's reading was right each time; the code price check refuses a labelled clause
+with two amounts. Confirmed offline on English "price 35 dollars, not 20". No fix.
+
 ## Order being sent, step 4 live check — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, run step 4". Three invented chats in `experiments/order-being-sent/`: price
