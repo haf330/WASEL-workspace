@@ -51,6 +51,14 @@ Reuse the current-prompt guard results. No product change. Bases: app `b94db8a`,
 change loses the availability confirmation (0/2) and the van-breakdown report (0/2), which
 asked about a scheduled attempt. No app change.
 
+## Arabic "35, not 20" question — intention, 2026-11-24 (Moustafa)
+
+Owner: "Yes, look into it". Diagnosis only, no product change. Replay the change turn with
+the real order model and log each call (order reading, review): the live Arabic wording kept
+while sending (3 tries), the same words typed after the order is shown (2), Arabic without
+"مش 20" (2), and English "35 dollars now, not 20" (2). Cap USD 0.05, expected about USD 0.015.
+Bases: app `5d47e4b`, workspace `288d343`.
+
 ## Order being sent, step 4 live check — intention, 2026-11-24 (Moustafa)
 
 Owner: "Yes, run step 4". Three invented chats in `experiments/order-being-sent/`: price
