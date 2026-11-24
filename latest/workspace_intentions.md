@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Ask "will you" when asking someone to take a step — intention, 2026-11-24 (haf330)
+
+Owner: "Yes, test it" (after M188). In an isolated copy, add one general line to the role section:
+when asking someone to take a step, ask whether they will take it, not whether they can. Replay
+the saved merchant-says-ok "Can you try delivery then?" decision, the window-known decision, two
+openings, wrong-entrance, the van breakdown and availability. Two Luna tries each. No product
+change. Bases: app `27c7578`, workspace `3871517`.
+
 ## Uncontactable people and the story timing tie — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix those two". (1) `ask` should not offer a person the case has no contact for,
