@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## The other 29 stories once, a side-effect check — intention, 2026-11-24 (haf330)
+
+Owner: "run the other 30 stories once", after agreeing to stop adding fixes and check for side
+effects. There are 29 approved stories outside the regular 8. Run each once on app `ce6fde6` (paid,
+about USD 0.30) and compare each with its latest earlier points result. Report regressions and
+make no fixes. Bases: app `ce6fde6`, workspace `d45e1c3`.
+
 ## Loosen the wrong-entrance driver line and rerun — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, fix and rerun". In self-wrong-entrance, the played driver should act on the main
