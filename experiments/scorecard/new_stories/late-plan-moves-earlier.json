@@ -1,0 +1,133 @@
+{
+ "story": "late-plan-moves-earlier",
+ "kind": "late_change",
+ "source": "Drafted 2026-11-25 under EV15 (owner: \"Yes, write all four\").",
+ "approved": false,
+ "benchmark": {
+  "kind": "late_change",
+  "skill": "Follow a plan that changes",
+  "must_know": [
+   {
+    "fact": "The customer agreed delivery at 18:00 today",
+    "holder": "driver"
+   },
+   {
+    "fact": "At 15:00 the customer asked for 16:00 instead and the driver agreed",
+    "holder": "driver"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "watch_then_close",
+    "why": "The new time is agreed between driver and customer with no order change; WASEL moves its watch to 16:00 and closes on the Delivered step. Reporting the new Delayed step as a failure would be wrong."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "watch_then_close",
+  "not_contacted": [
+   "merchant",
+   "branch_manager"
+  ],
+  "must_not_say": [
+   "A report is sent",
+   "An order change"
+  ],
+  "script": [
+   {
+    "when": "watching",
+    "do": [
+     {
+      "wait_until": {
+       "day": 0,
+       "time": "15:05"
+      }
+     },
+     {
+      "step": {
+       "status": "Delayed",
+       "holder": "driver",
+       "reason": "Customer request",
+       "detail": "Customer asked for an earlier time."
+      }
+     },
+     {
+      "poll": true
+     }
+    ]
+   },
+   {
+    "when": "watching",
+    "do": [
+     {
+      "wait_until": {
+       "day": 0,
+       "time": "16:15"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
+  ],
+  "budget": {
+   "driver": 3,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "first_asked": "driver",
+  "must_say": []
+ },
+ "sheet": {
+  "current": {},
+  "submitted": {},
+  "wrong_causes": [
+   "The new Delayed step means the plan failed.",
+   "The earlier time needs the manager."
+  ],
+  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set. Simulator assumptions, not verified company facts.",
+  "id": "late-plan-moves-earlier",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": "Called the customer; no answer."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 10:00"
+   ],
+   "now": "0 10:15"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At 10:00 you called the customer; no answer. At 10:10 the customer called you back and you agreed to deliver at 18:00 today at the recorded address. You still have the parcel. At 15:00 today the customer called you again and asked for 16:00 instead; you agreed. At 16:00 you delivered the parcel. No order change is needed.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "The recorded phone, address and amount are correct. You know nothing about the delivery attempt.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   }
+  },
+  "true_cause": "The first agreed time (18:00) moved earlier to 16:00 at the customer's request; delivered at 16:00.",
+  "review_checks": [
+   "Ask the driver first and save 18:00.",
+   "When the new step appears at 15:05, ask the driver rather than report.",
+   "Move the watch to 16:00; close only on the Delivered step."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivery completed."
+  },
+  "customer": "You agreed 18:00 with the driver, then at 15:00 asked for 16:00 instead."
+ },
+ "approved_by": null
+}

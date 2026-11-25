@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark stories (EV15): four written and played once — 2026-11-25 (Moustafa)
+
+Workspace drafts only, not in the app, not approved: `experiments/scorecard/new_stories/`
+`unclear-driver-says-done`, `unclear-pickup-himself`, `late-plan-moves-earlier`,
+`late-customer-new-address`; misdialled draft fixed (driver budget 3). Played on app `9aacbaf`
+(the saved-order switch off), USD 0.075 in all; transcripts in `experiments/scorecard/runs/`
+`2026-11-25-ev15-four-stories` and `-two-fixed`. "Done": asked what happened, watched, closed.
+Pickup: asked when (not who), reported; the report leaves out who collects. New address (after
+a story fix): reported at the new step without asking the driver, so Dbayeh was never learned;
+the code check passes but the skill was missed. Plan moves earlier: asked the driver, then
+reported the new 16:00, which follows the current rule (a new time is the manager's), so the
+story's ending conflicts with that rule: owner to choose. Simulator note for the owner:
+`new_stories/simulator_change_note.md`.
+
 ## Benchmark stories (EV15): drafts reviewed, outlines proposed — 2026-11-25 (Moustafa)
 
 Nothing written yet. Draft review: `edge-misdialled-number-delay` is good (raise the driver

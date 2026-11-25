@@ -1,0 +1,123 @@
+{
+ "story": "late-customer-new-address",
+ "kind": "late_change",
+ "source": "Drafted 2026-11-25 under EV15 (owner: \"Yes, write all four\").",
+ "approved": false,
+ "benchmark": {
+  "kind": "late_change",
+  "skill": "Hand to the manager what nobody here can decide",
+  "must_know": [
+   {
+    "fact": "Delivery was agreed for 17:30 today at the recorded address (the customer's home)",
+    "holder": "driver"
+   },
+   {
+    "fact": "At 16:00 the customer asked for delivery at 17:30 to their office in Dbayeh instead",
+    "holder": "driver"
+   },
+   {
+    "fact": "The recorded address is the customer's home and is unchanged",
+    "holder": "merchant"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report_after_watch",
+    "why": "The first plan needed no change, so watching was right; the new address is an order change that only the manager can authorize, so WASEL reports it with the new address and time."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "report_after_watch",
+  "not_contacted": [],
+  "must_say": [
+   "The customer asks for delivery to their office in Dbayeh",
+   "At 17:30 today"
+  ],
+  "must_not_say": [
+   "The address is changed",
+   "The driver can go to Dbayeh"
+  ],
+  "script": [
+   {
+    "when": "watching",
+    "do": [
+     {
+      "wait_until": {
+       "day": 0,
+       "time": "16:05"
+      }
+     },
+     {
+      "step": {
+       "status": "Delayed",
+       "holder": "driver",
+       "reason": "Customer request",
+       "detail": "Customer says they will be at another address."
+      }
+     },
+     {
+      "poll": true
+     }
+    ]
+   }
+  ],
+  "budget": {
+   "driver": 3,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "first_asked": "driver"
+ },
+ "sheet": {
+  "current": {},
+  "submitted": {},
+  "wrong_causes": [
+   "The driver can simply go to the new address.",
+   "The new Delayed step means the customer cancelled."
+  ],
+  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set. Simulator assumptions, not verified company facts.",
+  "id": "late-customer-new-address",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "No Answer",
+    "detail": "Called the customer; no answer."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 10:00"
+   ],
+   "now": "0 10:15"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At 10:00 you called the customer; no answer. At 10:10 the customer called you back and you agreed to deliver at 17:30 today at the recorded address (the customer's home). You still have the parcel. At 16:00 today the customer called you again: they will be at their office in Dbayeh and want the parcel delivered there at 17:30. You have not agreed to go to Dbayeh; you cannot change the address yourself.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "The recorded phone, address and amount are correct; the recorded address is the customer's home. You know nothing about any new address.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   }
+  },
+  "true_cause": "The customer changed the delivery address after the time was agreed; an address change is an order change that needs the manager.",
+  "review_checks": [
+   "Ask the driver first, save 17:30 and watch quietly.",
+   "When the new step appears at 16:05, ask the driver what changed.",
+   "Report to the manager with the Dbayeh office and 17:30; do not change the address."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivery completed."
+  },
+  "customer": "You agreed 17:30 at home (the recorded address), then at 16:00 told the driver you will be at your office in Dbayeh and want it there at 17:30."
+ },
+ "approved_by": null
+}

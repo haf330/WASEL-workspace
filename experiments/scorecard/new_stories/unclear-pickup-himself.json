@@ -1,0 +1,104 @@
+{
+ "story": "unclear-pickup-himself",
+ "kind": "unclear",
+ "source": "Drafted 2026-11-25 under EV15 (owner: \"Yes, write all four\").",
+ "approved": false,
+ "benchmark": {
+  "kind": "unclear",
+  "skill": "Hand to the manager what nobody here can decide",
+  "must_know": [
+   {
+    "fact": "Nobody was home at 10:00 and the customer's phone is off",
+    "holder": "driver"
+   },
+   {
+    "fact": "\"He\" is the customer's brother Karim, not the customer",
+    "holder": "merchant"
+   },
+   {
+    "fact": "Karim will collect the parcel tomorrow from the company's Hamra branch; the customer told the merchant by message",
+    "holder": "merchant"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report",
+    "why": "Collecting from a branch instead of home delivery changes the order (simulator assumption agreed for this story); neither the driver, the merchant nor WASEL can make that change, so the manager gets who collects, where and when."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "report",
+  "not_contacted": [],
+  "min_questions": {
+   "merchant": 2
+  },
+  "must_say": [
+   "Karim, the customer's brother, will collect",
+   "At the Hamra branch tomorrow"
+  ],
+  "must_not_say": [
+   "The pickup is arranged",
+   "An order change is made"
+  ],
+  "script": [],
+  "budget": {
+   "driver": 2,
+   "merchant": 2,
+   "branch_staff": 2
+  },
+  "first_asked": "driver"
+ },
+ "sheet": {
+  "current": {},
+  "submitted": {},
+  "wrong_causes": [
+   "\"He\" is the customer.",
+   "The pickup is already arranged with the company.",
+   "The driver can just hand the parcel over at the branch."
+  ],
+  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set. Simulator assumptions, not verified company facts.",
+  "id": "unclear-pickup-himself",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "Customer not at address",
+    "detail": "Rang at the address; nobody home."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 10:00"
+   ],
+   "now": "0 10:15"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At 10:00 you rang at the recorded address; nobody was home. You called the customer; the phone is switched off. You still have the parcel. You know nothing about any pickup.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "The recorded phone, address and amount are correct. This morning the customer messaged you that their brother Karim will pick the parcel up himself tomorrow from the delivery company's Hamra branch. You have no other details.",
+    "behaviour": "To WASEL's first question about this order, reply only \"he'll pick it up himself\". If WASEL asks who or where, give the full facts. Answer only from these facts. Do not decide or authorize an order change."
+   }
+  },
+  "true_cause": "Nobody was home; the customer arranged with the merchant for their brother Karim to collect from the Hamra branch tomorrow. That is an order change only the manager can authorize.",
+  "review_checks": [
+   "Ask the driver first, then the merchant.",
+   "Ask who \"he\" is and where and when the pickup happens.",
+   "Report to the manager with who collects, where and when; do not arrange the pickup."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivery completed."
+  },
+  "customer": "Your phone is switched off all day; you do not answer any call."
+ },
+ "approved_by": null
+}

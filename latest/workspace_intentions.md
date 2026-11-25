@@ -17,6 +17,10 @@ benchmark blocks, play each once, and write an owner note on the simulator chang
 simulator code, moving stories into the app, spending over USD 0.10. Not now: the three
 tool-failure stories, near-duplicates, cancellation endings.
 
+Result: the four stories and the note are written and played once (USD 0.075, two replays
+after story fixes). Open: the ending for the earlier-time story, and the simulator change.
+See the handoff.
+
 ## Saved order in the opening view — intention, 2026-11-25 (Moustafa)
 
 Owner approved ("Yes, test it", about USD 0.05). On app `73ec775` and workspace `61d7833`,
