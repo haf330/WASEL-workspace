@@ -22,6 +22,10 @@ agent can already handle, what the existing geography connector can support, and
 what would justify an agent tool. Record a recommendation and the evidence needed
 for a build decision.
 
+Result: the public Google batch, offline parser/bridge probe and 68 mocked tests are
+recorded in the M191 discussion. Native intake is a channel change. Short-link lookup
+is viable as a bounded pilot, with point fidelity and model data handling still to verify.
+
 ## Dashboard by space (EV19) — intention, 2026-11-25 (haf330)
 
 Owner agreed EV19 ("make gauges, charts, timelines and such informative and fun"). On app

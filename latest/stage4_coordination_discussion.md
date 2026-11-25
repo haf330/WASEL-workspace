@@ -33,6 +33,82 @@ Decided:
   the driver which address or pin they followed and acknowledge the obstacle already reported.
   Confirm the destination before asking them to try again.
 
+### Maps links and native WhatsApp pins — evaluation, 2026-11-25
+
+**Recommendation.** Carry a pin into the case as evidence from the person who sent it. Support
+native static pins and explicit coordinate URLs in the channel and case record. Keep a pasted
+link intact. Pilot an optional Maps lookup for opaque links where understanding their target
+could change the next action. This is a proposal for the build decision.
+
+**Current behavior.** An offline probe on app `63cbf51` preserved a pasted link and its reply
+reference. The Meta test bridge classifies a native location as unsupported. Meta supplies
+latitude and longitude, plus optional name and address. The proposed Frinzo adapter accepts
+text and button choices and leaves other kinds to staff. A Talabetak/Frinzo sample is still
+needed. Coordination order details carry a text address, so a resolved point alone cannot
+establish a match to the record.
+[Meta location payload](https://developers.facebook.com/docs/whatsapp/guides/interactive-messages/?locale=es_ES)
+
+**Existing code and edge cases.** Intake geography already parses explicit coordinate
+queries, rejects viewport centers and sends supported place links to Google's fixed
+`resolveMapsUrls` endpoint. The follow-on provider calls can return geographic evidence.
+The offline probe found that the current parser accepts missing `api=1` and uses the
+coordinate query even when `query_place_id` is present. Google's documented search format
+requires `api=1` and prioritizes a resolvable Place ID. Require the documented form or an
+independently verified legacy form and honor the Place ID before reusing the parser for
+coordination. The relevant Maps/WhatsApp suites passed 68 mocked tests.
+[Maps URL syntax](https://developers.google.com/maps/documentation/urls/get-started)
+
+**Provider probe.** One documented no-charge `resolveMapsUrls` request with six public
+URLs returned Place IDs for two Lebanese location shares, two shares published as dropped
+pins, and the documented coordinate search. The viewport example returned per-item
+error 3. This establishes access and the response shape for the tested URLs. The probe
+stopped at Place IDs. Exact point preservation, real driver links and coverage in Lebanon
+need their own verification. Place Details or reverse geocoding is a separate request.
+[Resolution API](https://developers.google.com/maps/ai/maps-experience-agent-tools/resolution-api)
+
+| Probe input | Result | Public reference |
+| --- | --- | --- |
+| USJ campus share and Galerie Vanlian location share | Place ID for each | [USJ](https://usj.edu.lb/fr/a_venir/lancement-du-diplome-universitaire-en-engagement-civique-et-demarche-citoyenne) · [Galerie Vanlian](https://galerievanlian.com/faqs/) |
+| New Mexico parking pin and Denbighshire meeting pin | Place ID for each | [State Land Office](https://www.nmstatelands.org/wp-content/uploads/2023/11/2023_ChristmasTreePermit_PDF.pdf) · [County Council](https://www.denbighshire.gov.uk/en/news/news-detail.aspx?article=64adcb3a-6107-4fad-a069-7e9b703a1341) |
+| Coordinate search and viewport example | Place ID for search, error 3 for viewport | [Google Maps URL examples](https://developers.google.com/maps/documentation/urls/get-started) |
+
+**Approaches.** Scores are judgments about fit for this increment.
+
+| Approach | Fit | Reason |
+| --- | --- | --- |
+| Preserve and relay a confirmed link, asking what it represents when unclear | 8/10 now | Useful before lookup exists. Preserves what the person gave WASEL and leaves an opaque link unread. |
+| Normalize a native static pin or explicit coordinate URL in code | 9/10 | Captures the exact point without a model or provider call. Retain the original message, sender and reply reference. The test bridge is enough to start. |
+| One read-only lookup by inbound case message or link reference | 8/10 for a pilot | Resolves supported short links. Use the existing bounded connector and return the link's supported result or unresolved status. Offer it only when the result could change the next step. |
+| Look up every link or give the agent a browser | 2/10 | Every link would add processing even when the conversation already tells us what it means. Official supported lookup avoids depending on a browser, redirects and webpage structure. |
+
+For a quick test, the Meta bridge can render a static pin as a Maps coordinate URL in the
+existing text path. For shared case records, keep an optional typed location on the inbound
+message so the coordinates and their source survive relay. A lookup tool can take an
+existing case message reference and resolve a supported link from that message. Keep place
+labels from a provider distinct from words supplied by a participant.
+
+**Use in M191.** A pin can be where the driver tried, where they are now or the destination
+the customer intends. Use the driver's explanation or their reply to a specific question.
+Ask one focused question if the meaning is unclear. Record a pin from a failed attempt as
+the point the driver tried. Keep the driver-to-customer step and only use
+the merchant if the driver cannot get the answer. Relay the confirmed destination verbatim
+or render a link from its exact coordinates. A confirmed different address goes to the
+Branch Manager. Reverse geocoding can supply a nearby address label where it helps, and
+Google describes it as an estimate. It cannot supply the customer's confirmation.
+[Google reverse geocoding](https://developers.google.com/maps/documentation/geocoding/reverse-geocoding)
+
+**Test before wiring the tool.** Use signed Meta fixtures with a static pin and a pasted
+link, including a reply from a driver with two open orders. Check source, point and
+reply attribution, and replay an old attempted pin and a confirmed same-address pin.
+Then sample phone-generated short links for named places and dropped points, with known
+control coordinates, plus an expired or unresolvable link. Compare accuracy and repeat
+contacts against the simple capture-and-clarify flow. Only expose provider content to the
+agent after verifying the actual model routes, trace retention and presentation against
+Google's data-handling and attribution requirements. Current coordination settings do
+not establish that compatibility. Start with public or invented inputs and send only the
+location reference to the lookup.
+[Google Maps Experience agent tools requirements](https://developers.google.com/maps/ai/maps-experience-agent-tools#policies_and_terms_of_service)
+
 ## M190 — cancellations are worked like delays; the manager approves and lifts, 2026-11-25
 
 Owner (haf330): "the only difference between cancellations and delays is that in cancellations,

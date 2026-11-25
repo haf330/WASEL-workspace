@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M191 pin intake and lookup evaluation — 2026-11-25 (Moustafa)
+
+App `63cbf51`. Native Meta pins need channel intake. Pasted links already enter as text.
+Intake geography has a coordinate parser and official short-link resolver. A live public
+batch returned Place IDs for all four short shares, including two published as dropped
+pins. Exact point fidelity needs verification. Offline, the parser used fallback coordinates
+even with a Place ID present. Recommend preserving the sender's pin and its case context
+first, then piloting a read-only lookup for relevant opaque links. See the M191 evaluation
+in `stage4_coordination_discussion.md` for the approach comparison and test criteria.
+
 ## M191 asked where the driver went — 2026-11-25 (Moustafa)
 
 App `34aecc9` adds the prompt to ask which address or pin the driver followed. In both

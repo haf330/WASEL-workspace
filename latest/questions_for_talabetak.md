@@ -454,6 +454,10 @@ account access, existing-number use, external assignment visibility, staff-messa
 events, or inbound typing signals. See [the sourced assessment](frinzo_integration_research_2026-11-17.md).
 Which features are enabled for Talabetak, and can we obtain the API/event documentation
 and sample messages? How should customer service and WASEL hand conversations over?
+For delivery locations, please include one sanitized Frinzo inbound event for a driver
+forwarding a native WhatsApp location pin and one for a pasted Maps link. Do the events
+retain the coordinates or text, sender, message ID and reference to the message answered?
+Does the order API provide a confirmed pin alongside the address text?
 
 **Contacting people.** The owner reports the agent may message merchants, drivers and
 Branch Managers. Through which channels and numbers, and with what limits? Is there a
