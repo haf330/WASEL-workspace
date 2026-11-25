@@ -24,8 +24,11 @@ App `a8d315b`, run `c1902457`, about USD 0.044; transcripts in
 `experiments/scorecard/runs/m190-live-check/`, drafts in `experiments/scorecard/m190_stories/`.
 Plan → yes → follow-through → close worked once (old-number draft). The postponed draft
 over-asked and reported without a plan. Owner then chose a yes/no last line for plan reports only (app
-`e90caee`, 3,100 offline tests). Open: the known cut-off sentence showed again in
-no-answer-bad-hour.
+`e90caee`, 3,100 offline tests). The cut-off sentence is fixed in app `19be725`:
+the provider enforced the 160-character limit by stopping the text mid-sentence (both saved
+cases end at exactly 160). The coordination models now send each limit as words; our validation
+sends an over-long answer back to be shortened. Offline tests pass; not yet seen live. The older
+"If you can't, please ." case was not saved, so its cause is unchecked.
 
 ## M190 built: cancellations worked like delays — 2026-11-25 (haf330)
 
