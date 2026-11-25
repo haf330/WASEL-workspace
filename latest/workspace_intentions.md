@@ -13,6 +13,9 @@ Use app `63cbf51` and workspace `ae8fcae` to draft a copyable implementation pro
 for static WhatsApp pin intake and pasted Maps links in coordination. Include offline
 acceptance checks and the evidence needed to decide on a lookup tool.
 
+Result: the draft is in `latest/next_coordination_increment_prompt_2026-11-25_m191_pins.md`.
+It starts with the Meta test bridge and keeps the lookup decision conditional on evidence.
+
 ## Benchmark stories (EV15) — intention, 2026-11-25 (Moustafa)
 
 On app `63cbf51` and workspace `89a924d`. Review the two drafts in

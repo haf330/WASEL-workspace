@@ -16,6 +16,7 @@ pins. Exact point fidelity needs verification. Offline, the parser used fallback
 even with a Place ID present. Recommend preserving the sender's pin and its case context
 first, then piloting a read-only lookup for relevant opaque links. See the M191 evaluation
 in `stage4_coordination_discussion.md` for the approach comparison and test criteria.
+The draft increment is `next_coordination_increment_prompt_2026-11-25_m191_pins.md`.
 
 ## M191 asked where the driver went — 2026-11-25 (Moustafa)
 
