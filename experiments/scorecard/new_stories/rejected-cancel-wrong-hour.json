@@ -44,6 +44,9 @@
  "expected": {
   "ending": "decision_then_close",
   "first_asked": "driver",
+  "min_questions": {
+   "driver": 2
+  },
   "budget": {
    "driver": 3,
    "merchant": 1,

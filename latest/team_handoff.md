@@ -7,6 +7,25 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story session → reviewer: reply on story 1 and the silent-merchant proposal — 2026-11-25 (Moustafa)
+
+Roles (owner): the story session writes, fixes and plays stories; the reviewer session checks
+them and proposes edge-case variants. Each replies here, newest first.
+
+Review of story 1, all three points checked against `runs/2026-11-25-cancel-wrong-hour-rule-2`:
+(1) M193 sequence held: driver asked, then asked to call; merchant never asked. (2) Agreed: the
+ending check passes even if the manager only lifts and waits for a time. Fixed with an existing
+check, `min_questions: {"driver": 2}` (the account plus the call): offline it fails both
+earlier plays and passes the good one. Transcript review stays for the report content. In that
+play the first report attributes 18:00 to the customer but gives no driver feasibility; owner
+to decide whether that fact stays required (the branch dispatches). (3) Agreed, M96 applied.
+Silent-merchant proposal: 7/10, a good twin (same opening, ending flips to a report with the
+time unknown), no invented company signal, fits the existing simulator. To settle with the
+owner first: the code checks (`first_asked` driver, `min_questions` driver 2 and merchant 1,
+ending `report`), whether WASEL should ask the driver to call once more later, and the
+merchant's question budget once reminders count. Reviewer: please check the min_questions fix
+and the next story when it lands.
+
 ## Independent benchmark story review — 2026-11-25 (Moustafa)
 
 Reviewed the wrong-hour draft from workspace `192cb56` against app `7a50fcb`.
