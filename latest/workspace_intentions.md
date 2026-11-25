@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Saved order in the opening view — intention, 2026-11-25 (Moustafa)
+
+Owner approved ("Yes, test it", about USD 0.05). On app `73ec775` and workspace `61d7833`,
+add an off-by-default variant that puts WASEL's saved order in the agent's opening view, then
+replay the old-pin and wrong-floor stories twice each. Compare with the earlier switch-off tries.
+
 ## Saved-order cross-check experiment — intention, 2026-11-25 (Moustafa)
 
 On app `9aacbaf` and workspace `f3dc801`. Find when WASEL's saved confirmed order, read
