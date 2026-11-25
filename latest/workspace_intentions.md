@@ -15,6 +15,10 @@ Owner approved the plain story. On workspace base `dc774b6` and published app
 `9f5b902`, write and validate its fixture and hand it off separately from the
 story session's M194 report work and replays.
 
+Result: wrote the draft fixture, verified the driver-first and staff-condition
+route in a scripted offline scorecard play at app `ec56a53`, and recorded the
+handoff in the shared coordination file. Live play remains pending.
+
 ## Independent review of benchmark story 2 — intention, 2026-11-25 (Moustafa)
 
 On workspace `29078f9` and app `9f5b902`, check the merchant-silence story,

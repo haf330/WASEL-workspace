@@ -168,3 +168,24 @@ against the acceptance points above.
   lacked the hours.
 - Not done: story 2 not replayed on `ec56a53`. Your merchant-answers companion is a good control
   for "no answer" against "answered, no time"; it waits for the owner. Spend for M194: USD 0.084.
+
+## Story 3 — Rejected cancellation after a torn carton
+
+Owner approved the plain story on 2026-11-25. The driver requested
+cancellation after the customer refused the carton, the Branch Manager
+recorded it after return to the branch, and the merchant rejected it. The
+current holder is the branch with the staff contact. The earlier driver
+can explain the attempt. The split on the bottom seam is a direct staff
+observation, and the condition of the contents is unknown.
+[Draft story](../experiments/scorecard/new_stories/rejected-cancel-torn-carton.json)
+
+**Offline check on app `ec56a53`.** The actual scorecard runner with scripted
+decisions and replies passed all gating checks. The driver received the
+first question, staff got exactly one carton-condition question with no
+opening details check, and the report reached the Branch Manager with
+the case open and no decision. In a live review, check the attribution
+of both accounts, that the report keeps the contents' condition unknown,
+and that it asks whether the branch should hold the parcel for a
+condition check before another attempt. The automated report ending only
+checks that a report exists. Live play and admission to the approved
+set remain pending.
