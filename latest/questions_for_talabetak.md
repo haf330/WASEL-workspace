@@ -527,6 +527,11 @@ location) from the customer directly, without the merchant. Is that so for every
 driver see the customer's number in the driver app, and may a driver share a location the customer
 sent? WASEL's coordination agent currently asks the merchant first for a missing delivery detail.
 
+**Settled in part, 2026-11-25 (Moustafa):** Talabetak's workflow says, "Driver contacts customers
+and attempts delivery." So the driver arranges delivery with the customer. This is common practice,
+not a blocker; check the exact limits when Talabetak answers. Still open: the number in the driver
+app, and sharing a customer's location.
+
 ### Who can lift a cancel request? — 2026-11-25
 
 Owner decision M190: when the people involved can settle a rejected cancellation, WASEL hands the
