@@ -189,6 +189,15 @@ Result: the public Google batch, offline parser/bridge probe and 68 mocked tests
 recorded in the M191 discussion. Native intake is a channel change. Short-link lookup
 is viable as a bounded pilot, with point fidelity and model data handling still to verify.
 
+## Grader sign-in and playground (GA1–GA4) — intention, 2026-11-25 (haf330)
+
+Owner: "let's work on the sign in then and a polished playground inside the dashboard". On app
+`ec56a53` (workspace `bad9dd26`), decisions in `latest/grader_access_2026-11-25.md`: sign-in with staff
+and grader roles, on only by a hosted setting; the grader account (password in the repo) uses the
+playground and views every page with forbidden buttons hidden; its own invented shop per session;
+spending alerted only. Playground moves into the dashboard menu with guided scenarios. Offline
+tests and browser checks; no paid run without the owner; hosting itself is a later step.
+
 ## Dashboard by space (EV19) — intention, 2026-11-25 (haf330)
 
 Owner agreed EV19 ("make gauges, charts, timelines and such informative and fun"). On app

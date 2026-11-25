@@ -1,0 +1,21 @@
+# Grader access: sign-in and playground — 2026-11-25 (haf330 with the owner)
+
+Context: the repository is shared with course graders, and the showcase must run on the
+simulator alone. The owner wants a hosted service with a sign-in and a polished playground in the
+dashboard, with a grader test account given in the repository. Hosting (Azure for Students) is a
+separate step, not started.
+
+## Decisions
+
+- **GA1 (owner, 2026-11-25).** The grader account may use the playground and view every
+  dashboard page, plus "everything needed by the grader"; owner: "the grader should not feel the
+  need to press any button we forbid them from using". So forbidden controls are hidden for
+  graders, not shown disabled. Admin actions (switches, releases, marking reviewed, staff actions
+  on cases, ratings) stay with staff accounts, whose passwords stay out of the repository.
+- **GA2 (owner, 2026-11-25: "Alert only").** No hard spending cap for grader use; spending is
+  alerted only (the existing USD 2 per hour alert). Accepted risk: anyone holding the repository
+  can sign in and make paid model calls until the account is changed.
+- **GA3 (owner, 2026-11-25).** Each grader sign-in session gets its own invented shop (merchant,
+  driver, manager), so graders never see or disturb each other's chats; the dashboard shows all.
+- **GA4 (owner, 2026-11-25).** Sign-in applies only on the hosted service (a setting); a local run
+  stays local-only with no sign-in, so the README's local demo is unchanged.
