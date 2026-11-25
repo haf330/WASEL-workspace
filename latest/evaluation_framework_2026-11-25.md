@@ -133,6 +133,17 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   (judge). Scores: time from a missed step to action, reminders while watching, time from
   decision to close. Thin: 3 stories test change over time; the dataset step adds some for F3.
   Grading by step is complete; the whole run keeps "not stuck" (gate) and cost and time (scores).
+- **EV11 (owner, 2026-11-25).** "people grading will be handed to moustafa, we don't have time to
+  be both grading and agreed on the trust (of course the ones that still apply with only 1
+  human)". One human grader, Moustafa. Answer key: about 50 saved conversations (agent 0.1's 37
+  plus failing tries from earlier local runs, about half with a real fault), graded on the step
+  sheets, gates only, after each story has its must-know facts and accepted endings. Judge: a
+  different, stronger model than the agent's; improved by general wording changes only; 15
+  conversations held back for the final check. Trusted on a gate when, on the held-back set, it
+  agrees with Moustafa at least 90% and passes at most 1 case he failed. The person-to-person
+  agreement target is dropped (one rater); this is a stated limitation of the card. Each release:
+  Moustafa checks every judge failure and 5 random passes; agreement is shown; below target means
+  recalibrate. Calibration runs are paid and need the owner's go-ahead.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
@@ -145,7 +156,8 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
    watch an agreed step; wait for a reply; hand to staff; close on a company step.
 5. **What is success?** EV3 sections; criteria per story to be written with people.
 6. **Limitations?** Draft: invented stories; model-played people; no real company system or
-   failures; one human rater so far; one try per story so far.
+   failures; one human grader (EV11), so no check of people against each other; one try per story
+   so far.
 
 ## Testing agenda (discussion continues in a new session)
 
