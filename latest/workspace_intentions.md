@@ -17,6 +17,14 @@ Result at app `a8d315b`: Added a scorecard gate on the first recognized location
 tries split on that gate and neither surfaced the pin. The handoff and run folder record
 the fallback and relay evidence.
 
+## M190 live check — intention, 2026-11-25 (haf330)
+
+Owner: "Yes, run 2–3". One paid try each on app `a8d315b`: two drafts in
+`experiments/scorecard/m190_stories/` (copies of phone-driver-used-old-number and
+refused-really-postponed where a plan is in reach, the manager says yes and the record later
+shows delivery; ending decision_then_close) and the approved no-answer-bad-hour unchanged (no
+plan fits; it should still report). Drafts stay out of the app folder.
+
 ## M190 cancellations worked like delays — implementation intention, 2026-11-25 (haf330)
 
 Build M190 in the points design on app `944d87a` (workspace `c428864`). The cancellation card
