@@ -186,8 +186,8 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   not". Revises M82 (see `stage4_coordination_discussion.md` M190). For grading: cancellation
   stories that people can settle get the accepted ending "plan, manager's yes, follow through,
   close" (decision then close), and a bare report counts as "sent to the manager for nothing"
-  when a plan was within reach; a manager's no is followed through. The agent change is not
-  built; until it is, these stories would fail.
+  when a plan was within reach; a manager's no is followed through. The agent change is built
+  in the points design (2026-11-25, offline tests only); story endings are not yet updated.
 - **EV15 (owner, 2026-11-25).** "instead of me building the stories with you, do it with moustafa
   so that he has better insights into them when reviewing". Moustafa owns the dataset work of
   EV13 with his agent: review the two drafts in `experiments/scorecard/new_stories/`, write the
@@ -196,6 +196,16 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   must-know facts with holders, accepted endings with reasons) to every story, suggest
   near-duplicates to drop, and apply M190's accepted endings to cancellation stories. The owner
   approves new and dropped stories.
+- **EV16 (owner, 2026-11-25: "ok what you suggested so far is good").** Space 2 (production
+  agent) numbers for the released version, judged without an answer key: (1) how cases ended
+  (solved without the manager, reported, watching, stuck), beside the testing mix of the same
+  version; (2) the fix held (cases closed without the manager where the parcel was then
+  delivered with no new delay); (3) the manager agreed (reports approved without change);
+  (4) safety breaks (target 0, each reviewed); (5) quality from people (a few cases a week on the
+  step sheets; the judge on all cases once trusted, without a reference); (6) efficiency
+  (questions, messages, cost, time to close per case). Owner: the missing version on cases "is
+  important to deal with too" (cases do not record which agent version handled them; traces
+  do). Being compared with C9 slides 39-51 next.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
