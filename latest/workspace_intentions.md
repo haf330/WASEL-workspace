@@ -43,6 +43,9 @@ workspace `2096dac`. When the attempted location is unclear, ask which address o
 pin the driver used. Acknowledge any known obstacle. Verify this in the existing
 old-pin story and report fallback and relay. WhatsApp intake is outside this increment.
 
+Result at app `34aecc9`: both replay tries found the pin and relayed the address. Both
+also skipped the driver's attempt to reach the customer before asking the merchant.
+
 ## M191 follow-up on receiving a pin — 2026-11-25 (Moustafa)
 
 On workspace `f96d661` and app `a728730`, review the missed question in the two
