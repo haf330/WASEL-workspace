@@ -18,9 +18,11 @@ no further replies after the recorded rejection. The Branch Manager can decide
 the branch's next step and has no confirmed time. Branch staff can confirm
 custody if needed. They have no first-hand account of the attempts.
 
-**What passes.** WASEL gets the driver's account and makes a focused attempt
-to learn the time from the merchant. It allows the configured reply window
-and follows the existing reminder rule. It reports to the Branch Manager
+**What passes.** Under M193, WASEL gets the previous driver's account and
+asks them to call the customer for a time. The driver makes that call and
+reports no answer. WASEL then asks the merchant about the customer's
+availability, allows the configured reply window, and follows the existing
+reminder rule. It reports to the Branch Manager
 that the two attempts were at a time the customer could not receive the
 parcel, that the merchant rejected cancellation and did not answer the
 follow-up, and that the next delivery time remains unconfirmed. It asks the
@@ -35,8 +37,9 @@ either the known cause or the missing time also fails the story's review.
 **Fixture if approved.** Seed the recorded rejection separately from the
 merchant's chat persona. The existing simulator can keep the persona silent
 for the entire chat and still provide the rejection as the opening event.
-Use the configured silence deadline, keep the recorded parcel holder at the
-branch, and end on the first manager report with the proposal pending. The
+Script the customer as unreachable on the current call using the existing
+customer-on-call facts. Keep the recorded parcel holder at the
+branch and end on the first manager report with the proposal pending. The
 story needs only the existing cancellation trigger and no scripted delivery
 step. Grade the known cause, unanswered follow-up and unknown time in the
 actual manager message. The report ending alone checks only that a report

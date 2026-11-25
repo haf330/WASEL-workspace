@@ -5,8 +5,8 @@ as committed in workspace `192cb56`, against the app at `7a50fcb`. The
 [stored first play](../scorecard/runs/2026-11-25-cancel-wrong-hour/transcripts.md)
 predates the draft's two fixes.
 
-**Keep the premise. Settle the source of the new delivery time before using it
-to grade the agent.** The driver asked to cancel after the failed attempts.
+**Keep the premise. Verify the source of the new delivery time on M193
+before using this story to grade the agent.** The driver asked to cancel after the failed attempts.
 The Branch Manager entered the request after the parcel returned to the
 branch, and the merchant explicitly rejected it. The recorded rejection opens
 the case. Keep the driver's account as the source of what happened on the two
@@ -15,21 +15,21 @@ assumes both attempts were logged that way. The attempt count and the
 meaning of “Numerous Postpone” should carry no causal weight on their own.
 [Workflow deck, slides 4–6](../../archive/2026-10-22-before-implementation/Talabetak_Merchant_Order_Workflow.pptx)
 
-1. **Confirm one rule with the owner.** The draft expects WASEL to ask the
-   previous driver to make a fresh call after returning the parcel. The
-   currently agreed call rule covers helping the driver on this trip (M166).
-   M185 asks whether a time was already agreed. If the owner wants this story
-   to test the fresh call, confirm that the earlier driver can be asked to
-   make it in this situation. For a story that fits the settled rules now,
-   the previous driver can already have learned the customer's 18:00
-   availability before returning. The Branch Manager still decides whether
-   to send the parcel out again. [M166, M185 and M190](../../latest/stage4_coordination_discussion.md)
+1. **Use the story session's M193 rule for the next play.** The first play
+   used app `7a50fcb`, where the story's fresh call after the parcel returned
+   to the branch was still an open rule. While this review was in progress,
+   the story agent committed M193 in the application checkout (`9f5b902`).
+   It directs WASEL to ask the last driver to call, using that driver's
+   holder step, and to ask the merchant only if the driver cannot reach the
+   customer or does not answer. Check that sequence in the next play. The
+   Branch Manager still decides whether to send the parcel out again.
+   [Earlier rules M166, M185 and M190](../../latest/stage4_coordination_discussion.md)
 
 2. **Check the report before the manager replies.** The first play asked the
    driver once and the merchant twice, so it failed the merchant question
    budget. The two questions sought different facts. Its ending check passed
-   after the played manager supplied 18:00
-   and the script added `Delivered`. The revised manager sheet no longer
+   after the played manager supplied 18:00 and the script added
+   `Delivered`. The revised manager sheet no longer
    supplies the time. The script still adds the delivery after the runner
    reaches `decided`, a phase that also accepts a changed proposal. The
    ending check establishes report, decision and closure. For this skill,

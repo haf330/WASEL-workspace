@@ -15,9 +15,9 @@ play and simulator checks. Draft one plain-story variant for owner consideration
 in a separate review note. The story session retains the fixtures, grading
 criteria and replays. Publish the review through the shared handoff.
 
-Result: reviewed story `192cb56` and recorded the call-authority question,
-the report check and one merchant-silence proposal. The handoff links both
-notes for the story session.
+Result: reviewed story `192cb56` and recorded the report check and a
+merchant-silence proposal. Both notes account for the story agent's M193 app
+commit (`9f5b902`) and are linked from the handoff.
 
 ## Benchmark stories one at a time, cancellations first — intention, 2026-11-25 (Moustafa)
 

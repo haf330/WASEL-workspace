@@ -10,11 +10,12 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 ## Independent benchmark story review — 2026-11-25 (Moustafa)
 
 Reviewed the wrong-hour draft from workspace `192cb56` against app `7a50fcb`.
-For the story session, settle whether the earlier driver can be asked to make
-a fresh call after returning the parcel. Check the source of the agreed time in
-the first manager report before accepting a closed ending. A facts-only decision
-update to branch staff is permitted under M96. The story session retains the
-fixture and replay. The merchant-silence variant is a plain story for owner review.
+The story agent's M193 app commit (`9f5b902`) covers the previous-driver call
+after return to branch. For the next play, check that step and the source of the
+agreed time in the first manager report before accepting a closed ending. A
+facts-only decision update to branch staff is permitted under M96. The story
+session retains the fixture and replay. The matching merchant-silence variant
+is a plain story for owner review.
 [Review](../experiments/coordination-facts/cancel-wrong-hour-review-2026-11-25.md) ·
 [Proposed story](../experiments/coordination-facts/rejected-cancel-merchant-silent-proposal.md)
 
