@@ -8,6 +8,14 @@ app (`WASEL/src/wasel_runtime/evaluation/`, `wasel_core.evaluation.checks`; comm
 This folder keeps the grader's readers for old runs and the 30 calibration messages, the
 calibration ratings and rating page, and the run write-ups in `runs/`.
 
+**Run transcripts are committed (owner, 2026-11-25).** After every scorecard run, run
+`python experiments/scorecard/story_review/transcripts.py WASEL/data/evaluation/<run>`. It writes
+`runs/<run>/transcripts.md` (each try's messages, checks and verdict), `transcripts.json`
+(compact, for comparing runs) and a copy of `results.json`. Put review verdicts in
+`runs/<run>/verdicts.json` (`{"<story>/try-<N>": {"verdict": "yes|partly|no", "notes": ""}}`);
+regenerating shows them and never overwrites them. Raw try folders stay out of Git. The story
+review sheet is `story_review/story_review.md` (from `make_sheet.py` and `concerns.json`).
+
 Owner, 2026-11-20: evaluate the coordination agent with a scorecard that is part of one plan with
 the operations dashboard (`latest/evaluation_and_dashboard_plan_2026-11-20.md`; design and draft
 endings in `latest/scorecard_design_2026-11-20.md`).

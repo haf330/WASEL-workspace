@@ -7,17 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Request for haf330: the 0.1 run folder, to review the agent's replies — 2026-11-25 (Moustafa)
+## Convention: commit run transcripts; request for haf330 — 2026-11-25 (Moustafa)
 
-Moustafa wants to review what the agent actually said in the 37 stories, not only pass/fail.
-The messages are only in the try folders of run `d50bf3d4`
-(`WASEL/data/evaluation/release-0.1-full/`, on haf330's machine; not in Git). **For haf330:**
-please zip that folder (with its `results.json`) and send it to Moustafa outside Git. It holds
-only invented simulator data. Then run
-`python experiments/scorecard/story_review/transcripts.py <folder>` to write a readable page
-to `scratch/story_review/`. It was tested on two older local runs (33 tries). Side finding from
-one of them (`points-m189-openai-first`, app `fcfedac`, before 0.1): WASEL sent the driver a
-cut-off sentence, "If you can't, please ." It is not yet checked whether 0.1 still does this.
+**Owner decision (Moustafa, 2026-11-25, from a side session):** every scorecard run's transcripts
+are committed, not left in `scratch/`. Run
+`python experiments/scorecard/story_review/transcripts.py WASEL/data/evaluation/<run>`; it
+writes `experiments/scorecard/runs/<run>/transcripts.md`, a compact `transcripts.json` and a copy
+of `results.json`. Review verdicts go in `verdicts.json` beside them; regenerating never overwrites
+them. Raw try folders (sqlite, logs) stay out of Git. Committing transcripts adds no
+contamination risk, because the stories are already in Git. The real risk is tuning on these 37,
+which the owner accepts. A few untouched held-out stories for the final number remain an open
+idea. **For haf330:** please run `transcripts.py` on `release-0.1-full/` (run `d50bf3d4`) and
+commit `experiments/scorecard/runs/release-0.1-full/` (instead of zipping it), and do the same
+for future runs. Side finding from an older run (`points-m189-openai-first`, app `fcfedac`):
+WASEL sent the driver a cut-off sentence, "If you can't, please ." It is not yet checked whether
+0.1 still does this. AGENTS.md still says generated reports go in `scratch/`; it is left for the
+owner to update.
 
 ## Story review sheet for the 37 scorecard stories — 2026-11-25 (Moustafa)
 

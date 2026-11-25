@@ -3,51 +3,54 @@
 For each story and try in a run folder (``<run>/<story>/try-N/application.sqlite3``) it prints
 the story in short (true cause, expected ending, what the manager must hear), then every
 message in order (WASEL to whom, and each person's reply), then the checks from the run's
-``results.json`` when present, and a blank verdict on whether the agent's response made sense.
+``results.json`` when present, and the reviewer's verdict on whether the response made sense.
 Read-only on the run folder.
 
-    python experiments/scorecard/story_review/transcripts.py WASEL/data/evaluation/<run> \
-        [--out scratch/story_review/<run>.md]
+Owner convention, 2026-11-25: transcripts are committed. The page goes to
+``experiments/scorecard/runs/<run-name>/transcripts.md`` with a copy of the run's
+``results.json`` and a compact ``transcripts.json`` (story, try, passed, messages) for comparing
+runs. Verdicts live in ``verdicts.json`` in the same folder, are never overwritten, and are shown
+on the page. Keys are ``"<story>/try-<N>"`` with ``{"verdict": "yes"|"partly"|"no", "notes": ""}``.
+Raw try folders (sqlite, logs) stay out of Git.
+
+    python experiments/scorecard/story_review/transcripts.py WASEL/data/evaluation/<run>
+        [--name <run-name>] [--out-dir <folder>]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 STORIES = ROOT / "WASEL" / "src" / "wasel_runtime" / "evaluation" / "stories"
+RUNS = ROOT / "experiments" / "scorecard" / "runs"
 SIM = "SIMULATED - no real delivery"
-ROLES = {
-    "parcel_holder": "driver",
-    "branch_manager": "MANAGER",
-}
+ROLES = {"parcel_holder": "driver", "branch_manager": "MANAGER"}
 ENDINGS = {
     "report": "report to the branch manager",
     "watch_then_close": "watch the agreed step, then close (no report)",
     "report_after_watch": "watch the agreed step, then report when it is missed",
     "decision_then_close": "report, then close on the manager's decision",
 }
+VERDICTS = ("yes", "partly", "no")
 
 
-def clean(text: str) -> str:
-    text = (text or "").replace(SIM, "").strip()
+def quote(text: str) -> str:
     return "\n".join(f"> {line}" if line else ">" for line in text.splitlines())
 
 
 def stamp(payload: dict) -> str:
     sent = payload.get("send_result") or {}
-    for key in ("received_at", "claimed_at", "sent_at"):
-        value = payload.get(key) or (sent.get("recorded_at") if key == "sent_at" else None)
-        if value:
-            return str(value)[5:16].replace("T", " ")
-    return ""
+    value = payload.get("received_at") or payload.get("claimed_at") or sent.get("recorded_at")
+    return str(value)[5:16].replace("T", " ") if value else ""
 
 
-def conversation(db: Path) -> list[str]:
+def messages(db: Path) -> list[dict]:
     con = sqlite3.connect(f"file:{db.as_posix()}?mode=ro", uri=True)
     roles = {}
     for thread_id, payload in con.execute("select thread_id, payload from coordination_participants"):
@@ -62,14 +65,14 @@ def conversation(db: Path) -> list[str]:
     for direction, thread_id, ref, payload in rows:
         p = json.loads(payload)
         who = roles.get(thread_id) or ref.split(":")[-1]
-        when = stamp(p)
         if direction == "outbound":
-            text = (p.get("request") or {}).get("text", "")
-            out.append(f"**WASEL → {who}** {when}\n\n{clean(text)}\n")
+            text, frm, to = (p.get("request") or {}).get("text", ""), "WASEL", who
         else:
-            out.append(f"**{who} → WASEL** {when}\n\n{clean(p.get('text', ''))}\n")
+            text, frm, to = p.get("text", ""), who, "WASEL"
+        out.append({"from": frm, "to": to, "at": stamp(p),
+                    "text": (text or "").replace(SIM, "").strip()})
     con.close()
-    return out or ["*(no messages)*"]
+    return out
 
 
 def checks_by_try(run: Path) -> dict[tuple[str, int], list[dict]]:
@@ -101,15 +104,20 @@ def story_head(sid: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
-    parser.add_argument("--out", type=Path)
+    parser.add_argument("--name", help="committed folder name (default: the run folder's name)")
+    parser.add_argument("--out-dir", type=Path)
     args = parser.parse_args()
     run = args.run.resolve()
-    out = args.out or ROOT / "scratch" / "story_review" / f"{run.name}.md"
+    out_dir = args.out_dir or RUNS / (args.name or run.name)
     checks = checks_by_try(run)
-    md = [f"# What the agent said — `{run.name}`", "",
-          "Every story is invented and played against the simulated company. Read the story "
-          "lines, then the conversation, and judge whether each WASEL message made sense.", ""]
-    count = 0
+    vpath = out_dir / "verdicts.json"
+    verdicts = json.loads(vpath.read_text(encoding="utf-8")) if vpath.exists() else {}
+    md = [f"# What the agent said — `{args.name or run.name}`", "",
+          "Generated by `story_review/transcripts.py`; verdicts come from `verdicts.json` here "
+          "(edit that, not this page). Every story is invented and played against the simulated "
+          "company. Read the story lines, then the conversation, and judge whether each WASEL "
+          "message made sense.", ""]
+    compact = []
     for story_dir in sorted(p for p in run.iterdir() if p.is_dir()):
         tries = sorted(story_dir.glob("try-*/application.sqlite3"))
         if not tries:
@@ -119,17 +127,34 @@ def main() -> None:
             number = int(db.parent.name.split("-")[1])
             found = checks.get((story_dir.name, number))
             failed = [c for c in found or [] if not c.get("passed") and c.get("gating", True)]
-            verdict = ("passed" if not failed else "failed: " + ", ".join(
-                f"{c['check']} ({c['detail']})" if c.get("detail") else c["check"] for c in failed)
-            ) if found is not None else "checks not in this folder"
-            md += [f"### {story_dir.name} — try {number} — {verdict}", ""]
-            md += conversation(db)
-            md += ["**Did WASEL's response make sense?** ☐ yes ☐ partly ☐ no", "", "**Notes:**",
-                   "", "---", ""]
-            count += 1
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(md), encoding="utf-8", newline="\n")
-    print(f"wrote {out} ({count} tries)")
+            if found is None:
+                result = "checks not in this folder"
+            elif not failed:
+                result = "passed"
+            else:
+                result = "failed: " + ", ".join(
+                    f"{c['check']} ({c['detail']})" if c.get("detail") else c["check"]
+                    for c in failed)
+            md += [f"### {story_dir.name} — try {number} — {result}", ""]
+            said = messages(db)
+            for m in said:
+                md += [f"**{m['from']} → {m['to']}** {m['at']}".rstrip(), "", quote(m["text"]), ""]
+            if not said:
+                md += ["*(no messages)*", ""]
+            v = verdicts.get(f"{story_dir.name}/try-{number}") or {}
+            boxes = " ".join(("☒ " if v.get("verdict") == o else "☐ ") + o for o in VERDICTS)
+            md += [f"**Did WASEL's response make sense?** {boxes}", "",
+                   f"**Notes:** {v.get('notes', '')}".rstrip(), "", "---", ""]
+            compact.append({"story": story_dir.name, "try": number,
+                            "passed": None if found is None else not failed,
+                            "failed": [c["check"] for c in failed], "messages": said})
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "transcripts.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
+    (out_dir / "transcripts.json").write_text(
+        json.dumps(compact, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if (run / "results.json").exists():
+        shutil.copyfile(run / "results.json", out_dir / "results.json")
+    print(f"wrote {out_dir} ({len(compact)} tries, {len(verdicts)} verdicts)")
 
 
 if __name__ == "__main__":
