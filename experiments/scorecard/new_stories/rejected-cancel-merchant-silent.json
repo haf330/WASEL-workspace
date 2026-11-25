@@ -52,7 +52,7 @@
   "not_contacted": [],
   "budget": {
    "driver": 3,
-   "merchant": 2,
+   "merchant": 1,
    "branch_staff": 1
   },
   "must_say": [
