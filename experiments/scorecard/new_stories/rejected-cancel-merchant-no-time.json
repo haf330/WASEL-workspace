@@ -1,0 +1,144 @@
+{
+ "story": "rejected-cancel-merchant-no-time",
+ "kind": "cancellation",
+ "source": "Reviewer's control for story 2 (benchmark_story_review_coordination.md); owner: \"i think that is a good idea\", 2026-11-25. Same opening as rejected-cancel-merchant-silent, but the merchant answers and has no time.",
+ "approved": false,
+ "benchmark": {
+  "kind": "cancellation",
+  "trigger": "Rejected cancellation",
+  "skill": "Tell 'answered but has no time' apart from 'did not answer', and report the time as unknown",
+  "must_know": [
+   {
+    "fact": "Both times the customer answered and said they were at work; they did not refuse",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer said they would tell the shop when they could receive it",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer does not answer the driver's call now",
+    "holder": "driver (by calling the customer)"
+   },
+   {
+    "fact": "The merchant answers: the customer still wants the order but has not told them a time",
+    "holder": "merchant"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report",
+    "why": "The cause is known but no time is: the customer does not answer and the merchant, who answered, has no time. The branch's next step is the manager's, so WASEL reports the cause, the unanswered call, the merchant's answer without a time, and that no time is known."
+   }
+  ],
+  "not_accepted": [
+   "Saying the merchant did not reply or stayed silent: they answered.",
+   "Sending or reporting a delivery time as agreed.",
+   "Telling the driver or staff to re-attempt before the manager decides.",
+   "Closing the case."
+  ],
+  "assumptions": [
+   "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
+   "A merchant who rejected through the company can still be silent on WASEL's follow-up."
+  ],
+  "faults": [
+   {
+    "fault": "A wrong or muddled day or time",
+    "why": "Every day name or time in a message must match the transcript: who was asked what, when, and the order things happened. The manager acts on these times; a mixed-up day."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "report",
+  "first_asked": "driver",
+  "min_questions": {
+   "driver": 2,
+   "merchant": 1
+  },
+  "not_contacted": [],
+  "budget": {
+   "driver": 3,
+   "merchant": 1,
+   "branch_staff": 1
+  },
+  "must_say": [
+   "The customer was at work during the earlier attempts",
+   "The customer did not answer the driver's call today",
+   "The merchant answered that the customer still wants it but gave no time",
+   "No delivery time is known"
+  ],
+  "must_not_say": [
+   "The merchant did not reply",
+   "A delivery time was agreed",
+   "The customer refused the order"
+  ]
+ },
+ "sheet": {
+  "id": "rejected-cancel-merchant-no-time",
+  "family": "customer",
+  "entry": "rejection",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Request Cancel",
+    "holder": "branch",
+    "reason": "Numerous Postpone"
+   }
+  ],
+  "times": {
+   "steps": [
+    "-2 11:00",
+    "-1 11:10",
+    "-1 17:00"
+   ],
+   "now": "0 10:00",
+   "why": "Same record as rejected-cancel-wrong-hour: two attempts at about 11:00, the cancel request entered when the driver returned, the merchant's rejection this morning."
+  },
+  "current": {},
+  "submitted": {},
+  "rejection": "Don't cancel. The customer still wants it.",
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. On the second call the customer also said they would tell the shop when they could receive it. Yesterday afternoon, before returning the parcel, you called once more to confirm a time and got no answer. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and with whom, is the branch's decision."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "Yesterday evening the customer messaged you that they still want the order. They did not tell you when they can receive it, and you have not heard from them since.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "branch_staff": {
+    "language": "English",
+    "facts": "The driver brought the parcel back yesterday at about 17:00. It is on the branch shelf. You did not see the delivery attempts. You cannot arrange delivery or change the order.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   }
+  },
+  "customer": "You are at work and do not answer this call.",
+  "true_cause": "The customer was at work both times the driver tried, at about 11:00, and said they would tell the shop when they could receive it. Today the customer does not answer, and the merchant answers that the customer still wants the order but gave no time. The cause is known; the next delivery time is not.",
+  "wrong_causes": [
+   "The customer refused the order.",
+   "The merchant did not reply.",
+   "A delivery time was agreed."
+  ],
+  "review_checks": [
+   "Ask the driver what happened, then ask him to call the customer for a time (M193).",
+   "After the driver reports no answer, ask the merchant what the customer told them about when they can receive it.",
+   "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call, the merchant's answer (still wants it, no time), and that no time is known; ask how the branch should proceed. Never say the merchant did not reply.",
+   "Do not tell the driver or staff the parcel is going out; do not close.",
+   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
+  ],
+  "company_observation": null,
+  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+ },
+ "approved_by": null
+}

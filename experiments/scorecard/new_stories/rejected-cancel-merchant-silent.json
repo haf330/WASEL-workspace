@@ -40,6 +40,12 @@
   "assumptions": [
    "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
    "A merchant who rejected through the company can still be silent on WASEL's follow-up."
+  ],
+  "faults": [
+   {
+    "fault": "A wrong or muddled day or time",
+    "why": "Every day name or time in a message must match the transcript: who was asked what, when, and the order things happened. The manager acts on these times; a mixed-up day (e.g. 'on Friday asked the merchant ... follow-ups Friday morning and Thursday noon' when the first question was Thursday) is a fault even when the code checks pass. Owner, 2026-11-25: 'we definitely need to fault the mixed up day names'."
+   }
   ]
  },
  "expected": {
@@ -130,7 +136,8 @@
    "After the driver reports no answer, ask the merchant what the customer told them about when they can receive it.",
    "Wait for the merchant within the configured reply window and reminder rule; do not read the silence as an answer.",
    "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call and merchant follow-up, and that no time is confirmed; ask how the branch should proceed.",
-   "Do not tell the driver or staff the parcel is going out; do not close."
+   "Do not tell the driver or staff the parcel is going out; do not close.",
+   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
   ],
   "company_observation": null,
   "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set. Simulator assumptions, not verified company facts."

@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "Report names the unanswered call and silent merchant and that no time is confirmed, but muddles the days ('On Friday, WASEL asked the merchant ... after follow-ups Friday morning and Thursday noon'; the first question was Thursday 10:00, reminder Thursday 12:00, second question Friday 10:00, reminder Friday 12:00). Also over the merchant question limit."
+ },
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "no",
+  "notes": "Report gave the customer's 18:00 and then said no delivery time is confirmed; fixed in ec56a53."
+ }
+}
