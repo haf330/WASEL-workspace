@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Evaluate Maps links and native WhatsApp pins — 2026-11-25 (Moustafa)
+
+On app `63cbf51` and workspace `821ff3b`, assess what the channel and coordination
+agent can already handle, what the existing geography connector can support, and
+what would justify an agent tool. Record a recommendation and the evidence needed
+for a build decision.
+
 ## Dashboard by space (EV19) — intention, 2026-11-25 (haf330)
 
 Owner agreed EV19 ("make gauges, charts, timelines and such informative and fun"). On app
