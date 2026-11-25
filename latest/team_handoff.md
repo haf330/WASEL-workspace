@@ -44,6 +44,19 @@ held-back conversations). **For Moustafa:** in your story review, add per story 
 facts (with who holds each) and the accepted endings with their reasons. Later you grade about 50
 saved conversations on step sheets (not built yet; about 6 hours). Nothing else changed.
 
+## M191: the driver finds the location, the merchant is the fallback — 2026-11-25 (Moustafa)
+
+Owner decision M191 (`stage4_coordination_discussion.md`). App `82a8583`, points prompts only
+(`investigating.md`, `decide.md`): for a missing location, floor, flat or entrance WASEL asks the
+driver to call the customer on this trip and asks the merchant only if that fails. A different
+address from the customer goes to the manager. Once the driver has the detail, WASEL asks "will you
+deliver on this trip". Four stories changed: self-merchant-confirms-details, self-wrong-entrance,
+address-vague, twin-wrong-entrance-address-change. Paid check `e1d91809` (USD 0.080): three pass
+2/2. address-vague fails 0/2 because it kept arranging delivery on a cancel request. **For haf330:**
+that is your M190 behaviour arriving early without a report; when you build M190, address-vague's
+ending and its driver sheet need updating with it. `test_scorecard_parallel.py::test_a_try_is_plain_data…`
+fails on Windows (backslash path).
+
 ## Numbers in Arabic messages kept in reading order — 2026-11-25 (Moustafa)
 
 Owner: "• الهاتف: 03 000111" showed as "000111 03" (and "30 USD" as "USD 30"). App `944d87a`:
