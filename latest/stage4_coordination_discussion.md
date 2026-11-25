@@ -21,8 +21,11 @@ Decided:
   are unchanged. M190 (cancellations worked like delays, recorded the same day by haf330) is
   not built yet; until it is, address-vague still ends in a report.
 - **Unverified company fact:** that Talabetak drivers see the customer's number
-  (`questions_for_talabetak.md`, 2026-11-25). The "merchant as fallback" reading is Claude's; the
-  owner said the merchant is "probably" not responsible, not that it must never be asked.
+  (`questions_for_talabetak.md`, 2026-11-25).
+- **Confirmed by haf330 (chat, 2026-11-25):** "Yes with the customer, bas when the customer is
+  not reachable now the agent communicates with the merchant, who also contacts the customer. If
+  the customer replies we relay the message then and clear any issues." haf330 also said the agent
+  already asks the driver where they went, and asked for evidence rather than agreement.
 ## M190 — cancellations are worked like delays; the manager approves and lifts, 2026-11-25
 
 Owner (haf330): "the only difference between cancellations and delays is that in cancellations,

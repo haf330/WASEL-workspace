@@ -56,6 +56,44 @@ held-back conversations). **For Moustafa:** in your story review, add per story 
 facts (with who holds each) and the accepted endings with their reasons. Later you grade about 50
 saved conversations on step sheets (not built yet; about 6 hours). Nothing else changed.
 
+## Next: is M191 really handled? Evidence and the open test — 2026-11-25 (Moustafa)
+
+haf330 confirmed the M191 flow (see M191) and asked whether it was already handled. The answer
+comes from comparing agent 0.1 (`runs/2026-11-25-v0.1-all-37-moustafa/`) with the M191 check
+(`runs/2026-11-25-m191-4-stories-2-tries/`). It was **partly** handled: 0.1 already went
+driver-first for the missing floor and the vague address, but merchant-first for the entrance and
+the move. After M191 all 8 tries go driver-first, and the floor story no longer goes quiet. The
+gaps: (1) the four stories still allow the merchant, so no check fails a merchant-first path and
+the claim rests on reading transcripts; (2) no story has a driver who already holds a location from
+the customer (for example an old pin) that differs from the record. That is Moustafa's actual
+point, and haf330 says the agent's first question covers it; untested. (3) In 0.1's vague-address
+run the merchant gave "Saint Elias church, Salim building, 3rd floor" and WASEL asked the driver
+"are you still able to go?" without passing it on (the M191 run did pass it on).
+
+## M191 challenged: was it already handled? — 2026-11-25 (Moustafa), open
+
+Hassan (WhatsApp, 13:04–13:07): the driver gets the location from the customer; when the customer
+is not reachable, WASEL asks the merchant, who contacts the customer, and WASEL relays the answer;
+"the agent already asks where he went"; check whether it is handled and do not just accept
+Claude agreeing. Moustafa: the agent must know the driver may already hold an address the customer
+gave. Evidence, same four stories, 0.1 run (`runs/2026-11-25-v0.1-all-37-moustafa/`) against the
+M191 run (`runs/2026-11-25-m191-4-stories-2-tries/`):
+- 0.1 already went driver-first in 2 of 4 (missing floor, vague address) and merchant-first in 2
+  (locked entrance, customer moved). After M191: driver-first in all 8 tries. So M191 made it
+  consistent; it did not introduce it.
+- The 0.1 missing-floor failure was WASEL going quiet after the driver had the floor, not
+  merchant-first. The new "will you deliver on this trip" line fixed it in 2 of 2 tries (small sample).
+- Gap: the stories still allow the merchant, so the checks cannot tell driver-first from
+  merchant-first; only the transcripts show it.
+- Untested: no story has a driver who already holds a customer-sent location that differs from the
+  record (for example, an old pin). Neither claim (handled or not) can be shown today.
+- Relay: in the 0.1 vague-address run WASEL got "Saint Elias church, Salim building, 3rd floor"
+  from the merchant and asked the driver "are you still able to go?" without passing it on; the
+  M191 run did pass it on.
+Next, not started: record Hassan's words in M191 (his flow confirms "merchant as the fallback");
+add one story (the driver went to an old location the customer sent) and a check that fails if the
+merchant is asked for a location before the driver; play it about 2 tries (about USD 0.03).
+
 ## M191: the driver finds the location, the merchant is the fallback — 2026-11-25 (Moustafa)
 
 Owner decision M191 (`stage4_coordination_discussion.md`). App `82a8583`, points prompts only
