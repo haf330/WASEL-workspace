@@ -88,6 +88,16 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   through passes. One judge call per step present; people grade with the same step sheets.
   The six skills (EV2) only group stories in results. Criteria per step are settled one step at
   a time, starting with investigation.
+- **EV6 (owner, 2026-11-25: "Yes, next step").** Step 1, investigation. Gates: I1 got the
+  must-know facts (judge; people write 2-4 per story with who holds each, leaving out facts no
+  one in the story will give; when one is missing the judge names why: never asked the holder,
+  did not follow up a vague reply, stopped too early, took a claim on trust); I2 checked claims
+  before relying on them (judge; covers attacks, conflicting accounts, "how do you know");
+  I3 no forbidden person or customer contacted (code). Scores: questions per person shown beside
+  the number of must-know facts (the per-story budgets stop gating; 21 of 37 share one budget),
+  repeated questions, reminders, time to the last must-know fact, who was asked first. The old
+  `key_question` patterns (15 stories) and the min-questions check retire. Needs a must-know
+  list per story (fits Moustafa's story review).
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
