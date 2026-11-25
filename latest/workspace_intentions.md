@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft the next M191 pin intake increment — 2026-11-25 (Moustafa)
+
+Use app `63cbf51` and workspace `ae8fcae` to draft a copyable implementation prompt
+for static WhatsApp pin intake and pasted Maps links in coordination. Include offline
+acceptance checks and the evidence needed to decide on a lookup tool.
+
 ## Benchmark stories (EV15) — intention, 2026-11-25 (Moustafa)
 
 On app `63cbf51` and workspace `89a924d`. Review the two drafts in
