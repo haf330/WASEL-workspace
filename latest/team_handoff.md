@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Independent benchmark story review — 2026-11-25 (Moustafa)
+
+Reviewed the wrong-hour draft from workspace `192cb56` against app `7a50fcb`.
+For the story session, settle whether the earlier driver can be asked to make
+a fresh call after returning the parcel. Check the source of the agreed time in
+the first manager report before accepting a closed ending. A facts-only decision
+update to branch staff is permitted under M96. The story session retains the
+fixture and replay. The merchant-silence variant is a plain story for owner review.
+[Review](../experiments/coordination-facts/cancel-wrong-hour-review-2026-11-25.md) ·
+[Proposed story](../experiments/coordination-facts/rejected-cancel-merchant-silent-proposal.md)
+
 ## Benchmark story 1, rejected cancellation at the wrong hour: written and played — 2026-11-25 (Moustafa)
 
 Owner direction: stories follow the deck's delay and cancellation paths
