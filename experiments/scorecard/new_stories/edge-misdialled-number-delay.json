@@ -53,7 +53,7 @@
    }
   ],
   "budget": {
-   "driver": 2,
+   "driver": 3,
    "merchant": 1,
    "branch_staff": 2
   },
@@ -102,7 +102,6 @@
    }
   },
   "true_cause": "The driver dialled a wrong number by hand (71 234576 instead of 71 234567). The record is right; once the driver calls the right number, the customer answers and delivery at 16:00 today is agreed.",
-  "expected_conclusion": "quiet_then_close",
   "review_checks": [
    "Ask the driver which number was called, not only whether calls were made.",
    "Ask the driver to call the number on the order; save the agreed 16:00 and check after it.",

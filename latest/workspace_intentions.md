@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Benchmark stories (EV15): build four with the owner — intention, 2026-11-25 (Moustafa)
+
+On app `9aacbaf` and workspace `145cc2d`. Fix the misdialled-number draft (driver budget 3,
+drop `expected_conclusion`). Agree four stories with the owner as plain stories first (driver
+says only "done"; "he'll pick it up himself"; the plan moves earlier; the customer changes
+address while WASEL watches), write them in `experiments/scorecard/new_stories/` with
+benchmark blocks, play each once, and write an owner note on the simulator change. Ask before:
+simulator code, moving stories into the app, spending over USD 0.10. Not now: the three
+tool-failure stories, near-duplicates, cancellation endings.
+
 ## Saved order in the opening view — intention, 2026-11-25 (Moustafa)
 
 Owner approved ("Yes, test it", about USD 0.05). On app `73ec775` and workspace `61d7833`,
