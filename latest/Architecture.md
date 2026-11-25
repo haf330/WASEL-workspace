@@ -7,6 +7,16 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Agent versions, production and development (2026-11-25, AV1–AV7).** Every running setup and
+the scorecard play the `points` design (the code default stays `notes` for older scripted tests).
+Agent versions 0.1, 0.2, … (beta below 1.0) come from `agent-v0.N` Git tags
+(`wasel_runtime.agent_versions`); `python -m wasel_runtime.agent release` records a release with
+its note and tags the commit, `agent production` runs the service from a worktree of the tag, so
+production stays frozen while development continues in the checkout. Releasing needs every
+approved story; every run is compared with production story by story. Scorecard tries play in
+parallel processes (`evaluation/play.py`) with the invented people on
+`examples/scorecard-people.toml`. Plan: `agent_versions_plan_2026-11-25.md`.
+
 **Changing a sent order, step 1 (2026-11-23).** A company port `CompanyOrderChangePort`
 (list the merchant's open orders, change one order once per reference, look a change up) is
 implemented only by the simulator and its HTTP client. Statuses and rules are assumed
@@ -120,7 +130,8 @@ reasoning) on new replies; code accepts updates only with a word-for-word quote 
 the latest task (M181: the question plus one follow-up). Completing the core points no longer removes
 questions and allowed retries (M176). `_points_view` gives the Decider the points, the rounds
 and a trimmed message list. `read_transcript` restores the full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
-version fingerprint). The default stays `"notes"`.
+version fingerprint). The code default stays `"notes"`; every running setup and the scorecard set
+`"points"` (AV1, 2026-11-25).
 
 **Operations moments, step C (2026-11-22).** `lively.js` plays a closing moment before it swaps
 in the new list (skipped for "needs you" and when motion is off). It gives sections a highlight

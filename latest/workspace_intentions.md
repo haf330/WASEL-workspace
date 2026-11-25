@@ -14,6 +14,9 @@ numbered beta versions while one runs in production. Plan and decisions AV1–AV
 `latest/agent_versions_plan_2026-11-25.md`. No paid runs without asking. Bases: app `219c259`,
 workspace (this commit's parent).
 
+**Result:** done offline, app `3e8669b`, 3,053 tests; see the handoff. No paid run made; no
+version released yet.
+
 ## Sort the coordination agent's code rules into keep and drop — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, sort them" (after asking whether heavy code constraints are normal). Read-only

@@ -11,6 +11,12 @@ every model; an access refusal moves to the next route. App `16ec0f6`; app `5e23
 Claude routes choose the order tool. Live Haiku-only check (USD 0.018): every role works; the
 order chat makes small slips (price wording, a late summary), so Haiku stays a last resort.
 
+**Agent versions (2026-11-25, AV1–AV7).** Built and verified offline (3,053 tests): points in
+every running setup; numbered beta versions from tags; release, production, status and results
+commands; parallel scorecard with its own people model; comparison with production; full-set
+gate; README trimmed with reference sections in `WASEL/docs/`. No version released yet; the
+first release needs a paid full-set run (about USD 0.50). Dashboard 72/109.
+
 **Showcase readiness (2026-11-24).** The WASEL repo will be shared with the graders. App
 `315c45f` adds a README "Start here" and `examples/demo.toml` (service, test chat, pickup and
 coordination on the simulator). Full suite 3,028 pass; offline acceptance S1–S4 pass. No

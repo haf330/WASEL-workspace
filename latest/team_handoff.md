@@ -7,16 +7,22 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## Active: agent versions, production and development — 2026-11-25 (haf330)
+## Agent versions, production and development — 2026-11-25 (haf330), done
 
-Owner decisions AV1–AV7 in `latest/agent_versions_plan_2026-11-25.md`: `points` becomes the
-default (revises M156); releases are Git-tagged `agent-v0.N` (beta until the owner says ready)
-and production runs from the tag; stories play in parallel; the invented people get their own
-model settings; runs compare with production; releasing needs the full story set.
-**Ownership until this entry is closed:** this session owns `wasel_runtime/evaluation/`,
-`releases.py`, `version.py`, the operations "Version and release" and "Test results" sections,
-the `examples/` settings layout and the README. Agent prompts, `wasel_core/coordination/` and
-stories stay with the agent sessions. Ask in the handoff before editing the owned files.
+Owner decisions AV1–AV7 (`latest/agent_versions_plan_2026-11-25.md`), app `00a6161`…`3e8669b`,
+3,053 offline tests, dashboard 72/109:
+- **points everywhere it runs:** demo, WhatsApp test, deployment and the scorecard default
+  (`--settings`/`--simulator-settings examples/demo.toml`). Code default stays `notes`.
+- **Versions:** 0.1, 0.2, … beta, from `agent-v0.N` tags. `python -m wasel_runtime.agent
+  status | release --note "..." | production | results`. Release needs a committed version and
+  the gate on **all 37 approved stories** (was the quick set); `--anyway "reason"` overrides.
+- **Scorecard:** `--parallel 4` (separate processes), people on `examples/scorecard-people.toml`
+  (same routes, low reasoning, same limits as before). Every run is compared with production
+  in `report.md` and on Test results.
+- **README** trimmed to 148 lines; reference sections moved unchanged to `WASEL/docs/`.
+**For agent sessions:** your runs keep working; pass `--parallel 1` for the old one-by-one
+behaviour. Nothing is released yet: the first release needs one paid full-set run on a
+committed version. The ownership note above is closed.
 
 ## Coordination code rules sorted into keep and drop — 2026-11-25 (haf330)
 

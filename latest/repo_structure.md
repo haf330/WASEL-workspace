@@ -6,6 +6,12 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Agent versions (2026-11-25): `wasel_runtime/agent_versions.py`, `wasel_runtime/agent/`
+(`__main__.py` status/release/production/results, `results.py`), `evaluation/play.py`,
+`examples/scorecard-people.toml`; `docs/features.md`, `docs/contracts.md` and
+`docs/operations.md` hold the README's former reference sections; production checkouts go to
+ignored `WASEL/data/production/agent-v0.N/`.
+
 Demo (2026-11-24): `examples/demo.toml` runs the service with the test chat, pickup and
 coordination in `data/demo/`; the README opens with a reviewer "Start here".
 
