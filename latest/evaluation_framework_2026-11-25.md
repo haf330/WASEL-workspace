@@ -70,6 +70,13 @@ Discussion in progress; nothing built from it yet.
 
 Owner: "it needs more work and discussion". Each box is settled one at a time.
 
+- **EV4 (owner, 2026-11-25: "yes, coordination only").** This card covers only the coordination
+  agent; the order chat, reply router and pickup chat get smaller cards later.
+- Facts found for box 2 (2026-11-25): the people are played by the same model family as the agent
+  (`openai/gpt-6-luna`, low reasoning), answer only from their sheet and are cooperative; only 5 of
+  37 stories have a person writing in Arabic and 1 mentions Lebanese or Arabizi wording; every
+  story starts from a company failure label; the company system never fails.
+
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
    (driver, merchant, branch staff, branch manager) played by a model from private fact sheets;
