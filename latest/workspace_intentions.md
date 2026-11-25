@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M191 confirmed pin relay — intention, 2026-11-25 (Moustafa)
+
+On app `7d12073` and workspace `2846900`, trace the points agent's driver and
+manager sends. Carry the exact URL from an attributed confirmation, with the
+street address and any confirmed entrance. Route a changed address to the
+Branch Manager for approval with its source. Check outbound payloads offline
+with attempted and confirmed pins, native and pasted links, and ambiguous or
+wrong-case references. Preserve the driver-first sequence. Benchmark stories,
+scorecard and simulator are out of scope. Agent instructions and paid replay
+require separate approval.
+
 ## Benchmark stories (EV15): build four with the owner — intention, 2026-11-25 (Moustafa)
 
 On app `9aacbaf` and workspace `145cc2d`. Fix the misdialled-number draft (driver budget 3,
