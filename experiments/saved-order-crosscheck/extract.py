@@ -1,6 +1,8 @@
 """Turn the off and on runs' results.json into one transcript file and a short table.
 
-    python experiments/saved-order-crosscheck/extract.py scratch/saved-order-crosscheck <out>
+    python experiments/saved-order-crosscheck/extract.py scratch/saved-order-crosscheck <out> [switch ...]
+
+The switches are the run folders to read (default: off on).
 """
 
 import json
@@ -24,10 +26,10 @@ def details_reads(folder: Path) -> int:
     )
 
 
-def main(root: Path, out: Path) -> None:
+def main(root: Path, out: Path, switches=("off", "on")) -> None:
     out.mkdir(parents=True, exist_ok=True)
     rows, lines, total = [], ["# Saved-order experiment transcripts (verbatim)\n"], Decimal(0)
-    for switch in ("off", "on"):
+    for switch in switches:
         results = json.loads((root / switch / "results.json").read_text(encoding="utf-8"))
         for story in results:
             for number, attempt in enumerate(story["tries"], 1):
@@ -64,4 +66,4 @@ def main(root: Path, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), tuple(sys.argv[3:]) or ("off", "on"))

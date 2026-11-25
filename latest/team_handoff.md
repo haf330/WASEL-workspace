@@ -26,6 +26,15 @@ U1, U2, L1, L2 and T2 need no code. T1, T3 and the silent-driver draft need one 
 change, for the owner first: a person silent for the first N messages, and company reads
 failing until a story time.
 
+## Saved order in the opening view: drop for now — 2026-11-25 (Moustafa)
+
+App `7d12073`: the at-start variant (`--saved-order at-start`, off by default) replayed the pin and wrong-floor
+stories twice each for USD 0.075 (experiment total USD 0.289). Pin: the agent never used the
+saved map link or door note. Wrong floor: both tries asked the merchant about the floor, with
+neutral wording and no blame. The question was not needed, and one try treated the difference
+as a possible address change. Recommendation: drop both versions (2/10); revisit for phone and
+price only if merchants often skip the details check. Same results file as below.
+
 ## Saved-order experiment played — 2026-11-25 (Moustafa)
 
 App `73ec775`: switch `--saved-order` (off by default; adds WASEL's saved order to the agent's own

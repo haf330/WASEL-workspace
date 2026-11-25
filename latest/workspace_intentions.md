@@ -13,6 +13,9 @@ Owner approved ("Yes, test it", about USD 0.05). On app `73ec775` and workspace 
 add an off-by-default variant that puts WASEL's saved order in the agent's opening view, then
 replay the old-pin and wrong-floor stories twice each. Compare with the earlier switch-off tries.
 
+Result: 4 tries, USD 0.075 (over the estimate, within the standing limit). No help with the pin.
+In the trap there was an unneeded but polite merchant question. Recommendation: drop.
+
 ## Saved-order cross-check experiment — intention, 2026-11-25 (Moustafa)
 
 On app `9aacbaf` and workspace `f3dc801`. Find when WASEL's saved confirmed order, read

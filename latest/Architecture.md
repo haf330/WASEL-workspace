@@ -10,8 +10,8 @@ status entries as short sections under this one.
 **Saved-order switch, experiment only (2026-11-25).** `CaseAgentBase.saved_orders` is None by
 default. When the scorecard sets it (`--saved-order`), `read_order_details` adds a
 `wasel_saved_order` section, labelled not proof, with its differences from the company record.
-Production code never sets it, and no production reader exists. Not adopted; see the
-implementation plan.
+With `saved_order_at_start` the same section is in the agent's opening view. Production code
+never sets either, and no production reader exists. Not adopted; see the implementation plan.
 
 **Operations pages by evaluation space (2026-11-25, EV1, EV18–EV19).** `wasel_runtime.spaces`
 works out each space's numbers when read (saved test runs; production cases by

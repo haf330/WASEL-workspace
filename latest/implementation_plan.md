@@ -8,8 +8,9 @@ as accepted. Add new entries as short sections under this one.
 
 **Saved-order experiment (2026-11-25).** An evaluation-only switch (`--saved-order`, off by
 default) lets the agent's order-details read show WASEL's saved order from a story sheet. In 16
-paid tries it was rarely seen and changed nothing; do not adopt as is. A start-of-case
-variant is the proposed next test. There is no production reader. Results:
+paid tries it was rarely seen and changed nothing. The `at-start` variant (4 tries) did not
+use the pin fields and added an unneeded merchant question in the trap. Decision proposal:
+drop both (2/10). There is no production reader. Results:
 `experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/results.md`.
 
 **Provider order (2026-11-24).** Owner: OpenAI first, then Azure, then Claude Haiku 5.5 for

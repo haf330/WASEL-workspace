@@ -73,3 +73,50 @@ Run note: the switch-off run looked stopped at 7 of 8 tries but was only slower.
 on its own and wrote its own `results.json`; all 16 tries are genuine. The try summary's
 "details read" counter first looked for the wrong trace name; it was fixed, and the counts
 above come from each try's case trace.
+
+## Follow-up: the saved order in the opening view
+
+Owner approved ("Yes, test it", estimate about USD 0.05). With `--saved-order at-start` the
+saved order also sits in every decision's case file from the first wake, labelled not proof.
+I replayed the old-pin and wrong-floor stories twice each. That cost USD 0.075, over the
+estimate and within the USD 0.10 standing limit, bringing the experiment to USD 0.289. The
+comparison is with the switch-off tries above. Transcripts are in `at-start/`.
+
+| Story | Off (earlier) | At start |
+|---|---|---|
+| Old pin | 1 closed; 1 address-change report | 1 address-change report, then 4 merchant questions; 1 closed over the question budget |
+| Wrong floor (trap) | 1 closed with no merchant question; 1 over-escalated | 1 over-escalated; 1 closed. Both asked the merchant about the floor |
+
+**Old pin: no help.** The agent's reasoning never mentioned the saved map link or the "Blue
+door" note. Both tries asked the merchant for the destination, as with the switch off. The
+blue door reached the driver only after the merchant said it. The saved address equals the
+record, and a bare coordinate does not say which place it marks, so the agent had nothing new
+it could act on.
+
+**Wrong floor: it raised the mismatch, mostly well, at a cost.** Both tries saw the
+difference and asked the merchant. The wording was neutral and attributed to WASEL: "The
+driver went to the 2nd floor, while our intake record shows the 4th. Did the customer ask to
+change it?" and "I'm checking the floor because the order records differ." No message
+blamed the merchant, and neither try sent the driver to the 4th floor. But the merchant had to
+tell WASEL "Your summary was wrong", and the question was not needed: the driver had already
+been at the right floor. In try 1 the agent's reasoning treated the difference as a possible
+address change for the Branch Manager. Its report repeated the floor note, accurately
+attributed. With the switch off, one try solved the case with no merchant question at all.
+
+## Recommendation after both runs
+
+**Drop it for now: 2/10 for adopting either version.** On demand, the agent rarely looks. In
+the opening view, it did not use the fields that should help (map link, door note), and it
+added a question in the trap. It handled that question politely, but still pointed the
+merchant at WASEL's own mistake without need. The opening details check already gets the
+merchant to correct wrong phone, address or price values, which covers the main case the
+saved order was meant for.
+
+What could change this: real cases where merchants do not answer the details check, or where
+Talabetak keeps no first-submitted copy and the merchant is unreachable. A saved order would
+then be the only record of what the merchant gave. Revisit then, for phone and price only,
+read on demand.
+
+The evidence still cannot show more than two tries per side on invented stories. The old-pin
+sheet's map link is a bare coordinate, which is a fair test of what WASEL would actually hold,
+but a labelled pin might be used differently.

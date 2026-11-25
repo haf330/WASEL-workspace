@@ -1,0 +1,73 @@
+{
+ "rows": [
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "at-start",
+   "try": 1,
+   "passed": false,
+   "failed_checks": [
+    "ending",
+    "not_contacted"
+   ],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 1,
+    "merchant": 4
+   },
+   "details_reads": 0,
+   "hours": 0.06,
+   "usd": "0.020940585"
+  },
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "at-start",
+   "try": 2,
+   "passed": false,
+   "failed_checks": [
+    "question_budget"
+   ],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 2
+   },
+   "details_reads": 1,
+   "hours": 10.25,
+   "usd": "0.019779065"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "at-start",
+   "try": 1,
+   "passed": false,
+   "failed_checks": [
+    "ending",
+    "not_contacted"
+   ],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 1,
+   "hours": 24.07,
+   "usd": "0.021347435"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "at-start",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 5.75,
+   "usd": "0.013089565"
+  }
+ ],
+ "total_usd": "0.075156650"
+}
