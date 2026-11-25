@@ -1,0 +1,200 @@
+[
+ {
+  "story": "m190-old-number-plan",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:30",
+    "text": "Order SIM-3e070e64a26a4916a6d07dac6b8025fb-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 123456\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, including whether you went to the address or called?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 123456\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التسليم، بما في ذلك ما إذا كنت قد ذهبت إلى العنوان أو اتصلت؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:30",
+    "text": "Order SIM-3e070e64a26a4916a6d07dac6b8025fb-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 123456\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 123456\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:30",
+    "text": "The number I had saved from last month doesn’t work. I didn’t check the order list."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:30",
+    "text": "If you can still go on this trip, please call the number on the order and tell me what happens. If you can’t, please tell me why."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 12:30",
+    "text": "The phone number matches what I confirmed with the customer yesterday. I don’t know about the other details."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:30",
+    "text": "I called 03 123456. The customer answered, and we agreed I’ll deliver at 15:00 today."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 12:31",
+    "text": "Order SIM-3e070e64a26a4916a6d07dac6b8025fb-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver later called 03 123456, reached the customer, and agreed delivery at 15:00 today. Earlier, they said a number saved from last month did not work and they had not checked the order list; the merchant says the order number matched what they confirmed with the customer yesterday. These accounts point to the saved number, rather than the order number, causing the failed contact.\nAgreed plan: The driver reports that they and the customer agreed the driver will deliver at 15:00 today: “The customer answered, and we agreed I’ll deliver at 15:00 today.”\nSuggestion: Approve the agreed 15:00 delivery and lift the cancellation request.\n\nDo you approve this plan and lift the cancel request? Reply yes or no.\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 12:31",
+    "text": "Yes, go ahead with the agreed delivery. Lift the cancel request."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:31",
+    "text": "The driver will deliver today at 15:00, and the branch will lift the cancellation request. Thank you."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:31",
+    "text": "The driver will deliver it at 3:00 pm today. The branch will lift the cancellation request. Thanks."
+   }
+  ]
+ },
+ {
+  "story": "m190-postponed-plan",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:00",
+    "text": "Order SIM-c6ecd90fe0c24224af4c902b846d94e1-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 444555\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nTo see whether delivery can still happen today, what happened on this delivery, what did the customer say, and can you still go?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 444555\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nلمعرفة ما إذا كان التوصيل لا يزال ممكنًا اليوم، ماذا حدث في عملية التوصيل هذه، ماذا قال العميل، وهل لا يزال بإمكانك الذهاب؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:00",
+    "text": "Order SIM-c6ecd90fe0c24224af4c902b846d94e1-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 444555\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 444555\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 11:00",
+    "text": "The customer refused. They said, “not today, I am not there, maybe next week.”"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:00",
+    "text": "The driver says the customer may be available next week. Did you agree a specific day or time with them for another delivery? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 11:00",
+    "text": "They said they’re travelling and asked for delivery next Tuesday. They still want it, but didn’t give a time. The order details match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:01",
+    "text": "Thanks, that helps. Did you and the customer agree to delivery next Tuesday?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 11:01",
+    "text": "Yes, they asked for delivery next Tuesday."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 11:01",
+    "text": "Order SIM-c6ecd90fe0c24224af4c902b846d94e1-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The merchant now says the customer asked for delivery next Tuesday. The driver says the customer refused, quoting “not today, I am not there, maybe next week”; the merchant says they did not refuse. Both accounts point to the customer being away today, but whether this was a refusal is disputed.\nEarlier on this order: delayed once (3 Dec, will be delivered next time)\n- Merchant: The customer did not refuse, they just asked for another day. Driver: The customer refused. They said, “not today, I am not there, maybe next week.”\nSuggestion: Set a next-Tuesday attempt only after the customer's receiving time and a driver's availability are known to fit; the merchant reports Tuesday, but no time was agreed.\nIf they stay silent: If the driver stays silent, leave Tuesday unscheduled; their availability remains unknown.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 11:01",
+    "text": "Yes, deliver next Tuesday as agreed. I’m lifting the cancellation request."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:02",
+    "text": "The branch will withdraw the cancellation request and arrange delivery for next Tuesday. No delivery time has been set. Thanks."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:02",
+    "text": "The branch will lift the cancellation request and arrange delivery for next Tuesday. No delivery time has been set."
+   }
+  ]
+ },
+ {
+  "story": "no-answer-bad-hour",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:30",
+    "text": "Order SIM-c7681d5146504e4f801404b000d3651d-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 222333\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened with this delivery, and can you still take it to the customer on this trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 222333\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث بخصوص هذا التوصيل، وهل لا يزال بإمكانك توصيله إلى العميل في هذه الرحلة؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:30",
+    "text": "Order SIM-c7681d5146504e4f801404b000d3651d-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 222333\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 222333\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 11:30",
+    "text": "The details match what I have. I called 03 222333 once around 10am on each of the two attempts; it rang, but nobody answered either time. I can’t take it on this trip now—my route passes that area only in the morning."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:30",
+    "text": "Did you and the customer agree a time for another delivery attempt? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 11:30",
+    "text": "We didn’t agree on another delivery time. The customer works until 5pm and can’t take calls before then. The phone number is correct; the other details match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:31",
+    "text": "Thanks, that helps. The driver only passes there in the morning. Did the customer say they could receive the parcel then?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 11:31",
+    "text": "I don’t know if they can receive it in the morning. They work until 5pm and can’t take calls before then."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 11:47",
+    "text": "Order SIM-c7681d5146504e4f801404b000d3651d-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the calls around 10am rang unanswered. The merchant says the customer can’t take calls before 5pm; together, these accounts point to the calls being made before the customer could take them.\nEarlier on this order: delayed 2 times (2 Dec, No Answer; 3 Dec, No Answer)\nSuggestion: If you keep the order, arrange a delivery after 5pm with a driver whose route reaches the address then.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

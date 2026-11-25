@@ -18,6 +18,16 @@ simulator supplied Delivered in both, so case closure alone cannot establish res
 Verbatim messages and final offline scores are in
 `experiments/scorecard/runs/2026-11-25-m191-old-pin-2-tries/` (USD 0.0321).
 
+## M190 live check rerun after the fixes — 2026-11-25 (haf330)
+
+App `6721356`, run `6748325a`, about USD 0.037, 3 of 3 passed; transcripts in
+`experiments/scorecard/runs/m190-live-check-2/`. No cut-off sentence. The old-number plan report
+ended "Do you approve this plan and lift the cancel request? Reply yes or no."; yes, then closed
+on Delivered. The postponed draft reported without a plan (open question, correctly) within
+budget. no-answer-bad-hour now asked the merchant and named the 5pm cause. Seen, not fixed: after
+the yes the driver was told "The driver will deliver it at 3:00 pm today" (third person, no "will
+you" ask); the merchant was asked a redundant "did you agree next Tuesday?".
+
 ## M190 live check, 3 stories once — 2026-11-25 (haf330)
 
 App `a8d315b`, run `c1902457`, about USD 0.044; transcripts in
