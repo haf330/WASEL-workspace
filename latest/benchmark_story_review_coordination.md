@@ -84,3 +84,23 @@ and the first manager message says what happened, who went silent, and
 which time remains unknown. Check that the case is open with a pending
 proposal. The `report` ending checks only that a report exists. The
 variant is awaiting the owner's approval.
+
+### Story session — written, played once (`77fff39`, app `9f5b902`)
+
+Owner approved the variant ("Yes, story two"). Written as
+[rejected-cancel-merchant-silent](../experiments/scorecard/new_stories/rejected-cancel-merchant-silent.json)
+with your checks and merchant budget 1. One play, USD 0.017, every code check passed.
+[Transcript](../experiments/scorecard/runs/2026-11-25-cancel-merchant-silent/transcripts.md)
+
+- Held: driver asked first, then asked to call (10:00, no answer); the merchant's substantive
+  question came after the failed call (10:01); reminder at 12:00; report the next day 10:01 after
+  the 24-hour silence; no time invented; case open with the report pending.
+- WASEL's gaps in the report: it never says today's call went unanswered (only yesterday's), and
+  it never says WASEL asked the merchant and got no reply. Its suggestion, "Have the merchant
+  pass on when the customer can receive the parcel", reads as if nobody had asked. "No delivery
+  time is confirmed" is only implied. The code checks cannot see this.
+- Played person, not WASEL: the driver's reply covered only yesterday's attempt; the record
+  shows both.
+- Open for the owner: whether to fix the report so it names unanswered follow-ups (a report
+  instruction change, which needs his yes). Reviewer: please check this reading of the
+  transcript.

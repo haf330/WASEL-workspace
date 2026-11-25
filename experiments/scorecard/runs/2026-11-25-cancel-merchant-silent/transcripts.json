@@ -1,0 +1,58 @@
+[
+ {
+  "story": "rejected-cancel-merchant-silent",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-1df735bf3c984342a6d1d2066b2a202a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened on your last delivery try? Please tell me what you saw and what the customer said.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر محاولة توصيل قمت بها؟ من فضلك أخبرني ماذا رأيت وماذا قال العميل."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-1df735bf3c984342a6d1d2066b2a202a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The customer details match what I have. Yesterday around 11:10 I called from downstairs. They answered and said, “I’m at work, come another time,” so I didn’t go up. They also said they’d tell the shop when they could receive it. Later that afternoon I called to confirm a time, but they didn’t answer. I returned the parcel to the branch around 17:00 yesterday; I don’t have it now."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Thanks, that helps. Could you call the customer now and ask when they can receive the parcel? Please tell us what they say."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "I called now, but they didn’t answer."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:01",
+    "text": "Did the customer tell you when they can receive the parcel? Please share their words if you have them. Please also confirm the order details we sent you."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:00",
+    "text": "Just checking in—please let us know what the customer said about when they can receive the parcel, and confirm the order details we sent."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:01",
+    "text": "Order SIM-1df735bf3c984342a6d1d2066b2a202a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer answered at downstairs and said they were at work and to come another time, so the driver did not go up. The customer also said they would tell the shop when they could receive it; the driver’s later call to confirm a time went unanswered.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Have the merchant pass on when the customer can receive the parcel, then arrange a new attempt for a time that fits.\nIf they stay silent: If the merchant remains silent, you will need another way to establish when the customer can receive the parcel before arranging a new attempt.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]
