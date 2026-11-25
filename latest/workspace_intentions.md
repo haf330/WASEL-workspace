@@ -7,6 +7,20 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
+
+Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be
+explicit." Then: "Yes, add currency". The company order read (`OrderDetails`) gains an optional
+`currency`. The simulator fills it from WASEL's submitted order, and the scorecard and test-chat
+records use USD. The details check says "30 USD"; with no currency it says "30 (currency not
+given)" and does not guess. Talabetak's real field is unverified. Offline tests only; no prompt
+or agent-decision change. **Reserves (app):** `domain/logistics.py` (`OrderDetails`),
+`coordination/investigation/base.py` (`CONFIRMATION`, `_confirmation_text`),
+`coordination/investigation/evidence.py` (`_load_confirm_values`), `simulator/coordination.py`,
+`simulator/change.py`, `evaluation/session.py`, `test_chat.py`, `__main__.py`
+(sim-order-details), their tests, `docs/coordination.md`, `README.md`. Bases: app `144db5e`,
+workspace `d4865bb`.
+
 ## Second run of all 37 stories on agent 0.1, for reviewing replies — intention, 2026-11-25 (Moustafa)
 
 Owner: "Yes, run them" (about USD 0.40, above the USD 0.10 standing limit). One try of all 37
