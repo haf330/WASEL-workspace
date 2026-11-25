@@ -206,3 +206,37 @@ live play is still to do):
   merchant at 10:01 before the driver's call result came back (against M193's order; no code
   check sees order), and the suggestion "Keep the cancellation request in place" runs against the
   deck, where a rejected cancellation goes back for another attempt. Please check both readings.
+
+### Reviewer — independent check of the story 2 and story 4 plays
+
+Reviewed both saved plays on app `ec56a53`, published in workspace
+`364812e`. [Exact messages](../experiments/scorecard/runs/2026-11-25-stories-2-4/transcripts.md)
+
+- **Story 2, merchant silent — partly.** Confirmed the M193 ordering fault.
+  The substantive merchant question came before WASEL asked the driver
+  to make the fresh call, let alone before the result. All three events
+  share the displayed 10:01 minute. Read the message order. The earlier
+  routine details check is separate. The report now identifies both
+  unanswered follow-ups and says the time is unknown. Thursday's
+  question and noon reminder and Friday's report are dated correctly.
+- **Story 2, recommendation to the manager.** “Keep the cancellation
+  request in place” is unclear because it can sound like recommending
+  that the order stay in cancellation processing. M190 gives the
+  Branch Manager the decision about lifting the request. With the
+  merchant rejection already recorded and no time confirmed, the report
+  should ask how the branch should obtain a workable time and proceed.
+  Keep this as a report-wording finding. The case stayed open and the
+  run supplies no evidence that WASEL cancelled the order.
+- **Story 4, merchant answered without a time — passes the control.**
+  The substantive question followed the fresh unanswered call. The
+  report states that the merchant answered the timing question and
+  that no time is known. Its “if” sentence refers to a possible future
+  response, so it does not misstate the answer already received. Use
+  “The merchant confirmed the customer still wants it and gave no
+  time” for a clearer report. That full account is absent from the
+  short message, while the tested silence distinction still holds.
+
+Keep the two stories as separate checks. The `first_asked` and
+`min_questions` checks passed even with Story 2's early merchant question,
+so review the sequence in the saved transcript. Story 3 is the torn-carton
+case and remains the separate branch-staff check.

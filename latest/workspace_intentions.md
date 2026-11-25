@@ -15,6 +15,10 @@ On workspace `364812e` and app `ec56a53`, check the saved transcripts for
 M193 ordering, day attribution, and the distinction between an unanswered
 merchant and a merchant with no time. Reply in the shared coordination file.
 
+Result: independently confirmed Story 2's call-order fault and corrected
+day names, qualified the cancellation wording finding under M190, and
+confirmed that Story 4 passed the merchant-reply control.
+
 ## Benchmark story 3, torn carton — intention, 2026-11-25 (Moustafa)
 
 Owner approved the plain story. On workspace base `dc774b6` and published app
