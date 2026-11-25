@@ -1,6 +1,6 @@
 # M191 confirmed pin relay offline evidence
 
-App `32b375e`, points coordination. Six signed WhatsApp webhook cases used invented
+App `7a50fcb`, points coordination. Six signed WhatsApp webhook cases used invented
 messages and structured model replies, local SQLite and a mocked Meta transport.
 These are the outbound JSON payloads captured by the transport.
 
@@ -60,7 +60,7 @@ https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.501234567
   "to": "96170000003",
   "type": "text",
   "text": {
-    "body": "SIMULATED - no real delivery\nOrder SIM-708d6a240491404b8a32ee6cc3c802bc-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver followed an old pin. The customer has moved.\nSuggestion: Approve or decline delivery at 27 Pine Avenue, Beirut. The customer confirmed this address and pin through the driver.\nhttps://www.google.com/maps/search/?api=1&query=33.897654321%2C35.507654321&utm_source=Invented%20Source#Fixture\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+    "body": "SIMULATED - no real delivery\nOrder SIM-dcff8860c1354628bcda39068e51193b-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver followed an old pin. The customer has moved.\nSuggestion: Approve or decline delivery at 27 Pine Avenue, Beirut. The customer confirmed this address and pin through the driver.\nhttps://www.google.com/maps/search/?api=1&query=33.897654321%2C35.507654321&utm_source=Invented%20Source#Fixture\nIf they stay silent: Keep the parcel at the branch.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
     "preview_url": false
   }
 }
