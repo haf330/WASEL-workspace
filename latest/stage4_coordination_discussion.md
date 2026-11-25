@@ -35,6 +35,13 @@ after an approval the agent follows through and watches the agreed step like a d
 refusal it carries out the manager's decision. Not implemented; the agent still follows M82.
 Who can lift a cancel request at Talabetak is unverified.
 
+**Owner answers, 2026-11-25** (all as recommended): (1) a report with an agreed plan adds an
+"agreed plan" part and asks the manager to approve it and lift the cancel request, yes or no;
+(2) the plan needs the same commitment as a delay watch (M178/M183 check); (3) after a yes the
+agent tells people, confirms, watches the agreed step on the record and closes, with no separate
+wait for a "lifted" status; after a no it carries out the decision; (4) points design only, the
+notes design keeps M82.
+
 ## M189 — the same request at most twice; useful questions stay open, 2026-11-24
 
 Owner (Moustafa), after the 3-try baseline's "I haven't checked" loops: WASEL "shouldn't ask the

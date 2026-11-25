@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M190 cancellations worked like delays — implementation intention, 2026-11-25 (haf330)
+
+Build M190 in the points design on app `944d87a` (workspace `c428864`). The cancellation card
+may agree a plan with people as a delay does; instead of watching, it reports the plan and asks
+the manager to approve it and lift the cancel request; after a yes the existing decision flow
+tells people, confirms, watches the agreed step and closes; after a no it carries out the
+decision. Owner answers (2026-11-25), all as recommended: report carries the plan and a yes/no
+ask; the plan needs the same commitment check as a delay watch; done is the agreed step on the
+record, with no separate "lifted" status; points design only (notes keeps M82). Offline tests
+only; no paid run without the owner's go-ahead.
+
 ## Reissued manager-task questions — review intention, 2026-11-25 (Moustafa)
 
 Check D2 with the owner and replay the saved points try 2 of `unclear-merchant-says-ok` on
