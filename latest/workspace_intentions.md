@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Saved-order cross-check experiment — intention, 2026-11-25 (Moustafa)
+
+On app `9aacbaf` and workspace `f3dc801`. Find when WASEL's saved confirmed order, read
+beside the company record, helps, changes nothing or misleads coordination. Sort the 37
+stories on paper, agree the switch design and 4 stories with the owner, then let a story
+sheet carry a saved order behind a switch that is off by default, and play the 4 stories
+off and on. Not now: raw chat, driver writes, Talabetak questions, benchmark stories.
+Ask before: switch on by default, spending over USD 0.10, a mismatch-wording rule.
+
 ## M191 two live-model pin replays — 2026-11-25 (Moustafa)
 
 Owner approved two tries at an estimated USD 0.02–0.04 total. On app `9aacbaf` and
