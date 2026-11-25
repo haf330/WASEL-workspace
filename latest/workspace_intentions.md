@@ -36,6 +36,12 @@ EV17 numbers and the dashboard pages.
 the service); `releases.case_version` places a case (last wake, mixed, production only for a
 numbered release). 2 new tests; full suite 3,099 pass, Ruff clean. No page reads it yet.
 
+## M191 follow-up on receiving a pin — 2026-11-25 (Moustafa)
+
+On workspace `c9590c1` and app `a8d315b`, review the missed question in the two
+old-pin tries and check what enters coordination from WhatsApp. Record the findings
+and proposed tests in the shared handoff.
+
 ## M191 old customer pin — 2026-11-25 (Moustafa)
 
 Approved on workspace df54030 and app 52bed3a. Add the old-pin story, a location-only
