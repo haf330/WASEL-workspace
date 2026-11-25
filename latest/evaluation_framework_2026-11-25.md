@@ -78,6 +78,16 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   story starts from a company failure label; the company system never fails.
 - **Owner (2026-11-25):** "leave the test people alone for now, what i meant by dissecting is
   going over the actual grading". Test people stay as they are; the discussion goes into box 5.
+- **EV5 (owner, 2026-11-25: "yes, let's go step by step").** Grading is by step of a case, not
+  by skill (owner: grading by skill overlaps "with the other larger measures"). Each step is
+  graded once against its own criteria and each fault counts only in the step where it happened.
+  Steps: 1 investigation, 2 messages to people, 3 decision (who acts next), 4 report to the
+  manager (when it reports), 5 follow-through (when something was agreed or decided), plus the
+  whole run (not stuck; cost and time). Each criterion is a gate (success, safety inside) or a
+  score (efficiency or message quality). A story passes when every gate of the steps it went
+  through passes. One judge call per step present; people grade with the same step sheets.
+  The six skills (EV2) only group stories in results. Criteria per step are settled one step at
+  a time, starting with investigation.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
