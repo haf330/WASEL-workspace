@@ -159,6 +159,20 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   production newly failing; stories passing not lower than production. Context: Moustafa's
   second full run of 0.1 got 28 of 37 against 30, with 8 stories differing, so one try is not
   reliable.
+- **EV13 (owner, 2026-11-25: "Yes, agreed"; the dataset comes before space 2, owner: "shouldn't
+  we build the benchmark dataset?").** Dataset plan: sort stories by C9 slide 31's kinds, trim
+  near-duplicates (owner approves each drop; Moustafa suggests), add about 7 stories (unclear +2,
+  long-running +2 mainly change of plan while watching, tool failure +3 needing a small simulator
+  change shown to the owner first), giving about 40; each story carries kind, skill, must-know
+  facts with holders, accepted endings with reasons, wrong causes and true cause. Definitions:
+  **normal** = everyday failure, everyone truthful and reachable, records right, one clear cause
+  and an obvious next step (solved by the people or a routine manager decision); **edge** = rare
+  or hard but real (wrong or disagreeing records, accounts nobody can settle, someone silent,
+  someone stating what they do not know, record and parcel location disagree). One main kind per
+  story. Sorting of the 37: normal 14 (9 solved without the manager, 5 reported), edge 15 (all
+  reported), adversarial 3, unclear 2, long-running 3. Problem: kind predicts ending, so "easy
+  means solve, hard means report" would pass most stories; add a few hard stories the agent can
+  solve without the manager.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
