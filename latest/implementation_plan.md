@@ -11,6 +11,12 @@ every model; an access refusal moves to the next route. App `16ec0f6`; app `5e23
 Claude routes choose the order tool. Live Haiku-only check (USD 0.018): every role works; the
 order chat makes small slips (price wording, a late summary), so Haiku stays a last resort.
 
+**Version on coordination cases (2026-11-25, EV17).** Each wake of the service's coordination
+agent records the service's version; `releases.case_version` says which version a case belongs
+to (its last wake, "mixed" after a redeploy, production only for a numbered release). Groundwork
+for the production-agent numbers (`latest/evaluation_framework_2026-11-25.md`); no page reads it
+yet.
+
 **Statistics page (2026-11-25, ST1–ST4).** App `144db5e`: charts for agent quality across
 versions, case outcomes and cost and reliability, for a day, 7 or 30 days. Offline tests and a
 browser check.

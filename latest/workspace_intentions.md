@@ -15,6 +15,10 @@ on every coordination agent decision; a case belongs to the version of its final
 unreleased version are not production. Offline tests only, no paid run. Out of scope: the other
 EV17 numbers and the dashboard pages.
 
+**Result:** app `33b5538`: each wake records `version` in its `wake_started` trace event (set by
+the service); `releases.case_version` places a case (last wake, mixed, production only for a
+numbered release). 2 new tests; full suite 3,099 pass, Ruff clean. No page reads it yet.
+
 ## M191 old customer pin — 2026-11-25 (Moustafa)
 
 Approved on workspace df54030 and app 52bed3a. Add the old-pin story, a location-only
