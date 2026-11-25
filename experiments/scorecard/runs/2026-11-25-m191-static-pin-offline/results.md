@@ -60,6 +60,8 @@ different address to the Branch Manager. Preserve the exact messages and report 
 fallback independently. Estimated total model cost USD 0.02–0.04. The earlier two tries
 cost USD 0.0208.
 
+The owner subsequently approved the two tries. [Live results and messages](../2026-11-25-m191-static-pin-live/results.md)
+
 For Talabetak, obtain sanitized Frinzo events for a forwarded native pin and a pasted
 link. Verify sender, inbound ID, quoted-message ID, coordinates or URL and resend behavior.
 Confirm drivers can contact customers and whether the company record carries a confirmed

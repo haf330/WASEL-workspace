@@ -40,6 +40,15 @@ something changed after submission. Expected to help with record-against-record 
 portal orders. Cautions: the difference may be WASEL's own intake mistake (say so); ask the
 merchant, do not accuse; raw chat only to quote one disputed field. Not measured. Not started.
 
+## M191 live-model replies with pins — 2026-11-25 (Moustafa)
+
+Two approved tries cost USD 0.021420310. Both avoided premature merchant fallback.
+The same-address reply referred to “this pin” without including its link or street
+address. The changed address reached the Branch Manager on the scheduled retry.
+The public Swiss Butter short link resolved to a Place ID. A phone-generated
+dropped-pin control is still needed to check point fidelity.
+[Results and exact messages](../experiments/scorecard/runs/2026-11-25-m191-static-pin-live/results.md)
+
 ## M191 static pins in the Meta test bridge — 2026-11-25 (Moustafa)
 
 App `9aacbaf`, both repositories on `main`. A signed static pin becomes an exact
@@ -3833,7 +3842,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| M191 static pin intake | Moustafa | Meta test bridge and offline coordination evidence | Both main, app 63cbf51, workspace fead7ee | Offline scope complete at 9aacbaf. Paid replay awaits approval and short-link controls remain open. |
+| M191 static pin intake | Moustafa | Meta test bridge plus offline and approved live-model verification | Both main, app 63cbf51, workspace fead7ee | Offline intake complete at 9aacbaf. Two live tries recorded. Exact relay and short-link point fidelity remain open. |
 | M191 ask where the driver went | Moustafa | Points prompt and existing old-pin replay | Both main, app a728730, workspace 2096dac | Complete at 34aecc9. Fallback gap recorded |
 | M191 old customer pin | Moustafa | Scorecard order check, one new story and two tries | Both main, workspace df54030, app 52bed3a | Complete, two tries recorded |
 | Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app base `12bf81e`, workspace upstream at reservation `bf73a61` | Complete offline at app `21202ef` |

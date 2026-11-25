@@ -23,6 +23,11 @@ workspace `204225c`, use invented signed webhook replies for a confirmed same-ad
 pin and a confirmed changed address. Record exact messages, relay, manager escalation
 and any premature merchant fallback. Check the supplied public short URL separately.
 
+Result: two tries cost USD 0.021420310. Same-address relay omitted the exact
+link. Changed-address escalation reached the Branch Manager after a retry.
+Google resolved the named place and rejected the broken control. The dropped-pin
+short link and point comparison remain open.
+
 ## M191 static pin intake — 2026-11-25 (Moustafa)
 
 On app `63cbf51` and workspace `fead7ee`, carry valid static Meta test pins into
