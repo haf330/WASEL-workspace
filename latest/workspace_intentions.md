@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## First agent release, 0.1 — intention, 2026-11-25 (haf330)
+
+Owner: "Yes, release 0.1". One paid run of all 37 approved stories, one try each, on app
+`3e8669b` (points, demo settings, 4 at a time, about USD 0.50), then `agent release` if the gate
+passes (first release: failing stories are listed, not counted), push the `agent-v0.1` tag,
+write `docs/agent-results.md`, check `agent production` starts. Bases: app `3e8669b`,
+workspace `46b1123`.
+
 ## Agent versions, production and development — intention, 2026-11-25 (haf330)
 
 Owner: polish everything around the agent so the agent can be worked on alone and released as
