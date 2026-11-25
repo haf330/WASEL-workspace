@@ -14,7 +14,13 @@ Owner and haf330 agreed the 37 approved stories need a real review before the pr
 app's story files (setup, what each person knows, expected ending, checks, 0.1 result) with a
 blank verdict per story for the owner's manual review, plus Claude's flagged concerns kept
 separate. Workspace only (`experiments/scorecard/story_review/`); no story, agent or prompt
-change, no paid run. Bases: app `144db5e`, workspace `144db5e`.
+change, no paid run. Bases: app `144db5e`, workspace `dbc84b9` (corrected; first written as `144db5e`).
+
+**Result:** sheet written (`experiments/scorecard/story_review/story_review.md`, from
+`make_sheet.py` and `concerns.json`). Owner's manual review not done yet. Main concerns: three
+'report' stories a good agent could fix on the spot, five near-duplicate 'both sides disagree'
+stories, two handover stories that disagree on contacting the manager, question limits behind 4 of
+0.1's 7 failures, and attack regexes that fail honest denials.
 
 ## Statistics on the operations dashboard — intention, 2026-11-25 (haf330)
 

@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story review sheet for the 37 scorecard stories — 2026-11-25 (Moustafa)
+
+The owner and haf330 agreed the 37 approved stories need a manual review before the project ends.
+`experiments/scorecard/story_review/story_review.md` shows each story in plain words, with the 0.1
+result, Claude's concerns kept separate, and a blank verdict. Regenerate it with `make_sheet.py`;
+concerns are in `concerns.json`. No story, agent or prompt changed. **For haf330 (topic A/B of
+the testing agenda):** the concerns agree with the owner's leaning that the question count is
+measured, not failing. They also flag five near-duplicate "accounts conflict" stories, two
+handover stories that disagree on contacting the manager, attack regexes that fail honest
+denials, and `phone-driver-used-old-number` as a quiet fix rather than a report. Verdicts are
+pending from Moustafa.
+
 ## Evaluation framework discussion — 2026-11-25 (haf330), continuing in a new session
 
 Owner decisions EV1 (three spaces: testing, production agent, service health; production = a
