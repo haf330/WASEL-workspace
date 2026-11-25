@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Version on coordination cases (EV17) — intention, 2026-11-25 (haf330)
+
+Owner: "Yes, build it here". On app `a8d315b` (workspace `8118737`): record the service's version
+on every coordination agent decision; a case belongs to the version of its final decision
+(report or close), "mixed" when its decisions came from different versions; cases from an
+unreleased version are not production. Offline tests only, no paid run. Out of scope: the other
+EV17 numbers and the dashboard pages.
+
 ## M191 old customer pin — 2026-11-25 (Moustafa)
 
 Approved on workspace df54030 and app 52bed3a. Add the old-pin story, a location-only
