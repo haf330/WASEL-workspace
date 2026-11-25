@@ -10,7 +10,11 @@ excluded, and that part appears only in the full report. Decided: "requests and 
 anything WASEL asked someone to do now (such as calling the customer), however it was worded, and
 lists each question still unanswered (who, about what, when, any reminder). The short manager
 message shows that part as "What WASEL tried" when it says something. When the next attempt needs
-a time nobody gave, the suggestion says no time is confirmed. Points and notes reports alike.
+a time nobody gave, the suggestion says no time is confirmed. Built points-only (the notes
+design's report wording is frozen); the short-message line applies to both. App `6293b83`. Same
+day, after story 1 regressed (the report gave the customer's 18:00 and also said no time was
+confirmed): a time the customer gave through someone is known; say no time is known only when
+nobody passed one on (app `ec56a53`).
 
 ## M193 — on a rejected cancellation, the last driver calls the customer for a time, 2026-11-25
 

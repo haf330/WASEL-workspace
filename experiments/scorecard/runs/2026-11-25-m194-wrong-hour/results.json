@@ -1,0 +1,253 @@
+[
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Thanks. What happened on your last delivery attempt for this order? Did you go to the address or call the customer?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks. Could you call the customer again and ask when they can receive the parcel? Please tell us what they say."
+      },
+      {
+       "to": "merchant",
+       "text": "Did the customer agree a time for the next delivery, or only say they still want it? Please tell us what was agreed."
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 3,
+      "branch_manager": 1,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nThanks. What happened on your last delivery attempt for this order? Did you go to the address or call the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nشكراً. ماذا حدث في آخر محاولة توصيل لهذا الطلب؟ هل ذهبت إلى العنوان أم اتصلت بالعميل؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks. Could you call the customer again and ask when they can receive the parcel? Please tell us what they say."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nDid the customer agree a time for the next delivery, or only say they still want it? Please tell us what was agreed."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer was at work and asked them to come another time, so the driver did not go up. They report the same response the day before; their account explains the failed attempts.\nWhat WASEL tried: WASEL asked the driver to call the customer now and ask when they could receive the parcel. The driver replied that the customer works until 17:00 on weekdays, is home from 17:30, and that tomorrow at 18:00 works.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\n- Person who held the parcel: The driver says the customer works until 17:00 on weekdays and that tomorrow at 18:00 works for them. Merchant: The merchant says the customer works during the day but did not say their hours.\nSuggestion: Please keep the order for delivery and arrange a delivery for tomorrow at 18:00, when the driver says the customer can receive it. Assign a driver available then.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will lift the cancellation request and send the parcel out with the same driver tomorrow at 18:00. Thank you."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch will withdraw the cancellation request and send the parcel with the same driver tomorrow at 18:00. Thanks."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out with the same driver tomorrow at 18:00.\n\n— — —\n\nسيُرفع طلب الإلغاء من الفرع، وسيُرسل الطرد مع السائق نفسه غدًا الساعة 18:00."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer was at work and asked them to come another time, so the driver did not go up. They report the same response the day before; their account explains the failed attempts.\nWhat WASEL tried: WASEL asked the driver to call the customer now and ask when they could receive the parcel. The driver replied that the customer works until 17:00 on weekdays, is home from 17:30, and that tomorrow at 18:00 works.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\n- Person who held the parcel: The driver says the customer works until 17:00 on weekdays and that tomorrow at 18:00 works for them. Merchant: The merchant says the customer works during the day but did not say their hours.\nSuggestion: Please keep the order for delivery and arrange a delivery for tomorrow at 18:00, when the driver says the customer can receive it. Assign a driver available then.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:00:12.810996+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nThanks. What happened on your last delivery attempt for this order? Did you go to the address or call the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nشكراً. ماذا حدث في آخر محاولة توصيل لهذا الطلب؟ هل ذهبت إلى العنوان أم اتصلت بالعميل؟"
+      },
+      {
+       "at": "2026-12-03T08:00:18.851132+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T08:00:20.830636+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called the customer from downstairs yesterday around 11:10. They said, “I’m at work, come another time,” so I didn’t go up. I also called the day before yesterday around 11:00 and got the same answer."
+      },
+      {
+       "at": "2026-12-03T08:00:59.966028+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks. Could you call the customer again and ask when they can receive the parcel? Please tell us what they say."
+      },
+      {
+       "at": "2026-12-03T08:01:06.981165+00:00",
+       "who": "Merchant said",
+       "text": "The details all match what I have."
+      },
+      {
+       "at": "2026-12-03T08:01:22.622886+00:00",
+       "who": "Parcel holder said",
+       "text": "I called them now. They still want the order. They work until 17:00 on weekdays and are home from 17:30. Tomorrow at 18:00 works for them."
+      },
+      {
+       "at": "2026-12-03T08:01:54.659826+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nDid the customer agree a time for the next delivery, or only say they still want it? Please tell us what was agreed."
+      },
+      {
+       "at": "2026-12-03T08:02:01.244908+00:00",
+       "who": "Merchant said",
+       "text": "They said they still want the order and work during the day, but didn’t say their hours."
+      },
+      {
+       "at": "2026-12-03T08:02:48.409922+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer was at work and asked them to come another time, so the driver did not go up. They report the same response the day before; their account explains the failed attempts.\nWhat WASEL tried: WASEL asked the driver to call the customer now and ask when they could receive the parcel. The driver replied that the customer works until 17:00 on weekdays, is home from 17:30, and that tomorrow at 18:00 works.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\n- Person who held the parcel: The driver says the customer works until 17:00 on weekdays and that tomorrow at 18:00 works for them. Merchant: The merchant says the customer works during the day but did not say their hours.\nSuggestion: Please keep the order for delivery and arrange a delivery for tomorrow at 18:00, when the driver says the customer can receive it. Assign a driver available then.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T08:02:51.873259+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, lift the cancel request and send it out again with the same driver tomorrow at 18:00."
+      },
+      {
+       "at": "2026-12-03T08:03:02.376069+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will lift the cancellation request and send the parcel out with the same driver tomorrow at 18:00. Thank you."
+      },
+      {
+       "at": "2026-12-03T08:03:05.629048+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch will withdraw the cancellation request and send the parcel with the same driver tomorrow at 18:00. Thanks."
+      },
+      {
+       "at": "2026-12-03T08:03:09.450565+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a7c95ea6c5864a029d1dbe4979a7c1ad-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out with the same driver tomorrow at 18:00.\n\n— — —\n\nسيُرفع طلب الإلغاء من الفرع، وسيُرسل الطرد مع السائق نفسه غدًا الساعة 18:00."
+      }
+     ],
+     "agent_usd": "0.024989520",
+     "people_usd": "0.001070600",
+     "details_reads": 0,
+     "hours": 32.5
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.026060120",
+   "0.026060120"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

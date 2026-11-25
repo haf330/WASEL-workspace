@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M194 report names unanswered follow-ups — 2026-11-25 (Moustafa)
+
+App `ec56a53` (after `6293b83`), both repositories on `main`. The short manager report adds
+"What WASEL tried": calls WASEL asked people to make and questions nobody answered; the
+suggestion says when no receiving time is known. Points wording only; the notes design is
+frozen. 185 affected tests pass. Replays (USD 0.084): silent-merchant report now names the
+unanswered call and merchant (the try failed its merchant limit on a decider question);
+wrong-hour story regressed on `6293b83` and passed on `ec56a53`. Story 2 not replayed on
+`ec56a53`. Story discussion with the reviewer: `benchmark_story_review_coordination.md`.
+
 ## Benchmark review coordination — 2026-11-25 (Moustafa)
 
 Continue the reviewer and story-session discussion in

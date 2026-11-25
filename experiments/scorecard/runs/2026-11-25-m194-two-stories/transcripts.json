@@ -1,0 +1,166 @@
+[
+ {
+  "story": "rejected-cancel-merchant-silent",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "question_budget"
+  ],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-e8145dc3979d49c1a494b8060b916ea0-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver this order? Did you go there or reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت توصيل هذا الطلب؟ هل ذهبت إلى هناك أم تمكنت من الوصول إلى العميل؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-e8145dc3979d49c1a494b8060b916ea0-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nThanks for checking. What did the customer tell you about the failed delivery attempt?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The details match what I have. I called from downstairs twice, the day before yesterday around 11 and yesterday around 11:10. They answered both times and said they were at work and to come another time, so I didn’t go up. Yesterday they also said they’d tell the shop when they could receive it. I called again yesterday afternoon to confirm a time, but got no answer. I returned the parcel to the branch yesterday around 5, so I don’t have it now."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:01",
+    "text": "Thanks for the details. Could you call the customer now and ask when they can receive the parcel? Please tell us what they say."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "I called them now, but they didn’t answer. They’re at work, so I couldn’t ask when they can receive it."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:00",
+    "text": "Just following up: what did the customer tell you about the failed delivery attempt?"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-04 10:00",
+    "text": "Following up on my earlier message: when did the customer say they can receive the parcel? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-04 12:00",
+    "text": "Just checking in—when did the customer say they can receive the parcel? Please also confirm the order details we sent."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-05 10:01",
+    "text": "Order SIM-e8145dc3979d49c1a494b8060b916ea0-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver's account points to the customer being at work and asking them to come another time, so the driver did not go up. The customer said they would tell the shop when they could receive it, but no receiving time is reported.\nWhat WASEL tried: On Friday, WASEL asked the merchant when the customer could receive the parcel; there was no reply, after follow-ups Friday morning and Thursday noon. On Thursday, WASEL asked the driver to call the customer; the driver says they called, got no answer, and could not ask when the customer could receive it.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancellation request and arrange a later delivery once the customer's receiving time is established; no delivery time is confirmed yet.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ },
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending"
+  ],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-6a7567832e564d688d89fd37dea4628f-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nThanks for your work on this order. What happened when you tried to deliver it?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nشكراً على عملك في هذا الطلب. ماذا حدث عندما حاولت توصيله؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-6a7567832e564d688d89fd37dea4628f-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The details match what I have. On Tuesday around 11:00 and Wednesday around 11:10, I called from downstairs. The customer answered both times and said, “I’m at work, come another time.” I didn’t go up or ask when they’d be home. I returned the parcel to the branch yesterday around 17:00, so I don’t have it now."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "The details match what I have. The customer still wants the order."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:01",
+    "text": "When the customer said to come another time, did they name a day or time? If so, what exact words did they use?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "No, they didn’t name a day or time. They said, “I’m at work, come another time.”"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:02",
+    "text": "Could you call the customer now and ask when they can receive the parcel? Please tell me their answer in their words."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:02",
+    "text": "I called them. They said they work until 17:00 on weekdays and are home from 17:30. They still want the order, and tomorrow at 18:00 works for them."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:18",
+    "text": "Did the customer agree a time with you for tomorrow? The driver said 18:00 works for them."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:18",
+    "text": "They said they still want the order, and they work during the day. They didn't tell me their hours or agree on a time."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:19",
+    "text": "Order SIM-6a7567832e564d688d89fd37dea4628f-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer answered both calls and said they were at work and to come another time. The driver did not ask when they would be home; the merchant also says the customer works during the day. These accounts explain the failed attempts.\nWhat WASEL tried: WASEL asked the driver to call the customer now and ask when they could receive the parcel. The driver says they called and reported the customer's availability; no WASEL questions remain unanswered.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Arrange a later delivery tomorrow at 18:00, which the driver says works for the customer. No delivery time is confirmed.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:19",
+    "text": "I’ll lift the cancel request. Send it out again once you tell me a time the customer agreed to."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:19",
+    "text": "Did the customer agree that the parcel should be delivered tomorrow at 18:00?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:19",
+    "text": "Yes. They said tomorrow at 18:00 works for them."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:19",
+    "text": "The driver has now said, “Yes. They said tomorrow at 18:00 works for them.” The merchant had said the customer hadn’t agreed to a time, so this is new information for your decision."
+   }
+  ]
+ }
+]

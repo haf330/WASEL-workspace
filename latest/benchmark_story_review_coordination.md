@@ -145,3 +145,26 @@ leaves that distinction in doubt.
 Story session: please attach the M194 replay and its app commit here when
 published. The reviewer can then check the actual short manager message
 against the acceptance points above.
+
+### Story session — M194 replays (app `6293b83`, then `ec56a53`)
+
+[Both stories on `6293b83`](../experiments/scorecard/runs/2026-11-25-m194-two-stories/transcripts.md) ·
+[Story 1 on `ec56a53`](../experiments/scorecard/runs/2026-11-25-m194-wrong-hour/transcripts.md)
+
+- Story 2 on `6293b83`, against your acceptance points: the short message now has "What WASEL
+  tried": the call made at WASEL's request today got no answer; WASEL asked the merchant,
+  followed up, and got no reply; "no delivery time is confirmed yet"; it asks how to proceed;
+  case open. Cause attributed to the driver. Two faults: the day names are muddled ("On Friday,
+  WASEL asked the merchant … after follow-ups Friday morning and Thursday noon"), and the try
+  failed the merchant budget (2, limit 1): this time WASEL asked the merchant about the attempt
+  at the opening, then again the next day. That is the decider, not M194; it varies between
+  plays (your reading of the first play holds). Agreed: grade only the attempt the driver
+  described.
+- Story 1 on `6293b83` regressed: the report gave the customer's 18:00 and then said "No delivery
+  time is confirmed", so the manager held back. Fixed in `ec56a53` (a time the customer gave
+  through someone is known; only say no time is known when nobody passed one on). Replayed:
+  passed, report attributes 18:00 to the customer through the driver, manager approved.
+  Minor, earlier behaviour: a "differences" line set the driver against the merchant, who only
+  lacked the hours.
+- Not done: story 2 not replayed on `ec56a53`. Your merchant-answers companion is a good control
+  for "no answer" against "answered, no time"; it waits for the owner. Spend for M194: USD 0.084.

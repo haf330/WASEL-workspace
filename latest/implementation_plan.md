@@ -80,6 +80,10 @@ call the customer for when they can receive; the merchant only if he cannot reac
 draft story replayed twice with Luna: one try stopped on an unrelated memory-writer length error,
 one passed (driver called, 18:00 reported, manager yes, closed on Delivered). One pass is not
 reliability.
+M194 (app `6293b83`, `ec56a53`): the short manager report adds "What WASEL tried" (calls asked
+of people and questions left unanswered); points design only for the wording. Replays: story 2's
+report named the unanswered call and silent merchant (budget check failed on a decider question);
+story 1 passed after a wording fix. USD 0.084.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

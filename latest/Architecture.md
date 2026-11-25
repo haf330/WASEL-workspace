@@ -395,7 +395,8 @@ offline; broader model reply behavior is not live-verified. Hosts still supply t
   deadlines, cancellation cases always report (in the points design an agreed plan goes in the
   report for the manager's yes or no, M190), quiet watching only on delay cases. On a rejected
   cancellation with the parcel at the branch, the last driver calls the customer for a time
-  before the merchant is asked (M193, an instruction, not a code guard).
+  before the merchant is asked (M193, an instruction, not a code guard). The short manager report
+  adds "What WASEL tried": calls WASEL asked for and questions left unanswered (M194).
 - *Outputs:* a fixed-section manager report (labels follow current custody, M102), bounded
   manager tasks, decision telling, and closure with a trace. In a decided delay case, a driver
   who confirmed the plan can give a replacement time before the company check. A report citing
