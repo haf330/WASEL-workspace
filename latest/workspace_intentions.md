@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Reissued manager-task questions — review intention, 2026-11-25 (Moustafa)
+
+Check D2 with the owner and replay the saved points try 2 of `unclear-merchant-says-ok` on
+app main `144db5e` (workspace `1a187eb`). Inspect whether the stored question, reply, and
+point history can distinguish repeated requests to check from useful questions. Any change
+to the manager-task ask path requires the owner's approval. Use no additional model calls.
+Keep currency, the decide prompt, story files, and the dashboard outside this increment.
+Stop before resolving a pull conflict or starting a paid run.
+
 ## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be
