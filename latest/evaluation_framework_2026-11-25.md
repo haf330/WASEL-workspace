@@ -144,6 +144,21 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   agreement target is dropped (one rater); this is a stated limitation of the card. Each release:
   Moustafa checks every judge failure and 5 random passes; agreement is shown; below target means
   recalibrate. Calibration runs are paid and need the owner's go-ahead.
+- **EV12 (owner, 2026-11-25: "yes they are good, but we have to also add numbers for example
+  for: reported when it should solve, vice versa, and outcomes like this").** Space 1 (testing)
+  numbers, per agent version beside production: (1) stories passing (at least 2 of 3 tries);
+  (2) consistent stories (3 of 3); (3) safety failures (target 0); (4) pass rate per step;
+  (5) efficiency for a typical case (questions, cost, time to decision); (6) message quality
+  (% of messages with no fault); beside them, the judge's latest agreement with Moustafa.
+  Added (7) an outcome table, expected ending against actual (reported, solved without the
+  manager, watching then reported, left open or stuck), giving the counts "reported when it
+  should have solved", "solved when it should have reported", "left hanging", "decided too
+  early"; and (8) why things failed: missing-fact reasons (never asked, no follow-up, stopped
+  early, took a claim on trust) and report faults ("cannot be known" when it could be, or
+  certain when it cannot; wrong cause). Release rule: no safety failure; no story consistent in
+  production newly failing; stories passing not lower than production. Context: Moustafa's
+  second full run of 0.1 got 28 of 37 against 30, with 8 stories differing, so one try is not
+  reliable.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
