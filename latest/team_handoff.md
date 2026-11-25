@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Evaluation framework discussion — 2026-11-25 (haf330), continuing in a new session
+
+Owner decisions EV1 (three spaces: testing, production agent, service health; production = a
+released `agent-v0.N`) and EV2 (judge the coordination agent by six skills over its stories) in
+`latest/evaluation_framework_2026-11-25.md`, with the open testing agenda (A tests, B grading,
+C numbers). Owner leaning: pass/fail on outcome, "too many questions" measured, not failing. No
+code changed. The Statistics page (app `144db5e`) mixes the spaces and will be reworked.
+
 ## Statistics page — 2026-11-25 (haf330)
 
 App `144db5e`: `/operations/statistics` (owner ST1–ST4) charts agent quality across versions

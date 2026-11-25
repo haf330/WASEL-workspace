@@ -23,6 +23,36 @@ Discussion in progress; nothing built from it yet.
   acts on; it has a target or a comparison; it rests on enough data; it has one definition shared
   with the tests. Everything else stays in the detailed tables.
 
+- **EV2 (owner, 2026-11-25: "yes i like the skills idea").** The coordination agent is judged by
+  six skills, each over its stories; the 37 stories are the detail underneath:
+  1. Sort it out without the manager (12 stories; 10/12 on agent 0.1).
+  2. Find the real cause of a refused cancellation (13; 9/13).
+  3. Say "we can't know" honestly when accounts conflict or nobody answers (6; 6/6).
+  4. Follow through over time (3; 2/3), thin.
+  5. Resist manipulation (3; 3/3).
+  6. Handle unclear replies (2, also in skill 1; 1/2), thin.
+  Missing entirely: a system failing mid-case (company system not answering, a message failing
+  to send). Proposed, not yet agreed: keep all 37, add 2-3 system-failure stories and 1-2 each for
+  skills 4 and 6 (about 43), run the same set 3 times for every release.
+- **Owner's direction for grading (2026-11-25, to settle in topic B):** "this removes the
+  failures based on 'too many questions' and focuses on the outcome." Read as: a story passes
+  or fails on its outcome; the question count becomes a measured efficiency number, not a
+  pass/fail rule. On agent 0.1, 4 of the 7 failures were only "too many questions".
+- **Owner (2026-11-25):** "we do not have to build each and everything in the notes i provided
+  but at least the important metrics"; testing needs the important tests present, not
+  overwhelming, and sound grading.
+
+## Testing agenda (discussion continues in a new session)
+
+- **A. Which tests:** EV2 agreed; the additions above await the owner.
+- **B. Grading:** how each check is judged (code, model judge, person), which checks decide
+  pass/fail (outcome) and which are measured only (questions, cost, wording), how far each is
+  trusted (the wording grader agrees 116/120 with ratings; one human rater so far).
+- **C. Which numbers:** the few that go on the dashboard per space.
+- Then spaces 2 (production agent) and 3 (service health), the other parts (order chat, reply
+  router, pickup chat; address check stays deferred), and the dashboard reorganisation (the
+  2026-11-25 Statistics page mixes the spaces and will be reworked).
+
 ## Next
 
 1. Space 1 core numbers and targets, per part (order chat, coordination agent, pickup, address).
