@@ -76,6 +76,8 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   (`openai/gpt-6-luna`, low reasoning), answer only from their sheet and are cooperative; only 5 of
   37 stories have a person writing in Arabic and 1 mentions Lebanese or Arabizi wording; every
   story starts from a company failure label; the company system never fails.
+- **Owner (2026-11-25):** "leave the test people alone for now, what i meant by dissecting is
+  going over the actual grading". Test people stay as they are; the discussion goes into box 5.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
