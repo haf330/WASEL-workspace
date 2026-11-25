@@ -42,6 +42,47 @@ Discussion in progress; nothing built from it yet.
   but at least the important metrics"; testing needs the important tests present, not
   overwhelming, and sound grading.
 
+- **Finding (2026-11-25, topic B):** the "30 of 37" never judged the outcome's content. The
+  report's must say / must not say points are read only by the wording grader, which never
+  gates, and it was not run on the 0.1 release. A story can pass with a report naming the wrong
+  cause. Four of the 0.1 failures were only the question budget.
+- **EV3 (owner, 2026-11-25).** Grading in sections: "success: maybe the tests that decide to
+  pass/fail? efficiency: we give a score; safety would be included inside success". Code checks
+  alongside an LLM judge "based on criteria derived from us humans and we compare and rate until
+  we have a judge that is close to a human grading the tasks"; "we still have to evaluate the
+  grading done by the agent (human evaluation), that is after a human evaluates the scenarios".
+  Built on C9 slides 25 (LLM-as-a-judge), 31 (evaluation datasets) and 33 (reading a
+  benchmark). Agreed path ("let's start then the benchmark card"):
+  1. Benchmark card (slide 33): one page, six questions; its limitations decide what we work on.
+  2. Dataset check against slide 31's seven kinds (normal, edge, adversarial, past failures,
+     ambiguous, long-horizon, tool failure); fill the gaps (tool failure has none).
+  3. Grading sections: success (pass/fail; outcome and safety), efficiency (score), and
+     proposed a small message-quality score that never fails a story.
+  4. People grade saved transcripts first against written criteria: the answer key (ideally
+     two raters).
+  5. Judge built from those criteria (story, full conversation, criteria, true cause in; pass or
+     fail with reason out), compared with people and revised until close; it must almost never
+     pass what a person failed. Code keeps the exact checks.
+  6. Each release: full set 3 times; people check every failure and a few passes; agreement
+     shown as a number.
+
+## Benchmark card — coordination agent (draft, in discussion)
+
+Owner: "it needs more work and discussion". Each box is settled one at a time.
+
+1. **What capability is tested?** Draft: the six skills of EV2.
+2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
+   (driver, merchant, branch staff, branch manager) played by a model from private fact sheets;
+   WhatsApp-style messages; simulated clock.
+3. **What tasks?** Draft: multi-step investigations; invented but drawn from the company's
+   failure labels; some long-running (watch an agreed step); some unclear.
+4. **What tools and actions?** Draft (code): read order details, earlier cases and a
+   conversation; ask a person; request a call; answer a person; update or report to the manager;
+   watch an agreed step; wait for a reply; hand to staff; close on a company step.
+5. **What is success?** EV3 sections; criteria per story to be written with people.
+6. **Limitations?** Draft: invented stories; model-played people; no real company system or
+   failures; one human rater so far; one try per story so far.
+
 ## Testing agenda (discussion continues in a new session)
 
 - **A. Which tests:** EV2 agreed; the additions above await the owner.
