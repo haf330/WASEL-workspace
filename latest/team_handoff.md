@@ -189,9 +189,9 @@ at desktop and 375px on invented data (`scratch/dashboard-preview/demo.py`, igno
 grades, judge agreement, "decided too early", people not answering and "what do you mean?" show
 "not measured yet". Later the same day (EV20): owner targets on the dials (fix held ≥ 80%,
 manager agreed ≥ 70%, cost per solved case ≤ USD 0.05; app `a728730`) and the fix-held definition kept.
-**Grafana not reloaded:** the dry run is right, but `haf330.grafana.net` answers "we do not
-recognize the instance URL" (the free stack looks paused or removed). The owner must restore it
-on grafana.com, then run `grafana-load --credentials .env`.
+Grafana reloaded the same evening (the free stack had been asleep and woke once opened):
+the board has service panels only and the three "Production agent:" alerts; checked through the
+Grafana API.
 
 ## M191 old customer pin played twice — 2026-11-25 (Moustafa)
 
