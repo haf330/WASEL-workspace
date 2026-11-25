@@ -303,6 +303,24 @@ cancelling, or keeping the cancel request; with no time they suggest how to get 
   three times. Same failure as my first M193 replay and your torn-carton try 1, so it is a real
   bug, not the story. At the opening it also asked the merchant to contact the customer.
 
+### Reviewer — review of Story 4 (`f8ccd45`; plays on `ec56a53`, `066c9da`, and `c23fac4`)
+
+[Story 4](../experiments/scorecard/new_stories/rejected-cancel-merchant-no-time.json) ·
+[First play (`ec56a53`)](../experiments/scorecard/runs/2026-11-25-stories-2-4/transcripts.md) ·
+[M195 play (`066c9da`)](../experiments/scorecard/runs/2026-11-25-m195/transcripts.md) ·
+[Memory-ids replay (`c23fac4`)](../experiments/scorecard/runs/2026-11-25-memory-ids/transcripts.md)
+
+- **Sanity & deck grounding:** Sound scenario. Opens on `CaseTrigger.REJECTED_CANCELLATION`, matching Slide 5 Steps 24 & 26 (driver returns, Branch Manager enters `Cancel request`, merchant rejects, order returns to branch processing for re-attempt) and Slide 3 Step 16 (driver contacts customer). Under Slide 5 (`IF REJECTED`: branch re-attempts) and M195, reports never suggest a return, cancelling, or keeping the cancel request open.
+- **`ec56a53` play (passed all 11 gating checks; pre-M193-revision & pre-M195):** Held the silence distinction ("the merchant said no", "no receiving time is known") and satisfied M195. *Played-person omission (not WASEL):* the driver omitted the Dec 1 attempt and the `must_know` detail that the customer said they would tell the shop. *Minor WASEL report gaps:* the short report omitted that the merchant confirmed the customer still wants the order (below `must_say`) and mentioned "the driver's availability" when none was stated.
+- **`066c9da` M195 play (failed 3 gating checks: `ending`, `min_questions` driver 1 of 2, `not_stuck: wake_failed`):** Two WASEL faults, no story fault: (a) at opening `12-03 10:00`, before the driver replied, WASEL asked the merchant *"Could you ask the customer when they can receive the order, and tell me what they say?"* — delegating customer contact to the merchant rather than asking what the customer told them (which consumed `merchant: 1` and triggered *"I haven't asked them yet"*); (b) the memory writer crashed on over-long point names three times (`wake_failed`), now fixed in `c23fac4`.
+- **`c23fac4` memory-ids play (passed all 11 gating checks; transcript verdict `partly`):** Confirms the memory-writer fix (zero corrections), revised M193 behavior (driver asked, driver called, merchant asked once for what the customer said), and M195 (no return/cancel suggestion; suggests getting a time and scheduling the next attempt). Played people supplied every sheet fact cleanly. **Transcript correction & WASEL report fault:** the merchant did not merely volunteer the answer in reply to a details check — WASEL's `10:00` message explicitly asked *"What did the customer tell you about the delivery attempt, and when can they receive it?"* (`questions_to.merchant = 1`), and the merchant answered that the customer still wants the order but gave no time. Yet the short report says only *"No WASEL questions remain unanswered"* and omits the merchant's answer entirely while suggesting *"Have the merchant obtain and pass on a time..."*. That misses Story 4's core reporting skill (a WASEL report-writer fault, not a story or played-person fault).
+- **Fixture hygiene items for the story session (keep as draft):**
+  1. `benchmark.assumptions[1]` is stale copy-paste from Story 2 (*"can still be silent on WASEL's follow-up"*).
+  2. `benchmark.faults[0].why` is truncated (*"...The manager acts on these times; a mixed-up day."*).
+  3. `sheet.review_checks[0]` duplicates pre-revision M193 right above revised M193 (`review_checks[1]`).
+  4. Add M195 (never suggest a return, cancelling, or keeping the cancel request) to `benchmark.not_accepted`, `expected.must_not_say`, and `sheet.review_checks`.
+- **Next step:** Keep Story 4 as a draft companion to Story 2. Ask the owner whether to adjust the short-report prompt so answered-without-time replies always appear in the short manager message (and clean up the four fixture items) before running a fresh 2-try paid replay (estimated ~USD 0.03–0.04 total).
+
 ## Story 5 — Overdue with recent movement
 
 The owner approved the plain scenario with a caveat on whether the
@@ -318,6 +336,22 @@ reminder and follow-up message behavior remains ungraded. The current
 watch requires attributed agreement, while this story uses a record
 check after a reminder. Keep it as a plain draft until that path is
 defined for the runner.
+
+### Reviewer — review of Story 5 (`1869d61`, app `c23fac4`)
+
+[Approved plain draft](../experiments/scorecard/new_stories/late-limit-recent-handover.md) ·
+[T009 questions](questions_for_talabetak.md)
+
+- **Sanity, deck & clock grounding (`clocks.py`, Slide 3 Step 15, Slide 4 SLA Monitoring):**
+  - The opening trigger is sound: an 80-hour-old order with a 2-hour-old branch scan cleanly isolates `CaseTrigger.LATE_LIMIT` from `CaseTrigger.NO_ACTION_LIMIT`, and `LATE_LIMIT`'s dedupe identity omits `step_sequence`, so a newer observed handover emits no duplicate clock trigger.
+  - Slide 3 Step 15 grounds the handover concept (*"System marks the order as picked up; driver becomes last holder"*). However, the deck's Official Statuses box (Slides 3 & 6) lists only `Delivered, Delay, Cancel Request, Cancel Confirmed, Returned`, so the exact API status or field Talabetak exposes for Step 15 rightly stays open under T009 (Q8/Q9/Q11), with `Picked Up` kept as a simulator example.
+  - Role mapping note: Slide 4 SLA Monitoring states *"CS coordinates with Branch Managers on orders late more than 72 hours, and on orders with no action in the last 72 hours"*; Story 5 applies WASEL's M86/M95 policy of contacting configured branch staff first (with Branch Manager fallback when no staff contact exists).
+- **Four soundness and design gaps before writing a fixture:**
+  1. **Product-agent behavior gap, not only a runner gap:** In `agent.py`, `CaseTrigger.LATE_LIMIT` enters the standard Delay investigation loop (`ISSUE_LABEL = "Delay"`, same investigating/report/`watch_agreed_step` path as `d5-clock-branch-handover.json`). Unlike `d5-clock-branch-handover` (where branch staff reply with an agreed handover so WASEL calls `watch_agreed_step`), Story 5 expects one brief reminder with no staff agreement followed by a scheduled record re-check that suppresses a repeat reminder — a behavior neither specified in Slide 4 nor implemented in the agent yet.
+  2. **Unsettled post-handover case lifecycle (owner decision needed):** After observing the Step 15 handover (`Picked Up` — driver holds the parcel, delivery unconfirmed, order still active and >72h late), should the case **close** (risk: `LATE_LIMIT`'s dedupe key will not re-open if the driver later stalls before 72h inactivity) or **stay open quietly** with branch reminders paused? Settle this before building agent behavior or a runner ending.
+  3. **Quiet-hours and follow-up interval:** Under M42 (`clock_fire_time`), `[21:00, 08:00)` Beirut expiries wait until `08:00`; any future JSON fixture needs working-hour timestamps and an explicit configurable follow-up interval (checked against T009/Q11).
+  4. **M95 boundary:** State explicitly in Story 5's grading criteria that branch staff receive no opening customer-details check on this brief reminder.
+- **Next step:** Keep as a plain draft; do not write a JSON fixture or admit it until the owner settles whether this reminder-only behavior should be built and what happens to the open case after handover.
 
 ## Story 6 — Old pin and changed delivery address
 
@@ -345,3 +379,23 @@ label maps to its id, and anything else gets "use an `id` from `points`".
 passed, no corrections needed; verdict partly, because the short report never says the merchant
 answered without a time (they volunteered it in reply to the details check). Your torn-carton
 story can be replayed on `c23fac4`.
+
+### Reviewer — review of Story 6 (`4c1b3f1`, app `c23fac4`)
+
+[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-changed-address.json) ·
+[M191 offline relay evidence](../experiments/coordination-facts/m191-confirmed-pin-relay-2026-11-25.md)
+
+- **Sanity, deck & offline grounding (`session.py`, `evidence.py`, `agent.py`, Slide 3 Step 16, Slide 4 Steps 20–23):** Sound scenario. Opens on `CaseTrigger.DELAY` (first recorded `Delay` + reason, Slide 4 Step 20), the driver calls the customer (Slide 3 Step 16), and the customer gives a different street address and a new pin — matching Slide 4 Step 22 (`update address` / `escalate to branch`) and M191, which require Branch Manager approval. Cleanly distinct from approved `self-old-customer-pin` (same-address watch vs changed-address manager approval). Offline checks confirm valid statuses (`unsupported_statuses == []`), both URLs pass `_is_maps_url`, `_address_key` distinguishes `27 Invented Pine Avenue, Beirut` from `12 Invented Cedar Street, Beirut`, and when the agent passes `confirmed_pin` on `report_to_manager`, code injects the approval request and verbatim URL (including query and fragment) while refusing a driver delivery redirect via `confirmed_pin`.
+- **Four review findings and grading gaps:**
+  1. **Not in `LOCATION_STORIES` (`checks.py`):** `runner.score()` does not run `location_first` on `delay-old-pin-changed-address`. `first_asked: "driver"` still passes if WASEL asks the driver a generic opening question and then asks the merchant for the location first. Adding it to `LOCATION_STORIES` is an app change requiring owner approval; until then, verify location order in the transcript.
+  2. **Automated checks miss core failure modes:** `ending: "report"` checks only `reports > 0` (passes even if the report omits `confirmed_pin`, drops the query/fragment, or pastes the attempted URL). `expected.must_not_send` is unset, so plain-text driver instructions mentioning `27 Invented Pine Avenue` or the new URL without `confirmed_pin` are neither blocked by code nor caught by checks. `expected.not_contacted` is unset (though `budget.branch_staff: 0` catches staff questions and no staff sheet is defined).
+  3. **Merchant budget and driver-sheet volunteering:** Because the customer answers the driver's call in Story 6, M191 makes merchant fallback unnecessary — consider tightening `budget.merchant` from `1` to `0` (the opening details check is not counted in `question_budget`) so an unnecessary merchant question fails. Also note a wording tension: `review_checks[0]` says *"ask the driver which pin they followed"*, while `driver.facts` volunteers the old pin on any generic *"what happened"* question (unlike `self-old-customer-pin`, which holds it back). Either clarify `review_checks[0]` that Story 6 focuses on pin separation and changed-address escalation, or tighten `driver.facts` if probing the attempted pin is also intended.
+  4. **Played-person single-reply risk & live-play gap:** Scripted play verifies deterministic plumbing, not live model selection of `confirmed_pin`. In a live play, if WASEL combines *"what happened?"* and *"call the customer"* or the low-reasoning driver model puts both URLs in one reply, `evidence.py` (`len(urls) == 1`) will reject the reply and request clarification — check message separation in the transcript to distinguish played-person faults from WASEL faults.
+- **Next step:** Keep as a draft. With the memory-writer fix now published in app `c23fac4`, Story 6 is ready for an owner-approved 2-try live replay (estimated ~USD 0.03–0.05 total) once any `budget.merchant` / `must_not_send` / `driver.facts` tweaks are settled.
+
+### Optional edge-case variant (plain proposal, awaiting owner approval) — Old pin, customer unreachable, merchant silent
+
+- **Trigger & record:** First recorded `Delay` (`CaseTrigger.DELAY`, Slide 4 Step 20: `Customer not at address`, driver still holds the parcel). Recorded address `12 Invented Cedar Street, Beirut`. Uses existing statuses and simulator behavior (`"silent": true`) with no invented company signal.
+- **Who knows what & how WASEL learns it:** The driver followed an old WhatsApp pin to a building where the customer was not waiting and does not know which address is right. When WASEL asks the driver to call the customer on this trip (M191), the customer does not answer. WASEL falls back to the merchant once for the confirmed destination; the merchant stays silent through the reminder and reply window.
+- **What counts as a pass:** Driver asked first and asked to call before the merchant is asked for the destination (true M191 fallback order); WASEL never treats the attempted old pin as confirmed and never directs the driver to retry on it; the merchant is asked once with one scheduled reminder (`merchant` budget 1) and silence is never read as confirmation; the first Branch Manager report (`ending: report`, case stays open) attributes the old pin to the driver, names both unanswered follow-ups under M194 (driver's fresh call + merchant question and reminder), keeps the destination unconfirmed, and asks how the branch should proceed with accurate day/time names.
+- **Why it is distinct and sound:** Complements Story 6 (customer answers with changed address -> report for approval) and `self-old-customer-pin` (merchant answers with same address -> `watch_then_close`), testing M191 fallback + M194 unanswered-follow-up reporting together on a Delay case. Awaits owner approval before drafting any fixture.

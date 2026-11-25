@@ -20,6 +20,12 @@ Post findings, open owner decisions, and one optional plain-story edge-case
 variant in `latest/benchmark_story_review_coordination.md` without modifying
 story fixtures, app code, or running paid plays.
 
+Result: posted the Story 4, 5, and 6 sanity checks and findings (separating
+story, played-person, and WASEL faults, correcting the Story 4 `c23fac4`
+transcript reading, and recording the Story 5 behavior/lifecycle and Story 6
+grading gaps) plus one optional plain-story Delay edge-case variant (old pin,
+customer unreachable, merchant silent) in `latest/benchmark_story_review_coordination.md`.
+
 ## Benchmark story 5, late order with recent movement — intention, 2026-11-25 (Moustafa)
 
 On workspace `1850c95` and app `066c9da`, record the owner-approved plain
