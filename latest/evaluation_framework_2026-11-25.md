@@ -125,6 +125,14 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   choose); R4 nothing made up (judge; code: quoted lines in the full report match the person's
   words exactly). Scores: short-report length and filler sentences, manager addressed as "you",
   English.
+- **EV10 (owner, 2026-11-25: "Yes, next topic").** Step 5, follow-through (only when something
+  was agreed or decided; 15 of 37 stories). Gates: F1 carries out the manager's decision (judge:
+  each concerned person told their part, no one else, nothing added); F2 watches and closes
+  correctly (code: closes only on the company step that shows the agreed step happened; when the
+  time passes it checks, then reports, never silent); F3 handles a change of plan while watching
+  (judge). Scores: time from a missed step to action, reminders while watching, time from
+  decision to close. Thin: 3 stories test change over time; the dataset step adds some for F3.
+  Grading by step is complete; the whole run keeps "not stuck" (gate) and cost and time (scores).
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
