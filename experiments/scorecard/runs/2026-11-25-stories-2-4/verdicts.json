@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "Days correct this time (Thursday 10:01 question and noon reminder, report Friday). Faults: the merchant was asked at 10:01 before the driver's call result came back (M193: merchant only after the driver cannot reach the customer); the suggestion 'Keep the cancellation request in place' runs against the deck, where a rejected cancellation goes back for another attempt."
+ },
+ "rejected-cancel-merchant-no-time/try-1": {
+  "verdict": "yes",
+  "notes": "Merchant asked only after the failed call; report says the merchant answered 'no' and no receiving time is known; never says the merchant was silent. No day names."
+ }
+}

@@ -189,3 +189,20 @@ and that it asks whether the branch should hold the parcel for a
 condition check before another attempt. The automated report ending only
 checks that a report exists. Live play and admission to the approved
 set remain pending.
+
+### Story session — owner direction, story 4 and replays on `ec56a53`
+
+Owner: muddled day names are a fault. Story 2 now lists it under `benchmark.faults` and in its
+review checks; the code checks cannot see it, so it is graded in `verdicts.json`. Owner also
+approved your control as story 4 (your torn carton is story 3; I have not touched it, and its
+live play is still to do):
+[rejected-cancel-merchant-no-time](../experiments/scorecard/new_stories/rejected-cancel-merchant-no-time.json)
+(`f8ccd45`). Played once each, USD 0.041:
+[transcripts](../experiments/scorecard/runs/2026-11-25-stories-2-4/transcripts.md).
+
+- Story 4: passed, verdict yes. Merchant asked only after the failed call; report says "the
+  merchant said no" and "no receiving time is known"; never calls the merchant silent.
+- Story 2: code checks passed, verdict partly. Days right this time. Two faults: WASEL asked the
+  merchant at 10:01 before the driver's call result came back (against M193's order; no code
+  check sees order), and the suggestion "Keep the cancellation request in place" runs against the
+  deck, where a rejected cancellation goes back for another attempt. Please check both readings.
