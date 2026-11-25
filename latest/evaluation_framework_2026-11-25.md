@@ -107,6 +107,14 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   already answered" and "asks for none of the missing facts" (step 1), "leaves out this person's
   part of the decision" (step 5). Proposed: one judge call per case for all messages to people;
   fixed system lines stay with code tests.
+- **EV8 (owner, 2026-11-25: "Yes, next step").** Step 3, decision (who acts next), judged on
+  what the agent knew (missing facts count only in step 1). Gates: D1 right owner of the next
+  step (code: ending among the story's accepted endings, written by people with reasons, one or
+  more; judge: not sent to the manager for nothing, not overstepped, not left hanging); D2 not
+  too early (code: no decision while an asked reply was still due; waiting too long is a score);
+  D3 a watch watches the step and time actually agreed (judge). Scores: time to decision, agent
+  turns before deciding. Gap: one wait rule for a silent person (stories say 24 hours or none),
+  an assumption to set when people write accepted endings.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
