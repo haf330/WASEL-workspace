@@ -16,6 +16,12 @@ transcript page with `story_review/transcripts.py` for Moustafa's manual review,
 haf330's run `d50bf3d4` (30/37). No agent, prompt or story change. Bases: app `144db5e`
 (run on `3e8669b`), workspace `7f4bbce`.
 
+**Result:** run `d98b9bfe` on `3e8669b`, **28 of 37**, USD 0.370049, about 15 minutes.
+Transcripts are committed in `experiments/scorecard/runs/2026-11-25-v0.1-all-37-moustafa/` (owner
+convention of the same day). Compared with haf330's `d50bf3d4` (30/37): 4 fail in both, 5 fail
+only here, 3 fail only there. One try per run, so this is variation, not a change. The owner's
+manual review is pending (`verdicts.json`).
+
 ## Manual review of the 37 scorecard stories — intention, 2026-11-25 (Moustafa)
 
 Owner and haf330 agreed the 37 approved stories need a real review before the project ends

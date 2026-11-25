@@ -7,6 +7,24 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Second full run on agent 0.1: 28 of 37 — 2026-11-25 (Moustafa)
+
+Run `d98b9bfe` on `agent-v0.1` (`3e8669b`, detached checkout in ignored `scratch/wasel-v0.1`),
+one try each, 4 at a time, USD 0.370049. Transcripts are in
+`experiments/scorecard/runs/2026-11-25-v0.1-all-37-moustafa/`. Against haf330's `d50bf3d4` (30/37):
+- **Failed in both (4):** d5-cancellation-branch-holder and d5-delay-number-needs-change (merchant
+  question limit only), self-handover-later-today (reported, contacted the manager),
+  unclear-merchant-says-ok.
+- **Failed only here (5):** address-vague (stalled), d5-clock-branch-handover (reported, then
+  stalled), refused-both-firm (left open, no report), self-merchant-confirms-details (stalled after
+  the driver got the floor), twin-home-after-five-fails (reported instead of watching first).
+- **Failed only in d50bf3d4 (3):** d5-delay-holder-cannot-act-manager-decides,
+  phone-label-wrong-nobody-answers, phone-merchant-gave-wrong.
+**Agent findings, not yet fixed:** (1) the cut-off sentence is still in 0.1. In refused-both-firm
+WASEL told the driver "…otherwise, let me." (compare the older "please ."). (2) In
+self-merchant-confirms-details WASEL went quiet once the driver had the floor, without asking
+whether they would deliver now. Moustafa's manual review of all 37 is pending.
+
 ## Convention: commit run transcripts; request for haf330 — 2026-11-25 (Moustafa)
 
 **Owner decision (Moustafa, 2026-11-25, from a side session):** every scorecard run's transcripts
