@@ -17,6 +17,23 @@ a different recipient, relevant new evidence and a new local day. The preceding 
 refusal-catalog suite passed 45 cases. Zero live calls. Scope and limits are in the
 reissued manager-task review in `workspace_intentions.md`.
 
+## Request for Moustafa: you now own the benchmark dataset — 2026-11-25 (haf330)
+
+Owner decision EV15 (`latest/evaluation_framework_2026-11-25.md`, see EV13–EV14): build the
+stories with your agent, so you know them well when you grade. To do:
+1. Review the two drafts in `experiments/scorecard/new_stories/` (hard cases the people can solve).
+2. Write the rest: 2 unclear, 2 long-running (mainly a change of plan while watching), 3 tool
+   failure. The simulator can only make the company unavailable for a whole story, so the
+   tool-failure stories need a small change; show it to the owner before coding.
+3. Add a `benchmark` block to every story: kind (normal, edge, adversarial, unclear,
+   long-running, tool failure, as defined in EV13), skill, must-know facts with who holds each,
+   and accepted endings with reasons.
+4. Suggest near-duplicates to drop. For cancellation stories that the people can settle, use
+   M190's ending: plan, then the manager's yes, then follow through. The agent change for that is
+   in progress in a separate session.
+Keep drafts out of the app's stories folder until the owner approves them: unapproved stories
+there stop every `--stories all` run.
+
 ## Request for Moustafa: you are the human grader — 2026-11-25 (haf330)
 
 Owner decision EV11 (`latest/evaluation_framework_2026-11-25.md`, with EV5–EV10): the

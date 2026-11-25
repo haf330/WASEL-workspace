@@ -188,6 +188,14 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   close" (decision then close), and a bare report counts as "sent to the manager for nothing"
   when a plan was within reach; a manager's no is followed through. The agent change is not
   built; until it is, these stories would fail.
+- **EV15 (owner, 2026-11-25).** "instead of me building the stories with you, do it with moustafa
+  so that he has better insights into them when reviewing". Moustafa owns the dataset work of
+  EV13 with his agent: review the two drafts in `experiments/scorecard/new_stories/`, write the
+  rest (unclear +2, long-running +2 mainly change of plan while watching, tool failure +3 with a
+  small simulator change shown to the owner first), add the `benchmark` block (kind, skill,
+  must-know facts with holders, accepted endings with reasons) to every story, suggest
+  near-duplicates to drop, and apply M190's accepted endings to cancellation stories. The owner
+  approves new and dropped stories.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
