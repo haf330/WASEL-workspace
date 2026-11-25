@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M194 — reports name the follow-ups that went unanswered, 2026-11-25
+
+Owner (Moustafa): "Yes, fix the report", after story `rejected-cancel-merchant-silent`'s first
+play. Its report never said that the driver's call today went unanswered or that WASEL asked the
+merchant and got no reply, and it suggested having the merchant pass the time on. Cause: under
+M193 the call request is sent as a question, which the report's "requests and results" part
+excluded, and that part appears only in the full report. Decided: "requests and results" counts
+anything WASEL asked someone to do now (such as calling the customer), however it was worded, and
+lists each question still unanswered (who, about what, when, any reminder). The short manager
+message shows that part as "What WASEL tried" when it says something. When the next attempt needs
+a time nobody gave, the suggestion says no time is confirmed. Points and notes reports alike.
+
 ## M193 — on a rejected cancellation, the last driver calls the customer for a time, 2026-11-25
 
 Owner (Moustafa): "Yes, add the rule", after story `rejected-cancel-wrong-hour`'s first play,

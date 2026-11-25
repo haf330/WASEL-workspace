@@ -30,6 +30,13 @@ Result: reviewed story `192cb56` and recorded the report check and a
 merchant-silence proposal. Both notes account for the story agent's M193 app
 commit (`9f5b902`) and are linked from the handoff.
 
+## M194 report names unanswered follow-ups — intention, 2026-11-25 (Moustafa)
+
+On app `9f5b902`. Owner: "Yes, fix the report". Change the report instructions so a call asked
+of the driver and unanswered questions appear in "requests and results", show that part in the
+short manager message, and say plainly when no time is confirmed. Run the affected tests, replay
+stories two and one once each (≤ USD 0.10), update docs and the dashboard, push both repos.
+
 ## Benchmark stories one at a time, cancellations first — intention, 2026-11-25 (Moustafa)
 
 On app `7a50fcb` and workspace `a39ab74`. Agree each story with the owner as a plain story
