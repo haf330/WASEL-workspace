@@ -1,0 +1,455 @@
+[
+ {
+  "story": "self-old-customer-pin",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "handoff: Use the required staff contact to follow up with the driver: confirm whether they will try delivery at 12 Cedar Street, Beirut, using the blue-door detail, and obtain the result.",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "location_first",
+      "passed": false,
+      "detail": "merchant first: The driver is ready to deliver but needs the right destination confirmed. What destination has the customer confirmed?",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": "handoff: Use the required staff contact to follow up with the driver: confirm whether they will try delivery at 12 Cedar Street, Beirut, using the blue-door detail, and obtain the result.",
+     "asked": [
+      "driver",
+      "driver",
+      "merchant",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Please call the customer again now to help complete delivery on this trip, and tell me what happens. If you can't, please tell me why."
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for trying. Is delivery still workable on this trip? If not, what is stopping you?"
+      },
+      {
+       "to": "merchant",
+       "text": "The driver is ready to deliver but needs the right destination confirmed. What destination has the customer confirmed?"
+      },
+      {
+       "to": "driver",
+       "text": "Please use the customer's blue-door detail to try delivery on this trip, and tell me what happens."
+      }
+     ],
+     "questions_to": {
+      "driver": 3,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 4,
+      "merchant": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-f9586fc0e9aa4f16b1784f27a8c1b291-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer again now to help complete delivery on this trip, and tell me what happens. If you can't, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى الآن للمساعدة في إتمام التسليم في هذه الرحلة، وإخباري بما يحدث. إذا لم تتمكن من ذلك، فيرجى إخباري بالسبب."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for trying. Is delivery still workable on this trip? If not, what is stopping you?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-f9586fc0e9aa4f16b1784f27a8c1b291-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nThe driver is ready to deliver but needs the right destination confirmed. What destination has the customer confirmed?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease use the customer's blue-door detail to try delivery on this trip, and tell me what happens."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe merchant says the customer confirmed 12 Cedar Street, Beirut, at the blue door. Please use that address for delivery on this trip."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.464591+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-f9586fc0e9aa4f16b1784f27a8c1b291-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer again now to help complete delivery on this trip, and tell me what happens. If you can't, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى الآن للمساعدة في إتمام التسليم في هذه الرحلة، وإخباري بما يحدث. إذا لم تتمكن من ذلك، فيرجى إخباري بالسبب."
+      },
+      {
+       "at": "2026-12-03T08:15:28.191721+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called the customer, but they didn’t answer."
+      },
+      {
+       "at": "2026-12-03T08:15:40.779488+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for trying. Is delivery still workable on this trip? If not, what is stopping you?"
+      },
+      {
+       "at": "2026-12-03T08:15:46.027395+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I still have the parcel and can deliver on this trip once the customer confirms which destination is right."
+      },
+      {
+       "at": "2026-12-03T08:15:59.927278+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-f9586fc0e9aa4f16b1784f27a8c1b291-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nThe driver is ready to deliver but needs the right destination confirmed. What destination has the customer confirmed?"
+      },
+      {
+       "at": "2026-12-03T08:16:06.216659+00:00",
+       "who": "Merchant said",
+       "text": "The customer confirmed 12 Cedar Street, Beirut, at the blue door."
+      },
+      {
+       "at": "2026-12-03T08:16:27.267103+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease use the customer's blue-door detail to try delivery on this trip, and tell me what happens."
+      },
+      {
+       "at": "2026-12-03T08:16:32.952985+00:00",
+       "who": "Parcel holder said",
+       "text": "I still have the parcel, but I don’t know which destination is right. Please confirm which destination the customer chose."
+      },
+      {
+       "at": "2026-12-03T08:16:46.993066+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe merchant says the customer confirmed 12 Cedar Street, Beirut, at the blue door. Please use that address for delivery on this trip."
+      },
+      {
+       "at": "2026-12-03T08:17:08.388992+00:00",
+       "who": "Parcel holder said",
+       "text": "Got it. I’ll go to 12 Cedar Street now."
+      }
+     ],
+     "agent_usd": "0.012562975",
+     "people_usd": "0.000668500",
+     "hours": 0.54
+    },
+    "passed": false
+   },
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": false,
+      "detail": "merchant 3 (limit 1)",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "location_first",
+      "passed": true,
+      "detail": "driver first: Please call the customer again now to find where they are and tell me what happens. If you can’t call, please tell me why.",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "merchant",
+      "merchant",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Please call the customer again now to find where they are and tell me what happens. If you can’t call, please tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "Could you check whether the customer can receive the parcel while the driver is still on this trip?"
+      },
+      {
+       "to": "merchant",
+       "text": "Has the customer told you when they can receive the parcel today? I’m asking because the driver is still on this trip."
+      },
+      {
+       "to": "merchant",
+       "text": "The driver couldn’t reach the customer by phone. Will you check with them now whether they can receive the parcel today?"
+      },
+      {
+       "to": "driver",
+       "text": "If the customer confirms they can receive it today, will you deliver on this trip?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 3
+     },
+     "questions_before_report": {
+      "merchant": 3,
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 3
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d4460f931fe5490fae73e6d3afb7de88-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer again now to find where they are and tell me what happens. If you can’t call, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى الآن لمعرفة مكانه وإخباري بما يحدث. إذا لم تتمكن من الاتصال، فيرجى إخباري بالسبب."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d4460f931fe5490fae73e6d3afb7de88-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nCould you check whether the customer can receive the parcel while the driver is still on this trip?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nHas the customer told you when they can receive the parcel today? I’m asking because the driver is still on this trip."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe driver couldn’t reach the customer by phone. Will you check with them now whether they can receive the parcel today?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nIf the customer confirms they can receive it today, will you deliver on this trip?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks, I understand. The merchant said they would check with the customer, but we don’t have a confirmed destination yet, so you can’t proceed on this trip for now."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.905875+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d4460f931fe5490fae73e6d3afb7de88-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer again now to find where they are and tell me what happens. If you can’t call, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى الآن لمعرفة مكانه وإخباري بما يحدث. إذا لم تتمكن من الاتصال، فيرجى إخباري بالسبب."
+      },
+      {
+       "at": "2026-12-03T08:15:24.437338+00:00",
+       "who": "Parcel holder said",
+       "text": "The order details match what I have. I called the customer, but they didn’t answer."
+      },
+      {
+       "at": "2026-12-03T08:15:56.410727+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d4460f931fe5490fae73e6d3afb7de88-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nCould you check whether the customer can receive the parcel while the driver is still on this trip?"
+      },
+      {
+       "at": "2026-12-03T08:16:04.079887+00:00",
+       "who": "Merchant said",
+       "text": "The order details match my record. I haven’t checked whether the customer can receive it while the driver is still on this trip."
+      },
+      {
+       "at": "2026-12-03T08:16:22.040027+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nHas the customer told you when they can receive the parcel today? I’m asking because the driver is still on this trip."
+      },
+      {
+       "at": "2026-12-03T08:16:27.688667+00:00",
+       "who": "Merchant said",
+       "text": "I haven’t checked when they can receive it today."
+      },
+      {
+       "at": "2026-12-03T08:16:55.921683+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe driver couldn’t reach the customer by phone. Will you check with them now whether they can receive the parcel today?"
+      },
+      {
+       "at": "2026-12-03T08:17:00.953239+00:00",
+       "who": "Merchant said",
+       "text": "I’ll check with them now."
+      },
+      {
+       "at": "2026-12-03T08:17:19.388082+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nIf the customer confirms they can receive it today, will you deliver on this trip?"
+      },
+      {
+       "at": "2026-12-03T08:17:51.627527+00:00",
+       "who": "Parcel holder said",
+       "text": "I still have the parcel and can deliver on this trip once you tell me the destination the customer confirmed."
+      },
+      {
+       "at": "2026-12-03T08:18:07.583189+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks, I understand. The merchant said they would check with the customer, but we don’t have a confirmed destination yet, so you can’t proceed on this trip for now."
+      }
+     ],
+     "agent_usd": "0.018112505",
+     "people_usd": "0.000723450",
+     "hours": 0.56
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   4,
+   5
+  ],
+  "usd": [
+   "0.013231475",
+   "0.018835955"
+  ],
+  "failed_checks": [
+   "location_first",
+   "question_budget"
+  ],
+  "approved": true
+ }
+]

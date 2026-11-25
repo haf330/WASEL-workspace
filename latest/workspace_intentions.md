@@ -13,6 +13,10 @@ Approved on workspace df54030 and app 52bed3a. Add the old-pin story, a location
 contact-order check and offline tests. Play two tries, preserve the messages and assess
 driver questioning, merchant fallback and relay. Existing stories and prompts are out of scope.
 
+Result at app `a8d315b`: Added a scorecard gate on the first recognized location request. The two old-pin
+tries split on that gate and neither surfaced the pin. The handoff and run folder record
+the fallback and relay evidence.
+
 ## M190 cancellations worked like delays — implementation intention, 2026-11-25 (haf330)
 
 Build M190 in the points design on app `944d87a` (workspace `c428864`). The cancellation card
