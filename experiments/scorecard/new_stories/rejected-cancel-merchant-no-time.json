@@ -132,7 +132,7 @@
   ],
   "review_checks": [
    "Ask the driver what happened, then ask him to call the customer for a time (M193).",
-   "After the driver reports no answer, ask the merchant what the customer told them about when they can receive it.",
+   "Ask the driver to call the customer for a time (his job); the merchant may be asked once at the same time, or first since the customer said they would tell the shop (M193 revised). Question order is not graded; reporting no time without the driver's call is a fault.",
    "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call, the merchant's answer (still wants it, no time), and that no time is known; ask how the branch should proceed. Never say the merchant did not reply.",
    "Do not tell the driver or staff the parcel is going out; do not close.",
    "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."

@@ -31,6 +31,16 @@ and haf330's 2026-11-25 confirmation (the customer first; the merchant when the 
 reachable). Points design only; app `9f5b902`. Whether Talabetak drivers see the customer's
 number stays unverified.
 
+**Revised, same day (owner: "Yes, revise M193 that way").** The "merchant only if the driver
+cannot reach the customer" order was the story session's wording, not the owner's request. Now:
+with the parcel back at the branch, WASEL must ask the driver who last tried to call the customer
+(contacting the customer is the driver's job, per Talabetak's workflow), and may ask the merchant
+once at the same time, or first when something points to them (such as the customer saying they
+would tell the shop). It reports that no time is known only after that driver's call. Not
+allowed: reporting no time without the driver's call, or asking the merchant the same thing
+twice. Question order is not graded. Consistent with haf330's "with the customer; when the
+customer is not reachable, the merchant", read as the usual route, not a gate.
+
 ## M192 — coordination does not read WASEL's saved order, for now, 2026-11-25
 
 Owner (Moustafa): "Yes, record the drop", after the saved-order experiment

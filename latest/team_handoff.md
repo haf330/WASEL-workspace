@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
+
+App `40e0dbb`. Owner: the strict "merchant only after the driver fails" order was the story
+session's wording. Now the last driver must be asked to call the customer; the merchant may be
+asked beside or before that call; no time is reported only after the call. Replays of stories 1
+and 2 passed (USD 0.043). Open for the owner: story 2 waited a day before the driver call, and
+two story 2 reports pointed toward return or keeping the cancel request despite the merchant's
+rejection. Details: `benchmark_story_review_coordination.md`.
+
 ## M194 report names unanswered follow-ups — 2026-11-25 (Moustafa)
 
 App `ec56a53` (after `6293b83`), both repositories on `main`. The short manager report adds

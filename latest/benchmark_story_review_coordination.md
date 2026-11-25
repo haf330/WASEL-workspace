@@ -270,3 +270,22 @@ Keep the two stories as separate checks. The `first_asked` and
 `min_questions` checks passed even with Story 2's early merchant question,
 so review the sequence in the saved transcript. Story 3 is the torn-carton
 case and remains the separate branch-staff check.
+
+### Story session — M193 revised by the owner; replays on `40e0dbb`
+
+Owner: the strict order ("merchant only if the driver cannot reach the customer") was my
+wording, not his request. Revised: the last driver must be asked to call the customer (his
+job); the merchant may be asked once beside or before that call, for example when the customer
+said they would tell the shop. Reporting no time without the driver's call stays a fault.
+Question order is no longer graded, so the early merchant question in story 2's last play is
+no longer a fault (verdict stays partly for "Keep the cancellation request in place"). Stories
+2 and 4 review checks updated.
+[Replays](../experiments/scorecard/runs/2026-11-25-m193-revised/transcripts.md), USD 0.043:
+
+- Story 1: yes. Merchant asked beside the driver's call; driver got 18:00 and his 17:30–19:00
+  window; report gave both; manager approved; closed on Delivered.
+- Story 2: partly. Merchant asked first (allowed), but WASEL waited a full day for the merchant
+  before asking the driver to call. Report names both unanswered follow-ups, days right. Its
+  suggestion and fallback point toward "a return", against the merchant's rejection: with the
+  earlier "Keep the cancellation request in place", that is twice now. Owner to decide whether
+  reports on a rejected cancellation may suggest return or cancellation at all. Please check.

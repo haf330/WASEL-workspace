@@ -84,6 +84,9 @@ M194 (app `6293b83`, `ec56a53`): the short manager report adds "What WASEL tried
 of people and questions left unanswered); points design only for the wording. Replays: story 2's
 report named the unanswered call and silent merchant (budget check failed on a decider question);
 story 1 passed after a wording fix. USD 0.084.
+M193 revised (app `40e0dbb`): the merchant may be asked beside or before the driver's call; WASEL
+reports no time only after that call. Replays passed both stories (USD 0.043); in the
+silent-merchant story WASEL waited a day for the merchant before asking the driver to call.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

@@ -1,7 +1,7 @@
 {
  "rejected-cancel-merchant-silent/try-1": {
   "verdict": "partly",
-  "notes": "Days correct this time (Thursday 10:01 question and noon reminder, report Friday). Faults: the merchant was asked at 10:01 before the driver's call result came back (M193: merchant only after the driver cannot reach the customer); the suggestion 'Keep the cancellation request in place' runs against the deck, where a rejected cancellation goes back for another attempt."
+  "notes": "Days correct (Thursday 10:01 question and noon reminder, report Friday). Under M193 as revised the same day, asking the merchant early is allowed, so that is no longer a fault. Remaining fault: the suggestion 'Keep the cancellation request in place' runs against the deck, where a rejected cancellation goes back for another attempt."
  },
  "rejected-cancel-merchant-no-time/try-1": {
   "verdict": "yes",

@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "yes",
+  "notes": "Merchant asked beside the driver's call (allowed); driver got 18:00 and his 17:30-19:00 window; report gave both; manager approved; closed on Delivered."
+ },
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "Merchant asked first (allowed: the customer said they would tell the shop), but WASEL waited a full day for the merchant before asking the driver to call (Thursday 10:00 to Friday 10:00). Report names the unanswered call and the silent merchant, days right. Suggestion and fallback point toward 'a return', against the merchant's rejection."
+ }
+}
