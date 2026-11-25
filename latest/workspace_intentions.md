@@ -7,6 +7,18 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Dashboard by space (EV19) — intention, 2026-11-25 (haf330)
+
+Owner agreed EV19 ("make gauges, charts, timelines and such informative and fun"). On app
+`1958caf` (workspace `d5ce593`): split Statistics and Insights into three pages, one per space —
+Testing, Production agent, Service health — reusing their charts; navigation becomes Operations,
+the three spaces, Administration. Service health gains the fifth target (company system reads
+that work, 2% may fail); quality on real cases, broken rules, stuck cases and the release watch
+move to Production agent, and out of Grafana's service panels where they apply. Production uses
+`releases.case_version`. Numbers not built yet (step pass rates, judge agreement, people's
+signals) show "not measured yet". Weekly report kept. Offline tests and browser checks at desktop
+and phone widths; no paid run; coordination agent files untouched (another session edits them).
+
 ## Version on coordination cases (EV17) — intention, 2026-11-25 (haf330)
 
 Owner: "Yes, build it here". On app `a8d315b` (workspace `8118737`): record the service's version
