@@ -23,7 +23,13 @@ one try each, 4 at a time, USD 0.370049. Transcripts are in
 **Agent findings, not yet fixed:** (1) the cut-off sentence is still in 0.1. In refused-both-firm
 WASEL told the driver "…otherwise, let me." (compare the older "please ."). (2) In
 self-merchant-confirms-details WASEL went quiet once the driver had the floor, without asking
-whether they would deliver now. Moustafa's manual review of all 37 is pending.
+whether they would deliver now. (3) **Amount without a currency (Moustafa's review):** the
+details check says "Amount to collect: 30". The company order read (`OrderDetails.order_price`,
+`wasel_core/domain/logistics.py`) has no currency field, so `CONFIRMATION`
+(`coordination/investigation/base.py`) prints the bare number. WASEL's own orders do have a
+currency. Whether Talabetak's record gives one is unverified. No fix has been made yet; it waits
+for the owner. The transcript page now shows what opened each case (trigger, company steps,
+order record) in Beirut time. Moustafa's manual review of all 37 is pending.
 
 ## Convention: commit run transcripts; request for haf330 — 2026-11-25 (Moustafa)
 

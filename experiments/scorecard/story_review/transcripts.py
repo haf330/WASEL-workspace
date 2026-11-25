@@ -23,7 +23,15 @@ import argparse
 import json
 import shutil
 import sqlite3
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+
+    BEIRUT = ZoneInfo("Asia/Beirut")
+except Exception:  # no time-zone data on this machine: Beirut is UTC+2 outside summer
+    BEIRUT = timezone(timedelta(hours=2))
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -46,8 +54,7 @@ def quote(text: str) -> str:
 
 def stamp(payload: dict) -> str:
     sent = payload.get("send_result") or {}
-    value = payload.get("received_at") or payload.get("claimed_at") or sent.get("recorded_at")
-    return str(value)[5:16].replace("T", " ") if value else ""
+    return when(payload.get("received_at") or payload.get("claimed_at") or sent.get("recorded_at"))
 
 
 def messages(db: Path) -> list[dict]:
@@ -73,6 +80,57 @@ def messages(db: Path) -> list[dict]:
                     "text": (text or "").replace(SIM, "").strip()})
     con.close()
     return out
+
+
+TRIGGERS = {
+    "delay": "the company recorded a Delayed step",
+    "rejected_cancellation": "the merchant rejected the driver's cancel request",
+    "late_limit": "the parcel passed the company's late limit",
+    "no_action_limit": "nobody acted on the parcel within the no-action limit",
+}
+
+
+def opening(try_dir: Path) -> list[str]:
+    """What opened the case: the trigger(s), the company steps before it, the order record."""
+    app, company = try_dir / "application.sqlite3", try_dir / "company.sqlite3"
+    out = ["**What opened the case:**"]
+    con = sqlite3.connect(f"file:{app.as_posix()}?mode=ro", uri=True)
+    for (payload,) in con.execute("select payload from coordination_triggers"):
+        t = json.loads(payload)
+        line = f"- {when(t.get('recorded_at'))}: {TRIGGERS.get(t.get('trigger'), t.get('trigger'))}"
+        reply = (t.get("data") or {}).get("merchant_reply")
+        out.append(line + (f'. The merchant wrote: "{reply}"' if reply else ""))
+    opened = [json.loads(p).get("opened_at_step") or 0
+              for (p,) in con.execute("select payload from coordination_cases")]
+    con.close()
+    first = min(opened) if opened else 10**9
+    if company.exists():
+        con = sqlite3.connect(f"file:{company.as_posix()}?mode=ro", uri=True)
+        out.append("- Company record when the case opened (later steps marked):")
+        for (payload,) in con.execute("select payload from order_steps order by sequence"):
+            s = json.loads(payload)
+            holder = (s.get("holder") or {}).get("display_name") or (s.get("holder") or {}).get("kind")
+            bits = [s.get("status"), s.get("reason"), s.get("detail"), holder and f"held by {holder}"]
+            later = " *(added later, during the play)*" if s.get("sequence", 0) > first else ""
+            out.append(f"  - {when(s.get('occurred_at'))}: " + " · ".join(b for b in bits if b)
+                       + later)
+        for current, submitted in con.execute("select current, submitted from order_details"):
+            c, sub = json.loads(current), json.loads(submitted) if submitted else None
+            fields = ("customer_phone", "address", "order_price")
+            out.append("  - Order now: " + ", ".join(f"{f} {c.get(f)}" for f in fields))
+            if sub and any(sub.get(f) != c.get(f) for f in fields):
+                out.append("  - As the merchant submitted: "
+                           + ", ".join(f"{f} {sub.get(f)}" for f in fields))
+        con.close()
+    return out + [""]
+
+
+def when(value) -> str:
+    """A saved UTC time as Beirut time (the stories' clock), e.g. '12-03 12:00'."""
+    if not value:
+        return ""
+    moment = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    return moment.astimezone(BEIRUT).strftime("%m-%d %H:%M")
 
 
 def checks_by_try(run: Path) -> dict[tuple[str, int], list[dict]]:
@@ -136,6 +194,7 @@ def main() -> None:
                     f"{c['check']} ({c['detail']})" if c.get("detail") else c["check"]
                     for c in failed)
             md += [f"### {story_dir.name} — try {number} — {result}", ""]
+            md += opening(db.parent)
             said = messages(db)
             for m in said:
                 md += [f"**{m['from']} → {m['to']}** {m['at']}".rstrip(), "", quote(m["text"]), ""]
