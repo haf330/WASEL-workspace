@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Request for Moustafa: you are the human grader — 2026-11-25 (haf330)
+
+Owner decision EV11 (`latest/evaluation_framework_2026-11-25.md`, with EV5–EV10): the
+coordination agent is graded by step (investigation, messages to people, decision, report,
+follow-through), each with pass/fail gates; a model judge grades them and is trusted only once it
+matches your grades (at least 90% agreement, at most 1 case it passes that you failed, on 15
+held-back conversations). **For Moustafa:** in your story review, add per story 2-4 must-know
+facts (with who holds each) and the accepted endings with their reasons. Later you grade about 50
+saved conversations on step sheets (not built yet; about 6 hours). Nothing else changed.
+
 ## Second full run on agent 0.1: 28 of 37 — 2026-11-25 (Moustafa)
 
 Run `d98b9bfe` on `agent-v0.1` (`3e8669b`, detached checkout in ignored `scratch/wasel-v0.1`),
