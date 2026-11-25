@@ -230,6 +230,21 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   stuck cases, "the new release is not doing well". Targets are starting guesses, reviewed after
   the first real week; whether Grafana is connected now is unchecked. Not built yet (the new
   target and the moves).
+- **EV19 (owner, 2026-11-25: "Yes, agreed"; and "make sure to make gauges, charts, timelines and
+  such informative and fun representations of the data").** Dashboard: one page per space, daily
+  operations and administration kept apart; the Statistics and Insights pages are split into the
+  three space pages, reusing their charts; the weekly report stays as a summary of spaces 2-3.
+  Navigation: Operations (overview, open cases, staff queues); 1 Testing (headline ring gauges
+  beside production: stories passing, consistent stories, safety failures; a release timeline of
+  versions; pass rate per step as five bars; the expected-against-actual outcome grid; failure
+  reasons as stacked bars; the story-by-version grid; the judge's agreement as a trust meter);
+  2 Production agent (gauges with target zones: fix held, manager agreed, safety breaks, cost per
+  solved case; a donut of endings beside the testing mix; a case timeline; sparklines of people's
+  signals; a needs-review list with Ratings and what staff marked wrong); 3 Service health (an
+  up/down light; five target gauges filling with allowance used; response times against the
+  7-day band; spend per day with the limit; provider strips; queue and worker counters);
+  Administration (switches, release controls, company connection, spending and audit, recent
+  actions). Follows the soft operations look. Not built yet.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
