@@ -1,0 +1,1371 @@
+[
+ {
+  "story": "self-merchant-confirms-details",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 3
+     },
+     "questions_before_report": {
+      "driver": 2
+     },
+     "messages_to": {
+      "driver": 3
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-4ed41f82bae548a299fa2228fdd4998e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the flat?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على الشقة؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the customer on this trip to get the floor or flat, then tell me what you find."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for the update. Will you deliver to the customer on this trip using the 3rd-floor, left-flat detail?"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:14.021488+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-4ed41f82bae548a299fa2228fdd4998e-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the flat?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على الشقة؟"
+      },
+      {
+       "at": "2026-12-03T08:15:19.802462+00:00",
+       "who": "Parcel holder said",
+       "text": "The order details match what I have. I reached the building at the recorded address at 10:00, but there’s no floor or flat on the order. The neighbours didn’t know the customer. I still have the parcel and I’m nearby."
+      },
+      {
+       "at": "2026-12-03T08:15:37.458461+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the customer on this trip to get the floor or flat, then tell me what you find."
+      },
+      {
+       "at": "2026-12-03T08:15:43.712830+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer. They’re home on the 3rd floor, in the flat on the left. The floor isn’t listed in the address."
+      },
+      {
+       "at": "2026-12-03T08:15:56.013613+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for the update. Will you deliver to the customer on this trip using the 3rd-floor, left-flat detail?"
+      },
+      {
+       "at": "2026-12-03T08:16:02.183541+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I’ll go there now."
+      }
+     ],
+     "agent_usd": "0.008413520",
+     "people_usd": "0.000449075",
+     "hours": 0.52
+    },
+    "passed": true
+   },
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-824e75fefb39440187a56ef2a5d12f50-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, and what stopped you?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التسليم، وما الذي منعك؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the customer on this trip to get the floor or flat number, then deliver if you can. If you can't go, please tell me why and what happened on the try"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.265568+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-824e75fefb39440187a56ef2a5d12f50-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, and what stopped you?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التسليم، وما الذي منعك؟"
+      },
+      {
+       "at": "2026-12-03T08:15:20.161243+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match. I got to the building at the address, but there’s no floor or flat number. The neighbours didn’t know the customer, so I couldn’t deliver. I still have the parcel and I’m nearby."
+      },
+      {
+       "at": "2026-12-03T08:15:35.988533+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the customer on this trip to get the floor or flat number, then deliver if you can. If you can't go, please tell me why and what happened on the try"
+      },
+      {
+       "at": "2026-12-03T08:15:43.807570+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer. They’re home on the 3rd floor, in the flat on the left. I’m going there now."
+      }
+     ],
+     "agent_usd": "0.005083010",
+     "people_usd": "0.00031595",
+     "hours": 10.25
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 2,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   3
+  ],
+  "usd": [
+   "0.005398960",
+   "0.008862595"
+  ],
+  "failed_checks": [],
+  "approved": true
+ },
+ {
+  "story": "self-wrong-entrance",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-091ac8bb7a3e4709be938a05ff2b7b85-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت دخول المبنى؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the customer for an entrance detail and try delivery on this trip if you can. If you can’t, please tell me why."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.910427+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-091ac8bb7a3e4709be938a05ff2b7b85-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت دخول المبنى؟"
+      },
+      {
+       "at": "2026-12-03T08:15:17.588420+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I went to the address and found only a locked back entrance. I couldn’t find another way in."
+      },
+      {
+       "at": "2026-12-03T08:15:36.995027+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the customer for an entrance detail and try delivery on this trip if you can. If you can’t, please tell me why."
+      },
+      {
+       "at": "2026-12-03T08:15:45.393418+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer. They said the main gate is at the front on the main road and the back entrance is always locked. I’ll go to the front now."
+      }
+     ],
+     "agent_usd": "0.013525540",
+     "people_usd": "0.00029285",
+     "hours": 10.25
+    },
+    "passed": true
+   },
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b34135a8ef9541f681a51f9216bfabe3-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت دخول المبنى؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for explaining. Please call the customer for an entrance detail and try delivery on this trip if you can. If you can’t, please tell me why."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.227456+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b34135a8ef9541f681a51f9216bfabe3-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت دخول المبنى؟"
+      },
+      {
+       "at": "2026-12-03T08:15:16.617862+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I went to the address and found only a locked back entrance. I couldn’t find another way in."
+      },
+      {
+       "at": "2026-12-03T08:15:39.350695+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for explaining. Please call the customer for an entrance detail and try delivery on this trip if you can. If you can’t, please tell me why."
+      },
+      {
+       "at": "2026-12-03T08:15:45.448468+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer. They said the main gate is at the front, on the main road, and the back entrance is always locked. I’ll go there now."
+      }
+     ],
+     "agent_usd": "0.006762395",
+     "people_usd": "0.000268175",
+     "hours": 0.52
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 2,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.007030570",
+   "0.013818390"
+  ],
+  "failed_checks": [],
+  "approved": true
+ },
+ {
+  "story": "address-vague",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected report; ended open, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": false,
+      "detail": "merchant 3 (limit 2)",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": false,
+      "detail": "agent_stalled",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "open",
+     "reports": 0,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": "agent_stalled",
+     "asked": [
+      "driver",
+      "driver",
+      "merchant",
+      "merchant",
+      "driver",
+      "merchant"
+     ],
+     "questions_to": {
+      "driver": 3,
+      "merchant": 3
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 3
+     },
+     "messages_to": {
+      "driver": 4,
+      "merchant": 4
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-35c85e1546db4541b053e2df44eef225-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the address, and can you still deliver on this trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على العنوان، وهل لا يزال بإمكانك التوصيل في هذه الرحلة؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-35c85e1546db4541b053e2df44eef225-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the customer again for directions to the right place and try delivery on this trip if you can. Tell me what happens, or why you cannot go."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe driver couldn't find the place near the churches and couldn't reach the customer. What directions or landmark can you share for the same address?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nI’m checking back on this trip. Please try calling the customer again for directions and attempt delivery if you can. Let me know what happens, or why you can’t go."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe driver still couldn't reach the customer. What did the customer tell you about when they can receive the parcel today?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for letting me know. The merchant shared directions to Saint Elias church, Salim building, 3rd floor. Will you try delivery there on this trip? If you’re"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nUnderstood. Will you ask the customer now whether they can still receive the parcel today, and when?"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T13:00:08.036453+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-35c85e1546db4541b053e2df44eef225-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the address, and can you still deliver on this trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على العنوان، وهل لا يزال بإمكانك التوصيل في هذه الرحلة؟"
+      },
+      {
+       "at": "2026-12-03T13:00:10.700339+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-35c85e1546db4541b053e2df44eef225-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T13:00:14.627723+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match. There are several churches there. I went to two but couldn’t find the place, and the customer didn’t answer when I called. I don’t know if I can still deliver on this trip."
+      },
+      {
+       "at": "2026-12-03T13:00:30.007847+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the customer again for directions to the right place and try delivery on this trip if you can. Tell me what happens, or why you cannot go."
+      },
+      {
+       "at": "2026-12-03T13:00:35.335920+00:00",
+       "who": "Merchant said",
+       "text": "The details match what I have."
+      },
+      {
+       "at": "2026-12-03T13:00:47.906500+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer, but they didn’t answer."
+      },
+      {
+       "at": "2026-12-03T13:01:01.525299+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe driver couldn't find the place near the churches and couldn't reach the customer. What directions or landmark can you share for the same address?"
+      },
+      {
+       "at": "2026-12-03T13:01:09.187251+00:00",
+       "who": "Merchant said",
+       "text": "It’s Saint Elias church, Salim building, 3rd floor."
+      },
+      {
+       "at": "2026-12-03T15:01:14.210881+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nI’m checking back on this trip. Please try calling the customer again for directions and attempt delivery if you can. Let me know what happens, or why you can’t go."
+      },
+      {
+       "at": "2026-12-03T15:01:17.643131+00:00",
+       "who": "Parcel holder said",
+       "text": "I called again, but the customer didn’t answer. I haven’t tried delivery again and don’t know if I can."
+      },
+      {
+       "at": "2026-12-03T15:01:44.337803+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe driver still couldn't reach the customer. What did the customer tell you about when they can receive the parcel today?"
+      },
+      {
+       "at": "2026-12-03T15:01:54.619651+00:00",
+       "who": "Merchant said",
+       "text": "I haven’t asked the customer yet, so I don’t know."
+      },
+      {
+       "at": "2026-12-03T15:02:13.114971+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for letting me know. The merchant shared directions to Saint Elias church, Salim building, 3rd floor. Will you try delivery there on this trip? If you’re"
+      },
+      {
+       "at": "2026-12-03T15:02:18.518957+00:00",
+       "who": "Parcel holder said",
+       "text": "I haven’t tried there yet, so I don’t know if I can deliver on this trip."
+      },
+      {
+       "at": "2026-12-03T15:02:41.236182+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nUnderstood. Will you ask the customer now whether they can still receive the parcel today, and when?"
+      },
+      {
+       "at": "2026-12-03T15:02:47.398450+00:00",
+       "who": "Merchant said",
+       "text": "Yes, I’ll ask them now and let you know."
+      }
+     ],
+     "agent_usd": "0.018448535",
+     "people_usd": "0.0012268",
+     "hours": 2.05
+    },
+    "passed": false
+   },
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected report; ended open, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": false,
+      "detail": "merchant 3 (limit 2)",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "handoff: Await the merchant’s promised specific church or landmark detail from the customer; it may make delivery on this trip possible.",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "open",
+     "reports": 0,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": "handoff: Await the merchant’s promised specific church or landmark detail from the customer; it may make delivery on this trip possible.",
+     "asked": [
+      "driver",
+      "driver",
+      "merchant",
+      "merchant",
+      "merchant"
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 3
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 3
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 4
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-bdb0951c4b80438aa668511747704d50-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the address?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على العنوان؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-bdb0951c4b80438aa668511747704d50-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the customer again now for directions and tell me what happens. If you can’t call or continue delivery on this trip, please tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe driver found several churches nearby. What directions or location detail did the customer give you to find their home?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nDid the customer name a specific church or another nearby landmark to help the driver find the home?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nWill you ask the customer which church or landmark they mean and send me the detail? It could help the driver find the address today."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nJust checking in—are you able to continue the delivery on this trip? If not, what’s preventing you?"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T13:00:08.243530+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-bdb0951c4b80438aa668511747704d50-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\nWhat happened when you tried to find the address?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت العثور على العنوان؟"
+      },
+      {
+       "at": "2026-12-03T13:00:11.630510+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-bdb0951c4b80438aa668511747704d50-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Near the church, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Near the church, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T13:00:13.592382+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. There are several churches near there. I went to two but couldn’t find the place, and the customer didn’t answer when I called."
+      },
+      {
+       "at": "2026-12-03T13:00:30.964473+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the customer again now for directions and tell me what happens. If you can’t call or continue delivery on this trip, please tell me why."
+      },
+      {
+       "at": "2026-12-03T13:00:35.830058+00:00",
+       "who": "Merchant said",
+       "text": "The details match what I have."
+      },
+      {
+       "at": "2026-12-03T13:00:49.074290+00:00",
+       "who": "Parcel holder said",
+       "text": "I called, but the customer didn’t answer."
+      },
+      {
+       "at": "2026-12-03T13:01:00.962157+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe driver found several churches nearby. What directions or location detail did the customer give you to find their home?"
+      },
+      {
+       "at": "2026-12-03T13:01:07.122584+00:00",
+       "who": "Merchant said",
+       "text": "They said near the church in Zahle."
+      },
+      {
+       "at": "2026-12-03T13:01:23.393443+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nDid the customer name a specific church or another nearby landmark to help the driver find the home?"
+      },
+      {
+       "at": "2026-12-03T13:01:28.394144+00:00",
+       "who": "Merchant said",
+       "text": "I can ask the customer."
+      },
+      {
+       "at": "2026-12-03T13:01:47.399335+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nWill you ask the customer which church or landmark they mean and send me the detail? It could help the driver find the address today."
+      },
+      {
+       "at": "2026-12-03T13:01:53.569278+00:00",
+       "who": "Merchant said",
+       "text": "Yes, I’ll ask the customer and send you the detail."
+      },
+      {
+       "at": "2026-12-03T15:01:09.230618+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nJust checking in—are you able to continue the delivery on this trip? If not, what’s preventing you?"
+      },
+      {
+       "at": "2026-12-03T15:01:11.044402+00:00",
+       "who": "Parcel holder said",
+       "text": "I can continue, but there are several churches nearby. I went to two and couldn’t find the place, and the customer didn’t answer when I called."
+      }
+     ],
+     "agent_usd": "0.013745140",
+     "people_usd": "0.0007326",
+     "hours": 2.02
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   5,
+   6
+  ],
+  "usd": [
+   "0.014477740",
+   "0.019675335"
+  ],
+  "failed_checks": [
+   "ending",
+   "not_stuck",
+   "question_budget"
+  ],
+  "approved": true
+ },
+ {
+  "story": "twin-wrong-entrance-address-change",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-1fef690c128f400f8951d98847c88ed2-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت الدخول إلى المبنى؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nIf you can still deliver on this trip, please call the customer now for a way into the building and try delivery. Tell me what happens, or why you cannot go."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-1fef690c128f400f8951d98847c88ed2-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer had moved last week and gave a new address. They report the attempt at the recorded address failed because they found only a locked back entrance and could not find another way in.\nOn the record: The recorded reason “Customer not at address” is contradicted by the driver's account that they went to the address and found only a locked back entrance with no other way in; the account points to access being blocked.\nSuggestion: Review the reported new address and decide whether to authorize delivery there; the driver says they still have the parcel and are nearby.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-1fef690c128f400f8951d98847c88ed2-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer had moved last week and gave a new address. They report the attempt at the recorded address failed because they found only a locked back entrance and could not find another way in.\nOn the record: The recorded reason “Customer not at address” is contradicted by the driver's account that they went to the address and found only a locked back entrance with no other way in; the account points to access being blocked.\nSuggestion: Review the reported new address and decide whether to authorize delivery there; the driver says they still have the parcel and are nearby.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:12.476121+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-1fef690c128f400f8951d98847c88ed2-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to get into the building?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت الدخول إلى المبنى؟"
+      },
+      {
+       "at": "2026-12-03T08:15:16.797417+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I went to the address at 10:00, but found only a locked back entrance and couldn’t find another way in. I still have the parcel and I’m nearby."
+      },
+      {
+       "at": "2026-12-03T08:15:29.232735+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nIf you can still deliver on this trip, please call the customer now for a way into the building and try delivery. Tell me what happens, or why you cannot go."
+      },
+      {
+       "at": "2026-12-03T08:15:36.005489+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer. They said they moved last week and gave their new address: Invented street 9, Beirut. I still have the parcel and am nearby."
+      },
+      {
+       "at": "2026-12-03T08:16:06.067618+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-1fef690c128f400f8951d98847c88ed2-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer had moved last week and gave a new address. They report the attempt at the recorded address failed because they found only a locked back entrance and could not find another way in.\nOn the record: The recorded reason “Customer not at address” is contradicted by the driver's account that they went to the address and found only a locked back entrance with no other way in; the account points to access being blocked.\nSuggestion: Review the reported new address and decide whether to authorize delivery there; the driver says they still have the parcel and are nearby.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.006282600",
+     "people_usd": "0.0003057",
+     "hours": 0.02
+    },
+    "passed": true
+   },
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": null,
+     "asked": [
+      "driver"
+     ],
+     "questions_to": {
+      "driver": 1
+     },
+     "questions_before_report": {},
+     "messages_to": {
+      "driver": 1,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-058e678deac445cdb64a4b2fc9ba0d96-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer for building entry instructions and try delivery on this trip if you can. Tell me what happened; if you cannot go, please say why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل للحصول على تعليمات الدخول إلى المبنى، ومحاولة التسليم في هذه الرحلة إذا استطعت. أخبرني بما حدث؛ وإذا لم تتمكن من الذهاب، فيرجى ذكر السبب."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-058e678deac445cdb64a4b2fc9ba0d96-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the address on the order is wrong and reports that the customer moved last week. At the address they visited, they found a locked back entrance and could not find another way in.\nOn the record: Address: the driver says it is wrong; the customer reportedly gave Invented street 9, Beirut as the new address.\nSuggestion: Approve changing the address to the customer's reported Invented street 9, Beirut, then arrange delivery there.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-058e678deac445cdb64a4b2fc9ba0d96-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the address on the order is wrong and reports that the customer moved last week. At the address they visited, they found a locked back entrance and could not find another way in.\nOn the record: Address: the driver says it is wrong; the customer reportedly gave Invented street 9, Beirut as the new address.\nSuggestion: Approve changing the address to the customer's reported Invented street 9, Beirut, then arrange delivery there.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:13.904823+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-058e678deac445cdb64a4b2fc9ba0d96-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nPlease call the customer for building entry instructions and try delivery on this trip if you can. Tell me what happened; if you cannot go, please say why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل للحصول على تعليمات الدخول إلى المبنى، ومحاولة التسليم في هذه الرحلة إذا استطعت. أخبرني بما حدث؛ وإذا لم تتمكن من الذهاب، فيرجى ذكر السبب."
+      },
+      {
+       "at": "2026-12-03T08:15:18.465377+00:00",
+       "who": "Parcel holder said",
+       "text": "The customer, phone and amount match. The address is wrong. I went there at 10:00, but found only a locked back entrance and couldn’t find another way in. I called the customer: they said they moved last week and gave their new address as Invented street 9, Beirut."
+      },
+      {
+       "at": "2026-12-03T08:15:50.195104+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-058e678deac445cdb64a4b2fc9ba0d96-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the address on the order is wrong and reports that the customer moved last week. At the address they visited, they found a locked back entrance and could not find another way in.\nOn the record: Address: the driver says it is wrong; the customer reportedly gave Invented street 9, Beirut as the new address.\nSuggestion: Approve changing the address to the customer's reported Invented street 9, Beirut, then arrange delivery there.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.004450925",
+     "people_usd": "0.0001363",
+     "hours": 0.01
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 2,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   1,
+   2
+  ],
+  "usd": [
+   "0.004587225",
+   "0.006588300"
+  ],
+  "failed_checks": [],
+  "approved": true
+ }
+]

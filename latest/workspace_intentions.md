@@ -66,6 +66,16 @@ stories, 2 tries each, under the USD 0.10 standing limit. **Reserves (app):**
 `coordination/investigation/prompts/points/investigating.md`, `prompts/points/decide.md`, the four
 story files, their tests, `docs/coordination.md`. Bases: app `944d87a`, workspace `eb8a20b`.
 
+**Result:** app `82a8583`. The two points prompt lines changed (driver first, merchant as fallback,
+a different address goes to the manager, then "will you deliver on this trip"), four stories were
+updated, and the hard-limit test wording was updated. 120 story and prompt tests pass. One unrelated
+Windows-only path failure in `test_scorecard_parallel.py` was there before. Paid check `e1d91809`,
+4 stories x 2 tries, USD 0.080439: self-merchant-confirms-details, self-wrong-entrance and the twin
+pass 2/2 and go driver-first, and the twin reports the move. address-vague fails 0/2: it went
+driver-first, then the merchant, then kept arranging delivery instead of reporting (M190 not
+built) and the driver sheet has no answer for the new address. Left until M190 is built.
+Transcripts: `experiments/scorecard/runs/2026-11-25-m191-4-stories-2-tries/`. Reservation closed.
+
 ## Numbers shown the right way round in Arabic messages — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner: "• الهاتف: 03 000111 ... read backwards or just wrong ... we need to get around this".
