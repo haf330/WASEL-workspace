@@ -45,3 +45,18 @@ checks. A change another session needs in the owned files goes through a note in
 7. Full suite, docs, dashboard, commits.
 
 Paid runs only with the owner's go-ahead.
+
+## Statistics on the dashboard (owner, 2026-11-25)
+
+- **ST1.** A Statistics page under Performance shows the numbers as charts, with a 1 day /
+  7 days / 30 days switch; the existing tables (Insights, Test results) stay as the detail and
+  are linked from each chart.
+- **ST2.** Order of work: group 1 agent quality across versions (test runs: pass rate per
+  version, story × version grid, failures by reason, questions and cost), then group 2 case
+  outcomes (how cases ended, time to close, questions per case), then group 3 cost and
+  reliability (cost per case and order, model response time, which provider answered).
+- **ST3.** No "simulated" badges on the dashboard (owner: "don't label anything simulated").
+  Each group still names its source (test stories or cases), so test results are never mixed
+  into case numbers.
+- **ST4.** Charts are server-drawn SVG in the soft UI style (no chart library, works offline),
+  each with its numbers in words for screen readers and colour never the only signal.

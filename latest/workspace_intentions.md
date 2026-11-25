@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Statistics on the operations dashboard — intention, 2026-11-25 (haf330)
+
+Owner: add statistics shown as charts, with 1 day / 7 days / 30 days, the tables staying as the
+detail; build group 1 (agent quality across versions, from test runs), then group 2 (case
+outcomes) and group 3 (cost and reliability); "don't label anything simulated". Decisions
+recorded as ST1–ST4 in `latest/agent_versions_plan_2026-11-25.md`. Server-drawn SVG in the soft
+UI style, no new library. Offline tests and a browser check; no paid runs. Bases: app `92e2b89`.
+
 ## First agent release, 0.1 — intention, 2026-11-25 (haf330)
 
 Owner: "Yes, release 0.1". One paid run of all 37 approved stories, one try each, on app
