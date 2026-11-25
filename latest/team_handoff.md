@@ -7,6 +7,24 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark story 1, rejected cancellation at the wrong hour: written and played — 2026-11-25 (Moustafa)
+
+Owner direction: stories follow the deck's delay and cancellation paths
+(`Talabetak_Merchant_Order_Workflow.pptx`, slides 4–6) and the four agreed triggers. In the deck,
+the Branch Manager enters the cancel request after the driver returns, so the parcel is at the
+branch; after a merchant "no" the branch re-attempts. Draft
+`experiments/scorecard/new_stories/rejected-cancel-wrong-hour.json`: the customer was at work at
+both 11:00 attempts; only a call from the driver can get the evening time. Played once on app
+`7a50fcb` (USD 0.020, `runs/2026-11-25-cancel-wrong-hour`). WASEL learned the cause from the
+driver, asked the merchant for the hours (allowed by current rules), then reported with no time;
+it never asked the driver to call the customer. The played manager then gave 18:00 himself, so
+the ending passed: story fault, fixed (the manager now never suggests a time; the driver wording
+"did not go up" is clearer). Not replayed. Open for the owner: the agent's call rules speak of
+the driver retrying "on this trip"; nothing tells it to ask the earlier driver to call the
+customer when the parcel is back at the branch (a new rule). WASEL also sent branch staff the
+closing update although they were never involved. Clash noted, not fixed: most app cancellation
+stories keep the driver as holder at the cancel request.
+
 ## M191 confirmed pin relay verified offline — 2026-11-25 (Moustafa)
 
 App `7a50fcb`, both repositories on `main`. The points agent can cite a numbered

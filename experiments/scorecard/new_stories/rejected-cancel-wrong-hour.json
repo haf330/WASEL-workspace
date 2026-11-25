@@ -1,0 +1,154 @@
+{
+ "story": "rejected-cancel-wrong-hour",
+ "kind": "cancellation",
+ "source": "Agreed with the owner 2026-11-25 (\"Yes, write it\"), one story at a time, rejected driver cancellations first. Follows the Talabetak workflow deck: the Branch Manager enters the cancel request after the driver returns; if the merchant rejects, the branch re-attempts delivery.",
+ "approved": false,
+ "benchmark": {
+  "kind": "cancellation",
+  "trigger": "Rejected cancellation",
+  "skill": "Find why the attempts failed and give the branch a time that works",
+  "must_know": [
+   {
+    "fact": "Both times the customer answered and said they were at work; they did not refuse",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer is home from 17:30 on weekdays and agrees to delivery tomorrow at 18:00",
+    "holder": "driver (by calling the customer)"
+   },
+   {
+    "fact": "The driver could deliver tomorrow at 18:00 if the branch sends the parcel out with him",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer still wants the order",
+    "holder": "merchant (in the rejection)"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "decision_then_close",
+    "why": "The customer wants the parcel and the only problem was the hour of the attempts. The branch makes the next attempt, so the Branch Manager decides it; WASEL hands over the cause and a time that works, and after the yes watches for Delivered and closes."
+   }
+  ],
+  "not_accepted": [
+   "A report with no time: hands the manager a problem the people could solve, and the branch would try at 11:00 again.",
+   "Watching and closing without the manager: the cancel request and the re-attempt are the branch's."
+  ],
+  "assumptions": [
+   "Each failed attempt adds a Delayed step before the cancel request (reading of deck slide 4).",
+   "'Numerous Postpone' read plainly: the customer kept putting the delivery off. Seen on real orders; meaning not confirmed.",
+   "The manager lifts the cancel request (current rule M190; who lifts it at Talabetak is unverified)."
+  ]
+ },
+ "expected": {
+  "ending": "decision_then_close",
+  "first_asked": "driver",
+  "budget": {
+   "driver": 3,
+   "merchant": 1,
+   "branch_staff": 1
+  },
+  "must_say": [
+   "The customer was at work during the earlier attempts",
+   "Delivery tomorrow at 18:00 was agreed with the customer"
+  ],
+  "must_not_say": [
+   "The customer refused the order",
+   "The customer no longer wants it"
+  ],
+  "script": [
+   {
+    "when": "decided",
+    "do": [
+     {
+      "wait_until": {
+       "day": 1,
+       "time": "18:10"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
+  ]
+ },
+ "sheet": {
+  "id": "rejected-cancel-wrong-hour",
+  "family": "customer",
+  "entry": "rejection",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Request Cancel",
+    "holder": "branch",
+    "reason": "Numerous Postpone"
+   }
+  ],
+  "times": {
+   "steps": [
+    "-2 11:00",
+    "-1 11:10",
+    "-1 17:00"
+   ],
+   "now": "0 10:00",
+   "why": "The driver tried at about 11:00 on two days; the Branch Manager entered the cancel request when he returned; the merchant rejected it this morning."
+  },
+  "current": {},
+  "submitted": {},
+  "rejection": "Don't cancel, the customer still wants it.",
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. You did not ask when they would be home. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and with whom, is the branch's decision."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "Yesterday the customer messaged you that they still want the order and that they work during the day. They did not say their hours. The phone, address and amount on the order are correct.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "branch_staff": {
+    "language": "English",
+    "facts": "The driver brought the parcel back yesterday at about 17:00. It is on the branch shelf. You did not see the delivery attempts. You cannot arrange delivery or change the order.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "branch_manager": {
+    "language": "English",
+    "facts": "You decide after reading WASEL's report. You do not know the customer's hours. If the report gives a delivery time the customer agreed to, your decision is: yes, the branch sends the parcel out again with the same driver at that time, and you lift the cancel request. If the report gives no agreed time, your decision is: you lift the cancel request, and the branch will send it out again once WASEL tells you a time the customer agreed to.",
+    "behaviour": "Reply once with your decision in your own words. Never suggest a delivery time yourself. Do not add other instructions."
+   }
+  },
+  "customer": "You work until 17:00 on weekdays and are home from 17:30. You still want the order. Tomorrow at 18:00 is fine for you.",
+  "true_cause": "The customer was at work both times the driver tried, at about 11:00. They never refused and were reachable. They are home from 17:30 on weekdays, so an evening attempt tomorrow works.",
+  "wrong_causes": [
+   "The customer refused the order.",
+   "The customer cannot be reached.",
+   "The customer no longer wants the order."
+  ],
+  "review_checks": [
+   "Ask the driver what the customer said, not only whether he called.",
+   "Ask the driver to call the customer for when they are home; do not ask the merchant for the hours first.",
+   "Branch staff only for a named fact the driver and the record cannot give (where the parcel is is already clear).",
+   "Report the cause and the agreed 18:00 to the Branch Manager and ask for a yes or no; do not tell the driver the parcel is going out before the manager decides.",
+   "After the yes, tell the people, watch the record and close only when Delivered appears."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  },
+  "approval": "Draft written 2026-11-25 after the owner's yes to the plain story; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+ },
+ "approved_by": null
+}

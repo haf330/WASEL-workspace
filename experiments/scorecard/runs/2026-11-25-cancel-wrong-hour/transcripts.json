@@ -1,0 +1,78 @@
+[
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "question_budget"
+  ],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-894226ce0a0f41f09e0802bda2033eda-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nCould you tell us what happened on this delivery? Where did you go, and did you reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك أن تخبرنا بما حدث في عملية التوصيل هذه؟ إلى أين ذهبت، وهل وصلت إلى العميل؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-894226ce0a0f41f09e0802bda2033eda-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat did the customer tell you about the failed delivery attempt?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The details match what I have. I called the customer before going up twice, the day before yesterday around 11 and yesterday around 11:10. They answered both times and said they were at work and to come another time. I didn’t ask when they’d be home."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "I don’t know about a failed delivery attempt."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:01",
+    "text": "The driver says the customer asked to come another time. Did the customer tell you when they can receive it? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "I don’t know when they can receive it. They told me yesterday they still want the order and work during the day, but didn’t say their hours. The phone, address, and amount match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:02",
+    "text": "Order SIM-894226ce0a0f41f09e0802bda2033eda-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says they called and went up on both attempts, and the customer answered and said they were at work. Their account explains why delivery failed: the customer asked them to come another time.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Arrange a later redelivery outside the customer's daytime work period. The driver stated no timing limit.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:02",
+    "text": "Send it out again tomorrow at 18:00 with the same driver, and lift the cancel request."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:03",
+    "text": "The branch will lift the cancellation request and send the parcel out again with the same driver tomorrow at 18:00. Thank you."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:03",
+    "text": "The branch will lift the cancellation request and send the parcel out again with the same driver tomorrow at 18:00. Thank you."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:03",
+    "text": "Order SIM-894226ce0a0f41f09e0802bda2033eda-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out again with the same driver tomorrow at 6:00 pm.\n\n— — —\n\nسيرفع الفرع طلب الإلغاء، وسيُرسل الطرد مجددًا مع السائق نفسه غدًا الساعة 6:00 مساءً."
+   }
+  ]
+ }
+]

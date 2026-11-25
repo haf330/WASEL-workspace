@@ -17,6 +17,9 @@ WASEL's faults apart from the story's. Ask before: a new company step or rule, s
 moving a story into the app. Not now: plan changes while watching, tool-failure stories,
 updating the cancellation endings.
 
+Progress: story 1 (`rejected-cancel-wrong-hour`) agreed, written, played once (USD 0.020) and
+fixed for two story faults; one rule question open for the owner. See the handoff.
+
 ## M191 confirmed pin relay — intention, 2026-11-25 (Moustafa)
 
 On app `7d12073` and workspace `2846900`, trace the points agent's driver and
