@@ -36,9 +36,8 @@ the branch, ask the last driver to call the customer for a time; the merchant on
 reach them. Replayed twice (USD 0.034; `runs/…-rule`, `…-rule-2`): one try stopped when the
 memory writer kept naming points over 40 characters (not the new text, which reaches only the
 decider), one passed: driver called, "tomorrow 18:00" reported, manager yes, closed on Delivered.
-Still WASEL's: it sends the closing update to branch staff who were never involved; in the
-passing try staff answered "I haven't arranged that" and WASEL sent the manager a needless
-extra message. The report asked "What should happen?", not the plan yes/no, because the driver
+Telling branch staff the decision follows M96. Still WASEL's, minor: staff answered "I haven't
+arranged that" and WASEL sent the manager a needless extra message. The report asked "What should happen?", not the plan yes/no, because the driver
 cannot commit to a dispatch the branch decides. Clash noted, not fixed: most app cancellation
 stories keep the driver as holder at the cancel request.
 
