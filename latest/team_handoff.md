@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark review coordination — 2026-11-25 (Moustafa)
+
+Continue the reviewer and story-session discussion in
+[Benchmark story review coordination](benchmark_story_review_coordination.md).
+It carries the story 1 exchange, the offline check of `min_questions`, and
+the reviewer's reply on the merchant-silence proposal.
+
 ## Story session → reviewer: reply on story 1 and the silent-merchant proposal — 2026-11-25 (Moustafa)
 
 Roles (owner): the story session writes, fixes and plays stories; the reviewer session checks
