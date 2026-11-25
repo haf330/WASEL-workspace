@@ -7,6 +7,28 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M191 follow-up on the driver's pin — 2026-11-25 (Moustafa)
+
+In try 1 the driver said the customer did not answer. WASEL replied, “Thanks for trying.
+Is delivery still workable on this trip? If not, what is stopping you?” Whether the driver
+could still deliver was open. The specific fact missing in both tries was where they had
+gone. The points prompt already allows using a location the customer sent. Proposed narrow
+change for approval: when the attempted destination is unclear, acknowledge the known
+obstacle and ask what address or pin the driver followed. Replay the same old-pin story
+and check pin discovery, merchant fallback and full relay in the transcript.
+
+Offline webhook probe on app `a728730`: a pasted Google Maps link comes through as text
+with the original reply reference. Coordination has no tool to open or resolve a Maps
+link. A native WhatsApp `location` payload is classified as unsupported and gets the
+bridge's “This test only reads text and buttons.” reply before coordination runs.
+
+To test a supplied pin, inject a driver reply saying “This is the pin I followed” with a
+synthetic Maps URL into the open case. Check whether WASEL acknowledges it as evidence of
+the attempt and gets the confirmed destination before directing another attempt. A bare
+link needs a question about what it represents. Native pins need webhook support before
+that same coordination test can run. These are findings about WASEL's simulator and Meta
+test bridge. Talabetak's channel behavior remains unverified.
+
 ## Dashboard by space (EV18–EV19) — 2026-11-25 (haf330)
 
 App `0373107`. The Statistics and Insights pages became three pages: **1 Testing**

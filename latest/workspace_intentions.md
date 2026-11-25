@@ -38,9 +38,13 @@ numbered release). 2 new tests; full suite 3,099 pass, Ruff clean. No page reads
 
 ## M191 follow-up on receiving a pin — 2026-11-25 (Moustafa)
 
-On workspace `c9590c1` and app `a8d315b`, review the missed question in the two
+On workspace `f96d661` and app `a728730`, review the missed question in the two
 old-pin tries and check what enters coordination from WhatsApp. Record the findings
 and proposed tests in the shared handoff.
+
+Result: The offline webhook probe preserved a pasted Maps link and its reply reference.
+A native location message returned `unsupported`. The handoff records both paths and
+the proposed follow-up for the existing old-pin story.
 
 ## M191 old customer pin — 2026-11-25 (Moustafa)
 
