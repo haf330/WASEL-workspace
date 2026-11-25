@@ -22,6 +22,9 @@ Decided:
   not built yet; until it is, address-vague still ends in a report.
 - **Unverified company fact:** that Talabetak drivers see the customer's number
   (`questions_for_talabetak.md`, 2026-11-25).
+- **Owner's working assumption (Moustafa, 2026-11-25):** "mostly more than 90% confident that this is
+  the case for talabetak and most delivery companies". The agent and stories are built on it; the
+  Talabetak question stays open as a low-priority confirmation, not a blocker.
 - **Confirmed by haf330 (chat, 2026-11-25):** "Yes with the customer, bas when the customer is
   not reachable now the agent communicates with the merchant, who also contacts the customer. If
   the customer replies we relay the message then and clear any issues." haf330 also said the agent

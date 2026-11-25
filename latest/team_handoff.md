@@ -80,7 +80,9 @@ gave. **Caveat (Moustafa):** the stories are completely made up and the people a
 model from sheets we wrote, so this evidence shows only how the agent follows our rules in
 invented situations (1–2 tries each). It says nothing about whether drivers really have the
 customer's number or hold old pins; only Talabetak or real chats can answer that
-(`questions_for_talabetak.md`). Evidence, same four stories, 0.1 run (`runs/2026-11-25-v0.1-all-37-moustafa/`) against the
+(`questions_for_talabetak.md`). Moustafa is over 90% confident the assumption holds at Talabetak and
+most delivery companies (working assumption in M191), so that question is not a blocker. Evidence,
+same four stories, 0.1 run (`runs/2026-11-25-v0.1-all-37-moustafa/`) against the
 M191 run (`runs/2026-11-25-m191-4-stories-2-tries/`):
 - 0.1 already went driver-first in 2 of 4 (missing floor, vague address) and merchant-first in 2
   (locked entrance, customer moved). After M191: driver-first in all 8 tries. So M191 made it
