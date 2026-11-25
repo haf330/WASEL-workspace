@@ -8,6 +8,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 before substantive work, then add a short result to that entry when it finishes.
 
 
+
+## Benchmark story 3, torn carton — intention, 2026-11-25 (Moustafa)
+
+Owner approved the plain story. On workspace base `dc774b6` and published app
+`9f5b902`, write and validate its fixture and hand it off separately from the
+story session's M194 report work and replays.
+
 ## Independent review of benchmark story 2 — intention, 2026-11-25 (Moustafa)
 
 On workspace `29078f9` and app `9f5b902`, check the merchant-silence story,
