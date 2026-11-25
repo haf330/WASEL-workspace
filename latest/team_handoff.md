@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Grader sign-in and playground built — 2026-11-25 (haf330)
+
+App b45e467. Decisions GA1–GA4 in `latest/grader_access_2026-11-25.md`. Local runs are
+unchanged (no sign-in). The hosted settings are `deploy/playground.toml`, made by
+`python -m wasel_runtime.playground write`; do not edit them by hand. Grader account:
+`grader` / `wasel-playground-2026` (public in the README). Hosting needs `WASEL_SESSION_SECRET`,
+`WASEL_STAFF_ACCOUNTS` and `WASEL_PUBLIC_HOSTS`. Next: hosting on Azure (owner's account).
+
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
 App `40e0dbb`. Owner: the strict "merchant only after the driver fails" order was the story

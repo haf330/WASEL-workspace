@@ -18,6 +18,12 @@ every model; an access refusal moves to the next route. App `16ec0f6`; app `5e23
 Claude routes choose the order tool. Live Haiku-only check (USD 0.018): every role works; the
 order chat makes small slips (price wording, a late summary), so Haiku stays a last resort.
 
+**Grader sign-in and playground (2026-11-25, GA1–GA4).** App b45e467: sign-in for the hosted
+service only (staff and grader roles), a Playground page first in the menu with one invented
+shop per grader session and three one-click stories, and generated hosted settings for 30
+shops. Offline tests and a browser check at desktop and 375px with a scripted model. Not done:
+hosting (Azure, needs the owner's account) and a paid run through the playground.
+
 **Dashboard by space (2026-11-25, EV18–EV19).** App `0373107`: the Statistics and Insights pages
 are split into three pages, one per evaluation space: 1 Testing (ring gauges beside production,
 release timeline, outcome grid, failure reasons, story by version; step and judge tracks "not
@@ -532,7 +538,7 @@ visualization renderer after source edits so it retains its standalone theme and
 White means planned; green means implemented and checked. Set an item's `done` flag only when
 its described scope is complete. Synthetic, live-checked versions of a workflow are separate
 green items; the matching Future workflow items stay white until real integration. The current
-count is 73 of 110 tracked items. Item counts are not estimates of effort or production
+count is 74 of 111 tracked items. Item counts are not estimates of effort or production
 readiness.
 
 ## Completed increment: order draft model

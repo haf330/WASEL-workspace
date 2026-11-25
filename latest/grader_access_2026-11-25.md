@@ -5,6 +5,16 @@ simulator alone. The owner wants a hosted service with a sign-in and a polished 
 dashboard, with a grader test account given in the repository. Hosting (Azure for Students) is a
 separate step, not started.
 
+## Built — 2026-11-25
+
+App b45e467. Sign-in only when `service.sign_in` is set; staff accounts and the session
+secret from the environment; grader `grader` / `wasel-playground-2026`, its hash in the
+generated `deploy/playground.toml`. A grader's pages lose every POST form and any part marked
+staff-only; the server also refuses staff actions with 403. Each grader sign-in leases the
+least recently used of 30 generated shops (`shop-01` … `shop-30`, own branch, manager, staff,
+driver) and sees only messages since then. The simulator clock is shared by all graders.
+Not done: hosting, and a paid run through the playground.
+
 ## Decisions
 
 - **GA1 (owner, 2026-11-25).** The grader account may use the playground and view every

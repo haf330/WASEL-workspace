@@ -6,6 +6,11 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Grader access (2026-11-25, GA1–GA4): `wasel_runtime/access.py` (sessions, roles, grader
+page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
+`playground_page.py`; generated `deploy/playground.toml` and `deploy/playground-accounts.json`;
+`tests/integration/test_sign_in.py`.
+
 Space pages (2026-11-25, EV19): `wasel_runtime/spaces.py` (numbers), `space_pages.py` (pages),
 `charts.py` (server-drawn SVG charts), routes `/operations/testing`, `/production`, `/health`;
 `tests/integration/test_spaces.py`. `statistics.py`, `statistics_page.py` and the Insights page

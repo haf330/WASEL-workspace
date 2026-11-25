@@ -210,6 +210,11 @@ playground and views every page with forbidden buttons hidden; its own invented 
 spending alerted only. Playground moves into the dashboard menu with guided scenarios. Offline
 tests and browser checks; no paid run without the owner; hosting itself is a later step.
 
+Result: app b45e467. Sign-in (hosted setting only), grader view without forbidden controls,
+one shop per grader session from a generated pool of 30, and the Playground page with three
+one-click stories. 3,141 of 3,142 offline tests pass (the one failure is a stale pattern scan tripping on a committed coordination-agent line, not this change); browser-checked at desktop and 375px with a
+scripted model. No paid run. Hosting not started.
+
 ## Dashboard by space (EV19) — intention, 2026-11-25 (haf330)
 
 Owner agreed EV19 ("make gauges, charts, timelines and such informative and fun"). On app

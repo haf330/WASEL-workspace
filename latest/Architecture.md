@@ -13,6 +13,14 @@ default. When the scorecard sets it (`--saved-order`), `read_order_details` adds
 With `saved_order_at_start` the same section is in the agent's opening view. Production code
 never sets either, and no production reader exists. Not adopted (owner decision M192, 2026-11-25).
 
+**Sign-in and playground (2026-11-25, GA1–GA4).** Implemented, not yet hosted. With
+`service.sign_in` set (the hosted settings only) `wasel_runtime.access` replaces the
+this-machine-only guard: a signed session cookie, staff accounts from the environment and one
+shared grader account. A grader's copy of each page has no form that changes something; the
+server refuses staff actions too. The playground (`/operations/playground`) drives the test
+chat's endpoints, limited to one invented shop per grader session (least recently used of a
+generated pool of 30). Local runs are unchanged.
+
 **Operations pages by evaluation space (2026-11-25, EV1, EV18–EV19).** `wasel_runtime.spaces`
 works out each space's numbers when read (saved test runs; production cases by
 `releases.case_version`; spans, targets and service health) and `space_pages` draws them with
