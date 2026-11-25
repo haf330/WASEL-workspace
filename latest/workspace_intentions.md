@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M191 two live-model pin replays — 2026-11-25 (Moustafa)
+
+Owner approved two tries at an estimated USD 0.02–0.04 total. On app `9aacbaf` and
+workspace `204225c`, use invented signed webhook replies for a confirmed same-address
+pin and a confirmed changed address. Record exact messages, relay, manager escalation
+and any premature merchant fallback. Check the supplied public short URL separately.
+
 ## M191 static pin intake — 2026-11-25 (Moustafa)
 
 On app `63cbf51` and workspace `fead7ee`, carry valid static Meta test pins into
