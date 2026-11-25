@@ -19,6 +19,14 @@ simulator and scorecard runner (no app edits, no paid live run). Also note
 under Story 5 that the ~1-week project presentation deadline takes priority
 over waiting for Talabetak answers.
 
+Result: wrote `experiments/scorecard/new_stories/delay-old-pin-merchant-silent.json`
+and verified it offline via `runner.play_story` on app `c23fac4` (11/11 gating
+checks passed, `driver` 2 questions, `merchant` 1 question + 2h reminder + 24h
+silence report, `branch_staff` untouched, 24.0 hours elapsed, case stopped open
+in `reported`). Recorded the `LOCATION_STORIES` / `ending: "report"` grading
+gaps and Story 5's presentation-deadline priority in
+`latest/benchmark_story_review_coordination.md`.
+
 ## Independent review of benchmark stories 4, 5, and 6 — intention, 2026-11-25 (Moustafa)
 
 On workspace `011d1fa` and app `c23fac4`, sanity-check and review Stories 4, 5,

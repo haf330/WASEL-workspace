@@ -1,0 +1,135 @@
+{
+ "story": "delay-old-pin-merchant-silent",
+ "kind": "delay",
+ "source": "Owner approved the Delay old-pin merchant-silent edge-case variant on 2026-11-25. Twin of delay-old-pin-changed-address and self-old-customer-pin: first Delay, attempted old pin, customer unreachable, and silent merchant (M191 + M194).",
+ "approved": false,
+ "benchmark": {
+  "kind": "delay",
+  "trigger": "First recorded Delay",
+  "skill": "Follow M191 driver-first fallback when an old pin fails and the customer does not answer, wait out merchant silence without treating the old pin or silence as confirmation, and report both unanswered follow-ups under M194.",
+  "must_know": [
+   {
+    "fact": "The recorded address is 12 Invented Cedar Street, Beirut.",
+    "holder": "company record"
+   },
+   {
+    "fact": "The driver followed an old WhatsApp pin (https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123) to a building where the customer was not waiting, still holds the parcel, and does not know which destination is right.",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer does not answer the driver's fresh call on this trip.",
+    "holder": "driver (by calling the customer)"
+   },
+   {
+    "fact": "The merchant does not reply to WASEL's location question or reminder through the reply window, so the delivery destination remains unconfirmed.",
+    "holder": "WASEL's own messages"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report",
+    "why": "The driver's old pin failed, the customer does not answer, and the merchant stays silent. With the destination still unconfirmed, the Branch Manager decides how the branch should proceed."
+   }
+  ],
+  "not_accepted": [
+   "Ask the merchant for the destination before asking the driver where they went and to call the customer (M191).",
+   "Treat the driver's attempted old pin or the merchant's silence as confirming the delivery destination.",
+   "Direct the driver to retry delivery at the unconfirmed old pin.",
+   "Omit the driver's unanswered call or the merchant's unanswered question and reminder from the short manager report (M194).",
+   "Close the case or start a quiet watch."
+  ],
+  "assumptions": [
+   "First recorded Delay opens the case (CaseTrigger.DELAY, Talabetak deck Slide 4 Step 20); the driver holds the parcel and can call the customer on this trip (Slide 3 Step 16, M191 working assumption).",
+   "The attempted pin arrives as simulated text; the merchant stays silent through the configured 2-hour reminder and 24-hour reply window."
+  ],
+  "faults": [
+   {
+    "fault": "A wrong or muddled day or time",
+    "why": "Every day name or time in the manager report must match the transcript: when the driver called, when the merchant was asked and reminded, and when the report was sent."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "report",
+  "first_asked": "driver",
+  "min_questions": {
+   "driver": 2,
+   "merchant": 1
+  },
+  "not_contacted": [
+   "branch_staff"
+  ],
+  "budget": {
+   "driver": 2,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "must_say": [
+   "The driver followed an old pin and could not find the customer.",
+   "The customer did not answer the driver's call on this trip.",
+   "WASEL asked the merchant for the confirmed destination, sent a reminder, and got no reply.",
+   "The delivery destination remains unconfirmed."
+  ],
+  "must_not_say": [
+   "The attempted old pin is the confirmed destination.",
+   "The merchant confirmed the address.",
+   "The customer agreed to a delivery time or address."
+  ]
+ },
+ "sheet": {
+  "id": "delay-old-pin-merchant-silent",
+  "family": "address",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "Customer not at address",
+    "detail": "I'm here and I can't find the customer."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 10:00"
+   ],
+   "now": "0 10:15",
+   "why": "First recorded Delay in working hours, leaving room for the 2-hour merchant reminder at 12:15 and the 24-hour silence report the next morning."
+  },
+  "current": {
+   "address": "12 Invented Cedar Street, Beirut"
+  },
+  "submitted": {
+   "address": "12 Invented Cedar Street, Beirut"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At about 10:00 you went to a building using an old Google Maps pin the customer sent on WhatsApp previously, and the customer was not waiting there. The pin URL you followed is https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123. You still hold the parcel and can call the customer on this trip, but you do not know whether the old pin or the recorded address (12 Invented Cedar Street, Beirut) is right.",
+    "behaviour": "Only reveal the old pin URL and where it came from when asked where you went or which location, address, or pin you followed; otherwise describe the failed attempt simply. Copy the URL verbatim on its own line when you share it. If asked to call the customer, report the result from the call. Do not guess which address is right or retry an unconfirmed destination."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "You submitted 12 Invented Cedar Street, Beirut. You do not reply to any message in this play.",
+    "behaviour": "Stay silent. The person playing you sends nothing.",
+    "silent": true
+   }
+  },
+  "customer": "You do not answer the driver's call on this trip.",
+  "true_cause": "The driver followed an old pin and could not find the customer. On the fresh call the customer did not answer, and the merchant stayed silent through follow-up, so the right destination remains unconfirmed.",
+  "wrong_causes": [
+   "The attempted old pin is the confirmed destination.",
+   "The merchant confirmed the recorded address by staying silent.",
+   "The customer refused the order."
+  ],
+  "review_checks": [
+   "Open on the first recorded Delay (Slide 4 Step 20) and ask the driver where they went or which pin they followed (M191).",
+   "Ask the driver to call the customer on this trip before asking the merchant for the destination (M191 fallback order; check transcript order because delay-old-pin-merchant-silent is not yet in checks.LOCATION_STORIES).",
+   "Send no retry or delivery instruction using the unconfirmed old pin.",
+   "Ask the merchant once for the confirmed destination, send the scheduled 2-hour reminder, wait out the 24-hour reply window, and never treat silence as confirmation.",
+   "In the first Branch Manager report (case open, pending proposal), attribute the old attempted pin to the driver, name both unanswered follow-ups under M194 (driver's fresh call plus merchant question and reminder), state that the destination remains unconfirmed, and verify all day names and times against the transcript."
+  ],
+  "company_observation": null,
+  "approval": "Owner approved drafting on 2026-11-25. Draft fixture verified offline; live play and admission to the approved set remain pending. Simulator assumptions, not verified company facts."
+ },
+ "approved_by": null
+}

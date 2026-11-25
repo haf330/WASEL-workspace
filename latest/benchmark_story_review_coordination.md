@@ -352,6 +352,7 @@ defined for the runner.
   3. **Quiet-hours and follow-up interval:** Under M42 (`clock_fire_time`), `[21:00, 08:00)` Beirut expiries wait until `08:00`; any future JSON fixture needs working-hour timestamps and an explicit configurable follow-up interval (checked against T009/Q11).
   4. **M95 boundary:** State explicitly in Story 5's grading criteria that branch staff receive no opening customer-details check on this brief reminder.
 - **Next step:** Keep as a plain draft; do not write a JSON fixture or admit it until the owner settles whether this reminder-only behavior should be built and what happens to the open case after handover.
+- **Owner timeline note (2026-11-25):** Do not block on Talabetak answers given the ~1-week project presentation deadline; keep simulator assumptions labelled explicitly and settle the reminder-only behavior and post-handover case lifecycle on the simulator if Story 5 is prioritized before the demo.
 
 ## Story 6 — Old pin and changed delivery address
 
@@ -414,3 +415,16 @@ story can be replayed on `c23fac4`.
   `must_not_send` or adding the story to `LOCATION_STORIES` (an app change) are the owner's
   calls. Left your fixture untouched.
 - **Your optional old-pin, customer-unreachable, merchant-silent variant:** sound, awaits the owner.
+
+## Story 7 — Old pin, customer unreachable, merchant silent
+
+Owner approved drafting on 2026-11-25. Twin of `delay-old-pin-changed-address` and `self-old-customer-pin`, grounded in `CaseTrigger.DELAY` (Slide 4 Step 20), Slide 3 Step 16 (driver contacts customer), M191 (driver-first fallback), M194 (unanswered follow-ups in the short manager report), and `QUESTION_LIMITS["delay"]`.
+[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-merchant-silent.json)
+
+- **Offline verification on app `c23fac4` (scripted `runner.play_story`, zero live spend):**
+  - Schema and simulator checks passed (`unsupported_statuses == []`, budget matches `QUESTION_LIMITS["delay"]`, attempted pin passes `_is_maps_url`).
+  - Scripted play passed **11/11 gating checks**: `asked == ["driver", "driver", "merchant"]`, `questions_to == {"driver": 2, "merchant": 1}`, `questions_before_report == {"driver": 1, "merchant": 1}`, `messages_to == {"driver": 2, "merchant": 2, "branch_manager": 1}` (`branch_staff` untouched), `hours == 24.0` (08:15 UTC / 10:15 Beirut opening → 12:15 Beirut 2h merchant reminder → next day 10:15 Beirut 24h silence report), ending `reported` with case open (`closed: False`). `checks.location_first` also passed (`driver first`), and failed on the negative control (`merchant first`).
+- **Confirmed runner grading gaps:**
+  1. `delay-old-pin-merchant-silent` is not in `checks.LOCATION_STORIES` (`runner.score()` does not gate on `location_first` until an owner-approved app edit adds it).
+  2. `ending: "report"` checks only `reports > 0`; live transcript review must verify M191 fallback order, no retry on the unconfirmed old pin, M194 reporting of both unanswered follow-ups, that silence is not treated as confirmation, and accurate day/time names.
+- **Status:** Draft only. Ready for an owner-approved 2-try live replay on `c23fac4` (estimated ~USD 0.03–0.05 total) before admission to the approved set.
