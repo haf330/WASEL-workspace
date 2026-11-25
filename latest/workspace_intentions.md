@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Benchmark stories (EV15) — intention, 2026-11-25 (Moustafa)
+
+On app `63cbf51` and workspace `89a924d`. Review the two drafts in
+`experiments/scorecard/new_stories/`, propose outlines for the 7 new stories (2 unclear,
+2 long-running, 3 tool failure) and the small simulator change for tool failures, and settle
+them with Moustafa before writing. Drafts stay in `new_stories/`, out of the app's stories
+folder. No app code and no paid runs in this step; the simulator change goes to the owner first.
+
 ## Evaluate Maps links and native WhatsApp pins — 2026-11-25 (Moustafa)
 
 On app `63cbf51` and workspace `821ff3b`, assess what the channel and coordination
