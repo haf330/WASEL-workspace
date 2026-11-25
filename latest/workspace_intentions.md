@@ -25,6 +25,16 @@ refused-really-postponed where a plan is in reach, the manager says yes and the 
 shows delivery; ending decision_then_close) and the approved no-answer-bad-hour unchanged (no
 plan fits; it should still report). Drafts stay out of the app folder.
 
+**Result:** run `c1902457` (agent about USD 0.044), transcripts in
+`experiments/scorecard/runs/m190-live-check/`. m190-old-number-plan passed end to end: the
+report carried "Agreed plan" and asked to approve and lift; the manager said yes; the driver
+confirmed; closed on Delivered. m190-postponed-plan failed the question budget (driver 3,
+merchant 3; limit 2) and reported without a plan: the driver's "I can deliver next Tuesday
+afternoon" was not turned into a commitment. no-answer-bad-hour passed (no plan invented) but
+sent a cut-off sentence ("…tell us what you") and never asked about the customer's hours (same
+as production). The report's closing line still asks "What should happen with this order?"
+rather than a plain yes or no.
+
 ## M190 cancellations worked like delays — implementation intention, 2026-11-25 (haf330)
 
 Build M190 in the points design on app `944d87a` (workspace `c428864`). The cancellation card
