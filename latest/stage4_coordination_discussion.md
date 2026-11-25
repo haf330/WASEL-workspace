@@ -26,6 +26,7 @@ Decided:
   not reachable now the agent communicates with the merchant, who also contacts the customer. If
   the customer replies we relay the message then and clear any issues." haf330 also said the agent
   already asks the driver where they went, and asked for evidence rather than agreement.
+
 ## M190 — cancellations are worked like delays; the manager approves and lifts, 2026-11-25
 
 Owner (haf330): "the only difference between cancellations and delays is that in cancellations,

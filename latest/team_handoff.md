@@ -90,8 +90,8 @@ M191 run (`runs/2026-11-25-m191-4-stories-2-tries/`):
 - Relay: in the 0.1 vague-address run WASEL got "Saint Elias church, Salim building, 3rd floor"
   from the merchant and asked the driver "are you still able to go?" without passing it on; the
   M191 run did pass it on.
-Next, not started: record Hassan's words in M191 (his flow confirms "merchant as the fallback");
-add one story (the driver went to an old location the customer sent) and a check that fails if the
+Hassan's words are recorded in M191 (his flow confirms "merchant as the fallback"). Next, not
+started: add one story (the driver went to an old location the customer sent) and a check that fails if the
 merchant is asked for a location before the driver; play it about 2 tries (about USD 0.03).
 
 ## M191: the driver finds the location, the merchant is the fallback — 2026-11-25 (Moustafa)
