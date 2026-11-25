@@ -219,6 +219,17 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   traffic). Version on cases: stamp the service's version on every agent decision; a case
   belongs to the version of its final decision (report or close), "mixed" when they differ;
   unreleased development versions are left out of space 2 automatically. Not built yet.
+  Built 2026-11-25 (owner: "Yes, build it here"): app `33b5538`, `releases.case_version`; no
+  page reads it yet.
+- **EV18 (owner, 2026-11-25: "Yes, agreed").** Space 3 (service health). Headline: (1) up or
+  down (service, workers, timers); (2) five targets with allowance used: replies within 30 s
+  (5% may fail), model calls that work after fallback (2%), messages sent and confirmed (1%),
+  reports within 15 min of the last needed answer (5%), and new: company system reads that work
+  (2%); (3) spend per hour and per day; (4) model providers failing and fallbacks; (5) work
+  waiting. Moved to space 2 (agent quality, EV1): quality on real cases, broken message rules,
+  stuck cases, "the new release is not doing well". Targets are starting guesses, reviewed after
+  the first real week; whether Grafana is connected now is unchecked. Not built yet (the new
+  target and the moves).
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
