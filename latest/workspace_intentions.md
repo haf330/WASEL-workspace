@@ -9,6 +9,12 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+## Review of published story 2 and 4 plays — intention, 2026-11-25 (Moustafa)
+
+On workspace `364812e` and app `ec56a53`, check the saved transcripts for
+M193 ordering, day attribution, and the distinction between an unanswered
+merchant and a merchant with no time. Reply in the shared coordination file.
+
 ## Benchmark story 3, torn carton — intention, 2026-11-25 (Moustafa)
 
 Owner approved the plain story. On workspace base `dc774b6` and published app
