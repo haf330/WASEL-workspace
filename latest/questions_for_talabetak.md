@@ -521,3 +521,11 @@ The owner expects drivers to have the customer's phone and to get the location (
 location) from the customer directly, without the merchant. Is that so for every order? Does the
 driver see the customer's number in the driver app, and may a driver share a location the customer
 sent? WASEL's coordination agent currently asks the merchant first for a missing delivery detail.
+
+### Who can lift a cancel request? — 2026-11-25
+
+Owner decision M190: when the people involved can settle a rejected cancellation, WASEL hands the
+Branch Manager what happened and the agreed plan, and the manager approves or not and lifts the
+cancellation or not. Who can lift a "Request Cancel" in Talabetak's system: only the Branch
+Manager, or also branch staff or customer service? Once lifted, which status does the order show,
+so WASEL can see that the agreed delivery is back on route?

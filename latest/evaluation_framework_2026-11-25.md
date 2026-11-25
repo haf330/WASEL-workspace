@@ -180,9 +180,14 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   then close). Each carries a `benchmark` block (kind, skill, must-know facts, accepted endings).
   Kept out of the app until played once and approved: unapproved stories in the app folder would
   stop every `--stories all` run. Both load with the app's story loader; neither is played yet.
-- **Open (owner, 2026-11-25):** "why cancellations can't be watched? they technically can be
-  solved the same way delays are". Today's rule is M82 (owner, 2026-11-14): a cancellation case
-  must report or close on a new company step (M28); only delays may watch quietly. To discuss.
+- **EV14 / M190 (owner, 2026-11-25).** "the only difference between cancellations and delays is
+  that in cancellations, the agent should hand the manager what happened when it tries to solve
+  the problem the same way delays do, the manager approves or not and lifts the cancellation or
+  not". Revises M82 (see `stage4_coordination_discussion.md` M190). For grading: cancellation
+  stories that people can settle get the accepted ending "plan, manager's yes, follow through,
+  close" (decision then close), and a bare report counts as "sent to the manager for nothing"
+  when a plan was within reach; a manager's no is followed through. The agent change is not
+  built; until it is, these stories would fail.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

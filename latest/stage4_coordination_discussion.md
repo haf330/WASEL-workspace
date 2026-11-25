@@ -1,5 +1,17 @@
 # Stage 4 coordination discussion
 
+## M190 — cancellations are worked like delays; the manager approves and lifts, 2026-11-25
+
+Owner (haf330): "the only difference between cancellations and delays is that in cancellations,
+the agent should hand the manager what happened when it tries to solve the problem the same way
+delays do, the manager approves or not and lifts the cancellation or not". Revises M82 (and the
+M28-only closing for cancellations): a rejected-cancellation case is investigated and settled
+with the people as a delay is; instead of watching on its own, the agent hands the manager what
+happened and the agreed plan; the manager approves or not and lifts the cancellation or not;
+after an approval the agent follows through and watches the agreed step like a delay, after a
+refusal it carries out the manager's decision. Not implemented; the agent still follows M82.
+Who can lift a cancel request at Talabetak is unverified.
+
 ## M189 — the same request at most twice; useful questions stay open, 2026-11-24
 
 Owner (Moustafa), after the 3-try baseline's "I haven't checked" loops: WASEL "shouldn't ask the
