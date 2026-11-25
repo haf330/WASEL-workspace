@@ -17,6 +17,16 @@ attempted pin stayed out of the destination messages. Live model selection, real
 phones and Frinzo remain unverified.
 [Exact outbound payloads](../experiments/coordination-facts/m191-confirmed-pin-relay-2026-11-25.md)
 
+## Benchmark stories: restart one at a time — 2026-11-25 (Moustafa)
+
+Agreed with my teammate: no stories about a plan changing while WASEL watches (no delay or
+cancellation, so nothing to resolve). Those two drafts moved to
+`experiments/scorecard/new_stories/dropped/`; the "Delayed, Customer request" step in them was
+invented. Talabetak's workflow says "Driver contacts customers and attempts delivery"
+(recorded in `questions_for_talabetak.md`). Story creation restarts one story at a time,
+cancellations first: `latest/next_story_session_prompt_2026-11-25.md`. Kept as drafts:
+misdialled number, silent driver, "done", "he'll pick it up himself".
+
 ## Benchmark stories (EV15): four written and played once — 2026-11-25 (Moustafa)
 
 Workspace drafts only, not in the app, not approved: `experiments/scorecard/new_stories/`
