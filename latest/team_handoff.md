@@ -122,6 +122,13 @@ design (`notes` or `points`) graders see. Fixed after: the demo has its own usag
 **For Moustafa:** a change to `coordination-decision.toml` or `pickup-luna.toml` must be made in
 the demo copy too; `tests/integration/test_demo_settings.py` fails until it is.
 
+## Offline scorecard comparison — 2026-11-24 (Moustafa)
+
+This third parallel session touches only `experiments/scorecard/compare/` and this local entry.
+App checkout `bb75791` (app `origin/main` at `27d71d2`), workspace start `f0055d6`, pulled `c0d0bfd`.
+The saved `notes` run matches 10/24 overall and 0/3 for call-again. The stopped run has three
+unscored tries. Five offline tests pass. The comparison uses this machine's files and no model calls.
+
 ## Correction: the 3-try baseline ran `notes`, not `points` — 2026-11-24 (Moustafa)
 
 Trace check on `f6d01711-…` (`points-8-3try-bb75791/`, USD 0.00): `examples/simulator.toml` omits

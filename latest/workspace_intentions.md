@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Manual review of the 37 scorecard stories — intention, 2026-11-25 (Moustafa)
+
+Owner and haf330 agreed the 37 approved stories need a real review before the project ends
+("approved isn't necessarily mean doesn't need review"). Build a readable review sheet from the
+app's story files (setup, what each person knows, expected ending, checks, 0.1 result) with a
+blank verdict per story for the owner's manual review, plus Claude's flagged concerns kept
+separate. Workspace only (`experiments/scorecard/story_review/`); no story, agent or prompt
+change, no paid run. Bases: app `144db5e`, workspace `144db5e`.
+
 ## Statistics on the operations dashboard — intention, 2026-11-25 (haf330)
 
 Owner: add statistics shown as charts, with 1 day / 7 days / 30 days, the tables staying as the
