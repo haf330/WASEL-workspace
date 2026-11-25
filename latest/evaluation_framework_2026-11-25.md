@@ -173,6 +173,16 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   reported), adversarial 3, unclear 2, long-running 3. Problem: kind predicts ending, so "easy
   means solve, hard means report" would pass most stories; add a few hard stories the agent can
   solve without the manager.
+- **New stories (owner, 2026-11-25: "yes write both").** Drafts in
+  `experiments/scorecard/new_stories/`: `edge-misdialled-number-delay` (the driver dialled a wrong
+  number by hand; asking which number settles the conflict; watch 16:00 then close) and
+  `edge-silent-driver-answers-later` (driver silent at first, answers the reminder; watch 18:00
+  then close). Each carries a `benchmark` block (kind, skill, must-know facts, accepted endings).
+  Kept out of the app until played once and approved: unapproved stories in the app folder would
+  stop every `--stories all` run. Both load with the app's story loader; neither is played yet.
+- **Open (owner, 2026-11-25):** "why cancellations can't be watched? they technically can be
+  solved the same way delays are". Today's rule is M82 (owner, 2026-11-14): a cancellation case
+  must report or close on a new company step (M28); only delays may watch quietly. To discuss.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
