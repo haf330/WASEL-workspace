@@ -57,6 +57,12 @@ prompt or decision change; offline tests and a browser check. **Reserves (app):*
 `wasel_runtime/channel.py` (`LocalChannel.send_text`), their tests, `docs/coordination.md`. Bases:
 app `12bf81e`, workspace `01a96c7`.
 
+**Result:** app `944d87a`. New `wasel_core.bidi.numbers_in_order` is used by WhatsApp `payloads`,
+Frinzo and `LocalChannel`. Measured in a browser: phone, amount, mid-sentence phone and "+961"
+are all wrong before and right after. 162 channel tests pass, plus 9 new unit tests; Ruff is
+clean; the full suite was not run. Documented in `docs/service.md` (not `coordination.md`). Not
+yet seen on a real phone. Reservation closed.
+
 ## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be

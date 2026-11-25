@@ -514,3 +514,10 @@ When WASEL reads an order's details to check them with the driver and merchant, 
 give the currency of the amount to collect (USD, LBP, or both for one order)? WASEL now sends
 "30 USD" when the record has a currency and "30 (currency not given)" when it does not; it never
 guesses. Our simulator takes the currency from the order WASEL submitted.
+
+### Does the driver have the customer's contact? — 2026-11-25
+
+The owner expects drivers to have the customer's phone and to get the location (often a WhatsApp
+location) from the customer directly, without the merchant. Is that so for every order? Does the
+driver see the customer's number in the driver app, and may a driver share a location the customer
+sent? WASEL's coordination agent currently asks the merchant first for a missing delivery detail.

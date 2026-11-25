@@ -27,6 +27,16 @@ held-back conversations). **For Moustafa:** in your story review, add per story 
 facts (with who holds each) and the accepted endings with their reasons. Later you grade about 50
 saved conversations on step sheets (not built yet; about 6 hours). Nothing else changed.
 
+## Numbers in Arabic messages kept in reading order — 2026-11-25 (Moustafa)
+
+Owner: "• الهاتف: 03 000111" showed as "000111 03" (and "30 USD" as "USD 30"). App `944d87a`:
+WhatsApp, Frinzo and the local test channel put a left-to-right mark (U+200E) on each side of a
+spaced number group on Arabic lines (`wasel_core/bidi.py`). Stored text is unchanged. It was
+measured in a desktop browser, not on a phone. 162 channel tests pass; the full suite was not
+run. **Open, awaiting the owner:** the driver probably has the customer's contact and gets the
+location without the merchant. The prompts now send missing delivery details to the merchant
+first, and three stories assume that.
+
 ## Amount sent with its currency — 2026-11-25 (Moustafa)
 
 Owner, from the transcript review: "30 what? If dollars, it should be explicit." App `12bf81e`:
