@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M191 confirmed pin relay verified offline — 2026-11-25 (Moustafa)
+
+App `32b375e`, both repositories on `main`. The points agent can cite a numbered
+case reply for delivery to the recorded address or for Branch Manager approval
+of a changed address. Code copies the reply's exact Maps URL. Six signed webhook
+checks captured native, pasted, changed-address and clarification payloads. The
+attempted pin stayed out of the destination messages. Live model selection, real
+phones and Frinzo remain unverified.
+[Exact outbound payloads](../experiments/coordination-facts/m191-confirmed-pin-relay-2026-11-25.md)
+
 ## Benchmark stories (EV15): four written and played once — 2026-11-25 (Moustafa)
 
 Workspace drafts only, not in the app, not approved: `experiments/scorecard/new_stories/`
@@ -3880,8 +3890,8 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Reserved |
-| M191 static pin intake | Moustafa | Meta test bridge plus offline and approved live-model verification | Both main, app 63cbf51, workspace fead7ee | Offline intake complete at 9aacbaf. Two live tries recorded. Exact relay and short-link point fidelity remain open. |
+| M191 confirmed pin relay | Moustafa's Codex session | Points agent driver and manager sends, attributed case-message URL, offline outbound verification. Benchmark stories, scorecard, simulator, prompt changes and paid replay excluded. | Both `main`, app `7d12073`, workspace `2846900` | Complete offline at app `32b375e`; live citation selection open |
+| M191 static pin intake | Moustafa | Meta test bridge plus offline and approved live-model verification | Both main, app 63cbf51, workspace fead7ee | Offline intake complete at 9aacbaf. Two live tries recorded. See the confirmed pin relay increment for offline sends. Short-link point fidelity remains open. |
 | M191 ask where the driver went | Moustafa | Points prompt and existing old-pin replay | Both main, app a728730, workspace 2096dac | Complete at 34aecc9. Fallback gap recorded |
 | M191 old customer pin | Moustafa | Scorecard order check, one new story and two tries | Both main, workspace df54030, app 52bed3a | Complete, two tries recorded |
 | Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app base `12bf81e`, workspace upstream at reservation `bf73a61` | Complete offline at app `21202ef` |

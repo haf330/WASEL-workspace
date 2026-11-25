@@ -18,6 +18,11 @@ wrong-case references. Preserve the driver-first sequence. Benchmark stories,
 scorecard and simulator are out of scope. Agent instructions and paid replay
 require separate approval.
 
+Result: app `32b375e` passed six signed webhook checks with mocked Meta sending.
+The existing driver-first sequence appears in the fixtures. Captured driver,
+manager and clarification payloads are in the handoff. Live model selection
+remains unverified.
+
 ## Benchmark stories (EV15): build four with the owner — intention, 2026-11-25 (Moustafa)
 
 On app `9aacbaf` and workspace `145cc2d`. Fix the misdialled-number draft (driver budget 3,
