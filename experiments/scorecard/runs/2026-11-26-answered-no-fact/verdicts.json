@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-merchant-no-time/try-1": {
+  "verdict": "yes",
+  "notes": "Merchant asked at the opening (allowed), driver asked to call at once; the short report says 'Asked what time the customer had given, the merchant said they gave no time' and that no receiving time is known; no return suggested; no day names."
+ },
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "yes",
+  "notes": "Driver asked to call at once (no day's wait this time); report names the unanswered call and the merchant's silence after a follow-up; no return suggested; days right."
+ }
+}

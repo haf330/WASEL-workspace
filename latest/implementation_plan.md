@@ -99,6 +99,8 @@ suggestion followed it; story 4 stuck on the memory writer's over-long point nam
 Fixed in app `c23fac4`: the writer is told `point` is the id; an exact label maps to its id;
 other names get the "use an `id`" correction instead of "too long". Story 4 replay passed with
 no corrections (USD 0.016); the label mapping is tested offline only.
+App `5b2adb4` (2026-11-26): "What WASEL tried" also lists answers that lacked the fact asked for.
+Stories 4 and 2 replayed, both right (USD 0.032).
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

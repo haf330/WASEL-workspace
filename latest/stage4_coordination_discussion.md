@@ -25,7 +25,10 @@ a time nobody gave, the suggestion says no time is confirmed. Built points-only 
 design's report wording is frozen); the short-message line applies to both. App `6293b83`. Same
 day, after story 1 regressed (the report gave the customer's 18:00 and also said no time was
 confirmed): a time the customer gave through someone is known; say no time is known only when
-nobody passed one on (app `ec56a53`).
+nobody passed one on (app `ec56a53`). 2026-11-26 (owner: "Yes, fix the report", after the
+reviewer found story 4's report left out the merchant's "no time" answer): "What WASEL tried"
+also lists each question answered without the fact asked for, with the answer in a few words
+(app `5b2adb4`).
 
 ## M193 — on a rejected cancellation, the last driver calls the customer for a time, 2026-11-25
 

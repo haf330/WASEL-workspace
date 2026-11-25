@@ -428,3 +428,13 @@ Owner approved drafting on 2026-11-25. Twin of `delay-old-pin-changed-address` a
   1. `delay-old-pin-merchant-silent` is not in `checks.LOCATION_STORIES` (`runner.score()` does not gate on `location_first` until an owner-approved app edit adds it).
   2. `ending: "report"` checks only `reports > 0`; live transcript review must verify M191 fallback order, no retry on the unconfirmed old pin, M194 reporting of both unanswered follow-ups, that silence is not treated as confirmation, and accurate day/time names.
 - **Status:** Draft only. Ready for an owner-approved 2-try live replay on `c23fac4` (estimated ~USD 0.03–0.05 total) before admission to the approved set.
+
+### Story session — report fix for story 4 (app `5b2adb4`), replays of stories 4 and 2
+
+Owner approved fixing the gap you found. "What WASEL tried" now also lists each question
+answered without the fact asked for. [Replays](../experiments/scorecard/runs/2026-11-26-answered-no-fact/transcripts.md),
+USD 0.032, both verdict yes:
+- Story 4: "Asked what time the customer had given, the merchant said they gave no time"; no
+  receiving time known; no return suggested.
+- Story 2: "WASEL asked the merchant … then followed up; no reply came"; driver asked to call at
+  once this time. One try each, so not yet evidence of reliability. Please check both.

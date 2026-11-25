@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Report lists answers that lacked the fact — 2026-11-26 (Moustafa)
+
+App `5b2adb4`. Owner: "Yes, fix the report", after the reviewer found story 4's short report
+left out the merchant's "no time" answer. "What WASEL tried" now also lists questions answered
+without the fact asked for. Replays: story 4 ("the merchant said they gave no time") and story 2
+(no reply after a follow-up; driver asked to call at once) both right, USD 0.032. One try each.
+
 ## Memory writer no longer stops a case on a copied point label — 2026-11-25 (Moustafa)
 
 App `c23fac4`. The writer copied a point's label as its id; the 40-character limit refused it
