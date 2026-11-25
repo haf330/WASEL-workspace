@@ -305,11 +305,6 @@ exact point and quoted reply reach the intended case, that ambiguous pins use th
 order question and that the old attempted point and confirmed destination retain their
 sources. Real-phone coordination and Frinzo payload verification remain open.
 
-M191 confirmed pin relay uses the points agent's existing driver and manager
-actions. Offline signed fixtures check exact native and pasted URLs, address and
-entrance in the driver payload, manager approval for a changed address, and clarification
-for an ambiguous or wrong-case reference. Live model selection remains to verify.
-
 | Stage | Status |
 | --- | --- |
 | 0 Foundation | Complete and published. |

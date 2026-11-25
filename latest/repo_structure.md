@@ -52,9 +52,6 @@ design's shared decide prompt, stage instructions and card text (M158, revised M
 `playbook.json` and `delay_playbook.json` hold the source guidance. The Decider assembles
 the applicable slice and adapts its advice for points. `roles.json` holds the role limits.
 
-`investigation/evidence.py` checks numbered pin confirmations and extracts the exact link
-for the existing driver-send and manager-proposal paths.
-
 **Workspace (`haf330/WASEL-workspace`).** `AGENTS.md`, `README.md`; `latest/` (living documents,
 decision ledgers such as `stage4_coordination_discussion.md`, `questions_for_talabetak.md`, the
 progress dashboard, design notes, and `history/` for moved entries); `experiments/` (reusable
