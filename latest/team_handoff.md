@@ -9,7 +9,8 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 ## Benchmark stories: where things stand, for the next session — 2026-11-26 (Moustafa)
 
-Next prompt: `next_story_session_prompt_2026-11-26.md`. App `5b2adb4`; spend this session
+Next prompts: `next_story_session_prompt_2026-11-26.md` (story session) and
+`next_review_session_prompt_2026-11-26.md` (reviewer). App `5b2adb4`; spend this session
 about USD 0.32.
 - **Team.** Story session writes, fixes and plays stories and makes app fixes; reviewer session
   checks them and proposes edge-case twins. Both write in `benchmark_story_review_coordination.md`
