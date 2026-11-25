@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Memory writer no longer stops a case on a copied point label — 2026-11-25 (Moustafa)
+
+App `c23fac4`. The writer copied a point's label as its id; the 40-character limit refused it
+as "too long" three times and the case stopped (three live cases today). Now the instructions
+say `point` is the id, an exact label maps to its id, and other names get "use an `id` from
+`points`". 156 coordination tests pass. Story 4 replay passed with no corrections (USD 0.016);
+the label mapping is tested offline only. Owner: "Yes, fix it".
+
 ## M195 rejected-cancellation reports never suggest a return — 2026-11-25 (Moustafa)
 
 App `066c9da` (rebased onto haf330's `b45e467`). Points cancellation reports never suggest a

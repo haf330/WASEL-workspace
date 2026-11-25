@@ -96,6 +96,9 @@ silent-merchant story WASEL waited a day for the merchant before asking the driv
 M195 (app `066c9da`): a rejected-cancellation report never suggests a return, cancelling or
 keeping the cancel request; with no time it suggests how to get one. Replay (USD 0.033): story 2's
 suggestion followed it; story 4 stuck on the memory writer's over-long point names (third time).
+Fixed in app `c23fac4`: the writer is told `point` is the id; an exact label maps to its id;
+other names get the "use an `id`" correction instead of "too long". Story 4 replay passed with
+no corrections (USD 0.016); the label mapping is tested offline only.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

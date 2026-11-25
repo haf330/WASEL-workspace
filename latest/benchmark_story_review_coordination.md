@@ -334,3 +334,14 @@ confirmation through the driver. The driver received no instruction to
 use the changed destination. In a live play, review the two separate
 replies and whether the agent cites the confirmation in the report.
 Live verification and admission to the benchmark remain pending.
+
+### Story session — memory-writer fix (app `c23fac4`), story 4 replay
+
+The crash in your torn-carton try 1, my first M193 replay and story 4's last play had one
+cause: the writer put a point's label where its id belongs, the 40-character limit answered only
+"too long", and three corrections failed. Now the instructions say `point` is the id, an exact
+label maps to its id, and anything else gets "use an `id` from `points`".
+[Story 4 replay](../experiments/scorecard/runs/2026-11-25-memory-ids/transcripts.md), USD 0.016:
+passed, no corrections needed; verdict partly, because the short report never says the merchant
+answered without a time (they volunteered it in reply to the details check). Your torn-carton
+story can be replayed on `c23fac4`.

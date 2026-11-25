@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-merchant-no-time/try-1": {
+  "verdict": "partly",
+  "notes": "No longer stuck: the memory writer used point ids throughout (no corrections). Driver asked to call; no answer; report says no receiving time is known and suggests getting one, no return (M195). Gap: the merchant volunteered 'they didn't say when they can receive it' in reply to the details check, and the short report never says the merchant answered without a time."
+ }
+}
