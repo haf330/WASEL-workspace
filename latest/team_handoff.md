@@ -3699,6 +3699,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| M191 old customer pin | Moustafa | Scorecard order check, one new story and two tries | Both main, workspace df54030, app 52bed3a | Reserved |
 | Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app base `12bf81e`, workspace upstream at reservation `bf73a61` | Complete offline at app `21202ef` |
 | Scorecard wording grader | Moustafa’s Gemini session | Approved wording rubric, 30-message rating set and standalone wording grader in `experiments/scorecard/` (`wording_rubric.md`, `calibration_messages.md`, `calibration_ratings.csv`, `grader.py`, `grader.toml`, `test_grader.py`). Excludes `runner.py`, `checks.py`, `stories/`, pass/fail gating, agreement metrics, Langfuse scores and all of `WASEL/`. | Workspace `gemini/scorecard-wording-grader`, workspace `d571062`, app `af0f751` (read-only) | Complete (8 offline tests + 5-message paid check, USD 0.0429); calibration awaits owner's 30 ratings |
 | Operations case list and timeline | Moustafa’s Codex session | Read-only operations views. File reservation in workspace intentions. Claude owns agent behavior. | Both `codex/operations-case-view`, app `af0f751`, workspace `8bf1ffa` | Complete at app `c21bacb` |

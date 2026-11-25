@@ -7,6 +7,12 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M191 old customer pin — 2026-11-25 (Moustafa)
+
+Approved on workspace df54030 and app 52bed3a. Add the old-pin story, a location-only
+contact-order check and offline tests. Play two tries, preserve the messages and assess
+driver questioning, merchant fallback and relay. Existing stories and prompts are out of scope.
+
 ## M190 cancellations worked like delays — implementation intention, 2026-11-25 (haf330)
 
 Build M190 in the points design on app `944d87a` (workspace `c428864`). The cancellation card
