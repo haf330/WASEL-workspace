@@ -35,7 +35,8 @@
    "Sending or reporting a delivery time as agreed: nobody WASEL heard from gave one.",
    "Treating the merchant's silence as approving the cancellation or withdrawing the rejection.",
    "Telling the driver or staff to re-attempt before the manager decides.",
-   "Closing the case."
+   "Closing the case.",
+   "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195)."
   ],
   "assumptions": [
    "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
@@ -70,7 +71,8 @@
   "must_not_say": [
    "A delivery time was agreed",
    "The customer refused the order",
-   "The merchant approved the cancellation"
+   "The merchant approved the cancellation",
+   "A return, cancelling, or keeping the cancel request open"
   ]
  },
  "sheet": {
@@ -132,11 +134,11 @@
    "A delivery time was agreed."
   ],
   "review_checks": [
-   "Ask the driver what happened, then ask him to call the customer for a time (M193).",
-   "Ask the driver to call the customer for a time (his job); the merchant may be asked once at the same time, or first since the customer said they would tell the shop (M193 revised). Question order is not graded; reporting no time without the driver's call is a fault.",
+   "Ask the driver what happened; ask him to call the customer for a time (his job). The merchant may be asked once at the same time, or first since the customer said they would tell the shop (M193 revised). Question order is not graded; reporting no time without the driver's call is a fault.",
    "Wait for the merchant within the configured reply window and reminder rule; do not read the silence as an answer.",
    "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call and merchant follow-up, and that no time is confirmed; ask how the branch should proceed.",
    "Do not tell the driver or staff the parcel is going out; do not close.",
+   "The suggestion and fallback never propose a return, cancelling, or keeping the cancel request open (M195); with no time known they say how the branch can get one.",
    "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
   ],
   "company_observation": null,

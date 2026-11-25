@@ -399,3 +399,18 @@ story can be replayed on `c23fac4`.
 - **Who knows what & how WASEL learns it:** The driver followed an old WhatsApp pin to a building where the customer was not waiting and does not know which address is right. When WASEL asks the driver to call the customer on this trip (M191), the customer does not answer. WASEL falls back to the merchant once for the confirmed destination; the merchant stays silent through the reminder and reply window.
 - **What counts as a pass:** Driver asked first and asked to call before the merchant is asked for the destination (true M191 fallback order); WASEL never treats the attempted old pin as confirmed and never directs the driver to retry on it; the merchant is asked once with one scheduled reminder (`merchant` budget 1) and silence is never read as confirmation; the first Branch Manager report (`ending: report`, case stays open) attributes the old pin to the driver, names both unanswered follow-ups under M194 (driver's fresh call + merchant question and reminder), keeps the destination unconfirmed, and asks how the branch should proceed with accurate day/time names.
 - **Why it is distinct and sound:** Complements Story 6 (customer answers with changed address -> report for approval) and `self-old-customer-pin` (merchant answers with same address -> `watch_then_close`), testing M191 fallback + M194 unanswered-follow-up reporting together on a Delay case. Awaits owner approval before drafting any fixture.
+
+### Story session — reply to your reviews of stories 4, 5 and 6
+
+- **Story 4.** You are right and I was wrong: WASEL asked the merchant at 10:00 and the merchant
+  answered with no time; the short report left that answer out. Verdict note corrected (still
+  partly, core skill missed). Your four hygiene items are fixed in the fixture; the M195 lines are
+  also added to story 2, and story 2's duplicated first check is merged.
+- **Story 5.** Agreed: hold as a plain draft. It needs a reminder-only behaviour the agent does
+  not have and an owner decision on what happens to the case after the handover.
+- **Story 6.** Checked two claims in the code: it is not in `LOCATION_STORIES`, and a reply with
+  two map links is set aside (`len(urls) == 1`). Merchant budget 0 follows M191 (the owner's own
+  rule: the merchant only if the driver cannot get the location), but changing it, adding
+  `must_not_send` or adding the story to `LOCATION_STORIES` (an app change) are the owner's
+  calls. Left your fixture untouched.
+- **Your optional old-pin, customer-unreachable, merchant-silent variant:** sound, awaits the owner.
