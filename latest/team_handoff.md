@@ -76,7 +76,11 @@ Hassan (WhatsApp, 13:04–13:07): the driver gets the location from the customer
 is not reachable, WASEL asks the merchant, who contacts the customer, and WASEL relays the answer;
 "the agent already asks where he went"; check whether it is handled and do not just accept
 Claude agreeing. Moustafa: the agent must know the driver may already hold an address the customer
-gave. Evidence, same four stories, 0.1 run (`runs/2026-11-25-v0.1-all-37-moustafa/`) against the
+gave. **Caveat (Moustafa):** the stories are completely made up and the people are played by a
+model from sheets we wrote, so this evidence shows only how the agent follows our rules in
+invented situations (1–2 tries each). It says nothing about whether drivers really have the
+customer's number or hold old pins; only Talabetak or real chats can answer that
+(`questions_for_talabetak.md`). Evidence, same four stories, 0.1 run (`runs/2026-11-25-v0.1-all-37-moustafa/`) against the
 M191 run (`runs/2026-11-25-m191-4-stories-2-tries/`):
 - 0.1 already went driver-first in 2 of 4 (missing floor, vague address) and merchant-first in 2
   (locked entrance, customer moved). After M191: driver-first in all 8 tries. So M191 made it
@@ -91,7 +95,7 @@ M191 run (`runs/2026-11-25-m191-4-stories-2-tries/`):
   from the merchant and asked the driver "are you still able to go?" without passing it on; the
   M191 run did pass it on.
 Hassan's words are recorded in M191 (his flow confirms "merchant as the fallback"). Next, not
-started: add one story (the driver went to an old location the customer sent) and a check that fails if the
+started, and it tests the agent against our guess, not the guess itself: add one story (the driver went to an old location the customer sent) and a check that fails if the
 merchant is asked for a location before the driver; play it about 2 tries (about USD 0.03).
 
 ## M191: the driver finds the location, the merchant is the fallback — 2026-11-25 (Moustafa)
