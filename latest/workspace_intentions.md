@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Second run of all 37 stories on agent 0.1, for reviewing replies — intention, 2026-11-25 (Moustafa)
+
+Owner: "Yes, run them" (about USD 0.40, above the USD 0.10 standing limit). One try of all 37
+approved stories on the released `agent-v0.1` (app `3e8669b`), in a separate detached checkout
+under ignored `scratch/`, default scorecard settings, 4 at a time. Then write the readable
+transcript page with `story_review/transcripts.py` for Moustafa's manual review, and compare with
+haf330's run `d50bf3d4` (30/37). No agent, prompt or story change. Bases: app `144db5e`
+(run on `3e8669b`), workspace `7f4bbce`.
+
 ## Manual review of the 37 scorecard stories — intention, 2026-11-25 (Moustafa)
 
 Owner and haf330 agreed the 37 approved stories need a real review before the project ends
