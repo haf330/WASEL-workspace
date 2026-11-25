@@ -7,6 +7,25 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark stories (EV15): drafts reviewed, outlines proposed — 2026-11-25 (Moustafa)
+
+Nothing written yet. Draft review: `edge-misdialled-number-delay` is good (raise the driver
+budget to 3; drop the stale `expected_conclusion: quiet_then_close`); it is a near-twin of
+`phone-driver-used-old-number`, whose ending should become M190's plan, yes, close.
+`edge-silent-driver-answers-later` cannot play as meant: a person is silent for the whole
+story (`"silent": true`) or answers at once. Proposed outlines (invented, not approved):
+- U1 the driver answers only "done": ask what was done; watch then close.
+- U2 the merchant says "he'll pick it up himself": clarify who and where; branch pickup is an
+  order change, so report (an unclear story that should not be solved).
+- L1 18:00 agreed, at 15:00 the driver asks for 16:00: move the watch; close.
+- L2 17:30 agreed, at 16:00 the customer will be at another address: report after watch.
+- T1 company down at the start, back after 30 minutes; T2 order details unreadable all
+  story (works today): report that details could not be checked; T3 company down at the
+  watch check: check again, then close.
+U1, U2, L1, L2 and T2 need no code. T1, T3 and the silent-driver draft need one simulator
+change, for the owner first: a person silent for the first N messages, and company reads
+failing until a story time.
+
 ## Next: should coordination read WASEL's own saved order? Experiment — 2026-11-25 (Moustafa)
 
 Code facts (app `9aacbaf`): coordination reads only the company record (name, phone, second
