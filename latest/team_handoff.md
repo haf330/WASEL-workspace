@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M195 rejected-cancellation reports never suggest a return — 2026-11-25 (Moustafa)
+
+App `066c9da` (rebased onto haf330's `b45e467`). Points cancellation reports never suggest a
+return, cancelling or keeping the cancel request; with no time they suggest how to get one.
+Replay (USD 0.033): the silent-merchant suggestion followed it. Open: the memory writer's
+over-long point names stopped a case for the third time today (my story 1 replay, the
+reviewer's torn-carton try 1, story 4 now); story 2 waits a day for the merchant before the
+driver call. Details: `benchmark_story_review_coordination.md`.
+
 ## Grader sign-in and playground built — 2026-11-25 (haf330)
 
 App b45e467. Decisions GA1–GA4 in `latest/grader_access_2026-11-25.md`. Local runs are

@@ -93,6 +93,9 @@ story 1 passed after a wording fix. USD 0.084.
 M193 revised (app `40e0dbb`): the merchant may be asked beside or before the driver's call; WASEL
 reports no time only after that call. Replays passed both stories (USD 0.043); in the
 silent-merchant story WASEL waited a day for the merchant before asking the driver to call.
+M195 (app `066c9da`): a rejected-cancellation report never suggests a return, cancelling or
+keeping the cancel request; with no time it suggests how to get one. Replay (USD 0.033): story 2's
+suggestion followed it; story 4 stuck on the memory writer's over-long point names (third time).
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

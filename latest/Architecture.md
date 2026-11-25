@@ -404,7 +404,8 @@ offline; broader model reply behavior is not live-verified. Hosts still supply t
   report for the manager's yes or no, M190), quiet watching only on delay cases. On a rejected
   cancellation with the parcel at the branch, the last driver must be asked to call the customer
   for a time; the merchant may be asked beside or before that call (M193 as revised, an
-  instruction, not a code guard). The short manager report
+  instruction, not a code guard). Its report never suggests a return or keeping the cancel
+  request (M195). The short manager report
   adds "What WASEL tried": calls WASEL asked for and questions left unanswered (M194).
 - *Outputs:* a fixed-section manager report (labels follow current custody, M102), bounded
   manager tasks, decision telling, and closure with a trace. In a decided delay case, a driver

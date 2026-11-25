@@ -8,7 +8,8 @@ Decided: on a rejected cancellation, the report's suggestion and fallback never 
 return, cancelling the order, or keeping the cancel request open. The merchant rejected the
 cancellation, and in Talabetak's workflow deck a rejected cancellation goes back to the branch
 for another attempt. When no time is known, the report suggests how the branch can get a
-workable time for that attempt. The Branch Manager still decides (M190). Points design only.
+workable time for that attempt. The Branch Manager still decides (M190). Points design only;
+app `066c9da`.
 
 ## M194 — reports name the follow-ups that went unanswered, 2026-11-25
 
