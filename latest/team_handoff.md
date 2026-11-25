@@ -17,8 +17,11 @@ forward. Menu: Operations, Evaluation (three spaces, weekly report, ratings), Ad
 panel is gone; its alerts are named "Production agent:". Full offline suite passes; browser-checked
 at desktop and 375px on invented data (`scratch/dashboard-preview/demo.py`, ignored). **Open:** step
 grades, judge agreement, "decided too early", people not answering and "what do you mean?" show
-"not measured yet"; fix held, manager agreed and cost per solved case need owner-set targets.
-Grafana not reloaded (`grafana-load` not run).
+"not measured yet". Later the same day (EV20): owner targets on the dials (fix held ≥ 80%,
+manager agreed ≥ 70%, cost per solved case ≤ USD 0.05; app `a728730`) and the fix-held definition kept.
+**Grafana not reloaded:** the dry run is right, but `haf330.grafana.net` answers "we do not
+recognize the instance URL" (the free stack looks paused or removed). The owner must restore it
+on grafana.com, then run `grafana-load --credentials .env`.
 
 ## M191 old customer pin played twice — 2026-11-25 (Moustafa)
 

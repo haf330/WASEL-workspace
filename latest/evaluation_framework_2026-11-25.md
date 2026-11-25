@@ -248,9 +248,12 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   actions). Follows the soft operations look. Built 2026-11-25 (app `0373107`): `/operations/testing`,
   `/production`, `/health`; Statistics and Insights forward to them. Shown as "not measured yet":
   step pass rates, the judge's agreement, "decided too early", people not answering and "what do
-  you mean?". Fix held, manager agreed and cost per solved case have no target until the owner
-  sets starting values (EV17 (6)). "Fix held" is read as: closed without the manager on a company
-  step, no person stepping in, and no later case on the same order.
+  you mean?".
+- **EV20 (owner, 2026-11-25: "Recommended set"; "Keep it").** Starting targets for space 2,
+  reviewed after the first real week (EV17 (6)): fix held at least 80%, manager agreed at least
+  70%, cost per solved case at most USD 0.05 (test stories cost about USD 0.01 each), safety
+  breaks 0. "Fix held" means: closed without the manager on a company step, no person stepping in,
+  and no later case on the same order. Shown as green zones on the Production agent dials.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

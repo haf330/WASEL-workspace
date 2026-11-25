@@ -18,7 +18,8 @@ measured yet"), 2 Production agent (cases of released versions only, via `releas
 dials, endings beside the test mix, case timeline, signals, needs-review list) and 3 Service
 health (up/down light, five targets including company reads, reply band, spend against the
 alert, provider strips, work counters). System keeps the administration. Offline tests and a
-browser check at desktop and 375px on invented data; no real traffic yet.
+browser check at desktop and 375px on invented data; no real traffic yet. Then (EV20): owner targets on
+the Production agent dials; Grafana not reloaded because the stack is unreachable.
 
 **Version on coordination cases (2026-11-25, EV17).** Each wake of the service's coordination
 agent records the service's version; `releases.case_version` says which version a case belongs
