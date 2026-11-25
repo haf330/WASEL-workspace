@@ -127,7 +127,10 @@ states are folded from append-only trace events (`point_asked`, `point_update`, 
 `memory_read`). `CaseInvestigator._read_replies` runs the `write_memory` call (Luna, low
 reasoning) on new replies; code accepts updates only with a word-for-word quote from a new reply.
 `_ask_with_points` keeps the question limits. In a manager task, `_task_rounds` counts each person's questions since
-the latest task (M181: the question plus one follow-up). Completing the core points no longer removes
+the latest task (M181: the question plus one follow-up). The points manager-task ask path also
+uses the saved outbound send plans and replies to detect a repeated customer check across task
+renewals. The comparison uses the recipient, resolved point, and wording of the check. New
+settled case evidence reopens it. Completing the core points no longer removes
 questions and allowed retries (M176). `_points_view` gives the Decider the points, the rounds
 and a trimmed message list. `read_transcript` restores the full list. Selected by `CompanyPolicy.coordination_memory` (from the settings file; part of the
 version fingerprint). The code default stays `"notes"`; every running setup and the scorecard set

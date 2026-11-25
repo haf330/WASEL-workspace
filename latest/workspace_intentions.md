@@ -36,6 +36,14 @@ distinguishing the request to check from a question about existing knowledge. Ke
 questions, reopening evidence, and M187 working. No model calls or decide prompt, currency,
 story, or dashboard changes. Owner separately approved publishing the workspace reservation.
 
+**Implementation result.** App `21202ef`, based on `12bf81e`, uses the delivered send plan's
+point and question, the recipient's thread and raw replies across renewed tasks. The two
+offline replay prefixes delivered 22 and 25 and refused 30 and 33 respectively. The second
+prefix includes 30 as it existed in the original recording. The action-loop regression
+refuses both after reopening the SQLite store and sends a scripted manager update after the
+first refusal. It also covers a distinct same-point question after two non-answers, a second
+recipient, fresh settled evidence, and a new day for “today.” No added model calls.
+
 ## Numbers shown the right way round in Arabic messages — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner: "• الهاتف: 03 000111 ... read backwards or just wrong ... we need to get around this".

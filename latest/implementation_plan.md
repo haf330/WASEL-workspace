@@ -43,6 +43,12 @@ watch (M183). App `a9b001e` requests a retry only after the driver's account and
 only on a settled new fact (M184). App `39295e4` asks for an agreed later time before handing off
 (M185). App `3450f13` allows one clear re-ask after a non-answer (M187). App `bb75791` asks "will you" for a step (M188). Full-story acceptance pending.
 
+**Manager-task repeat check, M189 (2026-11-25).** D2 stays in force. In points manager tasks,
+two delivered requests for a matching customer check with non-answers carry across a renewed
+task. New settled evidence can reopen the request, and a distinct question can still use the
+task's available rounds. The saved merchant try 2 checks and scripted integration tests run
+offline with zero new model calls.
+
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off
 when another answer is unlikely to change the manager's decision. Completed report points no

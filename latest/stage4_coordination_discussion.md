@@ -22,6 +22,13 @@ baseline on `dc4fa41` shows whether the loops happen in points; whether it cover
 only proposed); the manager-task case (one ask per task proposed). Needs a real model test on
 saved decisions before an app change. Not built.
 
+**Owner decision, 2026-11-25.** Option 1 retains D2's per-person caps and approves a targeted
+points manager-task check. A renewed task carries forward two delivered requests to make the
+same customer check when both received a non-answer. The guard uses the recipient, resolved
+point and explicit request wording already saved with the send. New settled case evidence can
+reopen the check. Ordinary points questions and notes keep their prior behavior. The increment
+uses zero additional model calls.
+
 ## M188 — keep the commitment check strict on "can you", 2026-11-24
 
 Owner: "No, keep strict". "Yes, I can come at 17:30" in reply to "Can you…?" stays availability

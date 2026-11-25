@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Manager-task customer-check repeat verified offline — 2026-11-25 (Moustafa)
+
+App `21202ef` retains D2 and refuses a third recognized request for the same customer
+check in points manager tasks. The saved merchant-ok try 2 delivered 22 and 25 and refused
+30 and 33 in independent offline prefixes. Final targeted suite passed 7 cases, including
+restart, a scripted manager update after refusal, an Arabic non-answer, a distinct question,
+a different recipient, relevant new evidence and a new local day. The preceding points and
+refusal-catalog suite passed 45 cases. Zero live calls. Scope and limits are in the
+reissued manager-task review in `workspace_intentions.md`.
+
 ## Request for Moustafa: you are the human grader — 2026-11-25 (haf330)
 
 Owner decision EV11 (`latest/evaluation_framework_2026-11-25.md`, with EV5–EV10): the
@@ -157,8 +167,7 @@ and build prompt are in `experiments/scorecard/runs/2026-11-24-m189-points-quest
 **Current-main replay, 2026-11-25:** app `144db5e` still sends all four asks. See the
 reissued manager-task review in `workspace_intentions.md` for the persisted trace and the
 distinction between asking what the merchant knows and asking the merchant to check.
-Owner selected option 1 on 2026-11-25. D2 stays in force, with the targeted manager-task
-repeat check reserved below.
+Owner selected option 1 on 2026-11-25. See the new handoff entry for the verified app change.
 
 ## 5-story `points` 3-try results on `fcfedac` (blocked at 5 of 8 by Azure 403) — 2026-11-24 (Moustafa)
 
@@ -3594,7 +3603,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
-| Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app `144db5e`, workspace upstream `bf73a61` | Active, owner approved |
+| Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app base `12bf81e`, workspace upstream at reservation `bf73a61` | Complete offline at app `21202ef` |
 | Scorecard wording grader | Moustafa’s Gemini session | Approved wording rubric, 30-message rating set and standalone wording grader in `experiments/scorecard/` (`wording_rubric.md`, `calibration_messages.md`, `calibration_ratings.csv`, `grader.py`, `grader.toml`, `test_grader.py`). Excludes `runner.py`, `checks.py`, `stories/`, pass/fail gating, agreement metrics, Langfuse scores and all of `WASEL/`. | Workspace `gemini/scorecard-wording-grader`, workspace `d571062`, app `af0f751` (read-only) | Complete (8 offline tests + 5-message paid check, USD 0.0429); calibration awaits owner's 30 ratings |
 | Operations case list and timeline | Moustafa’s Codex session | Read-only operations views. File reservation in workspace intentions. Claude owns agent behavior. | Both `codex/operations-case-view`, app `af0f751`, workspace `8bf1ffa` | Complete at app `c21bacb` |
 | Order chat address lookup | Moustafa's session | Trace and review reachability before deletion. File reservation in workspace intentions. Preserve post-collection checks. | Both `codex/order-address-cleanup`, app `16becf4`, workspace `87b354f` | Complete at app `af0f751` |
