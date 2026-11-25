@@ -27,6 +27,15 @@ M187 re-ask after “ok,” was delivered on `A3`. Three existing manager-task a
 integration tests passed against the same app snapshot. D2 and the scope of any new rule
 await owner direction. No product changes were made.
 
+**Owner decision and reservation, 2026-11-25:** “i decided option 1”. Retain D2 and
+implement the targeted cross-task repeat check on app main `144db5e` (workspace upstream
+`bf73a61`). Reserve the manager-task question handling in `investigation/agent.py` and
+`investigation/points.py`, its refusal and offline integration tests. Count confirmed
+questions across manager-task renewals, scoped to the recipient and resolved point, while
+distinguishing the request to check from a question about existing knowledge. Keep other
+questions, reopening evidence, and M187 working. No model calls or decide prompt, currency,
+story, or dashboard changes. Owner separately approved publishing the workspace reservation.
+
 ## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be
