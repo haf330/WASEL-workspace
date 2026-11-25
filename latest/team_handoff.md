@@ -31,10 +31,15 @@ both 11:00 attempts; only a call from the driver can get the evening time. Playe
 driver, asked the merchant for the hours (allowed by current rules), then reported with no time;
 it never asked the driver to call the customer. The played manager then gave 18:00 himself, so
 the ending passed: story fault, fixed (the manager now never suggests a time; the driver wording
-"did not go up" is clearer). Not replayed. Open for the owner: the agent's call rules speak of
-the driver retrying "on this trip"; nothing tells it to ask the earlier driver to call the
-customer when the parcel is back at the branch (a new rule). WASEL also sent branch staff the
-closing update although they were never involved. Clash noted, not fixed: most app cancellation
+"did not go up" is clearer). Owner then approved M193 (app `9f5b902`): with the parcel back at
+the branch, ask the last driver to call the customer for a time; the merchant only if he cannot
+reach them. Replayed twice (USD 0.034; `runs/…-rule`, `…-rule-2`): one try stopped when the
+memory writer kept naming points over 40 characters (not the new text, which reaches only the
+decider), one passed: driver called, "tomorrow 18:00" reported, manager yes, closed on Delivered.
+Still WASEL's: it sends the closing update to branch staff who were never involved; in the
+passing try staff answered "I haven't arranged that" and WASEL sent the manager a needless
+extra message. The report asked "What should happen?", not the plan yes/no, because the driver
+cannot commit to a dispatch the branch decides. Clash noted, not fixed: most app cancellation
 stories keep the driver as holder at the cancel request.
 
 ## M191 confirmed pin relay verified offline — 2026-11-25 (Moustafa)

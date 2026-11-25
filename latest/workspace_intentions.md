@@ -30,7 +30,7 @@ moving a story into the app. Not now: plan changes while watching, tool-failure 
 updating the cancellation endings.
 
 Progress: story 1 (`rejected-cancel-wrong-hour`) agreed, written, played once (USD 0.020) and
-fixed for two story faults; one rule question open for the owner. See the handoff.
+fixed for two story faults; M193 added (app `9f5b902`) and replayed (passed once). See the handoff.
 
 ## M191 confirmed pin relay — intention, 2026-11-25 (Moustafa)
 

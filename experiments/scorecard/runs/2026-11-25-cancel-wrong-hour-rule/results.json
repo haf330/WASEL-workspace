@@ -1,0 +1,171 @@
+[
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected decision_then_close; ended open, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": false,
+      "detail": "wake_failed",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "open",
+     "reports": 0,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": "wake_failed",
+     "asked": [
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Could you tell us what happened on your attempt? Did you go to the address, and did you reach the customer?"
+      }
+     ],
+     "questions_to": {
+      "driver": 1
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b2f1da48535f4b65862dd5661eed38d5-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nCould you tell us what happened on your attempt? Did you go to the address, and did you reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك إخبارنا بما حدث في محاولتك؟ هل ذهبت إلى العنوان، وهل تمكنت من التواصل مع العميل؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b2f1da48535f4b65862dd5661eed38d5-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:00:23.895186+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b2f1da48535f4b65862dd5661eed38d5-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nCould you tell us what happened on your attempt? Did you go to the address, and did you reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك إخبارنا بما حدث في محاولتك؟ هل ذهبت إلى العنوان، وهل تمكنت من التواصل مع العميل؟"
+      },
+      {
+       "at": "2026-12-03T08:00:30.329225+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b2f1da48535f4b65862dd5661eed38d5-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T08:00:33.502961+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called from downstairs twice, the day before yesterday around 11 and yesterday around 11:10. They answered and said they were at work and to come another time. I didn’t go up, and I didn’t ask when they’d be home."
+      },
+      {
+       "at": "2026-12-03T08:01:00.862677+00:00",
+       "who": "Merchant said",
+       "text": "The phone, address, and amount match. The customer still wants the order and said they work during the day, but didn’t say what hours."
+      }
+     ],
+     "agent_usd": "0.009368005",
+     "people_usd": "0.000267125",
+     "details_reads": 0,
+     "hours": 0.29
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   1,
+   1
+  ],
+  "usd": [
+   "0.009635130",
+   "0.009635130"
+  ],
+  "failed_checks": [
+   "ending",
+   "not_stuck"
+  ],
+  "approved": false
+ }
+]

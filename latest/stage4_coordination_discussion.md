@@ -1,5 +1,20 @@
 # Stage 4 coordination discussion
 
+## M193 — on a rejected cancellation, the last driver calls the customer for a time, 2026-11-25
+
+Owner (Moustafa): "Yes, add the rule", after story `rejected-cancel-wrong-hour`'s first play,
+where WASEL asked the merchant for the customer's hours, got none and reported with no time.
+Decided: on a rejected cancellation with the parcel back at the branch (the Talabetak deck: the
+Branch Manager enters the cancel request after the driver returns), when the customer's limits
+for the next attempt, such as when they can receive, are still vague, WASEL asks the driver who
+last tried to call the customer now and say what they said. The merchant is asked only if that
+driver cannot reach the customer or does not answer. While a driver still holds the parcel, the
+cancellation card keeps the merchant first. Revises, for that case, the cancellation card's
+"the merchant is usually in touch with the customer". Builds on M191 (driver first for location)
+and haf330's 2026-11-25 confirmation (the customer first; the merchant when the customer is not
+reachable). Points design only; app `9f5b902`. Whether Talabetak drivers see the customer's
+number stays unverified.
+
 ## M192 — coordination does not read WASEL's saved order, for now, 2026-11-25
 
 Owner (Moustafa): "Yes, record the drop", after the saved-order experiment

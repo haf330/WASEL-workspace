@@ -75,6 +75,11 @@ offline with zero new model calls.
 cancellation may agree a plan with people (same commitment check as a delay watch) and report it
 for the manager's yes or no to lifting the cancel request; after a yes the decision flow watches
 the agreed step until the record shows it. Offline tests only; no live run yet.
+M193 (app `9f5b902`, 2026-11-25): with the parcel back at the branch, the last driver is asked to
+call the customer for when they can receive; the merchant only if he cannot reach them. One
+draft story replayed twice with Luna: one try stopped on an unrelated memory-writer length error,
+one passed (driver called, 18:00 reported, manager yes, closed on Delivered). One pass is not
+reliability.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off
