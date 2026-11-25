@@ -20,6 +20,12 @@ Result: validated the late-only trigger and no duplicate crossing after
 a simulated handover. Recorded the approved plain draft and the runner's
 reminder/follow-up grading gap in the shared coordination file.
 
+## Story 6, old pin and confirmed address change — intention, 2026-11-25 (Moustafa)
+
+On workspace `1869d61` and app `066c9da`, write the owner-approved
+first-delay story. Verify the exact cited destination and manager approval
+request offline. Post the handoff alongside the fixture.
+
 ## Story 3 branch-staff boundary — intention, 2026-11-25 (Moustafa)
 
 On workspace `9ce23f5` and app `ec56a53`, verify Story 3 and the staff
