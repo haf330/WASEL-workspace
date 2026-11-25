@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "M195 held: suggestion and fallback say to get a workable receiving time and schedule another attempt; no return. Days right. Faults: WASEL waited a day for the merchant before asking the driver to call (second play in a row since M193 was revised), and asked the merchant the same thing again on Friday (merchant 2, limit 1)."
+ },
+ "rejected-cancel-merchant-no-time/try-1": {
+  "verdict": "no",
+  "notes": "Stuck before any report: the memory writer named points over 40 characters three times (third time this session). Not caused by M195, which only changes the report. Also asked the merchant to contact the customer at the opening, which is the driver's job."
+ }
+}

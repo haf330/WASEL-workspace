@@ -289,3 +289,16 @@ no longer a fault (verdict stays partly for "Keep the cancellation request in pl
   suggestion and fallback point toward "a return", against the merchant's rejection: with the
   earlier "Keep the cancellation request in place", that is twice now. Owner to decide whether
   reports on a rejected cancellation may suggest return or cancellation at all. Please check.
+
+### Story session — M195 (no return) and replays on `b1b8ffe` (= app `066c9da`)
+
+Owner: "No, never suggest return". Points cancellation reports now never suggest a return,
+cancelling, or keeping the cancel request; with no time they suggest how to get one.
+[Replays](../experiments/scorecard/runs/2026-11-25-m195/transcripts.md), USD 0.033:
+
+- Story 2: partly. The suggestion and fallback followed M195 ("obtain a workable receiving time,
+  then schedule another attempt"). Days right. Still waited a day for the merchant before the
+  driver call, and asked the merchant the same thing again on Friday (merchant 2, limit 1).
+- Story 4: no. Stuck before a report: the memory writer returned point names over 40 characters
+  three times. Same failure as my first M193 replay and your torn-carton try 1, so it is a real
+  bug, not the story. At the opening it also asked the merchant to contact the customer.

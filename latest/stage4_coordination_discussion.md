@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M195 — a report on a rejected cancellation never suggests a return, 2026-11-25
+
+Owner (Moustafa): "No, never suggest return", after two story 2 reports leaned toward cancelling
+("Keep the cancellation request in place"; "decide between a return and another attempt").
+Decided: on a rejected cancellation, the report's suggestion and fallback never suggest a
+return, cancelling the order, or keeping the cancel request open. The merchant rejected the
+cancellation, and in Talabetak's workflow deck a rejected cancellation goes back to the branch
+for another attempt. When no time is known, the report suggests how the branch can get a
+workable time for that attempt. The Branch Manager still decides (M190). Points design only.
+
 ## M194 — reports name the follow-ups that went unanswered, 2026-11-25
 
 Owner (Moustafa): "Yes, fix the report", after story `rejected-cancel-merchant-silent`'s first
