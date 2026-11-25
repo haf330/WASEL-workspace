@@ -1,5 +1,28 @@
 # Stage 4 coordination discussion
 
+## M191 — the driver finds the location; the merchant is the fallback, 2026-11-25
+
+Owner (Moustafa), reviewing the 0.1 transcripts: "the driver probably has contact to the customer
+and gets the location independently from the merchant", then "this assumption is necessary
+because from earlier discussions with talabatak some locations are given vague from the merchants
+(regardless if it's from a third party like shopify or not) and it's probably not the merchant's
+responsibility to give the full address and it's the drivers responsibility to figure it out."
+Decided:
+- For a missing or unclear location, floor, flat or entrance, WASEL asks the driver first to get
+  it from the customer (a call, or a location the customer sent). It asks the merchant only if the
+  driver cannot get it, for example because the customer does not answer.
+- A location the driver gets that is a different address from the record is an address change.
+  It goes to the Branch Manager; WASEL does not accept it quietly. A detail at the same address
+  (floor, entrance, a pinned location of the same building) is not a change.
+- Stories that assumed the merchant is the source change with it: self-merchant-confirms-details,
+  self-wrong-entrance, address-vague, twin-wrong-entrance-address-change.
+- Supersedes, for location details only, the investigating rule "Ask the merchant for a missing
+  delivery detail they could supply". Other customer facts (when they are home, what they said)
+  are unchanged. M190 (cancellations worked like delays, recorded the same day by haf330) is
+  not built yet; until it is, address-vague still ends in a report.
+- **Unverified company fact:** that Talabetak drivers see the customer's number
+  (`questions_for_talabetak.md`, 2026-11-25). The "merchant as fallback" reading is Claude's; the
+  owner said the merchant is "probably" not responsible, not that it must never be asked.
 ## M190 — cancellations are worked like delays; the manager approves and lifts, 2026-11-25
 
 Owner (haf330): "the only difference between cancellations and delays is that in cancellations,

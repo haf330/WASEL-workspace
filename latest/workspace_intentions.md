@@ -44,6 +44,17 @@ refuses both after reopening the SQLite store and sends a scripted manager updat
 first refusal. It also covers a distinct same-point question after two non-answers, a second
 recipient, fresh settled evidence, and a new day for “today.” No added model calls.
 
+## Driver first for location details (M191) — intention and file reservation, 2026-11-25 (Moustafa)
+
+Owner decision M191 (`stage4_coordination_discussion.md`). Change the points prompts so that a
+missing location or access detail goes to the driver first (call the customer) with the merchant
+as fallback, and a different address goes to the Branch Manager. Update four stories
+(self-merchant-confirms-details, self-wrong-entrance, address-vague,
+twin-wrong-entrance-address-change) to match. Offline tests, then a paid check of those four
+stories, 2 tries each, under the USD 0.10 standing limit. **Reserves (app):**
+`coordination/investigation/prompts/points/investigating.md`, `prompts/points/decide.md`, the four
+story files, their tests, `docs/coordination.md`. Bases: app `944d87a`, workspace `eb8a20b`.
+
 ## Numbers shown the right way round in Arabic messages — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner: "• الهاتف: 03 000111 ... read backwards or just wrong ... we need to get around this".
