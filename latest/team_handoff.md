@@ -3791,6 +3791,7 @@ until a zero-retention Decisions route exists. Research: `reply_attribution_rese
 
 | Task | Owner | Scope and exclusions | Branches / bases | State |
 | --- | --- | --- | --- | --- |
+| M191 static pin intake | Moustafa | Meta test bridge and offline coordination evidence. Prompts, stories, paid replay, Frinzo and lookup tools excluded pending approval. | Both main, app 63cbf51, workspace fead7ee | Reserved |
 | M191 ask where the driver went | Moustafa | Points prompt and existing old-pin replay | Both main, app a728730, workspace 2096dac | Complete at 34aecc9. Fallback gap recorded |
 | M191 old customer pin | Moustafa | Scorecard order check, one new story and two tries | Both main, workspace df54030, app 52bed3a | Complete, two tries recorded |
 | Manager-task repeat check (M189) | Moustafa’s Codex session | Points manager-task ask path and offline integration tests only. D2 stays. See the reissued manager-task reservation in workspace intentions. | Both `main`, app base `12bf81e`, workspace upstream at reservation `bf73a61` | Complete offline at app `21202ef` |

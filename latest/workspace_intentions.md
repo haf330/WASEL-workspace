@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## M191 static pin intake — 2026-11-25 (Moustafa)
+
+On app `63cbf51` and workspace `fead7ee`, carry valid static Meta test pins into
+coordination with exact coordinates and reply context. Preserve pasted links and
+verify case attribution, ambiguity, invalid payloads, duplicates and evidence from
+invented replies offline. Evaluate the evidence needed for short-link lookup.
+Prompt or story changes, paid replays, Frinzo changes and lookup tools require approval.
+
 ## Draft the next M191 pin intake increment — 2026-11-25 (Moustafa)
 
 Use app `63cbf51` and workspace `ae8fcae` to draft a copyable implementation prompt
