@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Benchmark stories one at a time, cancellations first — intention, 2026-11-25 (Moustafa)
+
+On app `7a50fcb` and workspace `a39ab74`. Agree each story with the owner as a plain story
+first, starting with rejected driver cancellations; then write it in
+`experiments/scorecard/new_stories/` with its benchmark block, check every needed fact has a
+holder WASEL can ask and no invented company signal, play it once (≤ USD 0.10) and report
+WASEL's faults apart from the story's. Ask before: a new company step or rule, simulator code,
+moving a story into the app. Not now: plan changes while watching, tool-failure stories,
+updating the cancellation endings.
+
 ## M191 confirmed pin relay — intention, 2026-11-25 (Moustafa)
 
 On app `7d12073` and workspace `2846900`, trace the points agent's driver and
