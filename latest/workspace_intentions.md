@@ -15,6 +15,11 @@ passes (first release: failing stories are listed, not counted), push the `agent
 write `docs/agent-results.md`, check `agent production` starts. Bases: app `3e8669b`,
 workspace `46b1123`.
 
+**Result:** released `agent-v0.1` at `3e8669b` (tag pushed). Run `d50bf3d4`: 30 of 37, USD 0.37,
+15 min with 4 at a time. Results page app `999b007`. Production started from the tag and showed
+"0.1 beta (production)"; its page said the gate was not tested (own database), fixed for later
+releases in app `a9c904f`.
+
 ## Agent versions, production and development — intention, 2026-11-25 (haf330)
 
 Owner: polish everything around the agent so the agent can be worked on alone and released as

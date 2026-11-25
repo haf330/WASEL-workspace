@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Agent 0.1 released — 2026-11-25 (haf330)
+
+`agent-v0.1` tags app `3e8669b` (points design), pushed. Full set, one try each, 4 at a time:
+**30 of 37**, USD 0.37, 15 minutes (`data/evaluation/release-0.1-full/`, run `d50bf3d4`, in
+`data/demo/wasel.sqlite3`). Failures: question budget to the merchant (4: d5-cancellation-
+branch-holder, d5-delay-number-needs-change, phone-label-wrong-nobody-answers,
+phone-merchant-gave-wrong), ended open (2: d5-delay-holder-cannot-act-manager-decides,
+unclear-merchant-says-ok), reported instead of watching and contacted the manager (1:
+self-handover-later-today). No message rule broken. `WASEL/docs/agent-results.md` (app
+`999b007`). **For agent sessions:** every run now compares with 0.1; the next release needs all
+37 stories on a committed version and no story that passes in 0.1 newly failing (re-played to 3).
+
 ## Agent versions, production and development — 2026-11-25 (haf330), done
 
 Owner decisions AV1–AV7 (`latest/agent_versions_plan_2026-11-25.md`), app `00a6161`…`3e8669b`,

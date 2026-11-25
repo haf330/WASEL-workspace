@@ -11,6 +11,9 @@ every model; an access refusal moves to the next route. App `16ec0f6`; app `5e23
 Claude routes choose the order tool. Live Haiku-only check (USD 0.018): every role works; the
 order chat makes small slips (price wording, a late summary), so Haiku stays a last resort.
 
+**Agent 0.1 released (2026-11-25).** `agent-v0.1` at app `3e8669b`: 30 of 37 approved stories on
+one try each (USD 0.37, 15 minutes); results in `WASEL/docs/agent-results.md`.
+
 **Agent versions (2026-11-25, AV1–AV7).** Built and verified offline (3,053 tests): points in
 every running setup; numbered beta versions from tags; release, production, status and results
 commands; parallel scorecard with its own people model; comparison with production; full-set
