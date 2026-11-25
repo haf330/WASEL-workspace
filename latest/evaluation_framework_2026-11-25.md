@@ -206,6 +206,19 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   (questions, messages, cost, time to close per case). Owner: the missing version on cases "is
   important to deal with too" (cases do not record which agent version handled them; traces
   do). Being compared with C9 slides 39-51 next.
+- **EV17 (owner, 2026-11-25: "Yes, adopt them").** Space 2 improvements from C9 slides 39-51:
+  (1) cost per solved case (fix held or plan approved), not per case; (2) staff intervention
+  rate (handed to staff, flagged stuck, taken over), apart from manager reports; (3) agent
+  reliability: actions the code refused, loops (repeated question, step limit), stuck (provider
+  errors and timeouts stay in space 3); (4) fuller safety: attack attempts seen, acting without a
+  needed manager approval (must be 0), blocked actions; (5) implicit signals: people who never
+  answer, "what do you mean?", corrections, the manager changing the plan; (6) a target and an
+  alert line for every number (starting values set by the owner); (7) every reviewed production
+  failure becomes a candidate story (Moustafa), and a rollback rule: a safety break, or the fix
+  held falling below the previous version's, means going back. A/B testing skipped (too little
+  traffic). Version on cases: stamp the service's version on every agent decision; a case
+  belongs to the version of its final decision (report or close), "mixed" when they differ;
+  unreleased development versions are left out of space 2 automatically. Not built yet.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
