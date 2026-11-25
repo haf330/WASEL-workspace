@@ -26,6 +26,17 @@ U1, U2, L1, L2 and T2 need no code. T1, T3 and the silent-driver draft need one 
 change, for the owner first: a person silent for the first N messages, and company reads
 failing until a story time.
 
+## Saved-order experiment played — 2026-11-25 (Moustafa)
+
+App `73ec775`: switch `--saved-order` (off by default; adds WASEL's saved order to the agent's own
+order-details read). Four invented stories, 2 tries off and 2 on, USD 0.214 (approved ≤ 0.25).
+The agent read order details only when a phone was in question. In the pin and wrong-floor
+stories it never saw the saved order. Where it saw it, it treated it as evidence and still
+asked the merchant. No question was saved and no misuse was seen. The trap was not exercised.
+Recommendation: do not adopt the on-demand version (3/10). Next, test putting the saved order
+in the opening view for the pin and trap stories (about USD 0.05). See
+`experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/results.md`.
+
 ## Next: should coordination read WASEL's own saved order? Experiment — 2026-11-25 (Moustafa)
 
 Code facts (app `9aacbaf`): coordination reads only the company record (name, phone, second

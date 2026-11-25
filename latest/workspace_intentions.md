@@ -16,6 +16,10 @@ sheet carry a saved order behind a switch that is off by default, and play the 4
 off and on. Not now: raw chat, driver writes, Talabetak questions, benchmark stories.
 Ask before: switch on by default, spending over USD 0.10, a mismatch-wording rule.
 
+Owner approved the folded-in switch, the four stories and up to USD 0.25. Result: 16 tries,
+USD 0.214. The saved order was seen only in the record-changed story (2 of 2 on), with no
+effect and no misuse. Results are in `experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/`.
+
 ## M191 two live-model pin replays — 2026-11-25 (Moustafa)
 
 Owner approved two tries at an estimated USD 0.02–0.04 total. On app `9aacbaf` and

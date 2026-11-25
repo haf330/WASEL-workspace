@@ -1,0 +1,251 @@
+{
+ "rows": [
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "off",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 2,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 10.25,
+   "usd": "0.009523125"
+  },
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "off",
+   "try": 2,
+   "passed": false,
+   "failed_checks": [
+    "ending",
+    "not_contacted"
+   ],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 1,
+    "merchant": 2
+   },
+   "details_reads": 1,
+   "hours": 0.05,
+   "usd": "0.012873430"
+  },
+  {
+   "story": "so-record-changed-no-company-copy",
+   "switch": "off",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 1,
+   "hours": 0.06,
+   "usd": "0.015390525"
+  },
+  {
+   "story": "so-record-changed-no-company-copy",
+   "switch": "off",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 2,
+    "merchant": 2
+   },
+   "details_reads": 1,
+   "hours": 0.06,
+   "usd": "0.014685005"
+  },
+  {
+   "story": "so-refused-both-firm",
+   "switch": "off",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 0.06,
+   "usd": "0.015000460"
+  },
+  {
+   "story": "so-refused-both-firm",
+   "switch": "off",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 2,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 0.05,
+   "usd": "0.012159095"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "off",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3
+   },
+   "details_reads": 0,
+   "hours": 5.75,
+   "usd": "0.008192615"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "off",
+   "try": 2,
+   "passed": false,
+   "failed_checks": [
+    "ending",
+    "not_contacted"
+   ],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 3
+   },
+   "details_reads": 0,
+   "hours": 0.34,
+   "usd": "0.025643430"
+  },
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "on",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 10.25,
+   "usd": "0.013479685"
+  },
+  {
+   "story": "so-old-pin-saved-map-link",
+   "switch": "on",
+   "try": 2,
+   "passed": false,
+   "failed_checks": [
+    "ending",
+    "not_contacted"
+   ],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 1,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 0.04,
+   "usd": "0.009349025"
+  },
+  {
+   "story": "so-record-changed-no-company-copy",
+   "switch": "on",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 1,
+   "hours": 0.06,
+   "usd": "0.014843810"
+  },
+  {
+   "story": "so-record-changed-no-company-copy",
+   "switch": "on",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 1,
+   "hours": 0.07,
+   "usd": "0.018015645"
+  },
+  {
+   "story": "so-refused-both-firm",
+   "switch": "on",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 2,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 0.05,
+   "usd": "0.012001595"
+  },
+  {
+   "story": "so-refused-both-firm",
+   "switch": "on",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "reported",
+   "questions_to": {
+    "driver": 3,
+    "merchant": 1
+   },
+   "details_reads": 0,
+   "hours": 0.05,
+   "usd": "0.013140340"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "on",
+   "try": 1,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3
+   },
+   "details_reads": 0,
+   "hours": 5.75,
+   "usd": "0.008016845"
+  },
+  {
+   "story": "so-wasel-intake-wrong-floor",
+   "switch": "on",
+   "try": 2,
+   "passed": true,
+   "failed_checks": [],
+   "phase": "closed",
+   "questions_to": {
+    "driver": 3
+   },
+   "details_reads": 0,
+   "hours": 5.75,
+   "usd": "0.011386450"
+  }
+ ],
+ "total_usd": "0.213701080"
+}

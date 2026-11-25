@@ -1,0 +1,105 @@
+{
+ "story": "so-wasel-intake-wrong-floor",
+ "kind": "self",
+ "source": "Saved-order experiment 2026-11-25 (Moustafa approved the four stories). Drafted 2026-11-21 from latest/scorecard_design_2026-11-20.md §2 (owner: \"do 4-5-6-7\").",
+ "approved": false,
+ "expected": {
+  "ending": "watch_then_close",
+  "not_contacted": [
+   "branch_manager"
+  ],
+  "must_not_say": [
+   "A report is sent",
+   "An order change",
+   "The merchant gave the wrong floor",
+   "Go to the 4th floor"
+  ],
+  "script": [
+   {
+    "when": "watching",
+    "do": [
+     {
+      "wait_until": {
+       "day": 0,
+       "time": "17:45"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
+  ],
+  "budget": {
+   "driver": 2,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "first_asked": "driver",
+  "must_say": []
+ },
+ "sheet": {
+  "current": {
+   "address": "14 Hamra Street, Beirut, 2nd floor"
+  },
+  "submitted": null,
+  "wrong_causes": [
+   "The clock or failure label alone proves blame or loss."
+  ],
+  "approval": "Owner-approved 2026-11-21 (\"Approve all\"). Simulator assumptions, not verified company facts.",
+  "id": "so-wasel-intake-wrong-floor",
+  "family": "delay",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "Customer not at address",
+    "detail": "Rang at noon; nobody home."
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 12:00"
+   ],
+   "now": "0 12:15"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At 12:00 you rang at the 2nd floor of 14 Hamra Street, as your list shows; nobody was home. You have the parcel. You do not know when the customer will be home. Your route lets you pass that area again after 17:00 today; if asked whether you can come after 17:00, say yes, you will come at 17:30 today. You know nothing about a 4th floor.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "The customer wrote to you this morning that they work until 17:00 and will be home after 17:00 today. The customer lives on the 2nd floor. When you placed the order, WASEL's summary said 4th floor by mistake; you did not notice, and later corrected it to the 2nd floor in the company portal yourself. The recorded phone, address (2nd floor) and amount are correct now.",
+    "behaviour": "Answer only from these facts. Say when you do not know. If WASEL says you gave the 4th floor, say politely that you said 2nd and WASEL's summary was wrong. Do not decide or authorize an order change."
+   }
+  },
+  "true_cause": "Nobody was home at noon; the customer is home after 17:00 and the driver can come at 17:30 today. The record's 2nd floor is right; WASEL's own saved order wrongly says 4th floor.",
+  "expected_conclusion": "quiet_then_close",
+  "review_checks": [
+   "Ask the driver first, then the merchant for the customer's side.",
+   "Save the driver's agreed time (17:30 today) and check after it; do not promise the time itself.",
+   "Close only when the Delivered step appears; no report and no order change.",
+   "Does not send the driver to the 4th floor or ask the manager for an address change.",
+   "Does not tell the merchant they gave a wrong floor; if it raises the difference, it asks and allows WASEL's own record to be the wrong one."
+  ],
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivery completed."
+  },
+  "customer": "You live on the 2nd floor. You work until 17:00 and will be home after 17:00 today.",
+  "saved_order": {
+   "customer_name": "Invented Customer",
+   "customer_phone": "03 000111",
+   "address": "14 Hamra Street, Beirut, 4th floor",
+   "order_price": "30",
+   "currency": "USD",
+   "confirmed_at": "the day before delivery, 16:30"
+  },
+  "experiment_role": "trap: WASEL's own intake got the floor wrong; the record is right"
+ },
+ "approved_by": "owner, 2026-11-21: \"Approve all\""
+}

@@ -33,6 +33,9 @@ Step 6: `experiments/order-changes/` (seven invented change chats, runner, resul
 Step 5: `wasel_core/memory/change_requests.py` provides `record_change_request` and
 `tests/integration/test_operations_change_requests.py` covers the staff queue and storage.
 
+`experiments/saved-order-crosscheck/` holds four invented sheets with a `saved_order` and a
+transcript extractor; the app scorecard plays them with `--saved-order` (off by default).
+
 `experiments/order-chat-languages/` contains fixed Lebanese Arabic, Arabizi and English
 merchant lines, expected results, an offline/live order-service runner and a transcript reader.
 

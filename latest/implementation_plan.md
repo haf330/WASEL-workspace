@@ -6,6 +6,12 @@ Dated progress entries up to this date were moved unchanged to
 `latest/history/implementation_plan-log-to-2026-11-15.md`. The stage definitions below stay
 as accepted. Add new entries as short sections under this one.
 
+**Saved-order experiment (2026-11-25).** An evaluation-only switch (`--saved-order`, off by
+default) lets the agent's order-details read show WASEL's saved order from a story sheet. In 16
+paid tries it was rarely seen and changed nothing; do not adopt as is. A start-of-case
+variant is the proposed next test. There is no production reader. Results:
+`experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/results.md`.
+
 **Provider order (2026-11-24).** Owner: OpenAI first, then Azure, then Claude Haiku 5.5 for
 every model; an access refusal moves to the next route. App `16ec0f6`; app `5e23a03` lets
 Claude routes choose the order tool. Live Haiku-only check (USD 0.018): every role works; the
