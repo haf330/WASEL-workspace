@@ -228,8 +228,9 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   (2%); (3) spend per hour and per day; (4) model providers failing and fallbacks; (5) work
   waiting. Moved to space 2 (agent quality, EV1): quality on real cases, broken message rules,
   stuck cases, "the new release is not doing well". Targets are starting guesses, reviewed after
-  the first real week; whether Grafana is connected now is unchecked. Not built yet (the new
-  target and the moves).
+  the first real week; whether Grafana is connected now is unchecked. Built 2026-11-25 with EV19
+  (app `0373107`): the company-read target (a read with no usable answer after retries is missed)
+  and the moves (Grafana's quality panel removed; its alerts named "Production agent:").
 - **EV19 (owner, 2026-11-25: "Yes, agreed"; and "make sure to make gauges, charts, timelines and
   such informative and fun representations of the data").** Dashboard: one page per space, daily
   operations and administration kept apart; the Statistics and Insights pages are split into the
@@ -244,7 +245,12 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   up/down light; five target gauges filling with allowance used; response times against the
   7-day band; spend per day with the limit; provider strips; queue and worker counters);
   Administration (switches, release controls, company connection, spending and audit, recent
-  actions). Follows the soft operations look. Not built yet.
+  actions). Follows the soft operations look. Built 2026-11-25 (app `0373107`): `/operations/testing`,
+  `/production`, `/health`; Statistics and Insights forward to them. Shown as "not measured yet":
+  step pass rates, the judge's agreement, "decided too early", people not answering and "what do
+  you mean?". Fix held, manager agreed and cost per solved case have no target until the owner
+  sets starting values (EV17 (6)). "Fix held" is read as: closed without the manager on a company
+  step, no person stepping in, and no later case on the same order.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people

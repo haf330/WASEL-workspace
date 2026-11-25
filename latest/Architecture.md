@@ -7,6 +7,14 @@ Dated status entries up to this date were moved unchanged to
 the sections below keep the accepted contracts, terminology and design philosophy. Add new
 status entries as short sections under this one.
 
+**Operations pages by evaluation space (2026-11-25, EV1, EV18–EV19).** `wasel_runtime.spaces`
+works out each space's numbers when read (saved test runs; production cases by
+`releases.case_version`; spans, targets and service health) and `space_pages` draws them with
+`charts` (server SVG). Spaces never mix: test runs only on Testing, real cases of released
+versions only on Production agent, service steps on Service health. `targets` has a fifth target,
+company system reads that work (2%). Navigation: Operations, Evaluation (three spaces, weekly
+report, ratings), Administration (System page).
+
 **Agent versions, production and development (2026-11-25, AV1–AV7).** Every running setup and
 the scorecard play the `points` design (the code default stays `notes` for older scripted tests).
 Agent versions 0.1, 0.2, … (beta below 1.0) come from `agent-v0.N` Git tags

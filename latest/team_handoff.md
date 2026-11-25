@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Dashboard by space (EV18–EV19) — 2026-11-25 (haf330)
+
+App `0373107`. The Statistics and Insights pages became three pages: **1 Testing**
+(`/operations/testing`), **2 Production agent** (`/operations/production`, released versions only
+via `releases.case_version`) and **3 Service health** (`/operations/health`); the old addresses
+forward. Menu: Operations, Evaluation (three spaces, weekly report, ratings), Administration
+(System). New fifth target: company system reads that work (2%). Grafana's "Quality on real cases"
+panel is gone; its alerts are named "Production agent:". Full offline suite passes; browser-checked
+at desktop and 375px on invented data (`scratch/dashboard-preview/demo.py`, ignored). **Open:** step
+grades, judge agreement, "decided too early", people not answering and "what do you mean?" show
+"not measured yet"; fix held, manager agreed and cost per solved case need owner-set targets.
+Grafana not reloaded (`grafana-load` not run).
+
 ## M191 old customer pin played twice — 2026-11-25 (Moustafa)
 
 Neither try asked where the driver went or discovered the old pin. Both asked the driver to

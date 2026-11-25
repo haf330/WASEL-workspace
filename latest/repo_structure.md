@@ -6,8 +6,11 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
-Statistics (2026-11-25): `wasel_runtime/statistics.py` (numbers), `statistics_page.py` (page),
-`charts.py` (server-drawn SVG charts), route `/operations/statistics`.
+Space pages (2026-11-25, EV19): `wasel_runtime/spaces.py` (numbers), `space_pages.py` (pages),
+`charts.py` (server-drawn SVG charts), routes `/operations/testing`, `/production`, `/health`;
+`tests/integration/test_spaces.py`. `statistics.py`, `statistics_page.py` and the Insights page
+were removed (old routes forward); `insights_page.py` keeps the weekly report and table helpers.
+`scratch/dashboard-preview/demo.py` (ignored) serves the pages on invented data.
 
 Agent versions (2026-11-25): `wasel_runtime/agent_versions.py`, `wasel_runtime/agent/`
 (`__main__.py` status/release/production/results, `results.py`), `evaluation/play.py`,
