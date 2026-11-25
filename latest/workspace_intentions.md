@@ -15,6 +15,10 @@ verify case attribution, ambiguity, invalid payloads, duplicates and evidence fr
 invented replies offline. Evaluate the evidence needed for short-link lookup.
 Prompt or story changes, paid replays, Frinzo changes and lookup tools require approval.
 
+Result at app `9aacbaf`: exact coordinate links use the existing case reply path.
+All 69 targeted offline tests passed. The evidence file records the prior fallback
+finding and what needs checking on real phones before choosing a lookup tool.
+
 ## Draft the next M191 pin intake increment — 2026-11-25 (Moustafa)
 
 Use app `63cbf51` and workspace `ae8fcae` to draft a copyable implementation prompt

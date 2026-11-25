@@ -457,6 +457,7 @@ and sample messages? How should customer service and WASEL hand conversations ov
 For delivery locations, please include one sanitized Frinzo inbound event for a driver
 forwarding a native WhatsApp location pin and one for a pasted Maps link. Do the events
 retain the coordinates or text, sender, message ID and reference to the message answered?
+Can Frinzo redeliver that event with the same message ID?
 Does the order API provide a confirmed pin alongside the address text?
 
 **Contacting people.** The owner reports the agent may message merchants, drivers and

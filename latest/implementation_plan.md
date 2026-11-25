@@ -293,6 +293,11 @@ Coordination across three phones (merchant, driver, Branch Manager) is set up bu
 played. Moving to the owner's Business number and a permanent token are open. Frinzo sending
 (CC8–CC9) stays the real channel plan.
 
+M191 adds static pins to the Meta test bridge. Signed offline fixtures check that the
+exact point and quoted reply reach the intended case, that ambiguous pins use the existing
+order question and that the old attempted point and confirmed destination retain their
+sources. Real-phone coordination and Frinzo payload verification remain open.
+
 | Stage | Status |
 | --- | --- |
 | 0 Foundation | Complete and published. |

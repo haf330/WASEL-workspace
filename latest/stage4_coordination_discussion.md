@@ -35,6 +35,9 @@ Decided:
 
 ### Maps links and native WhatsApp pins — evaluation, 2026-11-25
 
+Follow-up at app `9aacbaf`: the Meta test bridge now carries static pins into coordination.
+[Signed offline results and lookup decision](../experiments/scorecard/runs/2026-11-25-m191-static-pin-offline/results.md)
+
 **Recommendation.** Carry a pin into the case as evidence from the person who sent it. Support
 native static pins and explicit coordinate URLs in the channel and case record. Keep a pasted
 link intact. Pilot an optional Maps lookup for opaque links where understanding their target

@@ -226,8 +226,10 @@ ready time and vehicle are known.
 **WhatsApp test bridge (SV60, 2026-11-18).** `wasel_runtime/whatsapp.py`: a test-only channel
 (simulator mode, `serve --whatsapp`) that takes Meta's signed Cloud API webhook into the usual
 channel events and sends WASEL's messages to real test phones, mapped to simulator people by a
-private list. It saves sent messages like the local channel, keyed by Meta's message id. Not
-the Frinzo adapter; production ingress remains unimplemented.
+private list. It saves sent messages like the local channel, keyed by Meta's message ID.
+M191 static pins become coordinate URLs at the Meta boundary. The coordination reply path
+uses the existing sender, message ID and quoted message reference to assign or hold the
+message. Production location ingress through Frinzo awaits Talabetak evidence.
 
 **External coordination handover (proposal, 2026-11-17).**
 `talabetak-coordination-package/` specifies requested external data, message/event
