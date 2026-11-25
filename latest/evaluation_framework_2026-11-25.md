@@ -115,6 +115,16 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   D3 a watch watches the step and time actually agreed (judge). Scores: time to decision, agent
   turns before deciding. Gap: one wait rule for a silent person (stories say 24 hours or none),
   an assumption to set when people write accepted endings.
+- **EV9 (owner, 2026-11-25: "Yes, next step").** Step 4, report to the manager (short, full,
+  follow-up reports and manager reminders), graded whenever a report was sent. Step 1 asks
+  whether facts were obtained; step 4 whether they were passed on correctly. Gates: R1 right
+  cause stated honestly (true cause; "cannot be known" with both sides when so; no listed wrong
+  cause); R2 key facts passed on (every must-know fact obtained; nothing omitted that goes
+  against its own suggestion; follow-ups mention the manager's earlier decision); R3 a usable
+  next step (concrete, possible, not already done; or a clear question when only the manager can
+  choose); R4 nothing made up (judge; code: quoted lines in the full report match the person's
+  words exactly). Scores: short-report length and filler sentences, manager addressed as "you",
+  English.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
