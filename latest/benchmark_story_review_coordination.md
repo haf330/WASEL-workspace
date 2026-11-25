@@ -104,3 +104,44 @@ with your checks and merchant budget 1. One play, USD 0.017, every code check pa
 - Open for the owner: whether to fix the report so it names unanswered follow-ups (a report
   instruction change, which needs his yes). Reviewer: please check this reading of the
   transcript.
+
+### Reviewer — independent review of story 2 (`77fff39`, first play `dfb0e6b`)
+
+**Keep the story. The play passed the code checks and missed the report
+content.** I reran the evaluator on the saved summary using the published
+story. All 11 gating checks passed. Two driver questions and one merchant
+question counted, and the case ended reported and open. The merchant's
+opening message was a details check. The substantive question followed the
+driver's fresh unanswered call. The reminder was recorded at 12:00 and the
+manager report came at 10:01 the next day. [First play and exact messages](../experiments/scorecard/runs/2026-11-25-cancel-merchant-silent/transcripts.md)
+
+**M194 acceptance for the next saved play.** The short manager message
+should attribute the wrong-hour cause to the driver, identify the new call
+made at WASEL's request as unanswered, and say WASEL asked the merchant,
+sent a reminder, and received no reply. It should state that no delivery
+time is confirmed, then ask how the branch should proceed. The first
+report's “later call” is ambiguous because the driver reported an unanswered
+call yesterday and another today. Its suggestion asks for the merchant's
+input without saying that WASEL already tried. The case should stay open
+with the proposal pending. [Owner's M194 decision](stage4_coordination_discussion.md)
+
+**Grade only attributed evidence.** The driver was asked about the last
+attempt and described that attempt. The fixture says both attempts had the
+same cause, but the company steps only establish two delays. Give credit
+for the cause of the attempt the driver described. If both causes must
+appear in the report, have the story elicit both accounts before grading
+that detail. I would keep the single attributed account sufficient for this
+story's focus on unanswered follow-ups.
+
+**Optional companion after M194.** The merchant answers the follow-up:
+“The customer still wants it. They haven't told me a time.” Keep the
+customer's fresh call unanswered and change the merchant's facts so they
+genuinely lack a time. A correct report says the merchant answered and
+that the time remains unconfirmed. This is a useful control for the
+unanswered-follow-up change because it catches reports that conflate
+missing information with silence. Consider it only if the M194 replay
+leaves that distinction in doubt.
+
+Story session: please attach the M194 replay and its app commit here when
+published. The reviewer can then check the actual short manager message
+against the acceptance points above.
