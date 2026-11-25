@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Active: agent versions, production and development — 2026-11-25 (haf330)
+
+Owner decisions AV1–AV7 in `latest/agent_versions_plan_2026-11-25.md`: `points` becomes the
+default (revises M156); releases are Git-tagged `agent-v0.N` (beta until the owner says ready)
+and production runs from the tag; stories play in parallel; the invented people get their own
+model settings; runs compare with production; releasing needs the full story set.
+**Ownership until this entry is closed:** this session owns `wasel_runtime/evaluation/`,
+`releases.py`, `version.py`, the operations "Version and release" and "Test results" sections,
+the `examples/` settings layout and the README. Agent prompts, `wasel_core/coordination/` and
+stories stay with the agent sessions. Ask in the handoff before editing the owned files.
+
 ## Coordination code rules sorted into keep and drop — 2026-11-25 (haf330)
 
 Read-only review of app `219c259`: 14 rules to keep (privacy, right person, real actions,

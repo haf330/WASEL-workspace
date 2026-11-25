@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Agent versions, production and development — intention, 2026-11-25 (haf330)
+
+Owner: polish everything around the agent so the agent can be worked on alone and released as
+numbered beta versions while one runs in production. Plan and decisions AV1–AV7 in
+`latest/agent_versions_plan_2026-11-25.md`. No paid runs without asking. Bases: app `219c259`,
+workspace (this commit's parent).
+
 ## Sort the coordination agent's code rules into keep and drop — intention, 2026-11-24 (haf330)
 
 Owner: "Yes, sort them" (after asking whether heavy code constraints are normal). Read-only
