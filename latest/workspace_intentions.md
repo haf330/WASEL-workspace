@@ -36,6 +36,13 @@ EV17 numbers and the dashboard pages.
 the service); `releases.case_version` places a case (last wake, mixed, production only for a
 numbered release). 2 new tests; full suite 3,099 pass, Ruff clean. No page reads it yet.
 
+## M191 ask where the driver went — 2026-11-25 (Moustafa)
+
+Owner approved the points prompt change and two-try replay. Bases: app `a728730`,
+workspace `2096dac`. When the attempted location is unclear, ask which address or
+pin the driver used. Acknowledge any known obstacle. Verify this in the existing
+old-pin story and report fallback and relay. WhatsApp intake is outside this increment.
+
 ## M191 follow-up on receiving a pin — 2026-11-25 (Moustafa)
 
 On workspace `f96d661` and app `a728730`, review the missed question in the two
