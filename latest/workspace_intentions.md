@@ -10,6 +10,15 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+## Story 7, old pin with unreachable customer and silent merchant — intention, 2026-11-25 (Moustafa)
+
+On workspace `1fe03ca` and app `c23fac4`, owner approved drafting the Delay
+edge-case variant (`delay-old-pin-merchant-silent.json`) in
+`experiments/scorecard/new_stories/` and verifying it offline against the
+simulator and scorecard runner (no app edits, no paid live run). Also note
+under Story 5 that the ~1-week project presentation deadline takes priority
+over waiting for Talabetak answers.
+
 ## Independent review of benchmark stories 4, 5, and 6 — intention, 2026-11-25 (Moustafa)
 
 On workspace `011d1fa` and app `c23fac4`, sanity-check and review Stories 4, 5,
