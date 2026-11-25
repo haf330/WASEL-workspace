@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Statistics page — 2026-11-25 (haf330)
+
+App `144db5e`: `/operations/statistics` (owner ST1–ST4) charts agent quality across versions
+(test runs), case outcomes (coordination cases) and cost and reliability (recorded steps) for
+the last day, 7 or 30 days; Insights and Test results stay the detail. No "simulated" badges
+(owner); each group names its source. 3,061 offline tests; browser-checked. App `92e2b89`
+names released versions on runs and the gate ("compared with agent 0.1 in production").
+
 ## Agent 0.1 released — 2026-11-25 (haf330)
 
 `agent-v0.1` tags app `3e8669b` (points design), pushed. Full set, one try each, 4 at a time:

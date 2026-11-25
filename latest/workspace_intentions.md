@@ -15,6 +15,9 @@ outcomes) and group 3 (cost and reliability); "don't label anything simulated". 
 recorded as ST1–ST4 in `latest/agent_versions_plan_2026-11-25.md`. Server-drawn SVG in the soft
 UI style, no new library. Offline tests and a browser check; no paid runs. Bases: app `92e2b89`.
 
+**Result:** app `144db5e`, `/operations/statistics` with all three groups; 3,061 tests;
+browser-checked at desktop and 375px for each period. Labels fix in app `92e2b89`.
+
 ## First agent release, 0.1 — intention, 2026-11-25 (haf330)
 
 Owner: "Yes, release 0.1". One paid run of all 37 approved stories, one try each, on app

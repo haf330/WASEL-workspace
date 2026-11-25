@@ -6,6 +6,9 @@ Dated entries up to this date were moved unchanged to
 `latest/history/repo_structure-log-to-2026-11-15.md`. The sections below keep the Stage 1
 additions and historical layouts.
 
+Statistics (2026-11-25): `wasel_runtime/statistics.py` (numbers), `statistics_page.py` (page),
+`charts.py` (server-drawn SVG charts), route `/operations/statistics`.
+
 Agent versions (2026-11-25): `wasel_runtime/agent_versions.py`, `wasel_runtime/agent/`
 (`__main__.py` status/release/production/results, `results.py`), `evaluation/play.py`,
 `examples/scorecard-people.toml`; `docs/features.md`, `docs/contracts.md` and
