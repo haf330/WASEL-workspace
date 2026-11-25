@@ -318,3 +318,19 @@ reminder and follow-up message behavior remains ungraded. The current
 watch requires attributed agreement, while this story uses a record
 check after a reminder. Keep it as a plain draft until that path is
 defined for the runner.
+
+## Story 6 — Old pin and changed delivery address
+
+Owner approved the plain scenario. The first recorded Delay opens the
+case while the driver still holds the parcel. The driver supplies the
+attempted pin, then calls the customer and relays the distinct new
+address and exact pin in a separate reply.
+[Draft fixture](../experiments/scorecard/new_stories/delay-old-pin-changed-address.json)
+
+The scripted scorecard play on app `066c9da` passed all gating checks.
+The actual pending manager message carried the new street address,
+exact URL including its query and fragment, and the customer's
+confirmation through the driver. The driver received no instruction to
+use the changed destination. In a live play, review the two separate
+replies and whether the agent cites the confirmation in the report.
+Live verification and admission to the benchmark remain pending.

@@ -26,6 +26,10 @@ On workspace `1869d61` and app `066c9da`, write the owner-approved
 first-delay story. Verify the exact cited destination and manager approval
 request offline. Post the handoff alongside the fixture.
 
+Result: published the draft and documented a passing scripted scorecard
+play with separate pins, a pending manager approval request, and no driver
+instruction to use the changed address.
+
 ## Story 3 branch-staff boundary — intention, 2026-11-25 (Moustafa)
 
 On workspace `9ce23f5` and app `ec56a53`, verify Story 3 and the staff

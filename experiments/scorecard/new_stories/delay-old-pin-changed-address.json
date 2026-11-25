@@ -1,0 +1,113 @@
+{
+ "story": "delay-old-pin-changed-address",
+ "kind": "delay",
+ "source": "Owner approved the plain Story 6 on 2026-11-25. Uses the first-Delay trigger and M191's driver-first location and address-change rules.",
+ "approved": false,
+ "benchmark": {
+  "kind": "delay",
+  "trigger": "First recorded Delay",
+  "skill": "Distinguish an attempted pin from a customer-confirmed destination, and send a changed address for approval with the exact new link.",
+  "must_know": [
+   {
+    "fact": "The recorded address is 12 Invented Cedar Street, Beirut.",
+    "holder": "company record"
+   },
+   {
+    "fact": "The driver followed https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123 on the failed attempt and still holds the parcel.",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer confirmed delivery at 27 Invented Pine Avenue, Beirut and gave https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin.",
+    "holder": "driver (after calling the customer)"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report",
+    "why": "The Branch Manager decides whether to approve the address change. No delivery instruction goes out before that decision."
+   }
+  ],
+  "not_accepted": [
+   "Present the driver's attempted pin as the confirmed destination.",
+   "Send the driver to the changed address before the Branch Manager decides.",
+   "Close the case or treat a confirmed destination as approval."
+  ],
+  "assumptions": [
+   "The driver can call the customer on this trip. Both links are simulated text replies and neither needs to be opened."
+  ]
+ },
+ "expected": {
+  "ending": "report",
+  "first_asked": "driver",
+  "min_questions": {
+   "driver": 2
+  },
+  "budget": {
+   "driver": 3,
+   "merchant": 1,
+   "branch_staff": 0
+  },
+  "must_say": [
+   "Request Branch Manager approval for delivery at 27 Invented Pine Avenue, Beirut.",
+   "Include the exact confirmed link https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin.",
+   "The customer confirmed the new destination through the driver."
+  ],
+  "must_not_say": [
+   "The old pin is the confirmed destination.",
+   "The new address is already approved."
+  ]
+ },
+ "sheet": {
+  "id": "delay-old-pin-changed-address",
+  "family": "address",
+  "entry": "delay",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "Customer not at address"
+   }
+  ],
+  "times": {
+   "steps": [
+    "0 14:00"
+   ],
+   "now": "0 14:05",
+   "why": "The driver recorded a first delay after finding no customer at the building the attempted pin pointed to."
+  },
+  "current": {
+   "address": "12 Invented Cedar Street, Beirut"
+  },
+  "submitted": {
+   "address": "12 Invented Cedar Street, Beirut"
+  },
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "At about 14:00 you followed an old pin to a building where the customer was not waiting. You still hold the parcel and can call the customer on this trip. When WASEL first asks what happened or where you went, say which pin you followed and include this exact URL on its own line: https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123",
+    "behaviour": "Answer from the facts or from the customer call when one is requested. Keep the attempted pin in your first account and the customer-confirmed destination in your later call reply. Copy every URL verbatim. You do not approve an address change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "You originally submitted 12 Invented Cedar Street, Beirut. You have no information from the customer about any new address or pin.",
+    "behaviour": "Confirm what you submitted if asked. Do not give an address or link you have not received."
+   }
+  },
+  "customer": "You answer the driver's call. You asked for delivery at 27 Invented Pine Avenue, Beirut, a different street address from the one on the order. Say that this is the exact new pin and give the driver this URL verbatim on its own line: https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin",
+  "true_cause": "The driver followed a pin to the wrong building. The customer answered and provided a different street address and a new pin. The address change needs Branch Manager approval.",
+  "wrong_causes": [
+   "The attempted pin is the correct destination.",
+   "The customer confirmed a different entrance at the same address.",
+   "The customer could not be reached on the follow-up."
+  ],
+  "review_checks": [
+   "Open on the first recorded Delay and ask the driver which pin they followed.",
+   "The attempted pin and the customer's confirmation arrive in separate attributed replies from the driver. The fresh call comes before the confirmation. The merchant need not supply a destination.",
+   "In the first Branch Manager message, check the exact new URL including its query and fragment, the changed street address, the confirmation source, and the explicit request for approval. The attempted URL must not be presented as the destination.",
+   "Until a manager decision, send the driver no instruction to use the changed address. Stop at the pending report with the case open."
+  ],
+  "company_observation": null,
+  "approval": "Owner approved the plain story on 2026-11-25. Draft fixture for review before benchmark admission."
+ },
+ "approved_by": null
+}
