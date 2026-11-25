@@ -17,6 +17,15 @@ held-back conversations). **For Moustafa:** in your story review, add per story 
 facts (with who holds each) and the accepted endings with their reasons. Later you grade about 50
 saved conversations on step sheets (not built yet; about 6 hours). Nothing else changed.
 
+## Amount sent with its currency — 2026-11-25 (Moustafa)
+
+Owner, from the transcript review: "30 what? If dollars, it should be explicit." App `12bf81e`:
+`OrderDetails` has an optional `currency`, and the simulator fills it from WASEL's submitted order.
+The details check says "30 USD", or "30 (currency not given)" when the record has none; WASEL
+never guesses. Scorecard and test-chat records use USD. 616 affected tests pass; the full suite
+was not run. Talabetak's field is unverified (question added). **For agent sessions:** this
+changes the first message of every case on the next agent version, not on 0.1 in production.
+
 ## Second full run on agent 0.1: 28 of 37 — 2026-11-25 (Moustafa)
 
 Run `d98b9bfe` on `agent-v0.1` (`3e8669b`, detached checkout in ignored `scratch/wasel-v0.1`),

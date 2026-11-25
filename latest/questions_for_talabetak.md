@@ -507,3 +507,10 @@ read that a change happened, and is any WASEL write acceptable later?
 Can authorized order-history reads return the merchant's contact for a delay/clock investigation,
 without waiting for a cancellation rejection? M90 accepts an optional field in our contract; the
 simulator uses a configured fake contact. Real availability and access remain unverified.
+
+### Currency on the collection amount — 2026-11-25
+
+When WASEL reads an order's details to check them with the driver and merchant, does the record
+give the currency of the amount to collect (USD, LBP, or both for one order)? WASEL now sends
+"30 USD" when the record has a currency and "30 (currency not given)" when it does not; it never
+guesses. Our simulator takes the currency from the order WASEL submitted.

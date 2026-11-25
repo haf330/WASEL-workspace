@@ -50,6 +50,13 @@ or agent-decision change. **Reserves (app):** `domain/logistics.py` (`OrderDetai
 (sim-order-details), their tests, `docs/coordination.md`, `README.md`. Bases: app `144db5e`,
 workspace `d4865bb`.
 
+**Result:** app `12bf81e`. The details check sends "Amount to collect: 30 USD" (Arabic the same),
+or "30 (currency not given)" / "(العملة غير محددة)" when the record has none. 616 affected
+coordination, investigation, simulator, scorecard, test-chat and change tests pass, plus 11 in
+reply attribution; Ruff is clean; the full suite was not run. `sim-order-details` and README needed
+no change. Question added to `questions_for_talabetak.md`. This is a development change, so agent
+0.1 in production is unchanged; the next release carries it. Reservation closed.
+
 ## Second run of all 37 stories on agent 0.1, for reviewing replies — intention, 2026-11-25 (Moustafa)
 
 Owner: "Yes, run them" (about USD 0.40, above the USD 0.10 standing limit). One try of all 37
