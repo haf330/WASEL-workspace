@@ -48,6 +48,9 @@ Who can lift a cancel request at Talabetak is unverified.
 agent tells people, confirms, watches the agreed step on the record and closes, with no separate
 wait for a "lifted" status; after a no it carries out the decision; (4) points design only, the
 notes design keeps M82.
+Owner, later 2026-11-25: "yes, only for plan reports". A report with an agreed plan ends with
+"Do you approve this plan and lift the cancel request? Reply yes or no."; every other report keeps
+"What should happen with this order?". Implemented in app `e90caee`.
 
 ## M189 — the same request at most twice; useful questions stay open, 2026-11-24
 

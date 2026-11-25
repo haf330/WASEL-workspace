@@ -23,8 +23,9 @@ Verbatim messages and final offline scores are in
 App `a8d315b`, run `c1902457`, about USD 0.044; transcripts in
 `experiments/scorecard/runs/m190-live-check/`, drafts in `experiments/scorecard/m190_stories/`.
 Plan → yes → follow-through → close worked once (old-number draft). The postponed draft
-over-asked and reported without a plan. Open: the report's last line is not a yes/no question;
-the known cut-off sentence showed again in no-answer-bad-hour.
+over-asked and reported without a plan. Owner then chose a yes/no last line for plan reports only (app
+`e90caee`, 3,100 offline tests). Open: the known cut-off sentence showed again in
+no-answer-bad-hour.
 
 ## M190 built: cancellations worked like delays — 2026-11-25 (haf330)
 
