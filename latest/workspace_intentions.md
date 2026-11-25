@@ -16,6 +16,17 @@ to the manager-task ask path requires the owner's approval. Use no additional mo
 Keep currency, the decide prompt, story files, and the dashboard outside this increment.
 Stop before resolving a pull conflict or starting a paid run.
 
+**Result:** Offline replay on clean app `144db5e` reproduced all 39 decisions and all 35
+messages, using 84 recorded model responses and zero live calls. Merchant asks 22, 25, 30, and
+33 are `Q7`–`Q10` on `X1`. Each followed a fresh manager-task event on the same proposal
+and began with zero merchant rounds used. Merchant replies 24, 26, 32, and 34 were saved in the
+transcript but produced no point updates. The last persisted `X1` evidence was message 10
+(`unavailable`), in reply to message 9 asking what the merchant already knew. Message 9 also
+resolved to `X1` and had the same recorded question kind as the task asks. Message 7, the
+M187 re-ask after “ok,” was delivered on `A3`. Three existing manager-task and M187
+integration tests passed against the same app snapshot. D2 and the scope of any new rule
+await owner direction. No product changes were made.
+
 ## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be

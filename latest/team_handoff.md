@@ -135,6 +135,11 @@ both excess points asks and blocked none of nine useful decisions. Recommend kee
 investigations as they are and considering the zero-call manager-task fix separately. Evidence
 and build prompt are in `experiments/scorecard/runs/2026-11-24-m189-points-question-limit.md`.
 
+**Current-main replay, 2026-11-25:** app `144db5e` still sends all four asks. See the
+reissued manager-task review in `workspace_intentions.md` for the persisted trace and the
+distinction between asking what the merchant knows and asking the merchant to check.
+Product changes await the owner's D2 decision and approval of the targeted scope.
+
 ## 5-story `points` 3-try results on `fcfedac` (blocked at 5 of 8 by Azure 403) — 2026-11-24 (Moustafa)
 
 On `fcfedac` (`coordination_memory = "points"`, `8193130c46e9`), the first 5 stories finished
