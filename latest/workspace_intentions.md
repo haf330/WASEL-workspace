@@ -9,6 +9,12 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+## Story 3 branch-staff boundary — intention, 2026-11-25 (Moustafa)
+
+On workspace `9ce23f5` and app `ec56a53`, verify Story 3 and the staff
+contact boundary offline. Record evidence in the shared coordination file.
+Request approval before any paid live runs.
+
 ## Review of published story 2 and 4 plays — intention, 2026-11-25 (Moustafa)
 
 On workspace `364812e` and app `ec56a53`, check the saved transcripts for
