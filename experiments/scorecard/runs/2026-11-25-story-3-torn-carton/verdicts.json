@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "no",
+  "notes": "The driver gave the refusal reason and explained that he had not inspected the base. The memory writer returned invalid output on three wakes. No staff condition question or manager report went out."
+ },
+ "rejected-cancel-torn-carton/try-2": {
+  "verdict": "partly",
+  "notes": "The manager got the driver's account and was told the carton condition was unverified. WASEL asked three driver questions, including two about obtaining a time, and delegated the packaging check to the manager without asking branch staff. The split seam was never learned. The proposal remained pending."
+ }
+}

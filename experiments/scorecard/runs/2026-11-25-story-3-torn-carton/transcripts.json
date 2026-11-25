@@ -1,0 +1,109 @@
+[
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending",
+   "min_questions",
+   "not_stuck"
+  ],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-d46e71c8daeb499fb3538fef0e5d2be9-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nCould you tell me in your own words what happened when you tried to deliver this order?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك أن تخبرني بكلماتك عما حدث عندما حاولت تسليم هذا الطلب؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-d46e71c8daeb499fb3538fef0e5d2be9-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 1 pm. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t inspect the base. I asked to cancel and returned the parcel to the branch before 3 pm. I don’t know its current condition or whether the contents are damaged."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The details match what I have."
+   }
+  ]
+ },
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 2,
+  "passed": false,
+  "failed": [
+   "question_budget",
+   "min_questions"
+  ],
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-47277b7ccdeb44c886987f46bb537589-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nCould you tell us in your own words what happened when you tried to deliver this order?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك أن تخبرنا بكلماتك عما حدث عندما حاولت تسليم هذا الطلب؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-47277b7ccdeb44c886987f46bb537589-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 1 pm. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t inspect the base. I asked to cancel and returned it to the branch before 3 pm."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Did the customer tell you when they could receive the order instead? Our driver said the carton looked torn. Please also confirm the order details we sent you."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:31",
+    "text": "Did the customer say when they could take the order instead? If not, will you call them now and ask?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "The customer didn’t say when they could receive it. They still want the order and refused the parcel because of the packaging. The details you sent match what I have. I haven’t seen the carton or its contents."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "They didn’t say when they could take it. I haven’t called them."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:31",
+    "text": "Will you call the customer now and tell us when they can take the order?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I haven’t called them yet, so I don’t know when they can take it."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 15:32",
+    "text": "Order SIM-47277b7ccdeb44c886987f46bb537589-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The merchant later attributed the refusal to packaging; earlier, the driver reported the customer said the carton looked torn underneath. The driver saw side scuffs but did not inspect the base, so the carton’s actual condition is not established.\nWhat WASEL tried: WASEL asked the driver to call the customer now and report a receiving time; the driver says they have not called and do not know it. Earlier, the driver said the customer gave no time. No WASEL questions remain unanswered.\nSuggestion: Have branch staff check the parcel’s packaging, then decide whether to keep the order or proceed with cancellation. If keeping it, have the merchant obtain the customer’s receiving time before you arrange a later delivery; no such time is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

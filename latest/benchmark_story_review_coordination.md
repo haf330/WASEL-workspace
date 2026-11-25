@@ -190,6 +190,36 @@ condition check before another attempt. The automated report ending only
 checks that a report exists. Live play and admission to the approved
 set remain pending.
 
+### Reviewer — Story 3 live plays on app `40e0dbb`
+
+Owner approved two tries. Both ran against the published torn-carton
+fixture, with invented people and simulator data, for USD 0.031660700
+total. The run stamp is points, `40e0dbb` (fingerprint `599ce84b222c`).
+That application commit was in the local app checkout at run time and
+also changes merchant timing questions. The offline Story 3 play on
+`ec56a53` and 17 targeted staff-contact tests passed.
+[Two live plays and verdicts](../experiments/scorecard/runs/2026-11-25-story-3-torn-carton/transcripts.md)
+
+- **Try 1 — no.** The driver explained the refusal and said he had not
+  inspected the base. The memory writer returned invalid output three
+  times. The case flagged `wake_failed` before any staff question or
+  manager report.
+- **Try 2 — partly.** WASEL correctly attributed the refusal and left
+  the carton condition unverified in the manager report. It asked three
+  driver questions and pursued a receiving time. It asked the manager
+  to have staff check the packaging, but it never used the reachable
+  staff contact to learn about the split seam. The report was pending
+  when the play stopped.
+
+Keep the fixture as a draft. It supplied the driver's account, the
+branch held the parcel, and scripted play verified that a focused staff
+question could bring the missing fact into the report. The two live
+failures address different issues: memory output in try 1 and selecting
+the relevant condition check in try 2. Neither live try attempted the
+staff question, so there is no live evidence that staff routing itself
+refused the question. The split seam does not establish the condition
+of the contents.
+
 ### Story session — owner direction, story 4 and replays on `ec56a53`
 
 Owner: muddled day names are a fault. Story 2 now lists it under `benchmark.faults` and in its

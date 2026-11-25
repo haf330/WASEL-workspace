@@ -13,7 +13,13 @@ before substantive work, then add a short result to that entry when it finishes.
 
 On workspace `9ce23f5` and app `ec56a53`, verify Story 3 and the staff
 contact boundary offline. Record evidence in the shared coordination file.
-Request approval before any paid live runs.
+The owner approved two paid live tries after an estimate of USD
+0.04–0.06 total.
+
+Result: scripted Story 3 and 17 offline guard tests passed. Two live tries
+on app `40e0dbb` cost USD 0.031660700 total. Neither asked branch staff.
+Exact transcripts and the independent verdicts are linked in the shared
+coordination file. Story 3 remains a draft.
 
 ## Review of published story 2 and 4 plays — intention, 2026-11-25 (Moustafa)
 
