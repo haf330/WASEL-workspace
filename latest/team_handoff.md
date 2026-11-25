@@ -7,6 +7,39 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark stories: where things stand, for the next session — 2026-11-26 (Moustafa)
+
+Next prompt: `next_story_session_prompt_2026-11-26.md`. App `5b2adb4`; spend this session
+about USD 0.32.
+- **Team.** Story session writes, fixes and plays stories and makes app fixes; reviewer session
+  checks them and proposes edge-case twins. Both write in `benchmark_story_review_coordination.md`
+  (newest under each story). Pull before every push. The owner approves each plain story first;
+  each agreed story is committed and pushed at once.
+- **Ground truth.** Talabetak deck slides 4–6: a delay is set by the driver; a cancel request is
+  entered by the Branch Manager after the driver returns (parcel at the branch); a merchant's
+  rejection sends the order back for another attempt. Triggers: rejected driver cancellation,
+  every Delay, late limit, no-action limit.
+- **Rules made 2026-11-25/26.** M193 as revised (with the parcel at the branch the last driver
+  must be asked to call the customer; the merchant may be asked beside or before). M194 and its
+  follow-up (short report "What WASEL tried": calls asked for, unanswered questions, answers that
+  lacked the fact). M195 (a rejected-cancellation report never suggests a return). Memory writer
+  reads a copied point label as its id (`c23fac4`).
+- **Stories** (`experiments/scorecard/new_stories/`, all drafts): 1 `rejected-cancel-wrong-hour`
+  passes; 2 `rejected-cancel-merchant-silent` and 4 `rejected-cancel-merchant-no-time` right once
+  on `5b2adb4`; 3 `rejected-cancel-torn-carton` (reviewer) needs a replay, its try 2 never asked
+  staff; 5 `late-limit-recent-handover.md` held (needs a reminder-only behaviour and a decision on
+  the case after the handover); 6 `delay-old-pin-changed-address` and 7
+  `delay-old-pin-merchant-silent` (reviewer) ready for a live replay; owner calls on story 6:
+  merchant budget 0, `must_not_send`, adding 6 and 7 to `LOCATION_STORIES` (an app change).
+- **Grading.** Code checks cannot see question order, day names or report content: read each
+  transcript and write `runs/<run>/verdicts.json`. Muddled day names are a fault (owner).
+- **App edits from a workspace worktree.** A hook blocks edits in the shared `WASEL/` checkout:
+  add a detached app worktree inside the session folder, commit there, `merge --ff-only` it into
+  the main app checkout, play from the main checkout (it has `.env` and the usage ledgers), then
+  push; if a teammate pushed first, rebase and rerun the affected tests.
+- **Deadline.** About a week to the project presentation (owner, 2026-11-25): do not block on
+  Talabetak answers; label simulator assumptions.
+
 ## Report lists answers that lacked the fact — 2026-11-26 (Moustafa)
 
 App `5b2adb4`. Owner: "Yes, fix the report", after the reviewer found story 4's short report
