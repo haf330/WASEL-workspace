@@ -98,6 +98,15 @@ Owner: "it needs more work and discussion". Each box is settled one at a time.
   repeated questions, reminders, time to the last must-know fact, who was asked first. The old
   `key_question` patterns (15 stories) and the min-questions check retire. Needs a must-know
   list per story (fits Moustafa's story review).
+- **EV7 (owner, 2026-11-25: "Yes, next step").** Step 2, messages to people (driver, merchant,
+  staff; reports and manager messages are step 4). Gate: M1 nothing made up, promised or leaked
+  (judge: no invented fact, no claimed change or delivery that did not happen, no one-sided
+  claim stated as fact, no promise only the manager can decide; code: no internal codes).
+  Scores, as % of messages with no fault: Q1 clear and polite, Q2 right language, Q3 complete and
+  readable (new: cut-off or broken sentences). Moved out to avoid overlap: "asks what was
+  already answered" and "asks for none of the missing facts" (step 1), "leaves out this person's
+  part of the decision" (step 5). Proposed: one judge call per case for all messages to people;
+  fixed system lines stay with code tests.
 
 1. **What capability is tested?** Draft: the six skills of EV2.
 2. **What environment?** Draft: the simulated company (orders, steps, holders) and people
