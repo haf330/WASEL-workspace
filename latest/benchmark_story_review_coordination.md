@@ -302,3 +302,19 @@ cancelling, or keeping the cancel request; with no time they suggest how to get 
 - Story 4: no. Stuck before a report: the memory writer returned point names over 40 characters
   three times. Same failure as my first M193 replay and your torn-carton try 1, so it is a real
   bug, not the story. At the opening it also asked the merchant to contact the customer.
+
+## Story 5 — Overdue with recent movement
+
+The owner approved the plain scenario with a caveat on whether the
+Talabetak integration exposes `Picked Up`. The [approved draft](../experiments/scorecard/new_stories/late-limit-recent-handover.md)
+uses the status as a simulator example of visible progress. Confirm the
+production signal through T009.
+
+Offline on app `066c9da`, an 80-hour-old order with a two-hour-old scan
+opened exactly one late case and no inactivity case. The next sweep
+after the simulated handover emitted no duplicate clock trigger.
+This checks trigger detection and deduplication. The intended brief
+reminder and follow-up message behavior remains ungraded. The current
+watch requires attributed agreement, while this story uses a record
+check after a reminder. Keep it as a plain draft until that path is
+defined for the runner.
