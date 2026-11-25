@@ -1,5 +1,21 @@
 # Stage 4 coordination discussion
 
+## M192 — coordination does not read WASEL's saved order, for now, 2026-11-25
+
+Owner (Moustafa): "Yes, record the drop", after the saved-order experiment
+(`experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/results.md`). Decided:
+- Coordination keeps reading only the company record. WASEL's saved confirmed order is not
+  given to the agent, either on a details read or in the opening view. This supersedes the
+  2026-11-25 proposal (rated 8/10) to read it at the start beside the company record.
+- The experiment switch `--saved-order` (`on-read`, `at-start`) stays in the scorecard, off by
+  default, for later tests. Nothing in production sets it, and no production reader is built.
+- Why: on demand, the agent rarely read it. In the opening view, it ignored the map link and
+  door note, and it asked the merchant an unneeded floor question in the trap. The opening
+  details check already gets merchants to correct phone, address and price.
+- Revisit, for phone and price only, if real cases show merchants often skip the details
+  check, or that Talabetak keeps no first-submitted copy and merchants are unreachable.
+  Whether Talabetak keeps that copy remains unverified.
+
 ## M191 — the driver finds the location; the merchant is the fallback, 2026-11-25
 
 Owner (Moustafa), reviewing the 0.1 transcripts: "the driver probably has contact to the customer

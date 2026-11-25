@@ -40,6 +40,7 @@ replay the old-pin and wrong-floor stories twice each. Compare with the earlier 
 
 Result: 4 tries, USD 0.075 (over the estimate, within the standing limit). No help with the pin.
 In the trap there was an unneeded but polite merchant question. Recommendation: drop.
+The owner accepted this; it is recorded as M192.
 
 ## Saved-order cross-check experiment — intention, 2026-11-25 (Moustafa)
 

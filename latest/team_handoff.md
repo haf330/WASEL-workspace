@@ -42,6 +42,10 @@ failing until a story time.
 
 ## Saved order in the opening view: drop for now — 2026-11-25 (Moustafa)
 
+**Decided (M192):** the owner accepted the drop. Coordination reads only the company record.
+The off-by-default switch stays for later tests. The ledger entry is in
+`stage4_coordination_discussion.md`.
+
 App `7d12073`: the at-start variant (`--saved-order at-start`, off by default) replayed the pin and wrong-floor
 stories twice each for USD 0.075 (experiment total USD 0.289). Pin: the agent never used the
 saved map link or door note. Wrong floor: both tries asked the merchant about the floor, with

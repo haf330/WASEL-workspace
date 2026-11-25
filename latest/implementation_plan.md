@@ -9,8 +9,8 @@ as accepted. Add new entries as short sections under this one.
 **Saved-order experiment (2026-11-25).** An evaluation-only switch (`--saved-order`, off by
 default) lets the agent's order-details read show WASEL's saved order from a story sheet. In 16
 paid tries it was rarely seen and changed nothing. The `at-start` variant (4 tries) did not
-use the pin fields and added an unneeded merchant question in the trap. Decision proposal:
-drop both (2/10). There is no production reader. Results:
+use the pin fields and added an unneeded merchant question in the trap. Owner decision
+M192: drop both for now (2/10). The switch stays off. There is no production reader. Results:
 `experiments/scorecard/runs/2026-11-25-saved-order-crosscheck/results.md`.
 
 **Provider order (2026-11-24).** Owner: OpenAI first, then Azure, then Claude Haiku 5.5 for
@@ -304,6 +304,11 @@ M191 adds static pins to the Meta test bridge. Signed offline fixtures check tha
 exact point and quoted reply reach the intended case, that ambiguous pins use the existing
 order question and that the old attempted point and confirmed destination retain their
 sources. Real-phone coordination and Frinzo payload verification remain open.
+
+M191 confirmed pin relay uses the points agent's existing driver and manager
+actions. Offline signed fixtures check exact native and pasted URLs, address and
+entrance in the driver payload, manager approval for a changed address, and clarification
+for an ambiguous or wrong-case reference. Live model selection remains to verify.
 
 | Stage | Status |
 | --- | --- |

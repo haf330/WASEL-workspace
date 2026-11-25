@@ -11,7 +11,7 @@ status entries as short sections under this one.
 default. When the scorecard sets it (`--saved-order`), `read_order_details` adds a
 `wasel_saved_order` section, labelled not proof, with its differences from the company record.
 With `saved_order_at_start` the same section is in the agent's opening view. Production code
-never sets either, and no production reader exists. Not adopted; see the implementation plan.
+never sets either, and no production reader exists. Not adopted (owner decision M192, 2026-11-25).
 
 **Operations pages by evaluation space (2026-11-25, EV1, EV18–EV19).** `wasel_runtime.spaces`
 works out each space's numbers when read (saved test runs; production cases by
@@ -236,6 +236,11 @@ private list. It saves sent messages like the local channel, keyed by Meta's mes
 M191 static pins become coordinate URLs at the Meta boundary. The coordination reply path
 uses the existing sender, message ID and quoted message reference to assign or hold the
 message. Production location ingress through Frinzo awaits Talabetak evidence.
+
+The points agent's pin relay follows a numbered inbound case reply. Code verifies
+the cited words and takes the URL directly from that reply. The driver send uses the
+recorded address. The report puts a changed destination and the source of its confirmation
+into the Branch Manager's approval request.
 
 **External coordination handover (proposal, 2026-11-17).**
 `talabetak-coordination-package/` specifies requested external data, message/event
