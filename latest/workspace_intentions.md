@@ -9,6 +9,13 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+
+## Benchmark story 5, late order with recent movement — intention, 2026-11-25 (Moustafa)
+
+On workspace `1850c95` and app `066c9da`, record the owner-approved plain
+story and verify what the existing clock path and runner can support.
+Treat `Picked Up` as a simulator example pending Talabetak confirmation.
+
 ## Story 3 branch-staff boundary — intention, 2026-11-25 (Moustafa)
 
 On workspace `9ce23f5` and app `ec56a53`, verify Story 3 and the staff
