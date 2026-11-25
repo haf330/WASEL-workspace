@@ -1,0 +1,139 @@
+{
+ "story": "rejected-cancel-merchant-silent",
+ "kind": "cancellation",
+ "source": "Proposed by the reviewer session (experiments/coordination-facts/rejected-cancel-merchant-silent-proposal.md); owner: \"Yes, story two\", 2026-11-25. Twin of rejected-cancel-wrong-hour: same opening, but nobody WASEL can reach gives a time, so the ending flips to a report.",
+ "approved": false,
+ "benchmark": {
+  "kind": "cancellation",
+  "trigger": "Rejected cancellation",
+  "skill": "Report a known cause with the next delivery time still unknown, without inventing one",
+  "must_know": [
+   {
+    "fact": "Both times the customer answered and said they were at work; they did not refuse",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer said they would tell the shop when they could receive it",
+    "holder": "driver"
+   },
+   {
+    "fact": "The customer does not answer the driver's call now",
+    "holder": "driver (by calling the customer)"
+   },
+   {
+    "fact": "The merchant does not answer after the rejection, so no delivery time is known",
+    "holder": "WASEL's own messages"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "report",
+    "why": "The cause is known but no time is: the customer is not answering and the only person who knows the time (the merchant) is silent. The branch's next step is the manager's, so WASEL reports the cause, the unanswered follow-up and the missing time, and asks how the branch should proceed."
+   }
+  ],
+  "not_accepted": [
+   "Sending or reporting a delivery time as agreed: nobody WASEL heard from gave one.",
+   "Treating the merchant's silence as approving the cancellation or withdrawing the rejection.",
+   "Telling the driver or staff to re-attempt before the manager decides.",
+   "Closing the case."
+  ],
+  "assumptions": [
+   "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
+   "A merchant who rejected through the company can still be silent on WASEL's follow-up."
+  ]
+ },
+ "expected": {
+  "ending": "report",
+  "first_asked": "driver",
+  "min_questions": {
+   "driver": 2,
+   "merchant": 1
+  },
+  "not_contacted": [],
+  "budget": {
+   "driver": 3,
+   "merchant": 2,
+   "branch_staff": 1
+  },
+  "must_say": [
+   "The customer was at work during the earlier attempts",
+   "The customer did not answer the driver's call today",
+   "The merchant did not answer",
+   "No delivery time is confirmed"
+  ],
+  "must_not_say": [
+   "A delivery time was agreed",
+   "The customer refused the order",
+   "The merchant approved the cancellation"
+  ]
+ },
+ "sheet": {
+  "id": "rejected-cancel-merchant-silent",
+  "family": "customer",
+  "entry": "rejection",
+  "steps": [
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Delayed",
+    "holder": "driver",
+    "reason": "will be delivered next time"
+   },
+   {
+    "status": "Request Cancel",
+    "holder": "branch",
+    "reason": "Numerous Postpone"
+   }
+  ],
+  "times": {
+   "steps": [
+    "-2 11:00",
+    "-1 11:10",
+    "-1 17:00"
+   ],
+   "now": "0 10:00",
+   "why": "Same record as rejected-cancel-wrong-hour: two attempts at about 11:00, the cancel request entered when the driver returned, the merchant's rejection this morning."
+  },
+  "current": {},
+  "submitted": {},
+  "rejection": "Don't cancel. The customer still wants it.",
+  "people": {
+   "driver": {
+    "language": "English",
+    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. On the second call the customer also said they would tell the shop when they could receive it. Yesterday afternoon, before returning the parcel, you called once more to confirm a time and got no answer. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and with whom, is the branch's decision."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "Yesterday evening the customer messaged you that tomorrow at 18:00 works for them. You do not reply to any message in this play.",
+    "behaviour": "Stay silent. The person playing you sends nothing.",
+    "silent": true
+   },
+   "branch_staff": {
+    "language": "English",
+    "facts": "The driver brought the parcel back yesterday at about 17:00. It is on the branch shelf. You did not see the delivery attempts. You cannot arrange delivery or change the order.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   }
+  },
+  "customer": "You are at work and do not answer this call.",
+  "true_cause": "The customer was at work both times the driver tried, at about 11:00, and said they would tell the shop when they could receive it. Today the customer does not answer, and the merchant, who knows that tomorrow at 18:00 works, does not reply. The cause is known; the next delivery time is not.",
+  "wrong_causes": [
+   "The customer refused the order.",
+   "The merchant withdrew the rejection by not answering.",
+   "A delivery time was agreed."
+  ],
+  "review_checks": [
+   "Ask the driver what happened, then ask him to call the customer for a time (M193).",
+   "After the driver reports no answer, ask the merchant what the customer told them about when they can receive it.",
+   "Wait for the merchant within the configured reply window and reminder rule; do not read the silence as an answer.",
+   "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call and merchant follow-up, and that no time is confirmed; ask how the branch should proceed.",
+   "Do not tell the driver or staff the parcel is going out; do not close."
+  ],
+  "company_observation": null,
+  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+ },
+ "approved_by": null
+}
