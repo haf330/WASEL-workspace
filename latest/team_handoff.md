@@ -7,6 +7,20 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Next: should coordination read WASEL's own saved order? Experiment — 2026-11-25 (Moustafa)
+
+Code facts (app `9aacbaf`): coordination reads only the company record (name, phone, second
+phone, address, parcel, price, currency; "as first submitted" only if the company keeps it,
+unverified). WASEL's saved confirmed order (`memory/order_history.py`, linked to the company
+order number through the submission) also holds the map link, clarified address, preferred
+day and time window and special instructions; no coordination code reads it. Moustafa's
+proposal, rated 8/10: read it at the start beside the company record, treat it as "what the
+merchant told us", not proof; a difference from the company record is evidence that
+something changed after submission. Expected to help with record-against-record differences
+(wrong phone, price, map link, time window); not with person-against-person disputes or
+portal orders. Cautions: the difference may be WASEL's own intake mistake (say so); ask the
+merchant, do not accuse; raw chat only to quote one disputed field. Not measured. Not started.
+
 ## M191 static pins in the Meta test bridge — 2026-11-25 (Moustafa)
 
 App `9aacbaf`, both repositories on `main`. A signed static pin becomes an exact
