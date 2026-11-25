@@ -32,7 +32,7 @@ M28-only closing for cancellations): a rejected-cancellation case is investigate
 with the people as a delay is; instead of watching on its own, the agent hands the manager what
 happened and the agreed plan; the manager approves or not and lifts the cancellation or not;
 after an approval the agent follows through and watches the agreed step like a delay, after a
-refusal it carries out the manager's decision. Not implemented; the agent still follows M82.
+refusal it carries out the manager's decision. Implemented in the points design (see below).
 Who can lift a cancel request at Talabetak is unverified.
 
 **Owner answers, 2026-11-25** (all as recommended): (1) a report with an agreed plan adds an

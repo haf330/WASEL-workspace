@@ -49,6 +49,11 @@ task. New settled evidence can reopen the request, and a distinct question can s
 task's available rounds. The saved merchant try 2 checks and scripted integration tests run
 offline with zero new model calls.
 
+**Cancellations worked like delays, M190 (2026-11-25).** Points design: a rejected
+cancellation may agree a plan with people (same commitment check as a delay watch) and report it
+for the manager's yes or no to lifting the cancel request; after a yes the decision flow watches
+the agreed step until the record shows it. Offline tests only; no live run yet.
+
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off
 when another answer is unlikely to change the manager's decision. Completed report points no

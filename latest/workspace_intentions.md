@@ -18,6 +18,9 @@ ask; the plan needs the same commitment check as a delay watch; done is the agre
 record, with no separate "lifted" status; points design only (notes keeps M82). Offline tests
 only; no paid run without the owner's go-ahead.
 
+**Result:** built in app `52bed3a`; 3,087 offline tests pass (7 new). No live run. Story
+endings for EV14 are not updated.
+
 ## Reissued manager-task questions — review intention, 2026-11-25 (Moustafa)
 
 Check D2 with the owner and replay the saved points try 2 of `unclear-merchant-says-ok` on

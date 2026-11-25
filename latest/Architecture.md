@@ -371,7 +371,8 @@ offline; broader model reply behavior is not live-verified. Hosts still supply t
   open cases holds ambiguous replies.
 - *Code-enforced guards:* one open question per person, attributed quotes, the manager's own
   words to decide, a newer company step or the manager to close, fixed reminders and silence
-  deadlines, cancellation cases always report, quiet watching only on delay cases.
+  deadlines, cancellation cases always report (in the points design an agreed plan goes in the
+  report for the manager's yes or no, M190), quiet watching only on delay cases.
 - *Outputs:* a fixed-section manager report (labels follow current custody, M102), bounded
   manager tasks, decision telling, and closure with a trace. In a decided delay case, a driver
   who confirmed the plan can give a replacement time before the company check. A report citing

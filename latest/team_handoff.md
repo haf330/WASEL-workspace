@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M190 built: cancellations worked like delays — 2026-11-25 (haf330)
+
+App `52bed3a` (points design only; notes keeps M82). A rejected cancellation may agree a plan
+with the people; `report_to_manager` then carries it (`agreement`), checked like a delay watch
+(exact quotes, time, `read_commitment`). The report gains an "Agreed plan" part and asks the
+manager to approve the plan and lift the cancel request. After a yes the existing decision flow
+tells people, confirms, watches the agreed step and closes on the company step; no separate
+"lifted" status. After a no the decision is carried out. A driver's early reply in a decided
+cancellation is handled as for a delay. 3,087 offline tests pass; no live run. **Open:**
+cancellation story endings (EV14) are not updated; a paid run needs the owner's go-ahead; who
+lifts a cancel request at Talabetak is unverified.
+
 ## Manager-task customer-check repeat verified offline — 2026-11-25 (Moustafa)
 
 App `21202ef` retains D2 and refuses a third recognized request for the same customer
