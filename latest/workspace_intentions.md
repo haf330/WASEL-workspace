@@ -36,6 +36,19 @@ distinguishing the request to check from a question about existing knowledge. Ke
 questions, reopening evidence, and M187 working. No model calls or decide prompt, currency,
 story, or dashboard changes. Owner separately approved publishing the workspace reservation.
 
+## Numbers shown the right way round in Arabic messages — intention and file reservation, 2026-11-25 (Moustafa)
+
+Owner: "• الهاتف: 03 000111 ... read backwards or just wrong ... we need to get around this".
+Reproduced in a browser: an Arabic line shows "000111 03" and "USD 30". A left-to-right mark
+(U+200E) on both sides fixes both. The agent's own Arabic sentences carry phone numbers too
+(2 lines in the 37-story run). One shared function marks number groups that contain a space
+(phones, "30 USD") on lines that contain Arabic. It is applied in the outbound connections only
+(WhatsApp, Frinzo, local test channel); stored message text and every check stay unchanged. No
+prompt or decision change; offline tests and a browser check. **Reserves (app):** new
+`src/wasel_core/bidi.py`, `wasel_runtime/whatsapp.py` (`payloads`), `wasel_runtime/frinzo/channel.py`,
+`wasel_runtime/channel.py` (`LocalChannel.send_text`), their tests, `docs/coordination.md`. Bases:
+app `12bf81e`, workspace `01a96c7`.
+
 ## Currency on the amount in the coordination details check — intention and file reservation, 2026-11-25 (Moustafa)
 
 Owner, reviewing the 0.1 transcripts: "Amount to collect: 30. 30 what? If dollars, it should be
