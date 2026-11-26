@@ -36,6 +36,10 @@ about 15–35 orders a day per route, about 1,500 a day in all.
 - **GA7 (owner, "Route driver for the area").** A story's order goes to the driver of the
   route covering the customer's area, one with no open case, so stories do not mix.
 
+Built in app cc22603: `playground_company.py` and the generated `deploy/playground-*.json`;
+the fixture shop is no longer handed to graders; grader controls are handle-now, the clock and
+the one-click stories.
+
 ## Decisions
 
 - **GA1 (owner, 2026-11-25).** The grader account may use the playground and view every

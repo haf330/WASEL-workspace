@@ -19,7 +19,10 @@ this-machine-only guard: a signed session cookie, staff accounts from the enviro
 shared grader account. A grader's copy of each page has no form that changes something; the
 server refuses staff actions too. The playground (`/operations/playground`) drives the test
 chat's endpoints, limited to one invented shop per grader session (least recently used of a
-generated pool of 30). Local runs are unchanged.
+generated pool of 30). Local runs are unchanged. 26 Nov (GA5–GA7): the hosted shops sit in a
+pretend company of 7 branches, 61 routes and 96 invented drivers; a story's order goes to the
+route driver of the customer's area, and a service thread runs other shops' orders in the
+background (the agent does not watch them).
 
 **Operations pages by evaluation space (2026-11-25, EV1, EV18–EV19).** `wasel_runtime.spaces`
 works out each space's numbers when read (saved test runs; production cases by

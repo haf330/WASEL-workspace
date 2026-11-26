@@ -8,7 +8,9 @@ additions and historical layouts.
 
 Grader access (2026-11-25, GA1–GA4): `wasel_runtime/access.py` (sessions, roles, grader
 page copy), `sign_in_page.py`, `playground.py` (shops, lease, pool generator),
-`playground_page.py`; generated `deploy/playground.toml` and `deploy/playground-accounts.json`;
+`playground_page.py`, `playground_company.py` (the pretend company, GA5–GA7); generated
+`deploy/playground.toml`, `playground-accounts.json`, `playground-geography.json` and
+`playground-company.json`;
 `tests/integration/test_sign_in.py`.
 
 Space pages (2026-11-25, EV19): `wasel_runtime/spaces.py` (numbers), `space_pages.py` (pages),

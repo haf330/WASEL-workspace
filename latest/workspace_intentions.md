@@ -263,6 +263,10 @@ route driver of the customer's area, show that driver in the playground, and run
 orders and deliveries for non-playground shops. Offline tests and browser checks; one paid
 play only with the owner. App base `eb8bc5c`, workspace `cb3d09f4`.
 
+Result: app cc22603. 3,153 offline tests pass (same one unrelated failure); browser-checked as the grader with a scripted model (a late order to
+a Raouche customer went to the BM03 route driver; names on every chat; company line counts
+background orders). No paid play yet.
+
 ## Fix the refused delay decisions — intention, 2026-11-26 (haf330)
 
 Owner: "Yes, fix it". OpenAI and Azure refuse the coordination decide schema because a `$ref`

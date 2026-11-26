@@ -101,6 +101,10 @@ Fixed in app `eb8bc5c` (owner "Yes, fix it"): `strict_schema` keeps only `$ref`,
 over every coordination schema. Live delay play: every wake used OpenAI and ended normally,
 no refusal. Note: repeated plays in one playground shop leave cases open on its one driver,
 so the agent then asks the driver which order they mean (Start fresh gives a new shop).
+App cc22603 (GA5–GA7): the hosted playground runs in a pretend company of 7 branches, 61 routes
+and 96 invented drivers over public place names; each story goes to a free route driver of the
+customer's area, and other shops' orders run in the background. Regenerate with
+`python -m wasel_runtime.playground write`. The route plan spreadsheet stays out of both repos.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 

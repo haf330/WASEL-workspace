@@ -24,7 +24,9 @@ shop per grader session and three one-click stories, and generated hosted settin
 shops. Offline tests and a browser check at desktop and 375px with a scripted model. Not done:
 hosting (Azure, needs the owner's account) and a paid run through the playground. App 4ef63e6
 (26 Nov): one chat per person side by side, a guide line, the shop's events with case links,
-and Start fresh.
+and Start fresh. App cc22603: a pretend company shaped like the real one (7 branches, 61 routes,
+96 drivers, public place names, invented people), route drivers for stories, background
+orders for other shops.
 
 **Dashboard by space (2026-11-25, EV18–EV19).** App `0373107`: the Statistics and Insights pages
 are split into three pages, one per evaluation space: 1 Testing (ring gauges beside production,
