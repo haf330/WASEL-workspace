@@ -772,3 +772,13 @@ code check passed, USD 0.036.
   the customer ... and check the split carton". The merchant gave no time without "I don't know",
   so the rule was only partly exercised. Minor: the reminder asks "Have you been able to find
   out" rather than asking again for the call.
+
+## M211 — story 7's late driver call fixed (app `cf14870`) — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix story 7". Cause traced in the try's spans: the driver's call on 3 Dec was
+refused as `point_settled` after his "I don't know", and on 4 Dec a call request went out with
+the report because no wait was allowed (`stage4_coordination_discussion.md`, M211).
+[Replay](../experiments/scorecard/runs/2026-11-26-story7-m211/transcripts.md), USD 0.011, all
+Luna, every check passed, **yes**: driver asked to call at once (10:15), his "no answer" came
+back first, merchant asked and reminded, report next day with no request beside it. The unblocked
+call on an unavailable point was not exercised live (offline test only).

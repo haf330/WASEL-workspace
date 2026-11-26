@@ -1,0 +1,55 @@
+[
+ {
+  "story": "delay-old-pin-merchant-silent",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 15
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-8058d1a0e1ec4386bc36dbc557d708a8-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Invented Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nSorry you couldn't find the customer. Which address or pin did you go to?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Invented Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nنأسف لأنك لم تتمكن من العثور على العميل. إلى أي عنوان أو موقع على الخريطة ذهبت؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "The customer, phone, address, and amount match what I have. I went to the old Google Maps pin the customer sent on WhatsApp before:\nhttps://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Please call the customer for the current pin for the recorded address. If you can, retry there and tell me what happens; if not, tell me why."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I called the customer, but they didn't answer. I still have the parcel. I don't know which location is right, so I haven't retried."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:16",
+    "text": "Order SIM-8058d1a0e1ec4386bc36dbc557d708a8-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Invented Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nCould you check with the customer which pin is current for the recorded address and send it to us?"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:16",
+    "text": "Just checking in—could you check with the customer which pin is current for the recorded address and send it to us?"
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:16",
+    "text": "Order SIM-8058d1a0e1ec4386bc36dbc557d708a8-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says they went to an old pin the customer had sent earlier and did not retry because they did not know which location was right. This points to destination uncertainty; their account does not establish that the customer was absent at the recorded address.\nWhat WASEL tried: WASEL reminded the merchant to check with the customer for the current pin; no reply came. Earlier, WASEL asked the driver to call the customer for the pin and retry if possible; the driver says the customer did not answer, so they did not retry.\nSuggestion: Have branch staff confirm the delivery destination, then arrange a new attempt if it is established. The destination is not confirmed; the merchant was asked for the current pin but has not replied.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

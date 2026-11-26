@@ -15,6 +15,11 @@ that request as "no reply yet". Trace the decisions first, then fix the smallest
 code), asking the owner only if it needs a new rule. Affected tests, one Luna replay of story 7
 (about USD 0.015).
 
+Result: app `cf14870` pushed (M211). Two code causes, each with a test that fails without the fix;
+221 affected tests pass; no full suite. Luna replay of story 7: yes, USD 0.011. Owner raised a
+concern on the parcel-at-branch call and reminder (M193, M197, M208); answered, waiting for his
+choice.
+
 ## Suggestion rule: never from someone who said they do not know — intention, 2026-11-26 (Moustafa)
 
 Owner: "Suggestion rule fix". On workspace `da7ad8c9` and app `9409be2`: one sentence in the

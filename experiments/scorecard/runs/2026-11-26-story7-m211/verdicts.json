@@ -1,0 +1,6 @@
+{
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "yes",
+  "notes": "M211 working tree on app a67f368. All 15 calls Luna, all checks passed, USD 0.011. Driver asked which pin, then at once to call the customer and retry (10:15); his 'called, no answer, I still have the parcel' came back before the merchant was asked; merchant asked and reminded once; report next day with no request in the same minute, saying the destination is not confirmed and suggesting branch staff confirm it. The call went out before any 'I don't know', so the unblocked call on an unavailable point was not exercised live (offline test only)."
+ }
+}

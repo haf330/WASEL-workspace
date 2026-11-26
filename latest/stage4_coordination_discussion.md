@@ -1,5 +1,19 @@
 # Stage 4 coordination discussion
 
+## M211 — the driver's call is not blocked, and no ask goes out with the report, 2026-11-26
+
+Owner (Moustafa): "Yes, fix story 7". Traced in story 7 on `0255ed2` (spans of the try): on
+3 Dec Luna chose `request_call` (driver to call the customer about the pin) and the code refused
+it as `point_settled`, because the driver's "I don't know if that pin is at …" had made the
+point unavailable; Luna asked the merchant instead. On 4 Dec, at the merchant's silence, the same
+call request went through, then the wait was refused ("This delay must report …:
+cannot_or_silent"), so the request and the report left in the same minute.
+- A call request may serve a point that is unavailable from the person who could not say: the
+  call asks the customer. A re-ask of that person stays refused; one call request per case (M166)
+  still applies. Code: `agent.py` `_ask_with_points`. App `cf14870`.
+- When a delay must report and nobody owes a reply, `ask` and `request_call` are not offered:
+  nothing could be waited for. With a reply owed both stay (M129). Code: `actions.offered`.
+
 ## M210 — a suggestion never names someone who said they do not know, 2026-11-26
 
 Owner (Moustafa): "Suggestion rule fix", after no-call probe 4's report suggested "have the

@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 7's late driver call fixed, M211 — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix story 7". App `cf14870` pushed: a call request may serve a point the driver could
+not answer; a delay that must report, with no reply owed, is offered no new ask or call request.
+221 affected tests pass; no full suite. Story 7 on Luna: yes (USD 0.011). Open: owner's concern
+that asking (and reminding) the last driver to call when the parcel is at the branch may not fit
+(proposal: ask once, no wait or reminder; waiting for his yes). Story C's two report faults.
+
 ## Suggestion rule fix, M210 — 2026-11-26 (Moustafa)
 
 Owner: "Suggestion rule fix". App `a67f368` pushed: the points report never suggests getting a
