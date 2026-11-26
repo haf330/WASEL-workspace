@@ -1,0 +1,6 @@
+{
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "App after 94287b2 plus the writer instruction 'mark the request's point settled'; all 19 decisions Luna; all code checks passed. Fixed: no reminder to the driver after he had said he called; the report says plainly 'The delivery destination is not confirmed' and that the merchant was asked twice with no reply; old pin attributed to the driver; no staff question; Thursday/Friday not named wrongly. New wording fault: 'What WASEL tried' says 'You asked the driver to call the customer ... You asked the merchant' (WASEL did, not the manager); also 'Have branch staff verify what location the old pin represents' points at staff who were never asked."
+ }
+}

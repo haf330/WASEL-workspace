@@ -30,6 +30,16 @@ manager sheet ("agreed" read as the driver's agreement) and story 3's missing cu
 the driver's call. Five WASEL fixes and a budget question wait for the owner's yes. Details and
 ratings: `benchmark_story_review_coordination.md`, last section.
 
+## Wait, reminder and stalled-wake fixes — 2026-11-26 (Moustafa)
+
+App `c085f34` pushed (`94287b2`, `d649ac6`, reviewer's `c085f34`; M204 to M206). A wait stays
+offered while the one wait for a call's result runs; the memory writer marks a requested step's
+point settled when its outcome is "no answer"; the wake view names the reply and marks it used
+after a non-read action. Luna replays: story 7 now has no needless driver reminder and says
+"the delivery destination is not confirmed"; story 1 got the call result before its report but
+never asked what happened (the reviewer's held proposal, waiting for the owner). New fault found:
+reports write "You asked the driver ..." for WASEL's own actions (needs the owner's yes).
+
 ## Six story fixes and the model gate — 2026-11-26 (Moustafa, story session and reviewer)
 
 App `ba16469` pushed (reviewer: `b2c2235`, `602aafe`; story session: `90452ba`, `b68a75f`,

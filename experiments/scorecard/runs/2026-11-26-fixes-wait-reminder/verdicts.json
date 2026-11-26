@@ -1,0 +1,10 @@
+{
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "App 94287b2, all 23 decisions Luna; all code checks passed. The needless reminder came back: at 12:16 WASEL again wrote to the driver 'please call the customer ... then tell me what they say' after he had said 'I called the customer, but they didn't answer', and the report says 'WASEL followed up with the driver ...; no reply came'. Cause in the trace: the writer now filed the call result under the request's own point (M205 worked) but as `vague`, which the code treats as 'result still owed'. Fixed by telling the writer to mark that point settled with the outcome (next commit). The report does say the destination stays unconfirmed ('do not arrange an attempt to a destination that remains unconfirmed')."
+ },
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "partly",
+  "notes": "App 94287b2, all 17 decisions Luna. Failed min_questions (driver asked 1, needs 2): WASEL's first question to the driver was the call request and it never asked what happened, so the report says 'Unknown: the reason the earlier deliveries failed is not established' although the driver was never asked. The call result (18:00, customer's home from 17:30) arrived before the report, the report suggests 'Arrange a branch delivery attempt for tomorrow at 18:00, when the customer says they can receive it', the manager lifted, staff and people were told. The premature-report fix was not exercised here (the driver answered the call at once). Open: the reviewer's held proposal to ask what happened together with the call request."
+ }
+}
