@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The two failing tests fixed — 2026-11-26 (Moustafa)
+
+Owner: "Fix the two tests". App `9409be2` pushed, tests only: the job-stop pattern scans only
+`wasel_runtime/`; scorecard path checks use `as_posix`. Both files pass (14); with the full run on
+`0255ed2` the whole suite should now pass on Windows (not rerun).
+
 ## Five checks while the owner was away — 2026-11-26 (Moustafa)
 
 Owner: "All five", each committed and pushed on its own. Paid runs USD 0.038, all Luna.

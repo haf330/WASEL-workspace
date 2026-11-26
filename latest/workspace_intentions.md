@@ -14,6 +14,10 @@ behaviour change: (1) `test_failure_catalog`: the `reason = "…" if` job-stop p
 `wasel_runtime/`, where job stops are, so the agent's report reason `order_change` is not caught;
 (2) `test_scorecard_parallel`: compare paths with `/` on every system (`as_posix`). Run both files.
 
+Result: app `9409be2` pushed (tests only; the second test's `people_settings` line had the same
+`/` fault and is fixed too). Both files: 14 pass on Windows; ruff clean. Full suite not rerun
+(the other 3,163 tests passed on `0255ed2` and no app code changed).
+
 ## Five checks while the owner is away — intention, 2026-11-26 (Moustafa)
 
 Owner: "All five", each recorded, committed and pushed on its own. On workspace `a6ef92c1` and
