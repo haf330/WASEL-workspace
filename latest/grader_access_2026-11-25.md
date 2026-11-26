@@ -20,6 +20,22 @@ realistic"): app 4ef63e6 shows one chat per person side by side, each with its o
 a highlight and "new" count when the agent writes, "The agent is writing…", a guide line, the
 shop's events with case links, and Start fresh (a grader gets the next free shop).
 
+## Realistic pretend company — decisions 2026-11-26
+
+Owner: "make the simulated company as realistic as possible (multiple drivers, managers,
+branches, orders, etc...) so that we do not deviate from real life much", and yes to a new
+driver per story. Shape taken from the company's route plan (kept out of both repositories;
+it holds real names): 7 branches, 61 routes with one driver each, about 35 extra drivers,
+about 15–35 orders a day per route, about 1,500 a day in all.
+
+- **GA5 (owner, "Real places, invented people").** Real branch regions and public Lebanese
+  place names; every person and shop invented; no names or area lists copied from the plan.
+- **GA6 (owner, "Busy, agent only in my shop").** Other shops' orders, deliveries and delays
+  run on their own; the agent opens cases only in playground shops, so spending follows the
+  grader.
+- **GA7 (owner, "Route driver for the area").** A story's order goes to the driver of the
+  route covering the customer's area, one with no open case, so stories do not mix.
+
 ## Decisions
 
 - **GA1 (owner, 2026-11-25).** The grader account may use the playground and view every

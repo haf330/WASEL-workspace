@@ -255,6 +255,14 @@ Result: the public Google batch, offline parser/bridge probe and 68 mocked tests
 recorded in the M191 discussion. Native intake is a channel change. Short-link lookup
 is viable as a bounded pilot, with point fidelity and model data handling still to verify.
 
+## Realistic pretend company for the playground — intention, 2026-11-26 (haf330)
+
+Decisions GA5–GA7 in `latest/grader_access_2026-11-25.md`. Generate the hosted pretend company
+(branches, routes, drivers, managers, staff, public areas, shops), send story orders to the
+route driver of the customer's area, show that driver in the playground, and run background
+orders and deliveries for non-playground shops. Offline tests and browser checks; one paid
+play only with the owner. App base `eb8bc5c`, workspace `cb3d09f4`.
+
 ## Fix the refused delay decisions — intention, 2026-11-26 (haf330)
 
 Owner: "Yes, fix it". OpenAI and Azure refuse the coordination decide schema because a `$ref`
