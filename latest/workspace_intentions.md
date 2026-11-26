@@ -17,6 +17,11 @@ the waking reply was already used, so later decisions in the same wake stop look
 reply (probe 2 stopped on `step_limit` after five transcript reads). Detached app worktree,
 affected tests, then one Luna replay of the no-call probe (about USD 0.02).
 
+Result: not merged. The story session had already made the same fix in app `94287b2` (owner
+"Yes, fix both"); my duplicate (254 affected tests passed) stays unmerged in my worktree. My push
+command sent the story session's then-unpushed `94287b2` to origin by mistake; reported to them.
+No replay run yet.
+
 ## WASEL fixes 1 and 4 from the Luna replays — intention, 2026-11-26 (Moustafa, reviewer)
 
 Owner: "Fixes 1 and 4 first". On workspace `a0c6f881` and app `cc22603`: (1) the confirmed-pin
