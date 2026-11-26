@@ -7,6 +7,24 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Two new benchmark stories (coworker unreached delay, shop-guess condition cancel) and benchmark notes — intention, 2026-11-26 (Moustafa)
+
+Owner: "i approve" (after logical-gap review and Step 5 follow-through assessment). On workspace
+`d68abd55` and app `cf14870` (no `WASEL/` application code changes):
+1. Draft two standalone JSON benchmark stories in `experiments/scorecard/new_stories/`
+   (`approved: false`): `delay-coworker-unreached.json` (first `Delayed · No Answer` at 14:00,
+   Approach A bounded 5–10 minute driver window on Hamra Street, coworker at workplace reception
+   could not accept/pay COD, ending `report`) and `rejected-cancel-shop-guess-condition.json`
+   (rejected cancellation where shop guessed `"after 17:00"`, driver calls customer and gets
+   tomorrow 18:00 only with a 17:45 pre-arrival call condition, ending `decision_then_close`).
+2. Verify both offline (`list` + `prepare` + clock checks), run 1 live Luna try each (`--allow-draft`,
+   model-gated; plus at most 1 targeted verification replay if a story-sheet flaw requires fixing,
+   total live spend budget <= USD 0.08), inspect full transcripts, and commit transcripts + verdicts.
+3. Document story-authoring gap pitfalls and the Step 5 post-report benchmark coverage finding
+   (2/49 `decision_then_close`, 0/49 post-decision failure/task stories) in
+   `latest/benchmark_story_review_coordination.md` and `latest/team_handoff.md` for other coding
+   agents/chats.
+
 ## Story 7: the driver's call asked a day late — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix story 7". On workspace `1c0f5269` and app `a67f368`: in story 7 on `0255ed2`
