@@ -105,6 +105,15 @@ other names get the "use an `id`" correction instead of "too long". Story 4 repl
 no corrections (USD 0.016); the label mapping is tested offline only.
 App `5b2adb4` (2026-11-26): "What WASEL tried" also lists answers that lacked the fact asked for.
 Stories 4 and 2 replayed, both right (USD 0.032).
+M196 and M197 (app `b2c2235`, `602aafe`, 2026-11-26): a confirmed-pin quote may join lines or add
+a full stop; a driver's "not called yet" gets one wait, then a report. M200 to M203 (app `90452ba`
+to `ba16469`): a time the customer passed on is reported as theirs; staff are asked about the
+parcel's condition; a missing destination is said to be not confirmed; the scorecard's
+`model_used` gate. M204 to M206 (app `94287b2`, `d649ac6`, `c085f34`): the wait for a call's
+result stays offered, the result is filed under the request's point, the wake view names the
+reply. M207 to M209 (app `0255ed2`): reports say "WASEL asked", the reminder repeats the request,
+the merchant is asked at the latest when the driver says he has not called. Decisions in
+`stage4_coordination_discussion.md`; Luna replays in the handoff. No full suite run on these.
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

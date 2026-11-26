@@ -35,7 +35,8 @@ endings in `latest/scorecard_design_2026-11-20.md`).
 - Code checks per try (since 2026-11-21 in the app: `wasel_core.evaluation.checks`, plan
   `latest/scorecard_in_app_plan_2026-11-21.md`): ending, first person asked, people not to contact, question
   budget (questions before the first report only), words that must not be sent to people
-  (`must_not_send`), a minimum number of questions (`min_questions`), not stuck, and rules on every message (no internal ids, plain letters, no system labels
+  (`must_not_send`), a minimum number of questions (`min_questions`), every call from the settings' first model
+  (`model_used`, since 2026-11-26), not stuck, and rules on every message (no internal ids, plain letters, no system labels
   to people, the manager addressed as "you", no customer contact).
 - `runner.py` — plays each story k times with model-played people (M145), moving the clock to
   the next deadline and applying the story's company events, and stopping the people at the

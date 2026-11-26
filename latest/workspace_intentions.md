@@ -16,6 +16,10 @@ README and dashboard against app `ba16469` to `0255ed2`, fixing plain factual sl
 (written diagnosis, no code change); (4) one Luna replay of story C; (5) one Luna replay each of
 stories 1 and 7. Paid runs about USD 0.05 in all. No product change without the owner's yes.
 
+Result (2), documents: the plan, Architecture and dashboard stopped at M195; added M196 to M209
+(app `b2c2235` to `0255ed2`) to all three, and `model_used` to the scorecard README's check list.
+README, repo structure and app docs needed no change. Dashboard item statuses and totals unchanged.
+
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 
 On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of
