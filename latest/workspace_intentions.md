@@ -21,6 +21,14 @@ handoff entry.
 Result: `latest/story_grounding_audit_2026-11-26.md`. 52 stories: 11 grounded, 32 partly, 6 weak,
 3 safety tests; a script checked that the table lists every story once. No paid calls, no app edits.
 
+## Story 11's two faults: reading the order record (M216) — intention, 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix both". On workspace `8755a268` and app `cf463bc`: (a) WASEL never called
+`read_order_details`, so the report could not set the record (53) against what the merchant
+submitted (35); (b) the `manager_task` stage does not offer `read_order_details`. Plan: make the
+record comparison reach the report without spending decide-prompt words (delay prompt at 2,317 of
+2,320), and offer the tool in `manager_task`. Affected tests, one Story 11 replay (about USD 0.02).
+
 ## Story 11: record price differs from what the merchant submitted — intention, 2026-11-26 (Moustafa)
 
 Owner: "i approve story 10 / now revise this story" (Story 10 marked approved in `29ceb2ab`). On
