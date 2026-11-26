@@ -247,6 +247,11 @@ App cc22603 (GA5–GA7): the hosted playground runs in a pretend company of 7 br
 and 96 invented drivers over public place names; each story goes to a free route driver of the
 customer's area, and other shops' orders run in the background. Regenerate with
 `python -m wasel_runtime.playground write`. The route plan spreadsheet stays out of both repos.
+Paid check (owner "Yes, run it", local copy of the hosted settings at app `cc22603`, USD 0.004
+coordination): the late order for a Geitawi customer went to the BM13 route driver; the agent
+asked the driver, then, after "no answer, can try again tomorrow morning", asked the shop
+owner whether the customer can receive it tomorrow morning. Both wakes ended "waiting" on
+OpenAI, no error, nothing left to retry.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
