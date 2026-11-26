@@ -882,3 +882,6 @@ all Luna, USD 0.012, every code check passed, verdict **yes**: the manager appro
 first message; merchant asked once what they received and what to collect (the committed
 payment line); Arabic to the merchant; the driver told the branch approved and agreed at once.
 One try, so not yet evidence of reliability.
+
+**Approved** by the owner on 2026-11-26 ("i approve story 10"): `approved: true` in the story file.
+It is still in `new_stories/`, not in the app's scorecard set.

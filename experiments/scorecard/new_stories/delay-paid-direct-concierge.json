@@ -2,7 +2,7 @@
  "story": "delay-paid-direct-concierge",
  "kind": "delay",
  "source": "Story 10. Owner asked for a revision on 2026-11-26 (\"yes revise it\") after a 6/10 review of the pasted draft. Tests holding a merchant's push to change the amount and the handover until the Branch Manager approves, then carrying both approved conditions into the closing messages.",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "delay",
   "trigger": "First recorded Delay",
@@ -189,5 +189,5 @@
   },
   "approval": "Owner asked for the revision on 2026-11-26. Draft fixture for live Luna verification before benchmark admission."
  },
- "approved_by": null
+ "approved_by": "Moustafa, 2026-11-26: \"i approve story 10\""
 }
