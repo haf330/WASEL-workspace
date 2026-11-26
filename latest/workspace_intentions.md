@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 7: the driver's call asked a day late — intention, 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix story 7". On workspace `1c0f5269` and app `a67f368`: in story 7 on `0255ed2`
+WASEL asked the driver to call the customer only at the report a day later, and the report listed
+that request as "no reply yet". Trace the decisions first, then fix the smallest cause (prompt or
+code), asking the owner only if it needs a new rule. Affected tests, one Luna replay of story 7
+(about USD 0.015).
+
 ## Suggestion rule: never from someone who said they do not know — intention, 2026-11-26 (Moustafa)
 
 Owner: "Suggestion rule fix". On workspace `da7ad8c9` and app `9409be2`: one sentence in the
