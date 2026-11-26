@@ -18,6 +18,9 @@ on Lebanon parcel delivery (cash on delivery, failed deliveries, cancellations) 
 supports or weakens a story. No paid model calls. Output: one audit file in `latest/`, a short
 handoff entry.
 
+Result: `latest/story_grounding_audit_2026-11-26.md`. 52 stories: 11 grounded, 32 partly, 6 weak,
+3 safety tests; a script checked that the table lists every story once. No paid calls, no app edits.
+
 ## Story 10: short manager message names who asked (M215) — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix it". On workspace `c2df3c61` and app `2a06126`: the short manager message must

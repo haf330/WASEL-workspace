@@ -18,6 +18,16 @@ made another way followed in app `2a06126`, after the owner raised the prompt wo
 (122 tests) passed. Notes and decisions in `benchmark_story_review_coordination.md` and
 `stage4_coordination_discussion.md`.
 
+## Which stories rest on a real source — 2026-11-26 (Moustafa)
+
+Owner: "yes check which stories are grounded". Read-only, no paid calls, no app edits; private
+company files not opened. Of 52 stories (38 app, 14 drafts): 11 grounded (start and cause both
+sourced: deck, the four real timelines, public evidence), 32 partly, 6 weak, 3 safety tests. No
+story's expected ending is company-confirmed; endings rest on owner decisions (T009). Gaps: only 7
+stories use Arabic or Arabizi; no story covers the likely main cause of 72-hour lateness (transfer
+schedules) or real pattern D. Proposal: a core set of 11 grounded + 3 safety, 3 tries each.
+[Audit](story_grounding_audit_2026-11-26.md)
+
 ## Story 10 drafted and played once; caveat on the 37 app stories — 2026-11-26 (Moustafa)
 
 - **Owner caveat:** the 37 app scorecard stories (`WASEL/src/wasel_runtime/evaluation/stories/`,
