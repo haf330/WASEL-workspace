@@ -30,6 +30,9 @@ Delay twin of `refused-price-disagreement`, with a driver window until 12:30, no
 the 53/35 difference, and transcript checks for "nothing different before approval". Offline load
 check, one live Luna try (about USD 0.02).
 
+Result: story written; offline load and status checks passed; one Luna try USD 0.019, every check
+passed, verdict partly: WASEL never read the order details (two faults, owner's call).
+
 ## Story 10: short manager message names who asked (M215) — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix it". On workspace `c2df3c61` and app `2a06126`: the short manager message must

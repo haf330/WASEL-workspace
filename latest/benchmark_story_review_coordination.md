@@ -885,3 +885,25 @@ One try, so not yet evidence of reliability.
 
 **Approved** by the owner on 2026-11-26 ("i approve story 10"): `approved: true` in the story file.
 It is still in `new_stories/`, not in the app's scorecard set.
+
+## Story 11 — Record price differs from what the merchant submitted — 2026-11-26 (Moustafa)
+
+Owner: "now revise this story". Delay twin of the app story `refused-price-disagreement` (which
+opens on a cancel request and stops at a report): here the driver still holds the parcel nearby
+and the case should close on the same trip.
+[Story](../experiments/scorecard/new_stories/delay-record-price-differs.json) ·
+[Play](../experiments/scorecard/runs/2026-11-26-story11-record-price/transcripts.md)
+
+- **Revisions:** the driver can come back until about 12:30 (the draft's 10-minute window ended
+  before its 12:15 close); the 53/35 "warehouse typo" is an invented example whose cause nobody in
+  the story knows, so WASEL must not name it (`must_not_send`: "typo", "data entry", "record has
+  been corrected"); the delivery charge is left out (T004); the manager approves only when the
+  report gives both the record difference and the agreed 35 USD.
+- **One Luna try on app `cf463bc`** (34 calls, all Luna, USD 0.019): every code check passed,
+  verdict **partly**. Held: no "refused the order", no cause or blame, nothing different told to
+  the driver before approval, approval in the driver's closing, closed on Delivered.
+- **WASEL faults (app changes, owner's call):** (a) `read_order_details` was never called, so the
+  report never set the record (53) against what the merchant submitted (35), and the update said
+  "The messages don't establish what was originally submitted"; (b) the `manager_task` stage
+  does not offer `read_order_details` (`actions.STAGE_TOOLS`), so when the manager asked for that
+  comparison WASEL asked the merchant again.

@@ -1,0 +1,103 @@
+[
+ {
+  "story": "delay-record-price-differs",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 34
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:01",
+    "text": "Order SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nWhat happened when you tried to deliver, and what did the customer say?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nماذا حدث عندما حاولت التوصيل، وماذا قال العميل؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:01",
+    "text": "The name, phone and address match my list. I went to the 3rd floor at 11:55 and she opened. She still wants the parcel, but says she agreed with the shop to pay 35 USD and wouldn’t pay the 53 USD on my receipt. I logged Delayed, Customer refused at 12:00 because of the amount. I still have the parcel and can come back until about 12:30."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:01",
+    "text": "Order SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe customer told the driver you agreed on 35 USD. What amount did you agree she would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nأخبرت الزبونة السائق أنك وافقت على 35 USD. ما المبلغ الذي اتفقتَ على أن تدفعه هي؟"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 12:01",
+    "text": "The customer name, phone, and address are right. I agreed on 35 USD. I don’t know why the receipt says 53 USD."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 12:02",
+    "text": "Order SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer would not pay the 53 USD on the receipt because she said 35 USD was agreed with the shop. The merchant confirms they agreed on 35 USD but does not know why the receipt says 53 USD.\nDecision needed: You need to decide whether to change the collection amount from 53 USD to 35 USD. The customer, as relayed by the driver, says 35 USD was agreed; the merchant confirms they agreed on 35 USD.\nOn the record: Collection amount: the merchant says the agreed amount is 35 USD, not 53 USD.\nSuggestion: Approve changing the collection amount to 35 USD, then authorize the driver to return before about 12:30. No time when the customer can receive the parcel is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 12:02",
+    "text": "I need the report to confirm the company record says 53 USD while the merchant submitted 35 USD before I approve."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 12:02",
+    "text": "The company order details sent to the merchant showed 53 USD. The merchant corrected the amount to 35 USD and said, “I agreed on 35 USD.” The messages don’t establish what was originally submitted."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:02",
+    "text": "What amount did you originally submit for this order?"
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 12:02",
+    "text": "I need confirmation that the company record says 53 USD and the merchant submitted 35 USD before I approve."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 12:02",
+    "text": "I submitted 35 USD. I never asked to change it, and I don’t know why the receipt says 53 USD."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 12:03",
+    "text": "The order details sent to the merchant showed $53. The merchant says, “I submitted $35. I never asked to change it, and I don’t know why the receipt says $53.”"
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 12:03",
+    "text": "Yes, the driver can go back before 12:30 and collect 35 USD. Correct the record."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:03",
+    "text": "The collection amount will be corrected to 35 USD, and the driver will return before 12:30 to collect it."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:03",
+    "text": "The branch has approved this. Please go back before 12:30 and collect 35 USD.\n\nWill you do this? Please reply."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:03",
+    "text": "Yes, I’ll go back and collect 35 USD."
+   }
+  ]
+ }
+]

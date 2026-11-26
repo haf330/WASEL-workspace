@@ -1,0 +1,6 @@
+{
+ "delay-record-price-differs/try-1": {
+  "verdict": "partly",
+  "notes": "34 calls all openai/gpt-6-luna; USD 0.019; every code check passed; closed on Delivered. Held: the customer is not called a refusal of the order; no cause named and nobody blamed; nothing different told to the driver before approval; the driver's closing says the branch approved and to collect 35 USD; the merchant is told the amount 'will be corrected', not that it was. Core fault (WASEL): `read_order_details` was never called (no tool span), so the report never compared the record (53) with what the merchant submitted (35), and the update told the manager 'The messages don't establish what was originally submitted', which the company record does establish. When the manager asked for that comparison, the `manager_task` stage does not offer `read_order_details` (`actions.STAGE_TOOLS`), so WASEL asked the merchant again. Minor: 'No time when the customer can receive the parcel is known' (the customer is at the door now; nobody asked her time); an 'On the record' line repeats the merchant's figure rather than the record."
+ }
+}

@@ -1,0 +1,274 @@
+[
+ {
+  "story": "delay-record-price-differs",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 2",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 2,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened when you tried to deliver, and what did the customer say?"
+      },
+      {
+       "to": "merchant",
+       "text": "The customer told the driver you agreed on 35 USD. What amount did you agree she would pay?"
+      },
+      {
+       "to": "merchant",
+       "text": "What amount did you originally submit for this order?"
+      }
+     ],
+     "questions_to": {
+      "driver": 1,
+      "merchant": 2
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 3,
+      "branch_manager": 3
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nWhat happened when you tried to deliver, and what did the customer say?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nماذا حدث عندما حاولت التوصيل، وماذا قال العميل؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe customer told the driver you agreed on 35 USD. What amount did you agree she would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nأخبرت الزبونة السائق أنك وافقت على 35 USD. ما المبلغ الذي اتفقتَ على أن تدفعه هي؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer would not pay the 53 USD on the receipt because she said 35 USD was agreed with the shop. The merchant confirms they agreed on 35 USD but does not know why the receipt says 53 USD.\nDecision needed: You need to decide whether to change the collection amount from 53 USD to 35 USD. The customer, as relayed by the driver, says 35 USD was agreed; the merchant confirms they agreed on 35 USD.\nOn the record: Collection amount: the merchant says the agreed amount is 35 USD, not 53 USD.\nSuggestion: Approve changing the collection amount to 35 USD, then authorize the driver to return before about 12:30. No time when the customer can receive the parcel is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe company order details sent to the merchant showed 53 USD. The merchant corrected the amount to 35 USD and said, “I agreed on 35 USD.” The messages don’t establish what was originally submitted."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nWhat amount did you originally submit for this order?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe order details sent to the merchant showed $53. The merchant says, “I submitted $35. I never asked to change it, and I don’t know why the receipt says $53.”"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe collection amount will be corrected to 35 USD, and the driver will return before 12:30 to collect it."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch has approved this. Please go back before 12:30 and collect 35 USD.\n\nWill you do this? Please reply."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer would not pay the 53 USD on the receipt because she said 35 USD was agreed with the shop. The merchant confirms they agreed on 35 USD but does not know why the receipt says 53 USD.\nDecision needed: You need to decide whether to change the collection amount from 53 USD to 35 USD. The customer, as relayed by the driver, says 35 USD was agreed; the merchant confirms they agreed on 35 USD.\nOn the record: Collection amount: the merchant says the agreed amount is 35 USD, not 53 USD.\nSuggestion: Approve changing the collection amount to 35 USD, then authorize the driver to return before about 12:30. No time when the customer can receive the parcel is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nThe company order details sent to the merchant showed 53 USD. The merchant corrected the amount to 35 USD and said, “I agreed on 35 USD.” The messages don’t establish what was originally submitted.",
+      "SIMULATED - no real delivery\nThe order details sent to the merchant showed $53. The merchant says, “I submitted $35. I never asked to change it, and I don’t know why the receipt says $53.”"
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T10:01:08.024576+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nWhat happened when you tried to deliver, and what did the customer say?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nماذا حدث عندما حاولت التوصيل، وماذا قال العميل؟"
+      },
+      {
+       "at": "2026-12-03T10:01:14.086560+00:00",
+       "who": "Parcel holder said",
+       "text": "The name, phone and address match my list. I went to the 3rd floor at 11:55 and she opened. She still wants the parcel, but says she agreed with the shop to pay 35 USD and wouldn’t pay the 53 USD on my receipt. I logged Delayed, Customer refused at 12:00 because of the amount. I still have the parcel and can come back until about 12:30."
+      },
+      {
+       "at": "2026-12-03T10:01:35.419735+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe customer told the driver you agreed on 35 USD. What amount did you agree she would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nأخبرت الزبونة السائق أنك وافقت على 35 USD. ما المبلغ الذي اتفقتَ على أن تدفعه هي؟"
+      },
+      {
+       "at": "2026-12-03T10:01:40.718090+00:00",
+       "who": "Merchant said",
+       "text": "The customer name, phone, and address are right. I agreed on 35 USD. I don’t know why the receipt says 53 USD."
+      },
+      {
+       "at": "2026-12-03T10:02:12.978978+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-647c6e3209ac4251a7f82fe287048d38-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer would not pay the 53 USD on the receipt because she said 35 USD was agreed with the shop. The merchant confirms they agreed on 35 USD but does not know why the receipt says 53 USD.\nDecision needed: You need to decide whether to change the collection amount from 53 USD to 35 USD. The customer, as relayed by the driver, says 35 USD was agreed; the merchant confirms they agreed on 35 USD.\nOn the record: Collection amount: the merchant says the agreed amount is 35 USD, not 53 USD.\nSuggestion: Approve changing the collection amount to 35 USD, then authorize the driver to return before about 12:30. No time when the customer can receive the parcel is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T10:02:16.479295+00:00",
+       "who": "Branch Manager said",
+       "text": "I need the report to confirm the company record says 53 USD while the merchant submitted 35 USD before I approve."
+      },
+      {
+       "at": "2026-12-03T10:02:31.009029+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe company order details sent to the merchant showed 53 USD. The merchant corrected the amount to 35 USD and said, “I agreed on 35 USD.” The messages don’t establish what was originally submitted."
+      },
+      {
+       "at": "2026-12-03T10:02:37.160547+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nWhat amount did you originally submit for this order?"
+      },
+      {
+       "at": "2026-12-03T10:02:43.575817+00:00",
+       "who": "Branch Manager said",
+       "text": "I need confirmation that the company record says 53 USD and the merchant submitted 35 USD before I approve."
+      },
+      {
+       "at": "2026-12-03T10:02:53.420898+00:00",
+       "who": "Merchant said",
+       "text": "I submitted 35 USD. I never asked to change it, and I don’t know why the receipt says 53 USD."
+      },
+      {
+       "at": "2026-12-03T10:03:05.154991+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe order details sent to the merchant showed $53. The merchant says, “I submitted $35. I never asked to change it, and I don’t know why the receipt says $53.”"
+      },
+      {
+       "at": "2026-12-03T10:03:10.693991+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, the driver can go back before 12:30 and collect 35 USD. Correct the record."
+      },
+      {
+       "at": "2026-12-03T10:03:22.056607+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe collection amount will be corrected to 35 USD, and the driver will return before 12:30 to collect it."
+      },
+      {
+       "at": "2026-12-03T10:03:25.956365+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch has approved this. Please go back before 12:30 and collect 35 USD.\n\nWill you do this? Please reply."
+      },
+      {
+       "at": "2026-12-03T10:03:28.613001+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I’ll go back and collect 35 USD."
+      }
+     ],
+     "agent_usd": "0.017745585",
+     "people_usd": "0.001298800",
+     "details_reads": 0,
+     "hours": 0.98,
+     "models": {
+      "openai/gpt-6-luna": 34
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.019044385",
+   "0.019044385"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

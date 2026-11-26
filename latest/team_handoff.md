@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 10 approved; Story 11 drafted and played once — 2026-11-26 (Moustafa)
+
+Owner: "i approve story 10" (`approved: true`). Story 11 (`new_stories/delay-record-price-differs.json`,
+record 53 USD against 35 USD submitted, `decision_then_close`): one Luna try, USD 0.019, every
+check passed, verdict **partly**. WASEL never called `read_order_details`, and the
+`manager_task` stage does not offer it; fixes wait for the owner.
+[Notes](benchmark_story_review_coordination.md#story-11--record-price-differs-from-what-the-merchant-submitted--2026-11-26-moustafa)
+
 ## Story 10 short manager message fixed (M215, app `cf463bc`) — 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix it". An order-change delay report's short message now carries "Decision
