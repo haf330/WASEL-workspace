@@ -18,6 +18,12 @@ on Lebanon parcel delivery (cash on delivery, failed deliveries, cancellations) 
 supports or weakens a story. No paid model calls. Output: one audit file in `latest/`, a short
 handoff entry.
 
+## Story 10: short manager message names who asked (M215) — intention, 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix it". On workspace `c2df3c61` and app `2a06126`: the short manager message must
+say who asked for a requested change (through whom) and the facts it rests on (here the Whish
+payment), not only the full report. Affected tests, one Story 10 replay (about USD 0.02).
+
 ## Story 10's three WASEL faults (M212–M214) — intention, 2026-11-26 (Moustafa)
 
 Owner: "All three". On workspace `f8540851` and app `cf14870`: (1) language: code detects the
