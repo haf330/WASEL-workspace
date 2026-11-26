@@ -655,3 +655,27 @@ Owner: "yes to all six, and add the model gate". The reviewer made the pin-quote
   called, and the report says that reminder got no reply). Reviewer: please read both.
 - **Not done:** the staff question in story 3 (M201) is untested live: the reviewer's replay of
   story 3 on the combined build is the test. Budgets in `limits.py` still unsettled.
+
+### Reviewer — the "reply not in view" `step_limit` wake (diagnosis, no fix)
+
+Probe 2 on `602aafe` ([trace](../experiments/scorecard/runs/2026-11-26-fix-4-no-call-probe-2/transcripts.md)),
+the wake `reply_from_merchant` at 15:30. Its first decision used the merchant's reply (message 6)
+and asked the merchant when the customer can receive (message 7). The next five decisions in the
+same wake each said "a merchant reply woke the case, but it is not in the messages" and called
+`read_transcript`; the wake stopped on `step_limit` and `not_stuck` failed. Message 6 was in the
+view all along (it is within the last six messages, and `read_transcript` shows everything).
+**Likely cause (inference; the decision's input is not logged):** `tools.py` puts
+`"wake": {"reason": "reply from merchant"}` in every decision view of a wake
+(`CoordinationTools` view, around line 433), and the points decide loop in
+`investigation/agent.py` reuses that view after an action. Once WASEL's own question is the newest
+message in the merchant thread, "woken by a merchant reply" reads as a new reply that is missing.
+**Proposed fix (needs the owner's yes; app change):** after the first action of a wake, name the
+waking message by number and say it was already used (for example `"wake": {"reason": …,
+"message": 6, "handled": true}`), or drop the reason for later decisions in the same wake.
+**Tracing gap:** `spans.sqlite3` keeps each decision's answer but not its input, so the view
+cannot be read back; that is why this diagnosis is an inference.
+
+Decisions numbered: M196 (pin quote) and M197 (call not yet made, one wait, reminder keeps the
+request) in `stage4_coordination_discussion.md`. Confirmation replay of stories 3 and 6 on
+`ba16469` not run: it would take this task past the USD 0.10 standing allowance (USD 0.085 spent);
+it waits for the owner's yes.

@@ -26,6 +26,23 @@ the reviewer's session; these four are the story session's.
   budget 0 and `must_not_send` ("Pine Avenue", the new pin's coordinates) in its story file.
   Reason: every story play of 25 to 26 Nov before `eb8bc5c` graded the fallback model.
 
+## M196 and M197 — the pin quote and the call not yet made, 2026-11-26
+
+Owner (Moustafa): "Fixes 1 and 4 first", after the reviewer's review of the Luna replays of
+stories 3 and 6. App `b2c2235` and `602aafe` (reviewer's session).
+- **M196 — a pin quote may join lines or add a full stop.** The confirmed-pin check
+  (`evidence.py` `_confirmed_pin`) compares the quote and address without line breaks, links or a
+  closing full stop, and each refusal names the part that failed (quote, street address,
+  entrance, no link, several links, not a map link). Story 6 was refused four times on such a
+  quote and stalled; on `602aafe` the same quote passed first time.
+- **M197 — a call the driver has not made gets one wait, then a report.** On a rejected
+  cancellation the last driver's call to the customer is an `ask` (M193, points A3 or A6). When he
+  replies that he has not called, WASEL may wait once for the result, as for a try-again request
+  (`agent.py` `_result_asks`); when the wait ends, the investigating instructions say to report
+  that it asked and it was not done. The reminder during that wait keeps the request
+  (`base.py` `_remind`): a probe's reminder had told the driver no call was needed. Story 3 had
+  been handed to staff instead of reported.
+
 ## M195 — a report on a rejected cancellation never suggests a return, 2026-11-25
 
 Owner (Moustafa): "No, never suggest return", after two story 2 reports leaned toward cancelling
