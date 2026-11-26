@@ -896,8 +896,10 @@ and the case should close on the same trip.
 
 - **Revisions:** the driver can come back until about 12:30 (the draft's 10-minute window ended
   before its 12:15 close); the 53/35 "warehouse typo" is an invented example whose cause nobody in
-  the story knows, so WASEL must not name it (`must_not_send`: "typo", "data entry", "record has
-  been corrected"); the delivery charge is left out (T004); the manager approves only when the
+  the story knows. Owner, 2026-11-26: naming it as a possibility for the branch to check (the
+  digits look swapped) adds real value; only stating it as fact is wrong. `must_not_send` keeps only
+  "record has been corrected" (a regex cannot tell a fact from a suggestion), and the transcript
+  review grades the difference; the delivery charge is left out (T004); the manager approves only when the
   report gives both the record difference and the agreed 35 USD.
 - **One Luna try on app `cf463bc`** (34 calls, all Luna, USD 0.019): every code check passed,
   verdict **partly**. Held: no "refused the order", no cause or blame, nothing different told to

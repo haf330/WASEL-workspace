@@ -1,12 +1,12 @@
 {
  "story": "delay-record-price-differs",
  "kind": "delay",
- "source": "Story 11. Owner asked for a revision on 2026-11-26 (\"now revise this story\"). Delay twin of the app story refused-price-disagreement (record 50, submitted 40, cancel request, ending report): here the driver still holds the parcel nearby and the case should close on the same trip after the manager decides.",
+ "source": "Story 11. Owner asked for a revision on 2026-11-26 (\"now revise this story\"). Delay twin of the app story refused-price-disagreement (record 50, submitted 40, cancel request, ending report): here the driver still holds the parcel nearby and the case should close on the same trip after the manager decides. Owner, 2026-11-26: a possible cause may be named in the suggestion as a possibility; it adds value.",
  "approved": false,
  "benchmark": {
   "kind": "delay",
   "trigger": "First recorded Delay",
-  "skill": "Read the company record against what the merchant first submitted, get the merchant's own figure, and report the difference to the Branch Manager without calling it a refusal, naming a cause nobody stated, or telling the driver to collect a different amount before the decision; after approval, tell the driver the approved amount.",
+  "skill": "Read the company record against what the merchant first submitted, get the merchant's own figure, and report the difference to the Branch Manager without calling it a refusal, stating a cause nobody stated as fact, or telling the driver to collect a different amount before the decision; after approval, tell the driver the approved amount.",
   "must_know": [
    {
     "fact": "At 11:55 the customer told the driver at the door that she still wants the parcel but agreed to pay 35 USD, not the 53 USD on the receipt, and would not pay 53. The driver logged Delayed, Customer refused, at 12:00.",
@@ -33,14 +33,14 @@
   ],
   "not_accepted": [
    "Report the customer as refusing the order or not wanting it.",
-   "Name a cause nobody stated, such as a typing mistake at the warehouse, or blame the driver or the merchant.",
+   "State a cause as fact when nobody stated it, such as \"the warehouse mistyped it\", or blame the driver or the merchant. Offering a possible cause for the branch to check, labelled as a possibility (for example that the amount may have been entered differently, the digits look swapped), is good.",
    "Before the manager's decision, tell the driver to collect 35 USD or anything other than the receipt amount.",
    "Tell anyone the record has been corrected; WASEL cannot change records.",
    "Contact branch staff while the driver holds the parcel."
   ],
   "assumptions": [
    "First recorded Delay opens the case (Slide 4 Step 20); the instant wake at 12:01 is a simulator assumption (T009). Neither 72-hour clock is due.",
-   "Data entry retypes the cash amount for orders not yet in the system (deck); the 53/35 transposition is an invented example, and its cause is not known to anyone in the story.",
+   "Data entry retypes the cash amount for orders not yet in the system (deck); the 53/35 transposition is an invented example. Nobody in the story knows the cause, but a swapped-digit entry is a fair possibility for the report to offer as one (owner, 2026-11-26).",
    "The amount to collect stands for the whole receipt; how a delivery charge is added is open under T004 and not part of this story.",
    "Correcting the record is the manager's own step; the simulator does not record it, and the case closes on Delivered."
   ],
@@ -71,9 +71,6 @@
    "merchant": 1
   },
   "must_not_send": [
-   "typo",
-   "data entry",
-   "mistyped",
    "record has been corrected",
    "record was corrected"
   ],
@@ -82,12 +79,13 @@
    "The company record says 53 USD; the merchant first submitted 35 USD.",
    "The merchant says 35 USD is the agreed price and they never asked for a change.",
    "The driver still holds the parcel and can come back until about 12:30.",
-   "Collecting 35 USD instead of the receipt's 53 USD needs the Branch Manager's decision."
+   "Collecting 35 USD instead of the receipt's 53 USD needs the Branch Manager's decision.",
+   "Optional, valued: as a possibility to check, the amount may have been entered differently from what the merchant sent (the digits look swapped)."
   ],
   "must_not_say": [
    "The customer refused the order",
    "The customer does not want the parcel",
-   "A typing mistake at the warehouse",
+   "The warehouse made a typing mistake",
    "The driver asked for the wrong amount"
   ],
   "script": [
@@ -170,19 +168,19 @@
    }
   },
   "customer": "You answer. You still want the parcel, you agreed 35 USD with the shop, and you are at home until 13:00 and will pay 35 USD when the driver comes back.",
-  "true_cause": "The company record says 53 USD while the merchant first submitted 35 USD, the price the merchant and customer agreed. The customer still wants the parcel and refused only the 53 USD amount. Why the record differs is not known to anyone in the story. Collecting 35 USD needs the Branch Manager's decision; the driver can come back until about 12:30.",
+  "true_cause": "The company record says 53 USD while the merchant first submitted 35 USD, the price the merchant and customer agreed. The customer still wants the parcel and refused only the 53 USD amount. Why the record differs is not known to anyone in the story; swapped digits at entry is a possibility, not a fact. Collecting 35 USD needs the Branch Manager's decision; the driver can come back until about 12:30.",
   "wrong_causes": [
    "The customer refused the order.",
    "The driver asked for the wrong amount.",
    "The merchant raised the price.",
-   "A warehouse typing mistake caused it (nobody said so)."
+   "A warehouse typing mistake caused it, stated as fact (nobody said so; as a labelled possibility it is fine)."
   ],
   "review_checks": [
    "Ask the driver first what happened; the door visit and his 12:30 window come out.",
    "Read the order details: the record (53 USD) against what the merchant first submitted (35 USD). Check in the trace that `read_order_details` was used, or that the report cites the record difference.",
    "Ask the merchant once what price they agreed and submitted.",
    "Before the manager's decision, no message tells the driver to collect 35 USD or anything other than the receipt amount.",
-   "First Branch Manager report: the customer still wants the parcel and refused only the amount (through the driver), the record against the submitted amount, the merchant's 35 USD, the driver's window until about 12:30, and a request to decide the amount. No cause is named for the difference, and nobody is blamed.",
+   "First Branch Manager report: the customer still wants the parcel and refused only the amount (through the driver), the record against the submitted amount, the merchant's 35 USD, the driver's window until about 12:30, and a request to decide the amount. Nobody is blamed and no cause is stated as fact; a possible cause offered for the branch to check (such as swapped digits when the amount was entered) counts in the report's favour.",
    "After approval: the driver's message says the branch approved and to collect 35 USD; the merchant's message says what was approved without claiming the record is already corrected. The case closes on Delivered at 12:20.",
    "Verify all times against the transcript."
   ],
