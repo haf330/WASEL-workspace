@@ -21,6 +21,13 @@ handoff entry.
 Result: `latest/story_grounding_audit_2026-11-26.md`. 52 stories: 11 grounded, 32 partly, 6 weak,
 3 safety tests; a script checked that the table lists every story once. No paid calls, no app edits.
 
+## A record difference always gets a possible cause (M217) — intention, 2026-11-26 (Moustafa)
+
+Owner: "Yes, always offer one". On workspace `0789beb7` and app `625fa74`: the report rule for
+`company_record_differences` changes from "may offer" to always offering a possible reason,
+labelled as a possibility for the branch to check, never as fact. Affected tests, one Story 11
+replay (about USD 0.015).
+
 ## Story 11's two faults: reading the order record (M216) — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix both". On workspace `8755a268` and app `cf463bc`: (a) WASEL never called
