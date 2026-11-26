@@ -35,6 +35,15 @@ fixes story faults: fixed story 1's manager sheet and stale M193 check, and stor
 customer answer (offline load check passed). Story 2 verdict corrected to partly; five WASEL
 fixes and a budget question posted for the owner's yes. No app edits, no paid plays.
 
+## Wait, reminder and stalled-wake fixes (stories 1 and 7) — intention, 2026-11-26 (Moustafa)
+
+On workspace `612c9be4`-or-later and app `ba16469`, owner: "Yes, fix both". (a) keep a wait
+offered while the one wait for a step's result runs (story 1's early report); (b) the memory
+writer files a requested step's result under the request's point (story 7's needless reminder);
+(c) the wake view names the waking reply and marks it used (the reviewer's step-limit stall).
+Detached app worktree, tests, Luna replays of stories 1 and 7 (about USD 0.07, a re-run inside
+the standing allowance), then push; the reviewer checks the diff.
+
 ## Six app fixes and the model gate from the stories 3, 6, 7 replays — intention, 2026-11-26 (Moustafa)
 
 On workspace `a5800fb` and app `cc22603`, owner: "yes to all six, and add the model gate (work

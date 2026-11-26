@@ -1,5 +1,26 @@
 # Stage 4 coordination discussion
 
+## M204 to M206 — the wait, the reminder and the stalled wake, 2026-11-26
+
+Owner (Moustafa): "Yes, fix both", after the Luna replays of stories 1 and 7 and the reviewer's
+stall diagnosis. Each cause was read in the trace.
+- **M204 — the one wait for a call's result stays offered.** While the single wait for a step's
+  result (`step_result_wait`) runs on the driver's thread, another person's reply no longer
+  leaves WASEL without a wait to offer. Story 1: the driver said "I'll call now", the wait began,
+  the merchant's reply then left nothing to wait for, and the first report went out (saying no
+  time was known) before the call came back. Code only (`_reply_owed`).
+- **M205 — a call's result is filed under the request's own point.** The memory writer's
+  instruction says that a reply telling what came of a requested step (a call, even "no
+  answer") updates the point the request serves. Story 7: the writer filed "I called, no
+  answer" under another point, the request's point stayed open, WASEL took the result as still
+  owed and reminded the driver ("please call now") after he had answered.
+- **M206 — the wake view names the reply and marks it used.** A reply wake shows
+  `reply_message` (its number) and, from the second decision of the wake, a `handled` note.
+  Before, "reply from merchant" stayed in every decision; once WASEL's own question was the newest
+  merchant-thread message Luna read it as a reply missing from its view and re-read the
+  transcript until the step limit (reviewer's no-call probe, inferred; decision inputs are not
+  logged).
+
 ## M200 to M203 — four fixes from the Luna replays of stories 1, 3, 6 and 7, 2026-11-26
 
 Owner (Moustafa): "yes to all six, and add the model gate", after the replays of stories 3, 6 and
