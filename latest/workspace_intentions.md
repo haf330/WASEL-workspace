@@ -255,6 +255,13 @@ Result: the public Google batch, offline parser/bridge probe and 68 mocked tests
 recorded in the M191 discussion. Native intake is a channel change. Short-link lookup
 is viable as a bounded pilot, with point fidelity and model data handling still to verify.
 
+## Fix the refused delay decisions — intention, 2026-11-26 (haf330)
+
+Owner: "Yes, fix it". OpenAI and Azure refuse the coordination decide schema because a `$ref`
+field (`ConfirmedPin.source`) carries a description. Fix in the shared strict-schema builder
+(keep only `$ref`), add a test, run the offline suite and one paid late-parcel play (about
+USD 0.01). App base `4ef63e6`, workspace `8859a800`.
+
 ## Playground split view and story guide — intention, 2026-11-26 (haf330)
 
 Owner ("ok", after the proposal): one thread per person side by side, each with its own message
