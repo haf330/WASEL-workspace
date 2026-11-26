@@ -870,5 +870,5 @@ Luna, USD 0.017, every code check passed, verdict **partly**:
 - Still wrong: the short manager message says "the requested concierge handoff" without who
   asked and leaves out the Whish payment, so the manager held back once until WASEL's update gave
   both. M213's report line did not reach the short message. One try.
-- The replay ran on an uncommitted tree that also had the delay-card payment line; that line is
-  not committed (word limit, see M213), so the merchant question is not yet in the app.
+- The replay ran on an uncommitted tree with the delay-card payment line; the committed line in
+  app `2a06126` is shorter (same instruction), and that wording has not been replayed.

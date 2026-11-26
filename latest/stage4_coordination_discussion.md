@@ -13,11 +13,10 @@ concierge handover; trace read in the try's spans). App `69cb65b`.
   Code: `tools.person_language`, `base._language_problem`; prompt `write_message.md`.
 - **M213, who asked and payment another way.** A report names who asked for a requested change
   (who receives the parcel, the amount to collect, the address) and through whom. Prompt:
-  `write_report_points.md`. **Not committed:** the delay card line "when the customer paid
-  another way, ask the merchant what they received and what to collect, not what was agreed".
-  The delay investigating prompt was at 2,297 of the 2,300-word limit
-  (`test_investigation_instructions.py`), and the line adds 16 or more words. It was in the
-  replay below; it waits for the owner's choice of raising the limit or cutting other words.
+  `write_report_points.md`. On a delay, when someone says the customer paid another way, WASEL
+  asks the merchant what they received and what to collect, not what was agreed (delay card
+  `agreement`, app `2a06126`). Owner: "Raise limit to 2,320"; the stage-prompt word limit in
+  `test_investigation_instructions.py` went from 2,300 to 2,320 (delay investigating is 2,317).
 - **M214, approval in the closing.** A closing that asks someone to act says first that the
   branch approved it (no manager's words). A reply "only once the branch approves" to a request
   that did not say so is `unclear`, not a refusal. Prompts: `write_message.md`,

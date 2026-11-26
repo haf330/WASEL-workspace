@@ -13,8 +13,8 @@ Owner: "All three". Language from each person's latest words (a merchant who nev
 English and Arabic), reports name who asked for a change, a closing that asks someone to act
 says the branch approved it. Story 10 replay: every check passed, verdict partly (the short
 manager message still omits who asked and the Whish payment). The delay-card line for a payment
-made another way is **not committed**: the delay prompt is at 2,297 of the 2,300-word test limit;
-owner to choose. Tests: 1,091 affected passed before the last fixes, then the 4 failing files
+made another way followed in app `2a06126`, after the owner raised the prompt word limit to
+2,320 ("Raise limit to 2,320"; 134 affected tests passed). Tests: 1,091 affected passed before the last fixes, then the 4 failing files
 (122 tests) passed. Notes and decisions in `benchmark_story_review_coordination.md` and
 `stage4_coordination_discussion.md`.
 
