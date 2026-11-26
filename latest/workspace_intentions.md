@@ -255,6 +255,14 @@ Result: the public Google batch, offline parser/bridge probe and 68 mocked tests
 recorded in the M191 discussion. Native intake is a channel change. Short-link lookup
 is viable as a bounded pilot, with point fidelity and model data handling still to verify.
 
+## Playground split view and story guide — intention, 2026-11-26 (haf330)
+
+Owner ("ok", after the proposal): one thread per person side by side, each with its own message
+box; a thread lights up when the agent writes to it and shows when the agent is writing; a
+"what to try next" line; a short event line of company steps and cases with a link to the
+case; a Start fresh button. Keep the 30 shops. Offline tests and browser checks; the paid
+check of the three stories waits for the owner. App base `b45e467`, workspace `6d3a6e09`.
+
 ## Grader sign-in and playground (GA1–GA4) — intention, 2026-11-25 (haf330)
 
 Owner: "let's work on the sign in then and a polished playground inside the dashboard". On app
