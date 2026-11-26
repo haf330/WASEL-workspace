@@ -23,6 +23,10 @@ README, repo structure and app docs needed no change. Dashboard item statuses an
 Result (4), story C on `0255ed2`: partly, USD 0.006, all Luna, all checks passed. Day-name fault
 gone; the missing "no movement for more than 72 hours" and "use your branch access" remain.
 
+Result (3), diagnosis: the cancellation report rule says to suggest how to get a time but not
+from whom, and the "already asked" rule covers only WASEL. Proposed one-sentence fix waits for
+the owner (`benchmark_story_review_coordination.md`, last section).
+
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 
 On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of

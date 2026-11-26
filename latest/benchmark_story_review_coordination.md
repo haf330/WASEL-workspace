@@ -727,3 +727,20 @@ suggestion leans on the merchant for the time although the merchant said they do
   USD 0.006, 6 calls all Luna, all code checks passed, verdict **partly**. The day-name fault is
   gone ("then sent a follow-up") and the report says "WASEL asked". Still wrong: no word that
   nothing has moved for more than 72 hours, and "Use your branch access" again.
+
+## Diagnosis: the suggestion asks a person who said they do not know — 2026-11-26 (Moustafa)
+
+Owner "All five", job 3; written diagnosis only, no code change. Example: in no-call probe 4
+(app `0255ed2`) the merchant said "I don't know when they can receive it", yet the report's
+suggestion was "have the merchant obtain the customer's receiving time".
+- Cause (read in the prompts; one try, so an inference about Luna's reading). The cancellation
+  card's `report_plan` (`points/cards.json`) says only "When no time is known, suggest how the
+  branch can get a workable time for that attempt"; it does not say from whom. The general
+  suggestion rule (`write_report.md`, `suggestion`) forbids suggesting that *WASEL* ask someone
+  it already asked, but says nothing about the manager or branch asking them. So suggesting the
+  merchant breaks no written rule.
+- Proposed fix (needs the owner's yes): one sentence in `write_report.md` beside the "already
+  asked" rule: "Do not suggest getting a fact from someone whose words in this report say they do
+  not know it." And in the card: "with the parcel at the branch, the customer is reached through
+  the driver or the branch". Check: replay the probe once (about USD 0.02) and the offline report
+  tests. Word count of the decide prompt is not affected (report prompt only).
