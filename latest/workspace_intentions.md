@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Which benchmark stories are grounded in a real source — intention, 2026-11-26 (Moustafa)
+
+Owner: "yes check which stories are grounded" (outside search allowed). On workspace `85617991`
+and app `69cb65b` (no `WASEL/` edits; the staged app edit to `cards.json` is not this task's).
+Read-only audit: list each app story and `experiments/scorecard/new_stories/` story, find the
+company facts it relies on, and tag each with its source (company deck, route workbook, owner
+report with date, accepted decision, public outside evidence, or invented). Search public sources
+on Lebanon parcel delivery (cash on delivery, failed deliveries, cancellations) for evidence that
+supports or weakens a story. No paid model calls. Output: one audit file in `latest/`, a short
+handoff entry.
+
 ## Story 10's three WASEL faults (M212–M214) — intention, 2026-11-26 (Moustafa)
 
 Owner: "All three". On workspace `f8540851` and app `cf14870`: (1) language: code detects the
