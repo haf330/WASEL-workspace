@@ -19,6 +19,8 @@ transcript, write `verdicts.json`, and post findings in `benchmark_story_review_
 for a separate reviewer session. Story faults are fixed in the story files; WASEL faults wait
 for the owner's yes in chat. No app edits, no new company rules.
 
+Result: replayed once each on `cc22603` (USD 0.032, Luna decided every call); verdicts story 3 no, story 6 no, story 7 partly in `experiments/scorecard/runs/2026-11-26-stories-3-6-7/`; findings and proposed fixes posted in the review file. Nothing fixed yet.
+
 ## Story 7, old pin with unreachable customer and silent merchant — intention, 2026-11-25 (Moustafa)
 
 On workspace `1fe03ca` and app `c23fac4`, owner approved drafting the Delay

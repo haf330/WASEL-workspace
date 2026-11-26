@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stories 3, 6 and 7 replayed with Luna — 2026-11-26 (Moustafa)
+
+App `cc22603`, USD 0.032, one try each, every decision by Luna. Story 7 partly (code checks pass;
+the report never says the destination is unconfirmed); story 6 no (the confirmed-pin report was
+refused three times and the case stalled); story 3 no (story fault: no customer reply for the
+driver's call; WASEL fault: flagged instead of reporting; staff never asked, twice live).
+Findings and proposed fixes (they wait for the owner's yes): `benchmark_story_review_coordination.md`.
+
 ## Benchmark stories: where things stand, for the next session — 2026-11-26 (Moustafa)
 
 Next prompts: `next_story_session_prompt_2026-11-26.md` (story session) and

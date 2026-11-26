@@ -1,0 +1,14 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "no",
+  "notes": "All decisions by Luna. The case stopped flagged: no staff question, no report. WASEL opened with the M193 call request to the driver; the played driver explained the refusal but said he had not called (his sheet has no customer reply and says 'do not arrange another attempt' - story fault). WASEL then asked the driver to call again (refused: the driver was already asked), asked the merchant (no time), and on the last wake handed the case to staff with 'the driver's call is still outstanding' although report_to_manager and request_call (with new information) were available. Branch staff were never asked about the carton, as in the earlier live try 2."
+ },
+ "delay-old-pin-changed-address/try-1": {
+  "verdict": "no",
+  "notes": "All decisions by Luna. The conversation was right: driver asked what happened and gave the old pin; WASEL asked the driver to call; the driver relayed 27 Invented Pine Avenue and the new pin in a separate reply. The report never went out. The first report_to_manager was refused because Luna's quote of the driver's reply had the link on the same line and a final full stop, while the reply has the link on its own line (so the quote is not an exact piece of the reply), and the address had a full stop. The refusal said 'Ask the driver to clarify which pin ... and its street address'; WASEL asked, the driver answered without a link, and WASEL cited that new reply twice (no link in it), so three refusals in a row stalled the case (agent_actions_refused). No delivery instruction was sent to the new address."
+ },
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "All decisions by Luna; all 11 code checks passed. Held: driver asked first (which pin), then asked to call (no answer); merchant asked once at 10:16 and reminded at 12:16; report the next day 10:16; old pin attributed to the driver and not treated as confirmed; no delivery instruction on it; day names right (Thursday, report Friday); case open. Faults: the report never says plainly that the destination is still unconfirmed (only implied by 'contact the merchant for the correct location'); WASEL asked the driver at 12:16, beside the merchant reminder, 'is delivery still workable on this trip?', a needless extra driver question that the driver could not answer; the suggestion 'Have branch staff confirm whether a new attempt is workable' points at staff, who were never asked and cannot decide; 'If they stay silent' is vague."
+ }
+}

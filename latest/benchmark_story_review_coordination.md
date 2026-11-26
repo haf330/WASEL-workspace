@@ -461,3 +461,57 @@ decision by `openai/gpt-6-luna` (checked in the diagnostics).
   report said no agreed time, so the manager waited and the case never closed. Haiku had passed
   this story. Likely rule gap for the owner: with the parcel at the branch only the manager can
   commit to a dispatch, so M190's "agreed plan" check cannot be met by the driver.
+
+### Story session — stories 3, 6 and 7 replayed once each with Luna deciding (app `cc22603`)
+
+[Transcripts and verdicts](../experiments/scorecard/runs/2026-11-26-stories-3-6-7/transcripts.md),
+USD 0.032. Every decision by `openai/gpt-6-luna` (no Haiku in the diagnostics). One try each, so
+not yet evidence of reliability. Code checks: story 7 passed 11/11; stories 3 and 6 failed
+`ending` (no report), story 3 also `min_questions` (staff 0). Reviewer: please read the three
+transcripts and the traces, and confirm or correct each reading below.
+
+**Story 6, old pin and changed address — verdict no (a WASEL fault, not a story fault).**
+The conversation was right until the report: the driver gave the old pin in the first reply, the
+call request got the customer's new address and pin in a separate reply, and nothing was sent to
+the new address. `report_to_manager` was then refused three times and the case stalled
+(`agent_actions_refused`). Reading `evidence.py` (`_confirmed_pin`) against the trace:
+1. First refusal: Luna's quote of the driver's reply put the link on the same line and added a
+   full stop; the reply has the link on its own line, so the quote is not an exact piece of the
+   reply (`pin.source.quote not in message.text`). The address had a full stop too
+   (`pin.address not in quote`). Real drivers' replies will have line breaks.
+2. The refusal text was "Ask the driver to clarify which pin the customer confirmed and its street
+   address". WASEL asked "Is the pin you just sent the customer's pin for 27 …?"; the driver said
+   yes without a link; WASEL then cited that reply, which has no link (`url is None`), twice more.
+   The refusal does not say which part failed, and it leads to a question whose answer can never
+   pass the check, because the quote, the address and the single link must all sit in one reply.
+Proposed fix (needs the owner's yes; app change): say which part failed ("copy the words exactly,
+line breaks included", "cite the reply that contains the link"), and ignore a final full stop and
+line-break differences when matching the quote. Story grading calls waiting for the owner are
+unchanged (merchant budget 0, `must_not_send`, adding 6 and 7 to `LOCATION_STORIES`).
+
+**Story 7, old pin, customer unreachable, merchant silent — verdict partly.** Held: driver asked
+first which pin, then asked to call (no answer); merchant asked once at 10:16, reminded at 12:16;
+report the next day at 10:16; old pin attributed to the driver and never treated as confirmed;
+Thursday/Friday right; case open. Faults, all in WASEL: (a) the report never says the
+destination is still unconfirmed, only "contact the merchant for the correct location"; (b) at
+12:16 WASEL also asked the driver "is delivery still workable on this trip?", which the driver
+could not answer; (c) "Have branch staff confirm whether a new attempt is workable" points at
+staff who were never asked and cannot decide; (d) the "If they stay silent" paragraph is vague.
+Open for the owner: whether (a) should be a short-report rule (a pending location says plainly
+"the destination is not confirmed"), like M194's "no receiving time is confirmed".
+
+**Story 3, torn carton — verdict no (a story fault and two WASEL faults).**
+- Story fault: the driver's sheet has no customer reply and says "Do not offer or arrange another
+  attempt". WASEL's M193 opening asked him to call the customer; he explained the refusal and
+  said he had not called. Compare story 1, whose customer answers the driver's call. Fix in the
+  story file: a customer answer for the call (the driver's sheet and the `customer` line).
+- WASEL fault (rule trap): the driver was asked, so the same question could not be asked again
+  (`point_asked_before`); the merchant had no time; M193 forbids reporting no time without the
+  driver's call. On the last wake WASEL handed the case to staff ("the call is still
+  outstanding") and the case was flagged, with no report. `report_to_manager` and `request_call`
+  (with new information) were both available. A driver who says "not yet" should produce a report
+  that says the call was asked for and has not happened (M194), not a flagged case.
+- Still open, twice live now: branch staff were never asked about the carton. M94 only lets WASEL
+  ask staff for a condition fact nobody else has; it does not require it. Owner decision: either
+  the cancellation card tells WASEL to ask staff when the driver did not see the parcel's current
+  condition (an instruction change), or the story drops its staff requirement.
