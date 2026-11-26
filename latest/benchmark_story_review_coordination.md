@@ -685,3 +685,17 @@ yes (staff asked after the driver answered; the customer's condition kept in the
 story 6 yes (every code check incl. `location_first`, merchant budget 0 and `must_not_send`;
 pin report first try). [Transcripts](../experiments/scorecard/runs/2026-11-26-stories-3-6-on-ba16469/transcripts.md).
 One try each; this task's paid total is USD 0.106.
+
+### Reviewer — stall fix refined (`c085f34`) and no-call probe 3
+
+The story session's `94287b2` names the waking reply and marks it handled; `c085f34` (reviewer,
+on `d649ac6`, local, not pushed) marks it handled only after an action that is not a read and was
+not refused; points tests 41 passed. [Probe 3](../experiments/scorecard/runs/2026-11-26-fix-4-no-call-probe-3/transcripts.md),
+USD 0.014, all Luna, every code check passed, verdict partly:
+- Held: no stall; after "I haven't called them" one wait, then a report that the call was asked
+  for and not made and no time is known; no handoff, no return.
+- Reminder keeps the request but only says "I don't have an update yet"; it should ask again for
+  the call.
+- Report voice: "You asked the merchant… You asked the driver to call", written to the manager as
+  if the manager asked. Should be "WASEL asked". Report-writer fault (story session's files).
+- The merchant's timing question came only after the 24-hour wait, so the report took a day.

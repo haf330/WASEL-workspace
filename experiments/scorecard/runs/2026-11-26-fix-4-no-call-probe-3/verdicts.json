@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "partly",
+  "notes": "No-call probe 3 (old story 3 sheet, driver never calls), app c085f34 (local, on d649ac6), all 23 calls by Luna, every code check passed. Held: no stall (the waking-reply note); after 'I haven't called them' WASEL waited once (step_result_wait) and then reported: call asked for and not made, no time known, split seam from staff, contents unknown; no return; no handoff. The 2-hour reminder no longer withdraws the request but only says 'I don't have an update yet' instead of asking again for the call. Faults: the report speaks to the manager as if the manager asked ('You asked the merchant… You asked the driver to call'); the merchant's timing question came only after the 24-hour wait (12-04 15:31), so the report took a day."
+ }
+}
