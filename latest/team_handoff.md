@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Five checks while the owner was away — 2026-11-26 (Moustafa)
+
+Owner: "All five", each committed and pushed on its own. Paid runs USD 0.038, all Luna.
+- Documents: plan, Architecture and dashboard now list M196 to M209 (`4910c8a9`).
+- Story C on `0255ed2`: partly; day-name fault gone, the "72 hours" and "branch access" faults
+  remain (`3e179621`).
+- Diagnosis: the report suggests asking the merchant for a time after they said they do not
+  know, because no rule says from whom; one-sentence fix proposed (`5ca8d074`).
+- Stories 1 and 7 on `0255ed2`: story 1 yes; story 7 partly, new fault: the driver's call is
+  asked a day late, in the same minute as the report (`a28b492e`).
+- Full suite: 3,163 pass, 2 fail, both test faults (catalog pattern too broad; a `/` path check
+  on Windows). Waiting for the owner: the two test fixes, the suggestion fix, story 7's timing.
+
 ## Caution: the 38 older scorecard stories may be poorly approved — 2026-11-26 (Moustafa)
 
 Owner: "the 38 older stories might be poorly approved". Facts: all 38 story files in the app

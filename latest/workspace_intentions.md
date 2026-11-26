@@ -31,6 +31,12 @@ Result (5), stories 1 and 7 on `0255ed2`: USD 0.032, all Luna, all checks passed
 (was partly); story 7 partly, with a new fault (the driver's call asked a day late, in the same
 minute as the report).
 
+Result (1), full suite on `0255ed2` (Windows, 58 min, run twice): 3,163 pass, 2 fail, both test
+faults. `test_failure_catalog[job_stop]`: its `reason = "…" if` pattern catches the agent's
+report reason `order_change` (`agent.py` line 2330, since `32b375e`), not a job stop.
+`test_scorecard_parallel::test_a_try_is_plain_data…` checks `endswith("twin/try-2")`, always false
+with Windows `\` (since `2a859a1`). Not fixed; both wait for the owner's yes.
+
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 
 On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of
