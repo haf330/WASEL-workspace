@@ -1,5 +1,18 @@
 # Stage 4 coordination discussion
 
+## M215 — an order-change report's short message names the decision needed, 2026-11-26
+
+Owner (Moustafa): "Yes, fix it". Story 10's replay on the M212–M214 tree: the short manager
+message said "the requested concierge handoff" without who asked and without the Whish payment;
+both were in the full report (`decision_needed`, `customer_account`), and the manager held back.
+App `cf463bc`.
+- When a delay report's saved reason is `order_change`, the short message adds "Decision needed:"
+  from the report, between "What happened" and "Suggestion". Code: `agent.py`
+  `InvestigationReportTools._short`.
+- The points report rules: for an order change, `decision_needed` gives each requested change
+  with who asked and through whom, and the facts it rests on as each person stated them.
+  Prompt: `write_report_points.md`.
+
 ## M212–M214 — Story 10's three faults: language, who asked, approval in the closing, 2026-11-26
 
 Owner (Moustafa): "All three", after Story 10's first Luna play on `cf14870` (paid on Whish,

@@ -872,3 +872,13 @@ Luna, USD 0.017, every code check passed, verdict **partly**:
   both. M213's report line did not reach the short message. One try.
 - The replay ran on an uncommitted tree with the delay-card payment line; the committed line in
   app `2a06126` is shorter (same instruction), and that wording has not been replayed.
+
+### Story 10 — M215 short-message fix and replay — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix it". For an order-change report, the short manager message now carries the
+report's "Decision needed" part, which names each requested change with who asked and through
+whom. [Replay](../experiments/scorecard/runs/2026-11-26-story10-m215/transcripts.md), 20 calls
+all Luna, USD 0.012, every code check passed, verdict **yes**: the manager approved on the
+first message; merchant asked once what they received and what to collect (the committed
+payment line); Arabic to the merchant; the driver told the branch approved and agreed at once.
+One try, so not yet evidence of reliability.

@@ -1,0 +1,6 @@
+{
+ "delay-paid-direct-concierge/try-1": {
+  "verdict": "yes",
+  "notes": "M215 replay (uncommitted tree on app 2a06126, the committed short payment line included). 20 calls all openai/gpt-6-luna; USD 0.012; every code check passed. The short manager message now has 'Decision needed': the customer's concierge request passed on by the driver, the merchant's collect-nothing and 5 USD deduction request, and the merchant's 60 USD Whish statement; the manager approved on the first message. Merchant asked once ('What did you receive by Whish, and what amount should the driver collect?'), both messages to the merchant in Arabic (first one bilingual), the driver told 'The branch has approved this' and agreed at once, nothing promised before approval, closed on Delivered. Minor: 'around 1' copies the merchant's clock time without a.m./p.m.; the closing to the merchant is in formal Arabic, not Lebanese."
+ }
+}

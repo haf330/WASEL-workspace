@@ -1,0 +1,67 @@
+[
+ {
+  "story": "delay-paid-direct-concierge",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 20
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 13:01",
+    "text": "Order SIM-fff5595f0b834489ba81ffe1ff82a48c-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nI’m checking the delay. What happened on your trip when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nأتحقق من التأخير. ماذا حدث في رحلتك عندما حاولت التوصيل؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 13:01",
+    "text": "The details match my list. I rang on the 5th floor at 12:50, but nobody opened. At 12:55 I called the customer. She said she’s in a meeting until 19:00, sent 60 USD to the shop by Whish, and asked me to leave the parcel with the lobby concierge. I logged it as delayed, customer not at address, at 13:00. I still have the parcel. I can come back until about 13:30; undelivered parcels go back to the branch at 16:00. My receipt says collect 65 USD, so I need branch approval before leaving it with the concierge or collecting a different amount."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 13:01",
+    "text": "Order SIM-fff5595f0b834489ba81ffe1ff82a48c-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nThanks for the details. What did you receive by Whish, and what amount should the driver collect?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nشكراً على التفاصيل. ماذا استلمت عبر Whish، وما المبلغ الذي ينبغي على السائق تحصيله؟"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 13:01",
+    "text": "التفاصيل مظبوطة. وصلني 60 دولار عالـWhish حوالي الساعة 1. بدي الشوفير ما يقبض شي، واحسموا أجار التوصيل الـ5 دولار من حسابي. خلّيه يترك الطرد عند الناطور هلأ قبل ما يفل."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 13:02",
+    "text": "Order SIM-fff5595f0b834489ba81ffe1ff82a48c-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody opened when they rang, and the customer said she was in a meeting until 19:00. Those accounts explain the recorded reason, “Customer not at address.”\nDecision needed: Decide whether to approve the customer's request, passed on by the driver, to leave the parcel with the lobby concierge, and the merchant's request that the driver collect nothing and the $5 delivery fee be deducted from the merchant's account. The merchant says they received $60 by Whish around 1; the record says collect $65.\nSuggestion: Approve the lobby concierge handoff requested by the customer through the driver, and the merchant's request to collect nothing and deduct the $5 delivery fee from their account; then have the driver make the handoff before their stated 13:30 return limit, if you approve.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 13:02",
+    "text": "I approve. The merchant says they received $60 by Whish, and the customer asked for the parcel to be left with the lobby concierge. The driver should go back before 13:30, hand it to the concierge and collect nothing. Record the $5 delivery charge against the merchant’s account."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 13:02",
+    "text": "سيعود السائق قبل الساعة 1:30، وسيترك الطرد عند الناطور من دون تحصيل أي مبلغ. وسيُسجَّل رسم التوصيل البالغ 5 دولارات على حسابك. شكراً لك."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 13:02",
+    "text": "The branch has approved this. Please go back before 13:30, hand the parcel to the lobby concierge, and collect nothing. Thanks.\n\nWill you do this? Please reply."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 13:02",
+    "text": "Yes, I’ll go back before 13:30, leave the parcel with the concierge, and collect nothing."
+   }
+  ]
+ }
+]

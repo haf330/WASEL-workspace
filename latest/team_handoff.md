@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 10 short manager message fixed (M215, app `cf463bc`) — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix it". An order-change delay report's short message now carries "Decision
+needed" (who asked for each change, through whom, and the facts it rests on). Story 10 replay:
+every check passed, verdict **yes**, manager approved on the first message (USD 0.012, all Luna,
+one try). 281 investigation tests passed.
+
 ## Story 10's faults fixed (M212–M214, app `69cb65b`) — 2026-11-26 (Moustafa)
 
 Owner: "All three". Language from each person's latest words (a merchant who never wrote gets

@@ -27,6 +27,8 @@ Owner: "Yes, fix it". On workspace `c2df3c61` and app `2a06126`: the short manag
 say who asked for a requested change (through whom) and the facts it rests on (here the Whish
 payment), not only the full report. Affected tests, one Story 10 replay (about USD 0.02).
 
+Result: app `cf463bc`; 281 investigation tests passed; replay USD 0.012, verdict yes.
+
 ## Story 10's three WASEL faults (M212–M214) — intention, 2026-11-26 (Moustafa)
 
 Owner: "All three". On workspace `f8540851` and app `cf14870`: (1) language: code detects the
