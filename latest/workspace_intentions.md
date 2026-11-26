@@ -16,6 +16,10 @@ driver says he has not called, WASEL asks the merchant then, without waiting 24 
 call's result. App prompt and code edits, affected tests, one Luna replay of the probe (about
 USD 0.02). Decisions M207 to M209.
 
+Result: app `0255ed2` pushed. 238 affected tests pass; no full suite run. Luna replay
+`2026-11-26-no-call-probe-4` (USD 0.018, all 25 calls Luna, every check passed): yes, all three
+faults gone; report went out the same day at 17:32.
+
 
 
 

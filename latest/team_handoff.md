@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Three fixes from no-call probe 3 — 2026-11-26 (Moustafa)
+
+Owner: "lets fix these". App `0255ed2` pushed (M207 to M209): the report's "What WASEL tried"
+says "WASEL asked" (prompt plus a code rewrite of "you asked"/"your follow-up"); a reminder after
+"I haven't called" gets the request and asks for it again plainly; on a rejected cancellation the
+merchant is asked at the latest when the driver says he has not called. Luna replay on the old
+story 3 sheet: yes, USD 0.018, report the same day. 238 affected tests pass; no full suite.
+Minor left: the suggestion asked the merchant for the time although the merchant said they do not know.
+
 ## Reviewer: stories 3 and 6 right on the final build `ba16469` — 2026-11-26 (Moustafa, reviewer)
 
 Owner: "Yes, replay them". One Luna try each, USD 0.021, both yes with every code check passing.

@@ -1,5 +1,24 @@
 # Stage 4 coordination discussion
 
+## M207 to M209 — three fixes from no-call probe 3, 2026-11-26
+
+Owner (Moustafa): "lets fix these", for the three faults of the reviewer's no-call probe 3
+(old story 3 sheet, the driver never calls; app `c085f34`).
+- **M207 — "WASEL asked", never "You asked".** The report speaks to the Branch Manager as "you",
+  and the writer used that for WASEL's own requests ("You asked the driver to call", "your
+  follow-up"). The "What WASEL tried" instruction now says these are WASEL's, and code rewrites
+  "you asked / reminded / …" and "your follow-up / reminder / …" in that part to WASEL's
+  (`_wasel_voice`), in the short and the full report.
+- **M208 — the reminder asks again for the call.** After "I haven't called", the 2-hour reminder
+  only said "I don't have an update yet". The reminder writer now gets the request itself
+  (`request_to_repeat`, WASEL's last message to them) and is told to ask again, plainly, for it.
+- **M209 — the merchant is asked at the latest when the driver says he has not called.** M193
+  let WASEL ask the merchant "at the same time, or first"; in the probe it waited 24 hours for
+  the call's result first, so the report took a day. The cancellation card now says: ask the
+  merchant once, at the same time, first when something points to them, and at the latest when
+  the driver says they have not called, before waiting for the call. Card shortened to keep the
+  decide prompt within its 2,300-word limit.
+
 ## M204 to M206 — the wait, the reminder and the stalled wake, 2026-11-26
 
 Owner (Moustafa): "Yes, fix both", after the Luna replays of stories 1 and 7 and the reviewer's

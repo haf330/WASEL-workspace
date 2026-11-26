@@ -712,3 +712,13 @@ record, both 72-hour clocks due, but the branch staff contact never replies.
   two hours later, same day: a muddled day name); it does not say that no movement has been
   recorded for more than 72 hours; "use your branch access" assumes access.
 - One try; the story file needs no change. The day-name fault is the same kind as story 2's.
+
+### Three fixes from probe 3 (`0255ed2`) and no-call probe 4
+
+Owner: "lets fix these". M207 report voice, M208 reminder repeats the request, M209 merchant asked
+at the latest when the driver says he has not called (`stage4_coordination_discussion.md`).
+[Probe 4](../experiments/scorecard/runs/2026-11-26-no-call-probe-4/transcripts.md), USD 0.018,
+all Luna, every check passed, verdict yes: merchant asked at 15:31 with the call; the 17:31
+reminder says "Please call the customer now, ask when they can receive the parcel, and tell me
+what they say"; the report says "WASEL asked" and went out at 17:32 the same day. Minor: the
+suggestion leans on the merchant for the time although the merchant said they do not know.
