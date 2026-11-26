@@ -857,3 +857,18 @@ Owner: "yes revise it" after a 6/10 review of the pasted draft.
   decided" before re-asking with the approval.
 - **Not done:** no replay after the sheet fix; one try is not evidence of reliability. Fixes for
   (a)–(c) would be app changes and wait for the owner.
+
+### Story 10 — M212–M214 fixes and replay — 2026-11-26 (Moustafa)
+
+Owner: "All three". Decisions in `stage4_coordination_discussion.md` (M212 language, M213 who
+asked and payment another way, M214 approval in the closing).
+[Replay](../experiments/scorecard/runs/2026-11-26-story10-m212/transcripts.md), 25 calls all
+Luna, USD 0.017, every code check passed, verdict **partly**:
+- Fixed: the merchant's first message is English and Arabic and the closing is Arabic; the
+  merchant was asked what they received and what to collect (one question); the driver was told
+  "The branch has approved…" and agreed at once.
+- Still wrong: the short manager message says "the requested concierge handoff" without who
+  asked and leaves out the Whish payment, so the manager held back once until WASEL's update gave
+  both. M213's report line did not reach the short message. One try.
+- The replay ran on an uncommitted tree that also had the delay-card payment line; that line is
+  not committed (word limit, see M213), so the merchant question is not yet in the app.

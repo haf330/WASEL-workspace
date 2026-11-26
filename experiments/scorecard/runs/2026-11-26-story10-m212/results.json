@@ -1,0 +1,240 @@
+[
+ {
+  "story": "delay-paid-direct-concierge",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 2",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 2,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened when you tried to deliver?"
+      },
+      {
+       "to": "merchant",
+       "text": "The driver says the customer sent 60 USD by Whish. What did you receive, and what should the driver collect now?"
+      }
+     ],
+     "questions_to": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 2,
+      "branch_manager": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nWhat happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nThe driver says the customer sent 60 USD by Whish. What did you receive, and what should the driver collect now?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nيقول السائق إن الزبون أرسل 60 USD عبر Whish. ماذا استلمت، وماذا ينبغي أن يجمع السائق الآن؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody opened when they rang at 12:50. They later report the customer said they were in a meeting until 19:00; this explains the missed attempt, though it does not establish the customer’s exact whereabouts at 12:50.\nSuggestion: Please approve or decline the requested concierge handoff and the merchant’s proposed zero collection with the $5 fee deducted from its account before the driver’s 13:30 cutoff. The direct-delivery windows do not overlap: the customer is unavailable until 19:00, while the driver can return only until about 13:30.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe driver says the customer asked him to leave the parcel with the concierge in the lobby. The merchant confirmed, “I received $60 by Whish,” and asked, “Please leave the parcel with the concierge now.”"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nرح يترك السائق الطرد عند الناطور من دون ما يقبض شي، والفرع رح يحسم أجار التوصيل، 5 دولارات، من حسابك. شكراً."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch has approved leaving the parcel with the concierge and collecting nothing. Please leave it with the concierge and collect nothing. Thank you.\n\nWill you do this? Please reply."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody opened when they rang at 12:50. They later report the customer said they were in a meeting until 19:00; this explains the missed attempt, though it does not establish the customer’s exact whereabouts at 12:50.\nSuggestion: Please approve or decline the requested concierge handoff and the merchant’s proposed zero collection with the $5 fee deducted from its account before the driver’s 13:30 cutoff. The direct-delivery windows do not overlap: the customer is unavailable until 19:00, while the driver can return only until about 13:30.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nThe driver says the customer asked him to leave the parcel with the concierge in the lobby. The merchant confirmed, “I received $60 by Whish,” and asked, “Please leave the parcel with the concierge now.”"
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T11:01:09.786335+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nWhat happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "at": "2026-12-03T11:01:16.793858+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match my list. I rang the 5th floor at 12:50, but nobody opened. I called the customer at 12:55; she’s stuck in a meeting until 19:00 and said she sent 60 USD to the shop by Whish. She asked me to leave the parcel with the concierge in the lobby. I logged it delayed, customer not at address, at 13:00. I still have the parcel. My receipt says to collect 65 USD, so I need branch approval before leaving it with the concierge or collecting a different amount. I can come back until about 13:30; after that I’m moving to another zone, and I return undelivered parcels to the branch at 16:00."
+      },
+      {
+       "at": "2026-12-03T11:01:39.143574+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 636363\n• Address: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• Amount to collect: 65 USD\n\nThe driver says the customer sent 60 USD by Whish. What did you receive, and what should the driver collect now?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 636363\n• العنوان: Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut\n• المبلغ المطلوب: 65 USD\n\nيقول السائق إن الزبون أرسل 60 USD عبر Whish. ماذا استلمت، وماذا ينبغي أن يجمع السائق الآن؟"
+      },
+      {
+       "at": "2026-12-03T11:01:47.875147+00:00",
+       "who": "Merchant said",
+       "text": "إيه، التفاصيل مظبوطة. وصلني 60 دولار عالـWhish. خلي الشوفير ما يقبض شي، واحسموا الـ5 دولار أجار التوصيل من حسابي. يا ريت يترك الطرد مع الناطور هلأ قبل ما يفل."
+      },
+      {
+       "at": "2026-12-03T11:02:45.222393+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-342279eda4634eb698f369dd70dbc3cf-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody opened when they rang at 12:50. They later report the customer said they were in a meeting until 19:00; this explains the missed attempt, though it does not establish the customer’s exact whereabouts at 12:50.\nSuggestion: Please approve or decline the requested concierge handoff and the merchant’s proposed zero collection with the $5 fee deducted from its account before the driver’s 13:30 cutoff. The direct-delivery windows do not overlap: the customer is unavailable until 19:00, while the driver can return only until about 13:30.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T11:02:47.950927+00:00",
+       "who": "Branch Manager said",
+       "text": "I need the report to state that the $60 was paid to the merchant on Whish and that the customer or merchant asked for the parcel to be left with the concierge before I can approve."
+      },
+      {
+       "at": "2026-12-03T11:03:05.251705+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe driver says the customer asked him to leave the parcel with the concierge in the lobby. The merchant confirmed, “I received $60 by Whish,” and asked, “Please leave the parcel with the concierge now.”"
+      },
+      {
+       "at": "2026-12-03T11:03:12.454905+00:00",
+       "who": "Branch Manager said",
+       "text": "Approved. The driver can leave it with the concierge, collect nothing, and the branch can charge the $5 delivery fee to the merchant’s account."
+      },
+      {
+       "at": "2026-12-03T11:03:25.917692+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nرح يترك السائق الطرد عند الناطور من دون ما يقبض شي، والفرع رح يحسم أجار التوصيل، 5 دولارات، من حسابك. شكراً."
+      },
+      {
+       "at": "2026-12-03T11:03:29.729322+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch has approved leaving the parcel with the concierge and collecting nothing. Please leave it with the concierge and collect nothing. Thank you.\n\nWill you do this? Please reply."
+      },
+      {
+       "at": "2026-12-03T11:03:35.302105+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I’ll go back before about 13:30, leave the parcel with the concierge and collect nothing."
+      }
+     ],
+     "agent_usd": "0.016212380",
+     "people_usd": "0.001075900",
+     "details_reads": 0,
+     "hours": 0.98,
+     "models": {
+      "openai/gpt-6-luna": 25
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.017288280",
+   "0.017288280"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

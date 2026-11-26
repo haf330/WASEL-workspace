@@ -1,5 +1,28 @@
 # Stage 4 coordination discussion
 
+## M212–M214 — Story 10's three faults: language, who asked, approval in the closing, 2026-11-26
+
+Owner (Moustafa): "All three", after Story 10's first Luna play on `cf14870` (paid on Whish,
+concierge handover; trace read in the try's spans). App `69cb65b`.
+- **M212, language.** A person's language is the language of their latest words to us; a
+  merchant's cancellation rejection counts as their words. Before they wrote, every message is
+  English and Arabic (this supersedes "the merchant's language is always known", which sent a
+  delay case's merchant English only). A writer whose `text` is not Arabic for a person who wrote
+  Arabic, or who gives no Arabic copy while the language is unknown, is sent back to rewrite; a
+  decider's question to an Arabic writer in English is translated. The writer gets `write_in`.
+  Code: `tools.person_language`, `base._language_problem`; prompt `write_message.md`.
+- **M213, who asked and payment another way.** A report names who asked for a requested change
+  (who receives the parcel, the amount to collect, the address) and through whom. Prompt:
+  `write_report_points.md`. **Not committed:** the delay card line "when the customer paid
+  another way, ask the merchant what they received and what to collect, not what was agreed".
+  The delay investigating prompt was at 2,297 of the 2,300-word limit
+  (`test_investigation_instructions.py`), and the line adds 16 or more words. It was in the
+  replay below; it waits for the owner's choice of raising the limit or cutting other words.
+- **M214, approval in the closing.** A closing that asks someone to act says first that the
+  branch approved it (no manager's words). A reply "only once the branch approves" to a request
+  that did not say so is `unclear`, not a refusal. Prompts: `write_message.md`,
+  `read_follow_through.md`.
+
 ## M211 — the driver's call is not blocked, and no ask goes out with the report, 2026-11-26
 
 Owner (Moustafa): "Yes, fix story 7". Traced in story 7 on `0255ed2` (spans of the try): on

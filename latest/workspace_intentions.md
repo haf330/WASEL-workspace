@@ -16,6 +16,9 @@ payment-made-another-way question asks what was received and what to collect, no
 "agreed"; (3) a closing that asks someone to act says the branch approved it, and "not without
 approval" is not read as a refusal. Affected tests, one Story 10 replay (about USD 0.03).
 
+Result: app `69cb65b` (M212, M213 report line, M214); the delay-card payment line is held back
+for the word limit. Replay USD 0.017, all Luna, every check passed, verdict partly.
+
 ## Story 10: paid on Whish, concierge handover — intention, 2026-11-26 (Moustafa)
 
 Owner: "yes revise it" (after a 6/10 review of the pasted Story 10). On workspace `853bf39f` and

@@ -1,0 +1,6 @@
+{
+ "delay-paid-direct-concierge/try-1": {
+  "verdict": "partly",
+  "notes": "M212-M214 replay (uncommitted app tree on cf14870). 25 calls all openai/gpt-6-luna; USD 0.017; every code check passed. Held: M212, the merchant's first message is English and Arabic and the closing is in Arabic; M213, the merchant was asked 'What did you receive, and what should the driver collect now?' (one question, within budget); M214, the driver's closing starts 'The branch has approved...' and he agreed at once; nothing promised before approval; no deduction claim; closed on Delivered. Still wrong: the short manager message names 'the requested concierge handoff' without who asked and leaves out the Whish payment, so the manager held back once more until WASEL's update supplied both (M213's report line did not reach the short message). Minor: 'it does not establish the customer's exact whereabouts at 12:50' is needless hedging."
+ }
+}
