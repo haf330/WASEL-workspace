@@ -1,5 +1,12 @@
 # Stage 4 coordination discussion
 
+## M217 — a record difference always gets one possible cause, 2026-11-26
+
+Owner (Moustafa): "Yes, always offer one" (supersedes M216's "may offer"). For each
+`company_record_differences` entry the report gives, in `record_errors`, one possible reason,
+labelled as a possibility for the branch to check, never as fact. Prompt:
+`write_report_points.md`. App `215758d`.
+
 ## M216 — the report reads the order record; a manager task may read it, 2026-11-26
 
 Owner (Moustafa): "Yes, fix both", after Story 11's first play on `cf463bc`: the decider never

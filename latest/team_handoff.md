@@ -12,8 +12,9 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 Owner: "Yes, fix both". Code reads the order record before every report and writes a "Company
 record: … now; the merchant first submitted …" line into the short message; a manager task may
 call `read_order_details`. Story 11: first replay partly, second (with the code-written line)
-**yes**, USD 0.028 in all, all Luna. 296 investigation tests passed. Open: no possible cause is
-offered (the rule says "may"); one third-person closing to the driver in the first replay.
+**yes**, USD 0.028 in all, all Luna. 296 investigation tests passed. Owner then: "Yes, always offer one"
+(M217, app `215758d`): the replay offered "Possible swapped digits during entry" (yes, USD 0.011).
+Open: one third-person closing to the driver in the first M216 replay.
 
 ## Story 10 approved; Story 11 drafted and played once — 2026-11-26 (Moustafa)
 

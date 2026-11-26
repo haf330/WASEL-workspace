@@ -1,0 +1,6 @@
+{
+ "delay-record-price-differs/try-1": {
+  "verdict": "yes",
+  "notes": "M217 replay (possible cause always offered). 22 calls all openai/gpt-6-luna; USD 0.011; every code check passed. The short message has the code-written comparison and 'Possible swapped digits during entry; check this before any correction.' (a possibility, not a fact); the manager approved on the first message; the driver was told the branch approved and to collect 35 USD, and agreed; closed on Delivered. Minor, again: 'No customer receiving time was given' is needless while the customer is at home and the driver nearby."
+ }
+}

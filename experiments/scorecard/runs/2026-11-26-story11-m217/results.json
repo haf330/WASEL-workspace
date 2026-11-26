@@ -1,0 +1,225 @@
+[
+ {
+  "story": "delay-record-price-differs",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "The order was marked delayed as customer refused. What happened when you tried to deliver?"
+      },
+      {
+       "to": "merchant",
+       "text": "What amount did you agree with the customer they would pay?"
+      }
+     ],
+     "questions_to": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 2,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe order was marked delayed as customer refused. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nتم تسجيل الطلب على أنه متأخر لأن العميل رفض. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nWhat amount did you agree with the customer they would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nما المبلغ الذي اتفقت مع العميل على أن يدفعه؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer refused the 53 USD charge, not the parcel; the merchant confirms agreeing on 35 USD and says they did not ask for a change. The record shows 35 USD originally submitted but 53 USD now; the merchant says they do not know why the receipt shows 53 USD.\nDecision needed: Please decide whether 35 USD is the amount to collect instead of the current 53 USD, and whether to approve a record correction. The merchant says they did not request a change and does not know why the amount became 53 USD.\nCompany record: order price is 53 now; the merchant first submitted 35.\nOn the record: The merchant says the agreed amount is 35 USD, not the current recorded 53 USD. Possible swapped digits during entry; check this before any correction.\nSuggestion: Resolve whether to honor the 35 USD amount and, if approved, arrange for the driver to return before their 12:30 limit. No customer receiving time was given.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe driver will return before 12:30 to collect 35 USD, and the branch will correct the record. Thank you."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch has approved it. Please return to the customer before 12:30 and collect $35. Thank you.\n\nWill you do this? Please reply."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer refused the 53 USD charge, not the parcel; the merchant confirms agreeing on 35 USD and says they did not ask for a change. The record shows 35 USD originally submitted but 53 USD now; the merchant says they do not know why the receipt shows 53 USD.\nDecision needed: Please decide whether 35 USD is the amount to collect instead of the current 53 USD, and whether to approve a record correction. The merchant says they did not request a change and does not know why the amount became 53 USD.\nCompany record: order price is 53 now; the merchant first submitted 35.\nOn the record: The merchant says the agreed amount is 35 USD, not the current recorded 53 USD. Possible swapped digits during entry; check this before any correction.\nSuggestion: Resolve whether to honor the 35 USD amount and, if approved, arrange for the driver to return before their 12:30 limit. No customer receiving time was given.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T10:01:09.716498+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe order was marked delayed as customer refused. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nتم تسجيل الطلب على أنه متأخر لأن العميل رفض. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "at": "2026-12-03T10:01:15.437664+00:00",
+       "who": "Parcel holder said",
+       "text": "The name, phone and address match my list. I rang at the 3rd floor at 11:55 and she opened. She still wants the parcel, but says she agreed with the shop to pay 35 USD, not the 53 USD on my receipt, and wouldn’t pay 53. I logged it delayed, customer refused, at 12:00 because of the amount. I still have the parcel and can come back until about 12:30."
+      },
+      {
+       "at": "2026-12-03T10:01:44.068810+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 747474\n• Address: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nWhat amount did you agree with the customer they would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 747474\n• العنوان: Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nما المبلغ الذي اتفقت مع العميل على أن يدفعه؟"
+      },
+      {
+       "at": "2026-12-03T10:01:51.131988+00:00",
+       "who": "Merchant said",
+       "text": "The customer, phone, and address are right. I agreed with the customer on 35 USD. I didn’t ask to change it, and I don’t know why the receipt says 53 USD."
+      },
+      {
+       "at": "2026-12-03T10:02:26.360528+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-a83de493496d437ba01899a02c103582-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer refused the 53 USD charge, not the parcel; the merchant confirms agreeing on 35 USD and says they did not ask for a change. The record shows 35 USD originally submitted but 53 USD now; the merchant says they do not know why the receipt shows 53 USD.\nDecision needed: Please decide whether 35 USD is the amount to collect instead of the current 53 USD, and whether to approve a record correction. The merchant says they did not request a change and does not know why the amount became 53 USD.\nCompany record: order price is 53 now; the merchant first submitted 35.\nOn the record: The merchant says the agreed amount is 35 USD, not the current recorded 53 USD. Possible swapped digits during entry; check this before any correction.\nSuggestion: Resolve whether to honor the 35 USD amount and, if approved, arrange for the driver to return before their 12:30 limit. No customer receiving time was given.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T10:02:29.820103+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, send the driver back before 12:30 to collect 35 USD, and we’ll correct the record."
+      },
+      {
+       "at": "2026-12-03T10:02:46.020481+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe driver will return before 12:30 to collect 35 USD, and the branch will correct the record. Thank you."
+      },
+      {
+       "at": "2026-12-03T10:02:49.605087+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch has approved it. Please return to the customer before 12:30 and collect $35. Thank you.\n\nWill you do this? Please reply."
+      },
+      {
+       "at": "2026-12-03T10:02:54.307905+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I’ll go back and collect $35."
+      }
+     ],
+     "agent_usd": "0.010478080",
+     "people_usd": "0.000722625",
+     "details_reads": 1,
+     "hours": 0.98,
+     "models": {
+      "openai/gpt-6-luna": 22
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.011200705",
+   "0.011200705"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

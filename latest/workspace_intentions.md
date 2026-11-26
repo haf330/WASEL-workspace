@@ -28,6 +28,8 @@ Owner: "Yes, always offer one". On workspace `0789beb7` and app `625fa74`: the r
 labelled as a possibility for the branch to check, never as fact. Affected tests, one Story 11
 replay (about USD 0.015).
 
+Result: app `215758d`; 39 prompt and report tests passed; replay USD 0.011, verdict yes.
+
 ## Story 11's two faults: reading the order record (M216) — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix both". On workspace `8755a268` and app `cf463bc`: (a) WASEL never called

@@ -922,3 +922,7 @@ Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
   comparison line), USD 0.012, **yes**: the manager approved on the first message, the driver was
   asked with the approval and agreed, closed on Delivered. Minor: no possible cause offered (the
   rule says "may"); a needless "confirm when the customer can receive".
+- [M217 replay](../experiments/scorecard/runs/2026-11-26-story11-m217/transcripts.md) (app `215758d`),
+  USD 0.011, **yes**: "Possible swapped digits during entry; check this before any correction."
+  in the short message; the manager approved on the first message. Minor, again: "No customer
+  receiving time was given".
