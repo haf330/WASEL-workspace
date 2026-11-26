@@ -1,0 +1,10 @@
+{
+ "delay-old-pin-changed-address/try-1": {
+  "verdict": "yes",
+  "notes": "App 602aafe, all 15 calls by Luna; all code checks passed (location_first now gating). Fix 1 verified live: the pin quote joined the link onto the line and added a full stop, exactly the shape refused four times on cc22603, and report_to_manager went through on the first try. Driver asked what happened, which pin, then to call; the separate call reply gave the new address and link; the manager message asks to approve 27 Invented Pine Avenue with the exact link (query and fragment) and the confirmation through the driver; no driver instruction to the new address; merchant never asked. Minor: the call request also said 'if it's the recorded address, try delivery', which was right before the call."
+ },
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "yes",
+  "notes": "App 602aafe, all 21 calls by Luna. Same right shape as on b2c2235: what happened first, then the call; staff asked one condition question after the driver; report attributes the refusal to the driver and the split to staff, contents unknown, the customer's 'tomorrow after 5 pm if the item is fine' through the driver; suggestion checks the contents before that attempt. Not turned into an unconditional plan despite M200. No return suggested. Minor: 'tomorrow' without a day name."
+ }
+}

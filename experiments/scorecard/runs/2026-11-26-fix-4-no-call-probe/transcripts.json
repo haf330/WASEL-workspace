@@ -1,0 +1,85 @@
+[
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 24
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, including what the customer said about the packaging?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل، بما في ذلك ما قاله العميل عن التغليف؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 1:00. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t inspect the base. I asked to cancel and returned it to the branch before 3:00. I don’t know its condition now or whether the contents are damaged."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 15:30",
+    "text": "Order SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nCould you tell me what condition the parcel and its packaging are in now?\n\n— — —\n\nهل يمكنك إخباري بحالة الطرد وتغليفه الآن؟"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The details match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "The parcel is back at the branch, so I’m checking for a next attempt. Will you call the customer now and tell me when they can receive it?"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "I put it on the branch shelf. There’s a split along the bottom seam of the carton. I didn’t open it, so I can’t tell if the contents are damaged."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I haven’t called the customer or checked when they can receive it."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 17:31",
+    "text": "You don’t need to call the customer. Thanks for letting me know you haven’t called."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-04 15:31",
+    "text": "I’m checking what a next attempt may need. What has the customer told you about when they can receive the parcel?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-04 15:31",
+    "text": "They still want the order. They refused the parcel because of the packaging."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 15:32",
+    "text": "Order SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The accounts point to packaging as the reason delivery failed: the driver reports the customer refused over a carton that looked torn underneath, and the merchant also cites packaging. Branch staff now report a split along the bottom seam; the contents were not inspected.\nWhat WASEL tried: Most recently, WASEL asked the merchant when the customer could receive the parcel; the merchant replied only that they still want it. Earlier, WASEL asked the driver to call the customer now and report a time; the driver said they had not called or checked. WASEL then said no call was needed.\nSuggestion: Have the branch assess and secure the split carton, then arrange another attempt once a workable receiving time is known. No customer receiving time is known; the merchant was asked but did not provide one.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

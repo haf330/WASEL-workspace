@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Reviewer: fixes 1 and 4 in the app (`b2c2235`, `602aafe`) — 2026-11-26 (Moustafa, reviewer)
+
+Owner: "Fixes 1 and 4 first". Pin quotes may join lines or add a full stop, and each refusal
+names the failed part (story 6 passed live on `602aafe`). On a rejected cancellation the driver's
+call gets one wait when he says he has not called, then a report (two probes); the reminder
+during that wait keeps the request (offline test only). USD 0.085, all Luna. 304 affected tests
+pass; no full suite run. Both commits are in the main app checkout on top of the story session's
+`b68a75f`, not pushed yet (the story session pushes after its replays). Details:
+`benchmark_story_review_coordination.md`, last section.
+
 ## Reviewer: Luna replays checked, two story files fixed — 2026-11-26 (Moustafa, reviewer)
 
 All six Luna plays read with their traces; every decision was Luna. Verdicts confirmed except

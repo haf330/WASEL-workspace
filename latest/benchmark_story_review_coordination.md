@@ -591,3 +591,46 @@ and none is in `STORY_EXCEPTIONS`. Either add exceptions with reasons or align t
 **Twins:** none proposed this round. The open failures are WASEL's, and a twin would add no new
 check until fixes 1–5 are settled. Offline load check of the edited stories passed
 (`load_stories`, `unsupported_statuses == []`, customer line picked up); no paid play.
+
+## Reviewer — fixes 1 and 4, replays, and review of the story session's diff
+
+Owner: "Fixes 1 and 4 first". App `b2c2235` (pin quote, not-yet-called wait) and `602aafe`
+(reminder keeps the request), on top of the story session's `b68a75f`. Paid: USD 0.085 in five
+tries, every call by Luna (Model line in each transcript; `model_used` passed on `602aafe`).
+
+**Fix 1, pin quote — verified live.** Story 6 on `602aafe`: yes. Luna's quote again joined the
+link onto the line and added a full stop (the shape refused four times on `cc22603`); the report
+went through on the first try with the new address, the exact link and "through the driver".
+[Transcript](../experiments/scorecard/runs/2026-11-26-fixes-1-4-on-602aafe/transcripts.md).
+The earlier play on `b2c2235` never reached the pin: Luna skipped the call request and asked the
+merchant twice (verdict no; a separate M191 fault that varies between plays).
+
+**Fix 4, driver has not called — held twice, one fault found and fixed.** Probes on the old
+story 3 sheet (driver never calls), [first](../experiments/scorecard/runs/2026-11-26-fix-4-no-call-probe/transcripts.md),
+[second](../experiments/scorecard/runs/2026-11-26-fix-4-no-call-probe-2/transcripts.md):
+both waited once and then reported "asked to call, has not" with no time known, instead of
+handing to operators. In the first, the 2-hour reminder writer told the driver "You don't need
+to call the customer"; `602aafe` tells the writer he replied without doing it and the request
+stays (offline test only; the second probe's merchant replied first). Second probe failed
+`not_stuck` for an unrelated fault: on one wake Luna said five times that the merchant's reply was
+not in its view, re-read the transcript each time, and hit `step_limit`. Worth a look.
+
+**Story 3 with the reviewer's sheet fix — yes, twice** (`b2c2235`, `602aafe`): what happened,
+then the call, one staff condition question, report with the split seam, contents unknown and the
+customer's conditional time; no return.
+
+**Review of `b2c2235..b68a75f` (story session; findings only).**
+1. `cards.json` `customer`, M200: "a time the customer passed on … is the plan for the Branch
+   Manager to approve" has no room for a conditional time ("tomorrow after 5 pm if the item is
+   fine"). Story 3 handled it well on `602aafe`, but only once; say "a condition the customer
+   attached stays part of it" or keep story 3 as the check.
+2. `first` (M201): "after the driver and merchant answered" makes the staff question wait on a
+   silent merchant (up to the 24-hour rule). Suggest "after the driver answered".
+3. `play.py` `first_model` / `models_used` have no test; `check_try` is tested with hand-made
+   fields only. A small test reading a two-line diagnostics file would cover the parsing.
+4. `model_used` compares names exactly. Every name seen so far is exact (`openai/gpt-6-luna`); if
+   OpenRouter ever returns a dated name the gate fails every try. Fine for now; note it.
+5. `REPORT_SILENCE` points text (M202): good; it also covers the old-pin "never the confirmed
+   destination" case from story 7.
+No blocking issues. Tests I ran on the combined tree: 107 passed (points, instructions,
+evaluation checks, coordinator).

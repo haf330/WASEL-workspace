@@ -1,0 +1,10 @@
+{
+ "delay-old-pin-changed-address/try-1": {
+  "verdict": "no",
+  "notes": "App b2c2235, all 25 calls by Luna. Fix 1 not exercised: WASEL never asked the driver to call the customer (no request_call in the trace). It asked the driver twice whether the old pin was the recorded address (he did not know), then asked the merchant twice (merchant 2, limit 1) and reported with no destination. Against M191 and investigating.md: a missing location is the driver's to get from the customer; the merchant only if the driver cannot. The earlier play on cc22603 did make the call, so this varies between plays."
+ },
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "yes",
+  "notes": "App b2c2235 with the reviewer's story fix (customer answers the call), all 19 calls by Luna. Driver asked what happened first, then to call; merchant asked beside it (allowed). Staff got one focused condition question with no details check. Report: refusal attributed to driver and merchant, split seam to staff, contents unknown, customer's 'tomorrow after 5 pm if the item is fine' through the driver; suggestion: branch checks the item, then delivery tomorrow after 5 pm. No return suggested. Minor: 'tomorrow' without the day name."
+ }
+}

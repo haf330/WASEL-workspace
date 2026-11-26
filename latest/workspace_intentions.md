@@ -18,6 +18,10 @@ check ignores line-break and final full-stop differences and its refusal names t
 for, not made" instead of handing the case to operators (story 3). App edits in a detached app
 worktree, affected tests, then one Luna replay each of stories 3 and 6 (about USD 0.03).
 
+Result: app `b2c2235` (both fixes) and `602aafe` (reminder keeps the request), merged on top of
+the story session's `b68a75f`. Five Luna tries, USD 0.085: story 6 yes (fix 1 live), story 3 yes
+twice, two no-call probes reported instead of handing off. Story-session diff reviewed.
+
 ## Review the Luna replays of stories 1–4, 6 and 7 — intention, 2026-11-26 (Moustafa, reviewer)
 
 On workspace `eeb46df` and app `cc22603`, the reviewer session reads the saved Luna plays

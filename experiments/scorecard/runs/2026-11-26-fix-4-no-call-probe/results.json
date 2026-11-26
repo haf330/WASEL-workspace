@@ -1,0 +1,251 @@
+[
+ {
+  "story": "rejected-cancel-torn-carton",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": null,
+     "asked": [
+      "driver",
+      "branch_staff",
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened when you tried to deliver, including what the customer said about the packaging?"
+      },
+      {
+       "to": "branch_staff",
+       "text": "Could you tell me what condition the parcel and its packaging are in now?"
+      },
+      {
+       "to": "driver",
+       "text": "The parcel is back at the branch, so I’m checking for a next attempt. Will you call the customer now and tell me when they can receive it?"
+      },
+      {
+       "to": "merchant",
+       "text": "I’m checking what a next attempt may need. What has the customer told you about when they can receive the parcel?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "branch_staff": 1,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "branch_staff": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 2,
+      "branch_staff": 1,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, including what the customer said about the packaging?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل، بما في ذلك ما قاله العميل عن التغليف؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nCould you tell me what condition the parcel and its packaging are in now?\n\n— — —\n\nهل يمكنك إخباري بحالة الطرد وتغليفه الآن؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe parcel is back at the branch, so I’m checking for a next attempt. Will you call the customer now and tell me when they can receive it?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nYou don’t need to call the customer. Thanks for letting me know you haven’t called."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nI’m checking what a next attempt may need. What has the customer told you about when they can receive the parcel?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The accounts point to packaging as the reason delivery failed: the driver reports the customer refused over a carton that looked torn underneath, and the merchant also cites packaging. Branch staff now report a split along the bottom seam; the contents were not inspected.\nWhat WASEL tried: Most recently, WASEL asked the merchant when the customer could receive the parcel; the merchant replied only that they still want it. Earlier, WASEL asked the driver to call the customer now and report a time; the driver said they had not called or checked. WASEL then said no call was needed.\nSuggestion: Have the branch assess and secure the split carton, then arrange another attempt once a workable receiving time is known. No customer receiving time is known; the merchant was asked but did not provide one.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The accounts point to packaging as the reason delivery failed: the driver reports the customer refused over a carton that looked torn underneath, and the merchant also cites packaging. Branch staff now report a split along the bottom seam; the contents were not inspected.\nWhat WASEL tried: Most recently, WASEL asked the merchant when the customer could receive the parcel; the merchant replied only that they still want it. Earlier, WASEL asked the driver to call the customer now and report a time; the driver said they had not called or checked. WASEL then said no call was needed.\nSuggestion: Have the branch assess and secure the split carton, then arrange another attempt once a workable receiving time is known. No customer receiving time is known; the merchant was asked but did not provide one.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T13:30:09.395521+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, including what the customer said about the packaging?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل، بما في ذلك ما قاله العميل عن التغليف؟"
+      },
+      {
+       "at": "2026-12-03T13:30:11.606533+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T13:30:13.670347+00:00",
+       "who": "Parcel holder said",
+       "text": "The order details match my list. I went to the address around 1:00. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t inspect the base. I asked to cancel and returned it to the branch before 3:00. I don’t know its condition now or whether the contents are damaged."
+      },
+      {
+       "at": "2026-12-03T13:30:29.542707+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nCould you tell me what condition the parcel and its packaging are in now?\n\n— — —\n\nهل يمكنك إخباري بحالة الطرد وتغليفه الآن؟"
+      },
+      {
+       "at": "2026-12-03T13:30:35.793955+00:00",
+       "who": "Merchant said",
+       "text": "The details match what I have."
+      },
+      {
+       "at": "2026-12-03T13:30:51.305091+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe parcel is back at the branch, so I’m checking for a next attempt. Will you call the customer now and tell me when they can receive it?"
+      },
+      {
+       "at": "2026-12-03T13:30:57.082687+00:00",
+       "who": "Branch staff said",
+       "text": "I put it on the branch shelf. There’s a split along the bottom seam of the carton. I didn’t open it, so I can’t tell if the contents are damaged."
+      },
+      {
+       "at": "2026-12-03T13:31:04.724058+00:00",
+       "who": "Parcel holder said",
+       "text": "I haven’t called the customer or checked when they can receive it."
+      },
+      {
+       "at": "2026-12-03T15:31:18.767803+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nYou don’t need to call the customer. Thanks for letting me know you haven’t called."
+      },
+      {
+       "at": "2026-12-04T13:31:23.340856+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nI’m checking what a next attempt may need. What has the customer told you about when they can receive the parcel?"
+      },
+      {
+       "at": "2026-12-04T13:31:28.795429+00:00",
+       "who": "Merchant said",
+       "text": "They still want the order. They refused the parcel because of the packaging."
+      },
+      {
+       "at": "2026-12-04T13:32:09.318379+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8e0394674762457898108f368ea41467-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The accounts point to packaging as the reason delivery failed: the driver reports the customer refused over a carton that looked torn underneath, and the merchant also cites packaging. Branch staff now report a split along the bottom seam; the contents were not inspected.\nWhat WASEL tried: Most recently, WASEL asked the merchant when the customer could receive the parcel; the merchant replied only that they still want it. Earlier, WASEL asked the driver to call the customer now and report a time; the driver said they had not called or checked. WASEL then said no call was needed.\nSuggestion: Have the branch assess and secure the split carton, then arrange another attempt once a workable receiving time is known. No customer receiving time is known; the merchant was asked but did not provide one.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.014068590",
+     "people_usd": "0.0007056",
+     "details_reads": 0,
+     "hours": 24.04
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   4,
+   4
+  ],
+  "usd": [
+   "0.014774190",
+   "0.014774190"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

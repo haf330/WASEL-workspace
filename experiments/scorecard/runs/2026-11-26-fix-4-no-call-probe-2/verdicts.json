@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "partly",
+  "notes": "Fix 4 probe 2 (old sheet, driver never calls), app 602aafe, all 28 calls by Luna. Fix 4 held: after 'I haven't called them yet' WASEL waited once (step_result_wait) instead of handing off, and the report says the driver was asked to call and had not, no time is known, and suggests having the driver call. The reminder fix was not exercised (the merchant replied before the driver's reminder). Failed not_stuck for a separate fault: on the 15:30 merchant-reply wake Luna said five times that the merchant's reply was not in its view and read the transcript each time, then stopped on step_limit; the next wakes recovered."
+ }
+}

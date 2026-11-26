@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "partly",
+  "notes": "Fix 4 probe: the old story 3 sheet (driver never calls), app b2c2235, all 24 calls by Luna. Fixed: after 'I haven't called', WASEL waited once (step_result_wait) and then reported instead of handing to staff; report says the driver was asked to call and had not, merchant gave no time, staff saw the split, contents unknown. New fault: the 2-hour reminder writer told the driver 'You don't need to call the customer' (its brief said only that he had not replied), so the request was withdrawn; it then took 24 hours and a second merchant question before the report. Reminder fixed afterwards (see the next probe)."
+ }
+}
