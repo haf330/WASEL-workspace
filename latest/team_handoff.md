@@ -82,6 +82,13 @@ Azure, Haiku) in under a second with a 4xx (`unsupported_provider_request` in
 `data/demo/logs/coordination-diagnostics.jsonl`), so the request itself looks malformed. The
 case_opened wake shows the same refusal. Likely from the coordination changes of 25 Nov
 (`6293b83`…`5b2adb4`); not checked. Story 3 not played. Coordination owners: please look.
+Rerun the same day: the first stall was the network (one route hung 120 s, then calls failed
+in milliseconds). With the network back, stories 2 and 3 work in the playground: the agent
+answered the driver ("Could you try calling the customer once more now…") and the shop owner.
+A separate, repeatable fault remains on the delay card: OpenAI and Azure refuse every `decide`
+call with a 4xx (only Haiku accepts), and one call after the action is refused by all three,
+so each delay wake ends "failed" after its message was sent and is retried 15 minutes later.
+The cancellation case's wakes ended "waiting" (no fault). Under USD 0.05 in all.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
