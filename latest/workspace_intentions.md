@@ -18,6 +18,11 @@ diagnostics and the code claims (`evidence.py` pin check, story 3 rule trap), an
 and a rating out of 10 per story in `benchmark_story_review_coordination.md`. No story-file or
 app edits, no paid plays, no fixtures.
 
+Result: all six plays read with traces (Luna decided every call). Owner then said the reviewer
+fixes story faults: fixed story 1's manager sheet and stale M193 check, and story 3's missing
+customer answer (offline load check passed). Story 2 verdict corrected to partly; five WASEL
+fixes and a budget question posted for the owner's yes. No app edits, no paid plays.
+
 ## Replay stories 3, 6 and 7 with Luna deciding — intention, 2026-11-26 (Moustafa)
 
 On workspace `0fe25b6` and app `cc22603`, owner asked the story session to replay the

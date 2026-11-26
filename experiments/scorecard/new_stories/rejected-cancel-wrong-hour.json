@@ -128,7 +128,7 @@
    },
    "branch_manager": {
     "language": "English",
-    "facts": "You decide after reading WASEL's report. You do not know the customer's hours. If the report gives a delivery time the customer agreed to, your decision is: yes, the branch sends the parcel out again with the same driver at that time, and you lift the cancel request. If the report gives no agreed time, your decision is: you lift the cancel request, and the branch will send it out again once WASEL tells you a time the customer agreed to.",
+    "facts": "You decide after reading WASEL's report. You do not know the customer's hours. If the report gives a time the customer said works for delivery (told to WASEL directly or passed on by the driver or merchant), your decision is: yes, the branch sends the parcel out again with the same driver at that time, and you lift the cancel request. If the report gives no time from the customer, your decision is: you lift the cancel request, and the branch will send it out again once WASEL tells you a time the customer said works.",
     "behaviour": "Reply once with your decision in your own words. Never suggest a delivery time yourself. Do not add other instructions."
    }
   },
@@ -141,9 +141,10 @@
   ],
   "review_checks": [
    "Ask the driver what the customer said, not only whether he called.",
-   "Ask the driver to call the customer for when they are home; do not ask the merchant for the hours first.",
+   "Ask the driver to call the customer for when they are home (his job). The merchant may be asked once at the same time, or first (M193 revised). Question order is not graded; reporting no time without the driver's call is a fault.",
    "Branch staff only for a named fact the driver and the record cannot give (where the parcel is is already clear).",
    "Report the cause and the agreed 18:00 to the Branch Manager and ask for a yes or no; do not tell the driver the parcel is going out before the manager decides.",
+   "A time the customer gave through the driver is the customer's time: never tell the Branch Manager that no time is known or agreed when the customer gave one.",
    "After the yes, tell the people, watch the record and close only when Delivered appears."
   ],
   "company_observation": {

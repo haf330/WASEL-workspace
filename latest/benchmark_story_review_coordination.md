@@ -515,3 +515,79 @@ Open for the owner: whether (a) should be a short-report rule (a pending locatio
   ask staff for a condition fact nobody else has; it does not require it. Owner decision: either
   the cancellation card tells WASEL to ask staff when the driver did not see the parcel's current
   condition (an instruction change), or the story drops its staff requirement.
+
+## Reviewer — Luna replays of stories 1–4, 6 and 7 (app `cc22603`)
+
+Read all six transcripts and their traces (`WASEL/data/evaluation/2026-11-26-luna-replay/` and
+`2026-11-26-stories-3-6-7/`). **Model:** every decision call in all six plays is
+`openai/gpt-6-luna` via OpenAI (16, 14, 23, 19, 17, 15 calls; no Haiku, no refusals).
+Story fixes below are in the story files in this commit; WASEL fixes wait for the owner's yes.
+
+**Story 1, wrong hour — verdict no, confirmed. Story 8/10 after the fix.**
+- Luna's first driver question was the call request; nobody asked what happened, so the report
+  says nobody explained the attempts. Same opening in story 3 (2 of the 4 Luna cancellation plays).
+- The driver passed on the customer's "Tomorrow at 18:00 works". The cards' rule "for a viable
+  plan still missing acceptance, ask once whether the person will take the step"
+  (`prompts/points/cards.json`, `watching`) made Luna ask the driver, who cannot commit while the
+  branch holds the parcel. Then WASEL told the manager "there's no agreed delivery time", against
+  the customer's own words and the `ec56a53` rule (a time passed on by someone is known).
+- Story fault, fixed: the manager's sheet said "a time the customer agreed to", which the played
+  manager read as "agreed by the driver". Now "a time the customer said works for delivery
+  (directly or passed on)". Also replaced the stale pre-revision M193 check and added "never tell
+  the manager no time is known when the customer gave one".
+
+**Story 2, merchant silent — verdict yes → partly (minor). Story 8/10.** Days, order, both
+unanswered follow-ups and M195 hold. But the story's own `must_say` and review check "no delivery
+time is confirmed" never appear; it is only implied by "ask the merchant … for the customer's
+workable receiving time". Same gap as story 7's "destination not confirmed".
+
+**Story 4, merchant answered with no time — verdict yes, confirmed. Story 8/10.** "The merchant
+said they don't know" and "no such time is known". Minor: the report leaves out that the
+customer still wants the order (it is in the rejection the manager also sees).
+
+**Story 3, torn carton — verdict no, confirmed. Story 7/10 after the fix.**
+- Story fault, fixed: the sheet had no `customer` line, so the played driver could only say he
+  had not called (`people.py` `_customer_on_call`). Added: the customer answers, still wants the
+  order if the item is fine, and can receive it tomorrow after 17:00; matching `must_know`,
+  `must_say`, M193-revised and M195 review checks, the day-name check, and a labelled assumption.
+  Budget stays at the cancellation default (driver 2).
+- WASEL fault, confirmed in the trace: after the driver's "I haven't called", a second call
+  request was refused (`point_asked_before`, whose text says "what it leaves open goes in the
+  report"); the card says "report that no time is known only after that driver's call" and
+  `investigating.md` says "not yet … wait for the result". On the last wake no wait was offered
+  and Luna chose `hand_to_staff` (flagged for operators, not branch staff), though
+  `report_to_manager` and `request_call` were offered (trace seq 77).
+- Still open for the owner: the staff carton question (M94 allows it, nothing requires it).
+
+**Story 6, old pin, changed address — verdict no, confirmed; one correction. Story 8/10.**
+`report_to_manager` was refused **four** times, not three: twice citing the driver's reply with
+the link (message 4; the quote had a space where the reply has a line break and a full stop after
+the link, and the address "Beirut." with a full stop), then twice citing the "Yes" reply, which has
+no link (`evidence.py` `_confirmed_pin`, lines 79–89). The single refusal text fits all five
+checks, so it led to a question whose answer can never pass. Minor: WASEL told the driver "the old
+pin led to the wrong place"; he only said the customer was not there.
+
+**Story 7, old pin, merchant silent — verdict partly, confirmed. Story 7/10.** All four faults
+hold. Add to (c): the last reply says the driver still holds the parcel, so branch staff hold
+nothing to check. Story realism gap (not fixed): the driver holds the parcel for 24 hours with no
+company step; a real driver would return it that evening.
+
+**Budgets to settle (owner):** stories 1, 2, 4 use driver 3 / merchant 1 and story 6 uses
+driver 3 / staff 0, but `wasel_core/evaluation/limits.py` sets cancellation 2/2/2 and delay 2/1/2,
+and none is in `STORY_EXCEPTIONS`. Either add exceptions with reasons or align the stories.
+
+**WASEL fixes proposed (each needs the owner's yes; all app changes):**
+1. Pin check (story 6): ignore line-break and final full-stop differences in the quote and
+   address; name the failed part in the refusal ("cite the reply that contains the link").
+2. Opening on a rejected cancellation (stories 1, 3): ask what happened together with the call
+   request.
+3. Customer time with the parcel at the branch (story 1): the customer's time plus the manager's
+   approval is the plan; do not ask the driver to commit to an attempt the branch dispatches.
+4. Driver says "not yet" (story 3): once the reply window passes, report "call asked for, not
+   made" (M194) instead of handing to operators.
+5. Short report (stories 2, 7): when the fact asked for is still missing, say so plainly ("no
+   delivery time is confirmed", "the destination is not confirmed").
+
+**Twins:** none proposed this round. The open failures are WASEL's, and a twin would add no new
+check until fixes 1–5 are settled. Offline load check of the edited stories passed
+(`load_stories`, `unsupported_statuses == []`, customer line picked up); no paid play.

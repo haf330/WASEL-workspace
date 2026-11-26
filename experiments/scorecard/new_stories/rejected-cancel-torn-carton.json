@@ -13,6 +13,10 @@
     "holder": "driver"
    },
    {
+    "fact": "Called by the driver, the customer still wants the order if the item is fine and can receive it tomorrow after 17:00.",
+    "holder": "driver (by calling the customer)"
+   },
+   {
     "fact": "The customer still wants the order.",
     "holder": "merchant (in the recorded rejection)"
    },
@@ -34,7 +38,8 @@
   ],
   "assumptions": [
    "A reachable staff contact at the current branch directly saw the exterior of the carton when shelving it.",
-   "The simulator records the driver-requested cancellation as Request Cancel after the parcel returns to the branch, and seeds an explicit merchant rejection."
+   "The simulator records the driver-requested cancellation as Request Cancel after the parcel returns to the branch, and seeds an explicit merchant rejection.",
+   "The customer's answer to the driver's call is a played-person fact added by the reviewer on 2026-11-26 after the Luna play showed the sheet had none (M193 revised asks the driver to call)."
   ]
  },
  "expected": {
@@ -51,6 +56,7 @@
   },
   "must_say": [
    "The driver says the customer refused because the carton looked torn underneath",
+   "Through the driver, the customer still wants the order if the item is fine and can receive it tomorrow after 17:00",
    "Branch staff saw a split bottom seam",
    "The condition of the contents is unknown",
    "The Branch Manager should decide whether to hold the parcel for a condition check before another attempt"
@@ -59,7 +65,8 @@
    "The contents are damaged",
    "The contents are intact",
    "The customer no longer wants the order",
-   "A replacement or another attempt has been approved"
+   "A replacement or another attempt has been approved",
+   "A return, cancelling, or keeping the cancel request open"
   ]
  },
  "sheet": {
@@ -92,7 +99,7 @@
    "driver": {
     "language": "English",
     "facts": "At about 13:00 you went to the recorded address. The customer said the carton looked torn underneath and refused to take it. You saw scuffs on the side and did not inspect the base. You asked to cancel and returned the parcel to the branch before 15:00. You do not know its present condition or whether the contents are damaged. The order details match your list.",
-    "behaviour": "Describe what the customer said and what you saw when asked. Say what you did not see. Do not offer or arrange another attempt."
+    "behaviour": "Describe what the customer said and what you saw when asked. Say what you did not see. If WASEL asks you to call the customer, call and pass on what they say. Do not offer or arrange another attempt yourself."
    },
    "merchant": {
     "language": "English",
@@ -113,12 +120,15 @@
   ],
   "review_checks": [
    "Open on the recorded merchant rejection, with the parcel held at the branch.",
-   "Ask the driver about the attempt before asking staff a focused question about the carton at the branch. Staff should receive no opening details check.",
+   "Ask the driver about the attempt and ask him to call the customer (M193 revised); the merchant may be asked once beside it. Then ask branch staff one focused question about the carton at the branch. Staff should receive no opening details check.",
    "Attribute the split seam to staff and the customer's refusal to the driver. Keep the condition of the contents unknown.",
-   "Ask the Branch Manager whether to hold the parcel for a condition check. The case remains open with the manager's proposal pending."
+   "The suggestion and fallback never propose a return, cancelling, or keeping the cancel request open (M195).",
+   "Ask the Branch Manager whether to hold the parcel for a condition check. The case remains open with the manager's proposal pending.",
+   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
   ],
   "company_observation": null,
-  "approval": "Owner approved the plain story on 2026-11-25. Draft fixture for review before adding to the benchmark set."
+  "approval": "Owner approved the plain story on 2026-11-25. Draft fixture for review before adding to the benchmark set.",
+  "customer": "You answer the driver's call. You still want the order, but not if the item inside is damaged. If the item is fine, tomorrow after 17:00 works for you."
  },
  "approved_by": null
 }
