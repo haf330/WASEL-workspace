@@ -10,6 +10,13 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+## Fix the "reply not in view" stall — intention, 2026-11-26 (Moustafa, reviewer)
+
+Owner: "Yes, fix it". On app `ba16469`: after the first action of a wake, the decision view says
+the waking reply was already used, so later decisions in the same wake stop looking for a new
+reply (probe 2 stopped on `step_limit` after five transcript reads). Detached app worktree,
+affected tests, then one Luna replay of the no-call probe (about USD 0.02).
+
 ## WASEL fixes 1 and 4 from the Luna replays — intention, 2026-11-26 (Moustafa, reviewer)
 
 Owner: "Fixes 1 and 4 first". On workspace `a0c6f881` and app `cc22603`: (1) the confirmed-pin
