@@ -10,6 +10,14 @@ before substantive work, then add a short result to that entry when it finishes.
 
 
 
+## WASEL fixes 1 and 4 from the Luna replays — intention, 2026-11-26 (Moustafa, reviewer)
+
+Owner: "Fixes 1 and 4 first". On workspace `a0c6f881` and app `cc22603`: (1) the confirmed-pin
+check ignores line-break and final full-stop differences and its refusal names the failed part
+(story 6); (2) when the driver was asked to call and says he has not, WASEL reports "call asked
+for, not made" instead of handing the case to operators (story 3). App edits in a detached app
+worktree, affected tests, then one Luna replay each of stories 3 and 6 (about USD 0.03).
+
 ## Review the Luna replays of stories 1–4, 6 and 7 — intention, 2026-11-26 (Moustafa, reviewer)
 
 On workspace `eeb46df` and app `cc22603`, the reviewer session reads the saved Luna plays
