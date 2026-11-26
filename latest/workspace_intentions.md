@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Suggestion rule: never from someone who said they do not know — intention, 2026-11-26 (Moustafa)
+
+Owner: "Suggestion rule fix". On workspace `da7ad8c9` and app `9409be2`: one sentence in the
+report's `suggestion` rule (`write_report.md`): do not suggest getting a fact from someone whose
+words in this report say they do not know it; and in the cancellation card's `report_plan`: with
+the parcel at the branch, the customer is reached through the driver or the branch. Decision
+M210. Affected tests, one Luna replay of no-call probe 4's sheet (about USD 0.02).
+
 ## Fix the two failing tests — intention, 2026-11-26 (Moustafa)
 
 Owner: "Fix the two tests". On workspace `30672a1d` and app `0255ed2`, tests only, no app
