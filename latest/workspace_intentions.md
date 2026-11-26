@@ -50,6 +50,8 @@ the customer gave counts as the plan to put to the manager, which the manager ap
 Edits in a detached app worktree, merged fast-forward into the app checkout; the reviewer session
 checks the diff and the Luna replays. Paid replays stay inside USD 0.10 for this task.
 
+Result: done on app `ba16469` (pushed). Affected tests pass (603 of 604; the failure is a Windows path test that also fails on the unchanged build). Luna replays of stories 1 and 7 USD 0.07; stories 3 and 6 by the reviewer. Dashboard and living documents not updated.
+
 ## Replay stories 3, 6 and 7 with Luna deciding — intention, 2026-11-26 (Moustafa)
 
 On workspace `0fe25b6` and app `cc22603`, owner asked the story session to replay the

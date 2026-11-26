@@ -25,6 +25,18 @@ manager sheet ("agreed" read as the driver's agreement) and story 3's missing cu
 the driver's call. Five WASEL fixes and a budget question wait for the owner's yes. Details and
 ratings: `benchmark_story_review_coordination.md`, last section.
 
+## Six story fixes and the model gate — 2026-11-26 (Moustafa, story session and reviewer)
+
+App `ba16469` pushed (reviewer: `b2c2235`, `602aafe`; story session: `90452ba`, `b68a75f`,
+`b9fb5bc`, `ba16469`). Pin quote tolerance and the one wait for a driver's "not yet" (reviewer);
+the gating check `model_used` (any call from a model other than the first route fails the try),
+stories 6 and 7 in the location-order check, staff asked about parcel condition, a customer's
+passed-on time reported as theirs without an agreement, "not confirmed" said plainly (M200 to
+M203). Luna replays: stories 3 and 6 yes (reviewer), stories 1 and 7 partly (needless driver
+reminder; first report before the call result). Open: `limits.py` budgets, story 5, the reviewer's
+"ask what happened first" proposal, and the unrelated Windows failure of
+`test_scorecard_parallel`. Dashboard and living documents not updated.
+
 ## Stories 3, 6 and 7 replayed with Luna — 2026-11-26 (Moustafa)
 
 App `cc22603`, USD 0.032, one try each, every decision by Luna. Story 7 partly (code checks pass;
