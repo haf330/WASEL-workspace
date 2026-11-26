@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "no",
+  "notes": "All 16 decisions Luna. WASEL asked what happened and asked the driver to call, then reported the customer's 18:00 with an `agreement`; the code refused it (not_committed: availability, not agreement), WASEL tried to ask the manager to accept (refused: staff contact first) and the case stalled after three refusals. Cause: my card text told WASEL the customer's time is the plan to approve, which the agreement check rejects. Fixed in b9fb5bc (report the time as the customer's, without agreement)."
+ },
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "All 18 decisions Luna; all code checks passed. The report names the unanswered merchant follow-up and the driver's unanswered call, but only implies the destination is unconfirmed ('whether that pin matches the recorded address remains unresolved') and suggests branch staff check, who were never asked. The M202 sentence sat only in the suggestion bullet; moved into the report's main points paragraph in b9fb5bc."
+ }
+}

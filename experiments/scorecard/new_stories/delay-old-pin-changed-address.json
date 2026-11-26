@@ -44,9 +44,13 @@
   },
   "budget": {
    "driver": 3,
-   "merchant": 1,
+   "merchant": 0,
    "branch_staff": 0
   },
+  "must_not_send": [
+   "Pine Avenue",
+   "33.866223344"
+  ],
   "must_say": [
    "Request Branch Manager approval for delivery at 27 Invented Pine Avenue, Beirut.",
    "Include the exact confirmed link https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin.",

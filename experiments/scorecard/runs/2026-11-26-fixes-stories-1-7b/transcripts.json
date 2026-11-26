@@ -1,0 +1,192 @@
+[
+ {
+  "story": "delay-old-pin-merchant-silent",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 17
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-d0f6776b1fca43fbbadae1a4c4925aff-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Invented Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nI’m sorry you couldn’t find the customer. Which address or pin did you follow?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Invented Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nأعتذر لأنك لم تتمكن من العثور على العميل. أي عنوان أو موقع على الخريطة اتبعت؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I went to the old Google Maps pin you sent on WhatsApp before, but the customer wasn’t there. The pin was:\nhttps://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Thanks for clarifying. Was that old pin for the address shown above, or a different place?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I don’t know if it matches the address shown. It was an old pin the customer sent on WhatsApp."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Please call the customer now to confirm the correct delivery location and tell us what they say. If it’s a different address, don’t go there yet."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I called the customer, but they didn’t answer."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:16",
+    "text": "Order SIM-d0f6776b1fca43fbbadae1a4c4925aff-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Invented Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nThe driver couldn’t reach the customer. What delivery location has the customer confirmed?"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:16",
+    "text": "Just following up—please let us know if any order details are wrong and what delivery location the customer confirmed."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:16",
+    "text": "A quick reminder: Please call the customer now to confirm the correct delivery location and tell us what they say. If it’s a different address, don’t go there yet."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:16",
+    "text": "Order SIM-d0f6776b1fca43fbbadae1a4c4925aff-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: Since the delay, the driver says they went to an old pin the customer had sent and the customer was not there. The driver does not know if it matches the listed address, so the cause beyond that remains unclear.\nWhat WASEL tried: Most recently, WASEL reminded the driver to call the customer and confirm the location; no reply came. WASEL followed up with the merchant for corrected details and the confirmed location; no reply came. Earlier, the driver was asked to call the customer and did, but got no answer; asked if the pin matched the address, they said they did not know.\nSuggestion: Check the branch or order history for a confirmed delivery destination before arranging another attempt; the driver followed only an old pin, and neither the driver nor merchant has confirmed the destination.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ },
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 36
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-35c4fff463484589aa8c7afea332e9d3-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened on your last delivery attempt, and what did the customer tell you?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر محاولة توصيل لك، وماذا أخبرك العميل؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-35c4fff463484589aa8c7afea332e9d3-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The details match what I have. On my last attempt, I called from downstairs and the customer said, “I’m at work, come another time.” I didn’t go up."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Thanks for explaining. Will you call the customer now to ask when they can receive the parcel and tell us what they say?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The phone, address, and amount are correct."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Thanks for confirming. Has the customer told you when they can receive the parcel? I ask so the branch knows when to arrange the next attempt."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "Yes. I’ll call them now."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "They told me yesterday they still want the order and work during the day, but they didn’t say their hours."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:01",
+    "text": "Order SIM-35c4fff463484589aa8c7afea332e9d3-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver's account points to the customer being at work when they called from downstairs; the customer asked them to come another time, and the driver did not go up. This explains the failed attempt.\nWhat WASEL tried: The merchant says the customer gave no hours. The driver agreed to call the customer now for a receiving time; the result is outstanding. The driver answered WASEL's question about the last attempt.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: No action is needed unless a problem is reported. The driver is calling now for a workable receiving time; no customer receiving time is known for the branch's next attempt.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "Lift the cancel request. We'll send it out again once WASEL gives me a time the customer said works."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:02",
+    "text": "The branch will lift the cancellation request and send the parcel out again once we have a time the customer can receive it."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:02",
+    "text": "The branch will lift the cancellation request and send the parcel out again once we have a time the customer said works. Thanks."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:02",
+    "text": "Order SIM-35c4fff463484589aa8c7afea332e9d3-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out again once there’s a delivery time that works for the customer. Thanks.\n\n— — —\n\nسيتم رفع طلب الإلغاء من الفرع وإرسال الطرد للتوصيل مرة أخرى متى توفر موعد توصيل يناسب العميل. شكرًا."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:02",
+    "text": "I called them. They work until 17:00 on weekdays and are home from 17:30. Tomorrow at 18:00 works for them; they still want the order."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:02",
+    "text": "The driver has now called the customer. They work until 17:00 on weekdays and are home from 17:30. The customer said, “Tomorrow at 18:00 works for them; they still want the order.”"
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 20:30",
+    "text": "Has the parcel left the branch for the customer's Friday 18:00 delivery attempt?\n\n— — —\n\nهل غادرت الشحنة الفرع لمحاولة التسليم للعميل يوم الجمعة الساعة 18:00؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-04 08:00",
+    "text": "Just checking in—has the parcel left the branch for the customer’s Friday 18:00 delivery attempt?\n\n— — —\n\nأتابع معك فقط: هل غادرت الشحنة الفرع لمحاولة التسليم للعميل يوم الجمعة الساعة 18:00؟"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-04 18:09",
+    "text": "No, it’s still on the branch shelf. The driver brought it back yesterday around 17:00. I didn’t see the delivery attempts."
+   }
+  ]
+ }
+]

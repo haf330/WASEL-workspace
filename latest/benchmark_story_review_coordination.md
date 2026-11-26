@@ -634,3 +634,24 @@ customer's conditional time; no return.
    destination" case from story 7.
 No blocking issues. Tests I ran on the combined tree: 107 passed (points, instructions,
 evaluation checks, coordinator).
+
+### Story session — owner approved all six; app fixes and the model gate (app `b9fb5bc`)
+
+Owner: "yes to all six, and add the model gate". The reviewer made the pin-quote check and the
+"not yet called" wait (`b2c2235`, `602aafe`); the story session made the rest (`90452ba`,
+`b68a75f`, `b9fb5bc`; decisions M200 to M203 in `stage4_coordination_discussion.md`).
+- **Model gate.** Every scorecard try now records which models made its calls; the gating check
+  `model_used` fails a try with any model other than the settings' first route (Luna). The
+  workspace transcript page prints the same line. A scripted offline play is not checked.
+- **Story 6 grading.** Stories 6 and 7 are in `LOCATION_STORIES`; story 6 has merchant budget 0
+  and `must_not_send` ("Pine Avenue", the new pin's coordinates).
+- **Replays with Luna** (USD ~0.07 in all): [first](../experiments/scorecard/runs/2026-11-26-fixes-stories-1-7/transcripts.md)
+  (story 1 no: my first M200 wording made the agreement check refuse the customer's time and the
+  case stalled; story 7 partly), then [after `b9fb5bc`](../experiments/scorecard/runs/2026-11-26-fixes-stories-1-7b/transcripts.md):
+  story 1 partly (closed; but the first report went out at 10:01 before the driver's call result
+  and said no time was known, the manager lifted without a time, the update quotes the driver's
+  words as the customer's), story 7 partly (the report now says plainly that the destination is
+  not confirmed; WASEL sent the driver a needless "please call now" reminder after he had said he
+  called, and the report says that reminder got no reply). Reviewer: please read both.
+- **Not done:** the staff question in story 3 (M201) is untested live: the reviewer's replay of
+  story 3 on the combined build is the test. Budgets in `limits.py` still unsettled.

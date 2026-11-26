@@ -1,5 +1,31 @@
 # Stage 4 coordination discussion
 
+## M200 to M203 — four fixes from the Luna replays of stories 1, 3, 6 and 7, 2026-11-26
+
+Owner (Moustafa): "yes to all six, and add the model gate", after the replays of stories 3, 6 and
+7 and the reviewer's review. The pin-quote check and the "not yet called" report are numbered by
+the reviewer's session; these four are the story session's.
+- **M200 — a time the customer passed on is reported as the customer's.** On a rejected
+  cancellation with the parcel at the branch, a time the customer gave through the driver or the
+  merchant is known; WASEL reports it as theirs, without an `agreement`, and asks what should
+  happen; the driver is not asked to commit to an attempt the branch dispatches. First tried as
+  "the plan to approve": the existing agreement check refused those words as availability and the
+  case stalled (story 1 replay, `2026-11-26-fixes-stories-1-7`). Cancellation card
+  (`points/cards.json`) only.
+- **M201 — staff are asked about the parcel's condition.** With the parcel at the branch, when its
+  condition matters and the driver who last held it did not see it, WASEL asks branch staff once
+  what they saw, after the driver and the merchant answered; facts only. M94's code gate is
+  unchanged (named fact, after every reachable holder). Cancellation card only. Story 3.
+- **M202 — the short report says a missing destination is not confirmed.** The points report
+  instruction (`REPORT_SILENCE` and `write_report_points.md`) adds: when the next attempt needs a destination or another asked
+  fact and nobody confirmed it, say plainly that it is not confirmed and who was asked; a pin the
+  driver followed is only what they followed. Stories 2 and 7.
+- **M203 — the model gate.** Each scorecard try records the models that made its calls and the
+  model of the settings' first route; the gating check `model_used` fails a try with any other
+  model (the fallback Haiku). Stories 6 and 7 join `LOCATION_STORIES`; story 6 gets merchant
+  budget 0 and `must_not_send` ("Pine Avenue", the new pin's coordinates) in its story file.
+  Reason: every story play of 25 to 26 Nov before `eb8bc5c` graded the fallback model.
+
 ## M195 — a report on a rejected cancellation never suggests a return, 2026-11-25
 
 Owner (Moustafa): "No, never suggest return", after two story 2 reports leaned toward cancelling

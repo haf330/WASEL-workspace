@@ -1,0 +1,10 @@
+{
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "Model gate: all 17 decisions openai/gpt-6-luna. Held: driver asked which pin, then to call (no answer); merchant asked once at 10:16 and reminded at 12:16; report next day 10:16; the old pin attributed to the driver and not confirmed; the report now says plainly that neither the driver nor the merchant has confirmed the destination (M202 worked); no staff question; no retry on the old pin. Faults: at 12:16 WASEL sent the driver 'A quick reminder: Please call the customer now', although he had already reported that he called and got no answer, and the report then says the driver's reminder got 'no reply' (misleading); the suggestion 'Check the branch or order history for a confirmed destination' is vague."
+ },
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "partly",
+  "notes": "Model gate: all 36 decisions openai/gpt-6-luna. The ending passed (manager lifted, driver's call returned 18:00, WASEL updated the manager and told the driver, merchant and branch staff, then checked with branch staff at 20:30 and 08:00 that the parcel left; closed). Held: driver asked what happened first, then asked to call; merchant asked once; after the call the customer's 18:00 reached the manager attributed to the customer through the driver. Faults: (1) the first report went out at 10:01, before the driver's call result, and said 'no customer receiving time is known' (M193 revised: no time is reported before that call; it did say the result was outstanding); (2) the manager lifted the cancel request on that report without a time, so the time arrived only in an update; (3) the update quotes the driver's words as the customer's ('Tomorrow at 18:00 works for them; they still want the order')."
+ }
+}
