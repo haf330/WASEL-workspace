@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Five checks while the owner is away — intention, 2026-11-26 (Moustafa)
+
+Owner: "All five", each recorded, committed and pushed on its own. On workspace `a6ef92c1` and
+app `0255ed2`: (1) full app test suite in the background; (2) check the handoff, living documents,
+README and dashboard against app `ba16469` to `0255ed2`, fixing plain factual slips only;
+(3) diagnose why a suggestion asks the merchant for a time after they said they do not know
+(written diagnosis, no code change); (4) one Luna replay of story C; (5) one Luna replay each of
+stories 1 and 7. Paid runs about USD 0.05 in all. No product change without the owner's yes.
+
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 
 On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of
