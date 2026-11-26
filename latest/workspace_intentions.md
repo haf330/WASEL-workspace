@@ -31,6 +31,21 @@ fixes story faults: fixed story 1's manager sheet and stale M193 check, and stor
 customer answer (offline load check passed). Story 2 verdict corrected to partly; five WASEL
 fixes and a budget question posted for the owner's yes. No app edits, no paid plays.
 
+## Six app fixes and the model gate from the stories 3, 6, 7 replays — intention, 2026-11-26 (Moustafa)
+
+On workspace `a5800fb` and app `cc22603`, owner: "yes to all six, and add the model gate (work
+with the reviewer)". Scope: (1) confirmed-pin refusals say which part failed and the quote match
+ignores line breaks and a final full stop; (2) stories 6 and 7 join `LOCATION_STORIES`, story 6
+gets merchant budget 0 and `must_not_send` (story files); (3) a driver's "not yet" to the call
+request goes into a report that names the unmade call, not a flagged case; (4) the cancellation
+card tells WASEL to ask staff about the parcel's condition when the driver did not see it
+(M94 still gates it); (5) the short report says plainly when the destination is not confirmed;
+(6) on a rejected cancellation with the parcel at the branch, a driver's availability for a time
+the customer gave counts as the plan to put to the manager, which the manager approves (story 1);
+(7) a run fails when any call is decided by a model other than the configured first one.
+Edits in a detached app worktree, merged fast-forward into the app checkout; the reviewer session
+checks the diff and the Luna replays. Paid replays stay inside USD 0.10 for this task.
+
 ## Replay stories 3, 6 and 7 with Luna deciding — intention, 2026-11-26 (Moustafa)
 
 On workspace `0fe25b6` and app `cc22603`, owner asked the story session to replay the
