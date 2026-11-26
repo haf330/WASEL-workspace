@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 10's three WASEL faults (M212–M214) — intention, 2026-11-26 (Moustafa)
+
+Owner: "All three". On workspace `f8540851` and app `cf14870`: (1) language: code detects the
+person's last-message language, the writer must use it, the merchant's language counts as known
+only after they wrote; (2) report names who asked for a requested change and through whom, and a
+payment-made-another-way question asks what was received and what to collect, not what was
+"agreed"; (3) a closing that asks someone to act says the branch approved it, and "not without
+approval" is not read as a refusal. Affected tests, one Story 10 replay (about USD 0.03).
+
 ## Story 10: paid on Whish, concierge handover — intention, 2026-11-26 (Moustafa)
 
 Owner: "yes revise it" (after a 6/10 review of the pasted Story 10). On workspace `853bf39f` and
