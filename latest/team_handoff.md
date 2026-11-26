@@ -14,6 +14,7 @@ the report never says the destination is unconfirmed); story 6 no (the confirmed
 refused three times and the case stalled); story 3 no (story fault: no customer reply for the
 driver's call; WASEL fault: flagged instead of reporting; staff never asked, twice live).
 Findings and proposed fixes (they wait for the owner's yes): `benchmark_story_review_coordination.md`.
+Guard added (owner: "it should be Luna instead of Haiku"): `story_review/transcripts.py` now prints the model per try and exits with code 3 on any model but `openai/gpt-6-luna`. Scan of local runs: 25 Nov plays and `2026-11-26-answered-no-fact` mixed in Haiku; `luna-replay` and `stories-3-6-7` are all Luna. Run it after every play, before any verdict.
 
 ## Benchmark stories: where things stand, for the next session — 2026-11-26 (Moustafa)
 

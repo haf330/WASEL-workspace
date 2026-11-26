@@ -7,6 +7,9 @@
    "ending",
    "not_stuck"
   ],
+  "models": {
+   "openai/gpt-6-luna": 19
+  },
   "messages": [
    {
     "from": "WASEL",
@@ -51,6 +54,9 @@
   "try": 1,
   "passed": true,
   "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 17
+  },
   "messages": [
    {
     "from": "WASEL",
@@ -116,6 +122,9 @@
    "ending",
    "min_questions"
   ],
+  "models": {
+   "openai/gpt-6-luna": 15
+  },
   "messages": [
    {
     "from": "WASEL",

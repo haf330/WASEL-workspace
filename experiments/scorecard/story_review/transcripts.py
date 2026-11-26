@@ -48,6 +48,41 @@ ENDINGS = {
 VERDICTS = ("yes", "partly", "no")
 
 
+EXPECTED_MODEL = "openai/gpt-6-luna"
+
+
+def models_used(try_dir: Path) -> dict[str, int]:
+    """Model calls per model, read from the try's decision diagnostics.
+
+    The decision route falls back to Claude Haiku when OpenAI and Azure refuse a call. Plays
+    decided by the fallback grade the wrong model (found 2026-11-26), so every try states
+    which model made its calls and the page and exit code flag any other model.
+    """
+    counts: dict[str, int] = {}
+    path = try_dir / "coordination-decision-diagnostics.jsonl"
+    if not path.exists():
+        return counts
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            events = json.loads(line).get("events") or []
+        except ValueError:
+            continue
+        for event in events:
+            if event.get("kind") == "model" and event.get("model"):
+                counts[event["model"]] = counts.get(event["model"], 0) + 1
+    return counts
+
+
+def model_line(counts: dict[str, int], expected: str) -> tuple[str, bool]:
+    if not counts:
+        return "**Model: not recorded** (no decision diagnostics in this folder).", False
+    listed = ", ".join(f"`{m}` × {n}" for m, n in sorted(counts.items()))
+    if set(counts) == {expected}:
+        return f"**Model: {listed}** (as expected).", True
+    return (f"**⚠ WRONG MODEL: {listed}; expected only `{expected}`. "
+            "Do not grade this try as that model's behaviour; replay it.**"), False
+
+
 def quote(text: str) -> str:
     return "\n".join(f"> {line}" if line else ">" for line in text.splitlines())
 
@@ -164,7 +199,10 @@ def main() -> None:
     parser.add_argument("run", type=Path)
     parser.add_argument("--name", help="committed folder name (default: the run folder's name)")
     parser.add_argument("--out-dir", type=Path)
+    parser.add_argument("--expect-model", default=EXPECTED_MODEL,
+                        help="the only model the decisions may come from")
     args = parser.parse_args()
+    wrong: list[str] = []
     run = args.run.resolve()
     out_dir = args.out_dir or RUNS / (args.name or run.name)
     checks = checks_by_try(run)
@@ -194,6 +232,11 @@ def main() -> None:
                     f"{c['check']} ({c['detail']})" if c.get("detail") else c["check"]
                     for c in failed)
             md += [f"### {story_dir.name} — try {number} — {result}", ""]
+            counts = models_used(db.parent)
+            line, model_ok = model_line(counts, args.expect_model)
+            if counts and not model_ok:
+                wrong.append(f"{story_dir.name}/try-{number}: {', '.join(sorted(counts))}")
+            md += [line, ""]
             md += opening(db.parent)
             said = messages(db)
             for m in said:
@@ -206,7 +249,8 @@ def main() -> None:
                    f"**Notes:** {v.get('notes', '')}".rstrip(), "", "---", ""]
             compact.append({"story": story_dir.name, "try": number,
                             "passed": None if found is None else not failed,
-                            "failed": [c["check"] for c in failed], "messages": said})
+                            "failed": [c["check"] for c in failed], "models": counts,
+                            "messages": said})
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "transcripts.md").write_text("\n".join(md), encoding="utf-8", newline="\n")
     (out_dir / "transcripts.json").write_text(
@@ -214,6 +258,9 @@ def main() -> None:
     if (run / "results.json").exists():
         shutil.copyfile(run / "results.json", out_dir / "results.json")
     print(f"wrote {out_dir} ({len(compact)} tries, {len(verdicts)} verdicts)")
+    if wrong:
+        print(f"WRONG MODEL (expected only {args.expect_model}): " + "; ".join(wrong))
+        raise SystemExit(3)
 
 
 if __name__ == "__main__":

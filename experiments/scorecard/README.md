@@ -13,7 +13,7 @@ calibration ratings and rating page, and the run write-ups in `runs/`.
 `runs/<run>/transcripts.md` (each try's messages, checks and verdict), `transcripts.json`
 (compact, for comparing runs) and a copy of `results.json`. Put review verdicts in
 `runs/<run>/verdicts.json` (`{"<story>/try-<N>": {"verdict": "yes|partly|no", "notes": ""}}`);
-regenerating shows them and never overwrites them. Raw try folders stay out of Git. The story
+regenerating shows them and never overwrites them. Raw try folders stay out of Git. The transcript tool also reads each try's decision diagnostics and states the model that made its calls (`--expect-model`, default `openai/gpt-6-luna`); any other model, such as the fallback Claude Haiku, is flagged on the page and the command exits with code 3. Do not grade or admit a story from a flagged try; replay it (owner, 2026-11-26). The story
 review sheet is `story_review/story_review.md` (from `make_sheet.py` and `concerns.json`).
 
 Owner, 2026-11-20: evaluate the coordination agent with a scorecard that is part of one plan with
