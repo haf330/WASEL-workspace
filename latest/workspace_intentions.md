@@ -15,6 +15,12 @@ words in this report say they do not know it; and in the cancellation card's `re
 the parcel at the branch, the customer is reached through the driver or the branch. Decision
 M210. Affected tests, one Luna replay of no-call probe 4's sheet (about USD 0.02).
 
+Result: app `a67f368` pushed. The `write_report.md` sentence changed the frozen notes prompts
+(2 tests), so it moved to the points-only `REPORT_SILENCE`. 175 affected tests pass; no full
+suite. Luna, USD 0.036: probe 5 partly (suggestion right; reported without the one wait,
+decide side), probe 6 yes on the final wording. Also moved story C's second-play note to its own
+section in the review file.
+
 ## Fix the two failing tests — intention, 2026-11-26 (Moustafa)
 
 Owner: "Fix the two tests". On workspace `30672a1d` and app `0255ed2`, tests only, no app

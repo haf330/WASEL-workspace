@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "yes",
+  "notes": "Final M210 wording, app a67f368. All 24 calls Luna, all checks passed, USD 0.023. Driver, merchant and staff asked; one wait after 'I haven't called', reminder at 17:31, report 17:33 the same day. Suggestion: 'Have branch staff contact the customer for a workable receiving time and check the split carton', not the merchant. Here the merchant gave no time without saying 'I don't know', so the new rule was only partly exercised (probe 5 covers that). Minor: the reminder asks 'Have you been able to find out ...' instead of plainly asking again for the call (M208)."
+ }
+}

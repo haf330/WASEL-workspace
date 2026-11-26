@@ -410,7 +410,7 @@ offline; broader model reply behavior is not live-verified. Hosts still supply t
   instruction, not a code guard). Its report never suggests a return or keeping the cancel
   request (M195). The short manager report
   adds "What WASEL tried": calls WASEL asked for and questions left unanswered (M194), written as
-  WASEL's requests (M207). When the driver says he has not called yet, the call gets one wait
+  WASEL's requests (M207); its suggestion never names someone who said they do not know (M210). When the driver says he has not called yet, the call gets one wait
   and then a report, and the merchant is asked at the latest then (M197, M209; instructions).
 - *Outputs:* a fixed-section manager report (labels follow current custody, M102), bounded
   manager tasks, decision telling, and closure with a trace. In a decided delay case, a driver

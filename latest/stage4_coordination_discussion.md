@@ -1,5 +1,15 @@
 # Stage 4 coordination discussion
 
+## M210 — a suggestion never names someone who said they do not know, 2026-11-26
+
+Owner (Moustafa): "Suggestion rule fix", after no-call probe 4's report suggested "have the
+merchant obtain the customer's receiving time" although the merchant had said "I don't know when
+they can receive it". The points report rule (`REPORT_SILENCE`, `agent.py`) adds: never suggest
+getting a fact from someone whose words in this report say they do not know it. The cancellation
+card's `report_plan` adds: with the parcel at the branch, the customer is reached through the
+driver or the branch. Points report prompts only (first put in `write_report.md`, which changed
+the frozen notes prompts); the decide prompt is unchanged. App `a67f368`.
+
 ## M207 to M209 — three fixes from no-call probe 3, 2026-11-26
 
 Owner (Moustafa): "lets fix these", for the three faults of the reviewer's no-call probe 3

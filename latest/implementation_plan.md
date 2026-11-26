@@ -114,7 +114,8 @@ result stays offered, the result is filed under the request's point, the wake vi
 reply. M207 to M209 (app `0255ed2`): reports say "WASEL asked", the reminder repeats the request,
 the merchant is asked at the latest when the driver says he has not called. Decisions in
 `stage4_coordination_discussion.md`; Luna replays in the handoff. Full suite on `0255ed2` (2026-11-26): 3,163 pass, 2 fail, both
-test faults, fixed in app `9409be2` (tests only).
+test faults, fixed in app `9409be2` (tests only). M210 (app `a67f368`): the points report never
+suggests getting a fact from someone who said they do not know it; two Luna probes (partly, yes).
 
 **Decider refactor (M170–M177, 2026-11-23).** Points for delay and cancellation now prioritizes
 a feasible same-trip recovery, uses playbook suggestions according to the evidence, and hands off

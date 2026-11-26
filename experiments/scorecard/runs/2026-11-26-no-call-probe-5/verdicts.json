@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "partly",
+  "notes": "First M210 wording (sentence in write_report.md, later moved to the points-only REPORT_SILENCE because it changed the frozen notes prompts). All 19 calls Luna, all checks passed, USD 0.013. Fixed: the merchant said 'I don't know when they can receive it' and the suggestion is now 'Have the branch contact the customer for a workable receiving time'. Not right: the report went out at 15:32 right after the driver's 'I haven't called them yet', without the one wait the card allows and before the call (card: report no time only after that call or after its wait). The decide prompt is unchanged by M210, so this is Luna variance on the decide side; one try, cause not traced."
+ }
+}

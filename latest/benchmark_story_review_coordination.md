@@ -712,6 +712,11 @@ record, both 72-hour clocks due, but the branch staff contact never replies.
   two hours later, same day: a muddled day name); it does not say that no movement has been
   recorded for more than 72 hours; "use your branch access" assumes access.
 - One try; the story file needs no change. The day-name fault is the same kind as story 2's.
+- Second Luna play on app `0255ed2` (owner "All five"):
+  [transcript](../experiments/scorecard/runs/2026-11-26-story-c-on-0255ed2/transcripts.md),
+  USD 0.006, 6 calls all Luna, all code checks passed, verdict **partly**. The day-name fault is
+  gone ("then sent a follow-up") and the report says "WASEL asked". Still wrong: no word that
+  nothing has moved for more than 72 hours, and "Use your branch access" again.
 
 ### Three fixes from probe 3 (`0255ed2`) and no-call probe 4
 
@@ -722,11 +727,6 @@ all Luna, every check passed, verdict yes: merchant asked at 15:31 with the call
 reminder says "Please call the customer now, ask when they can receive the parcel, and tell me
 what they say"; the report says "WASEL asked" and went out at 17:32 the same day. Minor: the
 suggestion leans on the merchant for the time although the merchant said they do not know.
-- Second Luna play on app `0255ed2` (owner "All five"):
-  [transcript](../experiments/scorecard/runs/2026-11-26-story-c-on-0255ed2/transcripts.md),
-  USD 0.006, 6 calls all Luna, all code checks passed, verdict **partly**. The day-name fault is
-  gone ("then sent a follow-up") and the report says "WASEL asked". Still wrong: no word that
-  nothing has moved for more than 72 hours, and "Use your branch access" again.
 
 ## Diagnosis: the suggestion asks a person who said they do not know — 2026-11-26 (Moustafa)
 
@@ -758,3 +758,17 @@ USD 0.032, every call Luna, every code check passed.
   a day later, in the same minute as the report, which then lists it as "no reply yet". Likely
   the same timing kind as M209 (an ask left until the wait ends), here on a delay case;
   inferred from one try, not traced. Fix waits for the owner.
+
+## M210 — the suggestion rule fix (app `a67f368`) — 2026-11-26 (Moustafa)
+
+Owner: "Suggestion rule fix". Two Luna replays of no-call probe 4's sheet, all calls Luna, every
+code check passed, USD 0.036.
+- [Probe 5](../experiments/scorecard/runs/2026-11-26-no-call-probe-5/transcripts.md) (first
+  wording), **partly**: merchant "I don't know", suggestion now "Have the branch contact the
+  customer". But the report went out at 15:32, right after "I haven't called", without the one
+  wait (decide side, unchanged by M210; one try, not traced).
+- [Probe 6](../experiments/scorecard/runs/2026-11-26-no-call-probe-6/transcripts.md) (final
+  wording), **yes**: one wait and a reminder, report 17:33, suggestion "Have branch staff contact
+  the customer ... and check the split carton". The merchant gave no time without "I don't know",
+  so the rule was only partly exercised. Minor: the reminder asks "Have you been able to find
+  out" rather than asking again for the call.

@@ -1,0 +1,67 @@
+[
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 19
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-96b25acd65bb4b61b1d0072c9e8ea174-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver it, including what the customer said about the packaging?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت توصيله، بما في ذلك ما قاله العميل عن التغليف؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-96b25acd65bb4b61b1d0072c9e8ea174-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nThanks. What has the customer told you about when they can receive the parcel?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 13:00. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t inspect the base. I asked to cancel and returned it to the branch before 15:00. I don’t know if the contents are damaged."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 15:30",
+    "text": "Order SIM-96b25acd65bb4b61b1d0072c9e8ea174-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe driver reported scuffs and that the customer said the carton was torn underneath. What condition of the parcel did you observe at the branch?\n\n— — —\n\nأفاد السائق بوجود آثار احتكاك، وبأن العميل قال إن الكرتون كان ممزقًا من الأسفل. ما حالة الطرد التي لاحظتها في الفرع؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Thanks for the update. The parcel is back at the branch, so we need to know when the customer can receive it. Will you call them now and tell me what they say?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "The customer still wants the order but refused the parcel because of the packaging. I don’t know when they can receive it. The order details you sent match what I have."
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I saw a split along the carton’s bottom seam when I put it on the branch shelf. I didn’t open it, so I can’t tell if the contents are damaged."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I haven’t called them yet, so I don’t know what they’d say."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 15:32",
+    "text": "Order SIM-96b25acd65bb4b61b1d0072c9e8ea174-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the customer refused because the carton looked torn underneath; the merchant says the refusal was because of the packaging. Branch staff later saw a split along the carton’s bottom seam. These accounts point to packaging as the cause; whether the contents are damaged is unknown.\nWhat WASEL tried: WASEL asked the driver to call the customer now; the driver says they have not called and do not know what the customer would say. WASEL asked the merchant when the customer could receive the parcel; the merchant said they do not know.\nSuggestion: Have the branch contact the customer for a workable receiving time, then arrange another delivery attempt. No customer receiving time is known; the merchant says they do not know, and the driver has not called the customer.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]
