@@ -909,3 +909,16 @@ and the case should close on the same trip.
   "The messages don't establish what was originally submitted"; (b) the `manager_task` stage
   does not offer `read_order_details` (`actions.STAGE_TOOLS`), so when the manager asked for that
   comparison WASEL asked the merchant again.
+
+### Story 11 — M216 fixes and two replays — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
+- [First replay](../experiments/scorecard/runs/2026-11-26-story11-m216/transcripts.md) (writer given
+  the comparison only), USD 0.016, **partly**: the report still gave only the merchant's 35 and the
+  manager held back; in the manager task WASEL read the record and answered. The driver's closing
+  was "The branch will send the driver back…", third person with no request (the decision was read
+  with nobody to act; not fixed).
+- [Second replay](../experiments/scorecard/runs/2026-11-26-story11-m216b/transcripts.md) (code-written
+  comparison line), USD 0.012, **yes**: the manager approved on the first message, the driver was
+  asked with the approval and agreed, closed on Delivered. Minor: no possible cause offered (the
+  rule says "may"); a needless "confirm when the customer can receive".

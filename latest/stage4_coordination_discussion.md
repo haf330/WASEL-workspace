@@ -1,5 +1,21 @@
 # Stage 4 coordination discussion
 
+## M216 — the report reads the order record; a manager task may read it, 2026-11-26
+
+Owner (Moustafa): "Yes, fix both", after Story 11's first play on `cf463bc`: the decider never
+called `read_order_details`, so the report could not set the record (53 USD) against what the
+merchant submitted (35 USD), and the `manager_task` stage did not offer the tool. App `625fa74`.
+- Before every report, code reads the order record and gives the writer
+  `company_record_differences` (current against first submitted); the short message carries a
+  code-written line per difference ("Company record: order price is 53 now; the merchant first
+  submitted 35."). The first replay showed the writer alone could leave it out. A failed company
+  read leaves the report without it. Code: `tools.record_differences`, `agent.py` `_report` and
+  `InvestigationReportTools._short`.
+- The report rules: state each difference plainly; a possible reason (such as swapped digits at
+  entry) may be offered as a possibility for the branch to check, never as fact (owner, same day:
+  a possible cause "is real value to mention"). Prompt: `write_report_points.md`.
+- `manager_task` offers `read_order_details` (`actions.STAGE_TOOLS`).
+
 ## M215 — an order-change report's short message names the decision needed, 2026-11-26
 
 Owner (Moustafa): "Yes, fix it". Story 10's replay on the M212–M214 tree: the short manager

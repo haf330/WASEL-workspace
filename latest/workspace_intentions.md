@@ -29,6 +29,8 @@ submitted (35); (b) the `manager_task` stage does not offer `read_order_details`
 record comparison reach the report without spending decide-prompt words (delay prompt at 2,317 of
 2,320), and offer the tool in `manager_task`. Affected tests, one Story 11 replay (about USD 0.02).
 
+Result: app `625fa74`; 296 tests passed; two replays (USD 0.028): partly, then yes.
+
 ## Story 11: record price differs from what the merchant submitted — intention, 2026-11-26 (Moustafa)
 
 Owner: "i approve story 10 / now revise this story" (Story 10 marked approved in `29ceb2ab`). On

@@ -1,0 +1,6 @@
+{
+ "delay-record-price-differs/try-1": {
+  "verdict": "yes",
+  "notes": "Second M216 replay (code writes 'Company record: order price is 53 now; the merchant first submitted 35.' into the short message). Every code check passed; USD 0.012; all Luna. Manager approved on the first message; nothing different told to the driver before approval; the driver was told 'The branch has approved the return. Please go back before 12:30 to collect 35 USD' and agreed; merchant told the branch 'will correct' the amount; no cause stated as fact, nobody blamed; closed on Delivered. Minor: no possible cause offered (the owner's valued optional point; the report rule only says 'may'); 'No time the customer can receive is known, so confirm...' is needless while the customer is at home and the driver nearby; the 'On the record' line repeats the comparison."
+ }
+}

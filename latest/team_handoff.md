@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 11's order-record faults fixed (M216, app `625fa74`) — 2026-11-26 (Moustafa)
+
+Owner: "Yes, fix both". Code reads the order record before every report and writes a "Company
+record: … now; the merchant first submitted …" line into the short message; a manager task may
+call `read_order_details`. Story 11: first replay partly, second (with the code-written line)
+**yes**, USD 0.028 in all, all Luna. 296 investigation tests passed. Open: no possible cause is
+offered (the rule says "may"); one third-person closing to the driver in the first replay.
+
 ## Story 10 approved; Story 11 drafted and played once — 2026-11-26 (Moustafa)
 
 Owner: "i approve story 10" (`approved: true`). Story 11 (`new_stories/delay-record-price-differs.json`,

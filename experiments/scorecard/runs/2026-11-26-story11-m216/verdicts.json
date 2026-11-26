@@ -1,0 +1,6 @@
+{
+ "delay-record-price-differs/try-1": {
+  "verdict": "partly",
+  "notes": "First M216 replay (writer given `company_record_differences`; no code-written line yet). 25 calls all openai/gpt-6-luna; USD 0.016; every code check passed; closed on Delivered. The report still gave only the merchant's 35 ('the company record shows 53; the merchant says they agreed on 35'), so the manager held back; in the manager task WASEL now read the order details (tool offered there) and answered 'the original submission was 35 USD'. The writer's input is cut at 20,000 characters in the trace, so whether it used the comparison cannot be read back; the tool returned it later. Separate fault: the manager's 'send the driver back' was read with nobody to act, and the driver got 'The branch will send the driver back...', third person and no request."
+ }
+}
