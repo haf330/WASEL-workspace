@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Fix the two failing tests — intention, 2026-11-26 (Moustafa)
+
+Owner: "Fix the two tests". On workspace `30672a1d` and app `0255ed2`, tests only, no app
+behaviour change: (1) `test_failure_catalog`: the `reason = "…" if` job-stop pattern scans only
+`wasel_runtime/`, where job stops are, so the agent's report reason `order_change` is not caught;
+(2) `test_scorecard_parallel`: compare paths with `/` on every system (`as_posix`). Run both files.
+
 ## Five checks while the owner is away — intention, 2026-11-26 (Moustafa)
 
 Owner: "All five", each recorded, committed and pushed on its own. On workspace `a6ef92c1` and
