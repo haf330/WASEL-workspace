@@ -75,6 +75,13 @@ unchanged (no sign-in). The hosted settings are `deploy/playground.toml`, made b
 26 Nov, app 4ef63e6: the playground shows one chat per person side by side, a guide line, the
 shop's events with case links, and Start fresh. A paid check of the three stories waits for
 the owner.
+26 Nov paid check (owner "Yes, run it"; local demo at app `4ef63e6`, under USD 0.02): story 1
+(order) works end to end. Story 2: the agent opened the case and asked the driver, but every
+wake after that fails. One coordination model call is refused by all three routes (OpenAI,
+Azure, Haiku) in under a second with a 4xx (`unsupported_provider_request` in
+`data/demo/logs/coordination-diagnostics.jsonl`), so the request itself looks malformed. The
+case_opened wake shows the same refusal. Likely from the coordination changes of 25 Nov
+(`6293b83`…`5b2adb4`); not checked. Story 3 not played. Coordination owners: please look.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
