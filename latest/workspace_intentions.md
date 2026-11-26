@@ -263,6 +263,11 @@ box; a thread lights up when the agent writes to it and shows when the agent is 
 case; a Start fresh button. Keep the 30 shops. Offline tests and browser checks; the paid
 check of the three stories waits for the owner. App base `b45e467`, workspace `6d3a6e09`.
 
+Result: app 4ef63e6. Four chats side by side with their own message boxes, highlight and "new"
+count, "The agent is writing…", a guide line, "What happened in your shop" with case links,
+and Start fresh. 12 sign-in and playground tests; full offline suite; browser-checked at
+desktop and 375px with a scripted model. The paid check of the three stories still waits.
+
 ## Grader sign-in and playground (GA1–GA4) — intention, 2026-11-25 (haf330)
 
 Owner: "let's work on the sign in then and a polished playground inside the dashboard". On app

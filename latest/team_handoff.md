@@ -72,6 +72,9 @@ unchanged (no sign-in). The hosted settings are `deploy/playground.toml`, made b
 `python -m wasel_runtime.playground write`; do not edit them by hand. Grader account:
 `grader` / `wasel-playground-2026` (public in the README). Hosting needs `WASEL_SESSION_SECRET`,
 `WASEL_STAFF_ACCOUNTS` and `WASEL_PUBLIC_HOSTS`. Next: hosting on Azure (owner's account).
+26 Nov, app 4ef63e6: the playground shows one chat per person side by side, a guide line, the
+shop's events with case links, and Start fresh. A paid check of the three stories waits for
+the owner.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 

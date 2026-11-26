@@ -15,6 +15,11 @@ least recently used of 30 generated shops (`shop-01` … `shop-30`, own branch, 
 driver) and sees only messages since then. The simulator clock is shared by all graders.
 Not done: hosting, and a paid run through the playground.
 
+26 Nov (owner "ok" to the proposal; keep the 30 shops, "that makes the simulated company more
+realistic"): app 4ef63e6 shows one chat per person side by side, each with its own message box,
+a highlight and "new" count when the agent writes, "The agent is writing…", a guide line, the
+shop's events with case links, and Start fresh (a grader gets the next free shop).
+
 ## Decisions
 
 - **GA1 (owner, 2026-11-25).** The grader account may use the playground and view every
