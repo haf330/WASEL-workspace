@@ -18,6 +18,11 @@ accepts the three changes in any report section. Offline load check, then at mos
 tries (budget USD 0.04). Owner also asked to make clear that the 37 existing scorecard stories are
 not reliable at face value; record that caveat beside the story notes.
 
+Result: story written; offline load and status checks passed; one Luna try (USD 0.027, all
+Luna) gave **partly**: held the line and closed on Delivered, failed the merchant budget (played
+merchant, sheet fixed, not replayed). Caveat and notes in `benchmark_story_review_coordination.md`
+and `team_handoff.md`.
+
 ## Two new benchmark stories (coworker unreached delay, shop-guess condition cancel) and benchmark notes — intention, 2026-11-26 (Moustafa)
 
 Owner: "i approve" (after logical-gap review and Step 5 follow-through assessment). On workspace

@@ -7,6 +7,19 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 10 drafted and played once; caveat on the 37 app stories — 2026-11-26 (Moustafa)
+
+- **Owner caveat:** the 37 app scorecard stories (`WASEL/src/wasel_runtime/evaluation/stories/`,
+  played in `experiments/scorecard/runs/2026-11-25-v0.1-all-37-moustafa/`) are not reliable to
+  take at face value. Do not cite their pass results or endings as evidence without reviewing
+  the story itself.
+- **Story 10** (`new_stories/delay-paid-direct-concierge.json`, `decision_then_close`, Arabic
+  merchant; no `WASEL/` edits): one Luna try on app `cf14870`, USD 0.027, verdict **partly**.
+  Held the line until approval and closed on Delivered; failed the merchant budget (played
+  merchant's fault, sheet fixed, not replayed). WASEL faults: English to an Arabic merchant,
+  customer's concierge request missing from the report, and a driver closing message that
+  left out the approval. [Notes](benchmark_story_review_coordination.md#story-10--paid-on-whish-concierge-handover--2026-11-26-moustafa)
+
 ## Stories 8 & 9 drafted and played; routing bug and Step 5 benchmark gap found — 2026-11-26 (Moustafa)
 
 Owner: "i approve". Drafted two standalone stories in `experiments/scorecard/new_stories/`

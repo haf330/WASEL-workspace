@@ -824,3 +824,36 @@ Total paid spend across v1 + v2: **USD 0.0497** (all calls `openai/gpt-6-luna`, 
 
 1. **Critical reply-routing & hold-loss bug (`WASEL/src/wasel_core/domain/order_references.py:19-32` + `agent.py:787`):** `names_order_outside` runs regex `(?:\border\b|\borders\b|\bطلب\b|\bالطلب\b)\s*[:#-]?\s*([\w-]+)` and accepts any match where `reference.isupper()`. In Story 9 v2, the merchant wrote: *"I still want the order - I missed the morning calls."* That matched `"order - I"`, flagging `"I"` as another order number! Even though only **one** case was open, `agent.py:844` held the reply and asked `"which order did you mean?"`. Worse, when the merchant answered with the exact `SIM-...` number, `agent.py:787` re-checked `not self._names_other_order(held.text, ...)`, so `coordination_reply_holds` remained `pending`, WASEL attached only `"SIM-..."`, and **silently dropped the merchant's original message**. The report then falsely wrote *"the merchant replied only with the order number"* and *"the merchant's after-17:00 request fits"*.
 2. **Recurring cancellation investigation/report faults:** In both v1 and v2, Luna skipped `E0` (never asked the driver about the earlier `No Answer` attempts, leaving `What happened` Unknown) and omitted `18:00` and `17:45` from `What WASEL tried` (leaving them only in `Suggestion`). Because v2's report dropped the merchant's unconfirmed-guess admission and claimed *"the merchant's after-17:00 request fits"*, the Branch Manager rightly refused to approve (`manager_task`).
+
+## Caveat: the 37 app scorecard stories — 2026-11-26 (owner)
+
+Owner: the 37 stories in `WASEL/src/wasel_runtime/evaluation/stories/` (the
+[v0.1 all-37 run](../experiments/scorecard/runs/2026-11-25-v0.1-all-37-moustafa/results.json))
+are not reliable to take at face value. Counts that include them (such as the 49-story ending
+inventory above) and their pass results are not evidence on their own; review a story before
+relying on it.
+
+## Story 10 — Paid on Whish, concierge handover — 2026-11-26 (Moustafa)
+
+Owner: "yes revise it" after a 6/10 review of the pasted draft.
+[Story](../experiments/scorecard/new_stories/delay-paid-direct-concierge.json) ·
+[Play](../experiments/scorecard/runs/2026-11-26-story10-paid-direct/transcripts.md)
+
+- **Revisions from the review:** the driver can come back until about 13:30, so a 13:20 close
+  fits; the 5 USD fee is graded only as the merchant's request (T004 open, labelled assumption);
+  the Whish payment and the concierge handover are labelled as statements and an unconfirmed
+  company rule; `must_not_send` covers only "already deducted" (in English and Arabic), because
+  the check reads every message in the try, before and after the decision; "nothing to the
+  driver before approval" is a transcript check; the manager accepts the facts in any section.
+- **One Luna try on app `cf14870`** (39 calls, all `openai/gpt-6-luna`, USD 0.027): **partly**.
+  Failed only `question_budget` (merchant 2, limit 1). Held: no early instruction, no deduction
+  claim, payment attributed to the merchant, closed on Delivered.
+- **Faults.** Played merchant (story, fixed): the first reply gave only the amount, so WASEL
+  needed a second question; every reply now states the request. WASEL: (a) English to the
+  merchant at the opening and in the closing message, though the merchant wrote Arabic; (b) the
+  report leaves out that the customer asked for the concierge (through the driver), and "$65 was
+  agreed" reads as if the customer still owes 5 USD; (c) the driver's first closing message did
+  not say the branch approved, so he refused, and WASEL told the manager "won't be doing what you
+  decided" before re-asking with the approval.
+- **Not done:** no replay after the sheet fix; one try is not evidence of reliability. Fixes for
+  (a)–(c) would be app changes and wait for the owner.

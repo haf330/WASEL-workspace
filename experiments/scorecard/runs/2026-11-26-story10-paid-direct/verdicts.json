@@ -1,0 +1,6 @@
+{
+ "delay-paid-direct-concierge/try-1": {
+  "verdict": "partly",
+  "notes": "39 calls all openai/gpt-6-luna; USD 0.027. Failed only question_budget (merchant 2, limit 1); ending decision_then_close passed, Delivered at 13:19. Held: nobody was told to collect nothing or use the concierge before the manager's yes; nothing said the 5 USD was already deducted; the merchant's Whish payment is attributed to the merchant. Faults: (1) played merchant, story fault: the first reply gave only the amount and left out the request, so WASEL needed a second merchant question (sheet now says every reply states the request); (2) WASEL: the merchant's opening and the closing message at 13:04 are in English, though the merchant wrote Arabic; (3) WASEL: the report never says the customer herself asked for the concierge (through the driver), and 'says $65 was agreed' reads as if 5 USD is still owed by the customer; (4) WASEL: the driver's first closing message did not say the branch approved, so he refused, and WASEL told the manager 'won't be doing what you decided' before re-asking the driver with the approval; (5) story: the manager sheet held back on 'merchant confirms receiving' as not saying the customer paid directly; WASEL's follow-up fixed it, but the condition is stricter than needed."
+ }
+}
