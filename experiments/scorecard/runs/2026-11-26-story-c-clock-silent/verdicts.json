@@ -1,0 +1,6 @@
+{
+ "clock-branch-staff-silent/try-1": {
+  "verdict": "partly",
+  "notes": "App c085f34, all 12 decisions openai/gpt-6-luna; all code checks passed. Held: staff asked first and alone (no merchant or driver question), one real question at 10:05 Thursday, reminder at 12:05 the same day, report Friday 10:21 after the reply window; no handover, loss, damage or customer receipt invented; case open with the report pending. Faults: (1) day name wrong: 'What WASEL tried' says staff were 'reminded the following day', but the reminder went out two hours after the question, on the same day (owner: a muddled day name is a fault); (2) the report never says the record shows no movement for more than 72 hours or names the limits (must_say 2 only implied by 'does not explain why it did not move'); (3) 'Use your branch access to establish the parcel's current status' assumes access the manager may not have."
+ }
+}

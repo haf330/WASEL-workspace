@@ -699,3 +699,16 @@ USD 0.014, all Luna, every code check passed, verdict partly:
 - Report voice: "You asked the merchant… You asked the driver to call", written to the manager as
   if the manager asked. Should be "WASEL asked". Report-writer fault (story session's files).
 - The merchant's timing question came only after the 24-hour wait, so the report took a day.
+
+## Story C — Late limit with branch staff silent (draft `99ff0dc2`, app `c085f34`)
+
+Owner chose it on 2026-11-26 ("Yes, story C"). Silent twin of `d5-clock-branch-handover`: same
+record, both 72-hour clocks due, but the branch staff contact never replies.
+[Story](../experiments/scorecard/new_stories/clock-branch-staff-silent.json) ·
+[First Luna play](../experiments/scorecard/runs/2026-11-26-story-c-clock-silent/transcripts.md), USD 0.01.
+- Verdict **partly**; all 11 code checks passed; all 12 calls Luna. Staff asked first and alone,
+  one question and one same-day reminder (12:05), report the next day; nothing invented; case open.
+- Faults, all WASEL's: the report says staff were "reminded the following day" (the reminder was
+  two hours later, same day: a muddled day name); it does not say that no movement has been
+  recorded for more than 72 hours; "use your branch access" assumes access.
+- One try; the story file needs no change. The day-name fault is the same kind as story 2's.
