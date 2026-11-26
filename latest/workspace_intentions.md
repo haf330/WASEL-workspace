@@ -21,6 +21,15 @@ handoff entry.
 Result: `latest/story_grounding_audit_2026-11-26.md`. 52 stories: 11 grounded, 32 partly, 6 weak,
 3 safety tests; a script checked that the table lists every story once. No paid calls, no app edits.
 
+## Story 11: record price differs from what the merchant submitted — intention, 2026-11-26 (Moustafa)
+
+Owner: "i approve story 10 / now revise this story" (Story 10 marked approved in `29ceb2ab`). On
+workspace `29ceb2ab` and app `cf463bc` (no `WASEL/` changes): write
+`new_stories/delay-record-price-differs.json` (`approved: false`, `decision_then_close`) as the
+Delay twin of `refused-price-disagreement`, with a driver window until 12:30, no stated cause for
+the 53/35 difference, and transcript checks for "nothing different before approval". Offline load
+check, one live Luna try (about USD 0.02).
+
 ## Story 10: short manager message names who asked (M215) — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix it". On workspace `c2df3c61` and app `2a06126`: the short manager message must
