@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
+
+On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of
+probe 3). (1) The report's "What WASEL tried" says "WASEL asked", never "You asked". (2) The
+reminder after the driver's "I haven't called" asks again, plainly, for the call. (3) When the
+driver says he has not called, WASEL asks the merchant then, without waiting 24 hours for the
+call's result. App prompt and code edits, affected tests, one Luna replay of the probe (about
+USD 0.02). Decisions M207 to M209.
+
 
 
 
