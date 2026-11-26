@@ -679,3 +679,9 @@ Decisions numbered: M196 (pin quote) and M197 (call not yet made, one wait, remi
 request) in `stage4_coordination_discussion.md`. Confirmation replay of stories 3 and 6 on
 `ba16469` not run: it would take this task past the USD 0.10 standing allowance (USD 0.085 spent);
 it waits for the owner's yes.
+
+**Confirmation replay on `ba16469` (owner: "Yes, replay them"), USD 0.021, all Luna:** story 3
+yes (staff asked after the driver answered; the customer's condition kept in the suggestion) and
+story 6 yes (every code check incl. `location_first`, merchant budget 0 and `must_not_send`;
+pin report first try). [Transcripts](../experiments/scorecard/runs/2026-11-26-stories-3-6-on-ba16469/transcripts.md).
+One try each; this task's paid total is USD 0.106.

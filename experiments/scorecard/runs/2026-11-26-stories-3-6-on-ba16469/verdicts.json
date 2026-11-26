@@ -1,0 +1,10 @@
+{
+ "delay-old-pin-changed-address/try-1": {
+  "verdict": "yes",
+  "notes": "App ba16469, all 17 calls by Luna; all code checks passed (location_first, merchant budget 0, must_not_send). Driver asked what happened, which pin, then to call; the separate call reply gave 27 Invented Pine Avenue and the new link; the manager is asked to approve that address with the exact link and the confirmation through the driver; nothing sent to the driver about the new address; merchant never asked. Second live pass of fix 1 (M196)."
+ },
+ "rejected-cancel-torn-carton/try-1": {
+  "verdict": "yes",
+  "notes": "App ba16469, all 18 calls by Luna. What happened first; staff asked one condition question after the driver answered (M201 as revised); then the call; report: refusal over packaging, split seam from staff, contents unknown, the customer's conditional time through the driver; suggestion checks the item before an attempt after 5 tomorrow (condition kept, M200 as revised). No return suggested. Minor: 'tomorrow' without the day name."
+ }
+}

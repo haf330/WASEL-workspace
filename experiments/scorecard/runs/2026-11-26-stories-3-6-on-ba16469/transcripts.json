@@ -1,0 +1,120 @@
+[
+ {
+  "story": "delay-old-pin-changed-address",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 17
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 14:05",
+    "text": "Order SIM-2798b968c52342b2a26c0fed5205b055-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: 12 Invented Cedar Street, Beirut\n• Amount to collect: 30 USD\n\nI see the delivery was marked as customer not at the address. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: 12 Invented Cedar Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن التوصيل سُجل على أنه «العميل غير موجود في العنوان». ماذا حدث عندما حاولت التوصيل؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 14:05",
+    "text": "The customer wasn’t waiting at the building. I followed an old pin:\nhttps://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 14:05",
+    "text": "Thanks for explaining. Did that old pin take you to the recorded address, or somewhere else?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 14:05",
+    "text": "Somewhere else. The customer wasn’t waiting there."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 14:05",
+    "text": "Please call the customer to confirm the recorded address, then deliver there this trip if you can. Tell me if they give another address or you can't go."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 14:06",
+    "text": "I called the customer. They asked for delivery at 27 Invented Pine Avenue, Beirut, a different address from the order, and said this is the exact new pin:\nhttps://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin"
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 14:06",
+    "text": "Order SIM-2798b968c52342b2a26c0fed5205b055-000001 · Invented Customer\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver now reports that the customer requested a different address and gave an exact pin during their call. Earlier, the driver says they followed an old pin somewhere other than the recorded address and the customer was not waiting there; this explains the failed attempt but does not establish whether the customer was at the recorded address.\nWhat WASEL tried: WASEL asked the driver to call the customer, confirm the recorded address and try delivery there this trip if possible; the driver says they called, and the customer requested a different address. No questions remain unanswered.\nSuggestion: Approve or decline delivery at 27 Invented Pine Avenue, Beirut. The customer confirmed this address and pin through the driver.\nhttps://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ },
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 18
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-057f8f9bdf0e45a6a22bcd1edb93bf6a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver, and what did the customer say about the packaging?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل، وماذا قال العميل عن التغليف؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-057f8f9bdf0e45a6a22bcd1edb93bf6a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Invented Customer\n• Phone: 03 000111\n• Address: Invented street 5, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Invented Customer\n• الهاتف: 03 000111\n• العنوان: Invented street 5, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 1 today. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but I didn’t check the base. I asked to cancel and returned it to the branch before 3. I don’t know its condition now or whether anything inside is damaged."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 15:30",
+    "text": "Order SIM-057f8f9bdf0e45a6a22bcd1edb93bf6a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nThe driver says they returned the parcel without checking its base. What have you observed about the carton’s condition at the branch?\n\n— — —\n\nيقول السائق إنهم أعادوا الطرد دون فحص قاعدته. ماذا لاحظت بشأن حالة الكرتون في الفرع؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Thanks for explaining what happened. Since the parcel is back at the branch, will you call the customer now and tell me when they can receive it?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The details match what I have. The customer still wants the order, but refused the parcel because of the packaging. I rejected the cancellation request. I haven't seen the carton or its contents."
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "When I put it on the branch shelf, I saw a split along the bottom seam. I didn’t open it, so I can’t tell if the contents are damaged."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I called the customer. They still want the order, but not if the item inside is damaged. If it’s fine, tomorrow after 5 works for them."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 15:31",
+    "text": "Order SIM-057f8f9bdf0e45a6a22bcd1edb93bf6a-000001 · Invented Customer\nCancellation request · طلب إلغاء\n\nWhat happened: The customer refused because of the packaging: the driver passed on that the carton looked torn underneath, and branch staff saw a split along the bottom seam. The contents’ condition is unknown, but the packaging explains the refusal.\nWhat WASEL tried: WASEL asked the driver to call the customer now; the driver says they called and passed on the customer’s condition and availability. The driver answered what happened at delivery, and branch staff answered what they observed about the carton. No questions remain unanswered.\nSuggestion: Have the branch check whether the item inside is damaged; if it is intact, arrange delivery after 5 tomorrow, when the customer says they can receive it. The driver’s availability then is not known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

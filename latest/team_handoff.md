@@ -7,6 +7,11 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Reviewer: stories 3 and 6 right on the final build `ba16469` — 2026-11-26 (Moustafa, reviewer)
+
+Owner: "Yes, replay them". One Luna try each, USD 0.021, both yes with every code check passing.
+Open: the "reply not in view" stall (diagnosis in the review file, fix waits for the owner).
+
 ## Reviewer: fixes 1 and 4 in the app (`b2c2235`, `602aafe`) — 2026-11-26 (Moustafa, reviewer)
 
 Owner: "Fixes 1 and 4 first". Pin quotes may join lines or add a full stop, and each refusal
