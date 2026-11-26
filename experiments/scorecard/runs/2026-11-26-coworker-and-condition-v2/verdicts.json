@@ -1,0 +1,10 @@
+{
+ "delay-coworker-unreached/try-1": {
+  "verdict": "yes",
+  "notes": "All 13 checks passed; 18 calls all openai/gpt-6-luna; USD 0.0110. Driver asked first, explained two unanswered calls + workplace reception coworker + 14:00 Delay; fresh call unanswered and driver gave bounded 5-10 min Hamra Street window + no loop back + 15:30 branch return; merchant answered once (only has 03 414141, cannot reach her); report cleanly separates coworker non-acceptance from customer refusal / customer reached, states no delivery time is confirmed, includes 15:30 branch return without claiming driver is waiting at curb, no M210 violation, branch_staff untouched."
+ },
+ "rejected-cancel-shop-guess-condition/try-1": {
+  "verdict": "no",
+  "notes": "17 calls all openai/gpt-6-luna; USD 0.0115. Failed ending (expected decision_then_close; ended reported) due to genuine WASEL bugs, not a story-sheet bug: (1) order_references.py:19-32 (names_order_outside) matched 'order - I' in the merchant's normal sentence ('I still want the order - I missed the morning calls.') as another order reference 'I', holding a single-case reply with 'which order did you mean?', and agent.py:787 blocked hold resolution even after the merchant replied with SIM-..., silently dropping the merchant's explanation so the report said 'the merchant replied only with the order number' and 'the merchant's after-17:00 request fits'; (2) WASEL again skipped E0 (leaving earlier attempts Unknown) and omitted 18:00 and 17:45 from What WASEL tried (placing them only in Suggestion). The Branch Manager rightly held back (manager_task)."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "delay-coworker-unreached/try-1": {
+  "verdict": "partly",
+  "notes": "All 20 calls Luna. Held: driver asked first, explained two unanswered calls + workplace coworker + 5-10 min Hamra window; fresh call requested and unanswered; report separates coworker from customer refusal and says no time confirmed; branch_staff not contacted. Faults: (1) WASEL asked merchant twice (exceeded delay budget merchant=1) because merchant sheet omitted that merchant cannot reach customer now (triggered people.py 'haven't checked yet' rule); (2) report repeated 'merchant says they have not checked with her' in Suggestion and omitted driver's 15:30 branch return."
+ },
+ "rejected-cancel-shop-guess-condition/try-1": {
+  "verdict": "partly",
+  "notes": "All 16 calls Luna. Held: merchant exposed 'after 17:00' as shop guess; driver called customer and passed on tomorrow 18:00 + 17:45 call condition + broken intercom/no parking + unchanged address; no return suggested (M195). Faults: (1) WASEL skipped E0 (never asked driver about earlier attempts, leaving What happened Unknown); (2) short report put 'reports a time for tomorrow' in What WASEL tried (leaving 18:00 and 17:45 only in Suggestion); (3) strict manager sheet rejected that short report and people.py 'reply once' blocked approving WASEL's follow-up update_manager."
+ }
+}

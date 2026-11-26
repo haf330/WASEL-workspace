@@ -7,6 +7,23 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stories 8 & 9 drafted and played; routing bug and Step 5 benchmark gap found — 2026-11-26 (Moustafa)
+
+Owner: "i approve". Drafted two standalone stories in `experiments/scorecard/new_stories/`
+(no `WASEL/` edits; played with Luna on app `cf14870`, USD 0.0497 across v1 + v2):
+- **Story 8 (`delay-coworker-unreached.json`, ending `report`):** v2 **yes** (13/13 checks,
+  18 Luna calls, USD 0.0110). Tests workplace coworker non-acceptance (`No Answer` delay) +
+  Approach A bounded 5–10 min driver window on instant wake.
+- **Story 9 (`rejected-cancel-shop-guess-condition.json`, ending `decision_then_close`):** v2
+  **no** (17 Luna calls, USD 0.0115) due to genuine WASEL bugs: (1) `order_references.py:19-32`
+  (`names_order_outside`) matched `"order - I"` in the merchant's sentence as another order `"I"`,
+  held a single-case reply, and `agent.py:787` blocked hold resolution after `"SIM-..."` so the
+  merchant's answer was lost; (2) Luna skipped `E0` and left `18:00`/`17:45` out of
+  `What WASEL tried`.
+- **Notes for other agents/chats:** 7-item story-authoring checklist and Step 5 benchmark
+  coverage blind spot (29/49 `report`, 2/49 `decision_then_close`, 0/49 post-decision
+  failure/task) recorded in `latest/benchmark_story_review_coordination.md`.
+
 ## Story 7's late driver call fixed, M211 — 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix story 7". App `cf14870` pushed: a call request may serve a point the driver could

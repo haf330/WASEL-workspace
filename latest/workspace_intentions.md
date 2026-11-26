@@ -25,6 +25,16 @@ Owner: "i approve" (after logical-gap review and Step 5 follow-through assessmen
    `latest/benchmark_story_review_coordination.md` and `latest/team_handoff.md` for other coding
    agents/chats.
 
+Result: offline checks passed (`clocks=0`, `unsupported_statuses == []`); two live Luna runs
+(`2026-11-26-coworker-and-condition` and `-v2`, USD 0.0497 total, all calls `openai/gpt-6-luna`,
+zero `WASEL/` edits). After fixing two sheet gaps from v1 (`merchant.facts` + `driver.behaviour` in
+Story 8; `branch_manager.facts` in Story 9), v2 gave Story 8 **yes** (13/13 checks, USD 0.0110) and
+Story 9 **no** (USD 0.0115), exposing a real WASEL routing bug (`order_references.py:19-32`
+matching `"order - I"` as another order + `agent.py:787` dropping the held merchant reply) plus
+skipped `E0` and short-report omissions. Story-authoring checklist, Step 5 coverage gap notes,
+transcripts, and verdicts recorded in `latest/benchmark_story_review_coordination.md` and
+`latest/team_handoff.md`.
+
 ## Story 7: the driver's call asked a day late — intention, 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix story 7". On workspace `1c0f5269` and app `a67f368`: in story 7 on `0255ed2`

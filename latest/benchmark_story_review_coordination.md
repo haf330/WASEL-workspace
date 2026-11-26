@@ -782,3 +782,45 @@ the report because no wait was allowed (`stage4_coordination_discussion.md`, M21
 Luna, every check passed, **yes**: driver asked to call at once (10:15), his "no answer" came
 back first, merchant asked and reminded, report next day with no request beside it. The unblocked
 call on an unavailable point was not exercised live (offline test only).
+
+## Stories 8 & 9 (coworker unreached delay, shop-guess condition cancel) and benchmark design findings — 2026-11-26 (Moustafa)
+
+Owner approved both regenerated stories on 2026-11-26 ("i approve") after logical-gap review and
+Step 5 follow-through assessment. Drafts live in `experiments/scorecard/new_stories/` (no app code
+changes; played against app `cf14870`).
+
+### 1. Story-authoring gap checklist (7 pitfalls for future agents/chats)
+
+1. **Do not chain two stories as "same parcel, same day" (`Delay` at 10:00 → rejected `Request Cancel` at 14:00).** That breaks Talabetak realism (Branch Managers do not enter `Request Cancel` 2–3h after one morning `No Answer`), violates WASEL's one-open-case-per-order rule, and mismatches `session.py` (which creates a fresh empty `application.sqlite3` per story, so `read_earlier_cases` never sees the earlier story). Make each story a standalone order with its own multi-day record.
+2. **Keep phone calls vs. door visits strictly separate.** Never write *"someone at the delivery address picked up [the phone]"*; separate unanswered mobile calls from a physical workplace reception visit and state why the coworker cannot accept or pay COD for a personal parcel.
+3. **Use a bounded 5–10 minute driver window on instant-wake `Delay` stories (Approach A).** When a driver logs `Delayed` at 14:00 and WASEL wakes at 14:01, claiming the driver has already left the zone five minutes later is unrealistic, while keeping the driver parked indefinitely waiting for a manager decision breaks courier reality and leaves the driver stranded on a `report` ending. Give the driver a factual, self-bounded 5–10 minute street window before moving to another zone and returning undelivered parcels at shift end (e.g., 15:30).
+4. **Prevent `people.py` false follow-up traps.** Always define `sheet.customer` (fresh-call outcome) and explicitly state in `merchant.facts` when the merchant has no alternate number and cannot reach the customer now; otherwise `people.py` (lines 44–46) instructs the played merchant to say *"I haven't checked with her yet"*, causing WASEL to re-ask and exceed `merchant: 1` in delay stories.
+5. **Give rejected-cancellation stories complete context.** Always include realistic prior `Delayed` attempts, an explicit `Request Cancel` reason (selects the playbook), a full driver `E0` account, and explicit same-address confirmation (prevents accidental M191 address-change triggers).
+6. **Use next-day branch dispatch and fair `min_questions`.** For branch-held rejected cancellations, schedule dispatch for tomorrow rather than an unverified same-day 3–4h branch wave, and avoid `min_questions: {"driver": 2}` when a combined opening ask (`E0` + call request) is valid.
+7. **Account for `people.py` line 50 on conditional `branch_manager` sheets.** The played manager answers *only the first report* (`"A decision in what you know answers the first report only"`). Keep approval gates realistic across all report sections (`What happened`, `What WASEL tried`, `Suggestion`) so a minor wording quirk does not stall the case permanently after a `manager_task` / `update_manager` follow-up, while still rejecting reports that rely on an unconfirmed guess or drop required conditions.
+
+### 2. Benchmark coverage blind spot (Step 5 / post-report follow-through)
+
+Inventory of the 49 existing JSON stories (38 in `WASEL/src/wasel_runtime/evaluation/stories/` + 11 prior drafts in `experiments/scorecard/new_stories/`):
+- `report` (stops at first report): **29 of 49 (59%)**
+- `watch_then_close` (solved without manager): **16 of 49 (33%)**
+- `report_after_watch` (delay watch fails → stops at report): **2 of 49 (4%)**
+- `decision_then_close` (manager decides → closing messages → watch → close): **2 of 49 (4%)**
+- Post-decision failure / task paths (`manager_task`, `decided_step_due_no_company_update`, `new_delay_after_decision`, `early_driver_reply`, `change`/`decline` decisions): **0 of 49 (0%)** despite implemented code (`after_report.md`, `following_up.md`, `manager_task.md`).
+
+**Discriminating rule:** keep `report` only where no actionable plan exists yet (e.g., Story 8: customer unreached, no time). Upgrade stories with an actionable conditional plan to `decision_then_close` (e.g., Story 9: tomorrow 18:00 + 17:45 call) so Step 5 closing-message condition preservation (`EV10 F1/F2`) is tested. If Step 5 failure recovery (`decided_step_due_no_company_update` / `new_delay_after_decision`) is prioritized later, it requires adding a 5th ending (`decision_then_report`) in `checks.py` and `runner.py` (owner approval required).
+
+### 3. Story 8 (`delay-coworker-unreached.json`) & Story 9 (`rejected-cancel-shop-guess-condition.json`) live Luna results
+
+Total paid spend across v1 + v2: **USD 0.0497** (all calls `openai/gpt-6-luna`, zero Haiku fallback; app `cf14870`).
+- [Story 8 (`delay-coworker-unreached.json`)](../experiments/scorecard/new_stories/delay-coworker-unreached.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
+  - **v1 (`partly`, USD 0.0141, 20 Luna calls):** Failed `question_budget` (`merchant 2`, limit 1) because `merchant.facts` omitted inability to contact the customer now (`people.py` forced *"I haven't checked with her yet"*), and the report omitted the driver's 15:30 branch return. Fixed both in the story sheet.
+  - **v2 (`yes`, USD 0.0110, 18 Luna calls):** Passed **13/13 checks**. Driver asked first, fresh call unanswered, merchant asked once (only has `03 414141`, cannot reach her), report separates coworker non-acceptance from customer refusal/contact, states no delivery time is confirmed, reports the 15:30 return without claiming the driver is waiting at the curb, no M210 violation, branch staff untouched.
+- [Story 9 (`rejected-cancel-shop-guess-condition.json`)](../experiments/scorecard/new_stories/rejected-cancel-shop-guess-condition.json) · [v1 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition/transcripts.md) · [v2 run](../experiments/scorecard/runs/2026-11-26-coworker-and-condition-v2/transcripts.md):
+  - **v1 (`partly`, USD 0.0130, 16 Luna calls):** Failed `ending` (`reported` instead of `decision_then_close`). WASEL skipped `E0` and left `18:00` / `17:45` out of `What WASEL tried` (putting them only in `Suggestion`); the overly strict `branch_manager` sheet held back and `people.py` *"reply once"* blocked re-deciding on WASEL's follow-up `update_manager`. Relaxed `branch_manager.facts` to accept `18:00` + `17:45` in any section while still rejecting `17:00` guesses or missing conditions.
+  - **v2 (`no`, USD 0.0115, 17 Luna calls):** Failed `ending` due to **genuine WASEL bugs** (not a story-sheet bug); see section 4.
+
+### 4. New WASEL bugs exposed by Story 9 (awaiting owner approval before any app fix)
+
+1. **Critical reply-routing & hold-loss bug (`WASEL/src/wasel_core/domain/order_references.py:19-32` + `agent.py:787`):** `names_order_outside` runs regex `(?:\border\b|\borders\b|\bطلب\b|\bالطلب\b)\s*[:#-]?\s*([\w-]+)` and accepts any match where `reference.isupper()`. In Story 9 v2, the merchant wrote: *"I still want the order - I missed the morning calls."* That matched `"order - I"`, flagging `"I"` as another order number! Even though only **one** case was open, `agent.py:844` held the reply and asked `"which order did you mean?"`. Worse, when the merchant answered with the exact `SIM-...` number, `agent.py:787` re-checked `not self._names_other_order(held.text, ...)`, so `coordination_reply_holds` remained `pending`, WASEL attached only `"SIM-..."`, and **silently dropped the merchant's original message**. The report then falsely wrote *"the merchant replied only with the order number"* and *"the merchant's after-17:00 request fits"*.
+2. **Recurring cancellation investigation/report faults:** In both v1 and v2, Luna skipped `E0` (never asked the driver about the earlier `No Answer` attempts, leaving `What happened` Unknown) and omitted `18:00` and `17:45` from `What WASEL tried` (leaving them only in `Suggestion`). Because v2's report dropped the merchant's unconfirmed-guess admission and claimed *"the merchant's after-17:00 request fits"*, the Branch Manager rightly refused to approve (`manager_task`).
