@@ -47,6 +47,15 @@ fixes story faults: fixed story 1's manager sheet and stale M193 check, and stor
 customer answer (offline load check passed). Story 2 verdict corrected to partly; five WASEL
 fixes and a budget question posted for the owner's yes. No app edits, no paid plays.
 
+## Story C, late limit with branch staff silent — intention, 2026-11-26 (Moustafa)
+
+On workspace `1a350d42` and app `c085f34`, owner: "Yes, story C" (the plain story: a parcel past
+both clocks sits at a branch with a staff contact who never replies; WASEL asks, reminds, and
+reports to the manager with the cause unknown; silent twin of `d5-clock-branch-handover`). Write
+`experiments/scorecard/new_stories/clock-branch-staff-silent.json` as a draft (`approved: false`),
+one Luna replay (about USD 0.02), read it, write the verdict. No app edits, no parallel sessions
+(owner, 2026-11-26).
+
 ## Wait, reminder and stalled-wake fixes (stories 1 and 7) — intention, 2026-11-26 (Moustafa)
 
 On workspace `612c9be4`-or-later and app `ba16469`, owner: "Yes, fix both". (a) keep a wait
