@@ -722,3 +722,8 @@ all Luna, every check passed, verdict yes: merchant asked at 15:31 with the call
 reminder says "Please call the customer now, ask when they can receive the parcel, and tell me
 what they say"; the report says "WASEL asked" and went out at 17:32 the same day. Minor: the
 suggestion leans on the merchant for the time although the merchant said they do not know.
+- Second Luna play on app `0255ed2` (owner "All five"):
+  [transcript](../experiments/scorecard/runs/2026-11-26-story-c-on-0255ed2/transcripts.md),
+  USD 0.006, 6 calls all Luna, all code checks passed, verdict **partly**. The day-name fault is
+  gone ("then sent a follow-up") and the report says "WASEL asked". Still wrong: no word that
+  nothing has moved for more than 72 hours, and "Use your branch access" again.

@@ -1,0 +1,31 @@
+[
+ {
+  "story": "clock-branch-staff-silent",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 6
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:05",
+    "text": "Order SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat has happened with the parcel since it was placed on the shelf, and what is stopping its next step?\n\n— — —\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي يمنع اتخاذ الخطوة التالية؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 12:05",
+    "text": "Just checking in on the parcel. What has happened with it since it was placed on the shelf, and what is stopping it from moving to the next step?\n\n— — —\n\nأتابع معك بخصوص الطرد. ماذا حدث له منذ وضعه على الرف، وما الذي يمنعه من الانتقال إلى الخطوة التالية؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:05",
+    "text": "Order SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: branch staff gave no account of what happened since the parcel was shelved or why it has not moved. The record still shows it on the branch shelf, but that does not establish the cause.\nWhat WASEL tried: WASEL asked branch staff what had happened to the parcel and what was stopping its next step, then sent a follow-up. No reply had arrived by Friday at 10:05.\nSuggestion: Use your branch access to establish the parcel's current status and what is stopping it from moving, then set its next handling.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   }
+  ]
+ }
+]

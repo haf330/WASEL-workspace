@@ -1,0 +1,6 @@
+{
+ "clock-branch-staff-silent/try-1": {
+  "verdict": "partly",
+  "notes": "App 0255ed2, all 6 calls openai/gpt-6-luna, all code checks passed, USD 0.006. Held: staff asked first and alone, one question 10:05, same-day reminder 12:05, report next day 10:05, nothing invented, case open. Fixed since the first play: the wrong day name ('reminded the following day') is gone ('then sent a follow-up'), and the report says 'WASEL asked'. Still wrong: (1) never says the record shows no movement for more than 72 hours (the shelf step is 11-30, the report 12-04); (2) 'Use your branch access' still assumes access; (3) 'What happened: Unknown:' reads awkwardly."
+ }
+}

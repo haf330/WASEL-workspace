@@ -20,6 +20,9 @@ Result (2), documents: the plan, Architecture and dashboard stopped at M195; add
 (app `b2c2235` to `0255ed2`) to all three, and `model_used` to the scorecard README's check list.
 README, repo structure and app docs needed no change. Dashboard item statuses and totals unchanged.
 
+Result (4), story C on `0255ed2`: partly, USD 0.006, all Luna, all checks passed. Day-name fault
+gone; the missing "no movement for more than 72 hours" and "use your branch access" remain.
+
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 
 On workspace `8e8d2bfd` and app `c085f34`, owner: "lets fix these" (the three faults of

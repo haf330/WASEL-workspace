@@ -1,0 +1,179 @@
+[
+ {
+  "story": "clock-branch-staff-silent",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected branch_staff; first asked branch_staff",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "flag": null,
+     "asked": [
+      "branch_staff"
+     ],
+     "questions": [
+      {
+       "to": "branch_staff",
+       "text": "What has happened with the parcel since it was placed on the shelf, and what is stopping its next step?"
+      }
+     ],
+     "questions_to": {
+      "branch_staff": 1
+     },
+     "questions_before_report": {
+      "branch_staff": 1
+     },
+     "messages_to": {
+      "branch_staff": 2,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat has happened with the parcel since it was placed on the shelf, and what is stopping its next step?\n\n— — —\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي يمنع اتخاذ الخطوة التالية؟"
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nJust checking in on the parcel. What has happened with it since it was placed on the shelf, and what is stopping it from moving to the next step?\n\n— — —\n\nأتابع معك بخصوص الطرد. ماذا حدث له منذ وضعه على الرف، وما الذي يمنعه من الانتقال إلى الخطوة التالية؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: branch staff gave no account of what happened since the parcel was shelved or why it has not moved. The record still shows it on the branch shelf, but that does not establish the cause.\nWhat WASEL tried: WASEL asked branch staff what had happened to the parcel and what was stopping its next step, then sent a follow-up. No reply had arrived by Friday at 10:05.\nSuggestion: Use your branch access to establish the parcel's current status and what is stopping it from moving, then set its next handling.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: branch staff gave no account of what happened since the parcel was shelved or why it has not moved. The record still shows it on the branch shelf, but that does not establish the cause.\nWhat WASEL tried: WASEL asked branch staff what had happened to the parcel and what was stopping its next step, then sent a follow-up. No reply had arrived by Friday at 10:05.\nSuggestion: Use your branch access to establish the parcel's current status and what is stopping it from moving, then set its next handling.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:05:12.240264+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat has happened with the parcel since it was placed on the shelf, and what is stopping its next step?\n\n— — —\n\nماذا حدث للطرد منذ وضعه على الرف، وما الذي يمنع اتخاذ الخطوة التالية؟"
+      },
+      {
+       "at": "2026-12-03T10:05:17.091162+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nJust checking in on the parcel. What has happened with it since it was placed on the shelf, and what is stopping it from moving to the next step?\n\n— — —\n\nأتابع معك بخصوص الطرد. ماذا حدث له منذ وضعه على الرف، وما الذي يمنعه من الانتقال إلى الخطوة التالية؟"
+      },
+      {
+       "at": "2026-12-04T08:05:32.113252+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-fce153fa5f004dfdb070bd7404eaedc2-000001 · Invented Customer\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: branch staff gave no account of what happened since the parcel was shelved or why it has not moved. The record still shows it on the branch shelf, but that does not establish the cause.\nWhat WASEL tried: WASEL asked branch staff what had happened to the parcel and what was stopping its next step, then sent a follow-up. No reply had arrived by Friday at 10:05.\nSuggestion: Use your branch access to establish the parcel's current status and what is stopping it from moving, then set its next handling.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.005544795",
+     "people_usd": "0",
+     "details_reads": 0,
+     "hours": 24.01,
+     "models": {
+      "openai/gpt-6-luna": 6
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   1,
+   1
+  ],
+  "usd": [
+   "0.005544795",
+   "0.005544795"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]
