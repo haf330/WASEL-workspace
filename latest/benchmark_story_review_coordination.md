@@ -744,3 +744,17 @@ suggestion was "have the merchant obtain the customer's receiving time".
   not know it." And in the card: "with the parcel at the branch, the customer is reached through
   the driver or the branch". Check: replay the probe once (about USD 0.02) and the offline report
   tests. Word count of the decide prompt is not affected (report prompt only).
+
+## Stories 1 and 7 on app `0255ed2` — 2026-11-26 (Moustafa)
+
+Owner "All five", job 5: one Luna try each,
+[transcript](../experiments/scorecard/runs/2026-11-26-stories-1-7-on-0255ed2/transcripts.md),
+USD 0.032, every call Luna, every code check passed.
+- **Story 1 (wrong hour): yes** (was partly on `b9fb5bc`). The first report now waits for the
+  driver's call result, the merchant is asked beside the call, the manager approves, closed on
+  Delivered.
+- **Story 7 (old pin, merchant silent): partly.** The needless driver reminder is gone and the
+  destination is called unconfirmed. New fault: WASEL asks the driver to call the customer only
+  a day later, in the same minute as the report, which then lists it as "no reply yet". Likely
+  the same timing kind as M209 (an ask left until the wait ends), here on a delay case;
+  inferred from one try, not traced. Fix waits for the owner.

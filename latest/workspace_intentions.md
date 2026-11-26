@@ -25,7 +25,11 @@ gone; the missing "no movement for more than 72 hours" and "use your branch acce
 
 Result (3), diagnosis: the cancellation report rule says to suggest how to get a time but not
 from whom, and the "already asked" rule covers only WASEL. Proposed one-sentence fix waits for
-the owner (`benchmark_story_review_coordination.md`, last section).
+the owner (`benchmark_story_review_coordination.md`, diagnosis section).
+
+Result (5), stories 1 and 7 on `0255ed2`: USD 0.032, all Luna, all checks passed. Story 1 yes
+(was partly); story 7 partly, with a new fault (the driver's call asked a day late, in the same
+minute as the report).
 
 ## Three fixes from no-call probe 3 — intention, 2026-11-26 (Moustafa)
 

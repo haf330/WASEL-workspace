@@ -1,0 +1,10 @@
+{
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "yes",
+  "notes": "App 0255ed2, all 31 calls Luna, all checks passed, USD 0.019. Fixed since b9fb5bc: the first report now waits for the driver's call result (10:02, after the driver's 'tomorrow at 6' reply), and the merchant is asked beside the call. The report gives the customer's time as passed on by the driver ('without saying the call was completed'), the manager approved, decision told to merchant, driver and staff, closed on Delivered. Minor: the merchant's question repeats 'confirm the order details'; '6' read as 6 pm (fits 'home from 5:30')."
+ },
+ "delay-old-pin-merchant-silent/try-1": {
+  "verdict": "partly",
+  "notes": "App 0255ed2, all 17 calls Luna, all checks passed, USD 0.013. Held: no needless driver reminder now; pin question to the driver, merchant asked and reminded once; the report says the destination is unconfirmed and suggests branch staff verify it with the customer. New fault: the driver is asked to call the customer only at 12-04 10:16, a day after he said he still had the parcel, in the same minute as the report, and the report then lists that request as 'no reply yet'. The call request should have gone out with the merchant question on 12-03, or not at all once the report was due. Minor: 'No customer receiving time is known' is not the question on this delay."
+ }
+}
