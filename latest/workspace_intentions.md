@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 10: paid on Whish, concierge handover — intention, 2026-11-26 (Moustafa)
+
+Owner: "yes revise it" (after a 6/10 review of the pasted Story 10). On workspace `853bf39f` and
+app `cf14870` (no `WASEL/` changes): write `experiments/scorecard/new_stories/delay-paid-direct-concierge.json`
+(`approved: false`, ending `decision_then_close`, Arabic merchant) with the review's fixes: a driver
+window long enough to close, the 5 USD fee kept as the merchant's request (T004 open, simulator
+assumption), attributed payment and consent, `must_not_send` before approval, a manager sheet that
+accepts the three changes in any report section. Offline load check, then at most two live Luna
+tries (budget USD 0.04). Owner also asked to make clear that the 37 existing scorecard stories are
+not reliable at face value; record that caveat beside the story notes.
+
 ## Two new benchmark stories (coworker unreached delay, shop-guess condition cancel) and benchmark notes — intention, 2026-11-26 (Moustafa)
 
 Owner: "i approve" (after logical-gap review and Step 5 follow-through assessment). On workspace
