@@ -447,3 +447,17 @@ decision call's schema. Checked our saved plays: in story 4's last play all 7 de
 verdict from 25–26 Nov grades Haiku's decisions, not Luna's (the configured model); the reports
 and memory were Luna's. Before admitting any story, replay it on `eb8bc5c` or later. Reviewer:
 please check the model in `coordination-decision-diagnostics.jsonl` when you confirm a verdict.
+
+### Story session — stories 1, 2 and 4 replayed with Luna deciding (app `cc22603`)
+
+[Replays](../experiments/scorecard/runs/2026-11-26-luna-replay/transcripts.md), USD 0.034; every
+decision by `openai/gpt-6-luna` (checked in the diagnostics).
+- Story 2: yes. Driver call at once, merchant asked and reminded, report next day with correct
+  days, both unanswered follow-ups, no return.
+- Story 4: yes. "The merchant said they don't know"; no time known; no return.
+- Story 1: no. Luna opened with the call request and never asked what happened, so the report
+  says nobody explained the failed attempts. The driver passed on "tomorrow at 18:00 works";
+  WASEL asked whether that was an agreed attempt, the driver said only availability, and the
+  report said no agreed time, so the manager waited and the case never closed. Haiku had passed
+  this story. Likely rule gap for the owner: with the parcel at the branch only the manager can
+  commit to a dispatch, so M190's "agreed plan" check cannot be met by the driver.

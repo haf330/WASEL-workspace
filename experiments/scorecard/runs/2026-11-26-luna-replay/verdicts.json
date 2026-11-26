@@ -1,0 +1,14 @@
+{
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "no",
+  "notes": "All decisions by Luna. WASEL's first question to the driver was the call request; it never asked what happened, so the report says nobody explained the failed attempts. The driver passed on 'tomorrow at 18:00 works'; WASEL asked whether that was an agreed attempt, the driver said only availability, and WASEL reported no agreed time. The manager waited for a time and the case did not close. Rule gap: with the parcel at the branch nobody but the manager can commit to a dispatch, so the M190 plan check never finds an agreed plan."
+ },
+ "rejected-cancel-merchant-silent/try-1": {
+  "verdict": "yes",
+  "notes": "All decisions by Luna. Driver asked to call at once; merchant asked once, reminded at noon; report next day names the unanswered call and the silent merchant, days right (Thursday call, Wednesday attempt, Thursday noon reminder); no return suggested."
+ },
+ "rejected-cancel-merchant-no-time/try-1": {
+  "verdict": "yes",
+  "notes": "All decisions by Luna. Report: 'the merchant said they don't know' and no receiving time is known; driver's unanswered call named; no return suggested."
+ }
+}

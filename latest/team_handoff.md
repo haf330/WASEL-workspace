@@ -34,6 +34,8 @@ about USD 0.32.
   merchant budget 0, `must_not_send`, adding 6 and 7 to `LOCATION_STORIES` (an app change).
 - **Replay on `eb8bc5c` or later.** Until haf330's fix, OpenAI and Azure refused the decision
   call, so every story play of 25–26 Nov was decided by the fallback Haiku, not Luna.
+  Replayed with Luna (USD 0.034): stories 2 and 4 right; story 1 failed (no "what happened";
+  18:00 treated as availability, not a plan). See the review file.
 - **Grading.** Code checks cannot see question order, day names or report content: read each
   transcript and write `runs/<run>/verdicts.json`. Muddled day names are a fault (owner).
 - **App edits from a workspace worktree.** A hook blocks edits in the shared `WASEL/` checkout:
