@@ -89,6 +89,14 @@ A separate, repeatable fault remains on the delay card: OpenAI and Azure refuse 
 call with a 4xx (only Haiku accepts), and one call after the action is refused by all three,
 so each delay wake ends "failed" after its message was sent and is retried 15 minutes later.
 The cancellation case's wakes ended "waiting" (no fault). Under USD 0.05 in all.
+Cause found (provider error text read by re-sending a refused request, no source change):
+OpenAI and Azure reject the `investigation_decide_tools` schema: "context=('properties',
+'source'), $ref cannot have keywords {'description'}". `ConfirmedPin.source` in
+`coordination/investigation/actions.py` is a nested model with a `description=`, added in
+`32b375e` (M191 pin relay, 25 Nov). Haiku accepts the first decide but refuses the later one:
+"The compiled grammar is too large… Simplify your tool schemas". Likely fix: move that
+description off the `$ref` field (or strip siblings of `$ref` when building strict schemas),
+then one live delay play. Offline tests miss it because scripted models never see the schema.
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
