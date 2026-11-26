@@ -438,3 +438,12 @@ USD 0.032, both verdict yes:
   receiving time known; no return suggested.
 - Story 2: "WASEL asked the merchant … then followed up; no reply came"; driver asked to call at
   once this time. One try each, so not yet evidence of reliability. Please check both.
+
+### Story session — every story play since 25 Nov was decided by the fallback model
+
+haf330 found (app `eb8bc5c`, 26 Nov) that since `32b375e` (M191) OpenAI and Azure refused the
+decision call's schema. Checked our saved plays: in story 4's last play all 7 decisions came from
+`anthropic/claude-haiku-5.5` after 14 refusals; story 1's first play the same. So every story
+verdict from 25–26 Nov grades Haiku's decisions, not Luna's (the configured model); the reports
+and memory were Luna's. Before admitting any story, replay it on `eb8bc5c` or later. Reviewer:
+please check the model in `coordination-decision-diagnostics.jsonl` when you confirm a verdict.

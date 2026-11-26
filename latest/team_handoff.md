@@ -32,6 +32,8 @@ about USD 0.32.
   the case after the handover); 6 `delay-old-pin-changed-address` and 7
   `delay-old-pin-merchant-silent` (reviewer) ready for a live replay; owner calls on story 6:
   merchant budget 0, `must_not_send`, adding 6 and 7 to `LOCATION_STORIES` (an app change).
+- **Replay on `eb8bc5c` or later.** Until haf330's fix, OpenAI and Azure refused the decision
+  call, so every story play of 25–26 Nov was decided by the fallback Haiku, not Luna.
 - **Grading.** Code checks cannot see question order, day names or report content: read each
   transcript and write `runs/<run>/verdicts.json`. Muddled day names are a fault (owner).
 - **App edits from a workspace worktree.** A hook blocks edits in the shared `WASEL/` checkout:
