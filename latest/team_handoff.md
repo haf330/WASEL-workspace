@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Caution: the 38 older scorecard stories may be poorly approved — 2026-11-26 (Moustafa)
+
+Owner: "the 38 older stories might be poorly approved". Facts: all 38 story files in the app
+have `approved: true`; the endings were approved in bulk on 2026-11-21 ("Approve all"), and the
+manual review sheet (`experiments/scorecard/story_review/story_review.md`, 25 Nov) has no
+verdict marked for any of its 37 stories. Careful reading of the newer stories this week found
+story-file faults in two (stories 1 and 3). So until a story is reviewed, treat its pass or fail
+as provisional: a pass may meet a wrong ending, and a fail may be the story's fault. This includes
+agent 0.1's "30 of 37". No story file changed.
+
 ## Three fixes from no-call probe 3 — 2026-11-26 (Moustafa)
 
 Owner: "lets fix these". App `0255ed2` pushed (M207 to M209): the report's "What WASEL tried"
