@@ -262,6 +262,9 @@ field (`ConfirmedPin.source`) carries a description. Fix in the shared strict-sc
 (keep only `$ref`), add a test, run the offline suite and one paid late-parcel play (about
 USD 0.01). App base `4ef63e6`, workspace `8859a800`.
 
+Result: app `eb8bc5c`. 3,149 offline tests pass (the one failure is the same unrelated
+failure-catalog scan). Live delay play: wakes on OpenAI only, ended "waiting", no refusal.
+
 ## Playground split view and story guide — intention, 2026-11-26 (haf330)
 
 Owner ("ok", after the proposal): one thread per person side by side, each with its own message

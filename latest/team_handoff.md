@@ -97,6 +97,10 @@ OpenAI and Azure reject the `investigation_decide_tools` schema: "context=('prop
 "The compiled grammar is too large… Simplify your tool schemas". Likely fix: move that
 description off the `$ref` field (or strip siblings of `$ref` when building strict schemas),
 then one live delay play. Offline tests miss it because scripted models never see the schema.
+Fixed in app `eb8bc5c` (owner "Yes, fix it"): `strict_schema` keeps only `$ref`, with a test
+over every coordination schema. Live delay play: every wake used OpenAI and ended normally,
+no refusal. Note: repeated plays in one playground shop leave cases open on its one driver,
+so the agent then asks the driver which order they mean (Start fresh gives a new shop).
 
 ## M193 revised: the merchant may be asked beside the driver's call — 2026-11-25 (Moustafa)
 
