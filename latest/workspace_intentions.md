@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Benchmark blocks for the 25 app stories — intention, 2026-11-27 (haf330)
+
+Owner: "Yes, start there" (finish the benchmark before the agentic loop work). Add the `benchmark`
+block (kind, trigger, skill, must-know facts with holders, accepted endings with reasons, not
+accepted, and good and unacceptable suggestions per report) to each app story, one at a time with
+the owner's approval, checking each against the realism rules. Data only: no runner reads the
+block. App stories change in `WASEL/`; the dataset table and review notes in the workspace.
+Workspace `2b851075`, app `fcdfaa5`.
+
 ## The 17 draft plays on Sol 6.2 — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, run Sol". Question: is WASEL's missing reasoning the model or our setup? Play the same 17
