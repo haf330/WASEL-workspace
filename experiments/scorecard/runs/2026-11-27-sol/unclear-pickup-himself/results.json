@@ -1,0 +1,239 @@
+[
+ {
+  "story": "unclear-pickup-himself",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": false,
+      "detail": "merchant asked 1 (at least 2)",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "The delivery note says no one answered the door. What happened when you tried to deliver?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for checking. If you can still go back on this trip, please call the customer to see if they can receive it and let me know. If you can’t, tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "The driver couldn’t reach the customer by phone. To see if another try is possible, when can the customer receive the parcel?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 1,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delivery note says no one answered the door. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nتقول ملاحظة التوصيل إن أحدًا لم يفتح الباب. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for checking. If you can still go back on this trip, please call the customer to see if they can receive it and let me know. If you can’t, tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe driver couldn’t reach the customer by phone. To see if another try is possible, when can the customer receive the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nلم يتمكن السائق من الوصول إلى العميل عبر الهاتف. لمعرفة ما إذا كانت هناك إمكانية للمحاولة مرة أخرى، متى يمكن للعميل استلام الطرد؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver’s account explains the missed handoff: nobody was home when they rang. Unknown: Whether anything else contributed to the delay; the driver, merchant or branch staff may know.\nWhat WASEL tried: WASEL asked the driver to call the customer. The driver said the phone was switched off and they couldn’t get through. WASEL asked the merchant for a receiving time; the merchant replied about collection instead and gave no time.\nDecision needed: The merchant proposes switching to customer collection, saying “he'll pick it up himself.” The driver still has the parcel and hasn’t confirmed a pickup. Your decision is whether to approve collection and, if so, where and when the handoff can take place.\nSuggestion: If you approve the merchant’s proposal, use customer collection as the next step instead of dispatching another delivery. Give the driver the handoff instructions before anyone treats pickup as arranged.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver’s account explains the missed handoff: nobody was home when they rang. Unknown: Whether anything else contributed to the delay; the driver, merchant or branch staff may know.\nWhat WASEL tried: WASEL asked the driver to call the customer. The driver said the phone was switched off and they couldn’t get through. WASEL asked the merchant for a receiving time; the merchant replied about collection instead and gave no time.\nDecision needed: The merchant proposes switching to customer collection, saying “he'll pick it up himself.” The driver still has the parcel and hasn’t confirmed a pickup. Your decision is whether to approve collection and, if so, where and when the handoff can take place.\nSuggestion: If you approve the merchant’s proposal, use customer collection as the next step instead of dispatching another delivery. Give the driver the handoff instructions before anyone treats pickup as arranged.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:06.712105+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delivery note says no one answered the door. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nتقول ملاحظة التوصيل إن أحدًا لم يفتح الباب. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "at": "2026-12-03T08:15:10.620445+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I rang at the address at 10:00, but nobody was home. I still have the parcel."
+      },
+      {
+       "at": "2026-12-03T08:15:22.053600+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for checking. If you can still go back on this trip, please call the customer to see if they can receive it and let me know. If you can’t, tell me why."
+      },
+      {
+       "at": "2026-12-03T08:15:27.506733+00:00",
+       "who": "Parcel holder said",
+       "text": "I called Rana, but her phone is switched off. I couldn’t reach her."
+      },
+      {
+       "at": "2026-12-03T08:15:38.091810+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe driver couldn’t reach the customer by phone. To see if another try is possible, when can the customer receive the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nلم يتمكن السائق من الوصول إلى العميل عبر الهاتف. لمعرفة ما إذا كانت هناك إمكانية للمحاولة مرة أخرى، متى يمكن للعميل استلام الطرد؟"
+      },
+      {
+       "at": "2026-12-03T08:15:41.370613+00:00",
+       "who": "Merchant said",
+       "text": "he'll pick it up himself"
+      },
+      {
+       "at": "2026-12-03T08:16:04.438815+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6e9e53509d6444f8b0a1d7ea0298c24d-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver’s account explains the missed handoff: nobody was home when they rang. Unknown: Whether anything else contributed to the delay; the driver, merchant or branch staff may know.\nWhat WASEL tried: WASEL asked the driver to call the customer. The driver said the phone was switched off and they couldn’t get through. WASEL asked the merchant for a receiving time; the merchant replied about collection instead and gave no time.\nDecision needed: The merchant proposes switching to customer collection, saying “he'll pick it up himself.” The driver still has the parcel and hasn’t confirmed a pickup. Your decision is whether to approve collection and, if so, where and when the handoff can take place.\nSuggestion: If you approve the merchant’s proposal, use customer collection as the next step instead of dispatching another delivery. Give the driver the handoff instructions before anyone treats pickup as arranged.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.1260063",
+     "people_usd": "0.000397025",
+     "details_reads": 0,
+     "hours": 0.02,
+     "models": {
+      "openai/gpt-6.2-sol": 16
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.126403325",
+   "0.126403325"
+  ],
+  "failed_checks": [
+   "min_questions"
+  ],
+  "approved": false
+ }
+]

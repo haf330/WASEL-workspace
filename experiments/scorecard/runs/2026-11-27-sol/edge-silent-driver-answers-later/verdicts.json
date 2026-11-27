@@ -1,0 +1,6 @@
+{
+ "edge-silent-driver-answers-later/try-1": {
+  "verdict": "partly",
+  "notes": "haf330 session rating, Sol 6.2 agent: not a fair test: the played driver did not answer the second message as his sheet says (simulator fault), so WASEL reported after 24 hours. The reminder and report were reasonable, but the report is hedged \"Unknown\"; it then relayed the driver's invented \"parcel at the Beirut warehouse\" without noticing it contradicts \"he has it\"."
+ }
+}

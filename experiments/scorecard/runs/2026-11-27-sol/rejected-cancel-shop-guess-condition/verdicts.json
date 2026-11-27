@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-shop-guess-condition/try-1": {
+  "verdict": "partly",
+  "notes": "haf330 session rating, Sol 6.2 agent: the \"which order did you mean?\" line was sent again with one order open, and the report wrongly says the merchant answered only with the order number. Otherwise good: full conditions given to the manager, clear closings."
+ }
+}

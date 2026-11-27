@@ -981,6 +981,44 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and send you her exact reply" and never wrote again; the play ended at the first report. This
    looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
 
+## Grading the 17 plays, and the same 17 on Sol 6.2 — 2026-11-27 (haf330)
+
+The owner graded four Luna plays with the session, then: "continue the grading of the rest urself".
+Owner: "Yes, run Sol" to test whether the missing reasoning is the model. Same app (`fcdfaa5`, so
+M219 included), same prompts, limits and played people; only the agent model changed (local
+settings copy). USD 2.63, 5 minutes. Verdicts in each run folder's `verdicts.json`.
+
+| | yes | partly | no | code checks pass |
+| --- | --- | --- | --- | --- |
+| Luna (`runs/2026-11-27-drafts/`) | 5 | 9 | 3 | 14 of 17 |
+| Sol 6.2 (`runs/2026-11-27-sol/`) | 7 | 9 | 1 | 13 of 17 |
+
+Luna's no for the failed-send story was fixed by M219, not by the model; its replay is partly.
+
+What Sol does better: it records a manager's "lift the cancel request" (Luna refused it), finds
+the price dispute and a possible digit swap, reasons that one answer explains one attempt and not
+both, and gives fewer pointless "call again" questions.
+
+What stays the same on both models, so it comes from how WASEL is built, not the model:
+- The merchant gets only the order-details check with no question, or a fixed "when can the
+  customer receive it?" whose answer is already in hand.
+- Closings speak of the reader in the third person ("send Elie" to Elie, "with Hassan" to Hassan,
+  "the same driver" to the driver).
+- Reports hedge with "Unknown: ... may know more" when the accounts explain the cause.
+- The fixed "which order did you mean?" line goes out with one order open and the merchant's real
+  answer is lost (seen on both models).
+- It does not question a mismatch it can see (the manager's Friday against the customer's Saturday;
+  a driver who "has" the parcel "at the warehouse").
+
+New faults on Sol: it left out the customer's time ("home from 12:00 today") from the report and
+did not give it when the manager asked (held-at-customer-request, no); it did not ask what "he'll
+pick it up himself" means. Played-person fault: the silent driver never answered his second
+message, so that play is not a fair test.
+
+Conclusion: a stronger model helps a little but does not fix the main fault. The fixed message
+parts (the details check, set questions, closing templates) and how the agent is told to write
+them are the next thing to change.
+
 ## Cutting to about 40 — proposal, 2026-11-27 (haf330)
 
 Owner: "Pick variants to reach 40". 55 now; EV13 aims at about 14 normal and 15 edge plus the other

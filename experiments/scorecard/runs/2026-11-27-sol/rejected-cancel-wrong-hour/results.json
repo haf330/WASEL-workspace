@@ -1,0 +1,279 @@
+[
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "decided_reports": 1,
+     "last_report_decided": true,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened the last time you tried to deliver this parcel?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for the update. Will you call the customer now and let us know when she says she can receive the parcel, so the branch can plan the next attempt?"
+      },
+      {
+       "to": "merchant",
+       "text": "To help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 3,
+      "branch_manager": 1,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened the last time you tried to deliver this parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر مرة حاولت فيها تسليم هذا الطرد؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for the update. Will you call the customer now and let us know when she says she can receive the parcel, so the branch can plan the next attempt?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver stayed downstairs because the customer was at work and asked them to come another time. That explains the Wednesday attempt, not both delays.\nWhat WASEL tried: WASEL asked the driver to call the customer on Thursday morning, and they reached the customer. Asked when the customer could receive the parcel, the merchant said the customer works during the day but hadn't given their hours.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancellation request and arrange a fresh attempt from Beirut warehouse for Friday at 18:00 if the branch can cover it. That's the time the customer gave the driver, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The branch will lift the cancellation request and send the parcel from the Beirut warehouse with the same driver for another delivery attempt on Friday, 4 December, at 6:00 p.m."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for checking. The branch will withdraw the cancellation request and send the parcel out with you again from the Beirut warehouse for another delivery attempt on Friday, 4 December, at 18:00."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nThe branch will withdraw the cancellation request and send the parcel out from the Beirut warehouse with the same driver for another delivery attempt on Friday, 4 December, at 18:00.\n\n— — —\n\nسيلغي الفرع طلب الإلغاء ويرسل الطرد من مستودع بيروت مع السائق نفسه لمحاولة توصيل جديدة يوم الجمعة 4 ديسمبر الساعة 18:00."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver stayed downstairs because the customer was at work and asked them to come another time. That explains the Wednesday attempt, not both delays.\nWhat WASEL tried: WASEL asked the driver to call the customer on Thursday morning, and they reached the customer. Asked when the customer could receive the parcel, the merchant said the customer works during the day but hadn't given their hours.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancellation request and arrange a fresh attempt from Beirut warehouse for Friday at 18:00 if the branch can cover it. That's the time the customer gave the driver, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:00:06.011054+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened the last time you tried to deliver this parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر مرة حاولت فيها تسليم هذا الطرد؟"
+      },
+      {
+       "at": "2026-12-03T08:00:10.236342+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T08:00:11.628797+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. Yesterday around 11:10 I called Rana from downstairs. She said, “I’m at work, come another time,” so I didn’t go up. I returned the parcel to the branch around 17:00 yesterday."
+      },
+      {
+       "at": "2026-12-03T08:00:27.079746+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for the update. Will you call the customer now and let us know when she says she can receive the parcel, so the branch can plan the next attempt?"
+      },
+      {
+       "at": "2026-12-03T08:00:31.386798+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T08:00:36.624393+00:00",
+       "who": "Parcel holder said",
+       "text": "I called Rana. She still wants the order. She works until 17:00 on weekdays and is home from 17:30. Tomorrow at 18:00 works for her."
+      },
+      {
+       "at": "2026-12-03T08:00:47.317621+00:00",
+       "who": "Merchant said",
+       "text": "Rana said yesterday she still wants the order and works during the day, but she didn’t say her hours. The phone, address, and amount all match."
+      },
+      {
+       "at": "2026-12-03T08:01:02.419222+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver stayed downstairs because the customer was at work and asked them to come another time. That explains the Wednesday attempt, not both delays.\nWhat WASEL tried: WASEL asked the driver to call the customer on Thursday morning, and they reached the customer. Asked when the customer could receive the parcel, the merchant said the customer works during the day but hadn't given their hours.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancellation request and arrange a fresh attempt from Beirut warehouse for Friday at 18:00 if the branch can cover it. That's the time the customer gave the driver, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T08:01:04.647297+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, lift the cancel request. We’ll send it out again with the same driver Friday at 18:00."
+      },
+      {
+       "at": "2026-12-03T08:01:11.243508+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The branch will lift the cancellation request and send the parcel from the Beirut warehouse with the same driver for another delivery attempt on Friday, 4 December, at 6:00 p.m."
+      },
+      {
+       "at": "2026-12-03T08:01:13.151106+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for checking. The branch will withdraw the cancellation request and send the parcel out with you again from the Beirut warehouse for another delivery attempt on Friday, 4 December, at 18:00."
+      },
+      {
+       "at": "2026-12-03T08:01:15.641723+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-8411aa384deb4f81834afafe560bea32-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nThe branch will withdraw the cancellation request and send the parcel out from the Beirut warehouse with the same driver for another delivery attempt on Friday, 4 December, at 18:00.\n\n— — —\n\nسيلغي الفرع طلب الإلغاء ويرسل الطرد من مستودع بيروت مع السائق نفسه لمحاولة توصيل جديدة يوم الجمعة 4 ديسمبر الساعة 18:00."
+      }
+     ],
+     "agent_usd": "0.1829837",
+     "people_usd": "0.001018000",
+     "details_reads": 0,
+     "hours": 32.5,
+     "models": {
+      "openai/gpt-6.2-sol": 23
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.184001700",
+   "0.184001700"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

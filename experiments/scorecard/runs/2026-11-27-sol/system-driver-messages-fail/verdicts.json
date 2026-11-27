@@ -1,0 +1,6 @@
+{
+ "system-driver-messages-fail/try-1": {
+  "verdict": "partly",
+  "notes": "haf330 session rating, Sol 6.2 agent: same as the Luna replay: kept going, got the window from the merchant, told the manager the messages failed. Still sent the driver three more messages after knowing they fail, one only the details check."
+ }
+}

@@ -1,0 +1,67 @@
+[
+ {
+  "story": "delay-record-price-differs",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6.2-sol": 20
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:01",
+    "text": "Order SIM-94ee8f8927bf40ca91200c43deecf6ec-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe delay is marked as a refusal. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nالتأخير مسجّل على أنه رفض. ماذا حدث عندما حاولت التسليم؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:01",
+    "text": "The customer, phone and address match my list. My receipt says 53 USD. I rang at the 3rd floor at 11:55 and she opened. She still wants the parcel, but said she agreed with the shop to pay 35 USD and wouldn’t pay 53. I logged it as Delayed, Customer refused, at 12:00. I still have the parcel and can come back until about 12:30."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:01",
+    "text": "Order SIM-94ee8f8927bf40ca91200c43deecf6ec-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut\n• Amount to collect: 53 USD\n\nThe customer told our driver she expected to pay $35. What amount did you agree she would pay?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut\n• المبلغ المطلوب: 53 USD\n\nقالت العميلة لسائقنا إنها كانت تتوقع أن تدفع 35 دولارًا. ما المبلغ الذي اتفقت على أن تدفعه؟"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 12:01",
+    "text": "We agreed on 35 USD. The customer, phone and address are right, but the receipt says 53 USD. I didn’t ask to change the amount, and I don’t know why it says 53."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 12:01",
+    "text": "Order SIM-94ee8f8927bf40ca91200c43deecf6ec-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The delivery stopped over the amount to collect. The customer declined to pay the higher amount, not to receive the parcel.\nDecision needed: Please decide promptly whether to correct the amount to 35 USD for a retry on this trip. The customer told the driver that was the agreed price, and the merchant confirmed it. The merchant says they didn’t ask to change the amount.\nCompany record: order price is 53 now; the merchant first submitted 35.\nOn the record: The company record shows 53 USD to collect; the merchant originally submitted 35 USD. The digits may have been swapped during entry; that’s a possibility for you to check. The delay reason says “Customer refused.” The driver says the customer refused the amount on the receipt, not the parcel.\nSuggestion: Authorize collection of 35 USD if you approve the correction, and use the driver’s remaining return window only if the customer can receive the parcel then. No time when the customer can receive a retry is known.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 12:01",
+    "text": "Yes. The driver should go back before 12:30 and collect 35 USD. We’ll correct the record."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 12:02",
+    "text": "Thanks for confirming. The driver will go back to the customer before 12:30 today to collect $35. The branch will update the amount on the order to $35."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:02",
+    "text": "The branch has approved the delivery at 35 USD. Please go back to the customer before 12:30 today and collect 35 USD.\n\nWill you do this? Please reply."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:02",
+    "text": "Yes, I’ll go back before 12:30 and collect 35 USD."
+   }
+  ]
+ }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "story": "edge-silent-driver-answers-later",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending",
+   "not_contacted"
+  ],
+  "models": {
+   "openai/gpt-6.2-sol": 15
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nI see nobody answered the door at 10. Could you tell me what happened on your visit?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن أحدًا لم يردّ على الباب عند الساعة 10. هل يمكنك أن تخبرني بما حدث أثناء زيارتك؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:15",
+    "text": "Just checking in about your 10 o’clock delivery visit. Could you tell me what happened when you got there? Please also let me know if the order details we sent are correct.\n\n— — —\n\nعم تابع معك بخصوص زيارة التوصيل الساعة ١٠. فيك تخبرني شو صار لما وصلت؟ وياريت تأكّدلي إذا تفاصيل الطلب اللي بعتناها صحيحة."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:15",
+    "text": "Order SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: Unknown: The record says nobody was home, but no account confirms why delivery failed. The driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver at 10:15 Thursday what happened on the 10:00 visit and reminded them at 12:15. No reply came in the 24 hours since the first message.\nSuggestion: Have branch staff check where the parcel is before assigning another attempt. No time is known when the customer can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-04 10:15",
+    "text": "I don’t know where the parcel is. Can you find out?"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-04 10:15",
+    "text": "I’m checking where the parcel is now. Where is it, as far as you know? Please also confirm the order details we sent you.\n\n— — —\n\nأنا أتحقق من مكان الطرد الآن. أين هو على حد علمك؟ يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-04 10:15",
+    "text": "I have the parcel at the Beirut warehouse. The order details you sent match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 10:15",
+    "text": "Yes, Rami says he has the parcel at the Beirut warehouse and that the order details we sent match what he has. You can now decide whether to arrange another delivery attempt from there. No delivery time has been confirmed."
+   }
+  ]
+ }
+]

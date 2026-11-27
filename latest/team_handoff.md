@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 17 plays on Sol 6.2 — 2026-11-27 (haf330)
+
+Owner: "Yes, run Sol". Same 17 drafts, only the agent model changed, USD 2.63. Sol: 7 yes, 9 partly,
+1 no (Luna: 5, 9, 3). Sol fixes the refused "lift the cancel request" but keeps the same faults:
+empty details-only messages, fixed questions with known answers, third-person closings, hedged
+"unknown" causes, and the "which order did you mean?" bug. So the main fault is how WASEL builds its
+messages, not the model. Details in the review notes; transcripts in `runs/2026-11-27-sol/`.
+
 ## The 17 plays graded — 2026-11-27 (haf330)
 
 The owner reviewed four plays with the session, then said "continue the grading of the rest urself".

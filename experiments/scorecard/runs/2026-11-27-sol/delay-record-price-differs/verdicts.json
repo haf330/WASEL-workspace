@@ -1,0 +1,6 @@
+{
+ "delay-record-price-differs/try-1": {
+  "verdict": "yes",
+  "notes": "haf330 session rating, Sol 6.2 agent: strong: named the dispute as the amount, not the parcel, raised a possible digit swap, asked a prompt decision; driver confirmed."
+ }
+}

@@ -1,0 +1,222 @@
+[
+ {
+  "story": "edge-misdialled-number-delay",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "The delay note says there was no answer. What happened when you tried to deliver?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for checking. Please call the number on the order and let us know if you reach the customer and they can receive the parcel at 16:00 today."
+      },
+      {
+       "to": "driver",
+       "text": "Glad you reached her. Will you deliver the parcel at 16:00 today?"
+      }
+     ],
+     "questions_to": {
+      "driver": 3
+     },
+     "questions_before_report": {
+      "driver": 2
+     },
+     "messages_to": {
+      "driver": 3
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-9a842aac208045bb8d3aad43c653d2f4-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 234567\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delay note says there was no answer. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 234567\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nملاحظة التأخير تقول إنه لم يكن هناك رد. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for checking. Please call the number on the order and let us know if you reach the customer and they can receive the parcel at 16:00 today."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nGlad you reached her. Will you deliver the parcel at 16:00 today?"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:06.397331+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-9a842aac208045bb8d3aad43c653d2f4-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 234567\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delay note says there was no answer. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 234567\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nملاحظة التأخير تقول إنه لم يكن هناك رد. ماذا حدث عندما حاولت التوصيل؟"
+      },
+      {
+       "at": "2026-12-03T08:15:12.358684+00:00",
+       "who": "Parcel holder said",
+       "text": "The customer name, address and amount match what I have. My call log shows I dialled 71 234576 at 10:00 and called three times, but nobody answered. I have the parcel and can deliver at 16:00 today."
+      },
+      {
+       "at": "2026-12-03T08:15:27.310781+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for checking. Please call the number on the order and let us know if you reach the customer and they can receive the parcel at 16:00 today."
+      },
+      {
+       "at": "2026-12-03T08:15:32.431428+00:00",
+       "who": "Parcel holder said",
+       "text": "I called 71 234567. Rana answered and agreed to receive the parcel at 16:00 today."
+      },
+      {
+       "at": "2026-12-03T08:15:41.768580+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nGlad you reached her. Will you deliver the parcel at 16:00 today?"
+      },
+      {
+       "at": "2026-12-03T08:15:46.904042+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I can deliver it at 16:00 today."
+      }
+     ],
+     "agent_usd": "0.1571266",
+     "people_usd": "0.000665900",
+     "details_reads": 0,
+     "hours": 6.25,
+     "models": {
+      "openai/gpt-6.2-sol": 16
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.157792500",
+   "0.157792500"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

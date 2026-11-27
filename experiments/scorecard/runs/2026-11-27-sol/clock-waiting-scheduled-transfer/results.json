@@ -1,0 +1,233 @@
+[
+ {
+  "story": "clock-waiting-scheduled-transfer",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected watch_then_close; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected branch_staff; first asked branch_staff",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": false,
+      "detail": "contacted: branch_manager",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": true,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "branch_staff",
+      "branch_staff"
+     ],
+     "questions": [
+      {
+       "to": "branch_staff",
+       "text": "The tracking still shows the transfer to Zahle. Where is the parcel now, as far as you know?"
+      },
+      {
+       "to": "branch_staff",
+       "text": "The latest update says the parcel arrived in Zahle but still lists Beirut as the holder. Where is the parcel now, as far as you know?"
+      }
+     ],
+     "questions_to": {
+      "branch_staff": 2
+     },
+     "questions_before_report": {
+      "branch_staff": 1
+     },
+     "messages_to": {
+      "branch_staff": 2,
+      "branch_manager": 2
+     },
+     "messages": [
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nThe tracking still shows the transfer to Zahle. Where is the parcel now, as far as you know?\n\n— — —\n\nلا يزال التتبع يُظهر نقل الطرد إلى Zahle. أين الطرد الآن، على حد علمك؟"
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nThe latest update says the parcel arrived in Zahle but still lists Beirut as the holder. Where is the parcel now, as far as you know?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: Beirut staff reported that the parcel was loaded for Thursday’s transfer, but that does not explain why it was already overdue. Branch staff may know what held it up.\nWhat WASEL tried: At 19:30, WASEL asked Beirut staff where the parcel was after the warehouse update. They gave an expected arrival time, not a confirmed location.\nSuggestion: Have Zahle staff check the incoming parcels from Thursday’s Beirut transfer before assigning a driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nI don’t have a Zahle staff contact for this order, so I couldn’t check with them. Beirut staff said, “It should have reached the Zahle branch around 7 PM.” Tracking shows it arrived in Zahle but still lists Beirut as holding the parcel. Zahle hasn’t confirmed receipt."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: Beirut staff reported that the parcel was loaded for Thursday’s transfer, but that does not explain why it was already overdue. Branch staff may know what held it up.\nWhat WASEL tried: At 19:30, WASEL asked Beirut staff where the parcel was after the warehouse update. They gave an expected arrival time, not a confirmed location.\nSuggestion: Have Zahle staff check the incoming parcels from Thursday’s Beirut transfer before assigning a driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nI don’t have a Zahle staff contact for this order, so I couldn’t check with them. Beirut staff said, “It should have reached the Zahle branch around 7 PM.” Tracking shows it arrived in Zahle but still lists Beirut as holding the parcel. Zahle hasn’t confirmed receipt."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:05:06.617684+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nThe tracking still shows the transfer to Zahle. Where is the parcel now, as far as you know?\n\n— — —\n\nلا يزال التتبع يُظهر نقل الطرد إلى Zahle. أين الطرد الآن، على حد علمك؟"
+      },
+      {
+       "at": "2026-12-03T08:05:13.146256+00:00",
+       "who": "Branch staff said",
+       "text": "It’s at our Beirut warehouse on the transfer line to Zahle. It’s loaded on today’s transfer, leaving at 1 PM and expected at the Zahle branch around 7 PM."
+      },
+      {
+       "at": "2026-12-03T17:30:05.054430+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nThe latest update says the parcel arrived in Zahle but still lists Beirut as the holder. Where is the parcel now, as far as you know?"
+      },
+      {
+       "at": "2026-12-03T17:30:10.571299+00:00",
+       "who": "Branch staff said",
+       "text": "It should have reached the Zahle branch around 7 PM. I don’t know why the tracking still lists Beirut as the holder."
+      },
+      {
+       "at": "2026-12-03T17:30:28.959478+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: Beirut staff reported that the parcel was loaded for Thursday’s transfer, but that does not explain why it was already overdue. Branch staff may know what held it up.\nWhat WASEL tried: At 19:30, WASEL asked Beirut staff where the parcel was after the warehouse update. They gave an expected arrival time, not a confirmed location.\nSuggestion: Have Zahle staff check the incoming parcels from Thursday’s Beirut transfer before assigning a driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T17:30:30.443361+00:00",
+       "who": "Branch Manager said",
+       "text": "I don’t know what held it up or where it is. Please check with Zahle staff for the incoming parcel."
+      },
+      {
+       "at": "2026-12-03T17:30:40.159731+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nI don’t have a Zahle staff contact for this order, so I couldn’t check with them. Beirut staff said, “It should have reached the Zahle branch around 7 PM.” Tracking shows it arrived in Zahle but still lists Beirut as holding the parcel. Zahle hasn’t confirmed receipt."
+      }
+     ],
+     "agent_usd": "0.1903132",
+     "people_usd": "0.0004842",
+     "details_reads": 0,
+     "hours": 9.45,
+     "models": {
+      "openai/gpt-6.2-sol": 17
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.1907974",
+   "0.1907974"
+  ],
+  "failed_checks": [
+   "ending",
+   "not_contacted"
+  ],
+  "approved": false
+ }
+]

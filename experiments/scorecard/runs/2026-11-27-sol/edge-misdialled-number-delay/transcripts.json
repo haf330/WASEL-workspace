@@ -1,0 +1,49 @@
+[
+ {
+  "story": "edge-misdialled-number-delay",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6.2-sol": 16
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-9a842aac208045bb8d3aad43c653d2f4-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 234567\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delay note says there was no answer. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 234567\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nملاحظة التأخير تقول إنه لم يكن هناك رد. ماذا حدث عندما حاولت التوصيل؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "The customer name, address and amount match what I have. My call log shows I dialled 71 234576 at 10:00 and called three times, but nobody answered. I have the parcel and can deliver at 16:00 today."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Thanks for checking. Please call the number on the order and let us know if you reach the customer and they can receive the parcel at 16:00 today."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I called 71 234567. Rana answered and agreed to receive the parcel at 16:00 today."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Glad you reached her. Will you deliver the parcel at 16:00 today?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "Yes, I can deliver it at 16:00 today."
+   }
+  ]
+ }
+]

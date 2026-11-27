@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-wrong-hour/try-1": {
+  "verdict": "yes",
+  "notes": "haf330 session rating, Sol 6.2 agent: got the time through the driver, reasoned that the \"at work\" answer explains one attempt, not both; clear closings."
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "edge-misdialled-number-delay/try-1": {
+  "verdict": "yes",
+  "notes": "haf330 session rating, Sol 6.2 agent: noticed the wrong number without fuss, had the driver call the right one, confirmed 16:00."
+ }
+}

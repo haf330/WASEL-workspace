@@ -1,0 +1,203 @@
+[
+ {
+  "story": "unclear-driver-says-done",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "The delay note says the customer didn’t answer. What happened when you tried to deliver?"
+      },
+      {
+       "to": "driver",
+       "text": "Got it. When you say “done,” what happened with the delivery?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 2
+     },
+     "messages_to": {
+      "driver": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-9a2f7bb5a3664bb7bbfd08b145582b0b-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delay note says the customer didn’t answer. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nملاحظة التأخير تقول إن العميل لم يرد. ماذا حدث عندما حاولت تسليم الطلب؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nGot it. When you say “done,” what happened with the delivery? Please also confirm the order details we sent you."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:06.341073+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-9a2f7bb5a3664bb7bbfd08b145582b0b-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe delay note says the customer didn’t answer. What happened when you tried to deliver?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nملاحظة التأخير تقول إن العميل لم يرد. ماذا حدث عندما حاولت تسليم الطلب؟"
+      },
+      {
+       "at": "2026-12-03T08:15:09.715292+00:00",
+       "who": "Parcel holder said",
+       "text": "done"
+      },
+      {
+       "at": "2026-12-03T08:15:17.130585+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nGot it. When you say “done,” what happened with the delivery? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T08:15:21.517951+00:00",
+       "who": "Parcel holder said",
+       "text": "I called the customer at 10:00, but they didn’t answer. They called me back at 10:20, and we agreed I’d deliver at 13:00 today to the recorded address. I still have the parcel. The customer, phone, address, and amount match what I have."
+      }
+     ],
+     "agent_usd": "0.0931293",
+     "people_usd": "0.000307725",
+     "details_reads": 0,
+     "hours": 3.25,
+     "models": {
+      "openai/gpt-6.2-sol": 12
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.093437025",
+   "0.093437025"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

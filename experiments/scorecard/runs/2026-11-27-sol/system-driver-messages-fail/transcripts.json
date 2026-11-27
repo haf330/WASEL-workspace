@@ -1,0 +1,67 @@
+[
+ {
+  "story": "system-driver-messages-fail",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6.2-sol": 16
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:15",
+    "text": "Order SIM-61ed3c51189c410caed80ff1ba35651a-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nThe delay note says the call went unanswered. What happened when you tried to reach the customer?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nتقول ملاحظة التأخير إن الاتصال كان بلا رد. ماذا حدث عندما حاولت التواصل مع العميل؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:15",
+    "text": "Order SIM-61ed3c51189c410caed80ff1ba35651a-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nWe’re checking whether another attempt today would help. What has the customer told you about this delivery?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nنتحقق مما إذا كانت محاولة أخرى اليوم ستفيد. ماذا أخبرك العميل عن هذا التسليم؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:15",
+    "text": "Hello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 11:15",
+    "text": "The details match. Bilal said the driver called while he was in the lift, so he couldn't pick up. He still wants the order and is home all afternoon until 6."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:15",
+    "text": "Hello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nThe customer missed your call and is home this afternoon until 6. Will you try delivering again during that window?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nلم يردّ العميل على اتصالك، وهو في المنزل بعد ظهر اليوم حتى الساعة 6. هل ستحاول التوصيل مرة أخرى خلال هذه الفترة؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 11:15",
+    "text": "Order SIM-61ed3c51189c410caed80ff1ba35651a-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nWhat happened: The customer said, through the merchant, that the driver called while they were in the lift, so they couldn’t pick up. That explains why the call went unanswered.\nWhat WASEL tried: At 11:15, WASEL asked the driver to try delivering again this afternoon, but the message failed to send. The earlier message asking what happened on the call also failed to send.\nSuggestion: Use your branch contact to reach the driver, since the WhatsApp messages failed. If the driver can still go back within the customer’s window, arrange the retry.\nIf they stay silent: If you still can’t reach the driver, don’t count on a retry on this trip. Check with branch staff before assigning another attempt.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 11:15",
+    "text": "We’ll ask Omar to try again this afternoon."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 11:15",
+    "text": "Thanks for the update. The plan is for Omar to try delivering the parcel again this afternoon."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:15",
+    "text": "The branch has approved another delivery attempt. Please try delivering the parcel again this afternoon. Thanks.\n\nWill you do this? Please reply.\n\n— — —\n\nوافق الفرع على إعادة محاولة التوصيل. من فضلك، حاول توصيل الطرد مرة ثانية بعد ظهر اليوم. شكرًا.\n\nهل ستقوم بذلك؟ الرجاء الرد."
+   }
+  ]
+ }
+]

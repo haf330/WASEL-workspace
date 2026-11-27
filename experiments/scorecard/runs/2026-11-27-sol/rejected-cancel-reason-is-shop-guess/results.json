@@ -1,0 +1,237 @@
+[
+ {
+  "story": "rejected-cancel-reason-is-shop-guess",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected decision_then_close; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": false,
+      "detail": "expected driver; first asked merchant",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": false,
+      "detail": "closed on no company step",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "merchant",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "merchant",
+       "text": "So the branch knows when to try again, what did the customer tell you about when they can receive the parcel?"
+      },
+      {
+       "to": "driver",
+       "text": "So the branch knows when to try again, will you call the customer now and tell us when they say they can receive the parcel?"
+      }
+     ],
+     "questions_to": {
+      "merchant": 1,
+      "driver": 1
+     },
+     "questions_before_report": {
+      "merchant": 1,
+      "driver": 1
+     },
+     "messages_to": {
+      "merchant": 1,
+      "driver": 1,
+      "branch_manager": 2
+     },
+     "messages": [
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nSo the branch knows when to try again, what did the customer tell you about when they can receive the parcel?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nSo the branch knows when to try again, will you call the customer now and tell us when they say they can receive the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD\n\nحتى يعرف الفرع متى يعيد المحاولة، هل ستتصل بالعميل الآن وتخبرنا بالوقت الذي يقول إنه يستطيع فيه استلام الطرد؟"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nWhat happened: The driver couldn't reach the customer on either visit. The customer's daytime work, as relayed by the merchant, may explain both missed calls, but the customer didn't say why they missed them.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver says the customer was at work and didn't answer. WASEL also asked the merchant for the customer's receiving time; the merchant said the customer gave none.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Have the branch reach the customer for a receiving time before assigning the parcel. Unknown: no receiving time is known yet; the customer can confirm it. My reading is that the driver's Friday stop around 18:35 is an option given the customer's daytime work, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe customer still hasn’t confirmed when she can receive the parcel. The driver said he called while she was at work and she didn’t answer. The merchant said she hadn’t given him a time and that after 5 p.m. was just his guess. We can’t contact her directly. If you’d like another check, please let me know who should ask her."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nWhat happened: The driver couldn't reach the customer on either visit. The customer's daytime work, as relayed by the merchant, may explain both missed calls, but the customer didn't say why they missed them.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver says the customer was at work and didn't answer. WASEL also asked the merchant for the customer's receiving time; the merchant said the customer gave none.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Have the branch reach the customer for a receiving time before assigning the parcel. Unknown: no receiving time is known yet; the customer can confirm it. My reading is that the driver's Friday stop around 18:35 is an option given the customer's daytime work, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nThe customer still hasn’t confirmed when she can receive the parcel. The driver said he called while she was at work and she didn’t answer. The merchant said she hadn’t given him a time and that after 5 p.m. was just his guess. We can’t contact her directly. If you’d like another check, please let me know who should ask her."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:00:07.238793+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nSo the branch knows when to try again, what did the customer tell you about when they can receive the parcel?"
+      },
+      {
+       "at": "2026-12-03T08:00:14.330076+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nSo the branch knows when to try again, will you call the customer now and tell us when they say they can receive the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD\n\nحتى يعرف الفرع متى يعيد المحاولة، هل ستتصل بالعميل الآن وتخبرنا بالوقت الذي يقول إنه يستطيع فيه استلام الطرد؟"
+      },
+      {
+       "at": "2026-12-03T08:00:18.488352+00:00",
+       "who": "Merchant said",
+       "text": "The order details are correct. Dana said she still wants the order and works during the day. She didn’t give me a time; after 17:00 was just my guess."
+      },
+      {
+       "at": "2026-12-03T08:00:27.919691+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called her, but she’s at work and didn’t answer, so I don’t know when she can receive it. I tried the building Tuesday around 11:15 and Wednesday around 11:30, called the number both times, and got no answer. I recorded No Answer and moved on. I returned the parcel to the branch yesterday around 17:00, so I don’t have it now. I could take it tomorrow on my 17:00–20:00 round if the branch gives it to me; I’d reach her building around 18:35."
+      },
+      {
+       "at": "2026-12-03T08:00:51.315123+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-879a7182081c46ce91b82a1e4af532f9-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nWhat happened: The driver couldn't reach the customer on either visit. The customer's daytime work, as relayed by the merchant, may explain both missed calls, but the customer didn't say why they missed them.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver says the customer was at work and didn't answer. WASEL also asked the merchant for the customer's receiving time; the merchant said the customer gave none.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Have the branch reach the customer for a receiving time before assigning the parcel. Unknown: no receiving time is known yet; the customer can confirm it. My reading is that the driver's Friday stop around 18:35 is an option given the customer's daytime work, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T08:00:52.717069+00:00",
+       "who": "Branch Manager said",
+       "text": "I need Dana’s own confirmed receiving time before I decide."
+      },
+      {
+       "at": "2026-12-03T08:01:05.231593+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe customer still hasn’t confirmed when she can receive the parcel. The driver said he called while she was at work and she didn’t answer. The merchant said she hadn’t given him a time and that after 5 p.m. was just his guess. We can’t contact her directly. If you’d like another check, please let me know who should ask her."
+      }
+     ],
+     "agent_usd": "0.1405861",
+     "people_usd": "0.00063055",
+     "details_reads": 0,
+     "hours": 0.02,
+     "models": {
+      "openai/gpt-6.2-sol": 16
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.14121665",
+   "0.14121665"
+  ],
+  "failed_checks": [
+   "closed_on",
+   "ending",
+   "first_asked"
+  ],
+  "approved": false
+ }
+]

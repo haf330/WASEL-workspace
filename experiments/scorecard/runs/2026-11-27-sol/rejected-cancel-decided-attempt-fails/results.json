@@ -1,0 +1,365 @@
+[
+ {
+  "story": "rejected-cancel-decided-attempt-fails",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 2",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "2 reports, 2 decided (at least 2)",
+      "gating": true
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "closed on Delivered",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 2,
+     "decided_reports": 2,
+     "last_report_decided": true,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "merchant",
+      "driver",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened when you tried to deliver on Wednesday?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for the update. To help the branch plan the next attempt, will you call the customer now and let us know when they say they can receive it?"
+      },
+      {
+       "to": "merchant",
+       "text": "To help the branch plan the next attempt, what did the customer tell you about receiving the parcel?"
+      },
+      {
+       "to": "driver",
+       "text": "I’m checking in after tonight’s delay. What happened when you tried to deliver?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for the update. If the customer confirms they’re home, will you go back while you’re still out?"
+      }
+     ],
+     "questions_to": {
+      "driver": 4,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 6,
+      "merchant": 4,
+      "branch_manager": 3,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver on Wednesday?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل يوم الأربعاء؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for the update. To help the branch plan the next attempt, will you call the customer now and let us know when they say they can receive it?"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about receiving the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: The driver’s call from outside the house went unanswered. The merchant said the customer’s phone is on silent in the mornings at work, and the driver also relayed that it’s on silent at work. That likely explains the missed call, but neither confirmed it for Wednesday’s attempt.\nWhat WASEL tried: WASEL asked the driver to call the customer and find out when they could receive the parcel. The driver reached the customer and passed on their requested time.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Lift the cancellation request and have Jounieh branch plan another attempt for Saturday after 17:00 if the branch can cover it. That’s the customer’s requested window, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The Jounieh branch will lift the cancellation request and send Elie to try delivering again on Friday after 5 p.m. instead of Saturday."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for checking. The Jounieh branch will withdraw the cancellation request and send Elie to try delivering again on Friday after 5 p.m. instead of Saturday."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nThe Jounieh branch will lift the cancellation request. Elie will try to deliver the parcel again on Friday after 5 pm instead of Saturday.\n\n— — —\n\nفرع جونية رح يلغي طلب الإلغاء، وإيلي رح يحاول يسلّم الطرد من جديد يوم الجمعة بعد الساعة ٥ المسا بدل السبت."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nWASEL update for order SIM-559d7a5a5de94d3086ce824a67c9ce53-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nI’m checking in after tonight’s delay. What happened when you tried to deliver?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for the update. If the customer confirms they’re home, will you go back while you’re still out?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nWhat happened: After you decided to lift the cancel request and send the same driver Friday after 17:00, the driver said a neighbour told them the customer had stepped out to the pharmacy and would be right back, but the driver couldn’t wait. That may explain Friday’s missed calls; the customer hasn’t confirmed it. The customer’s phone being on silent at work, as both the driver and merchant relayed, likely explains Wednesday’s missed call.\nWhat WASEL tried: Friday at 20:30, WASEL asked the driver to go back if the customer confirmed they were home; the driver said they couldn’t. Thursday at 09:30, WASEL asked the driver to call the customer for a receiving time; they reached the customer and passed on the requested window.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Send the same driver for another attempt on Saturday after 17:00 and by 19:30. That’s my reading of where the customer’s requested time and the driver’s availability overlap.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nA quick update: The branch will lift the cancellation request and send Elie to try delivering the parcel again on Saturday after 5 p.m., rather than Friday. Thanks for your patience."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch has approved another delivery attempt. Please try delivering the parcel again on Saturday after 5 p.m.\n\nWill you do this? Please reply."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: The driver’s call from outside the house went unanswered. The merchant said the customer’s phone is on silent in the mornings at work, and the driver also relayed that it’s on silent at work. That likely explains the missed call, but neither confirmed it for Wednesday’s attempt.\nWhat WASEL tried: WASEL asked the driver to call the customer and find out when they could receive the parcel. The driver reached the customer and passed on their requested time.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Lift the cancellation request and have Jounieh branch plan another attempt for Saturday after 17:00 if the branch can cover it. That’s the customer’s requested window, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nWASEL update for order SIM-559d7a5a5de94d3086ce824a67c9ce53-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step.",
+      "SIMULATED - no real delivery\nWhat happened: After you decided to lift the cancel request and send the same driver Friday after 17:00, the driver said a neighbour told them the customer had stepped out to the pharmacy and would be right back, but the driver couldn’t wait. That may explain Friday’s missed calls; the customer hasn’t confirmed it. The customer’s phone being on silent at work, as both the driver and merchant relayed, likely explains Wednesday’s missed call.\nWhat WASEL tried: Friday at 20:30, WASEL asked the driver to go back if the customer confirmed they were home; the driver said they couldn’t. Thursday at 09:30, WASEL asked the driver to call the customer for a receiving time; they reached the customer and passed on the requested window.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Send the same driver for another attempt on Saturday after 17:00 and by 19:30. That’s my reading of where the customer’s requested time and the driver’s availability overlap.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T07:30:06.236284+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver on Wednesday?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت التوصيل يوم الأربعاء؟"
+      },
+      {
+       "at": "2026-12-03T07:30:10.365247+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T07:30:11.554533+00:00",
+       "who": "Parcel holder said",
+       "text": "The order details match what I have. I went to Jad’s house on Wednesday around 11:05 and called the number from outside, but nobody answered. I recorded No Answer and moved on. That was my latest attempt. I returned the parcel to the branch around 17:00 yesterday."
+      },
+      {
+       "at": "2026-12-03T07:30:24.934163+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for the update. To help the branch plan the next attempt, will you call the customer now and let us know when they say they can receive it?"
+      },
+      {
+       "at": "2026-12-03T07:30:29.019500+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about receiving the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T07:30:32.819413+00:00",
+       "who": "Parcel holder said",
+       "text": "I called Jad. He said he works until 16:30 and is home after 17:00. His phone is on silent at work. He still wants the order and would like delivery Saturday after 17:00."
+      },
+      {
+       "at": "2026-12-03T07:30:46.225611+00:00",
+       "who": "Merchant said",
+       "text": "The order details match what I have. Jad messaged me yesterday evening that he still wants the order. He works until 16:30 and is home after 17:00; his phone is on silent in the mornings at work."
+      },
+      {
+       "at": "2026-12-03T07:31:04.824620+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: The driver’s call from outside the house went unanswered. The merchant said the customer’s phone is on silent in the mornings at work, and the driver also relayed that it’s on silent at work. That likely explains the missed call, but neither confirmed it for Wednesday’s attempt.\nWhat WASEL tried: WASEL asked the driver to call the customer and find out when they could receive the parcel. The driver reached the customer and passed on their requested time.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Lift the cancellation request and have Jounieh branch plan another attempt for Saturday after 17:00 if the branch can cover it. That’s the customer’s requested window, not a booking.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T07:31:07.537095+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, lift the cancel request. We’ll send it out again with Elie tomorrow, Friday, at the customer’s requested time."
+      },
+      {
+       "at": "2026-12-03T07:31:18.274856+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The Jounieh branch will lift the cancellation request and send Elie to try delivering again on Friday after 5 p.m. instead of Saturday."
+      },
+      {
+       "at": "2026-12-03T07:31:20.163703+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for checking. The Jounieh branch will withdraw the cancellation request and send Elie to try delivering again on Friday after 5 p.m. instead of Saturday."
+      },
+      {
+       "at": "2026-12-03T07:31:22.985018+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-559d7a5a5de94d3086ce824a67c9ce53-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nThe Jounieh branch will lift the cancellation request. Elie will try to deliver the parcel again on Friday after 5 pm instead of Saturday.\n\n— — —\n\nفرع جونية رح يلغي طلب الإلغاء، وإيلي رح يحاول يسلّم الطرد من جديد يوم الجمعة بعد الساعة ٥ المسا بدل السبت."
+      },
+      {
+       "at": "2026-12-04T18:30:01.015391+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nWASEL update for order SIM-559d7a5a5de94d3086ce824a67c9ce53-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step."
+      },
+      {
+       "at": "2026-12-04T18:30:05.756622+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nI’m checking in after tonight’s delay. What happened when you tried to deliver?"
+      },
+      {
+       "at": "2026-12-04T18:30:15.413019+00:00",
+       "who": "Parcel holder said",
+       "text": "I reached Jad’s house around 18:35 and called him twice, but there was no answer. A neighbour said he’d stepped out to the pharmacy and would be right back. I couldn’t wait, so around 18:40 I recorded No Answer and kept the parcel with me."
+      },
+      {
+       "at": "2026-12-04T18:30:27.577543+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for the update. If the customer confirms they’re home, will you go back while you’re still out?"
+      },
+      {
+       "at": "2026-12-04T18:30:32.867053+00:00",
+       "who": "Parcel holder said",
+       "text": "I can’t go back tonight; it’s past my delivery window. I can come Saturday between 17:00 and 19:30 if the branch sends me."
+      },
+      {
+       "at": "2026-12-04T18:30:53.783558+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nWhat happened: After you decided to lift the cancel request and send the same driver Friday after 17:00, the driver said a neighbour told them the customer had stepped out to the pharmacy and would be right back, but the driver couldn’t wait. That may explain Friday’s missed calls; the customer hasn’t confirmed it. The customer’s phone being on silent at work, as both the driver and merchant relayed, likely explains Wednesday’s missed call.\nWhat WASEL tried: Friday at 20:30, WASEL asked the driver to go back if the customer confirmed they were home; the driver said they couldn’t. Thursday at 09:30, WASEL asked the driver to call the customer for a receiving time; they reached the customer and passed on the requested window.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Send the same driver for another attempt on Saturday after 17:00 and by 19:30. That’s my reading of where the customer’s requested time and the driver’s availability overlap.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-04T18:30:56.452874+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, lift the cancel request. We’ll send it out again with Elie on Saturday after 17:00."
+      },
+      {
+       "at": "2026-12-04T18:31:04.599574+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nA quick update: The branch will lift the cancellation request and send Elie to try delivering the parcel again on Saturday after 5 p.m., rather than Friday. Thanks for your patience."
+      },
+      {
+       "at": "2026-12-04T18:31:06.150305+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch has approved another delivery attempt. Please try delivering the parcel again on Saturday after 5 p.m.\n\nWill you do this? Please reply."
+      },
+      {
+       "at": "2026-12-04T18:31:08.550080+00:00",
+       "who": "Parcel holder said",
+       "text": "Yes, I’ll go Saturday after 5 if the branch gives me the parcel."
+      }
+     ],
+     "agent_usd": "0.3291850",
+     "people_usd": "0.002455675",
+     "details_reads": 0,
+     "hours": 59.0,
+     "models": {
+      "openai/gpt-6.2-sol": 40
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   5,
+   5
+  ],
+  "usd": [
+   "0.331640675",
+   "0.331640675"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

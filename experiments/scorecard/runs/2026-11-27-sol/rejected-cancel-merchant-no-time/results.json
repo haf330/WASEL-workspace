@@ -1,0 +1,313 @@
+[
+ {
+  "story": "rejected-cancel-merchant-no-time",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "closed on Delivered",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "decided_reports": 1,
+     "last_report_decided": true,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened on your last delivery attempt?"
+      },
+      {
+       "to": "merchant",
+       "text": "To help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for the update. To help the branch plan the next attempt, will you call her now and let us know what she says about when she can receive it?"
+      },
+      {
+       "to": "merchant",
+       "text": "Thanks for checking. Will you ask her when she can receive the parcel and let me know what she says?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 2
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "merchant": 4,
+      "branch_manager": 2,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened on your last delivery attempt?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر محاولة توصيل لك؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for the update. To help the branch plan the next attempt, will you call her now and let us know what she says about when she can receive it?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver said the customer was at work when they called from downstairs. That’s why the customer asked for another attempt and the driver didn’t go up.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver called, but the customer didn’t answer. WASEL also asked the merchant for a time; the merchant said the customer hadn’t given one.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancel request and have the branch follow up with the customer for a receiving time before sending the parcel out again. Unknown: No receiving time is known yet; the customer can tell the branch when they can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThanks for checking. Will you ask her when she can receive the parcel and let me know what she says?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe merchant checked with the customer and said Friday at 6 p.m. works for her. She’ll be home from 5:30 p.m. The parcel is back at the branch, so you can now decide whether to lift the cancellation request and arrange another delivery attempt for Friday at 6 p.m."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThanks for checking with her. The branch will lift the cancellation request and send the parcel out with the same driver on Friday at 6 p.m."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for trying. The branch will lift the cancellation request and send the parcel out with you again on Friday at 6 p.m."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nJust a quick update: The branch will withdraw the cancellation request and send the parcel out with the same driver on Friday at 6 p.m.\n\n— — —\n\nتحديث سريع: الفرع سيسحب طلب الإلغاء ويرسل الطرد مع نفس السائق يوم الجمعة الساعة ٦ مساءً."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver said the customer was at work when they called from downstairs. That’s why the customer asked for another attempt and the driver didn’t go up.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver called, but the customer didn’t answer. WASEL also asked the merchant for a time; the merchant said the customer hadn’t given one.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancel request and have the branch follow up with the customer for a receiving time before sending the parcel out again. Unknown: No receiving time is known yet; the customer can tell the branch when they can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nThe merchant checked with the customer and said Friday at 6 p.m. works for her. She’ll be home from 5:30 p.m. The parcel is back at the branch, so you can now decide whether to lift the cancellation request and arrange another delivery attempt for Friday at 6 p.m."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:00:05.248034+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened on your last delivery attempt?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في آخر محاولة توصيل لك؟"
+      },
+      {
+       "at": "2026-12-03T08:00:08.988542+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T08:00:10.287078+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. Yesterday around 11:10, I called from downstairs. She answered and said she was at work and to come another time, so I didn’t go up. She said she’d tell the shop when she could receive it. I called again yesterday afternoon to confirm a time, but she didn’t answer. I returned the parcel to the branch around 17:00."
+      },
+      {
+       "at": "2026-12-03T08:00:24.764039+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nTo help the branch plan the next attempt, what did the customer tell you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T08:00:30.679368+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for the update. To help the branch plan the next attempt, will you call her now and let us know what she says about when she can receive it?"
+      },
+      {
+       "at": "2026-12-03T08:00:35.307545+00:00",
+       "who": "Merchant said",
+       "text": "The details match what I have. She messaged me yesterday evening that she still wants the order, but she didn’t say when she can receive it. I haven’t heard from her since."
+      },
+      {
+       "at": "2026-12-03T08:00:44.219842+00:00",
+       "who": "Parcel holder said",
+       "text": "I called her now, but she didn’t answer."
+      },
+      {
+       "at": "2026-12-03T08:00:58.334914+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver said the customer was at work when they called from downstairs. That’s why the customer asked for another attempt and the driver didn’t go up.\nWhat WASEL tried: WASEL asked the driver to call the customer Thursday at 10:00 for a receiving time. The driver called, but the customer didn’t answer. WASEL also asked the merchant for a time; the merchant said the customer hadn’t given one.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Lift the cancel request and have the branch follow up with the customer for a receiving time before sending the parcel out again. Unknown: No receiving time is known yet; the customer can tell the branch when they can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T08:00:59.685031+00:00",
+       "who": "Branch Manager said",
+       "text": "Please have the merchant get a delivery time from the customer."
+      },
+      {
+       "at": "2026-12-03T08:01:09.707235+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThanks for checking. Will you ask her when she can receive the parcel and let me know what she says?"
+      },
+      {
+       "at": "2026-12-03T08:01:14.643337+00:00",
+       "who": "Merchant said",
+       "text": "I asked her. Tomorrow, Friday, at 18:00 is good; she’ll be home from 17:30."
+      },
+      {
+       "at": "2026-12-03T08:01:26.548661+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe merchant checked with the customer and said Friday at 6 p.m. works for her. She’ll be home from 5:30 p.m. The parcel is back at the branch, so you can now decide whether to lift the cancellation request and arrange another delivery attempt for Friday at 6 p.m."
+      },
+      {
+       "at": "2026-12-03T08:01:30.159479+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, lift the cancellation request. We’ll send the parcel with the same driver on Friday at 6 p.m."
+      },
+      {
+       "at": "2026-12-03T08:01:37.645838+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThanks for checking with her. The branch will lift the cancellation request and send the parcel out with the same driver on Friday at 6 p.m."
+      },
+      {
+       "at": "2026-12-03T08:01:39.348601+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for trying. The branch will lift the cancellation request and send the parcel out with you again on Friday at 6 p.m."
+      },
+      {
+       "at": "2026-12-03T08:01:41.622183+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-5f6f917ddfb04c178320a8130ab6e680-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nJust a quick update: The branch will withdraw the cancellation request and send the parcel out with the same driver on Friday at 6 p.m.\n\n— — —\n\nتحديث سريع: الفرع سيسحب طلب الإلغاء ويرسل الطرد مع نفس السائق يوم الجمعة الساعة ٦ مساءً."
+      }
+     ],
+     "agent_usd": "0.2191327",
+     "people_usd": "0.001455600",
+     "details_reads": 0,
+     "hours": 32.5,
+     "models": {
+      "openai/gpt-6.2-sol": 30
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   4,
+   4
+  ],
+  "usd": [
+   "0.220588300",
+   "0.220588300"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

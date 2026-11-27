@@ -1,0 +1,58 @@
+[
+ {
+  "story": "clock-waiting-scheduled-transfer",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending",
+   "not_contacted"
+  ],
+  "models": {
+   "openai/gpt-6.2-sol": 17
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:05",
+    "text": "Order SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nThe tracking still shows the transfer to Zahle. Where is the parcel now, as far as you know?\n\n— — —\n\nلا يزال التتبع يُظهر نقل الطرد إلى Zahle. أين الطرد الآن، على حد علمك؟"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 10:05",
+    "text": "It’s at our Beirut warehouse on the transfer line to Zahle. It’s loaded on today’s transfer, leaving at 1 PM and expected at the Zahle branch around 7 PM."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 19:30",
+    "text": "The latest update says the parcel arrived in Zahle but still lists Beirut as the holder. Where is the parcel now, as far as you know?"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 19:30",
+    "text": "It should have reached the Zahle branch around 7 PM. I don’t know why the tracking still lists Beirut as the holder."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 19:30",
+    "text": "Order SIM-b465dddd1a6c4d7fb8ef2353004e795c-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nWhat happened: Unknown: Beirut staff reported that the parcel was loaded for Thursday’s transfer, but that does not explain why it was already overdue. Branch staff may know what held it up.\nWhat WASEL tried: At 19:30, WASEL asked Beirut staff where the parcel was after the warehouse update. They gave an expected arrival time, not a confirmed location.\nSuggestion: Have Zahle staff check the incoming parcels from Thursday’s Beirut transfer before assigning a driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 19:30",
+    "text": "I don’t know what held it up or where it is. Please check with Zahle staff for the incoming parcel."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 19:30",
+    "text": "I don’t have a Zahle staff contact for this order, so I couldn’t check with them. Beirut staff said, “It should have reached the Zahle branch around 7 PM.” Tracking shows it arrived in Zahle but still lists Beirut as holding the parcel. Zahle hasn’t confirmed receipt."
+   }
+  ]
+ }
+]

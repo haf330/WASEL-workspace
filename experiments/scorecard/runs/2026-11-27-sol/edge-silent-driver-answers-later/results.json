@@ -1,0 +1,237 @@
+[
+ {
+  "story": "edge-silent-driver-answers-later",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected watch_then_close; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": false,
+      "detail": "contacted: branch_manager",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "I see nobody answered the door at 10. Could you tell me what happened on your visit?"
+      },
+      {
+       "to": "driver",
+       "text": "I’m checking where the parcel is now. Where is it, as far as you know?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2
+     },
+     "questions_before_report": {
+      "driver": 1
+     },
+     "messages_to": {
+      "driver": 3,
+      "branch_manager": 2
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nI see nobody answered the door at 10. Could you tell me what happened on your visit?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن أحدًا لم يردّ على الباب عند الساعة 10. هل يمكنك أن تخبرني بما حدث أثناء زيارتك؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nJust checking in about your 10 o’clock delivery visit. Could you tell me what happened when you got there? Please also let me know if the order details we sent are correct.\n\n— — —\n\nعم تابع معك بخصوص زيارة التوصيل الساعة ١٠. فيك تخبرني شو صار لما وصلت؟ وياريت تأكّدلي إذا تفاصيل الطلب اللي بعتناها صحيحة."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: Unknown: The record says nobody was home, but no account confirms why delivery failed. The driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver at 10:15 Thursday what happened on the 10:00 visit and reminded them at 12:15. No reply came in the 24 hours since the first message.\nSuggestion: Have branch staff check where the parcel is before assigning another attempt. No time is known when the customer can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nI’m checking where the parcel is now. Where is it, as far as you know? Please also confirm the order details we sent you.\n\n— — —\n\nأنا أتحقق من مكان الطرد الآن. أين هو على حد علمك؟ يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nYes, Rami says he has the parcel at the Beirut warehouse and that the order details we sent match what he has. You can now decide whether to arrange another delivery attempt from there. No delivery time has been confirmed."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: Unknown: The record says nobody was home, but no account confirms why delivery failed. The driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver at 10:15 Thursday what happened on the 10:00 visit and reminded them at 12:15. No reply came in the 24 hours since the first message.\nSuggestion: Have branch staff check where the parcel is before assigning another attempt. No time is known when the customer can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nYes, Rami says he has the parcel at the Beirut warehouse and that the order details we sent match what he has. You can now decide whether to arrange another delivery attempt from there. No delivery time has been confirmed."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:07.405258+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nI see nobody answered the door at 10. Could you tell me what happened on your visit?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن أحدًا لم يردّ على الباب عند الساعة 10. هل يمكنك أن تخبرني بما حدث أثناء زيارتك؟"
+      },
+      {
+       "at": "2026-12-03T10:15:11.061898+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nJust checking in about your 10 o’clock delivery visit. Could you tell me what happened when you got there? Please also let me know if the order details we sent are correct.\n\n— — —\n\nعم تابع معك بخصوص زيارة التوصيل الساعة ١٠. فيك تخبرني شو صار لما وصلت؟ وياريت تأكّدلي إذا تفاصيل الطلب اللي بعتناها صحيحة."
+      },
+      {
+       "at": "2026-12-04T08:15:18.591897+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-d7aaa6de781646bbac77248c9e4e1787-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: Unknown: The record says nobody was home, but no account confirms why delivery failed. The driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver at 10:15 Thursday what happened on the 10:00 visit and reminded them at 12:15. No reply came in the 24 hours since the first message.\nSuggestion: Have branch staff check where the parcel is before assigning another attempt. No time is known when the customer can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-04T08:15:20.360824+00:00",
+       "who": "Branch Manager said",
+       "text": "I don’t know where the parcel is. Can you find out?"
+      },
+      {
+       "at": "2026-12-04T08:15:29.871098+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nI’m checking where the parcel is now. Where is it, as far as you know? Please also confirm the order details we sent you.\n\n— — —\n\nأنا أتحقق من مكان الطرد الآن. أين هو على حد علمك؟ يرجى أيضاً تأكيد تفاصيل الطلب التي أرسلناها لك."
+      },
+      {
+       "at": "2026-12-04T08:15:35.617011+00:00",
+       "who": "Parcel holder said",
+       "text": "I have the parcel at the Beirut warehouse. The order details you sent match what I have."
+      },
+      {
+       "at": "2026-12-04T08:15:44.496761+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nYes, Rami says he has the parcel at the Beirut warehouse and that the order details we sent match what he has. You can now decide whether to arrange another delivery attempt from there. No delivery time has been confirmed."
+      }
+     ],
+     "agent_usd": "0.1226960",
+     "people_usd": "0.000827025",
+     "details_reads": 0,
+     "hours": 24.01,
+     "models": {
+      "openai/gpt-6.2-sol": 15
+     },
+     "expected_model": "openai/gpt-6.2-sol"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.123523025",
+   "0.123523025"
+  ],
+  "failed_checks": [
+   "ending",
+   "not_contacted"
+  ],
+  "approved": false
+ }
+]

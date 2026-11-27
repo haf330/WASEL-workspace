@@ -1,0 +1,49 @@
+[
+ {
+  "story": "rejected-cancel-held-at-customer-request",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6.2-sol": 11
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "Order SIM-31ddc634862445ed8a71582d886ae813-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThanks for letting us know. To help with the next attempt, what did the customer tell you about when they can receive the parcel?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "The details all match. Rana told me three days ago she was travelling, so I asked customer service to hold the order. She asked again yesterday morning and I passed it on again. Last night she said she’s back, still wants the order, and is home from 12:00 today."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 09:30",
+    "text": "Order SIM-31ddc634862445ed8a71582d886ae813-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The merchant says the customer asked again yesterday morning and they passed the request on. Three days ago, the customer said they were travelling, so the merchant asked customer service to hold the order.\nSuggestion: Lift the cancellation request and have Beirut warehouse send the parcel on a fresh attempt today within the customer’s stated window.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "Lift the cancellation request. Send it once you tell me a time the customer said works."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "Thanks for the update. The branch will clear the cancellation request and arrange another delivery attempt from the Beirut warehouse based on the time the customer said works for her."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 09:30",
+    "text": "Order SIM-31ddc634862445ed8a71582d886ae813-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request. Once the customer says what time works for them, the branch will arrange another delivery attempt from the Beirut warehouse.\n\n— — —\n\nسيلغي الفرع طلب الإلغاء. وبعد أن يحدد العميل الوقت المناسب له، سيرتّب الفرع محاولة توصيل جديدة من مستودع بيروت."
+   }
+  ]
+ }
+]
