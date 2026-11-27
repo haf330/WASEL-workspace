@@ -16,6 +16,8 @@ Delivered (`decision_then_close`, `closed_on`). Where a stop is justified, write
 `accepted_endings`. Apply the realism rules (drivers return parcels overnight). No plays without
 the owner. Workspace `c2338d98`, app `5158d63`.
 
+Result: done in app `532223e`: 14 continued, 2 stops justified, 3,186 tests pass. Not played.
+
 ## Benchmark blocks for the 25 app stories — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, start there" (finish the benchmark before the agentic loop work). Add the `benchmark`

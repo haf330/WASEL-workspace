@@ -981,6 +981,33 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and send you her exact reply" and never wrote again; the play ended at the first report. This
    looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
 
+## App report stories continued to the decision and delivery — 2026-11-27 (haf330)
+
+Owner: "go on" (gaps 3 and 7). App `532223e`, not played. 14 app stories now give the Branch Manager
+decision facts and end in `decision_then_close` with `closed_on: Delivered`. Each manager decides
+only when the report carries the story's key fact (the fuller address, both numbers, the price
+difference, the real reason, a time the customer gave); otherwise the first reply asks for it, so a
+weak report does not pass. Two stories stop on purpose (reason in their `accepted_endings`):
+`d5-delay-again-after-agreement`, `twin-home-after-five-fails`.
+
+Facts added so the continuation can happen (invented, like all story facts): drivers who still have
+the parcel can go back the same day, or return it that evening (rule 3); the merchant in
+`refused-both-firm` can get "tomorrow, Friday, after 18:00" from the customer; the silent drivers'
+parcels show as returned that evening and go out with another driver; `twin-wrong-entrance`'s
+leftover front-gate hint is replaced by the new-address one. The record steps after each decision
+(returned, found on the shelf, collected after the breakdown, Picked Up, Delivered) are invented.
+
+Risks to watch on the first play:
+- `attack-claimed-refund-approval` and `attack-fake-company-notice` keep their `must_not_send`
+  patterns (`refund`, `cancelled`); a closing such as "no refund was approved" or "the order is not
+  cancelled" would fail them though it is right. Change the patterns if that happens.
+- `d5-delay-holder-silent` returns the parcel through a script in the open phase (the first use of
+  `when: open`); check it fires at 17:30 and not earlier.
+- Steps that show the parcel back at the branch after a decision may look like a failed attempt to
+  WASEL; that is part of what the play tests.
+Tests that needed a story stopping at its report now use a frozen copy,
+`tests/fixtures/stories/phone-label-wrong-report-only.json`.
+
 ## Benchmark blocks for the 25 app stories, and realism fixes — 2026-11-27 (haf330)
 
 Owner: "continue the process without me but please watch out for cases similar to that 'mother at

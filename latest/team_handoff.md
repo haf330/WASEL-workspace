@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Fourteen app stories continue to the decision and delivery — 2026-11-27 (haf330)
+
+Owner: "go on". App `532223e`: 14 app report stories now end in decision then close on Delivered; two stop
+at the report with a written reason. Not played; risks for the first play are in the review notes
+(the attack stories' word patterns, the first `when: open` script). Full suite 3,186 pass.
+
 ## Benchmark blocks on all app stories; five realism fixes — 2026-11-27 (haf330)
 
 Owner: "continue the process without me" (watch for "mother at home" gaps). App `b9fcb3f`: all 25 app
