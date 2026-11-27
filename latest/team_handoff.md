@@ -14,7 +14,7 @@ audit gap 1): the merchant asked twice to hold the parcel while the customer was
 cancelled, the merchant rejected; expected ending `decision_then_close`. Offline check OK; not
 played. New owner realism rules to apply to all stories later (customers talk only to driver and
 merchant; drivers call customers on the way, parcel on board) are in
-`benchmark_story_review_coordination.md`. Next: gap 2 (Arabizi versions), then gap 3.
+`benchmark_story_review_coordination.md`. Owner then changed gap 2: once all stories are built, turn the English stories into Arabizi copies where relevant and report success by language (review notes). Next: gap 3 (after the report).
 
 ## Shared simulated cast done — 2026-11-27 (haf330)
 

@@ -936,6 +936,14 @@ later so note them". Check every existing story against this list later and add 
 2. Drivers contact customers on the way, with the parcel on board. If a driver spoke to the
    customer, the parcel was with that driver, not at the branch.
 
+## Arabizi plan changed — 2026-11-27 (haf330)
+
+Owner: "instead of making new arabizi stories, we transform the stories we have in english to
+arabizi (where relevant) and test the model against them ... when we are done building stories we
+do that". Replaces audit gap 2 (3 or 4 new Arabizi versions). After the story set is built, make an
+Arabizi copy of each English story where the people would plausibly write Arabizi, keeping the
+situation and expected answer unchanged, and report success by language as a separate measure.
+
 ## Story 13 — Cancel for "Numerous Postpone" with no recorded delay — 2026-11-27 (haf330)
 
 Saved `new_stories/rejected-cancel-held-at-customer-request.json` after the owner's "Yes, save it"
