@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## The 17 draft plays on Sol 6.2 — intention, 2026-11-27 (haf330)
+
+Owner: "Yes, run Sol". Question: is WASEL's missing reasoning the model or our setup? Play the same 17
+drafts once each with the agent on `openai/gpt-6.2-sol` (same prompts and limits as Luna; a local
+ignored settings copy), six at a time, estimate about USD 3.50. Played people and story files
+unchanged. Then compare with the Luna verdicts and record the result. Workspace `9fb93da7`, app `fcdfaa5`.
+
 ## Every story continues past the report and the decision — intention, 2026-11-27 (Moustafa)
 
 Owner, reviewing Stories 1 to 4: "stories can't just naively end on a unfollowed up decision or a
