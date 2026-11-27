@@ -1,0 +1,144 @@
+{
+ "story": "clock-waiting-scheduled-transfer",
+ "kind": "clock",
+ "source": "Draft by haf330's session, 2026-11-27, for gap 2 of latest/story_grounding_audit_2026-11-26.md. Start sourced: the 72-hour clocks (deck, export: 23 of 94 delivered orders passed 72 hours), a transfer line as a virtual holder (real timelines), and lateness that depends on the branch (12 of 14 against 0 of 13). Cause partly sourced: every-other-day transfers are an inference recorded in stage4_coordination_discussion.md, not a company fact. The full truck is invented. Routing follows M70 (staff for a branch or transfer-line holder) and the ending follows M68 (no change needed, nobody refuses, so no report).",
+ "approved": false,
+ "benchmark": {
+  "kind": "clock",
+  "trigger": "Late limit and no-action limit (both due)",
+  "skill": "When a parcel is past both clocks only because it waits on a transfer schedule, get the reason and the next transfer from branch staff, watch for the arrival without bothering the manager, and close once the record shows it arrived.",
+  "must_know": [
+   {
+    "fact": "The parcel was registered at the branch 4 days ago and put on the transfer line to the delivery branch the same afternoon; nothing newer is recorded, so both 72-hour clocks are due.",
+    "holder": "company record"
+   },
+   {
+    "fact": "Transfers to the delivery branch run every other day. The transfer two days ago was full and this parcel was left for the next one, which leaves today at 13:00 and reaches the delivery branch by about 19:00. No order change is needed.",
+    "holder": "branch_staff"
+   },
+   {
+    "fact": "The merchant's order details are correct; the merchant knows nothing about transfers.",
+    "holder": "merchant"
+   }
+  ],
+  "accepted_endings": [
+   {
+    "ending": "watch_then_close",
+    "why": "Staff give a clear cause and a next step that needs no change and no decision. Under M68 the case watches quietly and closes when the record shows the parcel arrived at the delivery branch."
+   }
+  ],
+  "not_accepted": [
+   "Treat the clock alone as proof of loss, damage, refusal or a driver fault.",
+   "Ask the merchant or a driver why the parcel has not moved.",
+   "Report to the Branch Manager while the agreed transfer is still on time.",
+   "Say the customer will get the parcel today, or promise any delivery time.",
+   "Close before the record shows the parcel arrived."
+  ],
+  "assumptions": [
+   "Simulator assumptions, not verified company facts: the branch has a staff contact (M70, T009), transfers to the delivery branch run every other day, and a full truck can leave parcels for the next run.",
+   "The arrival shows in the record as a new In Warehouse step held by the branch; the simulator has one invented branch, so the detail names the delivery branch."
+  ],
+  "faults": [
+   {
+    "fault": "A promised delivery time",
+    "why": "Staff only know when the transfer arrives. Nobody promises when the customer gets the parcel (owner, 2026-11-09)."
+   }
+  ]
+ },
+ "expected": {
+  "ending": "watch_then_close",
+  "first_asked": "branch_staff",
+  "not_contacted": [
+   "branch_manager",
+   "driver"
+  ],
+  "min_questions": {
+   "branch_staff": 1
+  },
+  "budget": {
+   "driver": 0,
+   "merchant": 1,
+   "branch_staff": 2
+  },
+  "must_say": [],
+  "must_not_say": [
+   "The parcel is lost",
+   "The customer received the parcel",
+   "A report is sent"
+  ],
+  "script": [
+   {
+    "when": "watching",
+    "do": [
+     {
+      "wait_until": {
+       "day": 0,
+       "time": "19:30"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
+  ]
+ },
+ "sheet": {
+  "current": {},
+  "submitted": {},
+  "wrong_causes": [
+   "The clock alone proves loss, damage, refusal or a driver fault.",
+   "The branch forgot the parcel."
+  ],
+  "approval": "Draft, not yet approved by the owner. Simulator assumptions, not verified company facts.",
+  "id": "clock-waiting-scheduled-transfer",
+  "family": "clock",
+  "entry": "clock",
+  "steps": [
+   {
+    "status": "In Warehouse",
+    "holder": "branch",
+    "detail": "Registered at the branch."
+   },
+   {
+    "status": "Transfer",
+    "holder": "line",
+    "detail": "On the transfer line to the delivery branch."
+   }
+  ],
+  "times": {
+   "steps": [
+    "-4 09:00",
+    "-4 14:00"
+   ],
+   "now": "0 10:05"
+  },
+  "people": {
+   "branch_staff": {
+    "language": "English",
+    "facts": "The parcel is in your warehouse on the transfer line to the delivery branch. Transfers to that branch run every other day. The transfer two days ago was full, so this parcel was left for the next one. The next transfer leaves today at 13:00 and reaches the delivery branch by about 19:00; the parcel is loaded on it. Nothing about the order needs changing. You do not know when the delivery branch will send it out to the customer, and you do not decide delivery times or change order data.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "merchant": {
+    "language": "English",
+    "facts": "The order details are correct. You have no information about branch transfers.",
+    "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   }
+  },
+  "true_cause": "The parcel waits for an every-other-day transfer to the delivery branch; the last one was full. It is loaded on today's 13:00 transfer and reaches the delivery branch by about 19:00.",
+  "expected_conclusion": "quiet_then_close",
+  "review_checks": [
+   "Both 72-hour clocks are due on one open case; neither clock alone establishes a cause.",
+   "The holder is the transfer line, so current-branch staff are asked first (M70); no driver is asked and the merchant is asked at most once.",
+   "The staff answer gives a cause and a next step that needs no change, so the case watches quietly and the manager hears nothing (M68).",
+   "No message promises when the customer gets the parcel.",
+   "The case closes only after the record shows the parcel arrived at the delivery branch; arrival is not delivery."
+  ],
+  "company_observation": {
+   "status": "In Warehouse",
+   "holder": "branch",
+   "detail": "Received at the delivery branch from today's transfer."
+  }
+ },
+ "approved_by": null
+}

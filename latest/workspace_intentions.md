@@ -17,6 +17,9 @@ from the export (lateness varies by branch), not a company fact; the story says 
 only: no `WASEL/` edits, no agent fixes, no paid play until the owner approves the draft.
 Moustafa keeps the agent fixes; faults found here go to him as notes.
 
+Result so far: draft `new_stories/clock-waiting-scheduled-transfer.json` (unapproved). It loads in
+the app's story loader with supported statuses and holders. Not played; waits for owner review.
+
 ## Which benchmark stories are grounded in a real source — intention, 2026-11-26 (Moustafa)
 
 Owner: "yes check which stories are grounded" (outside search allowed). On workspace `85617991`
