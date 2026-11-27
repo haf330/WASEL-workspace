@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Every story continues past the report and the decision — intention, 2026-11-27 (Moustafa)
+
+Owner, reviewing Stories 1 to 4: "stories can't just naively end on a unfollowed up decision or a
+unsettled report (i suggest a story should have a continue somehow if possible) ... we need to
+address this". On workspace `224dae18`, app `5ea7f65`. First settle with the owner: the rule (a
+report is never the end; a story plays until the case is settled), the continuation of Stories 2,
+3 and 4, and whether to plan the two simulator features some continuations need (a second manager
+decision; a person writing later on their own). No story, grader, simulator or app edit and no
+play before that.
+
 ## Story 15: the manager rejects the plan and picks another option — intention, 2026-11-27 (Moustafa)
 
 Owner: build manager-cycle stories one at a time, each judging what WASEL suggested. On workspace
