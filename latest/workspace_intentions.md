@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Benchmark dataset table — intention, 2026-11-27 (haf330)
+
+Owner: "yes that is perfect and should also be presented to moustafa whenever he tries to work on
+this". On workspace `3ecf0643` and app `5ea7f65`. One table of every story (app and drafts) with its
+dataset kind (EV13), skill (EV2), grounding level (audit), trigger, expected ending and approval,
+and the gaps against the EV13 plan; kinds are proposed where no one recorded them. A pointer in
+`AGENTS.md` and the handoff so Moustafa's sessions read it before story work. No story or app edits.
+
 ## Check the 17 core stories against the owner's realism rules — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, check them". On workspace `ffb987f9` and app `5ea7f65`. Read-only review of the 11
