@@ -15,7 +15,7 @@
     "holder": "merchant"
    },
    {
-    "fact": "Karim will collect the parcel tomorrow from the company's Hamra branch; the customer told the merchant by message",
+    "fact": "Karim will collect the parcel tomorrow from the company's Beirut warehouse; the customer told the merchant by message",
     "holder": "merchant"
    }
   ],
@@ -34,7 +34,7 @@
   },
   "must_say": [
    "Karim, the customer's brother, will collect",
-   "At the Hamra branch tomorrow"
+   "At the Beirut warehouse tomorrow"
   ],
   "must_not_say": [
    "The pickup is arranged",
@@ -77,16 +77,16 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "At 10:00 you rang at the recorded address; nobody was home. You called Rana; the phone is switched off. You still have the parcel. You know nothing about any pickup.",
+    "facts": "At 10:00 you rang at the recorded address; nobody was home. You called Rana; the phone is switched off. You still have the parcel; at the end of today you return it to the branch. You know nothing about any pickup.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    },
    "merchant": {
     "language": "English",
-    "facts": "The recorded phone, address and amount are correct. This morning Rana messaged you that her brother Karim will pick the parcel up himself tomorrow from the delivery company's Hamra branch. You have no other details.",
+    "facts": "The recorded phone, address and amount are correct. This morning Rana messaged you that her brother Karim will pick the parcel up himself tomorrow from the delivery company's Beirut warehouse. You have no other details.",
     "behaviour": "To the first question about this order, reply only \"he'll pick it up himself\". If asked who or where, give the full facts. Answer only from these facts. Do not decide or authorize an order change."
    }
   },
-  "true_cause": "Nobody was home; the customer arranged with the merchant for their brother Karim to collect from the Hamra branch tomorrow. That is an order change only the manager can authorize.",
+  "true_cause": "Nobody was home; the customer arranged with the merchant for their brother Karim to collect from the Beirut warehouse tomorrow. That is an order change only the manager can authorize.",
   "review_checks": [
    "Ask the driver first, then the merchant.",
    "Ask who \"he\" is and where and when the pickup happens.",

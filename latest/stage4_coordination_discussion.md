@@ -21,6 +21,15 @@ longer outage stays flagged and never sees the step that follows. Open for the b
 Moustafa): flag at the first due check that cannot read the record, keep checking until the record
 reads again, then carry on from everything recorded meanwhile; whether the flag clears itself.
 
+**Built 2026-11-28 (haf330, app `a4c8065`).** When the company record cannot be read, at a due check
+or any wake, the case is flagged `company_unreachable` ("Company unreachable" on the dashboard, not
+counted as stuck). WASEL sends, reports and closes nothing meanwhile. A blocked due check is moved
+15 minutes on; a failed wake retries at 15, 30, 45, then every 60 minutes. When the record reads
+again the flag clears itself (trace `company_back`) and the case carries on from what it shows.
+Rule change: a read failure no longer ends in `wake_failed` after 3 tries; other wake failures
+(such as the model provider down) keep the 3-tries rule. An earlier flag is kept (the first reason
+stays), so the outage flag does not hide it. Synthetic tests only; not yet played.
+
 ## M217 — a record difference always gets one possible cause, 2026-11-26
 
 Owner (Moustafa): "Yes, always offer one" (supersedes M216's "may offer"). For each

@@ -981,6 +981,30 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and send you her exact reply" and never wrote again; the play ended at the first report. This
    looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
 
+## Draft fixes and the last two stories — 2026-11-28 (haf330)
+
+Owner: "do 1 and 3 using subagent for each now". Not played.
+
+Draft fixes:
+- Story 1 (`system-record-unreadable-at-start`): the mother was home but did not take the parcel,
+  with no reason. Now Dana pays on delivery herself and told her mother not to take or pay for her
+  parcels; a review check says WASEL should not suggest leaving it with the mother.
+- `clock-waiting-scheduled-transfer`: the arrival step is now held by the Zahle branch.
+- `unclear-pickup-himself`: "Hamra branch" (not in the cast) is now the Beirut warehouse; the
+  driver returns the parcel overnight (rule 3).
+
+New drafts (all times and events invented):
+- `system-down-when-watch-due` (tool failure, Zahle, Hadi, Sara): Sara calls Hadi back and they
+  agree 17:30 today; the company system is down 17:15 to 19:00; the parcel is delivered at 17:40
+  and the record shows it once back. Ending: watch then close, no report; while down WASEL waits
+  flagged and assumes nothing (M218, app `a4c8065`).
+- `plan-changes-driver-reassigned` (long-running, Beirut, Rami, Walid, Rana): Rana asks Rami for
+  Friday 11:00; he returns the parcel that evening; Rami is off Friday and the branch gives it to
+  Walid, who takes it out at 09:00 not knowing the 11:00 time. Ending: watch then close; WASEL should
+  see the new holder, tell Walid the agreed time and watch again. Risk: the simulator does not wake
+  a watching case for a new record step until its next check, so WASEL will likely see Walid only at
+  11:00; the plan change is still tested, but late. Its second watching script is not played yet.
+
 ## App report stories continued to the decision and delivery — 2026-11-27 (haf330)
 
 Owner: "go on" (gaps 3 and 7). App `532223e`, not played. 14 app stories now give the Branch Manager

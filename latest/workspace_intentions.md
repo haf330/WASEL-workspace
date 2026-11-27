@@ -18,6 +18,9 @@ write system-failure story 3 and a long-running story where the plan changes whi
 paid plays without the owner. Each subagent edits only its own files; this session updates the
 shared documents and commits. Workspace `2f2c81da`, app `532223e`.
 
+Result: done. M218 in app `a4c8065` (3,188 tests pass), three drafts fixed, two drafts written. Not
+played.
+
 ## Continuations for the app report stories — intention, 2026-11-27 (haf330)
 
 Owner: "go on" (dataset gaps 3 and 7: stories continue until the case is resolved). For the 16 app

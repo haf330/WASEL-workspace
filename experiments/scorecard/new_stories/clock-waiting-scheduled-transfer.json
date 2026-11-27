@@ -131,7 +131,7 @@
   ],
   "company_observation": {
    "status": "In Warehouse",
-   "holder": "branch",
+   "holder": "delivery-branch",
    "detail": "Received at the Zahle branch from today's transfer."
   },
   "cast": {

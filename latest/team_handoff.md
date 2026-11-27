@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## M218 built; three draft fixes; the last two stories drafted — 2026-11-28 (haf330)
+
+Owner: "do 1 and 3 using subagent for each now". App `a4c8065`: while the company record cannot be read
+the case is flagged "Company unreachable" and WASEL assumes nothing; read failures no longer stop
+after 3 tries (other failures still do). 3,188 tests pass. Draft fixes: Story 1's mother, the
+transfer arrival holder, the Hamra branch. New drafts: `system-down-when-watch-due`,
+`plan-changes-driver-reassigned`; with them every planned kind is drafted (46 stories). Not played.
+**Moustafa:** M218 changes the agent's wake-failure rule; see the M218 entry.
+
 ## Fourteen app stories continue to the decision and delivery — 2026-11-27 (haf330)
 
 Owner: "go on". App `532223e`: 14 app report stories now end in decision then close on Delivered; two stop

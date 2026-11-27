@@ -25,9 +25,9 @@ audit. Moustafa and the owner should correct any row.
 | adversarial | 3 | 3 | 0 | none |
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
-| long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
-| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 2 | 2 drafted (`system-record-unreadable-at-start`, `system-driver-messages-fail`), 1 to go; test-tool change built (app `869d57d`), story 3 waits for M218 |
-| **Total** | **about 40** | **25** | **19** | 44 stories, 27 approved (drafts and stored counted together) |
+| long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 2 | none once approved (`plan-changes-driver-reassigned` added 2026-11-28) |
+| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 3 | none once approved (`system-down-when-watch-due` added 2026-11-28 after M218, app `a4c8065`) |
+| **Total** | **about 40** | **25** | **21** | 46 stories, 27 approved (drafts and stored counted together) |
 
 Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
 `no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
@@ -89,6 +89,7 @@ clock story whose expected answer is a report.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `system-driver-messages-fail` | draft | tool failure | 1 solve without manager | Partly* | delay | decision_then_close | no | yes |  |
 | `system-record-unreadable-at-start` | draft | tool failure | 1 solve without manager | Partly* | delay | watch_then_close | no | yes |  |
+| `system-down-when-watch-due` | draft | tool failure | 1 solve without manager | Weak* | delay | watch_then_close | no | yes |  |
 | `address-vague` | app | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | yes | yes |  |
 | `d5-clock-branch-handover` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | yes |  |
 | `d5-first-delay-driver-resolves` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | yes |  |
@@ -131,3 +132,4 @@ clock story whose expected answer is a report.
 | `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | no | yes |  |
+| `plan-changes-driver-reassigned` | draft | long-running | 4 follow through | Weak* | delay | watch_then_close | no | yes |  |
