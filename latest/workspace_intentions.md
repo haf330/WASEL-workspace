@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Manager-centric stories; report-only stories lose weight — intention, 2026-11-27 (Moustafa)
+
+Owner direction: stories that end at the first report to the manager are not realistic. They
+treat the agent's job as "send the report, job complete", and a real case continues after the
+report. This is the biggest gap. New stories test the whole cycle with the manager (task,
+approval, rejection, changed mind, vague instruction, failed plan, several instructions in a
+row); report-only stories get much less emphasis or are dropped. By `benchmark_dataset.md`, 30 of
+56 stories end at a plain report, 7 run past a decision. Recorded only; no story or scoring
+change, no `WASEL/` edits, no paid calls. Open: which stories to drop or down-weight (owner).
+Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
+
 ## Benchmark dataset table — intention, 2026-11-27 (haf330)
 
 Owner: "yes that is perfect and should also be presented to moustafa whenever he tries to work on

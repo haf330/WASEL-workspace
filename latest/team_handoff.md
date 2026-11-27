@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner direction: report-only stories are the biggest gap — 2026-11-27 (Moustafa)
+
+Owner: stories that end at the first report to the manager are unrealistic, as if the agent's job
+were done once it reports. Give them much less emphasis or drop them; build stories that cover the
+whole manager cycle (rejection, changed decision, vague instruction, failed plan, several
+instructions in a row). By `benchmark_dataset.md`, 30 of 56 stories end at a plain report and only
+7 run past a manager decision. (An earlier chat count of "38" was wrong; 38 is the app-story count.)
+No story or score changed yet; which to drop is for the owner. Story 14 already covers a failed
+approved plan. [Intention](workspace_intentions.md)
+
 ## Benchmark dataset table — 2026-11-27 (haf330)
 
 Owner: "yes that is perfect and should also be presented to moustafa". **Moustafa: read
