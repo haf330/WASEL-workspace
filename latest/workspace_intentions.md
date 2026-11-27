@@ -55,6 +55,13 @@ row); report-only stories stay but get less emphasis (owner: not a full ditch). 
 change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
+## Cut the story set to about 40 — intention, 2026-11-27 (haf330)
+
+Owner: "Yes, cut all 13" (list in `benchmark_story_review_coordination.md`, "Cutting to about 40").
+Move the 10 app stories and 3 drafts to a new `experiments/scorecard/extra_stories/` folder (still
+playable, not counted); app quick set, question-limit exceptions, counts and tests follow. No story
+content changes, no paid runs.
+
 ## Near-duplicate stories to drop — intention, 2026-11-27 (haf330)
 
 Owner: "Trim near-duplicates" (EV13: the owner approves each drop). On workspace `4ed7de91` and app
