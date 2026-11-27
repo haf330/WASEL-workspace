@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 13 draft: "Numerous Postpone" with no recorded delay — intention, 2026-11-27 (haf330)
+
+Owner: "Start with gap 1, the \"Numerous Postpone\" story. Draft it and show it to me before
+saving." On workspace `bde27cbf` and app `4a45462`. Draft one story in
+`experiments/scorecard/new_stories/` from real pattern D: a cancel request with that reason, a
+delay count of 0 and no earlier driver step; back to Picked Up two hours later, delivered three
+hours after. The cause is invented; grounding notes go in
+`benchmark_story_review_coordination.md`. Story file and notes only: no `WASEL/` edits, no agent
+fixes, no paid play until the owner approves.
+
 ## Shared simulated cast for all stories — intention, 2026-11-27 (haf330)
 
 Owner: "yes let's build it" (a shared cast of branches, managers, staff, drivers, merchants and
