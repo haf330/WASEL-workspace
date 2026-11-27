@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner rule: stories continue until resolved; Story 14 fixes; Stories 2–4 continued — 2026-11-27 (Moustafa)
+
+Owner: stories continue until the case is resolved unless a stop is explicitly justified; neither
+report is an ending; continuations for Stories 2, 3, 4 approved; unsolicited inbound messages stay a
+separate simulator task. App `2f1149c`: "decision then close" needs the latest report decided and a
+close on a company step; `reports` needs a decision on each report; new `closed_on` check;
+`must_say` can be per report. Story 14 timing fixed (named days, Friday attempt, merchant learns
+first). Stories 2, 3, 4 now end on a decision and Delivered (drafts). Affected tests 111 passed.
+[Notes](benchmark_story_review_coordination.md#owner-rule-stories-continue-until-the-case-is-resolved--2026-11-27-moustafa)
+
 ## Stories play on through later manager decisions (app `1e37192`) — 2026-11-27 (Moustafa)
 
 Owner: WASEL "should continue handling subsequent manager decisions until the case is resolved";

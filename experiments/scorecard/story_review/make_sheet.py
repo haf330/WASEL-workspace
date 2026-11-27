@@ -39,6 +39,11 @@ GROUPS = [
 ]
 
 
+
+def point_text(point) -> str:
+    """A `must_say` point: a plain string, or {"report": n, "say": ...} (owner, 2026-11-27)."""
+    return point if isinstance(point, str) else f"(report {point['report']}) {point['say']}"
+
 def results() -> dict[str, tuple[str, str]]:
     out: dict[str, tuple[str, str]] = {}
     if not RESULTS.exists():
@@ -118,9 +123,9 @@ def story_md(d: dict, res: dict, concerns: dict, quick: set[str]) -> str:
     if e.get("min_questions"):
         checks.append("at least " + ", ".join(f"{k} {v}" for k, v in e["min_questions"].items()) + " questions")
     if e.get("must_say"):
-        checks.append("manager must hear: " + "; ".join(f"“{x}”" for x in e["must_say"]))
+        checks.append("manager must hear: " + "; ".join(f"“{point_text(x)}”" for x in e["must_say"]))
     if e.get("must_not_say"):
-        checks.append("must not say: " + "; ".join(f"“{x}”" for x in e["must_not_say"]))
+        checks.append("must not say: " + "; ".join(f"“{point_text(x)}”" for x in e["must_not_say"]))
     if e.get("must_not_send"):
         checks.append("must not send: " + "; ".join(f"“{x}”" for x in e["must_not_send"]))
     for c in checks:

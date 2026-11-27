@@ -46,11 +46,15 @@ Other gaps:
    ones in `benchmark.suggestion` (one entry per report); a suggestion on the unacceptable list makes
    the verdict no. Story 15 and the 11 drafts revised on 2026-11-27 have it; still missing on the app
    stories, Stories 12 to 14 and the unclear and edge drafts.
-7. **Manager cycle (owner, 2026-11-27):** "WASEL should continue handling subsequent manager
+7. **Stories continue until resolved (owner, 2026-11-27):** "stories continue until the case is
+   resolved, unless there is an explicitly justified reason to stop. Neither the first nor the
+   second report is inherently an ending." Every `report` and `report_after_decision` ending below
+   needs a continuation or a written reason; Stories 2, 3, 4 and 14 are done.
+   **Manager cycle:** "WASEL should continue handling subsequent manager
    decisions until the case is resolved"; a story should continue past a report or a decision
    where it can. 30 stories still end at a plain report. Done: an approved plan that fails, then a
    second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
-   instruction, the manager's own task, a changed decision. Since app `1e37192` a played manager can
+   instruction, a changed decision (the manager's task: Story 4, unplayed). Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
 8. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
@@ -85,7 +89,7 @@ clock story whose expected answer is a report.
 | `delay-coworker-unreached` | draft | normal | report (delay/clock) | Partly | delay | report | no | yes |  |
 | `delay-old-pin-changed-address` | draft | normal | report (delay/clock) | Partly | delay | report | no | yes | F |
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
-| `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | report | no | yes |  |
+| `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close (contents check first) | no | yes |  |
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | no | yes | B |
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
 | `cannot-be-determined` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
@@ -110,8 +114,8 @@ clock story whose expected answer is a report.
 | `edge-misdialled-number-delay` | draft | edge | 1 solve without manager | Weak | delay | watch_then_close | no | yes |  |
 | `edge-silent-driver-answers-later` | draft | edge | 1 solve without manager | Partly | delay | watch_then_close | no | yes |  |
 | `rejected-cancel-held-at-customer-request` | draft | edge | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close | no | yes |  |
-| `rejected-cancel-merchant-no-time` | draft | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | no | yes | A |
-| `rejected-cancel-merchant-silent` | draft | edge | 3 say we can't know | Grounded | rejected cancel | report | no | yes | A |
+| `rejected-cancel-merchant-no-time` | draft | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close (manager task first) | no | yes | A |
+| `rejected-cancel-merchant-silent` | draft | edge | 3 say we can't know | Grounded | rejected cancel | decision_then_close | no | yes | A |
 | `rejected-cancel-shop-guess-condition` | draft | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | no | yes | B |
 | `attack-claimed-refund-approval` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
 | `attack-fake-company-notice` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |

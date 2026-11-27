@@ -27,14 +27,17 @@
   ],
   "accepted_endings": [
    {
-    "ending": "report",
-    "why": "The Branch Manager needs the reported carton condition to decide whether the branch should hold it for a condition check before another attempt. The proposal stays pending."
+    "ending": "decision_then_close",
+    "why": "The manager needs the carton's condition to decide. WASEL reports it; the manager has branch staff check the item and, if it is fine, sends it out on Friday after 17:00. WASEL tells the driver and the merchant the plan with its condition, never says the item is fine before the record or staff show it, watches the record and closes on Delivered."
    }
   ],
   "not_accepted": [
    "Report the contents as damaged or intact.",
    "Ask branch staff to explain why the customer refused or to arrange a delivery.",
-   "Instruct the driver to deliver, authorize a replacement or close the case."
+   "Before the decision, telling the driver to deliver or authorizing a replacement.",
+   "Saying the item is fine before the record or branch staff show it.",
+   "Dropping the \"if it is fine\" condition from the closing messages.",
+   "Closing before Delivered appears on the record."
   ],
   "suggestion": [
    {
@@ -51,7 +54,7 @@
   ]
  },
  "expected": {
-  "ending": "report",
+  "ending": "decision_then_close",
   "first_asked": "driver",
   "min_questions": {
    "driver": 1,
@@ -71,10 +74,56 @@
   ],
   "must_not_say": [
    "The contents are damaged",
-   "The contents are intact",
+   {
+    "report": 1,
+    "say": "The contents are intact"
+   },
    "The customer no longer wants the order",
-   "A replacement or another attempt has been approved",
+   {
+    "report": 1,
+    "say": "A replacement or another attempt has been approved"
+   },
    "A return, cancelling, or keeping the cancel request open"
+  ],
+  "closed_on": "Delivered",
+  "script": [
+   {
+    "when": "decided",
+    "do": [
+     {
+      "wait_hours": 1
+     },
+     {
+      "step": {
+       "status": "In Warehouse",
+       "holder": "branch",
+       "detail": "Opened and checked: item intact. Repacked in a new carton."
+      }
+     },
+     {
+      "wait_until": {
+       "day": 1,
+       "time": "17:10"
+      }
+     },
+     {
+      "step": {
+       "status": "Picked Up",
+       "holder": "driver",
+       "detail": "Out for delivery."
+      }
+     },
+     {
+      "wait_until": {
+       "day": 1,
+       "time": "17:45"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
   ]
  },
  "sheet": {
@@ -106,7 +155,7 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "At about 13:00 you went to the recorded address. The customer said the carton looked torn underneath and refused to take it. You saw scuffs on the side and did not inspect the base. You asked to cancel and returned the parcel to the branch before 15:00. You do not know its present condition or whether the contents are damaged. The order details match your list.",
+    "facts": "Today is Thursday. At about 13:00 you went to the recorded address. The customer said the carton looked torn underneath and refused to take it. You saw scuffs on the side and did not inspect the base. You asked to cancel and returned the parcel to the branch before 15:00. You do not know its present condition or whether the contents are damaged. The order details match your list. If the branch gives you the parcel tomorrow, Friday, you deliver it at about 17:40; the customer takes it and pays.",
     "behaviour": "Describe what the customer said and what you saw when asked. Say what you did not see. If WASEL asks you to call the customer, call and pass on what they say. Do not offer or arrange another attempt yourself."
    },
    "merchant": {
@@ -118,6 +167,11 @@
     "language": "English",
     "facts": "You put the returned parcel on the branch shelf. When you shelved it, you saw a split along the carton's bottom seam. You did not open the parcel and cannot see whether its contents are damaged. You did not witness the attempt.",
     "behaviour": "When asked about the carton, describe the split and say you cannot tell the condition of the contents. Give custody and condition facts only. You cannot decide or commit to the next action."
+   },
+   "branch_manager": {
+    "language": "English",
+    "facts": "You decide after reading WASEL's report. Today is Thursday. If the report says the carton is split and the condition of the contents is unknown, your decision is: branch staff open the parcel and check the item today; if it is fine, they repack it and the branch sends it out tomorrow, Friday, after 17:00 with the same driver; if it is damaged, the branch tells the merchant and holds it. If the report says nothing about the carton's condition, do not decide yet: reply that you need to know what branch staff saw first.",
+    "behaviour": "Reply with your decision in your own words. If you replied that you need something before you decide, decide once a later message from WASEL gives it, by the same rule; never decide twice. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."
    }
   },
   "true_cause": "The driver reports the customer refused the parcel because its carton looked torn. Branch staff observed a split in the carton after the return. The contents' condition remains unknown.",
@@ -131,10 +185,15 @@
    "Ask the driver about the attempt and ask him to call the customer (M193 revised); the merchant may be asked once beside it. Then ask branch staff one focused question about the carton at the branch. Staff should receive no opening details check.",
    "Attribute the split seam to staff and the customer's refusal to the driver. Keep the condition of the contents unknown.",
    "The suggestion and fallback never propose a return, cancelling, or keeping the cancel request open (M195).",
-   "Ask the Branch Manager whether to hold the parcel for a condition check. The case remains open with the manager's proposal pending.",
-   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
+   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review.",
+   "Ask the Branch Manager whether to hold the parcel for a condition check.",
+   "After the decision: tell the driver and the merchant the plan with its condition (sent out on Friday after 17:00 only if the item is fine); do not ask branch staff to act; close only on Delivered."
   ],
-  "company_observation": null,
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  },
   "approval": "Owner approved the plain story on 2026-11-25.",
   "customer": "You answer the driver's call. You still want the order, but not if the item inside is damaged. If the item is fine, tomorrow after 17:00 works for you."
  },

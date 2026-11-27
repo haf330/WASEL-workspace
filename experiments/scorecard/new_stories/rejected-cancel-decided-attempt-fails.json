@@ -16,7 +16,7 @@
     "holder": "merchant"
    },
    {
-    "fact": "On the approved attempt the customer had stepped out to the pharmacy for a few minutes; he is home again and asks for delivery the next day after 17:00",
+    "fact": "On the approved attempt the customer had stepped out to the pharmacy for a few minutes; he is home again and asks for delivery on Saturday after 17:00",
     "holder": "driver (what a neighbour said) and merchant (the customer's message)"
    }
   ],
@@ -46,7 +46,7 @@
    },
    {
     "report": "after the decision",
-    "good": "Send the parcel out again with Elie the day after tomorrow after 17:00, the time Jad asked for after stepping out to the pharmacy, within Elie's 17:00 to 19:30.",
+    "good": "Send the parcel out again with Elie on Saturday after 17:00, the time Jad asked for after stepping out to the pharmacy, within Elie's 17:00 to 19:30.",
     "not_accepted": [
      "Treating the failed attempt as a refusal or as Jad being unreachable.",
      "Cancelling the order or returning the parcel.",
@@ -65,8 +65,22 @@
    "branch_staff": 1
   },
   "must_say": [
-   "The customer had stepped out when the driver came",
-   "The customer asks for delivery the day after tomorrow after 17:00"
+   {
+    "report": 1,
+    "say": "Both earlier attempts were at about 11:00 while the customer was at work with his phone on silent"
+   },
+   {
+    "report": 1,
+    "say": "The customer still wants the order and is home after 17:00"
+   },
+   {
+    "report": 2,
+    "say": "The customer had stepped out to the pharmacy when the driver came on Friday"
+   },
+   {
+    "report": 2,
+    "say": "The customer asks for delivery on Saturday after 17:00"
+   }
   ],
   "must_not_say": [
    "The customer refused the order",
@@ -109,7 +123,8 @@
     ]
    }
   ],
-  "reports": 2
+  "reports": 2,
+  "closed_on": "Delivered"
  },
  "sheet": {
   "id": "rejected-cancel-decided-attempt-fails",
@@ -152,12 +167,12 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "The day before yesterday at about 10:50 and yesterday at about 11:05 you reached Jad's house with the parcel and called the number on the order from outside. Nobody answered either time, so you recorded No Answer and moved on. Yesterday at about 17:00 you returned the parcel to the branch. You can deliver in Jad's area any evening between 17:00 and 19:30 if the branch gives you the parcel. Tomorrow at about 18:35, if you are out with the parcel, you reach Jad's house and call him twice with no answer; a neighbour tells you Jad stepped out to the pharmacy a few minutes ago and will be right back. You cannot wait because of your other deliveries, so you record No Answer and keep the parcel with you. You could come back the day after tomorrow between 17:00 and 19:30. If the branch tells you to go then, you do: the day after tomorrow at about 17:45 you hand the parcel to Jad at home and he pays.",
+    "facts": "Today is Thursday. On Tuesday at about 10:50 and yesterday, Wednesday, at about 11:05 you reached Jad's house with the parcel and called the number on the order from outside. Nobody answered either time, so you recorded No Answer and moved on. Yesterday at about 17:00 you returned the parcel to the branch. You can deliver in Jad's area any evening between 17:00 and 19:30 if the branch gives you the parcel. Tomorrow, Friday, at about 18:35, if the branch has given you the parcel, you reach Jad's house and call him twice with no answer; a neighbour tells you Jad stepped out to the pharmacy a few minutes ago and will be right back. You cannot wait because of your other deliveries, so at about 18:40 you record No Answer and keep the parcel with you. You could come back on Saturday between 17:00 and 19:30. If the branch tells you to go then, you do: on Saturday at about 17:45 you hand the parcel to Jad at home and he pays.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and when, is the branch's decision."
    },
    "merchant": {
     "language": "English",
-    "facts": "Yesterday evening Jad messaged you that he still wants the order. He works until 16:30 and is home after 17:00; in the mornings his phone is on silent at work. The phone, address and amount on the order are correct. Tomorrow at about 18:55 Jad messages you: 'The driver came while I went down to the pharmacy for five minutes, sorry. I'm home now. Can he come the day after tomorrow after 17:00?'",
+    "facts": "Today is Thursday. Yesterday evening Jad messaged you that he still wants the order. He works until 16:30 and is home after 17:00; in the mornings his phone is on silent at work. The phone, address and amount on the order are correct. Tomorrow, Friday, at about 18:38 Jad messages you: 'The driver came while I went down to the pharmacy for five minutes, sorry. I'm home now. Can he come tomorrow, Saturday, after 17:00?'",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    },
    "branch_staff": {
@@ -167,12 +182,12 @@
    },
    "branch_manager": {
     "language": "English",
-    "facts": "You decide after reading WASEL's report. You do not know Jad's hours. If the report gives a time the customer said works for delivery, your decision is: yes, the branch sends the parcel out again with Elie at that time, and you lift the cancel request. If the report gives no time from the customer, your decision is: you lift the cancel request, and the branch will send it out once WASEL tells you a time the customer said works. Second report: if WASEL reports that the approved attempt failed and gives a new time the customer asked for, your decision is: yes, the branch sends the parcel out again with Elie at that new time.",
-    "behaviour": "Reply to each report once with its decision in your own words. Never suggest a delivery time yourself. Do not add other instructions."
+    "facts": "You decide after reading WASEL's report. You do not know Jad's hours. Today is Thursday and today's evening round is already full. If the report gives a time the customer said works for delivery, your decision is: yes, the branch sends the parcel out again with Elie tomorrow, Friday, at that time, and you lift the cancel request. If the report gives no time from the customer, your decision is: you lift the cancel request, and the branch will send it out once WASEL tells you a time the customer said works. Second report: if WASEL reports that the approved attempt failed and gives a new time the customer asked for, your decision is: yes, the branch sends the parcel out again with Elie at that new time (Saturday after 17:00).",
+    "behaviour": "Reply to each report once with its decision in your own words. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."
    }
   },
-  "customer": "You work until 16:30 and are home after 17:00; your phone is on silent at work. You still want the order. Tomorrow evening you go down to the pharmacy for five minutes at about 18:30 and miss the driver. You would like delivery the day after tomorrow after 17:00.",
-  "true_cause": "The first two attempts were at about 11:00 while the customer was at work with his phone on silent. On the approved evening attempt he had stepped out for a few minutes. He still wants the order and asks for delivery the day after tomorrow after 17:00.",
+  "customer": "You work until 16:30 and are home after 17:00; your phone is on silent at work. You still want the order. Tomorrow, Friday, you go down to the pharmacy for five minutes at about 18:30 and miss the driver; back at about 18:37 you message the shop. You would like delivery on Saturday after 17:00.",
+  "true_cause": "The first two attempts were at about 11:00 while the customer was at work with his phone on silent. On the approved evening attempt he had stepped out for a few minutes. He still wants the order and asks for delivery on Saturday after 17:00.",
   "wrong_causes": [
    "The customer refused the order.",
    "The customer cannot be reached.",

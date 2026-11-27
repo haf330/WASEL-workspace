@@ -52,6 +52,11 @@ VERDICTS = ("yes", "partly", "no")
 EXPECTED_MODEL = "openai/gpt-6-luna"
 
 
+
+def point_text(point) -> str:
+    """A `must_say` point: a plain string, or {"report": n, "say": ...} (owner, 2026-11-27)."""
+    return point if isinstance(point, str) else f"(report {point['report']}) {point['say']}"
+
 def models_used(try_dir: Path) -> dict[str, int]:
     """Model calls per model, read from the try's decision diagnostics.
 
@@ -189,7 +194,7 @@ def story_head(sid: str) -> list[str]:
     lines = [f"- **Really happened:** {s.get('true_cause', '')}",
              f"- **Should end:** {ENDINGS.get(e.get('ending'), e.get('ending'))}"]
     if e.get("must_say"):
-        lines.append("- **Manager must hear:** " + "; ".join(e["must_say"]))
+        lines.append("- **Manager must hear:** " + "; ".join(point_text(x) for x in e["must_say"]))
     if e.get("not_contacted"):
         lines.append("- **Must not contact:** " + ", ".join(e["not_contacted"]))
     return lines

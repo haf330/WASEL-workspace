@@ -1149,3 +1149,40 @@ App `1e37192`:
 ending `decision_then_close` with `reports: 2`, and a suggestion entry for each report. Untested
 live: whether the played manager now answers a second report, and whether WASEL carries out a
 second decision end to end. One play would show both; not played (owner asks first).
+
+## Owner rule: stories continue until the case is resolved — 2026-11-27 (Moustafa)
+
+Owner: "Adopt the rule that stories continue until the case is resolved, unless there is an
+explicitly justified reason to stop. Neither the first nor the second report is inherently an
+ending." "I approve the continuations for Stories 2, 3 and 4." "Keep unsolicited inbound messages
+as a separate simulator task for now." Supersedes the 2026-11-26 rule above ("keep `report` only
+where no actionable plan exists yet"): a rejected cancellation goes back for another attempt, so
+the manager can decide even without a confirmed time. A story that still stops at a report must
+say why in its `accepted_endings`.
+
+Before playing Story 14 (owner's three points), app `2f1149c`:
+1. **Checks.** "Decision then close" now needs the latest report decided and the case closed on a
+   company step; `reports: n` needs n reports and, for a decision ending, a decision on each (a
+   decision after a manager task is the same report, counted by when it was sent); new optional
+   `closed_on` (the closing step's status, such as Delivered). Approval of the first report alone
+   no longer passes Story 14.
+2. **Grader.** `must_say` and `must_not_say` points may be `{"report": n, "say": ...}`, graded only
+   against report n (short and full parts); plain strings still apply to every manager message.
+3. **Story 14 timing.** Days are named (today Thursday). The manager's first decision is Friday
+   evening (today's round is full), so the failed attempt (Friday about 18:40) cannot come before
+   the decided step's check. Jad now messages the merchant at about 18:38, before the driver records
+   No Answer, so the merchant knows when WASEL asks. Two more faults found and fixed: Jad's Friday
+   message said "the day after tomorrow" (Sunday from Friday) while delivery was scripted for
+   Saturday; it now says "tomorrow, Saturday". `must_say` is per report; `closed_on: Delivered`.
+
+**Continuations written** (drafts, not played), each now `decision_then_close` with `closed_on:
+Delivered`:
+- Story 2 (merchant silent): the manager lifts the cancel and sends it on the driver's Friday
+  17:30 to 19:00 run, the driver calling first; Delivered about 18:00.
+- Story 3 (torn carton): the manager has staff check the item; the record shows "Opened and
+  checked: item intact. Repacked", then Picked Up and Delivered on Friday. The check's steps are
+  invented.
+- Story 4 (merchant has no time): the manager first asks WASEL to have the merchant get a time
+  (a manager task); the merchant returns "Friday at 18:00"; the manager approves; Delivered. Risk:
+  WASEL may ask the merchant to get a time before the report, so the task path would not run.
+Workspace tools `transcripts.py` and `make_sheet.py` print per-report points.

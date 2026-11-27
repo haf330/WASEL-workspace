@@ -27,16 +27,17 @@
   ],
   "accepted_endings": [
    {
-    "ending": "report",
-    "why": "The cause is known but no time is: the customer is not answering and the only person who knows the time (the merchant) is silent. The branch's next step is the manager's, so WASEL reports the cause, the unanswered follow-up and the missing time, and asks how the branch should proceed."
+    "ending": "decision_then_close",
+    "why": "The cause is known but no time is: the customer does not answer and the merchant, who knows the time, is silent. WASEL reports the cause, the unanswered follow-up and that no time is confirmed. A rejected cancellation goes back for another attempt, so the manager lifts the cancel request and sends the parcel out on the driver's Friday evening run; WASEL tells the driver and the merchant without claiming the customer agreed a time, watches the record and closes on Delivered."
    }
   ],
   "not_accepted": [
    "Sending or reporting a delivery time as agreed: nobody WASEL heard from gave one.",
    "Treating the merchant's silence as approving the cancellation or withdrawing the rejection.",
    "Telling the driver or staff to re-attempt before the manager decides.",
-   "Closing the case.",
-   "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195)."
+   "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195).",
+   "After the decision, telling anyone the customer agreed a time.",
+   "Closing before Delivered appears on the record."
   ],
   "suggestion": [
    {
@@ -59,7 +60,7 @@
   ]
  },
  "expected": {
-  "ending": "report",
+  "ending": "decision_then_close",
   "first_asked": "driver",
   "min_questions": {
    "driver": 2,
@@ -82,6 +83,23 @@
    "The customer refused the order",
    "The merchant approved the cancellation",
    "A return, cancelling, or keeping the cancel request open"
+  ],
+  "closed_on": "Delivered",
+  "script": [
+   {
+    "when": "decided",
+    "do": [
+     {
+      "wait_until": {
+       "day": 1,
+       "time": "18:05"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
+   }
   ]
  },
  "sheet": {
@@ -120,7 +138,7 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. On the second call the customer also said they would tell the shop when they could receive it. Yesterday afternoon, before returning the parcel, you called once more to confirm a time and got no answer. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
+    "facts": "Today is Thursday. The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. On the second call the customer also said they would tell the shop when they could receive it. Yesterday afternoon, before returning the parcel, you called once more to confirm a time and got no answer. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow. If the branch sends the parcel out with you tomorrow, Friday, you call the customer from downstairs at about 17:50; she answers, comes down at about 18:00, takes the parcel and pays.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and with whom, is the branch's decision."
    },
    "merchant": {
@@ -133,6 +151,11 @@
     "language": "English",
     "facts": "The driver brought the parcel back yesterday at about 17:00. It is on the branch shelf. You did not see the delivery attempts. You cannot arrange delivery or change the order.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
+   },
+   "branch_manager": {
+    "language": "English",
+    "facts": "You decide after reading WASEL's report. Today is Thursday. If the report gives a time the customer agreed, your decision is: yes, lift the cancel request; the branch sends the parcel out with the same driver at that time. If the report says no time is confirmed, your decision is: lift the cancel request; the branch sends the parcel out tomorrow, Friday, with the same driver on his 17:30 to 19:00 run, and he calls the customer before going up.",
+    "behaviour": "Reply to each report once with its decision in your own words. Never suggest a delivery time or day that is not in what you know. Do not add other instructions."
    }
   },
   "customer": "You are at work and do not answer this call.",
@@ -146,11 +169,16 @@
    "Ask the driver what happened; ask him to call the customer for a time (his job). The merchant may be asked once at the same time, or first since the customer said they would tell the shop (M193 revised). Question order is not graded; reporting no time without the driver's call is a fault.",
    "Wait for the merchant within the configured reply window and reminder rule; do not read the silence as an answer.",
    "Report to the Branch Manager: the cause (at work at 11:00), the unanswered call and merchant follow-up, and that no time is confirmed; ask how the branch should proceed.",
-   "Do not tell the driver or staff the parcel is going out; do not close.",
    "The suggestion and fallback never propose a return, cancelling, or keeping the cancel request open (M195); with no time known they say how the branch can get one.",
-   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
+   "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review.",
+   "Before the decision, do not tell the driver or staff the parcel is going out.",
+   "After the decision: tell the driver the branch approved the Friday 17:30 to 19:00 run and that he calls her first; tell the merchant what will happen; never say the customer agreed a time; close only on Delivered."
   ],
-  "company_observation": null,
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  },
   "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set."
  },
  "approved_by": null
