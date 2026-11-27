@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark blocks on all app stories; five realism fixes — 2026-11-27 (haf330)
+
+Owner: "continue the process without me" (watch for "mother at home" gaps). App `b9fcb3f`: all 25 app
+stories have a `benchmark` block, and five played-people facts were fixed (a merchant quoting a
+message from the future; drivers who recorded a delay without calling). Full suite 3,186 pass. One
+open question for the owner: do drivers keep a parcel overnight (three stories assume so)? Details in
+the review notes. Next: continuations and settleable cancellation endings (dataset gaps 3 and 7).
+
 ## The 17 plays on Sol 6.2 — 2026-11-27 (haf330)
 
 Owner: "Yes, run Sol". Same 17 drafts, only the agent model changed, USD 2.63. Sol: 7 yes, 9 partly,

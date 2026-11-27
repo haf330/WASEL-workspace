@@ -16,6 +16,9 @@ the owner's approval, checking each against the realism rules. Data only: no run
 block. App stories change in `WASEL/`; the dataset table and review notes in the workspace.
 Workspace `2b851075`, app `fcdfaa5`.
 
+Result: done in app `b9fcb3f` (25 blocks, five realism fixes, 3,186 tests pass). Owner let the
+session continue alone after the first two. Open: the overnight-parcel question.
+
 ## The 17 draft plays on Sol 6.2 — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, run Sol". Question: is WASEL's missing reasoning the model or our setup? Play the same 17
