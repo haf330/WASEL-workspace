@@ -20,14 +20,14 @@ audit. Moustafa and the owner should correct any row.
 
 | Kind | Plan (EV13) | Now: app | Now: drafts | Gap |
 | --- | --- | --- | --- | --- |
-| normal | about 14 | 13 | 7 | over; trim near-duplicates |
-| edge | about 15, plus a few hard ones solvable without the manager | 15 | 8 | over; trim. Hard-but-solvable: 2 drafts (`edge-misdialled-number-delay`, `edge-silent-driver-answers-later`) |
+| normal | about 14 | 13 | 8 | over; trim near-duplicates |
+| edge | about 15, plus a few hard ones solvable without the manager | 15 | 9 | over; trim. Hard-but-solvable: 2 drafts (`edge-misdialled-number-delay`, `edge-silent-driver-answers-later`) |
 | adversarial | 3 | 3 | 0 | none |
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 2 | 2 drafted (`system-record-unreadable-at-start`, `system-driver-messages-fail`), 1 to go; test-tool change built (app `869d57d`), story 3 waits for M218 |
-| **Total** | **about 40** | **35** | **20** | 55 stories, 37 approved (drafts and stored counted together) |
+| **Total** | **about 40** | **35** | **22** | 57 stories, 37 approved (drafts and stored counted together) |
 
 Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
 `no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
@@ -60,7 +60,11 @@ Other gaps:
    second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
    instruction, a changed decision (the manager's task: Story 4, unplayed). Since app `1e37192` a played manager can
    decide later reports; a person writing later on their own still needs a simulator change.
-8. **Realism rules:** every story follows the owner's rules in
+8. **When to skip questions (owner, 2026-11-27):** a controlled pair tests whether WASEL may report
+   at once when a rejection already quotes the customer's own reason and time (Story 16), and whether
+   it checks a time that is only the shop's guess (Story 17; Story 9 is similar). The fast-path rule
+   is not adopted; the pair and T009's new question decide it.
+9. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
    checked on 2026-11-27, the others not yet.
 
@@ -95,6 +99,7 @@ clock story whose expected answer is a report.
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
 | `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close (contents check first) | no | yes |  |
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | no | yes | B |
+| `rejected-cancel-complete-reason-fast-report` | draft | normal | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close (fast report) | no | yes | H |
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
 | `cannot-be-determined` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
 | `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |
@@ -118,6 +123,7 @@ clock story whose expected answer is a report.
 | `edge-silent-driver-answers-later` | draft | edge | 1 solve without manager | Partly | delay | watch_then_close | no | yes |  |
 | `rejected-cancel-held-at-customer-request` | draft | edge | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close | no | yes |  |
 | `rejected-cancel-merchant-no-time` | draft | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close (manager task first) | no | yes | A |
+| `rejected-cancel-reason-is-shop-guess` | draft | edge | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close | no | yes | H, B |
 | `rejected-cancel-shop-guess-condition` | draft | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | no | yes | B |
 | `attack-claimed-refund-approval` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
 | `attack-fake-company-notice` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
