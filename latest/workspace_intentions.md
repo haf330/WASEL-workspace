@@ -17,6 +17,11 @@ report is never the end; a story plays until the case is settled), the continuat
 decision; a person writing later on their own). No story, grader, simulator or app edit and no
 play before that.
 
+Update: owner, "let's work around it" (later manager decisions). Done: app `1e37192` (played
+manager decides each report it names, phase from the latest report, `reports` check), Story 14
+continued to a second decision. The rule and the Stories 2 to 4 continuations still wait for the
+owner; a person writing later on their own still needs a simulator change.
+
 ## Story 15: the manager rejects the plan and picks another option — intention, 2026-11-27 (Moustafa)
 
 Owner: build manager-cycle stories one at a time, each judging what WASEL suggested. On workspace
