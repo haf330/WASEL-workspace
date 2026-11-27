@@ -13,9 +13,9 @@ Owner direction: stories that end at the first report to the manager are not rea
 treat the agent's job as "send the report, job complete", and a real case continues after the
 report. This is the biggest gap. New stories test the whole cycle with the manager (task,
 approval, rejection, changed mind, vague instruction, failed plan, several instructions in a
-row); report-only stories get much less emphasis or are dropped. By `benchmark_dataset.md`, 30 of
+row); report-only stories stay but get less emphasis (owner: not a full ditch). By `benchmark_dataset.md`, 30 of
 56 stories end at a plain report, 7 run past a decision. Recorded only; no story or scoring
-change, no `WASEL/` edits, no paid calls. Open: which stories to drop or down-weight (owner).
+change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
 ## Benchmark dataset table — intention, 2026-11-27 (haf330)

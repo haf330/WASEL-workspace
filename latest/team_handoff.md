@@ -10,11 +10,11 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 ## Owner direction: report-only stories are the biggest gap — 2026-11-27 (Moustafa)
 
 Owner: stories that end at the first report to the manager are unrealistic, as if the agent's job
-were done once it reports. Give them much less emphasis or drop them; build stories that cover the
+were done once it reports. Keep them, but give them less emphasis (owner, same day: not a full ditch); build stories that cover the
 whole manager cycle (rejection, changed decision, vague instruction, failed plan, several
 instructions in a row). By `benchmark_dataset.md`, 30 of 56 stories end at a plain report and only
 7 run past a manager decision. (An earlier chat count of "38" was wrong; 38 is the app-story count.)
-No story or score changed yet; which to drop is for the owner. Story 14 already covers a failed
+No story or score changed yet; nothing is dropped. Story 14 already covers a failed
 approved plan. [Intention](workspace_intentions.md)
 
 ## Benchmark dataset table — 2026-11-27 (haf330)
