@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Stories play on through later manager decisions (app `1e37192`) — 2026-11-27 (Moustafa)
+
+Owner: WASEL "should continue handling subsequent manager decisions until the case is resolved";
+stopping at a report is a simulator limit; "let's work around it". The played manager now gives
+each sheet decision for the report it names (not "first report only"); the runner's phase follows
+the latest report; script steps can wait for `"reports": n`; new gating check `reports`. Story 14
+now runs to a second decision and Delivered. Affected tests passed; not played. Also proposed to
+the owner: every story continues past the report where it can (Stories 2 to 4 continuations).
+[Notes](benchmark_story_review_coordination.md#stories-play-on-through-later-manager-decisions--2026-11-27-moustafa)
+
 ## Story 15 stored; manager-interaction gaps revised in 11 drafts — 2026-11-27 (Moustafa)
 
 Owner: "story 15 approve", store approved stories in a workspace folder, "just revise the gaps".

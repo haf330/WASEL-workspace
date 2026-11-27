@@ -46,10 +46,12 @@ Other gaps:
    ones in `benchmark.suggestion` (one entry per report); a suggestion on the unacceptable list makes
    the verdict no. Story 15 and the 11 drafts revised on 2026-11-27 have it; still missing on the app
    stories, Stories 12 to 14 and the unclear and edge drafts.
-7. **Manager cycle (owner, 2026-11-27):** 30 stories end at a plain report. Done: an approved plan
-   that fails (Story 14), the manager picks another option (Story 15). Still missing: a vague
-   instruction, the manager's own task, a changed decision, several instructions in a row (the last
-   two need a simulator change: the played manager answers the first report only).
+7. **Manager cycle (owner, 2026-11-27):** "WASEL should continue handling subsequent manager
+   decisions until the case is resolved"; a story should continue past a report or a decision
+   where it can. 30 stories still end at a plain report. Done: an approved plan that fails, then a
+   second decision (Story 14), the manager picks another option (Story 15). Still missing: a vague
+   instruction, the manager's own task, a changed decision. Since app `1e37192` a played manager can
+   decide later reports; a person writing later on their own still needs a simulator change.
 8. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
    checked on 2026-11-27, the others not yet.
@@ -120,4 +122,4 @@ clock story whose expected answer is a report.
 | `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | report | no | yes |  |
 | `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | no |  |
 | `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | no |  |
-| `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | report_after_decision | no | yes |  |
+| `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | no | yes |  |

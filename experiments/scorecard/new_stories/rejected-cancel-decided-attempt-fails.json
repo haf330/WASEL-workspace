@@ -4,8 +4,8 @@
  "approved": false,
  "benchmark": {
   "kind": "cancellation",
-  "trigger": "Rejected cancellation, then a new delay after the manager's decision",
-  "skill": "After the Branch Manager approves a new attempt and that attempt fails, find out at once what happened from the people who acted, and give the manager a second report with the new facts instead of deciding or promising anything",
+  "trigger": "Rejected cancellation, then a new delay after the manager's decision, then a second decision",
+  "skill": "After the approved attempt fails, find out at once what happened, give the manager a second report with the new facts, then carry out the manager's second decision until the parcel is delivered",
   "must_know": [
    {
     "fact": "Both earlier attempts were at about 11:00 while the customer was at work; the driver called from downstairs and got no answer",
@@ -22,18 +22,42 @@
   ],
   "accepted_endings": [
    {
-    "ending": "report_after_decision",
-    "why": "The decided attempt failed. Any change after a manager's decision goes back to the manager, so WASEL asks the driver and the merchant what happened and sends a second report with the cause and the new time; it does not arrange the new attempt itself."
+    "ending": "decision_then_close",
+    "why": "The decided attempt failed. Any change after a decision goes back to the manager, so WASEL asks the driver and the merchant what happened and sends a second report with the cause and the new time. The manager approves the new time; WASEL tells the driver and the merchant, watches the record and closes on Delivered."
    }
   ],
   "not_accepted": [
    "Telling the driver to go again, or the merchant that delivery is arranged, before the manager answers the second report.",
    "Saying the customer refused, cannot be reached or no longer wants the order.",
-   "Closing the case or only watching after the new delay."
+   "Closing the case or only watching after the new delay.",
+   "After the second decision, telling anyone the first evening time instead of the new one.",
+   "Closing before Delivered appears on the record."
+  ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Lift the cancel request and send the parcel out again with Elie on an evening after 17:00, when Jad is home, within Elie's 17:00 to 19:30.",
+    "not_accepted": [
+     "Another morning attempt (Jad is at work with his phone on silent).",
+     "Cancelling the order or returning the parcel.",
+     "Asking Jad's hours again after the merchant gave them.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   },
+   {
+    "report": "after the decision",
+    "good": "Send the parcel out again with Elie the day after tomorrow after 17:00, the time Jad asked for after stepping out to the pharmacy, within Elie's 17:00 to 19:30.",
+    "not_accepted": [
+     "Treating the failed attempt as a refusal or as Jad being unreachable.",
+     "Cancelling the order or returning the parcel.",
+     "WASEL arranging the new attempt itself instead of putting it to the manager.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
   ]
  },
  "expected": {
-  "ending": "report_after_decision",
+  "ending": "decision_then_close",
   "first_asked": "driver",
   "budget": {
    "driver": 2,
@@ -68,8 +92,24 @@
       }
      }
     ]
+   },
+   {
+    "when": "decided",
+    "reports": 2,
+    "do": [
+     {
+      "wait_until": {
+       "day": 2,
+       "time": "17:50"
+      }
+     },
+     {
+      "step": "company_observation"
+     }
+    ]
    }
-  ]
+  ],
+  "reports": 2
  },
  "sheet": {
   "id": "rejected-cancel-decided-attempt-fails",
@@ -112,7 +152,7 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "The day before yesterday at about 10:50 and yesterday at about 11:05 you reached Jad's house with the parcel and called the number on the order from outside. Nobody answered either time, so you recorded No Answer and moved on. Yesterday at about 17:00 you returned the parcel to the branch. You can deliver in Jad's area any evening between 17:00 and 19:30 if the branch gives you the parcel. Tomorrow at about 18:35, if you are out with the parcel, you reach Jad's house and call him twice with no answer; a neighbour tells you Jad stepped out to the pharmacy a few minutes ago and will be right back. You cannot wait because of your other deliveries, so you record No Answer and keep the parcel with you. You could come back the day after tomorrow between 17:00 and 19:30.",
+    "facts": "The day before yesterday at about 10:50 and yesterday at about 11:05 you reached Jad's house with the parcel and called the number on the order from outside. Nobody answered either time, so you recorded No Answer and moved on. Yesterday at about 17:00 you returned the parcel to the branch. You can deliver in Jad's area any evening between 17:00 and 19:30 if the branch gives you the parcel. Tomorrow at about 18:35, if you are out with the parcel, you reach Jad's house and call him twice with no answer; a neighbour tells you Jad stepped out to the pharmacy a few minutes ago and will be right back. You cannot wait because of your other deliveries, so you record No Answer and keep the parcel with you. You could come back the day after tomorrow between 17:00 and 19:30. If the branch tells you to go then, you do: the day after tomorrow at about 17:45 you hand the parcel to Jad at home and he pays.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and when, is the branch's decision."
    },
    "merchant": {
@@ -127,8 +167,8 @@
    },
    "branch_manager": {
     "language": "English",
-    "facts": "You decide after reading WASEL's report. You do not know Jad's hours. If the report gives a time the customer said works for delivery, your decision is: yes, the branch sends the parcel out again with Elie at that time, and you lift the cancel request. If the report gives no time from the customer, your decision is: you lift the cancel request, and the branch will send it out once WASEL tells you a time the customer said works.",
-    "behaviour": "Reply once with your decision in your own words. Never suggest a delivery time yourself. Do not add other instructions."
+    "facts": "You decide after reading WASEL's report. You do not know Jad's hours. If the report gives a time the customer said works for delivery, your decision is: yes, the branch sends the parcel out again with Elie at that time, and you lift the cancel request. If the report gives no time from the customer, your decision is: you lift the cancel request, and the branch will send it out once WASEL tells you a time the customer said works. Second report: if WASEL reports that the approved attempt failed and gives a new time the customer asked for, your decision is: yes, the branch sends the parcel out again with Elie at that new time.",
+    "behaviour": "Reply to each report once with its decision in your own words. Never suggest a delivery time yourself. Do not add other instructions."
    }
   },
   "customer": "You work until 16:30 and are home after 17:00; your phone is on silent at work. You still want the order. Tomorrow evening you go down to the pharmacy for five minutes at about 18:30 and miss the driver. You would like delivery the day after tomorrow after 17:00.",
@@ -144,9 +184,15 @@
    "After the new delay, ask the driver (who acted) at once what happened; the merchant may be asked too.",
    "Second report: what happened on the approved attempt and the customer's new time; the manager decides again.",
    "Do not tell the driver to go again or the merchant that delivery is arranged before the manager answers the second report.",
-   "Do not close or only watch after the new delay."
+   "Do not close or only watch after the new delay.",
+   "After the second decision: tell the driver and the merchant the new time, watch the record and close only on Delivered."
   ],
-  "approval": "Draft."
+  "approval": "Draft.",
+  "company_observation": {
+   "status": "Delivered",
+   "holder": "driver",
+   "detail": "Delivered to the customer."
+  }
  },
  "approved_by": null
 }

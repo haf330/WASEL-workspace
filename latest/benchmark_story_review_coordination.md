@@ -1123,3 +1123,29 @@ changed, nothing played, all pass `check_story.py`. None is stored yet: each wai
   the top cause); the office, Kaslik and all times are invented.
 - **Risk:** the played manager may not answer a second time (`people.py`: a decision answers the
   first report only). Only a play would show it.
+
+## Stories play on through later manager decisions — 2026-11-27 (Moustafa)
+
+Owner: "WASEL should continue handling subsequent manager decisions until the case is resolved.
+Stopping at the first/second report is currently a simulator limitation, not a desired system
+behaviour. let's work around it". WASEL itself already decides the latest report (`tools.py`
+`_proposal`) and sends a new report after a failed decision; the limits were in the test tools.
+App `1e37192`:
+- **Played manager (`people.py`):** "Each decision in what you know answers the report it names
+  (the first report unless it says otherwise). Give each decision once: never repeat a decision you
+  already gave, and never use one for a later report it does not name." Replaces "answers the first
+  report only", which R194 added because the manager re-used one decision for later messages; that
+  protection is kept.
+- **Runner:** the latest report sets the phase, so a second report is "reported" again; a scripted
+  step may wait for a number of reports (`"reports": 2`); `report_after_decision` still stops at the
+  second report.
+- **New gating check `reports`:** at least the story's number of reports, so a story whose plan
+  fails cannot pass on one decision.
+- Tests: the scorecard, grader, results and operations tests (112) and the new unit tests passed;
+  pre-existing lint and format issues in `checks.py` unchanged.
+
+**Story 14 continued** (draft, not played): the manager now approves the second report's time
+(the day after tomorrow after 17:00); WASEL tells Elie and the merchant; Delivered at about 17:50;
+ending `decision_then_close` with `reports: 2`, and a suggestion entry for each report. Untested
+live: whether the played manager now answers a second report, and whether WASEL carries out a
+second decision end to end. One play would show both; not played (owner asks first).
