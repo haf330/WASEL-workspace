@@ -63,6 +63,15 @@ a failing company read or message send, then propose the simulator change and th
 stories to the owner. No app edits until the owner approves the change; no agent changes; no paid
 runs.
 
+Update: owner "all good" for the test-tool change and the three outlines, adding for story 3: when
+a watched time is due while the company system is down, WASEL "should flag that to be seen on the
+dashboard but more importantly it should not assume anything until the system is back online and
+can see everything again". Now on app `2f1149c` (Moustafa's latest). App, test tool only: order
+reads can fail in story time windows (`sheet.outages`), messages to named people can fail
+(`sheet.send_failures`), and `expected.flag` names the flag a case should carry, with tests and
+the operations doc. Claims `evaluation/session.py`, the simulator's order reads and the flag checks
+until this result is recorded. Story 3's expected behaviour is recorded for Moustafa (agent side).
+
 ## Benchmark dataset table — intention, 2026-11-27 (haf330)
 
 Owner: "yes that is perfect and should also be presented to moustafa whenever he tries to work on
