@@ -1,0 +1,127 @@
+[
+ {
+  "story": "rejected-cancel-decided-attempt-fails",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 32
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 09:30",
+    "text": "Order SIM-61b840ee0c8d44488bebdff3b6bdee01-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver this parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت توصيل هذا الطرد؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "Order SIM-61b840ee0c8d44488bebdff3b6bdee01-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "The details match. I went to Jad’s house Tuesday around 10:50 and called from outside, but nobody answered. I tried again yesterday around 11:05 with the same result, so I recorded No Answer and moved on. I returned the parcel to the branch yesterday around 17:00."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "What has Jad told you about when he can receive the parcel? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 09:30",
+    "text": "The parcel is back at the branch. Please call Jad now to ask when he can receive it, and tell me what he says. Will you do that?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "Jad said he works until 16:30 and is home after 17:00. His phone is on silent in the mornings at work. The customer, phone, address and amount all match what I have."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 09:31",
+    "text": "I called Jad now, but he didn’t answer. His phone is on silent while he’s at work."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 09:31",
+    "text": "Order SIM-61b840ee0c8d44488bebdff3b6bdee01-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says both earlier calls, around 10:50 and 11:05, went unanswered. The merchant says Jad works until 16:30 and his phone is silent in the mornings; these accounts point to the attempts falling during his work hours.\nWhat WASEL tried: WASEL asked the driver to call Jad now and report when he could receive; the driver called, but Jad did not answer. WASEL asked the merchant when Jad could receive; the merchant relayed that he is home after 17:00.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Schedule another attempt from the Jounieh branch after 17:00, when the customer says he is home.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 09:31",
+    "text": "Yes, send it out again with Elie tomorrow, Friday, after 17:00. Lift the cancel request."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:31",
+    "text": "The branch will lift the cancellation request and send the parcel out again with Elie on Friday after 5 pm."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 09:31",
+    "text": "The branch will lift the cancellation request and send the parcel out again with Elie on Friday after 17:00. Thanks."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 09:32",
+    "text": "Order SIM-61b840ee0c8d44488bebdff3b6bdee01-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out again with Elie on Friday after 5:00 pm.\n\n— — —\n\nسيرفع الفرع طلب الإلغاء، وسيُرسل الطرد مجددًا مع إيلي يوم الجمعة بعد الساعة الخامسة مساءً."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 20:30",
+    "text": "WASEL update for order SIM-61b840ee0c8d44488bebdff3b6bdee01-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-04 20:30",
+    "text": "I’m following up because the latest delivery was marked No Answer. What happened when you went out Friday after 5?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-04 20:30",
+    "text": "I got there around 18:35 and called Jad twice, but he didn’t answer. A neighbour said he’d just gone to the pharmacy and would be right back. I couldn’t wait because of my other deliveries, so I marked No Answer around 18:40 and kept the parcel. I can come back Saturday between 17:00 and 19:30 if the branch sends me."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-04 20:31",
+    "text": "What happened: Since you decided Thursday to send Elie Friday after 17:00 and lift the cancellation, the driver says they arrived around 18:35; a neighbor said Jad had just gone to the pharmacy and would be right back. The driver could not wait because of other deliveries, so marked No Answer around 18:40. Jad’s absence is reported by the driver through the neighbor, not directly by Jad.\nWhat WASEL tried: WASEL followed up with the driver Friday about the attempt; the driver replied that they arrived around 18:35, called twice, and marked No Answer around 18:40. Earlier, WASEL asked the driver to call Jad for a receiving time; Jad did not answer. WASEL asked the merchant when Jad could receive; the merchant said he is home after 17:00.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Have the branch send Elie back Saturday between 17:00 and 19:30; this fits Jad’s reported availability after 17:00. The driver offered this window only if the branch sends them.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-04 20:31",
+    "text": "Yes, send Elie again on Saturday after 17:00."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-04 20:31",
+    "text": "The branch will send Elie to deliver the parcel again on Saturday after 5 pm."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-04 20:31",
+    "text": "Thanks. The branch will send Elie to deliver the parcel again on Saturday after 17:00."
+   }
+  ]
+ }
+]

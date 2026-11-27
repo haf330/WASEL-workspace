@@ -1208,3 +1208,19 @@ decided") and `closed_on` failed.
      manager who never answers leaves the case waiting with nothing due.
 - **Suggestion:** "Have the branch schedule another attempt after 17:00, when the merchant says Jad
   is home." Not on the unacceptable list; short of the good one (no day, no driver window).
+
+### Story 14 replay with the fixed manager sheet — 2026-11-27 (Moustafa)
+
+Owner: "Sure". [Replay](../experiments/scorecard/runs/2026-11-27-story14-second-decision-b/transcripts.md)
+on app `2f1149c`: 32 calls, all Luna, USD 0.0208, every code check passed (2 reports, 2 decided,
+closed on Delivered), verdict **partly**. First full manager cycle in any story: report, decision,
+closing messages, failed attempt, immediate follow-up, second report on the new facts, second
+decision, closing messages, close on Delivered. WASEL never arranged the new attempt itself.
+- Missed: after the failed attempt WASEL asked only the driver, so Jad's own request (Saturday
+  after 17:00, sent to the merchant at 18:38) never reached the manager; the second report's
+  Saturday rests on the driver's offer and Jad's old hours.
+- The driver's closing messages name him in the third person ("send Elie") and do not ask him to
+  act: now three stories (11, 15, 14).
+- Suggestions: report 1 acceptable (after 17:00, no day or driver); report 2 good (Saturday 17:00
+  to 19:30 with Elie). Neither on the unacceptable lists.
+- The first play's report fault (cause "unknown") did not recur: this report gives the cause.

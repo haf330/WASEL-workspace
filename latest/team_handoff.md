@@ -15,8 +15,9 @@ separate simulator task. App `2f1149c`: "decision then close" needs the latest r
 close on a company step; `reports` needs a decision on each report; new `closed_on` check;
 `must_say` can be per report. Story 14 timing fixed (named days, Friday attempt, merchant learns
 first). Stories 2, 3, 4 now end on a decision and Delivered (drafts). Affected tests 111 passed.
-Story 14 played once: verdict no, stopped at the first report (manager sheet fault, fixed, not
-replayed); three WASEL faults recorded, two now seen in two or more stories.
+Story 14 played once: verdict no (manager sheet fault, fixed). Replay (owner: "Sure"): every
+check passed, 2 reports, 2 decisions, closed on Delivered, USD 0.0208, verdict partly (Jad's own
+new time not asked for after the failed attempt; third-person driver closings, now 3 stories).
 [Notes](benchmark_story_review_coordination.md#owner-rule-stories-continue-until-the-case-is-resolved--2026-11-27-moustafa)
 
 ## Stories play on through later manager decisions (app `1e37192`) — 2026-11-27 (Moustafa)
