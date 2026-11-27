@@ -976,6 +976,11 @@ kept story already tests. Proposed cuts (13; leaves 42, 43 with system-failure s
 Proposed handling: move cut stories to an "extra" folder that can still be played but is not
 counted, rather than dropping them.
 
+Owner, same day: "Yes, cut all 13". App `0c04f08` moved the 10 app stories out (25 remain; quick set
+uses `self-merchant-confirms-details` in place of the cut decision story, kept as a test fixture;
+two question-limit exceptions removed). All 13 are in `experiments/scorecard/extra_stories/`. The
+counted set is 44 (Stories 16 and 17 were added meanwhile), 27 approved.
+
 ## Near-duplicate stories — proposal, 2026-11-27 (haf330)
 
 Owner: "Trim near-duplicates". Rule used: two stories are near-duplicates when they have the same

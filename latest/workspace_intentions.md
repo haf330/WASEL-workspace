@@ -62,6 +62,8 @@ Move the 10 app stories and 3 drafts to a new `experiments/scorecard/extra_stori
 playable, not counted); app quick set, question-limit exceptions, counts and tests follow. No story
 content changes, no paid runs.
 
+Result: app `0c04f08` (3,185 tests pass); 13 files in `extra_stories/`; counted set 44, 27 approved.
+
 ## Near-duplicate stories to drop — intention, 2026-11-27 (haf330)
 
 Owner: "Trim near-duplicates" (EV13: the owner approves each drop). On workspace `4ed7de91` and app

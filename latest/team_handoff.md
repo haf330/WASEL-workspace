@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story set cut to about 40 — 2026-11-27 (haf330)
+
+Owner: "Yes, cut all 13". App `0c04f08`: 10 app stories moved out (25 remain; quick set swaps in
+`self-merchant-confirms-details`; the cut decision story is kept as a test fixture); 3 drafts moved
+too. All 13 in `experiments/scorecard/extra_stories/` (playable with `--story-folder`, not
+counted). Counted set: 44 stories, 27 approved. 3,185 tests pass. Reasons in the review notes.
+
 ## Four near-duplicate stories dropped — 2026-11-27 (haf330)
 
 Owner: "Yes, drop all four". App `9fa9ba4`: `no-answer-bad-hour`, `self-second-call-answers` and
