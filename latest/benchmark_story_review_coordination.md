@@ -927,6 +927,18 @@ Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
   in the short message; the manager approved on the first message. Minor, again: "No customer
   receiving time was given".
 
+## Story 14 — The approved attempt fails — 2026-11-27 (haf330)
+
+Saved `new_stories/rejected-cancel-decided-attempt-fails.json` after the owner's "Yes, both" (the
+story and a new test ending); `approved: false`, not played. Audit gap 3. Jounieh cast. Two No Answer
+attempts at about 11:00, a branch cancel, the merchant's rejection; the manager approves an evening
+attempt; that attempt records No Answer again (the customer had stepped out), and WASEL must ask at
+once and send a second report (M131, M142(5), M143). New ending `report_after_decision`: the manager
+decided, then a second report, case not closed; the try stops at that second report. Grounding: deck
+cancel/reject/retry flow; "No Answer" label; parcels out twice (17 of 100); absence is the top cause
+(public). Invented: the customer's hours, the pharmacy, all times. Open: the fixed setback message
+to the manager comes before the second report; whether both read well together is untested.
+
 ## Owner's realism rules for every story — 2026-11-27 (haf330)
 
 Owner, while reviewing Story 13: "these notes i am giving now are to be applied to all stories too

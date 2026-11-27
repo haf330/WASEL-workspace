@@ -43,6 +43,7 @@ ENDINGS = {
     "report": "report to the branch manager",
     "watch_then_close": "watch the agreed step, then close (no report)",
     "report_after_watch": "watch the agreed step, then report when it is missed",
+    "report_after_decision": "report, then report again when the decided step fails",
     "decision_then_close": "report, then close on the manager's decision",
 }
 VERDICTS = ("yes", "partly", "no")

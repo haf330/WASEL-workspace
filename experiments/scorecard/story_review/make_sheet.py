@@ -26,6 +26,7 @@ ENDINGS = {
     "report": "Report to the branch manager",
     "watch_then_close": "Watch the agreed step, then close on the company's update (no report)",
     "report_after_watch": "Watch the agreed step, then report when it is missed",
+    "report_after_decision": "Report, then report again when the decided step fails",
     "decision_then_close": "Report, then close on the manager's decision",
 }
 GROUPS = [

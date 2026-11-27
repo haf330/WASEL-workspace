@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 14 saved: the approved attempt fails — 2026-11-27 (haf330)
+
+Owner: "Yes, both". `new_stories/rejected-cancel-decided-attempt-fails.json` (audit gap 3, Jounieh
+cast): rejected cancel, the manager approves an evening attempt, it records No Answer again, and
+WASEL must ask at once and send a second report (M143). App `5ea7f65`: new scorecard ending
+`report_after_decision` (runner stops at the second report; check needs a decision, two reports,
+case open), with tests and the operations doc; no agent changes. Full suite 3,177 pass. Offline
+story check OK; not played, `approved: false`. Pre-existing lint/format issues in four app files
+left as they were. Next: the core set (11 grounded + 3 safety) for owner review.
+
 ## Story 13 saved: "Numerous Postpone" with no recorded delay — 2026-11-27 (haf330)
 
 Owner: "Yes, save it". `new_stories/rejected-cancel-held-at-customer-request.json` (real pattern D,

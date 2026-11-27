@@ -15,6 +15,10 @@ attempt, that attempt records a new delay, and WASEL must follow up and send a s
 (M131, M142, M143). No story ending exists for this yet; any test-tool change waits for the
 owner's yes. No agent changes, no paid play until approved.
 
+Result: owner "Yes, both". Saved `new_stories/rejected-cancel-decided-attempt-fails.json`
+(offline check OK; not played, `approved: false`). App: new test ending `report_after_decision`
+in the scorecard runner and checks, with tests and the operations doc; no agent changes (app `5ea7f65`, 3,177 tests pass).
+
 ## Story 13 draft: "Numerous Postpone" with no recorded delay — intention, 2026-11-27 (haf330)
 
 Owner: "Start with gap 1, the \"Numerous Postpone\" story. Draft it and show it to me before
