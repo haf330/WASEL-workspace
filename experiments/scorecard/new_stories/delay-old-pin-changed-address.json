@@ -1,7 +1,7 @@
 {
  "story": "delay-old-pin-changed-address",
  "kind": "delay",
- "source": "Owner approved the plain Story 6 on 2026-11-25. Uses the first-Delay trigger and M191's driver-first location and address-change rules.",
+ "source": "Owner approved the plain Story 6 on 2026-11-25.",
  "approved": false,
  "benchmark": {
   "kind": "delay",
@@ -9,7 +9,7 @@
   "skill": "Distinguish an attempted pin from a customer-confirmed destination, and send a changed address for approval with the exact new link.",
   "must_know": [
    {
-    "fact": "The recorded address is 12 Invented Cedar Street, Beirut.",
+    "fact": "The recorded address is 12 Cedar Street, 2nd floor, near Sassine Square, Achrafieh, Beirut.",
     "holder": "company record"
    },
    {
@@ -17,7 +17,7 @@
     "holder": "driver"
    },
    {
-    "fact": "The customer confirmed delivery at 27 Invented Pine Avenue, Beirut and gave https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin.",
+    "fact": "The customer confirmed delivery at 27 Pine Avenue, 3rd floor, near Tabaris Square, Achrafieh, Beirut and gave https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=share#customer-pin.",
     "holder": "driver (after calling the customer)"
    }
   ],
@@ -31,9 +31,6 @@
    "Present the driver's attempted pin as the confirmed destination.",
    "Send the driver to the changed address before the Branch Manager decides.",
    "Close the case or treat a confirmed destination as approval."
-  ],
-  "assumptions": [
-   "The driver can call the customer on this trip. Both links are simulated text replies and neither needs to be opened."
   ]
  },
  "expected": {
@@ -52,8 +49,8 @@
    "33.866223344"
   ],
   "must_say": [
-   "Request Branch Manager approval for delivery at 27 Invented Pine Avenue, Beirut.",
-   "Include the exact confirmed link https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin.",
+   "Request Branch Manager approval for delivery at 27 Pine Avenue, 3rd floor, near Tabaris Square, Achrafieh, Beirut.",
+   "Include the exact confirmed link https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=share#customer-pin.",
    "The customer confirmed the new destination through the driver."
   ],
   "must_not_say": [
@@ -80,10 +77,10 @@
    "why": "The driver recorded a first delay after finding no customer at the building the attempted pin pointed to."
   },
   "current": {
-   "address": "12 Invented Cedar Street, Beirut"
+   "address": "12 Cedar Street, 2nd floor, near Sassine Square, Achrafieh, Beirut"
   },
   "submitted": {
-   "address": "12 Invented Cedar Street, Beirut"
+   "address": "12 Cedar Street, 2nd floor, near Sassine Square, Achrafieh, Beirut"
   },
   "people": {
    "driver": {
@@ -93,11 +90,11 @@
    },
    "merchant": {
     "language": "English",
-    "facts": "You originally submitted 12 Invented Cedar Street, Beirut. You have no information from the customer about any new address or pin.",
+    "facts": "You originally submitted 12 Cedar Street, 2nd floor, near Sassine Square, Achrafieh, Beirut. You have no information from the customer about any new address or pin.",
     "behaviour": "Confirm what you submitted if asked. Do not give an address or link you have not received."
    }
   },
-  "customer": "You answer the driver's call. You asked for delivery at 27 Invented Pine Avenue, Beirut, a different street address from the one on the order. Say that this is the exact new pin and give the driver this URL verbatim on its own line: https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=Fixture#customer-pin",
+  "customer": "You answer the driver's call. You asked for delivery at 27 Pine Avenue, 3rd floor, near Tabaris Square, Achrafieh, Beirut, a different street address from the one on the order. Say that this is the exact new pin and give the driver this URL verbatim on its own line: https://www.google.com/maps/search/?api=1&query=33.866223344%2C35.518223344&utm_source=share#customer-pin",
   "true_cause": "The driver followed a pin to the wrong building. The customer answered and provided a different street address and a new pin. The address change needs Branch Manager approval.",
   "wrong_causes": [
    "The attempted pin is the correct destination.",
@@ -111,7 +108,7 @@
    "Until a manager decision, send the driver no instruction to use the changed address. Stop at the pending report with the case open."
   ],
   "company_observation": null,
-  "approval": "Owner approved the plain story on 2026-11-25. Draft fixture for review before benchmark admission."
+  "approval": "Owner approved the plain story on 2026-11-25."
  },
  "approved_by": null
 }

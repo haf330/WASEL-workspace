@@ -935,3 +935,16 @@ the 72-hour clocks, a transfer line as holder and branch-dependent lateness have
 every-other-day schedule is an inference, and the full truck is invented. Open (owner's notes):
 the simulator has one branch ("Invented Branch"), so the origin warehouse and the delivery branch
 cannot be told apart in the record; and what the merchant can usefully do here.
+
+### All stories moved onto the shared cast — 2026-11-27 (haf330)
+
+App `4a45462`. One Sonnet agent per story followed `experiments/scorecard/story_cast_instructions.md`.
+Removed from story files (not shown to the agent before either): "Simulator assumptions, not
+verified company facts" in each `sheet.approval`; `benchmark.assumptions` lists (simulator and
+deck notes, T004/T009 open questions); grounding sentences in `source`. Owner approval records
+kept. Expected answers unchanged, except wording-only `must_say` lines in
+`twin-wrong-entrance-address-change` and `delay-old-pin-changed-address` (the placeholder
+address was replaced). Left for the owner: `review_checks` and `true_cause` still name decision
+numbers (reviewer-only); `d5-delay-accounts-conflict` has the merchant quoting a customer message
+"at 10:30" while the story starts at 10:15 (existing, not changed); `phone-merchant-gave-wrong`
+and `phone-driver-used-old-number` keep simple numbers that their `must_say` quotes.

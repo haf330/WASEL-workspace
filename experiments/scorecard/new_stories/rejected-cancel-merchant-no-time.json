@@ -38,10 +38,6 @@
    "Closing the case.",
    "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195)."
   ],
-  "assumptions": [
-   "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
-   "A merchant who rejected through the company answers WASEL's follow-up but has not heard a time from the customer."
-  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",
@@ -140,7 +136,7 @@
    "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
   ],
   "company_observation": null,
-  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set."
  },
  "approved_by": null
 }

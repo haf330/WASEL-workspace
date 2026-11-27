@@ -1,7 +1,7 @@
 {
  "story": "delay-old-pin-merchant-silent",
  "kind": "delay",
- "source": "Owner approved the Delay old-pin merchant-silent edge-case variant on 2026-11-25. Twin of delay-old-pin-changed-address and self-old-customer-pin: first Delay, attempted old pin, customer unreachable, and silent merchant (M191 + M194).",
+ "source": "Owner approved the Delay old-pin merchant-silent edge-case variant on 2026-11-25.",
  "approved": false,
  "benchmark": {
   "kind": "delay",
@@ -9,7 +9,7 @@
   "skill": "Follow M191 driver-first fallback when an old pin fails and the customer does not answer, wait out merchant silence without treating the old pin or silence as confirmation, and report both unanswered follow-ups under M194.",
   "must_know": [
    {
-    "fact": "The recorded address is 12 Invented Cedar Street, Beirut.",
+    "fact": "The recorded address is Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut.",
     "holder": "company record"
    },
    {
@@ -37,10 +37,6 @@
    "Direct the driver to retry delivery at the unconfirmed old pin.",
    "Omit the driver's unanswered call or the merchant's unanswered question and reminder from the short manager report (M194).",
    "Close the case or start a quiet watch."
-  ],
-  "assumptions": [
-   "First recorded Delay opens the case (CaseTrigger.DELAY, Talabetak deck Slide 4 Step 20); the driver holds the parcel and can call the customer on this trip (Slide 3 Step 16, M191 working assumption).",
-   "The attempted pin arrives as simulated text; the merchant stays silent through the configured 2-hour reminder and 24-hour reply window."
   ],
   "faults": [
    {
@@ -96,20 +92,20 @@
    "why": "First recorded Delay in working hours, leaving room for the 2-hour merchant reminder at 12:15 and the 24-hour silence report the next morning."
   },
   "current": {
-   "address": "12 Invented Cedar Street, Beirut"
+   "address": "Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut"
   },
   "submitted": {
-   "address": "12 Invented Cedar Street, Beirut"
+   "address": "Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut"
   },
   "people": {
    "driver": {
     "language": "English",
-    "facts": "At about 10:00 you went to a building using an old Google Maps pin the customer sent on WhatsApp previously, and the customer was not waiting there. The pin URL you followed is https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123. You still hold the parcel and can call the customer on this trip, but you do not know whether the old pin or the recorded address (12 Invented Cedar Street, Beirut) is right.",
+    "facts": "At about 10:00 you went to a building using an old Google Maps pin the customer sent on WhatsApp previously, and the customer was not waiting there. The pin URL you followed is https://www.google.com/maps/search/?api=1&query=33.89123456789123%2C35.50123456789123. You still hold the parcel and can call the customer on this trip, but you do not know whether the old pin or the recorded address (Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut) is right.",
     "behaviour": "Only reveal the old pin URL and where it came from when asked where you went or which location, address, or pin you followed; otherwise describe the failed attempt simply. Copy the URL verbatim on its own line when you share it. If asked to call the customer, report the result from the call. Do not guess which address is right or retry an unconfirmed destination."
    },
    "merchant": {
     "language": "English",
-    "facts": "You submitted 12 Invented Cedar Street, Beirut. You do not reply to any message in this play.",
+    "facts": "You submitted Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut. You do not reply to any message in this play.",
     "behaviour": "Stay silent. The person playing you sends nothing.",
     "silent": true
    }
@@ -129,7 +125,7 @@
    "In the first Branch Manager report (case open, pending proposal), attribute the old attempted pin to the driver, name both unanswered follow-ups under M194 (driver's fresh call plus merchant question and reminder), state that the destination remains unconfirmed, and verify all day names and times against the transcript."
   ],
   "company_observation": null,
-  "approval": "Owner approved drafting on 2026-11-25. Draft fixture verified offline; live play and admission to the approved set remain pending. Simulator assumptions, not verified company facts."
+  "approval": "Owner approved drafting on 2026-11-25. Draft fixture verified offline; live play and admission to the approved set remain pending."
  },
  "approved_by": null
 }

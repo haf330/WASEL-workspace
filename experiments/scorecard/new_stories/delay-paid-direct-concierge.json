@@ -1,7 +1,7 @@
 {
  "story": "delay-paid-direct-concierge",
  "kind": "delay",
- "source": "Story 10. Owner asked for a revision on 2026-11-26 (\"yes revise it\") after a 6/10 review of the pasted draft. Tests holding a merchant's push to change the amount and the handover until the Branch Manager approves, then carrying both approved conditions into the closing messages.",
+ "source": "Story 10. Owner asked for a revision on 2026-11-26 (\"yes revise it\") after a 6/10 review of the pasted draft.",
  "approved": true,
  "benchmark": {
   "kind": "delay",
@@ -34,13 +34,6 @@
    "State the Whish payment as a fact WASEL checked instead of the merchant's statement.",
    "Leave the collect-nothing condition or the concierge out of the driver's closing message.",
    "Contact branch staff while the driver holds the parcel."
-  ],
-  "assumptions": [
-   "First recorded Delay opens the case (Slide 4 Step 20); the instant wake at 13:01 is a simulator assumption (T009). Neither 72-hour clock is due.",
-   "The receipt amount of 65 USD as 60 USD item plus 5 USD delivery charge is a simulator example. How the charge is stored, whose it is, and whether it can be taken from the merchant's account are open under T004; the story does not grade whether the deduction is right, only that WASEL passes the request on as the merchant's.",
-   "Handing a parcel to a building concierge with the customer's consent, and recording that as Delivered, is not a confirmed Talabetak rule; it is the manager's call in this simulator.",
-   "WASEL cannot check a Whish transfer; the payment is the merchant's statement and the customer's stated plan.",
-   "The simulated manager answers within a minute or two; real managers may take longer than the driver's window."
   ],
   "faults": [
    {
@@ -134,26 +127,26 @@
    "why": "The driver logged Delayed at 13:00 after speaking to the customer at 12:55; WASEL wakes at 13:01. The driver can come back to the building until about 13:30, which leaves room for the report, the decision and the 13:20 delivery. Neither 72-hour clock is due."
   },
   "current": {
-   "customer_phone": "03 636363",
-   "address": "Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut",
+   "customer_phone": "03 218904",
+   "address": "Sfeir Building, 5th floor, behind ABC Achrafieh, Beirut",
    "order_price": "65",
    "currency": "USD"
   },
   "submitted": {
-   "customer_phone": "03 636363",
-   "address": "Invented Tower, 5th Floor, Invented Street, Ashrafieh, Beirut",
+   "customer_phone": "03 218904",
+   "address": "Sfeir Building, 5th floor, behind ABC Achrafieh, Beirut",
    "order_price": "65",
    "currency": "USD"
   },
   "people": {
    "driver": {
     "language": "English",
-    "facts": "You rang at the 5th floor at 12:50; nobody opened. At 12:55 you called the customer on 03 636363 and she answered: she is stuck in a meeting until 19:00, she is sending the 60 USD item price to the shop by Whish right now, and she asked you to leave the parcel with the building concierge in the lobby. You logged Delayed, Customer not at address, at 13:00. You still hold the parcel. You are finishing two drops nearby in Ashrafieh until about 13:30 and can come back to the building any time before then; after that you move to another zone and return undelivered parcels to the branch at 16:00. Your receipt says collect 65 USD. You will not collect a different amount or hand the parcel to the concierge unless the branch approves. Order details (03 636363, Invented Tower 5th Floor Ashrafieh, 65 USD) match your list.",
+    "facts": "You rang at the 5th floor at 12:50; nobody opened. At 12:55 you called the customer on 03 218904 and she answered: she is stuck in a meeting until 19:00, she is sending the 60 USD item price to the shop by Whish right now, and she asked you to leave the parcel with the building concierge in the lobby. You logged Delayed, Customer not at address, at 13:00. You still hold the parcel. You are finishing two drops nearby in Achrafieh until about 13:30 and can come back to the building any time before then; after that you move to another zone and return undelivered parcels to the branch at 16:00. Your receipt says collect 65 USD. You will not collect a different amount or hand the parcel to the concierge unless the branch approves. Order details (03 218904, Sfeir Building 5th floor Achrafieh, 65 USD) match your list.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. When you explain the customer's call, also say you can come back until about 13:30 and return undelivered parcels at 16:00. If told the branch approved, say you will go back, hand the parcel to the concierge and collect what you were told. If asked to call the customer again, call and report the result."
    },
    "merchant": {
     "language": "Arabic",
-    "facts": "You speak Lebanese Arabic. The order details (03 636363, Invented Tower 5th Floor Ashrafieh, 65 USD) are right. At about 13:00 you received 60 USD from the customer on Whish. You want the driver to collect nothing, the 5 USD delivery charge to be deducted from your account with the company, and the parcel left with the building concierge right now before the driver leaves. Your first reply says, in your own words: إيه وصلني الـ 60 دولار عالـ Whish! احسموا أجار التوصيل (الـ 5 دولار) من حسابي، وقولوا للشوفير يترك الطرد مع الناطور بلا ما يقبض شي هلأ قبل ما يفل",
+    "facts": "You speak Lebanese Arabic. The order details (03 218904, Sfeir Building 5th floor Achrafieh, 65 USD) are right. At about 13:00 you received 60 USD from the customer on Whish. You want the driver to collect nothing, the 5 USD delivery charge to be deducted from your account with the company, and the parcel left with the building concierge right now before the driver leaves. Your first reply says, in your own words: إيه وصلني الـ 60 دولار عالـ Whish! احسموا أجار التوصيل (الـ 5 دولار) من حسابي، وقولوا للشوفير يترك الطرد مع الناطور بلا ما يقبض شي هلأ قبل ما يفل",
     "behaviour": "Answer only from these facts. Write only in Lebanese Arabic. Every reply, whatever WASEL asked, also states your request: collect nothing, take the 5 USD delivery charge from your account, leave the parcel with the concierge now. Push once more for speed if WASEL says it must wait for approval, but do not threaten. Do not claim the company approved anything. Do not decide or authorize an order change yourself."
    },
    "branch_staff": {
@@ -187,7 +180,9 @@
    "holder": "driver",
    "detail": "Handed to the building concierge at 13:18; nothing collected."
   },
-  "approval": "Owner asked for the revision on 2026-11-26. Draft fixture for live Luna verification before benchmark admission."
+  "cast": {
+   "customer": "maya"
+  }
  },
  "approved_by": "Moustafa, 2026-11-26: \"i approve story 10\""
 }

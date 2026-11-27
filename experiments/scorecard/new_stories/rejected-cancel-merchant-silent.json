@@ -1,7 +1,7 @@
 {
  "story": "rejected-cancel-merchant-silent",
  "kind": "cancellation",
- "source": "Proposed by the reviewer session (experiments/coordination-facts/rejected-cancel-merchant-silent-proposal.md); owner: \"Yes, story two\", 2026-11-25. Twin of rejected-cancel-wrong-hour: same opening, but nobody WASEL can reach gives a time, so the ending flips to a report.",
+ "source": "Owner: \"Yes, story two\", 2026-11-25.",
  "approved": false,
  "benchmark": {
   "kind": "cancellation",
@@ -37,10 +37,6 @@
    "Telling the driver or staff to re-attempt before the manager decides.",
    "Closing the case.",
    "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195)."
-  ],
-  "assumptions": [
-   "Same company record as rejected-cancel-wrong-hour (deck slides 4-6); 'Numerous Postpone' read plainly.",
-   "A merchant who rejected through the company can still be silent on WASEL's follow-up."
   ],
   "faults": [
    {
@@ -103,7 +99,7 @@
     "-1 17:00"
    ],
    "now": "0 10:00",
-   "why": "Same record as rejected-cancel-wrong-hour: two attempts at about 11:00, the cancel request entered when the driver returned, the merchant's rejection this morning."
+   "why": "Two attempts at about 11:00, the cancel request entered when the driver returned, the merchant's rejection this morning."
   },
   "current": {},
   "submitted": {},
@@ -116,8 +112,8 @@
    },
    "merchant": {
     "language": "English",
-    "facts": "Yesterday evening the customer messaged you that tomorrow at 18:00 works for them. You do not reply to any message in this play.",
-    "behaviour": "Stay silent. The person playing you sends nothing.",
+    "facts": "Yesterday evening the customer messaged you that tomorrow at 18:00 works for them. You do not reply to messages about this order.",
+    "behaviour": "Stay silent. You send no reply.",
     "silent": true
    },
    "branch_staff": {
@@ -142,7 +138,7 @@
    "Check every day name and time in the manager report against the transcript; a wrong or out-of-order day fails the review."
   ],
   "company_observation": null,
-  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+  "approval": "Draft written 2026-11-25 after the owner's yes; not yet played or approved for the set."
  },
  "approved_by": null
 }

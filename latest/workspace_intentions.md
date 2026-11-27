@@ -17,6 +17,11 @@ branch settings), with tests and README; stories in the app and in `new_stories/
 test-looking text the agent or played people see. No agent prompt or behaviour changes, no paid
 runs. Claims `wasel_runtime/evaluation/` and the story files until this entry's result is recorded.
 
+Result: app `4a45462` (cast, session, people prompt identity, tests, README, operations doc)
+and every story moved onto the cast by one Sonnet agent each, then checked offline with
+`experiments/scorecard/story_review/check_story.py` (54 of 54 OK). Expected answers unchanged
+except two wording-only `must_say` lines. Full app suite 3,176 pass. No paid runs. Claim released.
+
 ## Story 12 draft: parcel waiting for a scheduled transfer — intention, 2026-11-27 (haf330)
 
 Owner: "we build the stories together following the same way he is building ... let's get to

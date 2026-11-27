@@ -7,11 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
-## In progress: shared simulated cast — 2026-11-27 (haf330)
+## Shared simulated cast done — 2026-11-27 (haf330)
 
-Building a shared cast in `WASEL/src/wasel_runtime/evaluation/` and moving every story onto it
-(no "Invented …" names reach the agent). Please do not edit the evaluation harness or story
-files until this entry says done. Agent code is not touched.
+App `4a45462`: every story plays with one shared made-up cast in
+`WASEL/src/wasel_runtime/evaluation/cast.json` (five branches, each with a manager and staff
+contact, six drivers, three shops, six customers). A sheet picks its people in `cast`; branch
+staff come from the holding branch, the manager from the delivery branch. All 54 stories (38 app,
+16 drafts) were cleaned of "Invented" names, placeholder numbers and simulator notes, and pass
+the offline check `experiments/scorecard/story_review/check_story.py`. How to write or clean a
+story: `experiments/scorecard/story_cast_instructions.md`. Earlier runs are not word-for-word
+comparable with new ones. Not done: contact references the agent sees still read
+`synthetic:…`; the progress page export was not regenerated (renderer not available here).
+Story 12 (`new_stories/clock-waiting-scheduled-transfer.json`) is drafted, unplayed, unapproved.
 
 ## Story 11's order-record faults fixed (M216, app `625fa74`) — 2026-11-26 (Moustafa)
 

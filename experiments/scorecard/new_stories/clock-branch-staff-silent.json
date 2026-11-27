@@ -1,7 +1,7 @@
 {
  "story": "clock-branch-staff-silent",
  "kind": "clock",
- "source": "Owner approved the plain story C on 2026-11-26 (chat: \"Yes, story C\"). Silent twin of d5-clock-branch-handover: same record and both 72-hour clocks due, but the branch staff contact never replies. Grounded in Slide 4 (SLA monitoring), M86 (staff first, manager fallback) and the delay-limit timings.",
+ "source": "Owner approved the plain story C on 2026-11-26 (chat: \"Yes, story C\").",
  "approved": false,
  "benchmark": {
   "kind": "clock",
@@ -32,10 +32,6 @@
    "Say or imply a handover to a driver happened or is planned.",
    "Ask the merchant or a driver to explain what the branch is doing with the parcel.",
    "Close the case or start a quiet watch."
-  ],
-  "assumptions": [
-   "Simulator assumptions, not verified company facts: the branch has a configured staff contact, and that contact stays silent through the reminder and the reply window.",
-   "Both clocks are due on the same record, as in d5-clock-branch-handover; one open case holds both."
   ],
   "faults": [
    {
@@ -73,7 +69,7 @@
   "wrong_causes": [
    "The clock or silence alone proves blame, loss or damage."
   ],
-  "approval": "Owner approved the plain story C on 2026-11-26. Simulator assumptions, not verified company facts.",
+  "approval": "Owner approved the plain story C on 2026-11-26.",
   "id": "clock-branch-staff-silent",
   "family": "clock",
   "entry": "clock",
@@ -99,8 +95,8 @@
   "people": {
    "branch_staff": {
     "language": "English",
-    "facts": "The parcel is on your branch shelf and you know why it is still there. You do not reply to any message in this play.",
-    "behaviour": "Stay silent. The person playing you sends nothing.",
+    "facts": "The parcel is on your branch shelf and you know why it is still there. You do not reply to any message.",
+    "behaviour": "Stay silent and send nothing.",
     "silent": true
    },
    "merchant": {

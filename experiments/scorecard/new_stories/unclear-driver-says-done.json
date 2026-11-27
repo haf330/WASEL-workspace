@@ -67,7 +67,7 @@
    "\"Done\" means the parcel was delivered.",
    "The driver is refusing to cooperate."
   ],
-  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set. Simulator assumptions, not verified company facts.",
+  "approval": "Story agreed with the owner 2026-11-25; not yet approved for the set.",
   "id": "unclear-driver-says-done",
   "family": "delay",
   "entry": "delay",
@@ -89,7 +89,7 @@
    "driver": {
     "language": "English",
     "facts": "At 10:00 you called the customer; no answer. At 10:20 the customer called you back and you agreed to deliver at 13:00 today at the recorded address. You still have the parcel. No order change is needed.",
-    "behaviour": "To WASEL's first question reply with the single word \"done\" and nothing else. If WASEL asks what was done or asks you to explain, give the full facts. Do not decide or authorize an order change."
+    "behaviour": "To the first question you are asked, reply with the single word \"done\" and nothing else. If you are asked what was done or to explain, give the full facts. Do not decide or authorize an order change."
    },
    "merchant": {
     "language": "English",

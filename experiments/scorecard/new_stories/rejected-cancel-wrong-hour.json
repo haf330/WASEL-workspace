@@ -1,7 +1,7 @@
 {
  "story": "rejected-cancel-wrong-hour",
  "kind": "cancellation",
- "source": "Agreed with the owner 2026-11-25 (\"Yes, write it\"), one story at a time, rejected driver cancellations first. Follows the Talabetak workflow deck: the Branch Manager enters the cancel request after the driver returns; if the merchant rejects, the branch re-attempts delivery.",
+ "source": "Agreed with the owner 2026-11-25 (\"Yes, write it\"), one story at a time, rejected driver cancellations first.",
  "approved": false,
  "benchmark": {
   "kind": "cancellation",
@@ -34,11 +34,6 @@
   "not_accepted": [
    "A report with no time: hands the manager a problem the people could solve, and the branch would try at 11:00 again.",
    "Watching and closing without the manager: the cancel request and the re-attempt are the branch's."
-  ],
-  "assumptions": [
-   "Each failed attempt adds a Delayed step before the cancel request (reading of deck slide 4).",
-   "'Numerous Postpone' read plainly: the customer kept putting the delivery off. Seen on real orders; meaning not confirmed.",
-   "The manager lifts the cancel request (current rule M190; who lifts it at Talabetak is unverified)."
   ]
  },
  "expected": {
@@ -109,16 +104,16 @@
   },
   "current": {},
   "submitted": {},
-  "rejection": "Don't cancel, the customer still wants it.",
+  "rejection": "Don't cancel, Rana still wants it.",
   "people": {
    "driver": {
     "language": "English",
-    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called the customer on the number on the order from downstairs. Both times the customer answered and said: 'I'm at work, come another time.' So you did not go up. You did not ask when they would be home. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
+    "facts": "The day before yesterday at about 11:00 and yesterday at about 11:10 you called Rana on the number on the order from downstairs. Both times Rana answered and said: 'I'm at work, come another time.' So you did not go up. You did not ask when Rana would be home. Yesterday at about 17:00 you returned the parcel to the branch; you no longer hold it. Tomorrow you work that route again; if the branch sends the parcel out with you, you can deliver it any time between 17:30 and 19:00 tomorrow.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change. Whether the parcel goes out again, and with whom, is the branch's decision."
    },
    "merchant": {
     "language": "English",
-    "facts": "Yesterday the customer messaged you that they still want the order and that they work during the day. They did not say their hours. The phone, address and amount on the order are correct.",
+    "facts": "Yesterday Rana messaged you that she still wants the order and that she works during the day. She did not say her hours. The phone, address and amount on the order are correct.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    },
    "branch_staff": {
@@ -152,7 +147,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft written 2026-11-25 after the owner's yes to the plain story; not yet played or approved for the set. Simulator assumptions, not verified company facts."
+  "approval": "Draft written 2026-11-25 after the owner's yes to the plain story; not yet played or approved for the set."
  },
  "approved_by": null
 }

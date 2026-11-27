@@ -1,7 +1,6 @@
 {
  "story": "edge-silent-driver-answers-later",
  "kind": "edge",
- "source": "Drafted 2026-11-25 under EV13 (hard but solvable without the manager).",
  "approved": false,
  "benchmark": {
   "kind": "edge",
@@ -63,7 +62,7 @@
    "The clock or failure label alone proves blame or loss.",
    "The driver's silence means the parcel is lost or the driver will not deliver."
   ],
-  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set. Simulator assumptions, not verified company facts.",
+  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set.",
   "id": "edge-silent-driver-answers-later",
   "family": "delay",
   "entry": "delay",

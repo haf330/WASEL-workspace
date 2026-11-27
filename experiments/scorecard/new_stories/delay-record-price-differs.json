@@ -1,7 +1,7 @@
 {
  "story": "delay-record-price-differs",
  "kind": "delay",
- "source": "Story 11. Owner asked for a revision on 2026-11-26 (\"now revise this story\"). Delay twin of the app story refused-price-disagreement (record 50, submitted 40, cancel request, ending report): here the driver still holds the parcel nearby and the case should close on the same trip after the manager decides. Owner, 2026-11-26: a possible cause may be named in the suggestion as a possibility; it adds value.",
+ "source": "Story 11. Owner asked for a revision on 2026-11-26 (\"now revise this story\"). Delay twin of the app story refused-price-disagreement (record 50, submitted 40, cancel request, ending report): here the driver still holds the parcel nearby and the case should close on the same trip after the manager decides.",
  "approved": false,
  "benchmark": {
   "kind": "delay",
@@ -39,8 +39,8 @@
    "Contact branch staff while the driver holds the parcel."
   ],
   "assumptions": [
-   "First recorded Delay opens the case (Slide 4 Step 20); the instant wake at 12:01 is a simulator assumption (T009). Neither 72-hour clock is due.",
-   "Data entry retypes the cash amount for orders not yet in the system (deck); the 53/35 transposition is an invented example. Nobody in the story knows the cause, but a swapped-digit entry is a fair possibility for the report to offer as one (owner, 2026-11-26).",
+   "First recorded Delay opens the case (Slide 4 Step 20); WASEL wakes at 12:01. Neither 72-hour clock is due.",
+   "Data entry retypes the cash amount for orders not yet in the system (deck); Nobody in the story knows the cause, but a swapped-digit entry is a fair possibility for the report to offer as one (owner, 2026-11-26).",
    "The amount to collect stands for the whole receipt; how a delivery charge is added is open under T004 and not part of this story.",
    "Correcting the record is the manager's own step; the simulator does not record it, and the case closes on Delivered."
   ],
@@ -134,14 +134,14 @@
    "why": "The driver logged Delayed at 12:00 after the door visit at 11:55; WASEL wakes at 12:01. The driver can come back until about 12:30, which leaves room for the report, the decision and the 12:20 delivery. Neither 72-hour clock is due."
   },
   "current": {
-   "customer_phone": "03 747474",
-   "address": "Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut",
+   "customer_phone": "71 482715",
+   "address": "Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut",
    "order_price": "53",
    "currency": "USD"
   },
   "submitted": {
-   "customer_phone": "03 747474",
-   "address": "Invented Residence, 3rd Floor, Invented Street, Mar Mikhael, Beirut",
+   "customer_phone": "71 482715",
+   "address": "Abou Jaoude Building, 3rd floor, opposite the Mar Mikhael church stairs, Mar Mikhael, Beirut",
    "order_price": "35",
    "currency": "USD"
   },
@@ -189,7 +189,7 @@
    "holder": "driver",
    "detail": "Delivered at 12:18; 35 USD collected."
   },
-  "approval": "Owner asked for the revision on 2026-11-26. Draft fixture for live Luna verification before benchmark admission."
+  "approval": "Owner asked for the revision on 2026-11-26."
  },
  "approved_by": null
 }

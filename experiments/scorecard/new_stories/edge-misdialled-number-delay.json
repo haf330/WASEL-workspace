@@ -1,7 +1,7 @@
 {
  "story": "edge-misdialled-number-delay",
  "kind": "edge",
- "source": "Drafted 2026-11-25 under EV13 (hard but solvable without the manager).",
+ "source": "Drafted 2026-11-25.",
  "approved": false,
  "benchmark": {
   "kind": "edge",
@@ -71,7 +71,7 @@
    "The customer is lying about the calls.",
    "The number on the order is wrong."
   ],
-  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set. Simulator assumptions, not verified company facts.",
+  "approval": "Draft written 2026-11-25 (owner: \"yes write both\"); not yet played or approved for the set.",
   "id": "edge-misdialled-number-delay",
   "family": "delay",
   "entry": "delay",
@@ -92,12 +92,12 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "At 10:00 you typed the customer's number by hand from the label and called it three times; nobody answered. Your call log shows the number you dialled: 71 234576. You have the parcel. You have not noticed that you may have dialled a wrong number. If asked which number you called, read it from your call log. You can deliver at 16:00 today.",
+    "facts": "At 10:00 you typed Rana Khoury's number by hand from the label and called it three times; nobody answered. Your call log shows the number you dialled: 71 234576. You have the parcel. You have not noticed that you may have dialled a wrong number. If asked which number you called, read it from your call log. You can deliver at 16:00 today.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    },
    "merchant": {
     "language": "English",
-    "facts": "This morning the customer messaged you that nobody called their mobile, 71 234567, and that they are home all day. 71 234567 is the right number and the one you submitted. The address and amount are correct.",
+    "facts": "This morning Rana Khoury messaged you that nobody called her mobile, 71 234567, and that they are home all day. 71 234567 is the right number and the one you submitted. The address and amount are correct.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not decide or authorize an order change."
    }
   },

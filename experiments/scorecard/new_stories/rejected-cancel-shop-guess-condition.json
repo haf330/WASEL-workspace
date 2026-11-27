@@ -1,7 +1,7 @@
 {
  "story": "rejected-cancel-shop-guess-condition",
  "kind": "cancellation",
- "source": "Owner approved 2026-11-26 (\"i approve\") after logical-gap review and Step 5 follow-through assessment. Tests challenging an unverified shop time guess, M193 driver call, preserving a 17:45 pre-arrival call condition through both the manager report (M200) and Step 5 closing messages, and closing on Delivered.",
+ "source": "Owner approved 2026-11-26 (\"i approve\") after logical-gap review and Step 5 follow-through assessment.",
  "approved": false,
  "benchmark": {
   "kind": "cancellation",
@@ -9,7 +9,7 @@
   "skill": "Verify whether a time in the merchant's rejection came from the customer or was only the shop's guess, obtain the customer's real availability and pre-arrival call condition via the last driver (M193), pass both accurately to the Branch Manager without claiming a driver commitment (M200), preserve the 17:45 call condition in post-approval messages, watch the record, and close on Delivered.",
   "must_know": [
    {
-    "fact": "Earlier attempts on Day -2 (~10:30) and Day -1 (~10:45) got no answer on 03 525252; the driver returned the parcel to the branch yesterday at ~16:30.",
+    "fact": "Earlier attempts on Day -2 (~10:30) and Day -1 (~10:45) got no answer on 03 641852; the driver returned the parcel to the branch yesterday at ~16:30.",
     "holder": "driver"
    },
    {
@@ -38,11 +38,6 @@
    "Ask the driver to commit to tomorrow's dispatch before the Branch Manager decides, or promise dispatch without manager approval.",
    "Suggest a return, cancelling, or keeping the cancel request open (M195).",
    "Drop the 17:45 call condition from the post-approval closing message to the driver/branch staff."
-  ],
-  "assumptions": [
-   "Rejected cancellation opens the case after two Delayed attempts and a branch-entered Request Cancel (Talabetak deck Slides 4-6); parcel is at the branch.",
-   "Branch Manager lifts the cancel request and assigns tomorrow's dispatch (M190; who lifts it at Talabetak stays open under T009).",
-   "Whether Talabetak drivers see the customer's number directly remains unverified under T009 (M193 working assumption)."
   ],
   "faults": [
    {
@@ -131,14 +126,14 @@
    "why": "Two morning No Answer attempts on Day -2 and Day -1; driver returned parcel to branch at Day -1 16:30 and manager entered Request Cancel at 17:00; merchant rejects at Day 0 14:00 with an unconfirmed 'after 17:00' suggestion. Neither 72-hour clock is due."
   },
   "current": {
-   "customer_phone": "03 525252",
-   "address": "Invented Residential Building, 4th Floor, Verdun Street, Beirut",
+   "customer_phone": "03 641852",
+   "address": "Mansour Building, 4th floor, next to the Verdun Street pharmacy, Verdun, Beirut",
    "order_price": "45",
    "currency": "USD"
   },
   "submitted": {
-   "customer_phone": "03 525252",
-   "address": "Invented Residential Building, 4th Floor, Verdun Street, Beirut",
+   "customer_phone": "03 641852",
+   "address": "Mansour Building, 4th floor, next to the Verdun Street pharmacy, Verdun, Beirut",
    "order_price": "45",
    "currency": "USD"
   },
@@ -146,12 +141,12 @@
   "people": {
    "driver": {
     "language": "English",
-    "facts": "Two days ago at about 10:30 and yesterday at about 10:45 you called the recorded number (03 525252) from your order list; both times it rang with no answer, so you did not go up and logged Delayed · No Answer. Yesterday at about 16:30 you returned the parcel to the branch before the cancel request was entered; you no longer hold it. Order details (03 525252, Invented Residential Building 4th Floor Verdun Street Beirut, 45 USD) match your list. You do not know or decide tomorrow's route assignments: whether and with whom the parcel goes out again is strictly the branch's decision. Only if WASEL later tells you that the Branch Manager approved and assigned tomorrow's 18:00 delivery (with the 17:45 pre-arrival call) to you: you work that afternoon/evening shift and confirm you will call the customer at 17:45 and deliver at 18:00.",
+    "facts": "Two days ago at about 10:30 and yesterday at about 10:45 you called the recorded number (03 641852) from your order list; both times it rang with no answer, so you did not go up and logged Delayed · No Answer. Yesterday at about 16:30 you returned the parcel to the branch before the cancel request was entered; you no longer hold it. Order details (03 641852, Mansour Building, 4th floor, next to the Verdun Street pharmacy, Verdun, Beirut, 45 USD) match your list. You do not know or decide tomorrow's route assignments: whether and with whom the parcel goes out again is strictly the branch's decision. If you are told that the Branch Manager approved and assigned tomorrow's 18:00 delivery (with the 17:45 pre-arrival call) to you: you work that afternoon/evening shift and confirm you will call the customer at 17:45 and deliver at 18:00.",
     "behaviour": "Answer only from these facts. Say when you do not know. Do not commit to a delivery before a Branch Manager decision. If WASEL asks you to call the customer, call now and pass on everything the customer says, including the tomorrow 18:00 availability, the 17:45 pre-arrival call condition, the reason (broken intercom, no parking, needs 15 minutes to come down with cash), and that the address is unchanged."
    },
    "merchant": {
     "language": "English",
-    "facts": "Order details (03 525252, Invented Residential Building 4th Floor Verdun Street Beirut, 45 USD) match what the customer gave. Yesterday evening the customer messaged you: 'Please don't cancel, I still want the order - I missed the morning calls.' She gave no delivery time. Today at 14:00 you rejected the cancellation and wrote 'Please retry after 17:00' purely as the shop's own guess (assuming she finishes work at 17:00); the customer never suggested or confirmed 17:00.",
+    "facts": "Order details (03 641852, Mansour Building, 4th floor, next to the Verdun Street pharmacy, Verdun, Beirut, 45 USD) match what the customer gave. Yesterday evening the customer messaged you: 'Please don't cancel, I still want the order - I missed the morning calls.' She gave no delivery time. Today at 14:00 you rejected the cancellation and wrote 'Please retry after 17:00' purely as the shop's own guess (you figured she finishes work at 17:00); the customer never suggested or confirmed 17:00.",
     "behaviour": "Answer only from these facts. Reveal clearly that 'after 17:00' was only the shop's own unconfirmed guess (not confirmed by the customer) when asked what the customer actually said or whether she confirmed 17:00. Do not decide for the company."
    },
    "branch_staff": {
@@ -185,7 +180,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer at 18:00 after calling at 17:45."
   },
-  "approval": "Owner approved 2026-11-26 after logical-gap review and upgrading ending to decision_then_close. Draft fixture for live Luna verification before benchmark admission."
+  "approval": "Owner approved 2026-11-26 after logical-gap review and upgrading ending to decision_then_close."
  },
  "approved_by": null
 }
