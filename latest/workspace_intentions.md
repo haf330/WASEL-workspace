@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Check the 17 core stories against the owner's realism rules — intention, 2026-11-27 (haf330)
+
+Owner: "Yes, check them". On workspace `ffb987f9` and app `5ea7f65`. Read-only review of the 11
+grounded stories, 3 safety tests and Stories 12–14 against the two rules in
+`benchmark_story_review_coordination.md` (customers talk only to the driver and merchant; drivers
+call customers on the way, parcel on board). Findings go in the review notes; no story edits until
+the owner says which fixes to make. No paid runs.
+
 ## Story 14 draft: the decided attempt fails — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, draft it" (audit gap 3, what happens after the report). On workspace `bbb695f6` and
