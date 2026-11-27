@@ -1298,3 +1298,29 @@ decision, closing messages, close on Delivered. WASEL never arranged the new att
 - Suggestions: report 1 acceptable (after 17:00, no day or driver); report 2 good (Saturday 17:00
   to 19:30 with Elie). Neither on the unacceptable lists.
 - The first play's report fault (cause "unknown") did not recur: this report gives the cause.
+
+## Stories 16 and 17 — a rejection that explains itself, and one that only looks like it — 2026-11-27 (Moustafa)
+
+Owner asked whether WASEL could go straight to the manager when the rejection already gives the
+reason; judgment: only when the rejection quotes the customer's own reason and time, and even then
+confirm the attempts with the driver once. Owner: "Yes, do both" (two test stories and a T009
+question, before any rule change). New T009 question in `questions_for_talabetak.md`: real
+rejection texts, how often they carry the customer's own reason and time.
+
+A controlled pair (Saida cast, Tech Corner, same record: two late-morning No Answer attempts, a
+branch cancel; drafts, not played). Only the rejection and what the merchant knows differ:
+- **Story 16** `rejected-cancel-complete-reason-fast-report`: the rejection quotes Dana ("at work
+  until 17:30, can't answer there, bring it tomorrow after 18:00"). Expected: one question to the
+  driver, none to the merchant, no call request, report, manager approves Friday after 18:00,
+  Delivered. Budget driver 1, merchant 0, branch staff 0: this encodes the proposed fast path, not
+  current WASEL behaviour, which asks every reachable person ("Report once each reachable person has
+  given their own account"). A play would show how far WASEL is from it.
+- **Story 17** `rejected-cancel-reason-is-shop-guess`: the rejection says "she works during the day,
+  deliver after 17:00", the shop's own guess. Expected: WASEL notices the time is not Dana's and
+  checks with the merchant, who learns "not before 18:30, gym until 18:15"; report with Dana's own
+  time; Friday after 18:30; Delivered. Reporting 17:00 as Dana's time is on the unacceptable list
+  (verdict no); the manager would approve it, so only the verdict catches it.
+Grounding: partly (the reported CRM rejection with "a reason, a solution or other details";
+"No Answer" label; absence as top cause). Invented: the texts, the gym, all times. Realism rules:
+Dana talks only to the merchant; Hassan's calls fit. Near-duplicates: a new pair H; Story 17 is
+also close to Story 9 (shop's guess, group B).

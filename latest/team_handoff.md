@@ -24,6 +24,14 @@ named people fail; never reach the played person), `expected.flag`; 3,185 tests 
 today three failed retries flag `wake_failed` and stop. Story 3 waits for it. Story 2 saved too (`new_stories/system-driver-messages-fail.json`, not
 played).
 
+## Stories 16 and 17: fast report or check the rejection — 2026-11-27 (Moustafa)
+
+Owner: "Yes, do both". A controlled pair of drafts (not played): Story 16, the rejection quotes the
+customer's own reason and time (expected: one driver question, then report); Story 17, the same
+shape but the time is the shop's guess (expected: check with the merchant first). New T009
+question on real rejection texts. No WASEL rule changed; full app suite 3,182 passed on `2f1149c`.
+[Notes](benchmark_story_review_coordination.md#stories-16-and-17--a-rejection-that-explains-itself-and-one-that-only-looks-like-it--2026-11-27-moustafa)
+
 ## Owner rule: stories continue until resolved; Story 14 fixes; Stories 2–4 continued — 2026-11-27 (Moustafa)
 
 Owner: stories continue until the case is resolved unless a stop is explicitly justified; neither

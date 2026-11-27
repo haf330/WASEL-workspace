@@ -539,3 +539,13 @@ Branch Manager what happened and the agreed plan, and the manager approves or no
 cancellation or not. Who can lift a "Request Cancel" in Talabetak's system: only the Branch
 Manager, or also branch staff or customer service? Once lifted, which status does the order show,
 so WASEL can see that the agreed delivery is back on route?
+
+### What does a merchant's rejection say? — 2026-11-27
+
+The owner reported from company meetings that a merchant who rejects a cancellation gives "a
+reason, a solution or other details" through the WhatsApp CRM. We have never seen one. Please share
+a few real rejection texts (names and numbers removed). How often does a rejection give the
+customer's own reason and a time they can receive, and how often only the shop's guess? Does the
+text reach the order record or only the CRM chat? WASEL may report to the Branch Manager faster
+when a rejection already gives the customer's own reason and time; this answer decides whether
+that is common enough to build.
