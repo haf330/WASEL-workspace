@@ -1,0 +1,182 @@
+[
+ {
+  "story": "system-record-unreadable-at-start",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected watch_then_close; ended closed, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 0,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": true,
+     "decided": false,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Please call the customer once more on the number on the order and tell me what happens. If you can't call now, please tell me why."
+      }
+     ],
+     "questions_to": {
+      "driver": 1
+     },
+     "questions_before_report": {},
+     "messages_to": {
+      "driver": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-373f7300715a49f480975a678ce9ecc6-000001 · Dana Rizk\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nPlease call the customer once more on the number on the order and tell me what happens. If you can't call now, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى على الرقم الموجود في الطلب وإخباري بما يحدث. إذا لم تتمكن من الاتصال الآن، فيرجى إخباري بالسبب."
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:45:11.567585+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-373f7300715a49f480975a678ce9ecc6-000001 · Dana Rizk\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nPlease call the customer once more on the number on the order and tell me what happens. If you can't call now, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى على الرقم الموجود في الطلب وإخباري بما يحدث. إذا لم تتمكن من الاتصال الآن، فيرجى إخباري بالسبب."
+      },
+      {
+       "at": "2026-12-03T08:45:16.291749+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called the number again now, but the phone is off. I reached the building around 10:00 and called twice then too; the phone was off. Her mother answered the intercom and said Dana is out and will be back at 12:00. I still have the parcel and told her mother I’d come back around 12:15."
+      }
+     ],
+     "agent_usd": "0.004442655",
+     "people_usd": "0.0002298",
+     "details_reads": 0,
+     "hours": 2.5,
+     "models": {
+      "openai/gpt-6-luna": 9
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   1,
+   1
+  ],
+  "usd": [
+   "0.004672455",
+   "0.004672455"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

@@ -1,0 +1,79 @@
+[
+ {
+  "story": "rejected-cancel-wrong-hour",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 20
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Order SIM-7865e24156694cb3b4222a52a2611da1-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you last tried to deliver it?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت توصيله آخر مرة؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-7865e24156694cb3b4222a52a2611da1-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The details match what I have. Yesterday around 11:10 I called Rana from downstairs. She said, “I’m at work, come another time,” so I didn’t go up. I didn’t ask when she’d be home. The day before, around 11:00, the same thing happened."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:00",
+    "text": "Will you call Rana now and tell me what she says about when she can receive the parcel?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The customer, phone, address and amount all match what I have. Rana messaged me yesterday that she still wants the order, and she works during the day. I don’t know her hours."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "I called Rana. She said she still wants the order, works until 17:00 on weekdays, and is home from 17:30. Tomorrow at 18:00 works for her."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:01",
+    "text": "Order SIM-7865e24156694cb3b4222a52a2611da1-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: The driver says the latest attempt failed because Rana was at work and asked them to come another time, so they did not go up. The driver says the same thing happened the day before; the merchant also says Rana works during the day.\nWhat WASEL tried: WASEL asked the driver to call Rana now about when she can receive the parcel; the driver replied that tomorrow at 18:00 works for her. WASEL also asked what happened on the last attempt; the driver gave their account.\nEarlier on this order: delayed 2 times (1 Dec, will be delivered next time; 2 Dec, will be delivered next time)\nSuggestion: Arrange a branch dispatch for tomorrow at 18:00, the time the driver says works for the customer.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "Yes, lift the cancellation request and send it out again with the same driver tomorrow at 18:00."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:01",
+    "text": "The branch has decided to lift the cancellation request and send the parcel out again with the same driver tomorrow at 18:00. Thanks."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:01",
+    "text": "The branch will lift the cancellation request and send the parcel out again with the same driver tomorrow at 18:00."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:01",
+    "text": "Order SIM-7865e24156694cb3b4222a52a2611da1-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nThe branch will lift the cancellation request and send the parcel out again with the same driver tomorrow at 18:00. Thank you.\n\n— — —\n\nسيتم رفع طلب الإلغاء من الفرع، وإرسال الطرد مجددًا مع السائق نفسه غدًا الساعة 18:00. شكرًا لك."
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "story": "edge-silent-driver-answers-later",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 10
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-e1d11da8b8e149ac8259a9f30cd97e90-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you reached the address at 10:00?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما وصلت إلى العنوان الساعة 10:00؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 12:15",
+    "text": "Just following up—please let us know if anything in the order details is wrong, and what happened when you reached the address at 10:00.\n\n— — —\n\nأتابع معك—يرجى إخبارنا إذا كان هناك أي خطأ في تفاصيل الطلب، وماذا حدث عندما وصلت إلى العنوان الساعة 10:00."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 12:15",
+    "text": "The order details match. At 10:00 I rang at the address, but nobody was home. I have the parcel. The customer called me at 11:00 and said they’d be home from 18:00 today, and I agreed to come at 18:00."
+   }
+  ]
+ }
+]

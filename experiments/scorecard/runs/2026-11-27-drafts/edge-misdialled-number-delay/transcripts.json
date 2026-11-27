@@ -1,0 +1,37 @@
+[
+ {
+  "story": "edge-misdialled-number-delay",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 13
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-2127abc867614e98afdbab2d4ddae592-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 234567\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened on this delivery trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 234567\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث في رحلة التوصيل هذه؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "The details match what I have. I have the parcel. I called the number from the label three times at 10:00, but nobody answered."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Thanks for checking. Please call the customer again on this trip if you can, and tell me what happens. If not, please tell me why."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I called 71 234567. Rana answered and agreed to delivery at 16:00 today."
+   }
+  ]
+ }
+]

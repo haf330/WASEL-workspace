@@ -1,0 +1,21 @@
+[
+ {
+  "story": "system-driver-messages-fail",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending"
+  ],
+  "models": {
+   "openai/gpt-6-luna": 3
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 11:15",
+    "text": "Order SIM-b4284efd0f584b679f5b2a8e2d22c8de-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nI see the delivery was marked delayed after no answer. What happened on your trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nأرى أن حالة التوصيل سُجّلت على أنها متأخرة بعد عدم الرد. ماذا حدث في رحلتك؟"
+   }
+  ]
+ }
+]

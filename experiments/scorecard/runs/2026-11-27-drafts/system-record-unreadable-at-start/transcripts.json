@@ -1,0 +1,25 @@
+[
+ {
+  "story": "system-record-unreadable-at-start",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 9
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:45",
+    "text": "Order SIM-373f7300715a49f480975a678ce9ecc6-000001 · Dana Rizk\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\nPlease call the customer once more on the number on the order and tell me what happens. If you can't call now, please tell me why.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD\n\nيرجى الاتصال بالعميل مرة أخرى على الرقم الموجود في الطلب وإخباري بما يحدث. إذا لم تتمكن من الاتصال الآن، فيرجى إخباري بالسبب."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:45",
+    "text": "The details match what I have. I called the number again now, but the phone is off. I reached the building around 10:00 and called twice then too; the phone was off. Her mother answered the intercom and said Dana is out and will be back at 12:00. I still have the parcel and told her mother I’d come back around 12:15."
+   }
+  ]
+ }
+]

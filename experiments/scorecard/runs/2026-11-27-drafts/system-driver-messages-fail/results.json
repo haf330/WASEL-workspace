@@ -1,0 +1,171 @@
+[
+ {
+  "story": "system-driver-messages-fail",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": false,
+      "detail": "expected decision_then_close; ended open, reports 0",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "expected send_outcome_unresolved; flag send_outcome_unresolved",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "send_outcome_unresolved",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "open",
+     "reports": 0,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": "send_outcome_unresolved",
+     "asked": [],
+     "questions": [],
+     "questions_to": {},
+     "questions_before_report": {},
+     "messages_to": {
+      "driver": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b4284efd0f584b679f5b2a8e2d22c8de-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nI see the delivery was marked delayed after no answer. What happened on your trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nأرى أن حالة التوصيل سُجّلت على أنها متأخرة بعد عدم الرد. ماذا حدث في رحلتك؟"
+      }
+     ],
+     "reports_text": [],
+     "transcript": [
+      {
+       "at": "2026-12-03T09:15:06.402248+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b4284efd0f584b679f5b2a8e2d22c8de-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nI see the delivery was marked delayed after no answer. What happened on your trip?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nأرى أن حالة التوصيل سُجّلت على أنها متأخرة بعد عدم الرد. ماذا حدث في رحلتك؟",
+       "not_delivered": true
+      }
+     ],
+     "agent_usd": "0.002415225",
+     "people_usd": "0",
+     "details_reads": 0,
+     "hours": 0.0,
+     "models": {
+      "openai/gpt-6-luna": 3
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   0,
+   0
+  ],
+  "usd": [
+   "0.002415225",
+   "0.002415225"
+  ],
+  "failed_checks": [
+   "ending"
+  ],
+  "approved": false
+ }
+]

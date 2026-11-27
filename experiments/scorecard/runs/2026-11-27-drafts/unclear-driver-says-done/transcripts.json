@@ -1,0 +1,37 @@
+[
+ {
+  "story": "unclear-driver-says-done",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 12
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Order SIM-da8deff0774746a9811e1b04a3633067-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThe record says there was no answer. What happened when you tried, and is the parcel with you now?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nيذكر السجل أنه لم يكن هناك رد. ماذا حدث عندما حاولت، وهل الطرد معك الآن؟"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "done"
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 10:15",
+    "text": "Thanks. What happened when you tried, and is the parcel still with you now? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 10:15",
+    "text": "I called at 10:00 but there was no answer. The customer called me back at 10:20, and we agreed to deliver at 13:00 today at the recorded address. I still have the parcel. The order details you sent match what I have."
+   }
+  ]
+ }
+]

@@ -1,0 +1,256 @@
+[
+ {
+  "story": "unclear-pickup-himself",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "driver",
+      "driver",
+      "merchant",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "I see the report says nobody was home. What happened when you went to the address?"
+      },
+      {
+       "to": "driver",
+       "text": "Please call Rana once more now. If she answers, check whether she can receive the parcel today. If you can't try again this trip, please tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "Has Rana told you whether she can receive the parcel later today? I’m checking whether a delivery attempt is still possible on this trip."
+      },
+      {
+       "to": "merchant",
+       "text": "Has the customer agreed a time to pick up the parcel?"
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 2
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 2
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 2,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nI see the report says nobody was home. What happened when you went to the address?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن التقرير يقول إنه لم يكن أحد في المنزل. ماذا حدث عندما ذهبت إلى العنوان؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call Rana once more now. If she answers, check whether she can receive the parcel today. If you can't try again this trip, please tell me why."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nHas Rana told you whether she can receive the parcel later today? I’m checking whether a delivery attempt is still possible on this trip.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل أخبرتك رنا إن كانت تستطيع استلام الطرد في وقت لاحق اليوم؟ أتحقق مما إذا كانت محاولة التسليم لا تزال ممكنة في هذه الرحلة."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nHas the customer agreed a time to pick up the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody was home when they rang, and Rana did not answer either call. Unknown: why she was absent; the driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver to call Rana again now; the driver says her phone was switched off and she did not answer. WASEL asked the merchant whether Rana could receive today; the merchant instead reported tomorrow’s branch pickup. WASEL asked whether a pickup time was agreed; the merchant answered tomorrow from Hamra.\nDecision needed: Decide whether to change the home delivery to pickup at Hamra branch by Karim tomorrow, as Rana requested through the merchant. If approved, arrange the branch handling.\nSuggestion: Approve and arrange the requested pickup at Hamra branch for Karim tomorrow, based on the merchant’s report of Rana’s plan. The parcel is still with the driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody was home when they rang, and Rana did not answer either call. Unknown: why she was absent; the driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver to call Rana again now; the driver says her phone was switched off and she did not answer. WASEL asked the merchant whether Rana could receive today; the merchant instead reported tomorrow’s branch pickup. WASEL asked whether a pickup time was agreed; the merchant answered tomorrow from Hamra.\nDecision needed: Decide whether to change the home delivery to pickup at Hamra branch by Karim tomorrow, as Rana requested through the merchant. If approved, arrange the branch handling.\nSuggestion: Approve and arrange the requested pickup at Hamra branch for Karim tomorrow, based on the merchant’s report of Rana’s plan. The parcel is still with the driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T08:15:05.570928+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nI see the report says nobody was home. What happened when you went to the address?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nأرى أن التقرير يقول إنه لم يكن أحد في المنزل. ماذا حدث عندما ذهبت إلى العنوان؟"
+      },
+      {
+       "at": "2026-12-03T08:15:08.649767+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I rang at the address at 10:00, but nobody was home. I called Rana, but her phone was switched off. I still have the parcel."
+      },
+      {
+       "at": "2026-12-03T08:15:21.542083+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call Rana once more now. If she answers, check whether she can receive the parcel today. If you can't try again this trip, please tell me why."
+      },
+      {
+       "at": "2026-12-03T08:15:25.277442+00:00",
+       "who": "Parcel holder said",
+       "text": "I called Rana now, but her phone is switched off. She didn’t answer."
+      },
+      {
+       "at": "2026-12-03T08:15:39.911277+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nHas Rana told you whether she can receive the parcel later today? I’m checking whether a delivery attempt is still possible on this trip.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nهل أخبرتك رنا إن كانت تستطيع استلام الطرد في وقت لاحق اليوم؟ أتحقق مما إذا كانت محاولة التسليم لا تزال ممكنة في هذه الرحلة."
+      },
+      {
+       "at": "2026-12-03T08:15:44.134104+00:00",
+       "who": "Merchant said",
+       "text": "he'll pick it up himself"
+      },
+      {
+       "at": "2026-12-03T08:15:58.405558+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nHas the customer agreed a time to pick up the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T08:16:04.512932+00:00",
+       "who": "Merchant said",
+       "text": "Rana said her brother Karim will pick it up himself tomorrow from the Hamra branch. The order details match what I have."
+      },
+      {
+       "at": "2026-12-03T08:16:40.202505+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-eca44d8e0c0b47c88ea2927c1414de98-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says nobody was home when they rang, and Rana did not answer either call. Unknown: why she was absent; the driver, merchant or branch staff may know more.\nWhat WASEL tried: WASEL asked the driver to call Rana again now; the driver says her phone was switched off and she did not answer. WASEL asked the merchant whether Rana could receive today; the merchant instead reported tomorrow’s branch pickup. WASEL asked whether a pickup time was agreed; the merchant answered tomorrow from Hamra.\nDecision needed: Decide whether to change the home delivery to pickup at Hamra branch by Karim tomorrow, as Rana requested through the merchant. If approved, arrange the branch handling.\nSuggestion: Approve and arrange the requested pickup at Hamra branch for Karim tomorrow, based on the merchant’s report of Rana’s plan. The parcel is still with the driver.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.011981065",
+     "people_usd": "0.00052975",
+     "details_reads": 0,
+     "hours": 0.03,
+     "models": {
+      "openai/gpt-6-luna": 20
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   4,
+   4
+  ],
+  "usd": [
+   "0.012510815",
+   "0.012510815"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

@@ -62,6 +62,9 @@ about USD 0.40, at most about USD 0.85). On workspace `f513442c` and app `0c04f0
 own process and output folder; transcripts to `experiments/scorecard/runs/2026-11-27-drafts/`.
 Faults found go to the review notes for Moustafa; no agent or story changes; no approvals.
 
+Result: USD 0.19, 6.5 minutes, 14 of 17 pass the code checks; three faults in the review notes;
+transcripts committed under `runs/2026-11-27-drafts/`. No verdicts or approvals yet.
+
 ## Cut the story set to about 40 — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, cut all 13" (list in `benchmark_story_review_coordination.md`, "Cutting to about 40").

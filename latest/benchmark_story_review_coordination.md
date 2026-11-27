@@ -953,6 +953,27 @@ of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet
 - Borderline, left as is: in the silent and no-time stories the driver called once more "before
   returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
 
+## One Luna try of the 17 unapproved stories — 2026-11-27 (haf330)
+
+Owner: "run them" (six at a time). App `0c04f08`, all `openai/gpt-6-luna`, USD 0.19 in all, 6.5
+minutes. Transcripts: `experiments/scorecard/runs/2026-11-27-drafts/<story>/`. Code checks: 14 of 17
+pass; no verdicts yet (owner reads). Faults, for Moustafa:
+
+1. `system-driver-messages-fail`: after the message to the driver failed, WASEL handed the case to
+   staff at once ("Please resolve the failed message to Omar ... His account is still needed")
+   and stopped; it never asked the merchant, who knew the customer's afternoon window. Ended open,
+   no report. Open question for the owner: keep working with the others while staff fix the send
+   (the story's expectation), or hand off at once (what WASEL did).
+2. `rejected-cancel-complete-reason-fast-report` (Story 16): the manager decided "Please lift the
+   cancel request. We'll send it out with Hassan tomorrow, Friday, after 18:00." WASEL answered "I
+   can't lift the cancellation request through WASEL. If you want to proceed with Friday's
+   delivery, please lift it directly." and did not record the decision, so the case stayed
+   reported. Also asked the merchant first (story expects the driver) and the first report said
+   the cause was unknown.
+3. `rejected-cancel-reason-is-shop-guess` (Story 17): the merchant answered "I'll check with Dana
+   and send you her exact reply" and never wrote again; the play ended at the first report. This
+   looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
+
 ## Cutting to about 40 — proposal, 2026-11-27 (haf330)
 
 Owner: "Pick variants to reach 40". 55 now; EV13 aims at about 14 normal and 15 edge plus the other

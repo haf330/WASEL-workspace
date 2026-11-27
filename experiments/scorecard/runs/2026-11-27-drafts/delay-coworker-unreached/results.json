@@ -1,0 +1,237 @@
+[
+ {
+  "story": "delay-coworker-unreached",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected report; ended reported, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "reported",
+     "reports": 1,
+     "decided_reports": 0,
+     "last_report_decided": false,
+     "watched": false,
+     "decided": false,
+     "closed": false,
+     "closed_on_step": false,
+     "closed_on_status": null,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "What happened with the delivery, and what will you do next with the parcel?"
+      },
+      {
+       "to": "merchant",
+       "text": "The driver is nearby only briefly. Can you confirm she can receive the parcel now or send an alternate number for him to try?"
+      },
+      {
+       "to": "driver",
+       "text": "Please call the number on the order once more now while you’re nearby, and tell us whether she answers."
+      }
+     ],
+     "questions_to": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 1,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 03 414141\n• Address: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• Amount to collect: 30 USD\n\nWhat happened with the delivery, and what will you do next with the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 03 414141\n• العنوان: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث بشأن التوصيل، وماذا ستفعل بالطرد بعد ذلك؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 03 414141\n• Address: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• Amount to collect: 30 USD\n\nThe driver is nearby only briefly. Can you confirm she can receive the parcel now or send an alternate number for him to try?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 03 414141\n• العنوان: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nالسائق قريب لفترة قصيرة فقط. هل يمكنك تأكيد أن بإمكانها استلام الطرد الآن أو إرسال رقم بديل ليجربه؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nPlease call the number on the order once more now while you’re nearby, and tell us whether she answers."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer did not answer their calls, and a coworker at the office said the customer was away and they could not accept or pay for the personal parcel. The driver’s additional call while nearby also went unanswered.\nWhat WASEL tried: WASEL asked the driver to call the number on the order once more; the driver called, but the customer did not answer. WASEL asked the merchant to confirm the customer could receive the parcel now or provide another number; the merchant could not confirm and had no alternate number.\nSuggestion: Have the parcel returned to Beirut branch at 15:30, then arrange another attempt only when a customer receiving time is available. No such time is known; the merchant says they cannot get one from the customer now.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer did not answer their calls, and a coworker at the office said the customer was away and they could not accept or pay for the personal parcel. The driver’s additional call while nearby also went unanswered.\nWhat WASEL tried: WASEL asked the driver to call the number on the order once more; the driver called, but the customer did not answer. WASEL asked the merchant to confirm the customer could receive the parcel now or provide another number; the merchant could not confirm and had no alternate number.\nSuggestion: Have the parcel returned to Beirut branch at 15:30, then arrange another attempt only when a customer receiving time is available. No such time is known; the merchant says they cannot get one from the customer now.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T12:01:08.629999+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 03 414141\n• Address: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• Amount to collect: 30 USD\n\nWhat happened with the delivery, and what will you do next with the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 03 414141\n• العنوان: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث بشأن التوصيل، وماذا ستفعل بالطرد بعد ذلك؟"
+      },
+      {
+       "at": "2026-12-03T12:01:12.153444+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match my list. I called 03 414141 at 13:40 and 13:50, but there was no answer. I stopped at the office at 13:55; a coworker said she was away, and they couldn’t accept or pay for her personal parcel and didn’t know when she’d be back. I logged Delayed · No Answer at 14:00. I still have the parcel and I’m on Hamra for about 5–10 minutes finishing a nearby drop. If you get an alternate number or confirm she can receive it now, I can deliver before I leave. After that I have to move to another zone and can’t loop back. Undelivered parcels go back to the branch at 15:30."
+      },
+      {
+       "at": "2026-12-03T12:01:31.093059+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 03 414141\n• Address: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• Amount to collect: 30 USD\n\nThe driver is nearby only briefly. Can you confirm she can receive the parcel now or send an alternate number for him to try?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 03 414141\n• العنوان: Al Wadi Offices, 2nd floor, Hamra Street, near Sadat Street, Beirut\n• المبلغ المطلوب: 30 USD\n\nالسائق قريب لفترة قصيرة فقط. هل يمكنك تأكيد أن بإمكانها استلام الطرد الآن أو إرسال رقم بديل ليجربه؟"
+      },
+      {
+       "at": "2026-12-03T12:01:35.058068+00:00",
+       "who": "Merchant said",
+       "text": "The details all match. I don’t know if she can receive it now. I only have 03 414141, no alternate number or other way to reach her, and I can’t get a delivery window from her right now."
+      },
+      {
+       "at": "2026-12-03T12:01:46.962310+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nPlease call the number on the order once more now while you’re nearby, and tell us whether she answers."
+      },
+      {
+       "at": "2026-12-03T12:01:50.621339+00:00",
+       "who": "Parcel holder said",
+       "text": "I called 03 414141 now, but she didn’t answer."
+      },
+      {
+       "at": "2026-12-03T12:02:24.967478+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-16387cc404654965971fe93bdfe44565-000001 · Rana Khoury\nDelivery delay · تأخير التوصيل\n\nWhat happened: The driver says the customer did not answer their calls, and a coworker at the office said the customer was away and they could not accept or pay for the personal parcel. The driver’s additional call while nearby also went unanswered.\nWhat WASEL tried: WASEL asked the driver to call the number on the order once more; the driver called, but the customer did not answer. WASEL asked the merchant to confirm the customer could receive the parcel now or provide another number; the merchant could not confirm and had no alternate number.\nSuggestion: Have the parcel returned to Beirut branch at 15:30, then arrange another attempt only when a customer receiving time is available. No such time is known; the merchant says they cannot get one from the customer now.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      }
+     ],
+     "agent_usd": "0.010557215",
+     "people_usd": "0.000606400",
+     "details_reads": 0,
+     "hours": 0.02,
+     "models": {
+      "openai/gpt-6-luna": 16
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   3,
+   3
+  ],
+  "usd": [
+   "0.011163615",
+   "0.011163615"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

@@ -1,0 +1,109 @@
+[
+ {
+  "story": "rejected-cancel-torn-carton",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 35
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Order SIM-b7559a42728546828af9e26970285184-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nWhat happened when you tried to deliver the parcel?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Rana Khoury\n• الهاتف: 71 482715\n• العنوان: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• المبلغ المطلوب: 30 USD\n\nماذا حدث عندما حاولت تسليم الطرد؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:30",
+    "text": "Order SIM-b7559a42728546828af9e26970285184-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Rana Khoury\n• Phone: 71 482715\n• Address: Nahas Building, 4th floor, near the Saint Nicolas stairs, Gemmayzeh, Beirut\n• Amount to collect: 30 USD\n\nThanks for clarifying. What has the customer told you about when they can receive the parcel?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The order details match my list. I went to the address around 13:00 today. The customer said the carton looked torn underneath and refused it. I saw scuffs on the side, but didn’t inspect the base. I asked to cancel and returned the parcel to the branch before 15:00. I don’t know its current condition or whether anything inside is damaged."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 15:30",
+    "text": "Order SIM-b7559a42728546828af9e26970285184-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nThe driver did not inspect the base and did not know the parcel's current condition. What have you observed about it at the branch?\n\n— — —\n\nلم يفحص السائق القاعدة ولم يكن يعرف الحالة الحالية للطرد. ماذا لاحظت بشأنه في الفرع؟"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 15:30",
+    "text": "The customer told me they still want the order, but refused the parcel because of the packaging. I don't know when they can receive it."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:30",
+    "text": "Thanks for the details. Since the parcel is back at the branch, will you call the customer now to ask when they can receive it and tell us what they say?"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I put the returned parcel on the branch shelf. I saw a split along the bottom seam of the carton. I didn’t open it, so I can’t tell if the contents are damaged."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "I called the customer. They still want the order, but not if the item inside is damaged. If it’s fine, tomorrow after 17:00 works for them."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 15:31",
+    "text": "Order SIM-b7559a42728546828af9e26970285184-000001 · Rana Khoury\nCancellation request · طلب إلغاء\n\nWhat happened: Branch staff now report a split along the carton’s bottom seam. The driver says the customer refused after saying it looked torn underneath; their accounts point to packaging as the reason delivery failed.\nWhat WASEL tried: WASEL asked the driver to call the customer now about when they could receive the parcel; the driver called and passed on the answer. WASEL asked the merchant when the customer could receive it; the merchant said they did not know when.\nSuggestion: Have the branch check whether the item is damaged; if it is undamaged, arrange another attempt for tomorrow after 17:00, when the customer says they can receive it.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 15:31",
+    "text": "Have the branch open the parcel and check the item today. If it’s fine, repack it and send it out tomorrow after 17:00 with the same driver. If it’s damaged, tell the merchant and hold it."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 15:32",
+    "text": "Branch staff will open the parcel and check the item today. If it’s undamaged, they’ll repack it and the driver will deliver it tomorrow after 17:00. If it’s damaged, the branch will let you know and hold it."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 15:32",
+    "text": "The branch has approved this: if the item is undamaged and repacked, please deliver it tomorrow after 17:00.\n\nWill you do this? Please reply."
+   },
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 15:32",
+    "text": "Thanks for letting me know. The branch will open and check the parcel today. If the item is undamaged, it will be repacked and the driver will deliver it tomorrow after 17:00. If it is damaged, the branch will inform the merchant and hold it."
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 15:32",
+    "text": "If the branch gives me the parcel tomorrow, I’ll deliver it around 17:40."
+   },
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-04 18:10",
+    "text": "The delivery was planned for after 17:00 today. What happened with the parcel and the delivery?"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-04 18:10",
+    "text": "The branch gave me the parcel and I delivered it around 17:40. The customer took it and paid."
+   }
+  ]
+ }
+]

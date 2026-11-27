@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 17 unapproved stories played once — 2026-11-27 (haf330)
+
+Owner: "run them". One Luna try each, six at a time, USD 0.19, 6.5 minutes, app `0c04f08`. 14 of 17
+pass the code checks. **Moustafa:** three faults in the review notes: WASEL hands a failed send to
+staff and stops; it refuses a manager's "lift the cancel request" instead of recording the
+decision (Story 16); Story 17 ends because the played merchant never writes back (simulator gap).
+Transcripts in `experiments/scorecard/runs/2026-11-27-drafts/`; no verdicts or approvals yet.
+
 ## Story set cut to about 40 — 2026-11-27 (haf330)
 
 Owner: "Yes, cut all 13". App `0c04f08`: 10 app stories moved out (25 remain; quick set swaps in

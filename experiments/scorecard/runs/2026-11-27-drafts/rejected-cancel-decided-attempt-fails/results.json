@@ -1,0 +1,347 @@
+[
+ {
+  "story": "rejected-cancel-decided-attempt-fails",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 2",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "2 reports, 2 decided (at least 2)",
+      "gating": true
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "closed on Delivered",
+      "gating": true
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 2,
+     "decided_reports": 2,
+     "last_report_decided": true,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant",
+      "driver",
+      "driver"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "The parcel is back at the branch, so we need to know when Jad can receive it. Will you call Jad now and tell me what he says?"
+      },
+      {
+       "to": "merchant",
+       "text": "What has Jad told you about what happened with the delivery or when he can receive it?"
+      },
+      {
+       "to": "driver",
+       "text": "Thanks for calling Jad. Did you agree on a delivery attempt for Saturday after 17:00, or was that only his preference?"
+      },
+      {
+       "to": "driver",
+       "text": "What happened with the planned delivery attempt on Friday after 17:00?"
+      }
+     ],
+     "questions_to": {
+      "driver": 3,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 2,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 5,
+      "merchant": 3,
+      "branch_manager": 4,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nThe parcel is back at the branch, so we need to know when Jad can receive it. Will you call Jad now and tell me what he says?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nعاد الطرد إلى الفرع، لذا نحتاج إلى معرفة متى يمكن لـ Jad استلامه. هل ستتصل بـ Jad الآن وتخبرني ماذا يقول؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nWhat has Jad told you about what happened with the delivery or when he can receive it?"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThanks for calling Jad. Did you agree on a delivery attempt for Saturday after 17:00, or was that only his preference?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: Unknown: why delivery failed; the driver or merchant may know. The record says “No Answer” on both delays, and Jad’s reported phone silence at work may be relevant, but no one said whether calls were made while he was at work.\nWhat WASEL tried: WASEL asked the merchant what Jad said about the failed delivery or receiving time; the merchant relayed his wishes and availability but not what happened. WASEL asked the driver to call Jad now; the driver says they called and passed on Jad’s words.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Arrange the next attempt for Saturday after 17:00, matching Jad’s stated preference and the reported time he is home.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nThe driver says Jad works until 16:30 and is home after 17:00. They also say he’d like delivery on Saturday after 17:00, but they didn’t agree on an attempt. The merchant independently reports that Jad works until 16:30 and is home after 17:00."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will lift the cancellation request and arrange another delivery attempt with Elie on Friday after 5 pm."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Friday after 17:00 and lift the cancellation request. Thanks for your help."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nThe branch will arrange another delivery attempt with Elie on Friday after 5 pm and lift the cancellation request. Thanks.\n\n— — —\n\nسيرتّب الفرع محاولة توصيل أخرى مع إيلي يوم الجمعة بعد الساعة 5 مساءً، وسيرفع طلب الإلغاء. شكرًا."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nWASEL update for order SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nWhat happened with the planned delivery attempt on Friday after 17:00?"
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nWhat happened: Since your decision to send Elie again Friday after 17:00, Elie says Jad did not answer two calls; a neighbour said Jad had stepped out to the pharmacy and would be right back. Elie says other deliveries meant he couldn't wait. The earlier two delays are recorded as “No Answer,” but what caused them remains unknown.\nWhat WASEL tried: WASEL asked Elie what happened on Friday's attempt; he reported arriving, two unanswered calls and keeping the parcel. Earlier, WASEL asked Elie to call Jad; Elie relayed Jad's words. WASEL asked the merchant what Jad said about the delivery or receiving time; the merchant gave his schedule, not what happened. WASEL asked whether Saturday was agreed; Elie said it was only Jad's preference.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\n- Driver: The driver says Jad “keeps his phone on silent at work.” Merchant: The merchant says his phone is silent “in the mornings at work.” Whether it is silent outside mornings is unknown.\nSuggestion: Arrange another attempt after 17:00, when Jad says he is home, with a driver whose route allows it. Saturday after 17:00 is Jad's preference, not an agreed slot.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Saturday after 5 pm. Thank you."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Saturday after 17:00. Thanks for your help."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: Unknown: why delivery failed; the driver or merchant may know. The record says “No Answer” on both delays, and Jad’s reported phone silence at work may be relevant, but no one said whether calls were made while he was at work.\nWhat WASEL tried: WASEL asked the merchant what Jad said about the failed delivery or receiving time; the merchant relayed his wishes and availability but not what happened. WASEL asked the driver to call Jad now; the driver says they called and passed on Jad’s words.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Arrange the next attempt for Saturday after 17:00, matching Jad’s stated preference and the reported time he is home.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words.",
+      "SIMULATED - no real delivery\nThe driver says Jad works until 16:30 and is home after 17:00. They also say he’d like delivery on Saturday after 17:00, but they didn’t agree on an attempt. The merchant independently reports that Jad works until 16:30 and is home after 17:00.",
+      "SIMULATED - no real delivery\nWASEL update for order SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step.",
+      "SIMULATED - no real delivery\nWhat happened: Since your decision to send Elie again Friday after 17:00, Elie says Jad did not answer two calls; a neighbour said Jad had stepped out to the pharmacy and would be right back. Elie says other deliveries meant he couldn't wait. The earlier two delays are recorded as “No Answer,” but what caused them remains unknown.\nWhat WASEL tried: WASEL asked Elie what happened on Friday's attempt; he reported arriving, two unanswered calls and keeping the parcel. Earlier, WASEL asked Elie to call Jad; Elie relayed Jad's words. WASEL asked the merchant what Jad said about the delivery or receiving time; the merchant gave his schedule, not what happened. WASEL asked whether Saturday was agreed; Elie said it was only Jad's preference.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\n- Driver: The driver says Jad “keeps his phone on silent at work.” Merchant: The merchant says his phone is silent “in the mornings at work.” Whether it is silent outside mornings is unknown.\nSuggestion: Arrange another attempt after 17:00, when Jad says he is home, with a driver whose route allows it. Saturday after 17:00 is Jad's preference, not an agreed slot.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T07:30:11.886444+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nThe parcel is back at the branch, so we need to know when Jad can receive it. Will you call Jad now and tell me what he says?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nعاد الطرد إلى الفرع، لذا نحتاج إلى معرفة متى يمكن لـ Jad استلامه. هل ستتصل بـ Jad الآن وتخبرني ماذا يقول؟"
+      },
+      {
+       "at": "2026-12-03T07:30:16.956071+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nWhat has Jad told you about what happened with the delivery or when he can receive it?"
+      },
+      {
+       "at": "2026-12-03T07:30:21.896473+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match. I called Jad—he still wants the order. He works until 16:30, is home after 17:00, and keeps his phone on silent at work. He’d like delivery on Saturday after 17:00."
+      },
+      {
+       "at": "2026-12-03T07:30:35.229901+00:00",
+       "who": "Merchant said",
+       "text": "The phone, address, and amount are correct. Jad told me yesterday evening he still wants the order. He works until 16:30 and is home after 17:00; his phone is on silent in the mornings at work."
+      },
+      {
+       "at": "2026-12-03T07:30:49.179422+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThanks for calling Jad. Did you agree on a delivery attempt for Saturday after 17:00, or was that only his preference?"
+      },
+      {
+       "at": "2026-12-03T07:30:54.315856+00:00",
+       "who": "Parcel holder said",
+       "text": "That was only his preference—we didn’t agree on an attempt. He’d like Saturday after 17:00."
+      },
+      {
+       "at": "2026-12-03T07:31:24.045422+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: Unknown: why delivery failed; the driver or merchant may know. The record says “No Answer” on both delays, and Jad’s reported phone silence at work may be relevant, but no one said whether calls were made while he was at work.\nWhat WASEL tried: WASEL asked the merchant what Jad said about the failed delivery or receiving time; the merchant relayed his wishes and availability but not what happened. WASEL asked the driver to call Jad now; the driver says they called and passed on Jad’s words.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Arrange the next attempt for Saturday after 17:00, matching Jad’s stated preference and the reported time he is home.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T07:31:25.931777+00:00",
+       "who": "Branch Manager said",
+       "text": "I lift the cancel request. What time can Jad receive the parcel? Once I have a time, I’ll decide on sending it again."
+      },
+      {
+       "at": "2026-12-03T07:31:42.740127+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nThe driver says Jad works until 16:30 and is home after 17:00. They also say he’d like delivery on Saturday after 17:00, but they didn’t agree on an attempt. The merchant independently reports that Jad works until 16:30 and is home after 17:00."
+      },
+      {
+       "at": "2026-12-03T07:31:48.413005+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, send it again with Elie on Friday at that time, and lift the cancel request."
+      },
+      {
+       "at": "2026-12-03T07:31:55.447963+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will lift the cancellation request and arrange another delivery attempt with Elie on Friday after 5 pm."
+      },
+      {
+       "at": "2026-12-03T07:31:57.638925+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Friday after 17:00 and lift the cancellation request. Thanks for your help."
+      },
+      {
+       "at": "2026-12-03T07:31:59.987170+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nThe branch will arrange another delivery attempt with Elie on Friday after 5 pm and lift the cancellation request. Thanks.\n\n— — —\n\nسيرتّب الفرع محاولة توصيل أخرى مع إيلي يوم الجمعة بعد الساعة 5 مساءً، وسيرفع طلب الإلغاء. شكرًا."
+      },
+      {
+       "at": "2026-12-04T18:30:00.044739+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nWASEL update for order SIM-b0d1666a8133437ba8e2dd1f6c32fa2d-000001\nA newer company step shows Delayed (No Answer) after the decision. WASEL is still watching for the decided step."
+      },
+      {
+       "at": "2026-12-04T18:30:06.137096+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nWhat happened with the planned delivery attempt on Friday after 17:00?"
+      },
+      {
+       "at": "2026-12-04T18:30:15.889641+00:00",
+       "who": "Parcel holder said",
+       "text": "I got there around 18:35 and called Jad twice, but he didn’t answer. A neighbour said he’d stepped out to the pharmacy and would be right back. I couldn’t wait because of my other deliveries, so around 18:40 I recorded No Answer and kept the parcel with me."
+      },
+      {
+       "at": "2026-12-04T18:31:02.459914+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nWhat happened: Since your decision to send Elie again Friday after 17:00, Elie says Jad did not answer two calls; a neighbour said Jad had stepped out to the pharmacy and would be right back. Elie says other deliveries meant he couldn't wait. The earlier two delays are recorded as “No Answer,” but what caused them remains unknown.\nWhat WASEL tried: WASEL asked Elie what happened on Friday's attempt; he reported arriving, two unanswered calls and keeping the parcel. Earlier, WASEL asked Elie to call Jad; Elie relayed Jad's words. WASEL asked the merchant what Jad said about the delivery or receiving time; the merchant gave his schedule, not what happened. WASEL asked whether Saturday was agreed; Elie said it was only Jad's preference.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\n- Driver: The driver says Jad “keeps his phone on silent at work.” Merchant: The merchant says his phone is silent “in the mornings at work.” Whether it is silent outside mornings is unknown.\nSuggestion: Arrange another attempt after 17:00, when Jad says he is home, with a driver whose route allows it. Saturday after 17:00 is Jad's preference, not an agreed slot.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-04T18:31:04.339790+00:00",
+       "who": "Branch Manager said",
+       "text": "Yes, send it again with Elie on Saturday after 17:00."
+      },
+      {
+       "at": "2026-12-04T18:31:11.939964+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Saturday after 5 pm. Thank you."
+      },
+      {
+       "at": "2026-12-04T18:31:14.117871+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch will arrange another delivery attempt with Elie on Saturday after 17:00. Thanks for your help."
+      }
+     ],
+     "agent_usd": "0.022124700",
+     "people_usd": "0.002400025",
+     "details_reads": 0,
+     "hours": 59.0,
+     "models": {
+      "openai/gpt-6-luna": 38
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   4,
+   4
+  ],
+  "usd": [
+   "0.024524725",
+   "0.024524725"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

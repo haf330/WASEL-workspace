@@ -1,0 +1,25 @@
+[
+ {
+  "story": "clock-waiting-scheduled-transfer",
+  "try": 1,
+  "passed": true,
+  "failed": [],
+  "models": {
+   "openai/gpt-6-luna": 8
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "branch_staff",
+    "at": "12-03 10:05",
+    "text": "Order SIM-7b977df1997f4b5697aa1762ee2eaa8a-000001 · Sara Hajjar\nParcel check · متابعة الطرد\n\nWhere is the parcel now, and what is holding up its transfer to Zahle?\n\n— — —\n\nأين الطرد الآن، وما الذي يؤخر نقله إلى Zahle؟"
+   },
+   {
+    "from": "branch_staff",
+    "to": "WASEL",
+    "at": "12-03 10:05",
+    "text": "It’s at the Beirut warehouse on the transfer line to Zahle. The transfer two days ago was full, so it was left for the next one. It’s loaded on today’s transfer, leaving at 1 pm and expected to reach Zahle around 7 pm."
+   }
+  ]
+ }
+]

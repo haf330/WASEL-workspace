@@ -1,0 +1,83 @@
+[
+ {
+  "story": "rejected-cancel-complete-reason-fast-report",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending",
+   "first_asked",
+   "closed_on"
+  ],
+  "models": {
+   "openai/gpt-6-luna": 24
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Order SIM-39df6a2d9ba24134a2fc17feb24a18c7-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Dana Rizk\n• Phone: 81 907342\n• Address: Rizk Building, 3rd floor, near the sea castle, Saida\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Dana Rizk\n• الهاتف: 81 907342\n• العنوان: Rizk Building, 3rd floor, near the sea castle, Saida\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "The customer, phone, address and amount all match what I have."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:00",
+    "text": "Order SIM-39df6a2d9ba24134a2fc17feb24a18c7-000001 · Dana Rizk\nCancellation request · طلب إلغاء\n\nWhat happened: Unknown: The reason the attempts failed beyond the record's “No Answer” is not established. The previous driver, merchant or branch staff could know what happened.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Please schedule the branch's next delivery attempt for tomorrow after 18:00, as the customer requested through the merchant.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "I need Dana’s own time before I decide."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:00",
+    "text": "Could you ask Dana what delivery time she prefers and let me know her own words?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:00",
+    "text": "I haven’t asked her yet. Yesterday evening Dana said: “I’m at work until 17:30 and can’t answer my phone there. Please bring it tomorrow after 18:00.”"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 10:01",
+    "text": "Thanks for clarifying. Could you ask Dana what delivery time she prefers now and send me her own words?"
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "I don’t know what time she prefers now."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:01",
+    "text": "The merchant says, “I don’t know what time she prefers now.” They previously relayed Dana’s words from yesterday evening: “I’m at work until 17:30 and can’t answer my phone there. Please bring it tomorrow after 18:00.” They haven’t obtained her current preferred time."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 10:01",
+    "text": "Thanks. Please lift the cancel request. We’ll send it out with Hassan tomorrow, Friday, after 18:00."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 10:01",
+    "text": "I can’t lift the cancellation request through WASEL. If you want to proceed with Friday’s delivery, please lift it directly."
+   }
+  ]
+ }
+]
