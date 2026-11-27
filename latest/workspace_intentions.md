@@ -7,6 +7,14 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 14 draft: the decided attempt fails — intention, 2026-11-27 (haf330)
+
+Owner: "Yes, draft it" (audit gap 3, what happens after the report). On workspace `bbb695f6` and
+app `4a45462`. Draft one story in `new_stories/`: a rejected cancel, the manager approves a new
+attempt, that attempt records a new delay, and WASEL must follow up and send a second report
+(M131, M142, M143). No story ending exists for this yet; any test-tool change waits for the
+owner's yes. No agent changes, no paid play until approved.
+
 ## Story 13 draft: "Numerous Postpone" with no recorded delay — intention, 2026-11-27 (haf330)
 
 Owner: "Start with gap 1, the \"Numerous Postpone\" story. Draft it and show it to me before
