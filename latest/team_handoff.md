@@ -14,8 +14,8 @@ Owner: "System-failure stories", "all good" for three outlines. App `869d57d` (t
 named people fail; never reach the played person), `expected.flag`; 3,185 tests pass. Story 1 saved
 (`new_stories/system-record-unreadable-at-start.json`, not played). **Moustafa:** owner rule M218
 (a due check during an outage is flagged, nothing assumed until the record reads) is not built;
-today three failed retries flag `wake_failed` and stop. Story 3 waits for it. Next: story 2
-(messages to the driver fail).
+today three failed retries flag `wake_failed` and stop. Story 3 waits for it. Story 2 saved too (`new_stories/system-driver-messages-fail.json`, not
+played).
 
 ## Owner rule: stories continue until resolved; Story 14 fixes; Stories 2–4 continued — 2026-11-27 (Moustafa)
 

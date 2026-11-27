@@ -969,6 +969,12 @@ cast; `approved: false`, not played). Record unreadable 10:15–10:40; offline s
 `company_read_failed` wakes (10:15, 10:30), first question 10:45. Invented: the phone off, the
 mother at the intercom, all times. Grounding: "No Answer" label; absence is the top cause (public).
 
+Story 2 saved, owner "Yes, save it": `new_stories/system-driver-messages-fail.json` (Tripoli cast;
+`approved: false`, not played; `decision_then_close` with `expected.flag` `send_outcome_unresolved`).
+Offline scripted probe: both messages to the driver marked not delivered, the flag set, no one
+waiting for the driver. Invented: the lift, the afternoon window, all times; a send failure has no
+company source (a generic system fault).
+
 ## Story 14 — The approved attempt fails — 2026-11-27 (haf330)
 
 Saved `new_stories/rejected-cancel-decided-attempt-fails.json` after the owner's "Yes, both" (the
