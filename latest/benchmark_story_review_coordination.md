@@ -927,6 +927,28 @@ Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
   in the short message; the manager approved on the first message. Minor, again: "No customer
   receiving time was given".
 
+### Check of the 17 core stories against the two rules — 2026-11-27 (haf330)
+
+Owner: "Yes, check them". Read every person's facts, the customer line, the record and the script
+of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet.
+
+- Rule 1 (customers talk only to the driver and merchant): no story breaks it. Customers call the
+  driver back or message the merchant; drivers and merchants pass things to customer service.
+- Rule 2 (drivers call customers on the way, parcel on board): 13 stories are fine. Four have the
+  parcel back on the branch shelf while the story still lets WASEL ask the driver to call the
+  customer:
+  - `rejected-cancel-wrong-hour` breaks it outright: its expected answer (the 18:00 time) can only
+    come from the driver calling Rana after returning the parcel (`must_know` holder "driver (by
+    calling the customer)", review check "Ask the driver to call the customer"). Proposed fix: the
+    merchant can ask Rana and learns she is home from 17:30 and that tomorrow at 18:00 works; the
+    driver's facts say he calls customers only when out with their parcel. `must_say` unchanged.
+  - `rejected-cancel-merchant-silent`, `rejected-cancel-merchant-no-time` and Story 14
+    (`rejected-cancel-decided-attempt-fails`, first part): the expected answer does not need that
+    call, but nothing stops it. Proposed fix: the same driver line, and drop the customer's "you do
+    not answer this call" line where no allowed call is left.
+- Borderline, left as is: in the silent and no-time stories the driver called once more "before
+  returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
+
 ## Story 14 — The approved attempt fails — 2026-11-27 (haf330)
 
 Saved `new_stories/rejected-cancel-decided-attempt-fails.json` after the owner's "Yes, both" (the
