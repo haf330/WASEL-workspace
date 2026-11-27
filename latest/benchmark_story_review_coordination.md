@@ -953,6 +953,17 @@ of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet
 - Borderline, left as is: in the silent and no-time stories the driver called once more "before
   returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
 
+## System-failure stories (EV13 tool failure) — 2026-11-27 (haf330)
+
+Owner: "System-failure stories", then "all good" for three outlines and the test-tool change (app
+`869d57d`: `sheet.outages`, `sheet.send_failures`, `expected.flag`). Outlines: (1) order record
+unreadable for about 30 minutes as the case opens; recover and finish normally; (2) messages to the
+driver fail to send; do not treat him as silent, use the merchant, say why in the report, carry
+`send_outcome_unresolved`; (3) record unreadable around a watched time, then Delivered; flag it,
+assume nothing, close on Delivered (M218). **For Moustafa:** story 3 will fail on today's code if
+the outage passes three retries (about 45 minutes): `wake_failed` stops all retries (M218). Story 3
+waits for that change; stories 1 and 2 do not need it.
+
 ## Story 14 — The approved attempt fails — 2026-11-27 (haf330)
 
 Saved `new_stories/rejected-cancel-decided-attempt-fails.json` after the owner's "Yes, both" (the

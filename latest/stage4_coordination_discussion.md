@@ -1,5 +1,16 @@
 # Stage 4 coordination discussion
 
+## M218 — a due check during a company outage is flagged, and nothing is assumed, 2026-11-27
+
+Owner (haf330), on the system-failure stories: "if wasel is watching for something and its time
+is due but the system is down, it should flag that to be seen on the dashboard but more
+importantly it should not assume anything until the system is back online and can see everything
+again". Not built. Today (app `869d57d`): a failed wake is retried after 15 minutes and only the
+third failure flags `wake_failed`, after which nothing is retried, so a case whose check falls in a
+longer outage stays flagged and never sees the step that follows. Open for the builder (agent side,
+Moustafa): flag at the first due check that cannot read the record, keep checking until the record
+reads again, then carry on from everything recorded meanwhile; whether the flag clears itself.
+
 ## M217 — a record difference always gets one possible cause, 2026-11-26
 
 Owner (Moustafa): "Yes, always offer one" (supersedes M216's "may offer"). For each

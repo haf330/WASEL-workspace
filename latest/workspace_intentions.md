@@ -72,6 +72,9 @@ reads can fail in story time windows (`sheet.outages`), messages to named people
 the operations doc. Claims `evaluation/session.py`, the simulator's order reads and the flag checks
 until this result is recorded. Story 3's expected behaviour is recorded for Moustafa (agent side).
 
+Result so far: app `869d57d` (outage windows, failing sends, `expected.flag`; 3,185 tests pass).
+Claim on the test tool released. M218 recorded for Moustafa. Stories drafted one at a time next.
+
 ## Benchmark dataset table — intention, 2026-11-27 (haf330)
 
 Owner: "yes that is perfect and should also be presented to moustafa whenever he tries to work on

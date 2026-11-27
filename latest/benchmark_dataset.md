@@ -26,7 +26,7 @@ audit. Moustafa and the owner should correct any row.
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
-| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 3 missing |
+| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 3 missing; test-tool change built (app `869d57d`), outlines approved, story 3 waits for M218 |
 | **Total** | **about 40** | **38** | **19** | 57 stories, 40 approved (drafts and stored counted together) |
 
 Other gaps:
