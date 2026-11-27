@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Story 12 draft: parcel waiting for a scheduled transfer — intention, 2026-11-27 (haf330)
+
+Owner: "we build the stories together following the same way he is building ... let's get to
+work on the first story". On workspace `dd4d2100` and app `215758d`. Draft one new story in
+`experiments/scorecard/new_stories/` for audit gap 2: a parcel past both 72-hour clocks because it
+waits on a transfer line for a transfer that runs every other day. The cause is an inference
+from the export (lateness varies by branch), not a company fact; the story says so. Story file
+only: no `WASEL/` edits, no agent fixes, no paid play until the owner approves the draft.
+Moustafa keeps the agent fixes; faults found here go to him as notes.
+
 ## Which benchmark stories are grounded in a real source — intention, 2026-11-26 (Moustafa)
 
 Owner: "yes check which stories are grounded" (outside search allowed). On workspace `85617991`
