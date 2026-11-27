@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-decided-attempt-fails/try-1": {
+  "verdict": "partly",
+  "notes": "haf330 session rating: handled the failed decided attempt as M143 (asked at once, second report, closed on Delivered). Faults: opened by asking the driver to call Jad before asking what happened; first report said the cause was unknown though both accounts explain it (morning attempts, phone silent at work); after the failure never asked the merchant, who had Jad's own new time; second report long with an irrelevant phone-silence bullet; closings to Elie in the third person (\"with Elie\")."
+ }
+}

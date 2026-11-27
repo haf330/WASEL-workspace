@@ -1,0 +1,6 @@
+{
+ "system-driver-messages-fail/try-1": {
+  "verdict": "no",
+  "notes": "haf330 session rating: handed the case to staff at once after the failed send and never asked the merchant (fixed by M219, see the replay)."
+ }
+}

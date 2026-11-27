@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## The 17 plays graded — 2026-11-27 (haf330)
+
+The owner reviewed four plays with the session, then said "continue the grading of the rest urself".
+Verdicts are in each run folder's `verdicts.json` and shown in `transcripts.md`: 5 yes, 10 partly,
+3 no (the M219 replay counts as one play). The main fault is the same across plays: WASEL does not
+reason about what it already knows. It asks template questions whose answers it already has, speaks
+of the person it is writing to in the third person, reports hedged "unknown" causes, and keeps
+messaging a driver whose messages it knows fail. Plays are not approvals; stories stay drafts.
+
 ## The 17 unapproved stories played once — 2026-11-27 (haf330)
 
 Owner: "run them". One Luna try each, six at a time, USD 0.19, 6.5 minutes, app `0c04f08`. 14 of 17
