@@ -946,6 +946,10 @@ of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet
     (`rejected-cancel-decided-attempt-fails`, first part): the expected answer does not need that
     call, but nothing stops it. Proposed fix: the same driver line, and drop the customer's "you do
     not answer this call" line where no allowed call is left.
+- Owner, same day: "the driver does not say this ... at any point, that's just how he operates so
+  if he is asked to call someone that is okay if it aligned with the story". Rule 2 is how a driver
+  normally works, not a line he says; being asked to call a customer is fine when it fits the
+  story. So the four stories above need no change; none edited.
 - Borderline, left as is: in the silent and no-time stories the driver called once more "before
   returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
 
@@ -969,6 +973,8 @@ later so note them". Check every existing story against this list later and add 
 1. Customers cannot contact Talabetak about orders; they only talk to the driver and the merchant.
 2. Drivers contact customers on the way, with the parcel on board. If a driver spoke to the
    customer, the parcel was with that driver, not at the branch.
+   This is how a driver works, not something he says; asked to call a customer, he may, when it
+   fits the story (owner, 2026-11-27).
 
 ## Arabizi plan changed — 2026-11-27 (haf330)
 
