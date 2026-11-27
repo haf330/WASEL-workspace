@@ -55,6 +55,15 @@ row); report-only stories stay but get less emphasis (owner: not a full ditch). 
 change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
+## Build M219: a failed send does not stop the case — intention, 2026-11-27 (haf330)
+
+Owner: "let's solve this ourselves do not wait for moustafa" (M219, "Keep working"). On workspace
+`d3d99c3a` and app `0c04f08`. Change what WASEL is told when a message to one person cannot be
+delivered, so it carries on with the others and says why in any report; the flag for staff stays.
+General wording, not fitted to the story. Offline tests, then one paid Luna replay of
+`system-driver-messages-fail` (about USD 0.01). Claims `investigation/progress.py` and the failed-send
+wording until this result is recorded.
+
 ## One Luna try of the 17 unapproved stories — intention, 2026-11-27 (haf330)
 
 Owner: "run them" (17 unapproved stories in `new_stories/`, one try each, six at a time; estimate
