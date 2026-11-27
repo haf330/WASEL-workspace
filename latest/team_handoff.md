@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner direction: every story judges what WASEL suggested — 2026-11-27 (Moustafa)
+
+Owner: in every story, and in the manager-cycle stories above all, we care about what WASEL
+suggested to the manager. Today no story has a field for it: only 7 of the 38 app stories
+mention a suggestion, as a free-text line in their ending notes, and nothing checks it; the
+drafts' `benchmark` block has accepted endings and `not_accepted` lines but no "good and bad
+suggestion" entry. Suggestion faults were so far found by reading transcripts (M195, M210).
+Recorded only; the field and its check are for the owner to settle before any story changes.
+[Intention](workspace_intentions.md)
+
 ## Owner direction: report-only stories are the biggest gap — 2026-11-27 (Moustafa)
 
 Owner: stories that end at the first report to the manager are unrealistic, as if the agent's job

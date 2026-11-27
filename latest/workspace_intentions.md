@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Every story judges WASEL's suggestion — intention, 2026-11-27 (Moustafa)
+
+Owner: "in these stories (and every story) we care about what wasel suggested". Recorded only;
+no story, grader or `WASEL/` change, no paid calls. Finding: the suggestion is judged by reading
+transcripts, not by any story field or check. Proposal for the owner: each story states what a
+good suggestion is and which suggestions are not acceptable (as `not_accepted` already does for
+endings), and the manager-cycle stories add what WASEL suggests after each new instruction or
+failure. Open: field wording, whether it gates pass or only informs (owner).
+
 ## Manager-centric stories; report-only stories lose weight — intention, 2026-11-27 (Moustafa)
 
 Owner direction: stories that end at the first report to the manager are not realistic. They
