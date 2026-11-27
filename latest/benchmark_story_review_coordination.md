@@ -953,6 +953,29 @@ of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet
 - Borderline, left as is: in the silent and no-time stories the driver called once more "before
   returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
 
+## Cutting to about 40 — proposal, 2026-11-27 (haf330)
+
+Owner: "Pick variants to reach 40". 55 now; EV13 aims at about 14 normal and 15 edge plus the other
+kinds. Kept: every grounded story, the attacks, unclear, long-running and system-failure stories,
+the two hard edge stories WASEL can solve alone, Story 10 (owner-approved), Stories 13–15. Cut
+first: weak stories whose company question is open, then a partly story whose skill and trigger a
+kept story already tests. Proposed cuts (13; leaves 42, 43 with system-failure story 3):
+
+- Normal (6): `d5-delay-holder-cannot-act-manager-decides` (weak), `self-new-time-once` (like
+  `self-home-after-five`), `self-wrong-entrance` (like `self-merchant-confirms-details`),
+  `delay-old-pin-changed-address` (address change, like `twin-wrong-entrance-address-change`),
+  `self-handover-later-today` (like `d5-clock-branch-handover`), `d5-cancellation-branch-holder`
+  (customer away on a cancel, like Story 13 and `rejected-cancel-wrong-hour`).
+- Edge (7): `phone-driver-used-old-number` (weak; driver dialling error is in
+  `edge-misdialled-number-delay`), `phone-merchant-gave-wrong` (merchant typo is in
+  `d5-delay-number-needs-change`), `clock-branch-staff-silent` (weak, T009), 
+  `delay-old-pin-merchant-silent` (silence is in `d5-delay-holder-silent`), `cannot-be-determined`
+  (disputed accounts are in `refused-both-firm`), `price-accounts-conflict` (price is in two
+  grounded stories), `merchant-has-not-spoken-to-customer` (return fee, T004 open).
+
+Proposed handling: move cut stories to an "extra" folder that can still be played but is not
+counted, rather than dropping them.
+
 ## Near-duplicate stories — proposal, 2026-11-27 (haf330)
 
 Owner: "Trim near-duplicates". Rule used: two stories are near-duplicates when they have the same
