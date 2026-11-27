@@ -55,6 +55,14 @@ row); report-only stories stay but get less emphasis (owner: not a full ditch). 
 change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
+## System-failure stories — intention, 2026-11-27 (haf330)
+
+Owner: "System-failure stories" (EV13: 3 tool-failure stories, needing a small simulator change
+shown to the owner first). On workspace `84710f11` and app `5ea7f65`. First read how WASEL handles
+a failing company read or message send, then propose the simulator change and three plain
+stories to the owner. No app edits until the owner approves the change; no agent changes; no paid
+runs.
+
 ## Benchmark dataset table — intention, 2026-11-27 (haf330)
 
 Owner: "yes that is perfect and should also be presented to moustafa whenever he tries to work on
