@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner direction: more realistic stories, store approved ones, no play without telling — 2026-11-27 (Moustafa)
+
+Owner: "let's focus on creating more realistic stories (and inform me about them)"; reviewed,
+approved, realistic and valuable stories "should be stored not drafted"; "before playing anything
+i want to be aware". Of the 19 drafts only Story 10 has `approved: true`. Where approved stories
+are stored, and which, is being settled with the owner. Moustafa's sessions now ask before every
+play, even within the cost limit. The two WASEL faults seen twice are not being fixed for now.
+
 ## Story 15 played once: the manager picks another option — 2026-11-27 (Moustafa)
 
 Owner: "A, yes, yes, yes". Decided: a suggestion on a story's unacceptable list makes the verdict
