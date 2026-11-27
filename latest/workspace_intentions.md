@@ -55,6 +55,13 @@ row); report-only stories stay but get less emphasis (owner: not a full ditch). 
 change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
+## One Luna try of the 17 unapproved stories — intention, 2026-11-27 (haf330)
+
+Owner: "run them" (17 unapproved stories in `new_stories/`, one try each, six at a time; estimate
+about USD 0.40, at most about USD 0.85). On workspace `f513442c` and app `0c04f08`. Each story in its
+own process and output folder; transcripts to `experiments/scorecard/runs/2026-11-27-drafts/`.
+Faults found go to the review notes for Moustafa; no agent or story changes; no approvals.
+
 ## Cut the story set to about 40 — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, cut all 13" (list in `benchmark_story_review_coordination.md`, "Cutting to about 40").
