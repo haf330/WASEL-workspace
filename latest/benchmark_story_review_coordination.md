@@ -964,6 +964,7 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and stopped; it never asked the merchant, who knew the customer's afternoon window. Ended open,
    no report. Open question for the owner: keep working with the others while staff fix the send
    (the story's expectation), or hand off at once (what WASEL did).
+   Owner: "Keep working" (M219); the agent change is for Moustafa.
 2. `rejected-cancel-complete-reason-fast-report` (Story 16): the manager decided "Please lift the
    cancel request. We'll send it out with Hassan tomorrow, Friday, after 18:00." WASEL answered "I
    can't lift the cancellation request through WASEL. If you want to proceed with Friday's

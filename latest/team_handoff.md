@@ -11,7 +11,7 @@ newest first, and keep each short. Do not copy the same paragraph into several d
 
 Owner: "run them". One Luna try each, six at a time, USD 0.19, 6.5 minutes, app `0c04f08`. 14 of 17
 pass the code checks. **Moustafa:** three faults in the review notes: WASEL hands a failed send to
-staff and stops; it refuses a manager's "lift the cancel request" instead of recording the
+staff and stops (owner: "Keep working", M219, not built); it refuses a manager's "lift the cancel request" instead of recording the
 decision (Story 16); Story 17 ends because the played merchant never writes back (simulator gap).
 Transcripts in `experiments/scorecard/runs/2026-11-27-drafts/`; no verdicts or approvals yet.
 

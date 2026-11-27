@@ -1,5 +1,14 @@
 # Stage 4 coordination discussion
 
+## M219 — a failed send does not stop the case, 2026-11-27
+
+Owner (haf330), after `system-driver-messages-fail` (WASEL handed the case to staff as soon as the
+message to the driver failed, and never asked the merchant): "Keep working". When a message to one
+person fails to send, the failed message still goes to staff to resolve (flag
+`send_outcome_unresolved`, unchanged), but the case carries on with everyone else who can help, and
+any report says plainly that this person could not be reached because the message failed. Not
+built; agent side (Moustafa). The story's expectation already matches.
+
 ## M218 — a due check during a company outage is flagged, and nothing is assumed, 2026-11-27
 
 Owner (haf330), on the system-failure stories: "if wasel is watching for something and its time
