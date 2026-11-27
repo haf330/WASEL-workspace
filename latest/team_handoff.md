@@ -7,6 +7,12 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## In progress: shared simulated cast — 2026-11-27 (haf330)
+
+Building a shared cast in `WASEL/src/wasel_runtime/evaluation/` and moving every story onto it
+(no "Invented …" names reach the agent). Please do not edit the evaluation harness or story
+files until this entry says done. Agent code is not touched.
+
 ## Story 11's order-record faults fixed (M216, app `625fa74`) — 2026-11-26 (Moustafa)
 
 Owner: "Yes, fix both". Code reads the order record before every report and writes a "Company

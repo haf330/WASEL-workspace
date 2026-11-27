@@ -7,6 +7,16 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Shared simulated cast for all stories — intention, 2026-11-27 (haf330)
+
+Owner: "yes let's build it" (a shared cast of branches, managers, staff, drivers, merchants and
+customers, read the way the agent reads normal cases), then one Sonnet 5.5 agent per story at
+medium effort to clean and move each story onto it. On workspace `3c6bf8b7` and app `215758d`.
+App: a cast file and its use in `wasel_runtime/evaluation/` (holders, order details, contacts,
+branch settings), with tests and README; stories in the app and in `new_stories/` lose
+test-looking text the agent or played people see. No agent prompt or behaviour changes, no paid
+runs. Claims `wasel_runtime/evaluation/` and the story files until this entry's result is recorded.
+
 ## Story 12 draft: parcel waiting for a scheduled transfer — intention, 2026-11-27 (haf330)
 
 Owner: "we build the stories together following the same way he is building ... let's get to
