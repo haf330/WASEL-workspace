@@ -55,6 +55,13 @@ row); report-only stories stay but get less emphasis (owner: not a full ditch). 
 change, no `WASEL/` edits, no paid calls. Open: how much weight the report-only stories keep (owner).
 Next: the first manager-cycle story, number to follow the table (12 to 14 are taken).
 
+## Near-duplicate stories to drop — intention, 2026-11-27 (haf330)
+
+Owner: "Trim near-duplicates" (EV13: the owner approves each drop). On workspace `4ed7de91` and app
+`869d57d`. Read-only comparison of the stories that look alike in `benchmark_dataset.md`, then a
+list of proposed drops with reasons. Nothing moved or deleted without the owner's yes for each; a
+drop moves the file to a `dropped` folder (reversible), never deletes it.
+
 ## System-failure stories — intention, 2026-11-27 (haf330)
 
 Owner: "System-failure stories" (EV13: 3 tool-failure stories, needing a small simulator change
