@@ -14,6 +14,9 @@ drafts once each with the agent on `openai/gpt-6.2-sol` (same prompts and limits
 ignored settings copy), six at a time, estimate about USD 3.50. Played people and story files
 unchanged. Then compare with the Luna verdicts and record the result. Workspace `9fb93da7`, app `fcdfaa5`.
 
+Result: done, USD 2.63. Sol 7 yes, 9 partly, 1 no (Luna 5, 9, 3); the same message faults remain
+on both models. Recorded in the review notes and handoff.
+
 ## Every story continues past the report and the decision — intention, 2026-11-27 (Moustafa)
 
 Owner, reviewing Stories 1 to 4: "stories can't just naively end on a unfollowed up decision or a
