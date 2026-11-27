@@ -17,6 +17,10 @@ hours after. The cause is invented; grounding notes go in
 `benchmark_story_review_coordination.md`. Story file and notes only: no `WASEL/` edits, no agent
 fixes, no paid play until the owner approves.
 
+Result: owner "Yes, save it" on the third draft; saved
+`new_stories/rejected-cancel-held-at-customer-request.json` (offline check OK; not played,
+`approved: false`). The owner's realism rules for all stories are in the review notes.
+
 ## Shared simulated cast for all stories — intention, 2026-11-27 (haf330)
 
 Owner: "yes let's build it" (a shared cast of branches, managers, staff, drivers, merchants and

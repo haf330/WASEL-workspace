@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 13 saved: "Numerous Postpone" with no recorded delay — 2026-11-27 (haf330)
+
+Owner: "Yes, save it". `new_stories/rejected-cancel-held-at-customer-request.json` (real pattern D,
+audit gap 1): the merchant asked twice to hold the parcel while the customer was away, the branch
+cancelled, the merchant rejected; expected ending `decision_then_close`. Offline check OK; not
+played. New owner realism rules to apply to all stories later (customers talk only to driver and
+merchant; drivers call customers on the way, parcel on board) are in
+`benchmark_story_review_coordination.md`. Next: gap 2 (Arabizi versions), then gap 3.
+
 ## Shared simulated cast done — 2026-11-27 (haf330)
 
 App `4a45462`: every story plays with one shared made-up cast in

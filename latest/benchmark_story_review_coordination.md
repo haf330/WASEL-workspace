@@ -927,6 +927,28 @@ Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
   in the short message; the manager approved on the first message. Minor, again: "No customer
   receiving time was given".
 
+## Owner's realism rules for every story — 2026-11-27 (haf330)
+
+Owner, while reviewing Story 13: "these notes i am giving now are to be applied to all stories too
+later so note them". Check every existing story against this list later and add new rules here.
+
+1. Customers cannot contact Talabetak about orders; they only talk to the driver and the merchant.
+2. Drivers contact customers on the way, with the parcel on board. If a driver spoke to the
+   customer, the parcel was with that driver, not at the branch.
+
+## Story 13 — Cancel for "Numerous Postpone" with no recorded delay — 2026-11-27 (haf330)
+
+Saved `new_stories/rejected-cancel-held-at-customer-request.json` after the owner's "Yes, save it"
+(`approved: false` until played and approved for the set; not played). Audit gap 1, real pattern D.
+Grounding: the record (Request Cancel "Numerous Postpone", delay count 0, no driver step, held at
+the branch) and the follow-through timing (Picked Up two hours after the decision, Delivered three
+hours later) come from pattern D; the deck flow gives the rejected cancel and the branch's retry.
+Assumed: that pattern D was a rejected cancel (never confirmed, M21), and that a merchant can ask
+the company to hold a parcel through customer service (fits the deck's coordination, no source).
+Invented: the customer travelling, the two holds, the 12:00 time. Two earlier drafts were dropped
+for breaking rules 1 and 2 above (customer phoning the branch; driver calling before loading).
+Open: WASEL may be unable to tell from the record alone that no driver is involved.
+
 ## Story 12 — Parcel waiting for a scheduled transfer — 2026-11-27 (haf330)
 
 Draft `new_stories/clock-waiting-scheduled-transfer.json` (unapproved, not played) for audit gap 2.
