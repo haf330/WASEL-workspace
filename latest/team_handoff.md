@@ -7,6 +7,17 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Benchmark dataset table — 2026-11-27 (haf330)
+
+Owner: "yes that is perfect and should also be presented to moustafa". **Moustafa: read
+`latest/benchmark_dataset.md` before any story work** (also pointed to from `AGENTS.md`). It lists
+all 56 stories (38 app, 18 drafts; 39 approved) by kind, skill, grounding, ending and approval,
+against the EV13 plan of about 40. Kinds and skills were assigned by this session and need your
+and the owner's check. Main gaps: no tool-failure stories (3 planned), 1 more long-running, no
+`benchmark` block on the 38 app stories, all 16 app cancellation stories still end in a plain
+report (M190), near-duplicates to trim. Also: the realism-rule check found no story to change
+once the owner clarified rule 2 (how a driver works, not a line he says).
+
 ## Story 14 saved: the approved attempt fails — 2026-11-27 (haf330)
 
 Owner: "Yes, both". `new_stories/rejected-cancel-decided-attempt-fails.json` (audit gap 3, Jounieh

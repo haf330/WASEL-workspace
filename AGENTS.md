@@ -1,5 +1,14 @@
 # WASEL workspace instructions
 
+## Read first: benchmark stories (owner, 2026-11-27)
+
+Before writing, dropping, approving or playing any scorecard story, read
+`latest/benchmark_dataset.md` (every story's kind, skill, grounding, ending and approval, and the
+gaps against the EV13 plan) and the owner's realism rules in
+`latest/benchmark_story_review_coordination.md`. Each new story should fill a listed gap; update
+the table in the same commit. Owner: "should also be presented to moustafa whenever he tries to
+work on this".
+
 ## Read first: living documents shortened on 2026-11-15
 
 haf330 moved every dated entry of `latest/team_handoff.md`, `workspace_intentions.md`,

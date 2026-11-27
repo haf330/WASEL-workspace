@@ -15,6 +15,9 @@ dataset kind (EV13), skill (EV2), grounding level (audit), trigger, expected end
 and the gaps against the EV13 plan; kinds are proposed where no one recorded them. A pointer in
 `AGENTS.md` and the handoff so Moustafa's sessions read it before story work. No story or app edits.
 
+Result: `latest/benchmark_dataset.md` (56 stories, gaps against EV13), pointer in `AGENTS.md` and
+the handoff. Kinds and skills proposed, awaiting review. No story or app edits.
+
 ## Check the 17 core stories against the owner's realism rules — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, check them". On workspace `ffb987f9` and app `5ea7f65`. Read-only review of the 11
