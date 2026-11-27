@@ -1186,3 +1186,25 @@ Delivered`:
   (a manager task); the merchant returns "Friday at 18:00"; the manager approves; Delivered. Risk:
   WASEL may ask the merchant to get a time before the report, so the task path would not run.
 Workspace tools `transcripts.py` and `make_sheet.py` print per-report points.
+
+### Story 14 played once after the continuation — 2026-11-27 (Moustafa)
+
+[Play](../experiments/scorecard/runs/2026-11-27-story14-second-decision/transcripts.md) on app
+`2f1149c` (owner: "Play Story 14 once"): 17 calls, all Luna, USD 0.0126, verdict **no**. It never
+reached the second decision. The new checks did their job: `ending`, `reports` ("1 reports, 0
+decided") and `closed_on` failed.
+- **Story sheet faults (mine, fixed after the play, not replayed):** the manager took the no-time
+  branch although the report gave "after 17:00, when the merchant says Jad is home", and "reply to
+  each report once" stopped him answering WASEL's answer to his own request; the case then waited
+  with nothing pending and the run ended. Now: a time passed on by the merchant or driver counts,
+  and he decides once WASEL gives what he asked for. The driver's facts now say his latest attempt
+  was Wednesday's (he answered "I don't know about a latest attempt").
+- **WASEL faults (recorded, not fixed):**
+  1. The driver's answer contradicted the record and WASEL did not follow it up. Same family as
+     "the driver is not asked about the earlier attempts" (Stories 9, 15): now three stories.
+  2. The report says the cause is unknown although the merchant's account (phone on silent at work
+     in the mornings) and the record's 10:50 and 11:05 explain it (Story 15 too): two stories.
+  3. New, first sighting: after answering a manager's task WASEL leaves no reminder or check, so a
+     manager who never answers leaves the case waiting with nothing due.
+- **Suggestion:** "Have the branch schedule another attempt after 17:00, when the merchant says Jad
+  is home." Not on the unacceptable list; short of the good one (no day, no driver window).

@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-decided-attempt-fails/try-1": {
+  "verdict": "no",
+  "notes": "First play after the continuation, app 2f1149c. 17 calls, all openai/gpt-6-luna; USD 0.0126 (agent 0.0119, people 0.0007). Never reached the tested part: the run ended at the first report. Story sheet faults (fixed after the play, not replayed): the manager took the no-time branch ('Send it out once you tell me a time') although the report gave 'after 17:00, when the merchant says Jad is home', and his 'reply to each report once' let him ignore WASEL's answer to his own request, so the case waited with no pending check and the runner stopped. The played driver also answered 'I don't know about a latest attempt' despite his two recorded attempts. WASEL faults (recorded, not fixed): it did not follow up the driver's answer, which contradicted the record; the report says the cause is unknown although the merchant said Jad's phone is on silent at work in the mornings and the record shows both attempts at about 11:00; after answering the manager's task it left no reminder or check, so a manager who never answers leaves the case waiting. Suggestion: 'Have the branch schedule another attempt after 17:00, when the merchant says Jad is home.' Close to the good one (no day, no driver window, cancel request not named); not on the unacceptable list."
+ }
+}

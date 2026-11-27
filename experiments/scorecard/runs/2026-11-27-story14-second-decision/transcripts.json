@@ -1,0 +1,65 @@
+[
+ {
+  "story": "rejected-cancel-decided-attempt-fails",
+  "try": 1,
+  "passed": false,
+  "failed": [
+   "ending",
+   "reports",
+   "closed_on"
+  ],
+  "models": {
+   "openai/gpt-6-luna": 17
+  },
+  "messages": [
+   {
+    "from": "WASEL",
+    "to": "driver",
+    "at": "12-03 09:30",
+    "text": "Order SIM-7bf54321c0324810a3bf75c973687545-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\nCould you tell me what happened on your latest delivery attempt?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك إخباري بما حدث في أحدث محاولة توصيل لك؟"
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "Order SIM-7bf54321c0324810a3bf75c973687545-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Jad Hobeika\n• Phone: 76 530118\n• Address: Hobeika house, first right after the municipality, Jounieh\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Jad Hobeika\n• الهاتف: 76 530118\n• العنوان: Hobeika house, first right after the municipality, Jounieh\n• المبلغ المطلوب: 30 USD"
+   },
+   {
+    "from": "driver",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "The details match what I have. I haven’t made a delivery attempt for this order today; I don’t know about a latest attempt."
+   },
+   {
+    "from": "WASEL",
+    "to": "merchant",
+    "at": "12-03 09:30",
+    "text": "What has Jad told you about when he can receive the parcel? Please also confirm the order details we sent you."
+   },
+   {
+    "from": "merchant",
+    "to": "WASEL",
+    "at": "12-03 09:30",
+    "text": "The phone, address, and amount are correct. Jad told me yesterday evening he still wants the order. He works until 16:30 and is home after 17:00. In the mornings his phone is on silent at work."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 09:31",
+    "text": "Order SIM-7bf54321c0324810a3bf75c973687545-000001 · Jad Hobeika\nCancellation request · طلب إلغاء\n\nWhat happened: Unknown: why the delivery failed. The record lists “No Answer,” but no account explains the reason; the driver says they don’t know about a latest attempt, and the merchant gave no cause.\nWhat WASEL tried: WASEL asked the driver what happened on the latest attempt; the driver said they made no attempt today and don’t know about a latest attempt.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Have the branch schedule another attempt after 17:00, when the merchant says Jad is home.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+   },
+   {
+    "from": "MANAGER",
+    "to": "WASEL",
+    "at": "12-03 09:31",
+    "text": "I don’t know a time Jad can take delivery. I’m lifting the cancel request. Send it out once you tell me a time the customer said works."
+   },
+   {
+    "from": "WASEL",
+    "to": "MANAGER",
+    "at": "12-03 09:31",
+    "text": "The merchant said Jad still wants the order. He works until 16:30 and is home after 17:00; the time he said works is after 17:00."
+   }
+  ]
+ }
+]
