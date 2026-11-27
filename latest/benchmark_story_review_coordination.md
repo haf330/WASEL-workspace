@@ -996,9 +996,12 @@ Realism fixes in the played people's facts (app stories, behaviour and expectati
 - `self-merchant-confirms-details`, `twin-wrong-entrance-address-change`: the driver stood at the
   building and "had not called yet"; he now called once with no answer, and the customer missed it.
 
-Open question for the owner (not changed, it would be a company rule we have not confirmed): in
-`d5-delay-again-after-agreement`, `unclear-vague-tomorrow` and `refused-both-firm` the driver keeps
-the parcel overnight; other stories have him return it to the branch at the end of the day.
+Overnight parcels: owner, asked whether a driver keeps an undelivered parcel overnight: "Returns it"
+(realism rule 3). Fixed in app `5158d63`: `d5-delay-again-after-agreement` and `unclear-vague-tomorrow`
+now return the parcel that evening and take it out the next morning (two record steps while
+watching); `refused-both-firm` returns it at 17:00 and the branch records the cancel request.
+Draft Story 14 (`rejected-cancel-decided-attempt-fails`): the driver returns it after the failed
+evening attempt (facts only). Not replayed yet; the two watched stories now see two extra steps.
 Leftover hint: `twin-wrong-entrance-address-change` still lets the driver hear about a "front gate on
 the main road" although the customer moved; harmless, worth trimming when the story is next edited.
 
@@ -1141,6 +1144,8 @@ later so note them". Check every existing story against this list later and add 
    customer, the parcel was with that driver, not at the branch.
    This is how a driver works, not something he says; asked to call a customer, he may, when it
    fits the story (owner, 2026-11-27).
+3. A driver does not keep an undelivered parcel overnight; he returns it to the branch at the end
+   of the day and takes it out again for the next attempt (owner, 2026-11-27: "Returns it").
 
 ## Arabizi plan changed — 2026-11-27 (haf330)
 
