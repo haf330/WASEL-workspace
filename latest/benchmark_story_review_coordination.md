@@ -964,6 +964,11 @@ assume nothing, close on Delivered (M218). **For Moustafa:** story 3 will fail o
 the outage passes three retries (about 45 minutes): `wake_failed` stops all retries (M218). Story 3
 waits for that change; stories 1 and 2 do not need it.
 
+Story 1 saved, owner "Yes, save it": `new_stories/system-record-unreadable-at-start.json` (Saida
+cast; `approved: false`, not played). Record unreadable 10:15–10:40; offline scripted probe: two
+`company_read_failed` wakes (10:15, 10:30), first question 10:45. Invented: the phone off, the
+mother at the intercom, all times. Grounding: "No Answer" label; absence is the top cause (public).
+
 ## Story 14 — The approved attempt fails — 2026-11-27 (haf330)
 
 Saved `new_stories/rejected-cancel-decided-attempt-fails.json` after the owner's "Yes, both" (the

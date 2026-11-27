@@ -7,6 +7,16 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## System-failure stories started — 2026-11-27 (haf330)
+
+Owner: "System-failure stories", "all good" for three outlines. App `869d57d` (test tool only):
+`sheet.outages` (order record unreadable in story time windows), `sheet.send_failures` (messages to
+named people fail; never reach the played person), `expected.flag`; 3,185 tests pass. Story 1 saved
+(`new_stories/system-record-unreadable-at-start.json`, not played). **Moustafa:** owner rule M218
+(a due check during an outage is flagged, nothing assumed until the record reads) is not built;
+today three failed retries flag `wake_failed` and stop. Story 3 waits for it. Next: story 2
+(messages to the driver fail).
+
 ## Owner rule: stories continue until resolved; Story 14 fixes; Stories 2–4 continued — 2026-11-27 (Moustafa)
 
 Owner: stories continue until the case is resolved unless a stop is explicitly justified; neither

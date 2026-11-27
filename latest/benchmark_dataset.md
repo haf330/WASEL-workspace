@@ -26,7 +26,7 @@ audit. Moustafa and the owner should correct any row.
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
-| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 3 missing; test-tool change built (app `869d57d`), outlines approved, story 3 waits for M218 |
+| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 1 drafted (`system-record-unreadable-at-start`), 2 to go; test-tool change built (app `869d57d`), story 3 waits for M218 |
 | **Total** | **about 40** | **38** | **19** | 57 stories, 40 approved (drafts and stored counted together) |
 
 Other gaps:
@@ -70,6 +70,7 @@ clock story whose expected answer is a report.
 
 | Story | Where | Kind | Skill | Grounding | Trigger | Expected ending | Approved | Benchmark block | Similar |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `system-record-unreadable-at-start` | draft | tool failure | 1 solve without manager | Partly* | delay | watch_then_close | no | yes |  |
 | `address-vague` | app | normal | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no |  |
 | `d5-cancellation-branch-holder` | app | normal | 2 cause of a cancellation | Partly | rejected cancel | report | yes | no |  |
 | `d5-clock-branch-handover` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | no |  |
