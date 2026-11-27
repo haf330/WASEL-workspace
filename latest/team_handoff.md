@@ -7,6 +7,18 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 15 played once: the manager picks another option — 2026-11-27 (Moustafa)
+
+Owner: "A, yes, yes, yes". Decided: a suggestion on a story's unacceptable list makes the verdict
+no (no grader change); stories state it in `benchmark.suggestion` (`good`, `not_accepted`, per
+report); new stories are played once and WASEL is fixed only for faults seen in two or more
+stories. Story 15 (`new_stories/rejected-cancel-manager-picks-saturday.json`): one Luna play on app
+`5ea7f65`, USD 0.0108, every check passed, verdict **partly**. The manager's change was recorded
+and passed on correctly; the investigation skipped the driver's account and the report missed the
+cause. Two faults now seen twice wait for the owner. A second decision or a changed mind needs a
+simulator change (the played manager answers the first report only). No `WASEL/` edits.
+[Notes](benchmark_story_review_coordination.md#story-15--the-manager-picks-another-option--2026-11-27-moustafa)
+
 ## Owner direction: every story judges what WASEL suggested — 2026-11-27 (Moustafa)
 
 Owner: in every story, and in the manager-cycle stories above all, we care about what WASEL

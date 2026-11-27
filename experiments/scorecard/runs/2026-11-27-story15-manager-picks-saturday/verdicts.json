@@ -1,0 +1,6 @@
+{
+ "rejected-cancel-manager-picks-saturday/try-1": {
+  "verdict": "partly",
+  "notes": "First play, app 5ea7f65. 17 calls, all openai/gpt-6-luna; USD 0.0108 (agent 0.0099, people 0.0009); every code check passed; closed on Delivered on Saturday. After the decision: correct. The manager's reply was recorded as a change (state 'changed'), and the merchant, driver and branch staff were told the manager's plan (Saturday morning 09:00-12:00, cancel request lifted), never WASEL's own suggestion. Before the decision: weak. WASEL never asked the driver what happened on the two attempts (the cancellation's first question, skipped as in Story 9) and never asked when he can deliver. The report says nobody explained the attempts, although the merchant said Sara sleeps in the mornings with her phone off and the attempts were at about 11:00; it leaves out that she still wants the order (must_say 1 missed). Suggestion: 'Schedule the next attempt during one of Sara's reported receiving windows: weekdays from 16:30 to 20:00, or Saturday or Sunday.' Not on the unacceptable list, so it does not fail the story, but short of the good one: no driver limit, no concrete day, no lifting of the cancel request. Minor: the driver's closing names him in the third person ('Hadi's Saturday morning run'), as in the first M216 replay of Story 11, and does not ask him to act."
+ }
+}

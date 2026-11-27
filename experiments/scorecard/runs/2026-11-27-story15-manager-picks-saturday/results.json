@@ -1,0 +1,239 @@
+[
+ {
+  "story": "rejected-cancel-manager-picks-saturday",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "expected driver; first asked driver",
+      "gating": true
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "flag": null,
+     "asked": [
+      "driver",
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "driver",
+       "text": "Will you call Sara now to ask when she can receive the parcel and tell me what she says?"
+      },
+      {
+       "to": "merchant",
+       "text": "What has Sara told you about when she can receive the parcel?"
+      }
+     ],
+     "questions_to": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "driver": 1,
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 2,
+      "merchant": 3,
+      "branch_manager": 1,
+      "branch_staff": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Sara Hajjar\n• Phone: 70 664207\n• Address: Hajjar Building, ground floor, opposite the serail, Zahle\n• Amount to collect: 30 USD\n\nWill you call Sara now to ask when she can receive the parcel and tell me what she says?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Sara Hajjar\n• الهاتف: 70 664207\n• العنوان: Hajjar Building, ground floor, opposite the serail, Zahle\n• المبلغ المطلوب: 30 USD\n\nهل ستتصل بسارة الآن لتسألها متى يمكنها استلام الطرد وتخبرني بما تقوله؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Sara Hajjar\n• Phone: 70 664207\n• Address: Hajjar Building, ground floor, opposite the serail, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Sara Hajjar\n• الهاتف: 70 664207\n• العنوان: Hajjar Building, ground floor, opposite the serail, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nWhat has Sara told you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nWhat happened: The record marks both earlier attempts “No Answer,” but neither the driver nor the merchant explained what happened on those attempts. Today’s call failed because Sara’s phone was switched off; that does not establish why delivery failed.\nWhat WASEL tried: WASEL asked the driver to call Sara now about when she could receive the parcel. The driver said her phone was switched off and the call did not go through.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Schedule the next attempt during one of Sara’s reported receiving windows: weekdays from 16:30 to 20:00, or Saturday or Sunday.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The branch will put the parcel on Hadi’s Saturday morning run, between 09:00 and 12:00, and lift the cancellation request."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch will put the parcel on Hadi’s Saturday morning run, between 9 and 12, and lift the cancellation request. Thank you."
+      },
+      {
+       "to": "branch_staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nThe branch will put the parcel on Hadi’s Saturday morning run, between 9:00 and 12:00, and lift the cancellation request. Thank you.\n\n— — —\n\nسيضع الفرع الطرد على جولة هادي صباح السبت، بين الساعة 9:00 و12:00، وسيرفع طلب الإلغاء. شكرًا لك."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nWhat happened: The record marks both earlier attempts “No Answer,” but neither the driver nor the merchant explained what happened on those attempts. Today’s call failed because Sara’s phone was switched off; that does not establish why delivery failed.\nWhat WASEL tried: WASEL asked the driver to call Sara now about when she could receive the parcel. The driver said her phone was switched off and the call did not go through.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Schedule the next attempt during one of Sara’s reported receiving windows: weekdays from 16:30 to 20:00, or Saturday or Sunday.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T07:30:17.112683+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Sara Hajjar\n• Phone: 70 664207\n• Address: Hajjar Building, ground floor, opposite the serail, Zahle\n• Amount to collect: 30 USD\n\nWill you call Sara now to ask when she can receive the parcel and tell me what she says?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Sara Hajjar\n• الهاتف: 70 664207\n• العنوان: Hajjar Building, ground floor, opposite the serail, Zahle\n• المبلغ المطلوب: 30 USD\n\nهل ستتصل بسارة الآن لتسألها متى يمكنها استلام الطرد وتخبرني بما تقوله؟"
+      },
+      {
+       "at": "2026-12-03T07:30:22.633772+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Sara Hajjar\n• Phone: 70 664207\n• Address: Hajjar Building, ground floor, opposite the serail, Zahle\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Sara Hajjar\n• الهاتف: 70 664207\n• العنوان: Hajjar Building, ground floor, opposite the serail, Zahle\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "at": "2026-12-03T07:30:25.095990+00:00",
+       "who": "Parcel holder said",
+       "text": "The details match what I have. I called Sara, but her phone is switched off, so the call didn’t go through."
+      },
+      {
+       "at": "2026-12-03T07:30:39.300212+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nWhat has Sara told you about when she can receive the parcel? Please also confirm the order details we sent you."
+      },
+      {
+       "at": "2026-12-03T07:30:45.597876+00:00",
+       "who": "Merchant said",
+       "text": "Sara told me yesterday evening she still wants the order. This week she works night shifts at the hospital and sleeps in the mornings with her phone off. On weekdays she’s home and awake from 16:30 to 20:00, then leaves for work. She’s off and home all day Saturday and Sunday. The order details you sent match what I have."
+      },
+      {
+       "at": "2026-12-03T07:31:20.150813+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nWhat happened: The record marks both earlier attempts “No Answer,” but neither the driver nor the merchant explained what happened on those attempts. Today’s call failed because Sara’s phone was switched off; that does not establish why delivery failed.\nWhat WASEL tried: WASEL asked the driver to call Sara now about when she could receive the parcel. The driver said her phone was switched off and the call did not go through.\nEarlier on this order: delayed 2 times (1 Dec, No Answer; 2 Dec, No Answer)\nSuggestion: Schedule the next attempt during one of Sara’s reported receiving windows: weekdays from 16:30 to 20:00, or Saturday or Sunday.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T07:31:24.393226+00:00",
+       "who": "Branch Manager said",
+       "text": "No evening slot—we’re full until the weekend. We’ll put it on Hadi’s Saturday morning run, between 09:00 and 12:00, and lift the cancellation request."
+      },
+      {
+       "at": "2026-12-03T07:31:37.063019+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThanks for confirming. The branch will put the parcel on Hadi’s Saturday morning run, between 09:00 and 12:00, and lift the cancellation request."
+      },
+      {
+       "at": "2026-12-03T07:31:40.017965+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch will put the parcel on Hadi’s Saturday morning run, between 9 and 12, and lift the cancellation request. Thank you."
+      },
+      {
+       "at": "2026-12-03T07:31:43.210337+00:00",
+       "who": "To Branch staff",
+       "text": "SIMULATED - no real delivery\nOrder SIM-6c3faa6a50224c4091a557d97f7bb9fd-000001 · Sara Hajjar\nCancellation request · طلب إلغاء\n\nThe branch will put the parcel on Hadi’s Saturday morning run, between 9:00 and 12:00, and lift the cancellation request. Thank you.\n\n— — —\n\nسيضع الفرع الطرد على جولة هادي صباح السبت، بين الساعة 9:00 و12:00، وسيرفع طلب الإلغاء. شكرًا لك."
+      }
+     ],
+     "agent_usd": "0.009918660",
+     "people_usd": "0.000856800",
+     "details_reads": 0,
+     "hours": 51.0,
+     "models": {
+      "openai/gpt-6-luna": 17
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": true
+   }
+  ],
+  "tries_passed": 1,
+  "pass_all": true,
+  "pass_any": true,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   2,
+   2
+  ],
+  "usd": [
+   "0.010775460",
+   "0.010775460"
+  ],
+  "failed_checks": [],
+  "approved": false
+ }
+]

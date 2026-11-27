@@ -20,18 +20,18 @@ audit. Moustafa and the owner should correct any row.
 
 | Kind | Plan (EV13) | Now: app | Now: drafts | Gap |
 | --- | --- | --- | --- | --- |
-| normal | about 14 | 15 | 6 | over; trim near-duplicates |
+| normal | about 14 | 15 | 7 | over; trim near-duplicates |
 | edge | about 15, plus a few hard ones solvable without the manager | 16 | 9 | over; trim. Hard-but-solvable: 2 drafts (`edge-misdialled-number-delay`, `edge-silent-driver-answers-later`) |
 | adversarial | 3 | 3 | 0 | none |
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 3 missing |
-| **Total** | **about 40** | **38** | **18** | 56 stories, 39 approved |
+| **Total** | **about 40** | **38** | **19** | 57 stories, 39 approved |
 
 Other gaps:
 1. **`benchmark` block:** none of the 38 app stories has one (must-know facts, accepted endings);
-   all 18 drafts do. Step grading (EV6–EV10) needs it on every story.
+   all 19 drafts do. Step grading (EV6–EV10) needs it on every story.
 2. **The `kind` field of the drafts** holds the trigger (delay, cancellation, clock) or a kind
    (edge, unclear). It should hold the slide-31 kind of this table; the trigger is already in
    `sheet.entry`.
@@ -42,7 +42,14 @@ Other gaps:
    Suggestions only; the owner approves each drop (EV13).
 5. **Language:** after the set is built, Arabizi copies of the English stories, scored by language
    (owner, 2026-11-27).
-6. **Realism rules:** every story follows the owner's rules in
+6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
+   ones in `benchmark.suggestion` (one entry per report); a suggestion on the unacceptable list makes
+   the verdict no. Only Story 15 has it so far; add it to other stories when they are next edited.
+7. **Manager cycle (owner, 2026-11-27):** 30 stories end at a plain report. Done: an approved plan
+   that fails (Story 14), the manager picks another option (Story 15). Still missing: a vague
+   instruction, the manager's own task, a changed decision, several instructions in a row (the last
+   two need a simulator change: the played manager answers the first report only).
+8. **Realism rules:** every story follows the owner's rules in
    `benchmark_story_review_coordination.md` ("Owner's realism rules"); the 17 core stories were
    checked on 2026-11-27, the others not yet.
 
@@ -75,6 +82,7 @@ clock story whose expected answer is a report.
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
 | `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | report | no | yes |  |
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | no | yes | B |
+| `rejected-cancel-manager-picks-saturday` | draft | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | no | yes | B (first half only) |
 | `cannot-be-determined` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
 | `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |
 | `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |

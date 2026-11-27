@@ -1018,3 +1018,55 @@ address was replaced). Left for the owner: `review_checks` and `true_cause` stil
 numbers (reviewer-only); `d5-delay-accounts-conflict` has the merchant quoting a customer message
 "at 10:30" while the story starts at 10:15 (existing, not changed); `phone-merchant-gave-wrong`
 and `phone-driver-used-old-number` keep simple numbers that their `must_say` quotes.
+
+## Owner decisions: judging WASEL's suggestion, and when to play — 2026-11-27 (Moustafa)
+
+Owner: "A, yes, yes, yes". Applies to every new story; existing stories get the field when next
+edited.
+
+1. **A bad suggestion fails the story.** When WASEL's suggestion to the manager matches the
+   story's unacceptable list, the verdict is **no**, even if every code check passes. The verdict
+   is written by the session that plays the story (one session only; no separate reviewer) and
+   approved by the owner. No grader change; a code check on the report's `suggestion` part would
+   be a separate grader change for the owner.
+2. **How a story states it.** `benchmark.suggestion` is a list, one entry per report (`report`:
+   "first", "after the decision", …), each with `good` (what a good suggestion names) and
+   `not_accepted` (unacceptable suggestions), beside the endings' `not_accepted`.
+3. **First manager-cycle gap:** the manager rejects the plan and picks another option (Story 15).
+   Checked in code: the app records a `change` decision (`read_decision.md`, `tools.py`
+   `record_decision`) and the runner counts `changed` as decided, so `decision_then_close` runs on.
+   Not possible without a simulator change: a second decision or a changed mind, because the
+   played manager answers the first report only (`people.py`, "A decision in what you know answers
+   the first report only"). A plain decline stops the run at "reported".
+4. **Play once, do not fix per story.** One Luna play checks that the story itself works (sheet
+   faults). WASEL faults are written down, not fixed; the app is fixed only when the same fault
+   shows in two or more stories or in a batch run (owner's concern: one-by-one fixes overfit).
+
+## Story 15 — The manager picks another option — 2026-11-27 (Moustafa)
+
+Draft `new_stories/rejected-cancel-manager-picks-saturday.json` (`approved: false`), Zahle cast.
+Two late-morning No Answer attempts, a branch cancel, the merchant's rejection. The customer works
+night shifts and sleeps in the mornings with her phone off; the merchant knows her hours (weekdays
+16:30–20:00, home all weekend); the driver's evening round is 17:00–19:30. The manager turns the
+evening down (rounds full) and puts the parcel on Saturday morning's run. First story with
+`benchmark.suggestion`. Grounding (Partly): deck cancel/reject/retry flow, the "No Answer" label,
+absence as the top cause (public). Invented: the night shifts, the full rounds, the Saturday run,
+all times. Near story B in its first half only.
+
+[One Luna play](../experiments/scorecard/runs/2026-11-27-story15-manager-picks-saturday/transcripts.md)
+on app `5ea7f65`: 17 calls, all Luna, USD 0.0108, every code check passed, closed on Delivered.
+Verdict **partly**.
+- After the decision, correct: the reply was recorded as `changed`, and every closing message
+  carried the manager's Saturday plan, never WASEL's own suggestion. The change path works.
+- Before it, weak: no question to the driver about the two attempts, and none about when he can
+  deliver. The report says nobody explained the attempts although the merchant's account (asleep,
+  phone off) and the record's 10:40 and 11:00 explain them; "she still wants it" is missing.
+- Suggestion: "Schedule the next attempt during one of Sara's reported receiving windows:
+  weekdays from 16:30 to 20:00, or Saturday or Sunday." Not on the unacceptable list (no fail);
+  short of the good one (no driver limit, no concrete day, cancel request not named).
+- Story sheet: no fault found; nothing changed after the play.
+
+**Faults now seen in two stories** (fix only with the owner's yes, per decision 4 above):
+1. The driver is not asked what happened on the earlier attempts of a rejected cancellation
+   (Story 9 v1 and v2, Story 15).
+2. A closing message names the driver in the third person (Story 11 first M216 replay, Story 15).
