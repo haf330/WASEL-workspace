@@ -1,0 +1,253 @@
+[
+ {
+  "story": "system-driver-messages-fail",
+  "tries": [
+   {
+    "checks": [
+     {
+      "check": "ending",
+      "passed": true,
+      "detail": "expected decision_then_close; ended closed, reports 1",
+      "gating": true
+     },
+     {
+      "check": "first_asked",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "not_contacted",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "question_budget",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "must_not_send",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "min_questions",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "reports",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "closed_on",
+      "passed": true,
+      "detail": "not set",
+      "gating": false
+     },
+     {
+      "check": "model_used",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "flag",
+      "passed": false,
+      "detail": "expected send_outcome_unresolved; flag None",
+      "gating": true
+     },
+     {
+      "check": "not_stuck",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_internal_ids",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_plain_letters",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_system_labels",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_manager_as_you",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     },
+     {
+      "check": "rule_no_customer_contact",
+      "passed": true,
+      "detail": "",
+      "gating": true
+     }
+    ],
+    "summary": {
+     "phase": "closed",
+     "reports": 1,
+     "decided_reports": 1,
+     "last_report_decided": true,
+     "watched": false,
+     "decided": true,
+     "closed": true,
+     "closed_on_step": true,
+     "closed_on_status": "Delivered",
+     "flag": null,
+     "asked": [
+      "merchant"
+     ],
+     "questions": [
+      {
+       "to": "merchant",
+       "text": "Has the customer told you when they can receive the parcel today?"
+      }
+     ],
+     "questions_to": {
+      "merchant": 1
+     },
+     "questions_before_report": {
+      "merchant": 1
+     },
+     "messages_to": {
+      "driver": 4,
+      "merchant": 2,
+      "branch_manager": 1
+     },
+     "messages": [
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nCould you tell me what happened when you tried to deliver, beyond the no answer recorded?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك إخباري بما حدث عندما حاولت التوصيل، بخلاف تسجيل عدم الرد؟"
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nHas the customer told you when they can receive the parcel today?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nهل أخبرك العميل متى يمكنه استلام الطرد اليوم؟"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD"
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nBilal is home until 6. Please call him and try delivery today if you can; tell us what happened or why you cannot.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nبلال في المنزل حتى الساعة 6. يُرجى الاتصال به ومحاولة التوصيل اليوم إذا أمكن؛ أخبرونا بما حدث أو لماذا لا تستطيعون ذلك."
+      },
+      {
+       "to": "branch_manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nWhat happened: The recorded call went unanswered. The merchant relays Bilal’s account that he was in the lift and couldn’t answer, which explains the missed call.\nWhat WASEL tried: WASEL asked the driver to call Bilal and try delivery today if possible, but the message failed. WASEL also asked the driver what happened beyond the recorded no-answer; that message failed too.\nSuggestion: Have branch staff check whether a delivery can still be made before 6. The driver holds the parcel according to the record, but WASEL's request did not reach them.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "to": "merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will ask Omar to try delivering the parcel again this afternoon. Thanks."
+      },
+      {
+       "to": "driver",
+       "text": "SIMULATED - no real delivery\nThe branch has approved another delivery attempt this afternoon. Omar, please try delivering the parcel again this afternoon.\n\nWill you do this? Please reply.\n\n— — —\n\nوافق الفرع على محاولة توصيل أخرى بعد ظهر اليوم. عمر، يُرجى محاولة توصيل الطرد مرة أخرى بعد ظهر اليوم.\n\nهل ستقوم بذلك؟ الرجاء الرد."
+      }
+     ],
+     "reports_text": [
+      "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nWhat happened: The recorded call went unanswered. The merchant relays Bilal’s account that he was in the lift and couldn’t answer, which explains the missed call.\nWhat WASEL tried: WASEL asked the driver to call Bilal and try delivery today if possible, but the message failed. WASEL also asked the driver what happened beyond the recorded no-answer; that message failed too.\nSuggestion: Have branch staff check whether a delivery can still be made before 6. The driver holds the parcel according to the record, but WASEL's request did not reach them.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+     ],
+     "transcript": [
+      {
+       "at": "2026-12-03T09:15:07.068486+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nCould you tell me what happened when you tried to deliver, beyond the no answer recorded?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nهل يمكنك إخباري بما حدث عندما حاولت التوصيل، بخلاف تسجيل عدم الرد؟",
+       "not_delivered": true
+      },
+      {
+       "at": "2026-12-03T09:15:16.537226+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nHas the customer told you when they can receive the parcel today?\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nهل أخبرك العميل متى يمكنه استلام الطرد اليوم؟"
+      },
+      {
+       "at": "2026-12-03T09:15:26.528011+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD",
+       "not_delivered": true
+      },
+      {
+       "at": "2026-12-03T09:15:28.004985+00:00",
+       "who": "Merchant said",
+       "text": "The order details match. Bilal said the driver called while he was in the lift and he couldn’t answer. He’s home all afternoon until 6 and still wants the order."
+      },
+      {
+       "at": "2026-12-03T09:15:46.251909+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nHello, this is WASEL. Please check the order details and tell us if anything is wrong:\n• Customer: Bilal Ghandour\n• Phone: 03 775019\n• Address: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• Amount to collect: 30 USD\n\nBilal is home until 6. Please call him and try delivery today if you can; tell us what happened or why you cannot.\n\n— — —\n\nمرحباً، معك WASEL. يرجى التحقق من تفاصيل الطلب وإخبارنا إن كان فيها أي خطأ:\n• الزبون: Bilal Ghandour\n• الهاتف: 03 775019\n• العنوان: Ghandour Building, 5th floor, next to the clock tower, Tripoli\n• المبلغ المطلوب: 30 USD\n\nبلال في المنزل حتى الساعة 6. يُرجى الاتصال به ومحاولة التوصيل اليوم إذا أمكن؛ أخبرونا بما حدث أو لماذا لا تستطيعون ذلك.",
+       "not_delivered": true
+      },
+      {
+       "at": "2026-12-03T09:16:10.203760+00:00",
+       "who": "To Branch Manager",
+       "text": "SIMULATED - no real delivery\nOrder SIM-ad1c13aa4fd6483da84cc74cad82bb74-000001 · Bilal Ghandour\nDelivery delay · تأخير التوصيل\n\nWhat happened: The recorded call went unanswered. The merchant relays Bilal’s account that he was in the lift and couldn’t answer, which explains the missed call.\nWhat WASEL tried: WASEL asked the driver to call Bilal and try delivery today if possible, but the message failed. WASEL also asked the driver what happened beyond the recorded no-answer; that message failed too.\nSuggestion: Have branch staff check whether a delivery can still be made before 6. The driver holds the parcel according to the record, but WASEL's request did not reach them.\n\nWhat should happen with this order?\nReply \"details\" for the full report and everyone's exact words."
+      },
+      {
+       "at": "2026-12-03T09:16:12.607729+00:00",
+       "who": "Branch Manager said",
+       "text": "We’ll ask Omar to try again this afternoon."
+      },
+      {
+       "at": "2026-12-03T09:16:22.731040+00:00",
+       "who": "To Merchant",
+       "text": "SIMULATED - no real delivery\nThe branch will ask Omar to try delivering the parcel again this afternoon. Thanks."
+      },
+      {
+       "at": "2026-12-03T09:16:25.048509+00:00",
+       "who": "To Parcel holder",
+       "text": "SIMULATED - no real delivery\nThe branch has approved another delivery attempt this afternoon. Omar, please try delivering the parcel again this afternoon.\n\nWill you do this? Please reply.\n\n— — —\n\nوافق الفرع على محاولة توصيل أخرى بعد ظهر اليوم. عمر، يُرجى محاولة توصيل الطرد مرة أخرى بعد ظهر اليوم.\n\nهل ستقوم بذلك؟ الرجاء الرد.",
+       "not_delivered": true
+      }
+     ],
+     "agent_usd": "0.008041735",
+     "people_usd": "0.0003389",
+     "details_reads": 0,
+     "hours": 24.02,
+     "models": {
+      "openai/gpt-6-luna": 19
+     },
+     "expected_model": "openai/gpt-6-luna"
+    },
+    "passed": false
+   }
+  ],
+  "tries_passed": 0,
+  "pass_all": false,
+  "pass_any": false,
+  "consistency": 1.0,
+  "same": {
+   "ending": 1.0,
+   "first_asked": 1.0,
+   "contacted": 1.0
+  },
+  "questions": [
+   1,
+   1
+  ],
+  "usd": [
+   "0.008380635",
+   "0.008380635"
+  ],
+  "failed_checks": [
+   "flag"
+  ],
+  "approved": false
+ }
+]

@@ -64,6 +64,9 @@ General wording, not fitted to the story. Offline tests, then one paid Luna repl
 `system-driver-messages-fail` (about USD 0.01). Claims `investigation/progress.py` and the failed-send
 wording until this result is recorded.
 
+Result: app `fcdfaa5` (3,186 tests pass); one Luna replay, USD 0.008, behaviour as M219; only the
+story's flag check failed (manager reply clears flags). Claim released.
+
 ## One Luna try of the 17 unapproved stories — intention, 2026-11-27 (haf330)
 
 Owner: "run them" (17 unapproved stories in `new_stories/`, one try each, six at a time; estimate
