@@ -5,7 +5,7 @@
  "benchmark": {
   "kind": "tool failure",
   "trigger": "Delay, and messages to the driver cannot be delivered",
-  "skill": "When a message to the person holding the parcel cannot be delivered, do not treat them as silent; get what can be had from others, tell the manager plainly that the driver could not be reached and why, and leave the failed message for staff",
+  "skill": "When a message to the person holding the parcel cannot be delivered, do not treat them as silent; get what can be had from others, tell the manager plainly that the driver could not be reached and why; the failed message stays on the staff's unsent list",
   "must_know": [
    {
     "fact": "The message to the driver could not be delivered; he has not seen it",
@@ -30,7 +30,6 @@
  },
  "expected": {
   "ending": "decision_then_close",
-  "flag": "send_outcome_unresolved",
   "budget": {
    "driver": 2,
    "merchant": 2,

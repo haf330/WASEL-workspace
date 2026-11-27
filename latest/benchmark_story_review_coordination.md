@@ -970,7 +970,7 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    both messages to the driver failed, the manager decided, and the case closed on Delivered. One
    check failed: `expected.flag` (flag None), because a manager's reply clears any flag by an
    existing rule; the failed messages stay on the staff's unsent list. The story's `expected.flag`
-   is likely the wrong expectation; waiting for the owner.
+   is likely the wrong expectation. Owner: "Yes, drop it"; `expected.flag` removed from the story.
 2. `rejected-cancel-complete-reason-fast-report` (Story 16): the manager decided "Please lift the
    cancel request. We'll send it out with Hassan tomorrow, Friday, after 18:00." WASEL answered "I
    can't lift the cancellation request through WASEL. If you want to proceed with Friday's
