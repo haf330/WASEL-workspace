@@ -926,3 +926,12 @@ Owner: "Yes, fix both". Decision M216 in `stage4_coordination_discussion.md`.
   USD 0.011, **yes**: "Possible swapped digits during entry; check this before any correction."
   in the short message; the manager approved on the first message. Minor, again: "No customer
   receiving time was given".
+
+## Story 12 — Parcel waiting for a scheduled transfer — 2026-11-27 (haf330)
+
+Draft `new_stories/clock-waiting-scheduled-transfer.json` (unapproved, not played) for audit gap 2.
+Owner, 2026-11-27: story files carry no grounding or simulator notes; those live here. Grounding:
+the 72-hour clocks, a transfer line as holder and branch-dependent lateness have sources; the
+every-other-day schedule is an inference, and the full truck is invented. Open (owner's notes):
+the simulator has one branch ("Invented Branch"), so the origin warehouse and the delivery branch
+cannot be told apart in the record; and what the merchant can usefully do here.

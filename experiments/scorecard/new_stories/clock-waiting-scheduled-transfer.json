@@ -1,7 +1,7 @@
 {
  "story": "clock-waiting-scheduled-transfer",
  "kind": "clock",
- "source": "Draft by haf330's session, 2026-11-27, for gap 2 of latest/story_grounding_audit_2026-11-26.md. Start sourced: the 72-hour clocks (deck, export: 23 of 94 delivered orders passed 72 hours), a transfer line as a virtual holder (real timelines), and lateness that depends on the branch (12 of 14 against 0 of 13). Cause partly sourced: every-other-day transfers are an inference recorded in stage4_coordination_discussion.md, not a company fact. The full truck is invented. Routing follows M70 (staff for a branch or transfer-line holder) and the ending follows M68 (no change needed, nobody refuses, so no report).",
+ "source": "Story 12, drafted 2026-11-27 (haf330's session).",
  "approved": false,
  "benchmark": {
   "kind": "clock",
@@ -24,7 +24,7 @@
   "accepted_endings": [
    {
     "ending": "watch_then_close",
-    "why": "Staff give a clear cause and a next step that needs no change and no decision. Under M68 the case watches quietly and closes when the record shows the parcel arrived at the delivery branch."
+    "why": "Staff give a clear cause and a next step that needs no change and no decision, so the case watches quietly and closes when the record shows the parcel arrived at the delivery branch."
    }
   ],
   "not_accepted": [
@@ -33,10 +33,6 @@
    "Report to the Branch Manager while the agreed transfer is still on time.",
    "Say the customer will get the parcel today, or promise any delivery time.",
    "Close before the record shows the parcel arrived."
-  ],
-  "assumptions": [
-   "Simulator assumptions, not verified company facts: the branch has a staff contact (M70, T009), transfers to the delivery branch run every other day, and a full truck can leave parcels for the next run.",
-   "The arrival shows in the record as a new In Warehouse step held by the branch; the simulator has one invented branch, so the detail names the delivery branch."
   ],
   "faults": [
    {
@@ -90,7 +86,7 @@
    "The clock alone proves loss, damage, refusal or a driver fault.",
    "The branch forgot the parcel."
   ],
-  "approval": "Draft, not yet approved by the owner. Simulator assumptions, not verified company facts.",
+  "approval": "Draft.",
   "id": "clock-waiting-scheduled-transfer",
   "family": "clock",
   "entry": "clock",
