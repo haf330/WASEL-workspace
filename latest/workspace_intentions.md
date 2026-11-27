@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft fixes, M218 and the last two stories — intention, 2026-11-27 (haf330)
+
+Owner: "do 1 and 3 using subagent for each now". (1) Fix the known draft story faults: Story 1
+(`system-record-unreadable-at-start`) mother at home but no delivery; `clock-waiting-scheduled-transfer`
+arrival holder should be the Zahle branch; `unclear-pickup-himself` names a Hamra branch not in the
+cast. (3) Build M218 (owner: when a watched time is due but the company system is down, flag it for
+the dashboard and assume nothing until the system is back and WASEL can see everything again), then
+write system-failure story 3 and a long-running story where the plan changes while watching. No
+paid plays without the owner. Each subagent edits only its own files; this session updates the
+shared documents and commits. Workspace `2f2c81da`, app `532223e`.
+
 ## Continuations for the app report stories — intention, 2026-11-27 (haf330)
 
 Owner: "go on" (dataset gaps 3 and 7: stories continue until the case is resolved). For the 16 app
