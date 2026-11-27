@@ -953,6 +953,29 @@ of the 11 grounded stories, the 3 safety tests and Stories 12–14. No edits yet
 - Borderline, left as is: in the silent and no-time stories the driver called once more "before
   returning the parcel" to confirm a time; he still had the parcel, so it fits rule 2.
 
+## Near-duplicate stories — proposal, 2026-11-27 (haf330)
+
+Owner: "Trim near-duplicates". Rule used: two stories are near-duplicates when they have the same
+trigger (cancellation and delay stories use different agent rules, M79), the same cause and the
+same skill and ending; a story that changes one deliberate thing (a silent person, an unclear reply,
+a failed later attempt, an attack) is a variant and stays. Proposed drops, each waiting for the
+owner's yes (moved to a `dropped` folder, not deleted):
+
+1. `no-answer-bad-hour` (app): same as `rejected-cancel-wrong-hour` (customer at work for morning
+   attempts, rejected cancel); its plain-report ending predates M190. Drop once the draft is approved.
+2. `rejected-cancel-merchant-silent` (draft): same as `rejected-cancel-merchant-no-time`; both end in
+   a manager decision with no time; a silent person is covered by four other stories.
+3. `self-second-call-answers` (app): same as `d5-first-delay-driver-resolves` (missed call, contact
+   restored, delivery on this trip); only who called whom differs.
+4. `visit-time-disputed` (app): same as `refused-both-firm` (the driver says he came, the customer
+   says nobody came, nothing settles it).
+
+Kept as variants: the "home after five" trio, the three old-pin stories, the phone stories (each a
+different source of the wrong number or a different trigger), the price stories (different trigger
+or an unsettled conflict), `rejected-cancel-shop-guess-condition`, Story 14 and Story 15. After the
+four drops the set is 55, still above EV13's about 40; going lower means choosing which variants
+matter, not removing duplicates.
+
 ## System-failure stories (EV13 tool failure) — 2026-11-27 (haf330)
 
 Owner: "System-failure stories", then "all good" for three outlines and the test-tool change (app
