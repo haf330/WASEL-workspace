@@ -981,6 +981,27 @@ pass; no verdicts yet (owner reads). Faults, for Moustafa:
    and send you her exact reply" and never wrote again; the play ended at the first report. This
    looks like the known simulator gap (a person writing later on their own), not a WASEL fault.
 
+## Benchmark blocks for the 25 app stories, and realism fixes — 2026-11-27 (haf330)
+
+Owner: "continue the process without me but please watch out for cases similar to that 'mother at
+home' so we have scenarios as realistic as possible". Every app story now has a `benchmark` block
+(the first two were shown to the owner; the rest written by the session). Endings are the
+stories' current ones; continuations (gap 7) and settleable cancellations (gap 3) are still to do.
+
+Realism fixes in the played people's facts (app stories, behaviour and expectations unchanged):
+- `d5-delay-accounts-conflict`: the merchant quoted a customer message from 10:30 while the case
+  opens at 10:15; now 10:10.
+- `self-home-after-five`, `twin-home-after-five-fails`, `unclear-merchant-says-ok`: the driver found
+  nobody home and recorded a delay without calling; he now also called and got no answer.
+- `self-merchant-confirms-details`, `twin-wrong-entrance-address-change`: the driver stood at the
+  building and "had not called yet"; he now called once with no answer, and the customer missed it.
+
+Open question for the owner (not changed, it would be a company rule we have not confirmed): in
+`d5-delay-again-after-agreement`, `unclear-vague-tomorrow` and `refused-both-firm` the driver keeps
+the parcel overnight; other stories have him return it to the branch at the end of the day.
+Leftover hint: `twin-wrong-entrance-address-change` still lets the driver hear about a "front gate on
+the main road" although the customer moved; harmless, worth trimming when the story is next edited.
+
 ## Grading the 17 plays, and the same 17 on Sol 6.2 — 2026-11-27 (haf330)
 
 The owner graded four Luna plays with the session, then: "continue the grading of the rest urself".

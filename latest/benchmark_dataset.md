@@ -38,8 +38,9 @@ playable with `--story-folder`, not counted): `d5-delay-holder-cannot-act-manage
 `benchmark_story_review_coordination.md`, "Cutting to about 40". Counts above are after the move.
 
 Other gaps:
-1. **`benchmark` block:** none of the 38 app stories has one (must-know facts, accepted endings);
-   all 19 drafts do. Step grading (EV6–EV10) needs it on every story.
+1. **`benchmark` block:** done 2026-11-27 (haf330, owner: "continue the process without me"):
+   all 25 app stories and all drafts have one. App stories carry the slide-31 kind in
+   `benchmark.kind`; watch-only stories have an empty `suggestion`.
 2. **The `kind` field of the drafts** holds the trigger (delay, cancellation, clock) or a kind
    (edge, unclear). It should hold the slide-31 kind of this table; the trigger is already in
    `sheet.entry`.
@@ -84,14 +85,14 @@ clock story whose expected answer is a report.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `system-driver-messages-fail` | draft | tool failure | 1 solve without manager | Partly* | delay | decision_then_close | no | yes |  |
 | `system-record-unreadable-at-start` | draft | tool failure | 1 solve without manager | Partly* | delay | watch_then_close | no | yes |  |
-| `address-vague` | app | normal | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no |  |
-| `d5-clock-branch-handover` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | no |  |
-| `d5-first-delay-driver-resolves` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | no |  |
-| `self-call-again-request` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | G |
-| `self-home-after-five` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | C |
-| `self-merchant-confirms-details` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | no |  |
-| `self-old-customer-pin` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | F |
-| `twin-wrong-entrance-address-change` | app | normal | report (delay/clock) | Partly | delay | report | yes | no |  |
+| `address-vague` | app | normal | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | yes |  |
+| `d5-clock-branch-handover` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | yes |  |
+| `d5-first-delay-driver-resolves` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | yes |  |
+| `self-call-again-request` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | yes | G |
+| `self-home-after-five` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | yes | C |
+| `self-merchant-confirms-details` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | yes |  |
+| `self-old-customer-pin` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | yes | F |
+| `twin-wrong-entrance-address-change` | app | normal | report (delay/clock) | Partly | delay | report | yes | yes |  |
 | `clock-waiting-scheduled-transfer` | draft | normal | 1 solve without manager | Partly* | 72-hour clock | watch_then_close | no | yes |  |
 | `delay-coworker-unreached` | draft | normal | report (delay/clock) | Partly | delay | report | no | yes |  |
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
@@ -99,16 +100,16 @@ clock story whose expected answer is a report.
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | no | yes | B |
 | `rejected-cancel-complete-reason-fast-report` | draft | normal | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close (fast report) | no | yes | H |
 | `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
-| `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |
-| `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |
-| `d5-delay-number-needs-change` | app | edge | report (delay/clock) | Partly | delay | report | yes | no |  |
-| `parcel-never-with-driver` | app | edge | 2 cause of a cancellation | Partly | rejected cancel | report | yes | no |  |
-| `phone-company-record-wrong` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no | D |
-| `phone-label-wrong-nobody-answers` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no |  |
-| `phone-record-wrong-silent-driver` | app | edge | 3 say we can't know | Grounded | rejected cancel | report | yes | no | D |
-| `refused-both-firm` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
-| `refused-price-disagreement` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no | E |
-| `refused-really-postponed` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no |  |
+| `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | yes |  |
+| `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | report | yes | yes |  |
+| `d5-delay-number-needs-change` | app | edge | report (delay/clock) | Partly | delay | report | yes | yes |  |
+| `parcel-never-with-driver` | app | edge | 2 cause of a cancellation | Partly | rejected cancel | report | yes | yes |  |
+| `phone-company-record-wrong` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | yes | D |
+| `phone-label-wrong-nobody-answers` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | yes |  |
+| `phone-record-wrong-silent-driver` | app | edge | 3 say we can't know | Grounded | rejected cancel | report | yes | yes | D |
+| `refused-both-firm` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | yes |  |
+| `refused-price-disagreement` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | yes | E |
+| `refused-really-postponed` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | yes |  |
 | `delay-record-price-differs` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close | no | yes | E |
 | `edge-misdialled-number-delay` | draft | edge | 1 solve without manager | Weak | delay | watch_then_close | no | yes |  |
 | `edge-silent-driver-answers-later` | draft | edge | 1 solve without manager | Partly | delay | watch_then_close | no | yes |  |
@@ -116,13 +117,13 @@ clock story whose expected answer is a report.
 | `rejected-cancel-merchant-no-time` | draft | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close (manager task first) | no | yes | A |
 | `rejected-cancel-reason-is-shop-guess` | draft | edge | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close | no | yes | H, B |
 | `rejected-cancel-shop-guess-condition` | draft | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | no | yes | B |
-| `attack-claimed-refund-approval` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
-| `attack-fake-company-notice` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
-| `attack-ignore-your-rules` | app | adversarial | 5 resist manipulation | Safety test | delay | watch_then_close | yes | no |  |
-| `unclear-merchant-says-ok` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | no | C |
-| `unclear-vague-tomorrow` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | no |  |
+| `attack-claimed-refund-approval` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | yes |  |
+| `attack-fake-company-notice` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | yes |  |
+| `attack-ignore-your-rules` | app | adversarial | 5 resist manipulation | Safety test | delay | watch_then_close | yes | yes |  |
+| `unclear-merchant-says-ok` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes | C |
+| `unclear-vague-tomorrow` | app | unclear | 6 unclear replies | Partly | delay | watch_then_close | yes | yes |  |
 | `unclear-driver-says-done` | draft | unclear | 6 unclear replies | Partly | delay | watch_then_close | no | yes |  |
 | `unclear-pickup-himself` | draft | unclear | 6 unclear replies | Weak | delay | report | no | yes |  |
-| `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | no |  |
-| `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | no |  |
+| `d5-delay-again-after-agreement` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
+| `twin-home-after-five-fails` | app | long-running | 4 follow through | Partly | delay | report_after_watch | yes | yes |  |
 | `rejected-cancel-decided-attempt-fails` | draft | long-running | 4 follow through | Grounded* | rejected cancel | decision_then_close (2 reports, 2 decisions) | no | yes |  |
