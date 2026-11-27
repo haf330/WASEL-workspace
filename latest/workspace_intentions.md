@@ -7,6 +7,15 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Continuations for the app report stories — intention, 2026-11-27 (haf330)
+
+Owner: "go on" (dataset gaps 3 and 7: stories continue until the case is resolved). For the 16 app
+stories that stop at a report: give the Branch Manager decision facts (decide only when the report
+carries the key fact, else ask for it), script what the record shows after the decision, and end on
+Delivered (`decision_then_close`, `closed_on`). Where a stop is justified, write the reason in
+`accepted_endings`. Apply the realism rules (drivers return parcels overnight). No plays without
+the owner. Workspace `c2338d98`, app `5158d63`.
+
 ## Benchmark blocks for the 25 app stories — intention, 2026-11-27 (haf330)
 
 Owner: "Yes, start there" (finish the benchmark before the agentic loop work). Add the `benchmark`
