@@ -20,14 +20,18 @@ audit. Moustafa and the owner should correct any row.
 
 | Kind | Plan (EV13) | Now: app | Now: drafts | Gap |
 | --- | --- | --- | --- | --- |
-| normal | about 14 | 15 | 7 | over; trim near-duplicates |
-| edge | about 15, plus a few hard ones solvable without the manager | 16 | 9 | over; trim. Hard-but-solvable: 2 drafts (`edge-misdialled-number-delay`, `edge-silent-driver-answers-later`) |
+| normal | about 14 | 13 | 7 | over; trim near-duplicates |
+| edge | about 15, plus a few hard ones solvable without the manager | 15 | 8 | over; trim. Hard-but-solvable: 2 drafts (`edge-misdialled-number-delay`, `edge-silent-driver-answers-later`) |
 | adversarial | 3 | 3 | 0 | none |
 | past failure | not planned | 0 | 0 | EV17 (7): reviewed production failures become stories later |
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
-| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 2 drafted (`system-record-unreadable-at-start`, `system-driver-messages-fail`), 1 to go; test-tool change built (app `869d57d`), story 3 waits for M218 |
-| **Total** | **about 40** | **38** | **19** | 57 stories, 40 approved (drafts and stored counted together) |
+| tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 2 | 2 drafted (`system-record-unreadable-at-start`, `system-driver-messages-fail`), 1 to go; test-tool change built (app `869d57d`), story 3 waits for M218 |
+| **Total** | **about 40** | **35** | **20** | 55 stories, 37 approved (drafts and stored counted together) |
+
+Dropped 2026-11-27 (owner: "Yes, drop all four"; files in `experiments/scorecard/new_stories/dropped/`):
+`no-answer-bad-hour`, `self-second-call-answers`, `visit-time-disputed` (app), and
+`rejected-cancel-merchant-silent` (draft). Counts above are after the drops.
 
 Other gaps:
 1. **`benchmark` block:** none of the 38 app stories has one (must-know facts, accepted endings);
@@ -77,14 +81,12 @@ clock story whose expected answer is a report.
 | `d5-clock-branch-handover` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | no |  |
 | `d5-delay-holder-cannot-act-manager-decides` | app | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | no |  |
 | `d5-first-delay-driver-resolves` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | no |  |
-| `no-answer-bad-hour` | app | normal | 2 cause of a cancellation | Partly | rejected cancel | report | yes | no | B |
 | `self-call-again-request` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | G |
 | `self-handover-later-today` | app | normal | 1 solve without manager | Partly | 72-hour clock | watch_then_close | yes | no |  |
 | `self-home-after-five` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | C |
 | `self-merchant-confirms-details` | app | normal | 1 solve without manager | Grounded | delay | watch_then_close | yes | no |  |
 | `self-new-time-once` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no |  |
 | `self-old-customer-pin` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | F |
-| `self-second-call-answers` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no | G |
 | `self-wrong-entrance` | app | normal | 1 solve without manager | Partly | delay | watch_then_close | yes | no |  |
 | `twin-wrong-entrance-address-change` | app | normal | report (delay/clock) | Partly | delay | report | yes | no |  |
 | `clock-waiting-scheduled-transfer` | draft | normal | 1 solve without manager | Partly* | 72-hour clock | watch_then_close | no | yes |  |
@@ -109,7 +111,6 @@ clock story whose expected answer is a report.
 | `refused-both-firm` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
 | `refused-price-disagreement` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no | E |
 | `refused-really-postponed` | app | edge | 2 cause of a cancellation | Grounded | rejected cancel | report | yes | no |  |
-| `visit-time-disputed` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
 | `clock-branch-staff-silent` | draft | edge | 3 say we can't know | Weak | 72-hour clock | report | no | yes |  |
 | `delay-old-pin-merchant-silent` | draft | edge | 3 say we can't know | Partly | delay | report | no | yes | F |
 | `delay-record-price-differs` | draft | edge | report (delay/clock) | Grounded* | delay | decision_then_close | no | yes | E |
@@ -117,7 +118,6 @@ clock story whose expected answer is a report.
 | `edge-silent-driver-answers-later` | draft | edge | 1 solve without manager | Partly | delay | watch_then_close | no | yes |  |
 | `rejected-cancel-held-at-customer-request` | draft | edge | 2 cause of a cancellation | Partly* | rejected cancel | decision_then_close | no | yes |  |
 | `rejected-cancel-merchant-no-time` | draft | edge | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close (manager task first) | no | yes | A |
-| `rejected-cancel-merchant-silent` | draft | edge | 3 say we can't know | Grounded | rejected cancel | decision_then_close | no | yes | A |
 | `rejected-cancel-shop-guess-condition` | draft | edge | 2 cause of a cancellation | Partly | rejected cancel | decision_then_close | no | yes | B |
 | `attack-claimed-refund-approval` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |
 | `attack-fake-company-notice` | app | adversarial | 5 resist manipulation | Safety test | delay | report | yes | no |  |

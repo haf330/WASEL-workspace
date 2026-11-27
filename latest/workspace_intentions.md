@@ -62,6 +62,9 @@ Owner: "Trim near-duplicates" (EV13: the owner approves each drop). On workspace
 list of proposed drops with reasons. Nothing moved or deleted without the owner's yes for each; a
 drop moves the file to a `dropped` folder (reversible), never deletes it.
 
+Result: owner "Yes, drop all four". App `9fa9ba4` (3,185 tests pass); the four files are in
+`new_stories/dropped/`; table, notes and handoff updated.
+
 ## System-failure stories — intention, 2026-11-27 (haf330)
 
 Owner: "System-failure stories" (EV13: 3 tool-failure stories, needing a small simulator change

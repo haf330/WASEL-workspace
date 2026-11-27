@@ -7,6 +7,13 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Four near-duplicate stories dropped — 2026-11-27 (haf330)
+
+Owner: "Yes, drop all four". App `9fa9ba4`: `no-answer-bad-hour`, `self-second-call-answers` and
+`visit-time-disputed` removed (35 app stories); quick set uses `phone-label-wrong-nobody-answers`
+instead; 3,185 tests pass. Draft `rejected-cancel-merchant-silent` dropped too. All four kept in
+`experiments/scorecard/new_stories/dropped/`. Rule and reasons in the review notes.
+
 ## System-failure stories started — 2026-11-27 (haf330)
 
 Owner: "System-failure stories", "all good" for three outlines. App `869d57d` (test tool only):

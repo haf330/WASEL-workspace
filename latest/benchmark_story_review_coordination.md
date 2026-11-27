@@ -976,6 +976,12 @@ or an unsettled conflict), `rejected-cancel-shop-guess-condition`, Story 14 and 
 four drops the set is 55, still above EV13's about 40; going lower means choosing which variants
 matter, not removing duplicates.
 
+Owner, same day: "Yes, drop all four". App `9fa9ba4` removed the three app stories (35 remain); the
+quick set swaps `no-answer-bad-hour` for `phone-label-wrong-nobody-answers`; its question-limit
+exception is gone; one test now uses `d5-first-delay-driver-resolves`. All four files are kept in
+`new_stories/dropped/`. Note: `no-answer-bad-hour` was dropped before `rejected-cancel-wrong-hour`
+is approved, so until then no approved story covers morning attempts on a rejected cancel.
+
 ## System-failure stories (EV13 tool failure) — 2026-11-27 (haf330)
 
 Owner: "System-failure stories", then "all good" for three outlines and the test-tool change (app
