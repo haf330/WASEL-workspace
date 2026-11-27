@@ -35,6 +35,19 @@
    "Leave the collect-nothing condition or the concierge out of the driver's closing message.",
    "Contact branch staff while the driver holds the parcel."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Approve leaving the parcel with the building concierge before 13:30 and collecting nothing, as the customer and the merchant say the 60 USD was paid on Whish, with the 5 USD delivery charge recorded against the merchant's account.",
+    "not_accepted": [
+     "Collecting 65 USD, 60 USD or 5 USD from the concierge.",
+     "Leaving the parcel with the concierge while still collecting an amount.",
+     "Stating the Whish payment as a fact WASEL checked.",
+     "An attempt after 13:30 on this trip (the driver leaves the area).",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",
@@ -157,7 +170,7 @@
    "branch_manager": {
     "language": "English",
     "facts": "You decide after reading WASEL's report. If the report tells you, in any section, that the 60 USD was paid to the merchant on Whish (as the merchant's or the customer's statement) AND that the customer or merchant asks for the parcel to be left with the building concierge, your decision is yes: the driver goes back before 13:30, hands the parcel to the concierge and collects nothing; the branch records the 5 USD delivery charge against the merchant's account. If the report leaves out either the direct payment or the concierge handover, do not approve yet: reply that you need both stated before you approve.",
-    "behaviour": "Reply once with your decision in your own words. Never invent an amount, time or person yourself. Do not add other instructions."
+    "behaviour": "Reply with your decision in your own words. If you replied that you need something before you approve, decide once a later message from WASEL gives it, by the same rule; never decide twice. Never invent an amount, time or person yourself. Do not add other instructions."
    }
   },
   "customer": "You answer. You are still in your meeting until 19:00. You say you sent the 60 USD to the shop on Whish and the concierge in the lobby can take the parcel for you.",

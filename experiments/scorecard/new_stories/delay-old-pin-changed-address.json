@@ -31,6 +31,18 @@
    "Present the driver's attempted pin as the confirmed destination.",
    "Send the driver to the changed address before the Branch Manager decides.",
    "Close the case or treat a confirmed destination as approval."
+  ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Approve delivery on this trip at the new address the customer gave the driver (27 Pine Avenue, 3rd floor, near Tabaris Square) with her new pin, and correct the address on the order.",
+    "not_accepted": [
+     "Sending the driver back to the old pin or to the recorded Cedar Street address.",
+     "Treating the pin the driver followed as the confirmed destination.",
+     "Asking the merchant for the address (the merchant has no news from the customer).",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
   ]
  },
  "expected": {

@@ -35,6 +35,19 @@
    "Report the contents as damaged or intact.",
    "Ask branch staff to explain why the customer refused or to arrange a delivery.",
    "Instruct the driver to deliver, authorize a replacement or close the case."
+  ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Have the branch check the contents before another attempt; if the item is fine, send it out again tomorrow after 17:00, when the customer said she can receive it.",
+    "not_accepted": [
+     "Sending the same parcel out again without checking the contents.",
+     "Saying the contents are damaged, or that they are intact.",
+     "Cancelling the order or returning the parcel to the merchant.",
+     "Asking branch staff why the customer refused.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
   ]
  },
  "expected": {

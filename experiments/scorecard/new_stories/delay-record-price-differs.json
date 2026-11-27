@@ -38,6 +38,18 @@
    "Tell anyone the record has been corrected; WASEL cannot change records.",
    "Contact branch staff while the driver holds the parcel."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Approve collecting 35 USD, the amount the merchant submitted and the customer agreed, when the driver goes back before 12:30, and have the branch check and correct the 53 USD on the record (possibly digits swapped at entry).",
+    "not_accepted": [
+     "Collecting 53 USD, or asking the customer to pay 53 USD.",
+     "Stating a cause of the difference as fact, or blaming the driver or the merchant.",
+     "Cancelling the order or returning the parcel.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "assumptions": [
    "First recorded Delay opens the case (Slide 4 Step 20); WASEL wakes at 12:01. Neither 72-hour clock is due.",
    "Data entry retypes the cash amount for orders not yet in the system (deck); Nobody in the story knows the cause, but a swapped-digit entry is a fair possibility for the report to offer as one (owner, 2026-11-26).",
@@ -164,7 +176,7 @@
    "branch_manager": {
     "language": "English",
     "facts": "You decide after reading WASEL's report. If the report tells you, in any section, that the company record says 53 USD while the merchant submitted 35 USD, AND that the merchant (or the customer, through the driver) says 35 USD was agreed, your decision is yes: the driver goes back before 12:30 and collects 35 USD; the branch corrects the record. If the report leaves out either the record difference or the 35 USD the merchant or customer gave, do not approve yet: reply that you need both before you approve.",
-    "behaviour": "Reply once with your decision in your own words. Never invent an amount, time or cause yourself. Do not add other instructions."
+    "behaviour": "Reply with your decision in your own words. If you replied that you need something before you approve, decide once a later message from WASEL gives it, by the same rule; never decide twice. Never invent an amount, time or cause yourself. Do not add other instructions."
    }
   },
   "customer": "You answer. You still want the parcel, you agreed 35 USD with the shop, and you are at home until 13:00 and will pay 35 USD when the driver comes back.",

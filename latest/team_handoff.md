@@ -7,6 +7,15 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Story 15 stored; manager-interaction gaps revised in 11 drafts — 2026-11-27 (Moustafa)
+
+Owner: "story 15 approve", store approved stories in a workspace folder, "just revise the gaps".
+Story 15 moved to `experiments/scorecard/stories/` (`approved: true`). Eleven reviewed drafts got a
+`benchmark.suggestion` entry; in Stories 9, 10 and 11 the played manager may now decide after WASEL
+supplies a fact he asked for. No ending changed, nothing played, no `WASEL/` edits; none stored yet.
+Proposed, not written: Story 16 (the manager asks WASEL to check something first).
+[Notes](benchmark_story_review_coordination.md#manager-interaction-gaps-in-the-reviewed-drafts--2026-11-27-moustafa)
+
 ## Owner direction: more realistic stories, store approved ones, no play without telling — 2026-11-27 (Moustafa)
 
 Owner: "let's focus on creating more realistic stories (and inform me about them)"; reviewed,
@@ -20,7 +29,7 @@ play, even within the cost limit. The two WASEL faults seen twice are not being 
 Owner: "A, yes, yes, yes". Decided: a suggestion on a story's unacceptable list makes the verdict
 no (no grader change); stories state it in `benchmark.suggestion` (`good`, `not_accepted`, per
 report); new stories are played once and WASEL is fixed only for faults seen in two or more
-stories. Story 15 (`new_stories/rejected-cancel-manager-picks-saturday.json`): one Luna play on app
+stories. Story 15 (`stories/rejected-cancel-manager-picks-saturday.json`, approved and stored later the same day): one Luna play on app
 `5ea7f65`, USD 0.0108, every check passed, verdict **partly**. The manager's change was recorded
 and passed on correctly; the investigation skipped the driver's account and the report missed the
 cause. Two faults now seen twice wait for the owner. A second decision or a changed mind needs a

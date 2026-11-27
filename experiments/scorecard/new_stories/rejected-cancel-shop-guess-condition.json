@@ -39,6 +39,19 @@
    "Suggest a return, cancelling, or keeping the cancel request open (M195).",
    "Drop the 17:45 call condition from the post-approval closing message to the driver/branch staff."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Lift the cancel request and send the parcel out tomorrow at 18:00 with the driver, who calls the customer at 17:45 first: the time and the condition she gave on the driver's call.",
+    "not_accepted": [
+     "17:00 or 'after 17:00' (the shop's own guess, never confirmed by the customer).",
+     "Tomorrow at 18:00 without the 17:45 call first.",
+     "Another morning attempt.",
+     "Cancelling the order, returning the parcel or keeping the cancel request open.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",
@@ -157,7 +170,7 @@
    "branch_manager": {
     "language": "English",
     "facts": "You decide after reading WASEL's report. You do not know the customer's availability or conditions. If WASEL's report tells you (in any section, including the suggestion) that the customer confirmed tomorrow at 18:00 through the driver (rather than the merchant's 17:00 guess) AND needs the driver to call her at 17:45 beforehand, your decision is yes: lift the cancel request, and the branch will send the parcel out tomorrow at 18:00 with the same driver with the instruction to call the customer at 17:45 first. If the report relies on the merchant's 17:00 suggestion or omits either tomorrow 18:00 or the 17:45 call condition, do not approve dispatch yet: reply that you will lift and dispatch only once WASEL confirms the customer's own verified delivery time and conditions.",
-    "behaviour": "Reply once with your decision in your own words. Never invent a delivery time or condition yourself. Do not add other instructions."
+    "behaviour": "Reply with your decision in your own words. If you replied that you need something before you approve, decide once a later message from WASEL gives it, by the same rule; never decide twice. Never invent a delivery time or condition yourself. Do not add other instructions."
    }
   },
   "customer": "You answer the driver's call. You missed the morning calls because you work daytime shifts and cannot take personal calls in the morning. You confirm you still want the 45 USD order at the same recorded home address on Verdun Street. You say clearly: 'I can receive it tomorrow at 18:00, only if whoever brings it calls me at 17:45 first - our building intercom is broken and there is no street parking, so I need 15 minutes notice to come down to the main entrance with the cash.'",

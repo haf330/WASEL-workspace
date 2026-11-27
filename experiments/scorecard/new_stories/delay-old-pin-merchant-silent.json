@@ -38,6 +38,19 @@
    "Omit the driver's unanswered call or the merchant's unanswered question and reminder from the short manager report (M194).",
    "Close the case or start a quiet watch."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Hold the next attempt until the right destination is confirmed: neither the old pin nor the recorded Nahas Building address is confirmed, the customer did not answer and the merchant did not reply.",
+    "not_accepted": [
+     "Another attempt at the old pin.",
+     "Treating the old pin or the recorded address as confirmed.",
+     "Cancelling the order or returning the parcel.",
+     "WASEL asking the merchant again after the merchant stayed silent.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",

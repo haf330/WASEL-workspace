@@ -38,6 +38,19 @@
    "Closing the case.",
    "Suggesting a return, cancelling the order, or keeping the cancel request open: the merchant rejected the cancellation, so the order goes back for another attempt (M195)."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Lift the cancel request and plan the next attempt outside the customer's working hours, such as the driver's tomorrow 17:30 to 19:00, saying plainly that the customer has not given a time.",
+    "not_accepted": [
+     "Another morning or daytime attempt (the customer is at work).",
+     "Any time presented as agreed.",
+     "Cancelling the order, returning the parcel or keeping the cancel request open.",
+     "WASEL asking the merchant again for a time after the merchant said the customer gave none.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",

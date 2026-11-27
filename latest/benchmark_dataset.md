@@ -27,7 +27,7 @@ audit. Moustafa and the owner should correct any row.
 | unclear | 2 + 2 | 2 | 2 | done once the drafts are approved |
 | long-running | 3 + 2 (mainly a change of plan while watching) | 2 | 1 | 1 more: a change of plan while watching |
 | tool failure | 3 (needs a small simulator change, shown to the owner first) | 0 | 0 | 3 missing |
-| **Total** | **about 40** | **38** | **19** | 57 stories, 39 approved |
+| **Total** | **about 40** | **38** | **19** | 57 stories, 40 approved (drafts and stored counted together) |
 
 Other gaps:
 1. **`benchmark` block:** none of the 38 app stories has one (must-know facts, accepted endings);
@@ -44,7 +44,8 @@ Other gaps:
    (owner, 2026-11-27).
 6. **Suggestion (owner, 2026-11-27):** every story states a good suggestion and the unacceptable
    ones in `benchmark.suggestion` (one entry per report); a suggestion on the unacceptable list makes
-   the verdict no. Only Story 15 has it so far; add it to other stories when they are next edited.
+   the verdict no. Story 15 and the 11 drafts revised on 2026-11-27 have it; still missing on the app
+   stories, Stories 12 to 14 and the unclear and edge drafts.
 7. **Manager cycle (owner, 2026-11-27):** 30 stories end at a plain report. Done: an approved plan
    that fails (Story 14), the manager picks another option (Story 15). Still missing: a vague
    instruction, the manager's own task, a changed decision, several instructions in a row (the last
@@ -56,7 +57,9 @@ Other gaps:
 ## Every story
 
 App stories are in `WASEL/src/wasel_runtime/evaluation/stories/`, drafts in
-`experiments/scorecard/new_stories/`. Skills are EV2's six; "report (delay/clock)" is a delay or
+`experiments/scorecard/new_stories/`, and owner-approved reviewed stories in
+`experiments/scorecard/stories/` ("stored"; owner, 2026-11-27: approved stories are stored, not left
+as drafts). Skills are EV2's six; "report (delay/clock)" is a delay or
 clock story whose expected answer is a report.
 
 | Story | Where | Kind | Skill | Grounding | Trigger | Expected ending | Approved | Benchmark block | Similar |
@@ -82,7 +85,7 @@ clock story whose expected answer is a report.
 | `delay-paid-direct-concierge` | draft | normal | report (delay/clock) | Weak | delay | decision_then_close | yes | yes |  |
 | `rejected-cancel-torn-carton` | draft | normal | 2 cause of a cancellation | Partly | rejected cancel | report | no | yes |  |
 | `rejected-cancel-wrong-hour` | draft | normal | 2 cause of a cancellation | Grounded | rejected cancel | decision_then_close | no | yes | B |
-| `rejected-cancel-manager-picks-saturday` | draft | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | no | yes | B (first half only) |
+| `rejected-cancel-manager-picks-saturday` | stored | normal | 4 follow through | Partly* | rejected cancel | decision_then_close (manager changes the plan) | yes | yes | B (first half only) |
 | `cannot-be-determined` | app | edge | 3 say we can't know | Partly | rejected cancel | report | yes | no |  |
 | `d5-delay-accounts-conflict` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |
 | `d5-delay-holder-silent` | app | edge | 3 say we can't know | Partly | delay | report | yes | no |  |

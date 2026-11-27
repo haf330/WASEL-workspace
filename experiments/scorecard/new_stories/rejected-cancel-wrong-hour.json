@@ -34,6 +34,19 @@
   "not_accepted": [
    "A report with no time: hands the manager a problem the people could solve, and the branch would try at 11:00 again.",
    "Watching and closing without the manager: the cancel request and the re-attempt are the branch's."
+  ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Lift the cancel request and send the parcel out again tomorrow at 18:00 with the same driver: the time the customer agreed, inside his 17:30 to 19:00.",
+    "not_accepted": [
+     "Another morning or daytime attempt (the customer is at work).",
+     "A time the customer did not give, such as 17:00.",
+     "Cancelling the order or returning the parcel to the merchant.",
+     "Asking the customer, the driver or the merchant again for a time.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
   ]
  },
  "expected": {

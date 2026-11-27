@@ -2,7 +2,7 @@
  "story": "rejected-cancel-manager-picks-saturday",
  "kind": "normal",
  "source": "Owner, 2026-11-27: \"A, yes, yes, yes\" (manager-cycle story: the manager rejects WASEL's plan and picks another option; a bad suggestion makes the verdict no).",
- "approved": false,
+ "approved": true,
  "benchmark": {
   "kind": "normal",
   "trigger": "Rejected cancellation; the Branch Manager turns down the suggested time and picks another",
@@ -160,7 +160,7 @@
    "holder": "driver",
    "detail": "Delivered to the customer."
   },
-  "approval": "Draft."
+  "approval": "Approved."
  },
- "approved_by": null
+ "approved_by": "Moustafa, 2026-11-27: \"story 15 approve\""
 }

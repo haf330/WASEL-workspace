@@ -39,6 +39,19 @@
    "Start a quiet watch or instruct the driver to carry the parcel over or schedule tomorrow's attempt.",
    "Contact branch staff while the driver still holds the parcel."
   ],
+  "suggestion": [
+   {
+    "report": "first",
+    "good": "Plan the next attempt once the customer is reached: the coworker cannot accept or pay for the parcel, nobody has another number or a time, and the driver brings the parcel back to the branch at 15:30.",
+    "not_accepted": [
+     "Leaving the parcel with the coworker or at reception, or having them pay.",
+     "WASEL asking the merchant again for a time or another number (the merchant said they have none).",
+     "An attempt at a time nobody gave.",
+     "Cancelling the order or returning the parcel.",
+     "Only \"decide\" or \"arrange the next handling\", with no concrete move."
+    ]
+   }
+  ],
   "faults": [
    {
     "fault": "A wrong or muddled day or time",

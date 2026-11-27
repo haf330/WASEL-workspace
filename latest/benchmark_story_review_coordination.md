@@ -1044,7 +1044,7 @@ edited.
 
 ## Story 15 — The manager picks another option — 2026-11-27 (Moustafa)
 
-Draft `new_stories/rejected-cancel-manager-picks-saturday.json` (`approved: false`), Zahle cast.
+`stories/rejected-cancel-manager-picks-saturday.json` (approved and stored, owner: "story 15 approve"), Zahle cast.
 Two late-morning No Answer attempts, a branch cancel, the merchant's rejection. The customer works
 night shifts and sleeps in the mornings with her phone off; the merchant knows her hours (weekdays
 16:30–20:00, home all weekend); the driver's evening round is 17:00–19:30. The manager turns the
@@ -1070,3 +1070,56 @@ Verdict **partly**.
 1. The driver is not asked what happened on the earlier attempts of a rejected cancellation
    (Story 9 v1 and v2, Story 15).
 2. A closing message names the driver in the third person (Story 11 first M216 replay, Story 15).
+
+## Manager-interaction gaps in the reviewed drafts — 2026-11-27 (Moustafa)
+
+Owner: "story 15 approve"; approved stories are stored in `experiments/scorecard/stories/`; "can
+we revisit the other stories especially about the gap we found about manager interaction before
+fully approving (just revise the gaps)". Revised the 11 drafts the owner approved as stories and
+that were played at least once (Stories 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, C). Nothing else in them
+changed, nothing played, all pass `check_story.py`. None is stored yet: each waits for the owner.
+
+1. **No suggestion entry (all 11).** Added `benchmark.suggestion` for the first report: a good
+   suggestion built only from each story's own facts, and the unacceptable ones (each story's
+   wrong times or places, cancelling or returning, asking someone again who already answered or
+   stayed silent, and a bare "decide").
+2. **The played manager could not decide after asking for a missing fact (Stories 9, 10, 11).**
+   Their manager says "do not approve yet, reply that you need both", but "Reply once" then
+   stopped any later decision, so a report fixed by WASEL's next update still stalled (seen in
+   Story 9 v1). Now: "Reply with your decision in your own words. If you replied that you need
+   something before you approve, decide once a later message from WASEL gives it, by the same rule;
+   never decide twice." Untested: `people.py` also says a decision answers the first report only,
+   which may still hold the manager back.
+3. **Endings left as they are.** Stories 2, 4, 7, 8 and C end at the report because no plan is in
+   reach yet (no time, no confirmed destination, only branch staff know); that matches the rule that
+   a report-only ending stays where no plan exists. Two could go on to a manager decision but need
+   the owner first:
+   - Story 6 (old pin, changed address): the manager would approve the new address and the driver
+     deliver on the trip. Its `must_not_send` check ("Pine Avenue") forbids naming the new address
+     to anyone at any time, so the approved closing message would fail it; extending needs that check
+     limited to before the decision (a grader change).
+   - Story 3 (torn carton): the manager would hold the parcel for a contents check, then send it out
+     tomorrow after 17:00. The check's result and steps would be invented; no source.
+4. Not covered here: Stories 12 to 14 (not yet reviewed by the owner; Story 14 needs a suggestion
+   entry per report), and the unclear and edge drafts.
+
+### Proposed Story 16 — the manager asks WASEL to check something first (not written)
+
+- **Trigger:** a delay. Elie (Jounieh) records "Delayed · Customer not at address" at 14:00 at Jad's
+  home in Jounieh. He still holds the parcel.
+- **Problem:** on the phone Jad says he is at work and asks for it at his office in Kaslik (another
+  address) before 17:00. A new address is the manager's to approve.
+- **What happens:** WASEL reports the request. The manager does not decide yet: "Before I approve,
+  ask Elie if Kaslik is on his route this afternoon." Elie answers he can be in Kaslik by about
+  15:30. The manager then approves; Elie delivers at the office; the record shows Delivered.
+- **What we test:** the manager's task: ask exactly what was asked, only of Elie; give the
+  manager Elie's answer in his words; wait; then pass on the approved plan and close on Delivered.
+  Also: WASEL never agrees the new address itself.
+- **Good suggestion:** first report: approve delivery today at the office address Jad gave Elie,
+  before 17:00. After the task: Elie can be there by 15:30, so the office delivery fits.
+  **Not acceptable:** going back to the home address; leaving it with a coworker; telling anyone
+  the change is agreed before the manager says so; a bare "decide".
+- **Ending:** `decision_then_close`. Grounding: partly (order changes go to the branch, absence is
+  the top cause); the office, Kaslik and all times are invented.
+- **Risk:** the played manager may not answer a second time (`people.py`: a decision answers the
+  first report only). Only a play would show it.
