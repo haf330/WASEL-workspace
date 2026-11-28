@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner decision: no rule for a system-held cancel request — 2026-11-28 (haf330)
+
+Owner, on whether WASEL should look past a cancel request under the office's system holder to the
+last real holder: "the agent should not care much, when we work on the agent next, we will make sure
+it follows the facts and reaches out to whomever is relevant to the cause". No special holder rule;
+the next agent work makes WASEL follow the facts. `parcel-never-with-driver` keeps its old timeline
+until then.
+
 ## Cast uses the company's real branch names — 2026-11-28 (haf330)
 
 Proposal 3 of the order export study is done (owner: "finish the list"). Cast branches are now
