@@ -7,6 +7,14 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Owner review of stories 1 to 4; new steps wake WASEL (M220) — 2026-11-28 (haf330)
+
+Owner reviewed group A stories 1 to 4 of `latest/story_approval_list.md` (fixes in the review
+notes). M220 in app `941543c`: every scripted record step now wakes the open case at once, as a company
+update would; 3,189 tests pass. **Moustafa:** stories that watch now see steps sooner; replays may
+differ from earlier runs. Next: stories 5 to 14, reworked so WASEL agrees the plan with the people
+before reporting (owner's point on story 1).
+
 ## M218 built; three draft fixes; the last two stories drafted — 2026-11-28 (haf330)
 
 Owner: "do 1 and 3 using subagent for each now". App `a4c8065`: while the company record cannot be read

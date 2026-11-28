@@ -995,7 +995,7 @@ make sense, so here wasel should do something when a new action appeared on the 
 not expect" — the story now expects WASEL to check with branch staff and report that evening.
 Gap: in the simulator a scripted step "wakes nobody by itself" (`session.company_step`), so WASEL
 only sees it at its next planned check; the product does wake an open case on an `order.changed`
-company event. Asked the owner whether scripted steps should send that event. App `19da4b2`.
+company event. Owner: "Yes, wake it" (M220, app `941543c`): scripted steps now wake the case. App `19da4b2`.
 
 ## Draft fixes and the last two stories — 2026-11-28 (haf330)
 

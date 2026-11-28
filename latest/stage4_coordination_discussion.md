@@ -10,6 +10,17 @@ any report says plainly that this person could not be reached because the messag
 Built by haf330 (owner: "let's solve this ourselves"), app `fcdfaa5`; Luna replay passed apart from
 the story's flag check (a manager's reply clears flags by an existing rule).
 
+## M220 — a new step on the record wakes the case, in the simulator too, 2026-11-28
+
+Owner (haf330), asked whether a new record step should wake WASEL in the simulator like a company
+update: "Yes, wake it". Context: `d5-delay-holder-silent` should act when the record shows the
+parcel back at the branch, not at the next planned check. The product already wakes open cases on
+an `order.changed` company update; the simulator sent none, so scripted steps "woke nobody". Built
+in app `941543c`: the coordinator's `wake_for_order_change` (used by the update feed and now by the
+evaluation runner after every scripted step). Effect: watched stories now see Delivered and other
+steps at once instead of at the next check. Whether Talabetak sends an update for every step is
+unverified. Recorded after the build (intention not written first; this entry is the record).
+
 ## M218 — a due check during a company outage is flagged, and nothing is assumed, 2026-11-27
 
 Owner (haf330), on the system-failure stories: "if wasel is watching for something and its time
