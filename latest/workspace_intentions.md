@@ -7,6 +7,17 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Make story timelines match the company record — intention, 2026-11-28 (haf330)
+
+Proposal 2 of the order export study (owner: "finish the list"). In stories that start from a
+rejected cancellation, put the cancel request about a day after the delay, under the office's
+system holder ("Virtual Driver"), with the parcel booked back into the warehouse first; space
+earlier attempts 1.5–2 days apart. Where a played person's facts contradict the new timeline (a
+driver who still has the parcel, a "today" plan), change them minimally so each story tests the
+same skill and ending. Small simulator change only if needed (a system holder), with tests.
+Update the story-writing guide in `docs/operations.md`. Moustafa's seven stories are left to him.
+Offline tests only; no paid runs or plays. Workspace `eb71609b`, app `820da60`.
+
 ## Use the real reason labels in stories — intention, 2026-11-28 (haf330)
 
 Proposal 1 of the order export study (owner: "finish the list"). Replace the made-up English
