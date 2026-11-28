@@ -20,6 +20,21 @@ USD 0.015 per case, and net ROI at 10/20/30% rescue. Add a 10-line Loop 2 schema
 paid calls, no workbook data outside this machine, no IDs or names committed. Workspace
 `a857f929`, app `ce3f315`.
 
+Owner, mid-task: Talabetak already handles much of this by hand. WASEL's value may be less
+workload more than extra deliveries, but labour savings must not be assumed. So the brief
+leads with the manual baseline and recorded workload, and gives no USD labour figure. Rescue
+rates appear only as sensitivity, next to a break-even number.
+
+Result: brief published (aggregates only).
+- Failure is a `Canceled` step: 3,648 orders, not 3,900. 1,292 Returned orders are delivered
+  exchanges.
+- Talabetak forgoes about USD 8k a month in delivery charges; merchants lose about USD 101k
+  in sales.
+- Triage cuts cases from 268 to 163 a day and still reaches 87% of soft failures before the
+  cancel request. It misses single-attempt `Request Postpone` cancels.
+- Model spend is about USD 73 a month. Break-even is 34 extra deliveries a month.
+- Staff minutes per episode are not in the data and remain a question for Talabetak.
+
 ## Calibrate the playground to September's real mechanics — intention, 2026-11-28 (Moustafa)
 
 Presentation readiness (5 December). Change the one-click "late" story to a real delay label

@@ -7,6 +7,31 @@ Entries up to this date were moved unchanged to
 `latest/history/team_handoff-to-2026-10-30.md`. Add new entries below this section,
 newest first, and keep each short. Do not copy the same paragraph into several documents.
 
+## Presentation impact and triage backtest — 2026-11-28 (Moustafa)
+
+[presentation_impact_and_roi_2026-11-28.md](research/presentation_impact_and_roi_2026-11-28.md),
+from the September workbook in `scratch/`. Aggregates only; no paid calls.
+
+Owner framing: Talabetak already handles much of this by hand. WASEL's value may be workload
+more than rescue, and labour savings must not be assumed.
+
+Findings:
+- Failure is a `Canceled` step: 3,648 orders. Status `Returned` includes 1,292 delivered
+  exchanges.
+- The manual baseline is strong. 68.6% of soft first delays were delivered, and 334 of 335
+  rejected cancels.
+- Recorded workload per day: 143 cancel requests by 20 accounts, with the top five entering
+  70%. Calls, messages and minutes are not recorded.
+- Triage (Proposal 5) cuts cases from 268 to 163 a day and still reaches 87% of soft
+  failures before the cancel request.
+- Triage misses 31% of single-attempt soft cancels, mostly after `Request Postpone`. That
+  is a design question for the owner.
+- Model spend is about USD 73 a month at USD 0.015 a case. Break-even is 34 extra
+  deliveries a month.
+- The brief also has a 10-point Loop 2 schema note.
+
+Open: Talabetak's staff minutes per episode.
+
 ## Playground calibrated to September's record — 2026-11-28 (Moustafa)
 
 App `ce3f315`. "Late parcel" now records `No Answer لم يرد` (a playbook key). "Refused cancel"
