@@ -7,6 +7,13 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Add a gradable recommendation to the vague manager card — intention, 2026-11-28 (Moustafa)
+
+Owner pointed out that the draft gives WASEL no expected recommendation or unacceptable
+suggestions. Add both, and check whether asking about the recommended plan resolves the vague
+reply without making an ordinary assent a benchmark fault. Revise the plain card for approval.
+No fixture, play, grader or rule change. Workspace `ee5b6d83`, app `fb51530`.
+
 ## Draft the vague manager instruction as a plain card — intention, 2026-11-28 (Moustafa)
 
 Owner: "i approve" to drafting the "ok sort it out" story first. Write one review card that tests
