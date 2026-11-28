@@ -7,12 +7,25 @@ Completed entries up to 2026-11-15 were moved unchanged to
 `latest/history/workspace_intentions-to-2026-10-30.md`. Record each new intention at the top
 before substantive work, then add a short result to that entry when it finishes.
 
+## Draft a late manager reply benchmark card — intention, 2026-11-28 (Moustafa)
+
+Draft one plain card for a WhatsApp reply to a superseded dispatch proposal, with another
+order still waiting for the same manager. Include the fresh approval and delivery checks.
+Card only, pending owner approval. Workspace `00ea7219`, app `cf61495e`.
+
 ## Review concurrent manager reply attribution — intention, 2026-11-28 (Moustafa)
 
 Review linked, ambiguous unlinked, and superseded-plan approvals against M117, code, and
 existing offline tests. Check WhatsApp reply-to and benchmark coverage, then draft one plain
 card for owner approval. No plays, WASEL or grader changes, or edits to haf330's stories.
 Workspace `87fc6ecf`, app `cf61495e`.
+
+Result: M117 and the WhatsApp bridge cover case-level attribution. The ambiguous-`Yes`
+router example held in all three saved H17 samples, with no equivalent scorecard story
+for two manager reports. The manager decision reader checks the receipt time against the
+current proposal and ignores the quoted message reference. A stale quote can therefore
+reach the decision reader paired with the replacement plan. Existing tests cover prior
+decision checks and fresh approval of a revision. Offline regression checks are in progress.
 
 ## Convert the approved “Ok, sort it out” card — intention, 2026-11-28 (Moustafa)
 
